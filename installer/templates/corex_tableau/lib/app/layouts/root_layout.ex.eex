@@ -321,7 +321,7 @@ defmodule <%= @app_module %>.RootLayout do
         />
 
         <%%= if Mix.env() == :dev do %>
-          {HTML.raw(Tableau.live_reload(assigns))}
+          {HTML.raw(TableauDevServer.live_reload(assigns))}
         <%% end %>
       </body>
     </html>

@@ -3,9 +3,14 @@ defmodule <%= @app_module %>.MDExConverter do
 
   alias <%= @app_module %>.Markdown.CodeBlocks
 
-  def convert(_filepath, _front_matter, body, %{site: %{config: config}}) do
+  def convert(body, config_overrides \\ []) when is_binary(body) do
+    config =
+      :tableau
+      |> Application.get_env(__MODULE__, [])
+      |> Keyword.merge(config_overrides)
+
     body
-    |> MDEx.to_html!(config.markdown[:mdex])
+    |> MDEx.to_html!(config)
     |> CodeBlocks.transform()
   end
 end

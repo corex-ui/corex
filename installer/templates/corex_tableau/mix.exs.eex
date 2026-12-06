@@ -23,6 +23,7 @@ defmodule <%= @app_module %>.MixProject do
   defp deps do
     [
       {:tableau, "~> 0.30"},
+      {:tableau_dev_server, "~> 0.1", only: [:dev]},
       {:jason, "~> 1.0"},
       {:tailwind, "~> 0.3", runtime: Mix.env() == :dev},
       {:phoenix_live_view, "~> 1.0"},

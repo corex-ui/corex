@@ -98,6 +98,8 @@ defmodule Corex.New.Tableau.TemplatesTest do
       refute out =~ ~S[to={"/guides"}]
       assert out =~ "<.toast_group"
       assert out =~ "<.toast_client_error"
+      assert out =~ "TableauDevServer.live_reload(assigns)"
+      refute out =~ "Tableau.live_reload"
       assert out =~ "defp page_path_from_page"
     end
 
@@ -377,6 +379,7 @@ defmodule Corex.New.Tableau.TemplatesTest do
     test "includes tableau and corex deps" do
       out = Templates.mix_exs(@base_assigns)
       assert out =~ ":tableau"
+      assert out =~ ~s({:tableau_dev_server, "~> 0.1", only: [:dev]})
       assert out =~ ":corex"
       assert out =~ ":my_blog"
       assert out =~ "corex_design"
@@ -472,6 +475,8 @@ defmodule Corex.New.Tableau.TemplatesTest do
       out = Templates.md_ex_converter(@base_assigns)
       assert out =~ "defmodule MyBlog.MDExConverter do"
       assert out =~ "alias MyBlog.Markdown.CodeBlocks"
+      assert out =~ "def convert(body, config_overrides \\\\ []) when is_binary(body)"
+      assert out =~ "Application.get_env(__MODULE__, [])"
       assert out =~ "CodeBlocks.transform()"
     end
   end

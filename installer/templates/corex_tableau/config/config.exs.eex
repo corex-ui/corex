@@ -51,21 +51,20 @@ end
 config :tableau, :config,
   url: "http://localhost:4999",
   include_dir: Path.expand("../extra", __DIR__),
-  converters: [md: <%= @app_module %>.MDExConverter],
-  markdown: [
-    mdex: [
-      extension: [
-        table: true,
-        header_id_prefix: "",
-        tasklist: true,
-        strikethrough: true,
-        autolink: true,
-        footnotes: true
-      ],
-      render: [unsafe: true], # trusted authors only — sanitize or set unsafe: false for user content
-      syntax_highlight: nil
-    ]
-  ]
+  converters: [md: <%= @app_module %>.MDExConverter]
+
+# Passed to MDEx.to_html!/2. Trusted authors only — sanitize or set unsafe: false for user content.
+config :tableau, <%= @app_module %>.MDExConverter,
+  extension: [
+    table: true,
+    header_id_prefix: "",
+    tasklist: true,
+    strikethrough: true,
+    autolink: true,
+    footnotes: true
+  ],
+  render: [unsafe: true],
+  syntax_highlight: nil
 
 config :tableau, Tableau.PageExtension, enabled: true
 config :tableau, Tableau.PostExtension, enabled: true
