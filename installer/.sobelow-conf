@@ -2,7 +2,9 @@
   exit: false,
   format: "txt",
   ignore_files: [],
-  ignore: ["Traversal.FileModule", "RCE.EEx", "CI.System"],
+  # DOS.ModuleConcat: hook modules are built from an existing module atom plus
+  # `:Hooks` and `:Layout` / `:Accessibility`, not from request strings.
+  ignore: ["Traversal.FileModule", "RCE.EEx", "CI.System", "DOS.ModuleConcat"],
   out: nil,
   private: false,
   router: nil,
