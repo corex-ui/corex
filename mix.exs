@@ -8,7 +8,7 @@ defmodule Corex.MixProject do
     end
   end
 
-  @version "0.2.3"
+  @version "0.2.4"
   @elixir_requirement "~> 1.17"
 
   def project do

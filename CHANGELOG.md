@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.4 - 2026-12-06
+
+### Security
+
+- Phoenix **1.8.17** fixes [CVE-2026-129344](https://github.com/phoenixframework/phoenix/security/advisories/GHSA-5vmc-qgf8-rw36) (a channel message that cannot be serialized can deny service to every client on a shared topic) and [CVE-2026-128361](https://github.com/phoenixframework/phoenix/security/advisories/GHSA-pvfx-rx4x-phrr) (an unsanitized presence key crashes the Presence tracker).
+- LiveView **1.2.15** fixes [CVE-2026-126334](https://github.com/phoenixframework/phoenix_live_view/security/advisories/GHSA-v4p7-3pm2-wq6c): a LiveView joined without `url` skipped its `live_session` `on_mount` hooks. 1.2.15 is that fix with the generated client types restored.
+- Hex advisories cleared for `ssl_verify_fun` **1.1.9**, `hackney` **4.12.5**, `bandit` **1.14.1**, `ecto` **3.14.3**, `phoenix_html` **4.4.0**, `plug_crypto` **2.2.1**, `decimal` **3.2.0**, and `tidewave` **0.9.2**.
+
+### Dependencies
+
+- Phoenix **1.8.17**, LiveView **1.2.15**, Zag.js **1.45.0**.
+- Dev tooling: Sobelow **0.18.1**, `oeditus_credo` **0.12.0**.
+- Showcase and integration apps: Swoosh **1.31.0**, MDEx **0.15.1**, Makeup HTML **1.0.0**, `dns_cluster` **0.3.1**.
+
 ## 0.2.3 - 2026-10-05
 
 ### Security
