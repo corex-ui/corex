@@ -216,16 +216,20 @@
 
   .navigation.tree-view
     [data-tree-view-node][data-focus]
+    > [data-tree-view-cell]
     > [data-tree-view-node-text],
   .navigation.tree-view
     [data-tree-view-node][data-highlighted]
+    > [data-tree-view-cell]
     > [data-tree-view-node-text],
   .navigation.tree-view
     [data-tree-view-node][data-focus]
+    > [data-tree-view-cell]
     > [data-tree-view-node-text]
     :is(span, a),
   .navigation.tree-view
     [data-tree-view-node][data-highlighted]
+    > [data-tree-view-cell]
     > [data-tree-view-node-text]
     :is(span, a) {
     color: var(--color-link);

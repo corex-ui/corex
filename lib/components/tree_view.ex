@@ -666,12 +666,14 @@ defmodule Corex.TreeView do
       ~H"""
       <div {Connect.mounted_branch(@branch_row)}>
         <div {Connect.mounted_branch_trigger(@branch_row)}>
-          <span {Connect.mounted_branch_text(@branch_row)}>
-            {if @use_branch_slot, do: render_slot(@branch, @tree_item), else: @tree_item.label}
-          </span>
-          <span {Connect.mounted_branch_indicator(@branch_row)}>
-            {if @use_branch_indicator_slot, do: render_slot(@branch_indicator, @tree_item), else: nil}
-          </span>
+          <div {Connect.mounted_cell(@branch_row)}>
+            <span {Connect.mounted_branch_text(@branch_row)}>
+              {if @use_branch_slot, do: render_slot(@branch, @tree_item), else: @tree_item.label}
+            </span>
+            <span {Connect.mounted_branch_indicator(@branch_row)}>
+              {if @use_branch_indicator_slot, do: render_slot(@branch_indicator, @tree_item), else: nil}
+            </span>
+          </div>
         </div>
         <div {Connect.mounted_branch_content(@branch_row)}>
           <div {Connect.mounted_branch_indent_guide(@branch_row)}></div>
@@ -700,15 +702,17 @@ defmodule Corex.TreeView do
     else
       ~H"""
       <div {Connect.mounted_item(@item_row)}>
-        <span {Connect.mounted_item_text(@item_row)}>
-          {if @use_item_slot, do: render_slot(@item, @tree_item), else: @tree_item.label}
-        </span>
-        <span
-          :if={@use_item_indicator_slot}
-          {Connect.mounted_item_indicator(@item_row)}
-        >
-          {render_slot(@item_indicator, @tree_item)}
-        </span>
+        <div {Connect.mounted_cell(@item_row)}>
+          <span {Connect.mounted_item_text(@item_row)}>
+            {if @use_item_slot, do: render_slot(@item, @tree_item), else: @tree_item.label}
+          </span>
+          <span
+            :if={@use_item_indicator_slot}
+            {Connect.mounted_item_indicator(@item_row)}
+          >
+            {render_slot(@item_indicator, @tree_item)}
+          </span>
+        </div>
       </div>
       """
     end
@@ -782,12 +786,14 @@ defmodule Corex.TreeView do
   def tree_view_branch_trigger(assigns) do
     ~H"""
     <div {Connect.mounted_branch_trigger(@branch)}>
-      <span {Connect.mounted_branch_text(@branch)}>
-        {render_slot(@inner_block)}
-      </span>
-      <span {Connect.mounted_branch_indicator(@branch)}>
-        {if @indicator != [], do: render_slot(@indicator), else: nil}
-      </span>
+      <div {Connect.mounted_cell(@branch)}>
+        <span {Connect.mounted_branch_text(@branch)}>
+          {render_slot(@inner_block)}
+        </span>
+        <span {Connect.mounted_branch_indicator(@branch)}>
+          {if @indicator != [], do: render_slot(@indicator), else: nil}
+        </span>
+      </div>
     </div>
     """
   end
@@ -839,12 +845,14 @@ defmodule Corex.TreeView do
 
     ~H"""
     <div {Connect.mounted_item(@row)}>
-      <span {Connect.mounted_item_text(@row)}>
-        {if @inner_block != [], do: render_slot(@inner_block), else: @item.label}
-      </span>
-      <span :if={@item_indicator != []} {Connect.mounted_item_indicator(@row)}>
-        {render_slot(@item_indicator)}
-      </span>
+      <div {Connect.mounted_cell(@row)}>
+        <span {Connect.mounted_item_text(@row)}>
+          {if @inner_block != [], do: render_slot(@inner_block), else: @item.label}
+        </span>
+        <span :if={@item_indicator != []} {Connect.mounted_item_indicator(@row)}>
+          {render_slot(@item_indicator)}
+        </span>
+      </div>
     </div>
     """
   end
@@ -872,13 +880,17 @@ defmodule Corex.TreeView do
         <div data-tree-view-tree>
           <div :for={_ <- 1..@count} data-tree-view-node-group>
             <div data-tree-view-node>
-              <span data-tree-view-node-text></span>
-              <span data-tree-view-node-indicator></span>
+              <div data-tree-view-cell role="gridcell">
+                <span data-tree-view-node-text></span>
+                <span data-tree-view-node-indicator></span>
+              </div>
             </div>
             <div data-tree-view-node-group-content></div>
           </div>
           <div data-tree-view-node>
-            <span data-tree-view-node-text></span>
+            <div data-tree-view-cell role="gridcell">
+              <span data-tree-view-node-text></span>
+            </div>
           </div>
         </div>
       </div>
@@ -894,9 +906,11 @@ defmodule Corex.TreeView do
   def tree_view_markup_item(assigns) do
     ~H"""
     <div {Connect.mounted_item(@item)}>
-      <span {Connect.mounted_item_text(@item)}>
-        {render_slot(@inner_block)}
-      </span>
+      <div {Connect.mounted_cell(@item)}>
+        <span {Connect.mounted_item_text(@item)}>
+          {render_slot(@inner_block)}
+        </span>
+      </div>
     </div>
     """
   end
@@ -924,10 +938,12 @@ defmodule Corex.TreeView do
     ~H"""
     <div {Connect.mounted_branch(@branch_connect)}>
       <div {Connect.mounted_branch_trigger(@branch_connect)}>
-        {render_slot(@branch)}
-        <span {Connect.mounted_branch_indicator(@branch_connect)}>
-          {render_slot(@branch_indicator)}
-        </span>
+        <div {Connect.mounted_cell(@branch_connect)}>
+          {render_slot(@branch)}
+          <span {Connect.mounted_branch_indicator(@branch_connect)}>
+            {render_slot(@branch_indicator)}
+          </span>
+        </div>
       </div>
       <div {Connect.mounted_branch_content(@branch_connect)}>
         {render_slot(@inner_block)}

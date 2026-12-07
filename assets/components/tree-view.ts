@@ -59,6 +59,11 @@ export class TreeView extends Component<Props, Api, Schema> {
     return current;
   }
 
+  private spreadNodeCell(nodeEl: HTMLElement, nodeProps: { indexPath: number[]; node: TreeNode }) {
+    const cellEl = this.queryPart(parts.cell, { root: nodeEl });
+    if (cellEl) this.spreadProps(cellEl, this.api.getNodeCellProps(nodeProps));
+  }
+
   private updateExistingTree(treeEl: HTMLElement) {
     this.spreadProps(treeEl, this.api.getTreeProps());
 
@@ -77,9 +82,13 @@ export class TreeView extends Component<Props, Api, Schema> {
       const nodeProps = { indexPath, node };
 
       this.spreadProps(branchEl, this.api.getNodeGroupProps(nodeProps));
+      branchEl.setAttribute("role", "presentation");
 
       const controlEl = this.queryPart(parts.node, { root: branchEl });
-      if (controlEl) this.spreadProps(controlEl, this.api.getNodeProps(nodeProps));
+      if (controlEl) {
+        this.spreadProps(controlEl, this.api.getNodeProps(nodeProps));
+        this.spreadNodeCell(controlEl, nodeProps);
+      }
 
       const textEl = this.queryPart(parts.nodeText, { root: branchEl });
       if (textEl) this.spreadProps(textEl, this.api.getNodeTextProps(nodeProps));
@@ -103,10 +112,14 @@ export class TreeView extends Component<Props, Api, Schema> {
           );
           contentEl.removeAttribute("hidden");
         }
+        contentEl.setAttribute("role", "presentation");
       }
 
       const indentGuideEl = this.queryPart(parts.indentGuide, { root: branchEl });
-      if (indentGuideEl) this.spreadProps(indentGuideEl, this.api.getIndentGuideProps(nodeProps));
+      if (indentGuideEl) {
+        this.spreadProps(indentGuideEl, this.api.getIndentGuideProps(nodeProps));
+        indentGuideEl.setAttribute("role", "presentation");
+      }
     }
 
     const items = treeEl.querySelectorAll<HTMLElement>(partSelector(parts.node));
@@ -120,6 +133,7 @@ export class TreeView extends Component<Props, Api, Schema> {
       if (!node) continue;
       const nodeProps = { indexPath, node };
       this.spreadProps(itemEl, this.api.getNodeProps(nodeProps));
+      this.spreadNodeCell(itemEl, nodeProps);
 
       const itemTextEl = this.queryPart(parts.nodeText, { root: itemEl });
       if (itemTextEl) this.spreadProps(itemTextEl, this.api.getNodeTextProps(nodeProps));

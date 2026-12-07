@@ -51853,6 +51853,10 @@ ${err}`);
           }
           return current;
         }
+        spreadNodeCell(nodeEl, nodeProps) {
+          const cellEl = this.queryPart(parts231.cell, { root: nodeEl });
+          if (cellEl) this.spreadProps(cellEl, this.api.getNodeCellProps(nodeProps));
+        }
         updateExistingTree(treeEl) {
           var _a4, _b;
           this.spreadProps(treeEl, this.api.getTreeProps());
@@ -51868,8 +51872,12 @@ ${err}`);
             if (!node) continue;
             const nodeProps = { indexPath, node };
             this.spreadProps(branchEl, this.api.getNodeGroupProps(nodeProps));
+            branchEl.setAttribute("role", "presentation");
             const controlEl = this.queryPart(parts231.node, { root: branchEl });
-            if (controlEl) this.spreadProps(controlEl, this.api.getNodeProps(nodeProps));
+            if (controlEl) {
+              this.spreadProps(controlEl, this.api.getNodeProps(nodeProps));
+              this.spreadNodeCell(controlEl, nodeProps);
+            }
             const textEl = this.queryPart(parts231.nodeText, { root: branchEl });
             if (textEl) this.spreadProps(textEl, this.api.getNodeTextProps(nodeProps));
             const indicatorEl = this.queryPart(parts231.nodeIndicator, { root: branchEl });
@@ -51890,9 +51898,13 @@ ${err}`);
                 );
                 contentEl.removeAttribute("hidden");
               }
+              contentEl.setAttribute("role", "presentation");
             }
             const indentGuideEl = this.queryPart(parts231.indentGuide, { root: branchEl });
-            if (indentGuideEl) this.spreadProps(indentGuideEl, this.api.getIndentGuideProps(nodeProps));
+            if (indentGuideEl) {
+              this.spreadProps(indentGuideEl, this.api.getIndentGuideProps(nodeProps));
+              indentGuideEl.setAttribute("role", "presentation");
+            }
           }
           const items = treeEl.querySelectorAll(partSelector(parts231.node));
           for (const itemEl of items) {
@@ -51905,6 +51917,7 @@ ${err}`);
             if (!node) continue;
             const nodeProps = { indexPath, node };
             this.spreadProps(itemEl, this.api.getNodeProps(nodeProps));
+            this.spreadNodeCell(itemEl, nodeProps);
             const itemTextEl = this.queryPart(parts231.nodeText, { root: itemEl });
             if (itemTextEl) this.spreadProps(itemTextEl, this.api.getNodeTextProps(nodeProps));
             const itemIndicatorEl = this.queryPart(parts231.nodeIndicator, { root: itemEl });

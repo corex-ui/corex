@@ -175,6 +175,7 @@ defmodule Corex.TreeView.Connect do
       "data-state" => state,
       "data-disabled" => presence_attr(assigns.disabled),
       "dir" => assigns.dir,
+      "role" => "presentation",
       "id" => tree_index_id(assigns.id, "branch", assigns.index_path)
     }
 
@@ -214,6 +215,22 @@ defmodule Corex.TreeView.Connect do
     )
   end
 
+  @spec cell(Item.t() | Branch.t()) :: map()
+  def cell(assigns) do
+    %{
+      "data-tree-view-cell" => assigns.id,
+      "data-value" => assigns.value,
+      "role" => "gridcell",
+      "id" => tree_index_id(assigns.id, "cell", assigns.index_path)
+    }
+  end
+
+  def ignore_cell(assigns) do
+    JS.ignore_attributes(["role"],
+      to: Selectors.css_id(tree_index_id(assigns.id, "cell", assigns.index_path))
+    )
+  end
+
   @spec branch_content(Branch.t()) :: map()
   def branch_content(assigns) do
     state = if assigns.expanded, do: "open", else: "closed"
@@ -226,6 +243,7 @@ defmodule Corex.TreeView.Connect do
       "data-path" => encode_index_path(assigns.index_path),
       "data-state" => state,
       "dir" => assigns.dir,
+      "role" => "presentation",
       "id" => tree_branch_part_id(assigns.id, "branch-content", pk)
     }
 
@@ -355,6 +373,7 @@ defmodule Corex.TreeView.Connect do
       "data-value" => assigns.value,
       "data-path" => encode_index_path(assigns.index_path),
       "dir" => assigns.dir,
+      "role" => "presentation",
       "id" => tree_branch_part_id(assigns.id, "branch-indent-guide", pk)
     }
   end

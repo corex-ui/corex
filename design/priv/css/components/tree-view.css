@@ -27,6 +27,14 @@
  width: 100%;
  }
 
+ .tree-view [data-tree-view-cell] {
+ display: flex;
+ align-items: center;
+ width: 100%;
+ min-width: 0;
+ gap: inherit;
+ }
+
  .tree-view
  [data-tree-view-node][data-state="open"]:not(
  [data-selected]
