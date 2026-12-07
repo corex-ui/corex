@@ -170,7 +170,7 @@ defmodule Corex.ComponentSlotVariantsTest do
         )
 
       assert html =~ "France"
-      assert html =~ ~S(data-part="item-group")
+      assert html =~ ~S(data-select-item-group)
     end
 
     test "combobox with clear and multiple" do
@@ -216,7 +216,7 @@ defmodule Corex.ComponentSlotVariantsTest do
           %{}
         )
 
-      assert html =~ ~S(data-scope="date-picker")
+      assert html =~ ~S(data-date-picker-)
       assert html =~ "2024"
     end
 
@@ -234,7 +234,7 @@ defmodule Corex.ComponentSlotVariantsTest do
         )
 
       assert html =~ "Mute"
-      assert html =~ ~S(data-scope="toggle")
+      assert html =~ ~S(data-toggle-)
     end
 
     test "tooltip with arrow and controlled" do
@@ -252,7 +252,7 @@ defmodule Corex.ComponentSlotVariantsTest do
         )
 
       assert html =~ "Tip body"
-      assert html =~ ~S(data-scope="tooltip")
+      assert html =~ ~S(data-tooltip-)
     end
   end
 end

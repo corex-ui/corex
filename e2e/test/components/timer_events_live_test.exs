@@ -18,7 +18,7 @@ defmodule E2eWeb.TimerEventsLiveTest do
         }
       })
 
-    assert html =~ ~S(data-part="row")
+    assert html =~ ~S(data-data-table-row)
     assert html =~ "01:00:00"
   end
 end

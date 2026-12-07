@@ -67,7 +67,7 @@ defmodule E2eWeb.TabsModel do
     click(
       session,
       xpath(
-        "//*[@id='#{host_dom_id}']//*[@data-scope='tabs'][@data-part='trigger'][normalize-space(.)='#{label}']"
+        "//*[@id='#{host_dom_id}']//*[@data-tabs-trigger][normalize-space(.)='#{label}']"
       )
     )
 
@@ -83,7 +83,7 @@ defmodule E2eWeb.TabsModel do
     wait_for_has(
       session,
       xpath(
-        "//*[@id='#{host_dom_id}']//*[@data-scope='tabs'][@data-part='trigger'][normalize-space(.)='#{label}'][@data-selected]"
+        "//*[@id='#{host_dom_id}']//*[@data-tabs-trigger][normalize-space(.)='#{label}'][@data-selected]"
       ),
       opts
     )
@@ -99,7 +99,7 @@ defmodule E2eWeb.TabsModel do
     has?(
       session,
       xpath(
-        "//*[@id='#{host_dom_id}']//*[@data-scope='tabs'][@data-part='trigger'][normalize-space(.)='#{label}'][@data-selected]"
+        "//*[@id='#{host_dom_id}']//*[@data-tabs-trigger][normalize-space(.)='#{label}'][@data-selected]"
       )
     )
   end
@@ -124,11 +124,11 @@ defmodule E2eWeb.TabsModel do
   end
 
   def tabs_events_server_log_has_row?(session) do
-    has?(session, css("#tabs-events-log-server tr[data-part='row']"))
+    has?(session, css("#tabs-events-log-server tr[data-data-table-row]"))
   end
 
   def tabs_events_client_log_has_row?(session) do
-    has?(session, css("#tabs-events-log-client tr[data-part='row']"))
+    has?(session, css("#tabs-events-log-client tr[data-data-table-row]"))
   end
 
   def events_log_text(session, log_dom_id) when is_binary(log_dom_id) do
@@ -156,7 +156,7 @@ defmodule E2eWeb.TabsModel do
       """
       const root = document.getElementById('#{host_dom_id}');
       const trigger = root && root.querySelector(
-        '[data-scope="tabs"][data-part="trigger"][data-value="#{value}"]'
+        '[data-tabs-trigger][data-value="#{value}"]'
       );
       if (trigger) trigger.focus();
       return !!(trigger && document.activeElement === trigger);

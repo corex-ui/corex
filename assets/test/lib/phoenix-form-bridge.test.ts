@@ -58,8 +58,7 @@ describe("phoenix-form-bridge re-exports", () => {
     host.id = "bridge-tags";
     host.dataset.submitName = "tags[]";
     const container = document.createElement("div");
-    container.setAttribute("data-scope", "tags-input");
-    container.setAttribute("data-part", "array-inputs");
+    container.setAttribute("data-tags-input-array-inputs", "");
     host.appendChild(container);
     document.body.appendChild(host);
 
@@ -71,7 +70,7 @@ describe("phoenix-form-bridge re-exports", () => {
     });
 
     expect(
-      container.querySelectorAll('[data-scope="tags-input"][data-part="array-input"]')
+      container.querySelectorAll('[data-tags-input-array-input]')
     ).toHaveLength(2);
 
     host.remove();

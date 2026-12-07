@@ -72,11 +72,11 @@ defmodule Corex.Layout.Heading do
 
   Target elements with data attributes:
 
-  - `[data-scope="layout-heading"][data-part="root"]` – root container
-  - `[data-scope="layout-heading"][data-part="content"]` – title/subtitle wrapper
-  - `[data-scope="layout-heading"][data-part="title"]` – main title
-  - `[data-scope="layout-heading"][data-part="subtitle"]` – subtitle
-  - `[data-scope="layout-heading"][data-part="actions"]` – actions wrapper
+  - `[data-layout-heading-root]` – root container
+  - `[data-layout-heading-content]` – title/subtitle wrapper
+  - `[data-layout-heading-title]` – main title
+  - `[data-layout-heading-subtitle]` – subtitle
+  - `[data-layout-heading-actions]` – actions wrapper
   '''
   @doc type: :component
   use Phoenix.Component
@@ -98,8 +98,8 @@ defmodule Corex.Layout.Heading do
       "HTML tag for the `:subtitle` slot (`h1`–`h6` or `p`). Default `h2`; use `p` for non-heading supporting text."
   )
 
-  slot(:title, doc: "Main heading text. Rendered with `data-part=\"title\"`.")
-  slot(:subtitle, doc: "Optional line below the title. Rendered with `data-part=\"subtitle\"`.")
+  slot(:title, doc: "Main heading text. Rendered with `data-layout-heading-title`.")
+  slot(:subtitle, doc: "Optional line below the title. Rendered with `data-layout-heading-subtitle`.")
   slot(:actions, doc: "Optional controls aligned to the end of the row (buttons, links).")
   slot(:inner_pre, doc: "Content rendered inside the wrapper, before the heading root.")
   slot(:inner_post, doc: "Content rendered inside the wrapper, after the heading root.")
@@ -113,26 +113,24 @@ defmodule Corex.Layout.Heading do
     ~H"""
     <div {@rest}>
     {render_slot(@inner_pre)}
-    <div data-scope="layout-heading" data-part="root">
-      <div :if={@title != [] or @subtitle != []} data-scope="layout-heading" data-part="content">
+    <div data-layout-heading-root>
+      <div :if={@title != [] or @subtitle != []} data-layout-heading-content>
         <.dynamic_tag
           :if={@title != []}
           tag_name={@title_tag}
-          data-scope="layout-heading"
-          data-part="title"
+          data-layout-heading-title
         >
           {render_slot(@title)}
         </.dynamic_tag>
         <.dynamic_tag
           :if={@subtitle != []}
           tag_name={@subtitle_tag}
-          data-scope="layout-heading"
-          data-part="subtitle"
+          data-layout-heading-subtitle
         >
           {render_slot(@subtitle)}
         </.dynamic_tag>
       </div>
-      <div :if={@actions != []} data-scope="layout-heading" data-part="actions">
+      <div :if={@actions != []} data-layout-heading-actions>
         {render_slot(@actions)}
       </div>
     </div>

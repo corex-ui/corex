@@ -359,16 +359,16 @@ defmodule Corex.TreeView do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `tree-view.css`, then set `class="tree-view"` on `<.tree_view
+  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `tree-view.css`, then set `class="tree-view"` on `<.tree_view
     id="docs-tree">`.
 
   ```css
-  [data-scope="tree-view"][data-part="root"] {}
-  [data-scope="tree-view"][data-part="label"] {}
-  [data-scope="tree-view"][data-part="tree"] {}
-  [data-scope="tree-view"][data-part="branch"] {}
-  [data-scope="tree-view"][data-part="branch-content"] {}
-  [data-scope="tree-view"][data-part="item"] {}
+  [data-tree-view-root] {}
+  [data-tree-view-label] {}
+  [data-tree-view-tree] {}
+  [data-tree-view-node-group] {}
+  [data-tree-view-node-group-content] {}
+  [data-tree-view-node] {}
   ```
 
   ```css
@@ -868,17 +868,17 @@ defmodule Corex.TreeView do
   def tree_view_skeleton(assigns) do
     ~H"""
     <div {@rest}>
-      <div data-scope="tree-view" data-part="root" data-loading>
-        <div data-scope="tree-view" data-part="tree">
-          <div :for={_ <- 1..@count} data-scope="tree-view" data-part="branch">
-            <div data-scope="tree-view" data-part="branch-control">
-              <span data-scope="tree-view" data-part="branch-text"></span>
-              <span data-scope="tree-view" data-part="branch-indicator"></span>
+      <div data-tree-view-root data-loading>
+        <div data-tree-view-tree>
+          <div :for={_ <- 1..@count} data-tree-view-node-group>
+            <div data-tree-view-node>
+              <span data-tree-view-node-text></span>
+              <span data-tree-view-node-indicator></span>
             </div>
-            <div data-scope="tree-view" data-part="branch-content"></div>
+            <div data-tree-view-node-group-content></div>
           </div>
-          <div data-scope="tree-view" data-part="item">
-            <span data-scope="tree-view" data-part="item-text"></span>
+          <div data-tree-view-node>
+            <span data-tree-view-node-text></span>
           </div>
         </div>
       </div>

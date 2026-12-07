@@ -13,21 +13,21 @@ describe("Marquee", () => {
     el.id = "marquee-test";
     el.dataset.duration = "28";
     el.innerHTML = `
-      <div data-part="ssr-preview" data-orientation="horizontal">
-        <span data-part="item">A</span>
-        <span data-part="item">B</span>
+      <div data-marquee-ssr-preview data-orientation="horizontal">
+        <span data-marquee-item>A</span>
+        <span data-marquee-item>B</span>
       </div>
-      <template data-part="items-template">
-        <span data-part="item">A</span>
-        <span data-part="item">B</span>
+      <template data-marquee-items-template>
+        <span data-marquee-item>A</span>
+        <span data-marquee-item>B</span>
       </template>
     `;
     const c = new Marquee(el, { id: el.id });
     c.buildDom();
-    expect(el.querySelector('[data-part="ssr-preview"]')).toBeNull();
-    expect(el.querySelector('[data-scope="marquee"][data-part="root"]')).toBeTruthy();
-    expect(el.querySelectorAll('[data-part="content"]').length).toBe(1);
-    expect(el.querySelectorAll('[data-part="item"]').length).toBe(2);
+    expect(el.querySelector('[data-marquee-ssr-preview]')).toBeNull();
+    expect(el.querySelector('[data-marquee-root]')).toBeTruthy();
+    expect(el.querySelectorAll('[data-marquee-content]').length).toBe(1);
+    expect(el.querySelectorAll('[data-marquee-item]').length).toBe(2);
     c.destroy();
   });
 
@@ -36,17 +36,17 @@ describe("Marquee", () => {
     el.id = "marquee-adopt";
     el.dataset.duration = "20";
     el.innerHTML = `
-      <div data-part="ssr-preview" data-orientation="horizontal">
-        <div data-part="item" id="live-item-a">
+      <div data-marquee-ssr-preview data-orientation="horizontal">
+        <div data-marquee-item id="live-item-a">
           <button id="live-btn" phx-hook="Combobox" name="country">A</button>
         </div>
-        <div data-part="item" id="live-item-b">B</div>
+        <div data-marquee-item id="live-item-b">B</div>
       </div>
-      <template data-part="items-template">
-        <div data-part="item" id="live-item-a">
+      <template data-marquee-items-template>
+        <div data-marquee-item id="live-item-a">
           <button id="live-btn" phx-hook="Combobox" name="country">A</button>
         </div>
-        <div data-part="item" id="live-item-b">B</div>
+        <div data-marquee-item id="live-item-b">B</div>
       </template>
     `;
     const liveItemA = el.querySelector("#live-item-a") as HTMLElement;
@@ -55,7 +55,7 @@ describe("Marquee", () => {
     c.buildDom();
     c.init();
 
-    const primary = el.querySelector<HTMLElement>('[data-part="content"][data-index="0"]');
+    const primary = el.querySelector<HTMLElement>('[data-marquee-content][data-index="0"]');
     expect(primary).toBeTruthy();
     expect(primary!.querySelector("#live-item-a")).toBe(liveItemA);
     expect(primary!.querySelector("#live-btn")).toBe(liveBtn);
@@ -63,7 +63,7 @@ describe("Marquee", () => {
     expect(liveBtn.getAttribute("name")).toBe("country");
 
     const clones = Array.from(
-      el.querySelectorAll<HTMLElement>('[data-part="content"]:not([data-index="0"])')
+      el.querySelectorAll<HTMLElement>('[data-marquee-content]:not([data-index="0"])')
     );
     expect(clones.length).toBeGreaterThan(0);
     for (const clone of clones) {
@@ -93,25 +93,25 @@ describe("Marquee", () => {
     el.dataset.duration = "28";
     el.setAttribute("data-loading", "");
     el.innerHTML = `
-      <template data-part="items-template">
-        <span data-part="item">A</span>
-        <span data-part="item">B</span>
+      <template data-marquee-items-template>
+        <span data-marquee-item>A</span>
+        <span data-marquee-item>B</span>
       </template>
     `;
     const c = new Marquee(el, { id: el.id, autoFill: false });
     c.buildDom();
     c.init();
-    const root = el.querySelector<HTMLElement>('[data-scope="marquee"][data-part="root"]');
+    const root = el.querySelector<HTMLElement>('[data-marquee-root]');
     expect(root).toBeTruthy();
     expect(root!.style.getPropertyValue("--marquee-duration")).toBe("28s");
     expect(
-      el.querySelectorAll(':scope > [data-scope="marquee"][data-part="root"] [data-part="content"]')
+      el.querySelectorAll(':scope > [data-marquee-root] [data-marquee-content]')
         .length
     ).toBe(c.api.contentCount);
     expect(el.hasAttribute("data-loading")).toBe(false);
 
     const cloneContents = el.querySelectorAll<HTMLElement>(
-      '[data-part="content"]:not([data-index="0"])'
+      '[data-marquee-content]:not([data-index="0"])'
     );
     cloneContents.forEach((content) => {
       expect(content.inert).toBe(false);
@@ -126,18 +126,18 @@ describe("Marquee", () => {
     el.id = "marquee-rebuild";
     el.dataset.duration = "20";
     el.innerHTML = `
-      <template data-part="items-template">
-        <span data-part="item">A</span>
+      <template data-marquee-items-template>
+        <span data-marquee-item>A</span>
       </template>
     `;
     const c = new Marquee(el, { id: el.id, autoFill: false });
     c.buildDom();
     c.init();
-    el.querySelector('[data-scope="marquee"][data-part="root"]')?.remove();
-    expect(el.querySelector('[data-scope="marquee"][data-part="root"]')).toBeNull();
+    el.querySelector('[data-marquee-root]')?.remove();
+    expect(el.querySelector('[data-marquee-root]')).toBeNull();
     c.ensureDom();
-    expect(el.querySelector('[data-scope="marquee"][data-part="root"]')).toBeTruthy();
-    expect(el.querySelectorAll('[data-part="item"]').length).toBeGreaterThan(0);
+    expect(el.querySelector('[data-marquee-root]')).toBeTruthy();
+    expect(el.querySelectorAll('[data-marquee-item]').length).toBeGreaterThan(0);
     c.destroy();
   });
 
@@ -148,25 +148,25 @@ describe("Marquee", () => {
     el.dataset.duration = "20";
     el.style.width = "240px";
     el.innerHTML = `
-      <div data-part="ssr-preview" data-orientation="horizontal">
-        <div data-part="item">
+      <div data-marquee-ssr-preview data-orientation="horizontal">
+        <div data-marquee-item>
           <img src="${pixel}" width="48" height="44" alt="" title="Elixir" style="width:48px;height:44px" />
         </div>
-        <div data-part="item">
+        <div data-marquee-item>
           <img src="${pixel}" width="64" height="44" alt="" title="Phoenix" style="width:64px;height:44px" />
         </div>
-        <div data-part="item">
+        <div data-marquee-item>
           <img src="${pixel}" width="40" height="44" alt="" title="Tableau" style="width:40px;height:44px" />
         </div>
       </div>
-      <template data-part="items-template">
-        <div data-part="item">
+      <template data-marquee-items-template>
+        <div data-marquee-item>
           <img src="${pixel}" width="16" height="16" alt="" title="Elixir" />
         </div>
-        <div data-part="item">
+        <div data-marquee-item>
           <img src="${pixel}" width="16" height="16" alt="" title="Phoenix" />
         </div>
-        <div data-part="item">
+        <div data-marquee-item>
           <img src="${pixel}" width="16" height="16" alt="" title="Tableau" />
         </div>
       </template>
@@ -182,8 +182,8 @@ describe("Marquee", () => {
     c.syncClonesFromPrimary();
     c.render();
 
-    const primary = el.querySelector<HTMLElement>('[data-part="content"][data-index="0"]');
-    const clone = el.querySelector<HTMLElement>('[data-part="content"]:not([data-index="0"])');
+    const primary = el.querySelector<HTMLElement>('[data-marquee-content][data-index="0"]');
+    const clone = el.querySelector<HTMLElement>('[data-marquee-content]:not([data-index="0"])');
     expect(primary).toBeTruthy();
     expect(clone).toBeTruthy();
     expect(clone!.inert).toBe(false);
@@ -215,9 +215,9 @@ describe("Marquee", () => {
     el.dataset.duration = "20";
     el.style.width = "80px";
     el.innerHTML = `
-      <template data-part="items-template">
-        <span data-part="item" style="display:inline-block;width:60px">A</span>
-        <span data-part="item" style="display:inline-block;width:60px">B</span>
+      <template data-marquee-items-template>
+        <span data-marquee-item style="display:inline-block;width:60px">A</span>
+        <span data-marquee-item style="display:inline-block;width:60px">B</span>
       </template>
     `;
     const c = new Marquee(el, { id: el.id, autoFill: true });
@@ -227,7 +227,7 @@ describe("Marquee", () => {
     c.render();
 
     expect(c.api.contentCount).toBeGreaterThanOrEqual(2);
-    const clones = el.querySelectorAll<HTMLElement>('[data-part="content"]:not([data-index="0"])');
+    const clones = el.querySelectorAll<HTMLElement>('[data-marquee-content]:not([data-index="0"])');
     expect(clones.length).toBeGreaterThan(0);
     clones.forEach((content) => {
       expect(content.inert).toBe(false);

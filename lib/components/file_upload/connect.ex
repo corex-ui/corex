@@ -106,8 +106,7 @@ defmodule Corex.FileUpload.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "file-upload",
-      "data-part" => "root",
+      "data-file-upload-root" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "id" => zid(assigns.id),
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
@@ -117,8 +116,7 @@ defmodule Corex.FileUpload.Connect do
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
-      "data-scope" => "file-upload",
-      "data-part" => "label",
+      "data-file-upload-label" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "id" => "#{zid(assigns.id)}:label",
       "for" => "#{zid(assigns.id)}:input"
@@ -128,8 +126,7 @@ defmodule Corex.FileUpload.Connect do
   @spec dropzone(Dropzone.t()) :: map()
   def dropzone(assigns) do
     %{
-      "data-scope" => "file-upload",
-      "data-part" => "dropzone",
+      "data-file-upload-dropzone" => assigns.id,
       "id" => "#{zid(assigns.id)}:dropzone"
     }
   end
@@ -137,8 +134,7 @@ defmodule Corex.FileUpload.Connect do
   @spec hidden_input(HiddenInput.t()) :: map()
   def hidden_input(assigns) do
     base = %{
-      "data-scope" => "file-upload",
-      "data-part" => "hidden-input",
+      "data-file-upload-hidden-input" => assigns.id,
       "type" => "file",
       "id" => "#{zid(assigns.id)}:input",
       "tabindex" => -1,
@@ -159,8 +155,7 @@ defmodule Corex.FileUpload.Connect do
       "form" => assigns.form,
       "value" => "",
       "id" => "#{zid(assigns.id)}:sentinel",
-      "data-scope" => "file-upload",
-      "data-part" => "hidden-input-sentinel",
+      "data-file-upload-hidden-input-sentinel" => assigns.id,
       "data-corex-file-upload-sentinel" => ""
     }
 
@@ -176,8 +171,7 @@ defmodule Corex.FileUpload.Connect do
   @spec trigger(Trigger.t()) :: map()
   def trigger(assigns) do
     %{
-      "data-scope" => "file-upload",
-      "data-part" => "trigger",
+      "data-file-upload-trigger" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "type" => "button",
       "id" => "#{zid(assigns.id)}:trigger"
@@ -187,8 +181,7 @@ defmodule Corex.FileUpload.Connect do
   @spec item_group(ItemGroup.t()) :: map()
   def item_group(assigns) do
     %{
-      "data-scope" => "file-upload",
-      "data-part" => "item-group",
+      "data-file-upload-item-group" => assigns.id,
       "data-file-type" => assigns.type,
       "data-type" => assigns.type,
       "id" => "#{zid(assigns.id)}:item-group:#{assigns.type}",

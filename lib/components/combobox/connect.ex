@@ -128,8 +128,7 @@ defmodule Corex.Combobox.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "combobox",
-      "data-part" => "root",
+      "data-combobox-root" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "combobox:#{assigns.id}",
@@ -147,8 +146,7 @@ defmodule Corex.Combobox.Connect do
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
-      "data-scope" => "combobox",
-      "data-part" => "label",
+      "data-combobox-label" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "combobox:#{assigns.id}:label",
@@ -170,8 +168,7 @@ defmodule Corex.Combobox.Connect do
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
-      "data-scope" => "combobox",
-      "data-part" => "control",
+      "data-combobox-control" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "combobox:#{assigns.id}:control",
@@ -189,8 +186,7 @@ defmodule Corex.Combobox.Connect do
   @spec input(Input.t()) :: map()
   def input(assigns) do
     %{
-      "data-scope" => "combobox",
-      "data-part" => "input",
+      "data-combobox-input" => assigns.id,
       "autoComplete" => "off",
       "autoCorrect" => "off",
       "autoCapitalize" => "off",
@@ -218,8 +214,7 @@ defmodule Corex.Combobox.Connect do
   @spec trigger(Trigger.t()) :: map()
   def trigger(assigns) do
     %{
-      "data-scope" => "combobox",
-      "data-part" => "trigger",
+      "data-combobox-trigger" => assigns.id,
       "type" => "button",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
@@ -238,8 +233,7 @@ defmodule Corex.Combobox.Connect do
   @spec clear_trigger(ClearTrigger.t()) :: map()
   def clear_trigger(assigns) do
     %{
-      "data-scope" => "combobox",
-      "data-part" => "clear-trigger",
+      "data-combobox-clear-trigger" => assigns.id,
       "type" => "button",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
@@ -258,8 +252,7 @@ defmodule Corex.Combobox.Connect do
   @spec positioner(Positioner.t()) :: map()
   def positioner(assigns) do
     %{
-      "data-scope" => "combobox",
-      "data-part" => "positioner",
+      "data-combobox-positioner" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "style" => "display: none;",
@@ -276,8 +269,7 @@ defmodule Corex.Combobox.Connect do
   @spec content(Content.t()) :: map()
   def content(assigns) do
     %{
-      "data-scope" => "combobox",
-      "data-part" => "content",
+      "data-combobox-content" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "combobox:#{assigns.id}:content",
@@ -297,8 +289,7 @@ defmodule Corex.Combobox.Connect do
   @spec list(List.t()) :: map()
   def list(assigns) do
     %{
-      "data-scope" => "combobox",
-      "data-part" => "list",
+      "data-combobox-list" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "combobox:#{assigns.id}:list"
@@ -314,8 +305,7 @@ defmodule Corex.Combobox.Connect do
   @spec item_group(ItemGroup.t()) :: map()
   def item_group(assigns) do
     %{
-      "data-scope" => "combobox",
-      "data-part" => "item-group",
+      "data-combobox-item-group" => assigns.id,
       "data-id" => assigns.group_id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
@@ -334,8 +324,7 @@ defmodule Corex.Combobox.Connect do
   @spec item_group_label(ItemGroupLabel.t()) :: map()
   def item_group_label(assigns) do
     %{
-      "data-scope" => "combobox",
-      "data-part" => "item-group-label",
+      "data-combobox-item-group-label" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "combobox:#{assigns.id}:optgroup-label:#{assigns.html_for}"
@@ -353,8 +342,7 @@ defmodule Corex.Combobox.Connect do
   @spec item(Item.t()) :: map()
   def item(assigns) do
     base = %{
-      "data-scope" => "combobox",
-      "data-part" => "item",
+      "data-combobox-item" => assigns.id,
       "data-value" => assigns.value,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
@@ -383,8 +371,7 @@ defmodule Corex.Combobox.Connect do
     val = item_value(assigns.item)
 
     %{
-      "data-scope" => "combobox",
-      "data-part" => "item-text",
+      "data-combobox-item-text" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "combobox:#{assigns.id}:item-text:#{val}"
@@ -406,8 +393,7 @@ defmodule Corex.Combobox.Connect do
     val = item_value(assigns.item)
 
     %{
-      "data-scope" => "combobox",
-      "data-part" => "item-indicator",
+      "data-combobox-item-indicator" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "combobox:#{assigns.id}:item-indicator:#{val}"
@@ -427,8 +413,7 @@ defmodule Corex.Combobox.Connect do
   @spec empty(Empty.t()) :: map()
   def empty(assigns) do
     %{
-      "data-scope" => "combobox",
-      "data-part" => "empty",
+      "data-combobox-empty" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "combobox:#{assigns.id}:empty"

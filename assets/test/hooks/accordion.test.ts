@@ -148,10 +148,10 @@ describe("Accordion hook item disabled morph", () => {
     callHookMounted(AccordionHook, hook);
 
     const item = root.querySelector<HTMLElement>(
-      '[data-scope="accordion"][data-part="item"][data-value="lorem"]'
+      '[data-accordion-item][data-value="lorem"]'
     )!;
     const trigger = item.querySelector<HTMLElement>(
-      '[data-scope="accordion"][data-part="item-trigger"]'
+      '[data-accordion-item-trigger]'
     )!;
     expect(trigger.hasAttribute("disabled")).toBe(false);
 
@@ -466,7 +466,7 @@ describe("Accordion onFocusChange notify", () => {
     const hook = mountAccordion(root, { connected: true });
 
     const trigger = root.querySelector<HTMLElement>(
-      '[data-part="item"][data-value="duis"] [data-part="item-trigger"]'
+      '[data-accordion-item][data-value="duis"] [data-accordion-item-trigger]'
     )!;
     trigger.focus();
     trigger.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));

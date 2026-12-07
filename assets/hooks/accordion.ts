@@ -33,8 +33,8 @@ type AccordionHookState = {
   lastValue?: string[];
 };
 
-const ITEM_CONTENT_SELECTOR = '[data-scope="accordion"][data-part="item-content"]';
-const ITEM_SELECTOR = '[data-scope="accordion"][data-part="item"]';
+const ITEM_CONTENT_SELECTOR = '[data-accordion-item-content]';
+const ITEM_SELECTOR = '[data-accordion-item]';
 const resolveAccordionValue = closestPartValue(ITEM_SELECTOR);
 
 export function readAccordionLayoutProps(el: HTMLElement) {
@@ -60,6 +60,12 @@ const AccordionHook = createZagLiveHook<AccordionHookState, Accordion>({
 
     const accordion = new Accordion(el, {
       id: el.id,
+      ids: {
+        root: el.id,
+        item: (value) => `accordion:${el.id}:item:${value}`,
+        itemContent: (value) => `accordion:${el.id}:content:${value}`,
+        itemTrigger: (value) => `accordion:${el.id}:trigger:${value}`,
+      },
       ...readStringListControlledZagProps(el, "value", "defaultValue"),
       collapsible: getBoolean(el, "collapsible"),
       multiple: getBoolean(el, "multiple"),
@@ -197,6 +203,10 @@ const AccordionHook = createZagLiveHook<AccordionHookState, Accordion>({
     );
 
     return accordion;
+  },
+
+  afterInit(_hook, accordion) {
+    accordion.updateProps(readAccordionLayoutProps(accordion.el) as Props);
   },
 
   update(hook, accordion) {

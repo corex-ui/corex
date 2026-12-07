@@ -130,7 +130,7 @@ const PaginationHook = createZagLiveHook<PaginationHookState, Pagination>({
     });
 
     dom.add("corex:pagination:go-to-prev-page", () => {
-      pagination.api.goToPrevPage();
+      pagination.api.goToPreviousPage();
     });
 
     dom.add("corex:pagination:go-to-first-page", () => {
@@ -160,7 +160,7 @@ const PaginationHook = createZagLiveHook<PaginationHookState, Pagination>({
 
     server.add("pagination_go_to_prev_page", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
-      pagination.api.goToPrevPage();
+      pagination.api.goToPreviousPage();
     });
 
     server.add("pagination_go_to_first_page", (payload: unknown) => {

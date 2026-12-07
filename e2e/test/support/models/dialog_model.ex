@@ -53,7 +53,7 @@ defmodule E2eWeb.DialogModel do
     click(
       session,
       css(
-        ~s|section##{section_dom_id} [phx-hook="Dialog"] [data-scope="dialog"][data-part="trigger"]|,
+        ~s|section##{section_dom_id} [phx-hook="Dialog"] [data-dialog-trigger]|,
         visible: :any
       )
     )
@@ -67,7 +67,7 @@ defmodule E2eWeb.DialogModel do
     click(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="dialog"][data-part="trigger"]|,
+        ~s|##{host_dom_id} [data-dialog-trigger]|,
         visible: :any
       )
     )
@@ -77,7 +77,7 @@ defmodule E2eWeb.DialogModel do
     wait_for_has(
       session,
       css(
-        ~s|section##{section_dom_id} [data-scope="dialog"][data-part="content"][data-state="open"]|,
+        ~s|section##{section_dom_id} [data-dialog-content][data-state="open"]|,
         visible: :any
       ),
       opts
@@ -90,7 +90,7 @@ defmodule E2eWeb.DialogModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="dialog"][data-part="trigger"][data-state="open"]|,
+        ~s|##{host_dom_id} [data-dialog-trigger][data-state="open"]|,
         visible: :any
       ),
       opts
@@ -103,7 +103,7 @@ defmodule E2eWeb.DialogModel do
     click(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="dialog"][data-part="close-trigger"]|,
+        ~s|##{host_dom_id} [data-dialog-close-trigger]|,
         visible: :any
       )
     )
@@ -115,7 +115,7 @@ defmodule E2eWeb.DialogModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="dialog"][data-part="trigger"][data-state="closed"]|,
+        ~s|##{host_dom_id} [data-dialog-trigger][data-state="closed"]|,
         visible: :any
       ),
       opts
@@ -138,15 +138,15 @@ defmodule E2eWeb.DialogModel do
   end
 
   def dialog_events_log_has_row?(session) do
-    has?(session, css("#dialog-events-log tr[data-part='row']"))
+    has?(session, css("#dialog-events-log tr[data-data-table-row]"))
   end
 
   def dialog_events_server_log_has_row?(session) do
-    has?(session, css("#dialog-events-log-server tr[data-part='row']", visible: :any))
+    has?(session, css("#dialog-events-log-server tr[data-data-table-row]", visible: :any))
   end
 
   def dialog_events_client_log_has_row?(session) do
-    has?(session, css("#dialog-events-log-client tr[data-part='row']", visible: :any))
+    has?(session, css("#dialog-events-log-client tr[data-data-table-row]", visible: :any))
   end
 
   def events_log_text(session, log_dom_id) when is_binary(log_dom_id) do
@@ -189,7 +189,7 @@ defmodule E2eWeb.DialogModel do
     has?(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="dialog"][data-part="trigger"][data-state="open"]|,
+        ~s|##{host_dom_id} [data-dialog-trigger][data-state="open"]|,
         visible: :any
       )
     )
@@ -203,7 +203,7 @@ defmodule E2eWeb.DialogModel do
       """
       const root = document.getElementById('#{host_dom_id}');
       const content = root && root.querySelector(
-        '[data-scope="dialog"][data-part="content"][data-state="open"]'
+        '[data-dialog-content][data-state="open"]'
       );
       return !!(content && content.contains(document.activeElement));
       """,

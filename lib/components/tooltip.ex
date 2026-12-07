@@ -124,13 +124,13 @@ defmodule Corex.Tooltip do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `tooltip.css`, then set `class="tooltip"` on `<.tooltip>`.
+  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `tooltip.css`, then set `class="tooltip"` on `<.tooltip>`.
 
   ```css
-  [data-scope="tooltip"][data-part="trigger"] {}
-  [data-scope="tooltip"][data-part="positioner"] {}
-  [data-scope="tooltip"][data-part="content"] {}
-  [data-scope="tooltip"][data-part="arrow"] {}
+  [data-tooltip-trigger] {}
+  [data-tooltip-positioner] {}
+  [data-tooltip-content] {}
+  [data-tooltip-arrow] {}
   ```
 
   ```css
@@ -158,7 +158,7 @@ defmodule Corex.Tooltip do
 
   ### Variant
 
-  Visual treatment of `[data-part="content"]`.
+  Visual treatment of `[data-tooltip-content]`.
 
   | Modifier | Classes |
   | -------- | ------- |

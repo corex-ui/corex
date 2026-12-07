@@ -169,7 +169,7 @@ describe("Menu hook lifecycle", () => {
     el.setAttribute("phx-hook", "Menu");
     document.body.appendChild(el);
 
-    const trigger = el.querySelector<HTMLElement>('[data-part="trigger"]')!;
+    const trigger = el.querySelector<HTMLElement>('[data-menu-trigger]')!;
     const { hook } = mockHookContext(el, {
       connected: false,
       overrides: {

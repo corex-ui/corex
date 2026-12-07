@@ -96,8 +96,7 @@ defmodule Corex.PinInput.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "pin-input",
-      "data-part" => "root",
+      "data-pin-input-root" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
       "id" => "pin-input:#{assigns.id}",
@@ -108,8 +107,7 @@ defmodule Corex.PinInput.Connect do
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
-      "data-scope" => "pin-input",
-      "data-part" => "label",
+      "data-pin-input-label" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
       "id" => "pin-input:#{assigns.id}:label"
@@ -119,8 +117,7 @@ defmodule Corex.PinInput.Connect do
   @spec hidden_input(HiddenInput.t()) :: map()
   def hidden_input(assigns) do
     %{
-      "data-scope" => "pin-input",
-      "data-part" => "hidden-input",
+      "data-pin-input-hidden-input" => assigns.id,
       "type" => "text",
       "hidden" => "true",
       "aria-hidden" => "true",
@@ -135,8 +132,7 @@ defmodule Corex.PinInput.Connect do
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
-      "data-scope" => "pin-input",
-      "data-part" => "control",
+      "data-pin-input-control" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
       "id" => "pin-input:#{assigns.id}:control"
@@ -146,8 +142,7 @@ defmodule Corex.PinInput.Connect do
   @spec input(Input.t()) :: map()
   def input(assigns) do
     %{
-      "data-scope" => "pin-input",
-      "data-part" => "input",
+      "data-pin-input-input" => assigns.id,
       "data-index" => to_string(assigns.index),
       # Match Zag getInputId (`pin-input:<id>:<index>`) so LV morph keeps the cell.
       "id" => "pin-input:#{assigns.id}:#{assigns.index}",

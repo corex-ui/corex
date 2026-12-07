@@ -1,11 +1,15 @@
-import { connect, machine, type Props, type Api } from "@zag-js/accordion";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf } from "../lib/core";
+import { connect, machine, anatomy, type Props, type Api} from "@zag-js/accordion";
+import {Component, partSelector, type SchemaOf} from "../lib/core";
 import { stripHiddenFromProps } from "../lib/animation";
+
 
 type Schema = SchemaOf<typeof machine>;
 
+const parts = anatomy.build();
+
 export class Accordion extends Component<Props, Api, Schema> {
+
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -14,44 +18,34 @@ export class Accordion extends Component<Props, Api, Schema> {
     return this.zagConnect(connect);
   }
 
-  render(): void {
+    render(): void {
     const rootEl =
-      this.el.querySelector<HTMLElement>('[data-scope="accordion"][data-part="root"]') ?? this.el;
+      this.queryPart(parts.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
-    const scopeId = this.el.id;
-    const itemPrefix = scopeId ? `accordion:${scopeId}:item:` : "";
-    const itemEls = rootEl.querySelectorAll<HTMLElement>(
-      '[data-scope="accordion"][data-part="item"]'
-    );
+    const itemEls = rootEl.querySelectorAll<HTMLElement>(partSelector(parts.item));
 
     const animation = this.el.dataset.animation ?? "instant";
 
     for (const itemEl of itemEls) {
-      if (itemPrefix && !itemEl.id.startsWith(itemPrefix)) continue;
+      if (itemEl.closest(partSelector(parts.root)) !== rootEl) continue;
       const value = itemEl.dataset.value;
       if (!value) continue;
 
-      const disabled = itemEl.dataset.disabled === "";
+      const disabled = itemEl.hasAttribute("data-disabled");
 
       this.spreadProps(itemEl, this.api.getItemProps({ value, disabled }));
 
-      const triggerEl = itemEl.querySelector<HTMLElement>(
-        '[data-scope="accordion"][data-part="item-trigger"]'
-      );
+      const triggerEl = this.queryPart(parts.itemTrigger, { root: itemEl });
       if (triggerEl) {
         this.spreadProps(triggerEl, this.api.getItemTriggerProps({ value, disabled }));
       }
 
-      const indicatorEl = itemEl.querySelector<HTMLElement>(
-        '[data-scope="accordion"][data-part="item-indicator"]'
-      );
+      const indicatorEl = this.queryPart(parts.itemIndicator, { root: itemEl });
       if (indicatorEl) {
         this.spreadProps(indicatorEl, this.api.getItemIndicatorProps({ value, disabled }));
       }
 
-      const contentEl = itemEl.querySelector<HTMLElement>(
-        '[data-scope="accordion"][data-part="item-content"]'
-      );
+      const contentEl = this.queryPart(parts.itemContent, { root: itemEl });
       if (contentEl) {
         if (animation === "instant") {
           this.spreadProps(contentEl, this.api.getItemContentProps({ value, disabled }));

@@ -64,8 +64,7 @@ defmodule Corex.RadioGroup.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     base = %{
-      "data-scope" => "radio-group",
-      "data-part" => "root",
+      "data-radio-group-root" => assigns.id,
       "role" => "radiogroup",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
@@ -90,8 +89,7 @@ defmodule Corex.RadioGroup.Connect do
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
-      "data-scope" => "radio-group",
-      "data-part" => "label",
+      "data-radio-group-label" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "radio-group:#{assigns.id}:label"
@@ -107,8 +105,7 @@ defmodule Corex.RadioGroup.Connect do
   @spec indicator(Indicator.t()) :: map()
   def indicator(assigns) do
     %{
-      "data-scope" => "radio-group",
-      "data-part" => "indicator",
+      "data-radio-group-indicator" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "radio-group:#{assigns.id}:indicator",
@@ -127,8 +124,7 @@ defmodule Corex.RadioGroup.Connect do
   @spec item(Item.t()) :: map()
   def item(assigns) do
     %{
-      "data-scope" => "radio-group",
-      "data-part" => "item",
+      "data-radio-group-item" => assigns.id,
       "data-value" => assigns.value,
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid),
@@ -148,8 +144,7 @@ defmodule Corex.RadioGroup.Connect do
   @spec item_text(ItemText.t()) :: map()
   def item_text(assigns) do
     %{
-      "data-scope" => "radio-group",
-      "data-part" => "item-text",
+      "data-radio-group-item-text" => assigns.id,
       "data-value" => assigns.value,
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid),
@@ -168,8 +163,7 @@ defmodule Corex.RadioGroup.Connect do
   @spec item_control(ItemControl.t()) :: map()
   def item_control(assigns) do
     %{
-      "data-scope" => "radio-group",
-      "data-part" => "item-control",
+      "data-radio-group-item-control" => assigns.id,
       "aria-hidden" => "true",
       "data-value" => assigns.value,
       "data-state" => if(assigns.checked, do: "checked", else: "unchecked"),
@@ -197,8 +191,7 @@ defmodule Corex.RadioGroup.Connect do
       "aria-hidden" => "true",
       "autocomplete" => "off",
       "tabindex" => "-1",
-      "data-scope" => "radio-group",
-      "data-part" => "value-input",
+      "data-radio-group-value-input" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => orientation,
       "id" => "radio-group:#{assigns.id}:value-input"
@@ -214,8 +207,7 @@ defmodule Corex.RadioGroup.Connect do
   @spec item_hidden_input(ItemHiddenInput.t()) :: map()
   def item_hidden_input(assigns) do
     %{
-      "data-scope" => "radio-group",
-      "data-part" => "item-hidden-input",
+      "data-radio-group-item-hidden-input" => assigns.id,
       "type" => "radio",
       "form" => assigns.form,
       "value" => assigns.value,

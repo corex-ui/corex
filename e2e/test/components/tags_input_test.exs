@@ -198,7 +198,7 @@ defmodule E2eWeb.TagsInputTest do
       session
       |> TagsInput.click_delete_for_item_text_in_section(section, "donec")
       |> TagsInput.wait_for_has(
-        css("#tags-input-events-log-server tr[data-part='row']", count: 1),
+        css("#tags-input-events-log-server tr[data-data-table-row]", count: 1),
         timeout: 10_000
       )
 
@@ -218,7 +218,7 @@ defmodule E2eWeb.TagsInputTest do
       session
       |> TagsInput.click_delete_for_item_text_in_section(section, "donec")
       |> TagsInput.wait_for_has(
-        css("#tags-input-events-log-client tr[data-part='row']", count: 1),
+        css("#tags-input-events-log-client tr[data-data-table-row]", count: 1),
         timeout: 10_000
       )
 

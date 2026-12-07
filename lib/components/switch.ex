@@ -134,15 +134,15 @@ defmodule Corex.Switch do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `switch.css`, then set `class="switch"` on `<.switch>`.
+  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `switch.css`, then set `class="switch"` on `<.switch>`.
 
   ```css
-  [data-scope="switch"][data-part="root"] {}
-  [data-scope="switch"][data-part="control"] {}
-  [data-scope="switch"][data-part="thumb"] {}
-  [data-scope="switch"][data-part="label"] {}
-  [data-scope="switch"][data-part="input"] {}
-  [data-scope="switch"][data-part="error"] {}
+  [data-switch-root] {}
+  [data-switch-control] {}
+  [data-switch-thumb] {}
+  [data-switch-label] {}
+  [data-switch-input] {}
+  [data-switch-error] {}
   ```
 
   ```css

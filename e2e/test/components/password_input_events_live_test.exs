@@ -12,6 +12,6 @@ defmodule E2eWeb.PasswordInputEventsLiveTest do
         "visible" => true
       })
 
-    assert html =~ ~S(data-part="row")
+    assert html =~ ~S(data-data-table-row)
   end
 end

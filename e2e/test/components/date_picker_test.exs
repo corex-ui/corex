@@ -96,11 +96,11 @@ defmodule E2eWeb.DatePickerTest do
         |> DatePicker.prepare_live_form()
         |> DatePicker.wait_root_date_picker_ready("date-picker-e-so")
 
-      refute has?(session, css("#date-picker-events-log-so tr[data-part='row']"))
+      refute has?(session, css("#date-picker-events-log-so tr[data-data-table-row]"))
 
       session
       |> DatePicker.open_date_picker_by_host_id("date-picker-e-so")
-      |> DatePicker.wait_for_has(css("#date-picker-events-log-so tr[data-part='row']", count: 1),
+      |> DatePicker.wait_for_has(css("#date-picker-events-log-so tr[data-data-table-row]", count: 1),
         timeout: 10_000
       )
     end
@@ -116,7 +116,7 @@ defmodule E2eWeb.DatePickerTest do
 
       session
       |> DatePicker.open_date_picker_by_host_id("date-picker-e-co")
-      |> DatePicker.wait_for_has(css("#date-picker-events-log-co tr[data-part='row']", count: 1),
+      |> DatePicker.wait_for_has(css("#date-picker-events-log-co tr[data-data-table-row]", count: 1),
         timeout: 10_000
       )
     end

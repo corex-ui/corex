@@ -1,3 +1,4 @@
+import { corexPart, partSelector } from "../lib/core";
 import { PinInput } from "../components/pin-input";
 import type { Props, ValueChangeDetails } from "@zag-js/pin-input";
 import { getString, getBoolean, getNumber, getDir, canPushEvent } from "../lib/util";
@@ -89,9 +90,7 @@ export function syncPinInputFormForPhoenix(
     return;
   }
 
-  const hiddenInput = el.querySelector<HTMLInputElement>(
-    '[data-scope="pin-input"][data-part="hidden-input"]'
-  );
+  const hiddenInput = el.querySelector<HTMLInputElement>(partSelector(corexPart("pin-input", "hidden-input")));
   if (!hiddenInput) return;
   if (opts.notifyLiveView === false) {
     setScalarValue(hiddenInput, values.join(""), {
@@ -134,8 +133,6 @@ function buildMachineProps(
     readOnly: getBoolean(el, "readonly"),
     mask: getBoolean(el, "mask"),
     otp: getBoolean(el, "otp"),
-    blurOnComplete: getBoolean(el, "blurOnComplete"),
-    selectOnFocus: getBoolean(el, "selectOnFocus"),
     name: zagNameForForm(el),
     form: getString(el, "submitName") ? undefined : getString(el, "form"),
     dir: getDir(el),
@@ -331,8 +328,6 @@ const PinInputHook = createZagLiveHook<PinInputHookState, PinInput>({
       readOnly: getBoolean(el, "readonly"),
       mask: getBoolean(el, "mask"),
       otp: getBoolean(el, "otp"),
-      blurOnComplete: getBoolean(el, "blurOnComplete"),
-      selectOnFocus: getBoolean(el, "selectOnFocus"),
       name: zagNameForForm(el),
       form: getString(el, "submitName") ? undefined : getString(el, "form"),
       dir: getDir(el),

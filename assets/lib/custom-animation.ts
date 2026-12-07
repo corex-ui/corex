@@ -51,29 +51,29 @@ export function applyOpenHeight(el: HTMLElement): void {
 
 export function findAccordionContent(rootEl: HTMLElement, value: string): HTMLElement | null {
   return rootEl.querySelector<HTMLElement>(
-    `[data-scope="accordion"][data-part="item"][data-value="${CSS.escape(value)}"] [data-part="item-content"]`
+    `[data-accordion-item][data-value="${CSS.escape(value)}"] [data-accordion-item-content]`
   );
 }
 
 export function findTreeBranch(rootEl: HTMLElement, value: string): HTMLElement | null {
   return rootEl.querySelector<HTMLElement>(
-    `[data-scope="tree-view"][data-part="branch-content"][data-value="${CSS.escape(value)}"]`
+    `[data-tree-view-node-group-content][data-value="${CSS.escape(value)}"]`
   );
 }
 
 export function findDialogBackdrop(rootEl: HTMLElement): HTMLElement | null {
-  return rootEl.querySelector<HTMLElement>('[data-scope="dialog"][data-part="backdrop"]');
+  return rootEl.querySelector<HTMLElement>('[data-dialog-backdrop]');
 }
 
 export function findDialogContent(rootEl: HTMLElement): HTMLElement | null {
-  return rootEl.querySelector<HTMLElement>('[data-scope="dialog"][data-part="content"]');
+  return rootEl.querySelector<HTMLElement>('[data-dialog-content]');
 }
 
 export function applyClosedScale(
   el: HTMLElement,
   opts: { scaleStart?: number; opacityStart?: number } = {}
 ): void {
-  const isBackdrop = el.dataset.part === "backdrop";
+  const isBackdrop = el.hasAttribute("data-dialog-backdrop");
   const opacityStart = opts.opacityStart ?? DEFAULT_OPACITY_START;
   const scaleStart = opts.scaleStart ?? DEFAULT_SCALE_START;
   el.style.opacity = String(opacityStart);
@@ -144,7 +144,7 @@ export function animateHeightClose(el: HTMLElement, opts: AnimateHeightOptions):
 }
 
 export function animateScaleOpen(el: HTMLElement, opts: AnimateScaleOptions): Promise<void> {
-  const isBackdrop = el.dataset.part === "backdrop";
+  const isBackdrop = el.hasAttribute("data-dialog-backdrop");
   if (reducedMotion()) {
     applyOpenScale(el);
     return Promise.resolve();
@@ -171,7 +171,7 @@ export function animateScaleOpen(el: HTMLElement, opts: AnimateScaleOptions): Pr
 }
 
 export function animateScaleClose(el: HTMLElement, opts: AnimateScaleOptions): Promise<void> {
-  const isBackdrop = el.dataset.part === "backdrop";
+  const isBackdrop = el.hasAttribute("data-dialog-backdrop");
   if (reducedMotion()) {
     applyClosedScale(el, { scaleStart: opts.scaleStart, opacityStart: opts.opacityStart });
     return Promise.resolve();

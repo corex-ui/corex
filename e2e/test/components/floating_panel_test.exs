@@ -29,7 +29,7 @@ defmodule E2eWeb.FloatingPanelTest do
 
       assert_has(
         session,
-        css(~s|##{host} [data-scope="floating-panel"][data-part="content"][data-state="open"]|,
+        css(~s|##{host} [data-floating-panel-content][data-state="open"]|,
           visible: :any
         )
       )
@@ -104,7 +104,7 @@ defmodule E2eWeb.FloatingPanelTest do
       session
       |> FloatingPanel.click_trigger_in_host("fp-events-server")
       |> FloatingPanel.wait_for_has(
-        css("#floating-panel-events-log-server tr[data-part='row']"),
+        css("#floating-panel-events-log-server tr[data-data-table-row]"),
         timeout: 10_000
       )
 
@@ -123,7 +123,7 @@ defmodule E2eWeb.FloatingPanelTest do
       session
       |> FloatingPanel.click_trigger_in_host("fp-events-client")
       |> FloatingPanel.wait_for_has(
-        css("#floating-panel-events-log-client tr[data-part='row']"),
+        css("#floating-panel-events-log-client tr[data-data-table-row]"),
         timeout: 10_000
       )
 

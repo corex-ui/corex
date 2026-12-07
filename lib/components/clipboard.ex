@@ -98,15 +98,15 @@ defmodule Corex.Clipboard do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `clipboard.css`, then set `class="clipboard"` on `<.clipboard>`.
+  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `clipboard.css`, then set `class="clipboard"` on `<.clipboard>`.
 
   ```css
-  [data-scope="clipboard"][data-part="root"] {}
-  [data-scope="clipboard"][data-part="trigger"] {}
-  [data-scope="clipboard"][data-part="control"] {}
-  [data-scope="clipboard"][data-part="input"] {}
-  [data-scope="clipboard"][data-part="copy"] {}
-  [data-scope="clipboard"][data-part="copied"] {}
+  [data-clipboard-root] {}
+  [data-clipboard-trigger] {}
+  [data-clipboard-control] {}
+  [data-clipboard-input] {}
+  [data-clipboard-copy] {}
+  [data-clipboard-copied] {}
   ```
 
   ```css

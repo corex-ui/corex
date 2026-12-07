@@ -1,10 +1,14 @@
-import { connect, machine, type Props, type Api } from "@zag-js/password-input";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf } from "../lib/core";
+import { connect, machine, anatomy, type Props, type Api} from "@zag-js/password-input";
+import {Component, type SchemaOf} from "../lib/core";
+
 
 type Schema = SchemaOf<typeof machine>;
 
+const parts = anatomy.build();
+
 export class PasswordInput extends Component<Props, Api, Schema> {
+
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -13,35 +17,25 @@ export class PasswordInput extends Component<Props, Api, Schema> {
     return this.zagConnect(connect);
   }
 
-  render(): void {
+    render(): void {
     const rootEl =
-      this.el.querySelector<HTMLElement>('[data-scope="password-input"][data-part="root"]') ??
+      this.queryPart(parts.root) ??
       this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
 
-    const labelEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="password-input"][data-part="label"]'
-    );
+    const labelEl = this.queryPart(parts.label);
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
 
-    const controlEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="password-input"][data-part="control"]'
-    );
+    const controlEl = this.queryPart(parts.control);
     if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
 
-    const inputEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="password-input"][data-part="input"]'
-    );
+    const inputEl = this.queryPart(parts.input);
     if (inputEl) this.spreadProps(inputEl, this.api.getInputProps());
 
-    const triggerEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="password-input"][data-part="visibility-trigger"]'
-    );
+    const triggerEl = this.queryPart(parts.visibilityTrigger);
     if (triggerEl) this.spreadProps(triggerEl, this.api.getVisibilityTriggerProps());
 
-    const indicatorEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="password-input"][data-part="indicator"]'
-    );
+    const indicatorEl = this.queryPart(parts.indicator);
     if (indicatorEl) this.spreadProps(indicatorEl, this.api.getIndicatorProps());
   }
 }

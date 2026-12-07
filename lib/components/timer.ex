@@ -820,10 +820,10 @@ defmodule Corex.Timer do
           </div>
         </div>
         <div {Connect.control(%Control{id: @id, dir: "ltr", orientation: "horizontal"})}>
-          <div data-scope="timer" data-part="action-trigger" aria-hidden="true"></div>
-          <div data-scope="timer" data-part="action-trigger" aria-hidden="true"></div>
-          <div data-scope="timer" data-part="action-trigger" aria-hidden="true"></div>
-          <div data-scope="timer" data-part="action-trigger" aria-hidden="true"></div>
+          <div data-timer-action-trigger aria-hidden="true"></div>
+          <div data-timer-action-trigger aria-hidden="true"></div>
+          <div data-timer-action-trigger aria-hidden="true"></div>
+          <div data-timer-action-trigger aria-hidden="true"></div>
         </div>
       </div>
     </div>

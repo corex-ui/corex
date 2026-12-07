@@ -1,3 +1,4 @@
+import { corexPart, partSelector } from "../lib/core";
 import { Slider } from "../components/slider";
 import type { Props, ValueChangeDetails } from "@zag-js/slider";
 import { getString, getBoolean, getDir, getNumber, canPushEvent } from "../lib/util";
@@ -34,7 +35,7 @@ function formSubmitName(el: HTMLElement): string | undefined {
 
 function hiddenInputs(el: HTMLElement): HTMLInputElement[] {
   return Array.from(
-    el.querySelectorAll<HTMLElement>('[data-scope="slider"][data-part="hidden-input"]')
+    el.querySelectorAll<HTMLElement>(partSelector(corexPart("slider", "hidden-input")))
   ).filter((node): node is HTMLInputElement => node instanceof HTMLInputElement);
 }
 

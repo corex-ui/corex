@@ -50,13 +50,13 @@ defmodule Corex.ComponentRenderPathsTest do
 
       assert html =~ "Tab A"
       assert html =~ "Panel A"
-      assert html =~ ~S(data-part="item-indicator")
+      assert html =~ ~S(data-tabs-item-indicator)
     end
 
     test "tabs_skeleton renders loading parts" do
       html = render_component(&Tabs.tabs_skeleton/1, count: 2)
       assert html =~ ~S(data-loading)
-      assert html =~ ~S(data-part="item-trigger")
+      assert html =~ ~S(data-tabs-item-trigger)
     end
 
     test "tabs with controlled and multiple" do
@@ -159,7 +159,7 @@ defmodule Corex.ComponentRenderPathsTest do
       assert trigger["hidden"] == ""
 
       label = TimerConnect.item_label(%ItemLabel{id: id, type: "hours"})
-      assert label["data-part"] == "item-label"
+      assert label["data-timer-item-label"]
 
       assert %Phoenix.LiveView.JS{} = TimerConnect.ignore_item(%Item{id: id, type: "seconds"})
 
@@ -253,7 +253,7 @@ defmodule Corex.ComponentRenderPathsTest do
 
       assert html =~ ~S(alt="Slide A")
       assert html =~ "/b.jpg"
-      assert html =~ ~S(data-part="indicator")
+      assert html =~ ~S(data-carousel-indicator)
     end
 
     test "renders item slot entries" do
@@ -326,7 +326,7 @@ defmodule Corex.ComponentRenderPathsTest do
         )
 
       assert html =~ "One"
-      assert html =~ ~S(data-part="indicator-group")
+      assert html =~ ~S(data-carousel-indicator-group)
     end
   end
 
@@ -356,7 +356,7 @@ defmodule Corex.ComponentRenderPathsTest do
         )
 
       assert html =~ "Angle"
-      assert html =~ ~S(data-part="thumb")
+      assert html =~ ~S(data-angle-slider-thumb)
     end
 
     test "compound mode with markers, value text, and hidden input" do
@@ -386,7 +386,7 @@ defmodule Corex.ComponentRenderPathsTest do
           %{}
         )
 
-      assert html =~ ~S(data-part="marker")
+      assert html =~ ~S(data-angle-slider-marker)
       assert html =~ "45"
       assert html =~ ~S(type="hidden")
     end
@@ -394,7 +394,7 @@ defmodule Corex.ComponentRenderPathsTest do
     test "angle_slider_skeleton renders loading markup" do
       html = render_component(&AngleSlider.angle_slider_skeleton/1, [])
       assert html =~ ~S(data-loading)
-      assert html =~ ~S(data-part="marker-group")
+      assert html =~ ~S(data-angle-slider-marker-group)
     end
   end
 
@@ -425,7 +425,7 @@ defmodule Corex.ComponentRenderPathsTest do
       assert html =~ "Custom"
       assert html =~ "120"
       assert html =~ "Too low"
-      assert html =~ ~S(data-part="marker-group")
+      assert html =~ ~S(data-angle-slider-marker-group)
     end
   end
 
@@ -460,9 +460,9 @@ defmodule Corex.ComponentRenderPathsTest do
         )
 
       assert html =~ "Volume"
-      assert html =~ ~S(data-part="thumb")
-      assert html =~ ~S(data-part="track")
-      assert html =~ ~S(data-part="range")
+      assert html =~ ~S(data-slider-thumb)
+      assert html =~ ~S(data-slider-track)
+      assert html =~ ~S(data-slider-range)
       assert html =~ ~S(data-index="0")
     end
 
@@ -498,7 +498,7 @@ defmodule Corex.ComponentRenderPathsTest do
           %{}
         )
 
-      assert html =~ ~S(data-part="marker")
+      assert html =~ ~S(data-slider-marker)
       assert html =~ "20 – 80"
       assert html =~ ~S(type="hidden")
       assert html =~ ~S(data-index="1")
@@ -507,7 +507,7 @@ defmodule Corex.ComponentRenderPathsTest do
     test "slider_skeleton renders loading markup" do
       html = render_component(&Slider.slider_skeleton/1, [])
       assert html =~ ~S(data-loading)
-      assert html =~ ~S(data-part="marker-group")
+      assert html =~ ~S(data-slider-marker-group)
     end
   end
 
@@ -538,7 +538,7 @@ defmodule Corex.ComponentRenderPathsTest do
       assert html =~ "Custom"
       assert html =~ "40"
       assert html =~ "Too low"
-      assert html =~ ~S(data-part="marker-group")
+      assert html =~ ~S(data-slider-marker-group)
     end
   end
 
@@ -587,9 +587,9 @@ defmodule Corex.ComponentRenderPathsTest do
         )
 
       assert html =~ ":"
-      assert html =~ ~S(data-part="item-label")
+      assert html =~ ~S(data-timer-item-label)
       assert html =~ ~S(data-type="hours")
-      assert html =~ ~S(data-part="separator")
+      assert html =~ ~S(data-timer-separator)
     end
   end
 
@@ -597,7 +597,7 @@ defmodule Corex.ComponentRenderPathsTest do
     test "renders full file upload helper" do
       html = render_component(&CorexTest.ComponentHelpers.render_file_upload_full/1, [])
       assert html =~ "Attachment"
-      assert html =~ ~S(data-scope="file-upload")
+      assert html =~ ~S(data-file-upload-)
     end
 
     test "renders file upload with form field" do
@@ -632,20 +632,20 @@ defmodule Corex.ComponentRenderPathsTest do
 
       assert html =~ "Code"
       assert html =~ "Invalid"
-      assert html =~ ~S(data-part="control")
+      assert html =~ ~S(data-pin-input-control)
       assert html =~ ~S(autocomplete="one-time-code")
     end
 
     test "pin connect helpers" do
       id = "pin-connect"
 
-      assert PinConnect.root(%Root{id: id})["data-part"] == "root"
+      assert PinConnect.root(%Root{id: id})["data-pin-input-root"]
       assert PinConnect.label(%Label{id: id})["id"] =~ "label"
 
       assert PinConnect.hidden_input(%HiddenInput{id: id, name: "pin", value: "1"})["value"] ==
                "1"
 
-      assert PinConnect.control(%Control{id: id})["data-part"] == "control"
+      assert PinConnect.control(%Control{id: id})["data-pin-input-control"]
       assert PinConnect.input(%Input{id: id, index: 0, aria_label: "Digit 1"})["id"] =~ "input"
 
       assert %Phoenix.LiveView.JS{} = PinConnect.ignore_root(%Root{id: id})

@@ -1,11 +1,15 @@
-import { connect, machine, type Props, type Api } from "@zag-js/carousel";
-import type { ItemProps, IndicatorProps } from "@zag-js/carousel";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf } from "../lib/core";
+import { connect, machine, type Props, anatomy, type Api} from "@zag-js/carousel";
+import type { ItemProps, IndicatorProps } from "@zag-js/carousel";
+import {Component, type SchemaOf} from "../lib/core";
+
 
 type Schema = SchemaOf<typeof machine>;
 
+const parts = anatomy.build();
+
 export class Carousel extends Component<Props, Api, Schema> {
+
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -14,7 +18,7 @@ export class Carousel extends Component<Props, Api, Schema> {
     return this.zagConnect(connect);
   }
 
-  updateProps(props: Partial<Props>): boolean {
+    updateProps(props: Partial<Props>): boolean {
     const applied = super.updateProps(props);
     this.machine.service.send({ type: "SNAP.REFRESH" });
     return applied;
@@ -22,23 +26,19 @@ export class Carousel extends Component<Props, Api, Schema> {
 
   render(): void {
     const rootEl =
-      this.el.querySelector<HTMLElement>('[data-scope="carousel"][data-part="root"]') ?? this.el;
+      this.queryPart(parts.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
 
-    const controlEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="carousel"][data-part="control"]'
-    );
+    const controlEl = this.queryPart(parts.control);
     if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
 
-    const itemGroupEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="carousel"][data-part="item-group"]'
-    );
+    const itemGroupEl = this.queryPart(parts.itemGroup);
     if (itemGroupEl) this.spreadProps(itemGroupEl, this.api.getItemGroupProps());
 
     const slideCount = Number(this.el.dataset.slideCount) || 0;
     for (let i = 0; i < slideCount; i++) {
       const itemEl = this.el.querySelector<HTMLElement>(
-        `[data-scope="carousel"][data-part="item"][data-index="${i}"]`
+        `[data-carousel-item][data-index="${i}"]`
       );
       if (itemEl) {
         this.spreadProps(itemEl, this.api.getItemProps({ index: i } as ItemProps));
@@ -46,38 +46,28 @@ export class Carousel extends Component<Props, Api, Schema> {
       }
     }
 
-    const prevTriggerEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="carousel"][data-part="prev-trigger"]'
-    );
-    if (prevTriggerEl) this.spreadProps(prevTriggerEl, this.api.getPrevTriggerProps());
+    const prevTriggerEl = this.queryPart(parts.previousTrigger);
+    if (prevTriggerEl) this.spreadProps(prevTriggerEl, this.api.getPreviousTriggerProps());
 
-    const nextTriggerEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="carousel"][data-part="next-trigger"]'
-    );
+    const nextTriggerEl = this.queryPart(parts.nextTrigger);
     if (nextTriggerEl) this.spreadProps(nextTriggerEl, this.api.getNextTriggerProps());
 
-    const autoplayTriggerEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="carousel"][data-part="autoplay-trigger"]'
-    );
+    const autoplayTriggerEl = this.queryPart(parts.autoplayTrigger);
     if (autoplayTriggerEl) this.spreadProps(autoplayTriggerEl, this.api.getAutoplayTriggerProps());
 
-    const indicatorGroupEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="carousel"][data-part="indicator-group"]'
-    );
+    const indicatorGroupEl = this.queryPart(parts.indicatorGroup);
     if (indicatorGroupEl) this.spreadProps(indicatorGroupEl, this.api.getIndicatorGroupProps());
 
     const indicatorCount = this.api.pageSnapPoints.length;
     for (let i = 0; i < indicatorCount; i++) {
       const indicatorEl = this.el.querySelector<HTMLElement>(
-        `[data-scope="carousel"][data-part="indicator"][data-index="${i}"]`
+        `[data-carousel-indicator][data-index="${i}"]`
       );
       if (indicatorEl)
         this.spreadProps(indicatorEl, this.api.getIndicatorProps({ index: i } as IndicatorProps));
     }
 
-    const progressTextEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="carousel"][data-part="progress-text"]'
-    );
+    const progressTextEl = this.queryPart(parts.progressText);
     if (progressTextEl) this.spreadProps(progressTextEl, this.api.getProgressTextProps());
   }
 

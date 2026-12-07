@@ -40,7 +40,7 @@ describe("reapplySelectInteractiveState", () => {
   it("clears stale disabled on trigger when hook is enabled", () => {
     const root = el({});
     root.setAttribute("data-loading", "");
-    root.innerHTML = `<button data-scope="select" data-part="trigger" disabled></button>`;
+    root.innerHTML = `<button data-select-trigger disabled></button>`;
 
     reapplySelectInteractiveState(root);
 
@@ -52,7 +52,7 @@ describe("reapplySelectInteractiveState", () => {
 
   it("keeps disabled trigger when hook is disabled", () => {
     const root = el({ disabled: true });
-    root.innerHTML = `<button data-scope="select" data-part="trigger" data-disabled disabled></button>`;
+    root.innerHTML = `<button data-select-trigger data-disabled disabled></button>`;
 
     reapplySelectInteractiveState(root);
 
@@ -79,8 +79,8 @@ describe("syncSelectHiddenInputForPhoenix", () => {
   it("syncs multiple form values to hidden select options when name[] is present", () => {
     const root = el({ multiple: true, hiddenSelectName: "post[tags][]" });
     root.innerHTML = `
-      <input data-scope="select" data-part="value-input" type="text" hidden name="post[tags]" />
-      <select data-scope="select" data-part="hidden-select" multiple>
+      <input data-select-value-input type="text" hidden name="post[tags]" />
+      <select data-select-hidden-select multiple>
         <option value=""></option>
         <option value="option1">Option 1</option>
         <option value="option2">Option 2</option>
@@ -90,7 +90,7 @@ describe("syncSelectHiddenInputForPhoenix", () => {
     syncSelectHiddenInputForPhoenix(root, ["option1", "option2"]);
 
     const hiddenSelect = root.querySelector<HTMLSelectElement>(
-      '[data-scope="select"][data-part="hidden-select"]'
+      '[data-select-hidden-select]'
     )!;
     expect(hiddenSelect.name).toBe("post[tags][]");
     const selected = Array.from(hiddenSelect.selectedOptions).map((option) => option.value);
@@ -99,12 +99,12 @@ describe("syncSelectHiddenInputForPhoenix", () => {
 
   it("syncs single select values to value-input synchronously", () => {
     const root = el({ multiple: false });
-    root.innerHTML = `<input data-scope="select" data-part="value-input" type="text" hidden name="post[status]" />`;
+    root.innerHTML = `<input data-select-value-input type="text" hidden name="post[status]" />`;
 
     syncSelectHiddenInputForPhoenix(root, ["draft"]);
 
     const valueInput = root.querySelector<HTMLInputElement>(
-      '[data-scope="select"][data-part="value-input"]'
+      '[data-select-value-input]'
     )!;
     expect(valueInput.value).toBe("draft");
   });
@@ -132,9 +132,9 @@ describe("controlledValueMatchesServer", () => {
 describe("syncControlledValueInputFromServer", () => {
   it("updates value-input without dispatching change", () => {
     const root = el({ controlled: true, value: "fra" });
-    root.innerHTML = `<input data-scope="select" data-part="value-input" type="text" hidden name="post[country]" value="" />`;
+    root.innerHTML = `<input data-select-value-input type="text" hidden name="post[country]" value="" />`;
     const valueInput = root.querySelector<HTMLInputElement>(
-      '[data-scope="select"][data-part="value-input"]'
+      '[data-select-value-input]'
     )!;
     const changeHandler = vi.fn();
     valueInput.addEventListener("change", changeHandler);
@@ -147,12 +147,12 @@ describe("syncControlledValueInputFromServer", () => {
 
   it("no-ops when value already matches server", () => {
     const root = el({ controlled: true, value: "fra" });
-    root.innerHTML = `<input data-scope="select" data-part="value-input" type="text" hidden name="post[country]" value="fra" />`;
+    root.innerHTML = `<input data-select-value-input type="text" hidden name="post[country]" value="fra" />`;
 
     syncControlledValueInputFromServer(root, ["fra"]);
 
     const valueInput = root.querySelector<HTMLInputElement>(
-      '[data-scope="select"][data-part="value-input"]'
+      '[data-select-value-input]'
     )!;
     expect(valueInput.value).toBe("fra");
   });
@@ -227,7 +227,7 @@ describe("Select hook morph sync", () => {
     callHookMounted(SelectHook, hook);
 
     const valueText = root.querySelector<HTMLElement>(
-      '[data-scope="select"][data-part="trigger"] [data-part="item-text"]'
+      '[data-select-trigger] [data-select-item-text]'
     )!;
     expect(hook.select!.api.value).toEqual(["fra"]);
     expect(valueText.textContent).toBe("France");

@@ -71,7 +71,7 @@ Register keys matching `phx-hook` on the component — **PascalCase** (`Accordio
 ## Anatomy
 
 ```html
-<div data-scope="accordion" data-part="root">…</div>
+<div data-accordion-root>…</div>
 ```
 
 Target these only in Corex component CSS — never in template CSS.

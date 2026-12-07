@@ -112,18 +112,24 @@ function buildTimerCallbacks(
   };
 }
 
+function timerParts(root: HTMLElement): HTMLElement[] {
+  return Array.from(root.querySelectorAll<HTMLElement>("*")).filter((node) =>
+    Array.from(node.attributes).some((attr) => attr.name.startsWith("data-timer-"))
+  );
+}
+
 function syncTimerDir(el: HTMLElement): void {
   // Zag timer has no dir prop — HTML dir drives RTL flex/layout.
   const dir = getDir(el);
   if (dir) {
     el.setAttribute("dir", dir);
-    el.querySelectorAll<HTMLElement>("[data-scope='timer']").forEach((node) => {
+    timerParts(el).forEach((node) => {
       node.setAttribute("dir", dir);
     });
   } else {
     el.removeAttribute("dir");
-    el.querySelectorAll<HTMLElement>("[data-scope='timer'][dir]").forEach((node) => {
-      node.removeAttribute("dir");
+    timerParts(el).forEach((node) => {
+      if (node.hasAttribute("dir")) node.removeAttribute("dir");
     });
   }
 }

@@ -22,8 +22,8 @@ describe("syncTagsArrayInputsForPhoenix", () => {
   it("creates hidden inputs with submit name[] per tag when field is touched", () => {
     const root = el({ submitName: "post[tags][]" });
     root.innerHTML = `
-      <div data-scope="tags-input" data-part="root">
-        <div data-scope="tags-input" data-part="array-inputs"></div>
+      <div data-tags-input-root>
+        <div data-tags-input-array-inputs></div>
       </div>
     `;
 
@@ -32,7 +32,7 @@ describe("syncTagsArrayInputsForPhoenix", () => {
     });
 
     const inputs = root.querySelectorAll<HTMLInputElement>(
-      '[data-scope="tags-input"][data-part="array-input"]'
+      '[data-tags-input-array-input]'
     );
     expect(inputs).toHaveLength(2);
     expect(inputs[0]!.name).toBe("post[tags][]");
@@ -43,15 +43,15 @@ describe("syncTagsArrayInputsForPhoenix", () => {
   it("omits submit names on tag values when untouched", () => {
     const root = el({ submitName: "post[tags][]" });
     root.innerHTML = `
-      <div data-scope="tags-input" data-part="root">
-        <div data-scope="tags-input" data-part="array-inputs"></div>
+      <div data-tags-input-root>
+        <div data-tags-input-array-inputs></div>
       </div>
     `;
 
     syncTagsArrayInputsForPhoenix(root, ["alpha", "beta"]);
 
     const inputs = root.querySelectorAll<HTMLInputElement>(
-      '[data-scope="tags-input"][data-part="array-input"]'
+      '[data-tags-input-array-input]'
     );
     expect(inputs).toHaveLength(2);
     expect(inputs[0]!.name).toBe("");
@@ -62,15 +62,15 @@ describe("syncTagsArrayInputsForPhoenix", () => {
   it("renders unnamed empty placeholder when untouched", () => {
     const root = el({ submitName: "post[tags][]" });
     root.innerHTML = `
-      <div data-scope="tags-input" data-part="root">
-        <div data-scope="tags-input" data-part="array-inputs"></div>
+      <div data-tags-input-root>
+        <div data-tags-input-array-inputs></div>
       </div>
     `;
 
     syncTagsArrayInputsForPhoenix(root, []);
 
     const input = root.querySelector<HTMLInputElement>(
-      '[data-scope="tags-input"][data-part="array-input"][data-empty]'
+      '[data-tags-input-array-input][data-empty]'
     )!;
     expect(input.name).toBe("");
     expect(input.value).toBe("");
@@ -79,15 +79,15 @@ describe("syncTagsArrayInputsForPhoenix", () => {
   it("renders named empty placeholder when the field is used", () => {
     const root = el({ submitName: "post[tags][]", fieldUsed: true });
     root.innerHTML = `
-      <div data-scope="tags-input" data-part="root">
-        <div data-scope="tags-input" data-part="array-inputs"></div>
+      <div data-tags-input-root>
+        <div data-tags-input-array-inputs></div>
       </div>
     `;
 
     syncTagsArrayInputsForPhoenix(root, [], undefined, { fieldTouched: true });
 
     const input = root.querySelector<HTMLInputElement>(
-      '[data-scope="tags-input"][data-part="array-input"][data-empty]'
+      '[data-tags-input-array-input][data-empty]'
     )!;
     expect(input.name).toBe("post[tags][]");
   });
@@ -95,8 +95,8 @@ describe("syncTagsArrayInputsForPhoenix", () => {
   it("does not set form attribute when the hook is inside a form element", () => {
     const root = el({ submitName: "post[tags][]", form: "post-form" });
     root.innerHTML = `
-      <div data-scope="tags-input" data-part="root">
-        <div data-scope="tags-input" data-part="array-inputs"></div>
+      <div data-tags-input-root>
+        <div data-tags-input-array-inputs></div>
       </div>
     `;
     const form = document.createElement("form");
@@ -107,7 +107,7 @@ describe("syncTagsArrayInputsForPhoenix", () => {
     syncTagsArrayInputsForPhoenix(root, ["alpha"], undefined, { fieldTouched: true });
 
     const input = root.querySelector<HTMLInputElement>(
-      '[data-scope="tags-input"][data-part="array-input"]'
+      '[data-tags-input-array-input]'
     )!;
     expect(input.name).toBe("post[tags][]");
     expect(input.hasAttribute("form")).toBe(false);
@@ -116,12 +116,12 @@ describe("syncTagsArrayInputsForPhoenix", () => {
 
   it("does nothing without submit name", () => {
     const root = el({});
-    root.innerHTML = `<div data-scope="tags-input" data-part="array-inputs"></div>`;
+    root.innerHTML = `<div data-tags-input-array-inputs></div>`;
 
     syncTagsArrayInputsForPhoenix(root, ["alpha"]);
 
     expect(
-      root.querySelectorAll('[data-scope="tags-input"][data-part="array-input"]')
+      root.querySelectorAll('[data-tags-input-array-input]')
     ).toHaveLength(0);
   });
 });
@@ -130,15 +130,15 @@ describe("syncTagsInputFormForPhoenix", () => {
   it("delegates to array inputs sync", () => {
     const root = el({ submitName: "post[tags][]" });
     root.innerHTML = `
-      <div data-scope="tags-input" data-part="root">
-        <div data-scope="tags-input" data-part="array-inputs"></div>
+      <div data-tags-input-root>
+        <div data-tags-input-array-inputs></div>
       </div>
     `;
 
     syncTagsInputFormForPhoenix(root, ["alpha"]);
 
     const inputs = root.querySelectorAll<HTMLInputElement>(
-      '[data-scope="tags-input"][data-part="array-input"]'
+      '[data-tags-input-array-input]'
     );
     expect(inputs).toHaveLength(1);
     expect(inputs[0]!.value).toBe("alpha");

@@ -31,8 +31,7 @@ defmodule Corex.Checkbox.Connect do
     orientation = Map.get(assigns, :orientation, "horizontal")
 
     %{
-      "data-scope" => "checkbox",
-      "data-part" => "root",
+      "data-checkbox-root" => assigns.id,
       "data-orientation" => orientation,
       "id" => "checkbox:#{assigns.id}",
       "htmlFor" => "checkbox:#{assigns.id}:input",
@@ -66,8 +65,7 @@ defmodule Corex.Checkbox.Connect do
     orientation = Map.get(assigns, :orientation, "horizontal")
 
     %{
-      "data-scope" => "checkbox",
-      "data-part" => "control",
+      "data-checkbox-control" => assigns.id,
       "data-orientation" => orientation,
       "aria-hidden" => "true",
       "id" => "checkbox:#{assigns.id}:control",
@@ -88,8 +86,7 @@ defmodule Corex.Checkbox.Connect do
     orientation = Map.get(assigns, :orientation, "horizontal")
 
     %{
-      "data-scope" => "checkbox",
-      "data-part" => "label",
+      "data-checkbox-label" => assigns.id,
       "data-orientation" => orientation,
       "id" => "checkbox:#{assigns.id}:label",
       "data-state" => state
@@ -109,8 +106,7 @@ defmodule Corex.Checkbox.Connect do
     orientation = Map.get(assigns, :orientation, "horizontal")
 
     %{
-      "data-scope" => "checkbox",
-      "data-part" => "indicator",
+      "data-checkbox-indicator" => assigns.id,
       "data-orientation" => orientation,
       "id" => "checkbox:#{assigns.id}:indicator",
       "data-state" => state
@@ -130,8 +126,7 @@ defmodule Corex.Checkbox.Connect do
     orientation = Map.get(assigns, :orientation, "horizontal")
 
     %{
-      "data-scope" => "checkbox",
-      "data-part" => "indeterminate",
+      "data-checkbox-indeterminate" => assigns.id,
       "data-orientation" => orientation,
       "id" => "checkbox:#{assigns.id}:indeterminate",
       "data-state" => state

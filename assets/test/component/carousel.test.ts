@@ -5,9 +5,9 @@ import { carouselTree } from "../helpers/component-smoke";
 describe("Carousel", () => {
   it("sets inert on hidden slides after render", () => {
     const el = carouselTree(2);
-    const c = new Carousel(el, { id: el.id, slideCount: 2, defaultPage: 0 });
+    const c = new Carousel(el, { id: el.id, count: 2, defaultPage: 0 });
     c.init();
-    const items = el.querySelectorAll('[data-part="item"]');
+    const items = el.querySelectorAll('[data-carousel-item]');
     expect(items.length).toBe(2);
     c.destroy();
   });
@@ -16,16 +16,16 @@ describe("Carousel", () => {
     const el = carouselTree(3);
     const c = new Carousel(el, {
       id: el.id,
-      slideCount: 3,
+      count: 3,
       defaultPage: 0,
       loop: true,
       orientation: "horizontal",
     });
     c.init();
 
-    const prev = el.querySelector<HTMLElement>('[data-part="prev-trigger"]')!;
-    const next = el.querySelector<HTMLElement>('[data-part="next-trigger"]')!;
-    const control = el.querySelector<HTMLElement>('[data-part="control"]')!;
+    const prev = el.querySelector<HTMLElement>("[data-carousel-previous-trigger]")!;
+    const next = el.querySelector<HTMLElement>('[data-carousel-next-trigger]')!;
+    const control = el.querySelector<HTMLElement>('[data-carousel-control]')!;
 
     c.updateProps({ orientation: "vertical" });
 
@@ -42,14 +42,14 @@ describe("Carousel", () => {
     const el = carouselTree(3);
     const c = new Carousel(el, {
       id: el.id,
-      slideCount: 3,
+      count: 3,
       defaultPage: 0,
       loop: false,
       orientation: "horizontal",
     });
     c.init();
 
-    const next = el.querySelector<HTMLElement>('[data-part="next-trigger"]')!;
+    const next = el.querySelector<HTMLElement>('[data-carousel-next-trigger]')!;
 
     c.updateProps({ orientation: "vertical" });
 

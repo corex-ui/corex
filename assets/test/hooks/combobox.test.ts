@@ -58,7 +58,7 @@ describe("formatComboboxHiddenValue", () => {
 describe("syncVisibleInputAttribute", () => {
   it("sets value attribute on visible input", () => {
     const root = document.createElement("div");
-    root.innerHTML = `<input data-scope="combobox" data-part="input" />`;
+    root.innerHTML = `<input data-combobox-input />`;
     syncVisibleInputAttribute(root, "query");
     expect(root.querySelector("input")?.getAttribute("value")).toBe("query");
   });
@@ -166,7 +166,7 @@ describe("Combobox hook lifecycle", () => {
     expect(hook.combobox!.api.value).toEqual(["fra"]);
 
     const hidden = root.querySelector<HTMLInputElement>(
-      '[data-scope="combobox"][data-part="hidden-input"]'
+      '[data-combobox-hidden-input]'
     )!;
     expect(hidden.value).toBe("fra");
 

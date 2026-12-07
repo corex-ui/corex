@@ -63,8 +63,7 @@ defmodule Corex.Marquee.Connect do
     paused? = Map.get(assigns, :paused, false)
 
     %{
-      "data-scope" => "marquee",
-      "data-part" => "root",
+      "data-marquee-root" => assigns.id,
       "role" => "region",
       "aria-roledescription" => "marquee",
       "aria-live" => "off",
@@ -93,8 +92,7 @@ defmodule Corex.Marquee.Connect do
       end
 
     %{
-      "data-scope" => "marquee",
-      "data-part" => "edge",
+      "data-marquee-edge" => part_id(assigns),
       "data-side" => assigns.side,
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "style" => "pointer-events:none;position:absolute;#{pos_style};#{size_style}"
@@ -115,8 +113,7 @@ defmodule Corex.Marquee.Connect do
       end
 
     %{
-      "data-scope" => "marquee",
-      "data-part" => "viewport",
+      "data-marquee-viewport" => assigns.id,
       "data-orientation" => orient,
       "data-side" => assigns.side,
       "id" => "marquee:#{assigns.id}:viewport",
@@ -132,8 +129,7 @@ defmodule Corex.Marquee.Connect do
     index = Map.get(assigns, :index, 0)
 
     %{
-      "data-scope" => "marquee",
-      "data-part" => "content",
+      "data-marquee-content" => part_id(assigns),
       "data-index" => to_string(index),
       "data-orientation" => orient,
       "data-side" => assigns.side,
@@ -144,6 +140,10 @@ defmodule Corex.Marquee.Connect do
     |> put_dir_attr(Map.get(assigns, :dir))
     |> Map.merge(clone_attrs(index))
     |> maybe_put("data-reverse", presence_attr(Map.get(assigns, :reverse, false)))
+  end
+
+  defp part_id(assigns) do
+    Map.get(assigns, :id) || Map.get(assigns, :root_id, "")
   end
 
   defp clone_attrs(index) when index > 0 do
@@ -163,8 +163,7 @@ defmodule Corex.Marquee.Connect do
     style = "#{margin_prop}:calc(var(--marquee-spacing) / 2)"
 
     %{
-      "data-scope" => "marquee",
-      "data-part" => "item",
+      "data-marquee-item" => part_id(assigns),
       "style" => style
     }
     |> put_dir_attr(Map.get(assigns, :dir))

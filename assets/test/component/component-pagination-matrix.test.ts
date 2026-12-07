@@ -23,7 +23,7 @@ describe("parsePaginationTranslations matrix", () => {
     if (rootLabel) expect(t?.rootLabel).toBe(rootLabel);
     else if (raw?.includes("itemLabel"))
       expect(t?.itemLabel?.({ page: 2, totalPages: 5 })).toContain("2");
-    else if (raw?.includes("prevTriggerLabel")) expect(t?.prevTriggerLabel).toBe("Prev");
+    else if (raw?.includes("prevTriggerLabel")) expect(t?.previousTriggerLabel).toBe("Prev");
     else expect(t).toBeUndefined();
   });
 });
@@ -56,9 +56,9 @@ describe("applyPhoenixLinkAttrsToNavigableParts matrix", () => {
     root.dataset.type = "link";
     root.dataset.redirect = "patch";
     root.innerHTML = `
-      <a data-scope="pagination" data-part="item">1</a>
-      <a data-scope="pagination" data-part="prev-trigger">Prev</a>
-      <a data-scope="pagination" data-part="next-trigger">Next</a>
+      <a data-pagination-item>1</a>
+      <a data-pagination-previous-trigger>Prev</a>
+      <a data-pagination-next-trigger>Next</a>
     `;
     applyPhoenixLinkAttrsToNavigableParts(root);
     root.querySelectorAll("a").forEach((a) => {

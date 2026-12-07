@@ -61,7 +61,7 @@ defmodule E2eWeb.MenuModel do
     click(
       session,
       css(
-        ~s|section##{section_dom_id} [phx-hook="Menu"] [data-scope="menu"][data-part="trigger"]|,
+        ~s|section##{section_dom_id} [phx-hook="Menu"] [data-menu-trigger]|,
         visible: :any
       )
     )
@@ -76,7 +76,7 @@ defmodule E2eWeb.MenuModel do
       click(
         session,
         css(
-          ~s|[id="menu:#{host_dom_id}"] [data-scope="menu"][data-part="trigger"]|,
+          ~s|[id="menu:#{host_dom_id}"] [data-menu-trigger]|,
           visible: :any
         )
       )
@@ -98,7 +98,7 @@ defmodule E2eWeb.MenuModel do
     wait_for_has(
       session,
       css(
-        ~s|section##{section_dom_id} [data-scope="menu"][data-part="item"][data-value="#{value}"]|,
+        ~s|section##{section_dom_id} [data-menu-item][data-value="#{value}"]|,
         visible: :any
       ),
       timeout: timeout
@@ -107,7 +107,7 @@ defmodule E2eWeb.MenuModel do
     click(
       session,
       css(
-        ~s|section##{section_dom_id} [data-scope="menu"][data-part="item"][data-value="#{value}"]|,
+        ~s|section##{section_dom_id} [data-menu-item][data-value="#{value}"]|,
         visible: :any
       )
     )
@@ -143,11 +143,11 @@ defmodule E2eWeb.MenuModel do
   end
 
   def menu_events_server_log_has_row?(session) do
-    has?(session, css("#menu-events-log-server tr[data-part='row']", visible: :any))
+    has?(session, css("#menu-events-log-server tr[data-data-table-row]", visible: :any))
   end
 
   def menu_events_client_log_has_row?(session) do
-    has?(session, css("#menu-events-log-client tr[data-part='row']", visible: :any))
+    has?(session, css("#menu-events-log-client tr[data-data-table-row]", visible: :any))
   end
 
   def events_log_text(session, log_dom_id) when is_binary(log_dom_id) do
@@ -179,7 +179,7 @@ defmodule E2eWeb.MenuModel do
     wait_for_has(
       session,
       css(
-        ~s|[id="menu:#{host_dom_id}"] [data-scope="menu"][data-part="item"][data-value="#{value}"]|,
+        ~s|[id="menu:#{host_dom_id}"] [data-menu-item][data-value="#{value}"]|,
         visible: :any
       ),
       timeout: timeout
@@ -188,7 +188,7 @@ defmodule E2eWeb.MenuModel do
     click(
       session,
       css(
-        ~s|[id="menu:#{host_dom_id}"] [data-scope="menu"][data-part="item"][data-value="#{value}"]|,
+        ~s|[id="menu:#{host_dom_id}"] [data-menu-item][data-value="#{value}"]|,
         visible: :any
       )
     )
@@ -255,7 +255,7 @@ defmodule E2eWeb.MenuModel do
   def click_playground_disabled_switch(session) do
     click(
       session,
-      css("#menu-playground-disabled [data-scope='switch'][data-part='control']", visible: :any)
+      css("#menu-playground-disabled [data-switch-control]", visible: :any)
     )
 
     session
@@ -301,8 +301,8 @@ defmodule E2eWeb.MenuModel do
       session,
       """
       const item = document.querySelector(
-        '[id="menu:#{host_dom_id}"] [data-scope="menu"][data-part="item"][data-value="#{value}"][data-highlighted], ' +
-        '[id="menu:#{host_dom_id}:content"] [data-scope="menu"][data-part="item"][data-value="#{value}"][data-highlighted]'
+        '[id="menu:#{host_dom_id}"] [data-menu-item][data-value="#{value}"][data-highlighted], ' +
+        '[id="menu:#{host_dom_id}:content"] [data-menu-item][data-value="#{value}"][data-highlighted]'
       );
       return !!item;
       """,

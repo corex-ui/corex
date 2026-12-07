@@ -61,11 +61,10 @@ defmodule Corex.Pagination.Anatomy do
           }
 
     @ignored_attrs [
+      "data-pagination-root",
       "id",
       "dir",
-      "data-scope",
-      "data-part",
-      "aria-label"
+                  "aria-label"
     ]
 
     def ignored_attrs, do: @ignored_attrs
@@ -94,11 +93,10 @@ defmodule Corex.Pagination.Anatomy do
           }
 
     @ignored_attrs [
+      "data-pagination-previous-trigger",
       "id",
       "dir",
-      "data-scope",
-      "data-part",
-      "type",
+                  "type",
       "disabled",
       "data-disabled",
       "href",
@@ -136,11 +134,10 @@ defmodule Corex.Pagination.Anatomy do
           }
 
     @ignored_attrs [
+      "data-pagination-next-trigger",
       "id",
       "dir",
-      "data-scope",
-      "data-part",
-      "type",
+                  "type",
       "disabled",
       "data-disabled",
       "href",
@@ -182,6 +179,7 @@ defmodule Corex.Pagination.Anatomy do
           }
 
     @ignored_attrs [
+      "data-pagination-ssr-page-item",
       "id",
       "dir",
       "type",
@@ -189,9 +187,7 @@ defmodule Corex.Pagination.Anatomy do
       "href",
       "data-phx-link",
       "data-phx-link-state",
-      "data-scope",
-      "data-part",
-      "data-index",
+                  "data-index",
       "data-selected",
       "aria-current",
       "aria-label",
@@ -214,11 +210,10 @@ defmodule Corex.Pagination.Anatomy do
           }
 
     @ignored_attrs [
+      "data-pagination-ssr-ellipsis",
       "id",
       "dir",
-      "data-scope",
-      "data-part",
-      "tabindex",
+                  "tabindex",
       "data-focus",
       "data-focus-visible"
     ]

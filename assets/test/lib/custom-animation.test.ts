@@ -18,8 +18,8 @@ describe("find* helpers", () => {
   it("finds accordion item content by value", () => {
     const root = document.createElement("div");
     root.innerHTML = `
-      <div data-scope="accordion" data-part="item" data-value="one">
-        <div data-part="item-content">Content</div>
+      <div data-accordion-item data-value="one">
+        <div data-accordion-item-content>Content</div>
       </div>
     `;
     const content = findAccordionContent(root, "one");
@@ -29,7 +29,7 @@ describe("find* helpers", () => {
   it("finds tree branch content by value", () => {
     const root = document.createElement("div");
     root.innerHTML = `
-      <div data-scope="tree-view" data-part="branch-content" data-value="node-a">Branch</div>
+      <div data-tree-view-node-group-content data-value="node-a">Branch</div>
     `;
     expect(findTreeBranch(root, "node-a")?.textContent).toBe("Branch");
   });
@@ -37,8 +37,8 @@ describe("find* helpers", () => {
   it("finds dialog backdrop and content", () => {
     const root = document.createElement("div");
     root.innerHTML = `
-      <div data-scope="dialog" data-part="backdrop"></div>
-      <div data-scope="dialog" data-part="content">Body</div>
+      <div data-dialog-backdrop></div>
+      <div data-dialog-content>Body</div>
     `;
     expect(findDialogBackdrop(root)).not.toBeNull();
     expect(findDialogContent(root)?.textContent).toBe("Body");
@@ -69,7 +69,7 @@ describe("applyClosedScale / applyOpenScale", () => {
 
   it("skips transform on backdrop", () => {
     const backdrop = document.createElement("div");
-    backdrop.dataset.part = "backdrop";
+    backdrop.setAttribute("data-dialog-backdrop", "");
     applyClosedScale(backdrop);
     expect(backdrop.style.transform).toBe("");
   });

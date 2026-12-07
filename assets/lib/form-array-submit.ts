@@ -40,8 +40,7 @@ function createArrayInput(
   const input = document.createElement("input");
   input.type = "hidden";
   input.id = arrayInputId(scope, hostEl.id, index);
-  input.setAttribute("data-scope", scope);
-  input.setAttribute("data-part", "array-input");
+  input.setAttribute(`data-${scope}-array-input`, "");
   if (empty) input.setAttribute("data-empty", "true");
   if (submitName) {
     input.name = submitName;
@@ -60,7 +59,7 @@ export function syncArrayInputsInPlace(
   fieldTouched: boolean
 ): HTMLInputElement | null {
   const existing = Array.from(
-    container.querySelectorAll<HTMLInputElement>(`[data-scope="${scope}"][data-part="array-input"]`)
+    container.querySelectorAll<HTMLInputElement>(`[data-${scope}-array-input]`)
   );
 
   if (values.length === 0) {
@@ -94,7 +93,7 @@ export function syncArrayInputsInPlace(
     container.appendChild(input);
     valueNodes = Array.from(
       container.querySelectorAll<HTMLInputElement>(
-        `[data-scope="${scope}"][data-part="array-input"]:not([data-empty])`
+        `[data-${scope}-array-input]:not([data-empty])`
       )
     );
   }
@@ -140,7 +139,7 @@ export function syncArrayHiddenInputsForPhoenix(
     fixedLength !== undefined && fieldTouched && allEmpty ? ([] as string[]) : padded;
 
   const container = el.querySelector<HTMLElement>(
-    `[data-scope="${scope}"][data-part="array-inputs"]`
+    `[data-${scope}-array-inputs]`
   );
 
   if (!container) return;
@@ -157,7 +156,7 @@ export function syncArrayHiddenInputsForPhoenix(
   if (fieldTouched) {
     container
       .querySelectorAll<HTMLInputElement>(
-        `[data-scope="${scope}"][data-part="array-input"][name="${CSS.escape(submitName)}"]`
+        `[data-${scope}-array-input][name="${CSS.escape(submitName)}"]`
       )
       .forEach((input) => reapplyLiveViewValueInputUsage(input));
   }

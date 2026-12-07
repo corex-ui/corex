@@ -154,11 +154,11 @@ defmodule Corex.Tabs do
   Use data attributes to target elements:
 
   ```css
-  [data-scope="tabs"][data-part="root"] {}
-  [data-scope="tabs"][data-part="item"] {}
-  [data-scope="tabs"][data-part="item-trigger"] {}
-  [data-scope="tabs"][data-part="item-content"] {}
-  [data-scope="tabs"][data-part="item-indicator"] {}
+  [data-tabs-root] {}
+  [data-tabs-item] {}
+  [data-tabs-item-trigger] {}
+  [data-tabs-item-content] {}
+  [data-tabs-item-indicator] {}
   ```
 
   ```css
@@ -634,13 +634,13 @@ defmodule Corex.Tabs do
   def tabs_skeleton(assigns) do
     ~H"""
     <div {@rest}>
-    <div data-scope="tabs" data-part="root" data-loading>
-    <div :for={item <- 1..@count} data-scope="tabs" data-part="item">
-      <div data-scope="tabs" data-part="item-trigger">
-      <span data-scope="tabs" data-part="item-text">
+    <div data-tabs-root data-loading>
+    <div :for={item <- 1..@count} data-tabs-item>
+      <div data-tabs-item-trigger>
+      <span data-tabs-item-text>
       {render_slot(@trigger)}
       </span>
-      <span data-scope="tabs" data-part="item-indicator">
+      <span data-tabs-item-indicator>
       {render_slot(@indicator)}
       </span>
       </div>

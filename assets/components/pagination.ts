@@ -1,14 +1,18 @@
-import { machine, type Api, type Props } from "@zag-js/pagination";
-import type { IntlTranslations } from "@zag-js/pagination";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf } from "../lib/core";
+import { machine, type Props, anatomy, type Api} from "@zag-js/pagination";
+import type { IntlTranslations } from "@zag-js/pagination";
+import {Component, type SchemaOf} from "../lib/core";
 import { corexPaginationConnect } from "./pagination-connect";
 import { isAllowedRedirectDestination } from "../lib/redirect";
 import { cloneTemplateChildren, getString } from "../lib/util";
 
+
 type Schema = SchemaOf<typeof machine>;
 
+const parts = anatomy.build();
+
 export class Pagination extends Component<Props, Api, Schema> {
+
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -17,20 +21,14 @@ export class Pagination extends Component<Props, Api, Schema> {
     return this.zagConnect(corexPaginationConnect);
   }
 
-  render(): void {
-    const rootEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="pagination"][data-part="root"]'
-    );
+    render(): void {
+    const rootEl = this.queryPart(parts.root);
     if (rootEl) this.spreadProps(rootEl, this.api.getRootProps());
 
-    const prevEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="pagination"][data-part="prev-trigger"]'
-    );
-    if (prevEl) this.spreadProps(prevEl, this.api.getPrevTriggerProps());
+    const prevEl = this.queryPart(parts.previousTrigger);
+    if (prevEl) this.spreadProps(prevEl, this.api.getPreviousTriggerProps());
 
-    const nextEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="pagination"][data-part="next-trigger"]'
-    );
+    const nextEl = this.queryPart(parts.nextTrigger);
     if (nextEl) this.spreadProps(nextEl, this.api.getNextTriggerProps());
 
     this.syncPages();
@@ -71,10 +69,8 @@ export class Pagination extends Component<Props, Api, Schema> {
         li = items[index]!;
       }
 
-      const itemEl = li.querySelector<HTMLElement>('[data-scope="pagination"][data-part="item"]');
-      const ellipsisEl = li.querySelector<HTMLElement>(
-        '[data-scope="pagination"][data-part="ellipsis"]'
-      );
+      const itemEl = this.queryPart(parts.item, { root: li });
+      const ellipsisEl = this.queryPart(parts.ellipsis, { root: li });
 
       if (page.type === "page") {
         if (ellipsisEl) ellipsisEl.remove();
@@ -132,8 +128,9 @@ export function parsePaginationTranslations(el: HTMLElement): IntlTranslations |
     if (typeof o.rootLabel === "string" && o.rootLabel.length > 0) {
       translations.rootLabel = o.rootLabel;
     }
-    if (typeof o.prevTriggerLabel === "string" && o.prevTriggerLabel.length > 0) {
-      translations.prevTriggerLabel = o.prevTriggerLabel;
+    const previousLabel = o.previousTriggerLabel ?? o.prevTriggerLabel;
+    if (typeof previousLabel === "string" && previousLabel.length > 0) {
+      translations.previousTriggerLabel = previousLabel;
     }
     if (typeof o.nextTriggerLabel === "string" && o.nextTriggerLabel.length > 0) {
       translations.nextTriggerLabel = o.nextTriggerLabel;
@@ -172,9 +169,9 @@ export function applyPhoenixLinkAttrs(rootEl: HTMLElement, anchorEl: HTMLElement
 
 export function applyPhoenixLinkAttrsToNavigableParts(rootEl: HTMLElement): void {
   const selectors = [
-    '[data-scope="pagination"][data-part="item"]',
-    '[data-scope="pagination"][data-part="prev-trigger"]',
-    '[data-scope="pagination"][data-part="next-trigger"]',
+    '[data-pagination-item]',
+    '[data-pagination-previous-trigger]',
+    '[data-pagination-next-trigger]',
   ];
 
   for (const selector of selectors) {

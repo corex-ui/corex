@@ -209,7 +209,7 @@ defmodule E2eWeb.DocComponentWallaby do
     base = page_scope_selector(component, root_id, scope)
 
     open_sel =
-      ~s|#{base} [data-scope="#{scope}"][data-state="open"], #{base} [data-scope="#{scope}"][data-part="content"]|
+      ~s|#{base} [data-scope="#{scope}"][data-state="open"], #{base} [data-#{scope}-content]|
 
     assert_has(session, css(open_sel, visible: :any))
     session
@@ -218,7 +218,7 @@ defmodule E2eWeb.DocComponentWallaby do
   defp wait_for_log_row(session, root_id) do
     assert_has(
       session,
-      css("##{root_id} tr[data-part='row'], ##{root_id} [data-part='row']", visible: :any)
+      css("##{root_id} tr[data-data-table-row], ##{root_id} [data-data-table-row]", visible: :any)
     )
 
     session

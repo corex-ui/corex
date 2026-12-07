@@ -79,7 +79,7 @@ defmodule E2eWeb.ClipboardTest do
 
       session
       |> Clipboard.click_in_section("clipboard-events-section", "Copy")
-      |> Clipboard.wait_for_has(css("#clipboard-events-log tr[data-part='row']"), timeout: 10_000)
+      |> Clipboard.wait_for_has(css("#clipboard-events-log tr[data-data-table-row]"), timeout: 10_000)
 
       assert Clipboard.clipboard_events_log_has_row?(session)
     end

@@ -45,7 +45,7 @@ defmodule E2eWeb.DataListModel do
     assert_has(
       session,
       css(
-        "#data-list-playground [data-scope='data-list'][data-part='root'][data-orientation='#{orientation}']",
+        "#data-list-playground [data-data-list-root][data-orientation='#{orientation}']",
         visible: :any
       )
     )

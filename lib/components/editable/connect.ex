@@ -116,8 +116,7 @@ defmodule Corex.Editable.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "editable",
-      "data-part" => "root",
+      "data-editable-root" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
       "id" => "editable:#{assigns.id}",
@@ -128,8 +127,7 @@ defmodule Corex.Editable.Connect do
   @spec area(Area.t()) :: map()
   def area(assigns) do
     base = %{
-      "data-scope" => "editable",
-      "data-part" => "area",
+      "data-editable-area" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
       "id" => "editable:#{assigns.id}:area",
@@ -147,8 +145,7 @@ defmodule Corex.Editable.Connect do
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
-      "data-scope" => "editable",
-      "data-part" => "label",
+      "data-editable-label" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
       "id" => "editable:#{assigns.id}:label",
@@ -164,8 +161,7 @@ defmodule Corex.Editable.Connect do
       "tabindex" => "-1",
       "aria-hidden" => "true",
       "autocomplete" => "off",
-      "data-scope" => "editable",
-      "data-part" => "form-value",
+      "data-editable-form-value" => assigns.id,
       "id" => "#{assigns.id}-value",
       "value" => assigns.value || ""
     }
@@ -176,8 +172,7 @@ defmodule Corex.Editable.Connect do
   @spec input(Input.t()) :: map()
   def input(assigns) do
     %{
-      "data-scope" => "editable",
-      "data-part" => "input",
+      "data-editable-input" => assigns.id,
       "disabled" => presence_attr(assigns.disabled),
       "id" => "editable:#{assigns.id}:input",
       "required" => presence_attr(assigns.required),
@@ -198,8 +193,7 @@ defmodule Corex.Editable.Connect do
   @spec preview(Preview.t()) :: map()
   def preview(assigns) do
     %{
-      "data-scope" => "editable",
-      "data-part" => "preview",
+      "data-editable-preview" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
       "id" => "editable:#{assigns.id}:preview",
@@ -213,8 +207,7 @@ defmodule Corex.Editable.Connect do
   @spec edit_trigger(EditTrigger.t()) :: map()
   def edit_trigger(assigns) do
     %{
-      "data-scope" => "editable",
-      "data-part" => "edit-trigger",
+      "data-editable-edit-trigger" => assigns.id,
       "type" => "button",
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
@@ -227,8 +220,7 @@ defmodule Corex.Editable.Connect do
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
-      "data-scope" => "editable",
-      "data-part" => "control",
+      "data-editable-control" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
       "id" => "editable:#{assigns.id}:control",
@@ -238,14 +230,13 @@ defmodule Corex.Editable.Connect do
 
   @spec triggers(Triggers.t()) :: map()
   def triggers(_assigns) do
-    %{"data-scope" => "editable", "data-part" => "triggers"}
+    %{"data-editable-triggers" => ""}
   end
 
   @spec submit_trigger(SubmitTrigger.t()) :: map()
   def submit_trigger(assigns) do
     %{
-      "data-scope" => "editable",
-      "data-part" => "submit-trigger",
+      "data-editable-submit-trigger" => assigns.id,
       "type" => "button",
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
@@ -258,8 +249,7 @@ defmodule Corex.Editable.Connect do
   @spec cancel_trigger(CancelTrigger.t()) :: map()
   def cancel_trigger(assigns) do
     %{
-      "data-scope" => "editable",
-      "data-part" => "cancel-trigger",
+      "data-editable-cancel-trigger" => assigns.id,
       "type" => "button",
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),

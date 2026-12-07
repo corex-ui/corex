@@ -50,7 +50,7 @@ defmodule E2eWeb.ToggleTest do
         click(
           session,
           css(
-            ~S|#toggle-anatomy-switching-label [data-scope="toggle"][data-part="root"]|,
+            ~S|#toggle-anatomy-switching-label [data-toggle-root]|,
             visible: :any
           )
         )
@@ -58,7 +58,7 @@ defmodule E2eWeb.ToggleTest do
       session
       |> Toggle.wait_for_has(
         css(
-          ~S|#toggle-anatomy-switching-label [data-scope="toggle"][data-part="root"][data-state="on"]|,
+          ~S|#toggle-anatomy-switching-label [data-toggle-root][data-state="on"]|,
           visible: :any
         ),
         timeout: 8_000
@@ -81,7 +81,7 @@ defmodule E2eWeb.ToggleTest do
         click(
           session,
           css(
-            ~S|#toggle-anatomy-indicator-label [data-scope="toggle"][data-part="root"]|,
+            ~S|#toggle-anatomy-indicator-label [data-toggle-root]|,
             visible: :any
           )
         )
@@ -103,7 +103,7 @@ defmodule E2eWeb.ToggleTest do
       session
       |> Toggle.click_in_section(section, "Pressed")
       |> Toggle.wait_for_has(
-        css(~S|#toggle-api-srv [data-scope="toggle"][data-part="root"][data-state="on"]|,
+        css(~S|#toggle-api-srv [data-toggle-root][data-state="on"]|,
           visible: :any
         ),
         timeout: 8_000
@@ -114,7 +114,7 @@ defmodule E2eWeb.ToggleTest do
       session
       |> Toggle.click_in_section(section, "Not pressed")
       |> Toggle.wait_for_has(
-        css(~S|#toggle-api-srv [data-scope="toggle"][data-part="root"][data-state="off"]|,
+        css(~S|#toggle-api-srv [data-toggle-root][data-state="off"]|,
           visible: :any
         ),
         timeout: 8_000
@@ -133,7 +133,7 @@ defmodule E2eWeb.ToggleTest do
       session
       |> Toggle.click_in_section(section, "Pressed")
       |> Toggle.wait_for_has(
-        css(~S|#toggle-api-bind [data-scope="toggle"][data-part="root"][data-state="on"]|,
+        css(~S|#toggle-api-bind [data-toggle-root][data-state="on"]|,
           visible: :any
         ),
         timeout: 8_000
@@ -142,7 +142,7 @@ defmodule E2eWeb.ToggleTest do
       session
       |> Toggle.click_in_section(section, "Not pressed")
       |> Toggle.wait_for_has(
-        css(~S|#toggle-api-bind [data-scope="toggle"][data-part="root"][data-state="off"]|,
+        css(~S|#toggle-api-bind [data-toggle-root][data-state="off"]|,
           visible: :any
         ),
         timeout: 8_000
@@ -161,7 +161,7 @@ defmodule E2eWeb.ToggleTest do
       session
       |> Toggle.click_in_section(section, "Not pressed")
       |> Toggle.wait_for_has(
-        css(~S|#toggle-api-cjs [data-scope="toggle"][data-part="root"][data-state="off"]|,
+        css(~S|#toggle-api-cjs [data-toggle-root][data-state="off"]|,
           visible: :any
         ),
         timeout: 8_000
@@ -183,7 +183,7 @@ defmodule E2eWeb.ToggleTest do
       session
       |> Toggle.click_toggle_root_in_section(section)
       |> Toggle.wait_for_has(
-        css("#toggle-events-log-server tr[data-part='row']", count: 1),
+        css("#toggle-events-log-server tr[data-data-table-row]", count: 1),
         timeout: 10_000
       )
 
@@ -203,7 +203,7 @@ defmodule E2eWeb.ToggleTest do
       session
       |> Toggle.click_toggle_root_in_section(section)
       |> Toggle.wait_for_has(
-        css("#toggle-events-log-client tr[data-part='row']", count: 1),
+        css("#toggle-events-log-client tr[data-data-table-row]", count: 1),
         timeout: 10_000
       )
 
@@ -228,7 +228,7 @@ defmodule E2eWeb.ToggleTest do
       |> Toggle.click_toggle_root_in_section(section)
       |> Toggle.wait_for_has(
         css(
-          ~S|#toggle-patterns-controlled [data-scope="toggle"][data-part="root"][data-state="on"]|,
+          ~S|#toggle-patterns-controlled [data-toggle-root][data-state="on"]|,
           visible: :any
         ),
         timeout: 8_000
@@ -248,7 +248,7 @@ defmodule E2eWeb.ToggleTest do
       session
       |> Toggle.click_playground_disabled_switch()
       |> Toggle.wait_for_has(
-        css(~S|#toggle-playground [data-scope="toggle"][data-part="root"][disabled]|,
+        css(~S|#toggle-playground [data-toggle-root][disabled]|,
           visible: :any
         ),
         timeout: 8_000
@@ -275,7 +275,7 @@ defmodule E2eWeb.ToggleTest do
       |> Toggle.wait_section_toggle_ready(section, timeout: 15_000, hook_count: 2)
       |> Toggle.wait_for_has(
         css(
-          ~s|section##{section} [data-scope="toggle"][data-part="root"][data-disabled]|,
+          ~s|section##{section} [data-toggle-root][data-disabled]|,
           count: 2,
           visible: :any
         ),

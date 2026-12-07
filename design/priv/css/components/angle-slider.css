@@ -12,11 +12,11 @@
  max-width: var(--container-3xs);
  }
 
- .angle-slider[data-loading] [data-scope="angle-slider"][data-part="root"] {
+ .angle-slider[data-loading] [data-angle-slider-root] {
  @apply ui-loading;
  }
 
- .angle-slider [data-scope="angle-slider"][data-part="root"] {
+ .angle-slider [data-angle-slider-root] {
  width: 100%;
 
  gap: var(--spacing-space);
@@ -24,12 +24,12 @@
  padding: var(--spacing-space);
  }
 
- .angle-slider [data-scope="angle-slider"][data-part="root"][data-readonly] {
+ .angle-slider [data-angle-slider-root][data-readonly] {
  @apply ui-readonly;
  padding-inline-end: var(--spacing-space);
  }
 
- .angle-slider [data-scope="angle-slider"][data-part="root"][data-orientation="horizontal"] {
+ .angle-slider [data-angle-slider-root][data-orientation="horizontal"] {
  flex-direction: row;
  flex-wrap: nowrap;
  align-items: end;
@@ -37,14 +37,14 @@
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="root"][data-orientation="horizontal"]
- [data-scope="angle-slider"][data-part="label"] {
+ [data-angle-slider-root][data-orientation="horizontal"]
+ [data-angle-slider-label] {
  flex-shrink: 0;
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="root"][data-orientation="horizontal"]
- [data-scope="angle-slider"][data-part="value-text"] {
+ [data-angle-slider-root][data-orientation="horizontal"]
+ [data-angle-slider-value-text] {
  width: auto;
  flex: 0 0 auto;
  flex-shrink: 0;
@@ -52,44 +52,44 @@
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="root"][data-orientation="horizontal"]
- [data-scope="angle-slider"][data-part="control"] {
+ [data-angle-slider-root][data-orientation="horizontal"]
+ [data-angle-slider-control] {
  flex-shrink: 0;
  margin-inline: 0;
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="root"][data-disabled] {
+ [data-angle-slider-root][data-disabled] {
  color: var(--color-ink-muted);
  cursor: not-allowed;
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="root"][data-disabled]
- [data-scope="angle-slider"][data-part="label"],
- [data-scope="angle-slider"][data-part="root"][data-disabled]
- [data-scope="angle-slider"][data-part="label"] {
+ [data-angle-slider-root][data-disabled]
+ [data-angle-slider-label],
+ [data-angle-slider-root][data-disabled]
+ [data-angle-slider-label] {
  color: var(--color-ink-muted);
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="root"][data-disabled]
- [data-scope="angle-slider"][data-part="thumb"]::before {
+ [data-angle-slider-root][data-disabled]
+ [data-angle-slider-thumb]::before {
  background-color: var(--color-ink-muted);
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="root"][data-disabled]
- [data-scope="angle-slider"][data-part="value-text"]
- [data-part="text"],
+ [data-angle-slider-root][data-disabled]
+ [data-angle-slider-value-text]
+ [data-angle-slider-text],
  .angle-slider
- [data-scope="angle-slider"][data-part="root"][data-disabled]
- [data-scope="angle-slider"][data-part="value-text"]
- [data-part="value"] {
+ [data-angle-slider-root][data-disabled]
+ [data-angle-slider-value-text]
+ [data-angle-slider-value] {
  color: var(--color-ink-muted);
  }
 
- .angle-slider [data-scope="angle-slider"][data-part="control"] {
+ .angle-slider [data-angle-slider-control] {
  --size: var(--ctl-size, var(--spacing-size-lg));
  --thumb-size: calc(var(--size) * 0.5);
  --thumb-indicator-size: min(var(--thumb-size), calc(var(--size) / 2));
@@ -109,7 +109,7 @@
  overflow: hidden;
  }
 
- .angle-slider [data-scope="angle-slider"][data-part="thumb"] {
+ .angle-slider [data-angle-slider-thumb] {
  position: absolute;
  top: 0;
  bottom: 0;
@@ -121,11 +121,11 @@
  color: inherit;
  }
 
- .angle-slider [data-scope="angle-slider"][data-part="thumb"]:focus-visible {
+ .angle-slider [data-angle-slider-thumb]:focus-visible {
  outline: none;
  }
 
- .angle-slider [data-scope="angle-slider"][data-part="thumb"]::before {
+ .angle-slider [data-angle-slider-thumb]::before {
  content: "";
  position: absolute;
  inset-block-start: 0;
@@ -138,19 +138,19 @@
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="thumb"]:focus-visible::before {
+ [data-angle-slider-thumb]:focus-visible::before {
  outline: none;
  box-shadow: 0 0 0 1px currentColor;
  }
 
- .angle-slider [data-scope="angle-slider"][data-part="marker-group"] {
+ .angle-slider [data-angle-slider-marker-group] {
  position: absolute;
  inset: 1px;
  border-radius: var(--radius-full);
  pointer-events: none;
  }
 
- .angle-slider [data-scope="angle-slider"][data-part="marker"] {
+ .angle-slider [data-angle-slider-marker] {
  position: absolute;
  top: 0;
  bottom: 0;
@@ -160,7 +160,7 @@
  width: 0;
  }
 
- .angle-slider [data-scope="angle-slider"][data-part="marker"]::before {
+ .angle-slider [data-angle-slider-marker]::before {
  content: "";
  position: absolute;
  top: calc(var(--thumb-size) / 4);
@@ -173,26 +173,26 @@
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="marker"][data-state="under-value"] {
+ [data-angle-slider-marker][data-state="under-value"] {
  --marker-color: currentColor;
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="marker"][data-state="under-value"]::before {
+ [data-angle-slider-marker][data-state="under-value"]::before {
  width: 3px;
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="marker"][data-state="at-value"] {
+ [data-angle-slider-marker][data-state="at-value"] {
  display: none;
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="marker"][data-state="over-value"] {
+ [data-angle-slider-marker][data-state="over-value"] {
  --marker-color: var(--color-ink-muted);
  }
 
- .angle-slider [data-scope="angle-slider"][data-part="value-text"] {
+ .angle-slider [data-angle-slider-value-text] {
  --angle-slider-value-ch: 6;
 
  display: flex;
@@ -208,11 +208,11 @@
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="value-text"]
- [data-part="text"],
+ [data-angle-slider-value-text]
+ [data-angle-slider-text],
  .angle-slider
- [data-scope="angle-slider"][data-part="value-text"]
- [data-part="value"] {
+ [data-angle-slider-value-text]
+ [data-angle-slider-value] {
  font-size: var(--text-base);
  line-height: var(--text-base--line-height);
  font-weight: var(--font-weight-normal);
@@ -221,8 +221,8 @@
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="value-text"]
- [data-part="value"] {
+ [data-angle-slider-value-text]
+ [data-angle-slider-value] {
  display: inline-block;
  width: calc(var(--angle-slider-value-ch, 6) * 1ch);
  min-inline-size: calc(var(--angle-slider-value-ch, 6) * 1ch);
@@ -233,42 +233,42 @@
  white-space: nowrap;
  }
  .angle-slider
- [data-scope="angle-slider"][data-part="root"][data-invalid]
- [data-scope="angle-slider"][data-part="control"] {
+ [data-angle-slider-root][data-invalid]
+ [data-angle-slider-control] {
  box-shadow: inset 0 0 0 var(--ring-width) var(--color-alert);
  }
 
- .angle-slider [data-scope="angle-slider"][data-part="label"][data-invalid] {
+ .angle-slider [data-angle-slider-label][data-invalid] {
  color: var(--color-ink);
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="root"][data-invalid]
- [data-scope="angle-slider"][data-part="thumb"]::before {
+ [data-angle-slider-root][data-invalid]
+ [data-angle-slider-thumb]::before {
  background-color: var(--color-alert);
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="root"][data-invalid]
- [data-scope="angle-slider"][data-part="marker"][data-state="under-value"] {
+ [data-angle-slider-root][data-invalid]
+ [data-angle-slider-marker][data-state="under-value"] {
  --marker-color: var(--color-alert);
  }
 
- .angle-slider [data-scope="angle-slider"][data-part="hidden-input"] {
+ .angle-slider [data-angle-slider-hidden-input] {
  display: none;
  }
 
- .angle-slider [data-scope="angle-slider"][data-part="root"][data-loading],
- [data-scope="angle-slider"][data-part="root"][data-loading] {
+ .angle-slider [data-angle-slider-root][data-loading],
+ [data-angle-slider-root][data-loading] {
  pointer-events: none;
  min-height: var(--container-6xs);
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="root"][data-loading]
- [data-scope="angle-slider"][data-part="label"],
- [data-scope="angle-slider"][data-part="root"][data-loading]
- [data-scope="angle-slider"][data-part="label"] {
+ [data-angle-slider-root][data-loading]
+ [data-angle-slider-label],
+ [data-angle-slider-root][data-loading]
+ [data-angle-slider-label] {
  height: var(--spacing-space);
  width: var(--container-2xs);
  max-width: 60%;
@@ -279,45 +279,45 @@
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="root"][data-loading]
- [data-scope="angle-slider"][data-part="control"],
- [data-scope="angle-slider"][data-part="root"][data-loading]
- [data-scope="angle-slider"][data-part="control"] {
+ [data-angle-slider-root][data-loading]
+ [data-angle-slider-control],
+ [data-angle-slider-root][data-loading]
+ [data-angle-slider-control] {
  border-color: var(--color-border);
  background-color: var(--color-ui-active);
  animation: corex-skeleton 1.4s ease-in-out infinite;
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="root"][data-loading]
- [data-scope="angle-slider"][data-part="thumb"],
- [data-scope="angle-slider"][data-part="root"][data-loading]
- [data-scope="angle-slider"][data-part="thumb"] {
+ [data-angle-slider-root][data-loading]
+ [data-angle-slider-thumb],
+ [data-angle-slider-root][data-loading]
+ [data-angle-slider-thumb] {
  opacity: 0.35;
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="root"][data-loading]
- [data-scope="angle-slider"][data-part="marker"],
- [data-scope="angle-slider"][data-part="root"][data-loading]
- [data-scope="angle-slider"][data-part="marker"] {
+ [data-angle-slider-root][data-loading]
+ [data-angle-slider-marker],
+ [data-angle-slider-root][data-loading]
+ [data-angle-slider-marker] {
  opacity: 0.25;
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="root"][data-loading]
- [data-scope="angle-slider"][data-part="value-text"],
- [data-scope="angle-slider"][data-part="root"][data-loading]
- [data-scope="angle-slider"][data-part="value-text"] {
+ [data-angle-slider-root][data-loading]
+ [data-angle-slider-value-text],
+ [data-angle-slider-root][data-loading]
+ [data-angle-slider-value-text] {
  justify-content: center;
  gap: var(--spacing-space);
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="root"][data-loading]
- [data-scope="angle-slider"][data-part="value"],
- [data-scope="angle-slider"][data-part="root"][data-loading]
- [data-scope="angle-slider"][data-part="value"] {
+ [data-angle-slider-root][data-loading]
+ [data-angle-slider-value],
+ [data-angle-slider-root][data-loading]
+ [data-angle-slider-value] {
  display: inline-block;
  min-width: var(--container-7xs);
  min-height: 1em;
@@ -327,10 +327,10 @@
  }
 
  .angle-slider
- [data-scope="angle-slider"][data-part="root"][data-loading]
- [data-scope="angle-slider"][data-part="text"],
- [data-scope="angle-slider"][data-part="root"][data-loading]
- [data-scope="angle-slider"][data-part="text"] {
+ [data-angle-slider-root][data-loading]
+ [data-angle-slider-text],
+ [data-angle-slider-root][data-loading]
+ [data-angle-slider-text] {
  display: inline-block;
  width: 0.65em;
  min-height: 1em;
@@ -339,7 +339,7 @@
  animation: corex-skeleton 1.4s ease-in-out infinite;
  }
 
- .angle-slider [data-scope="angle-slider"][data-part="error"] {
+ .angle-slider [data-angle-slider-error] {
  width: 100%;
  max-width: 100%;
  min-width: 0;
@@ -348,7 +348,7 @@
  box-sizing: border-box;
  }
 
- .angle-slider [data-scope="angle-slider"][data-part="error"].absolute {
+ .angle-slider [data-angle-slider-error].absolute {
  padding-block: 0;
  display: block;
  width: auto;

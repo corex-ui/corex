@@ -92,8 +92,7 @@ defmodule Corex.NumberInput.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "number-input",
-      "data-part" => "root",
+      "data-number-input-root" => assigns.id,
       "id" => "number-input:#{assigns.id}",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns),
@@ -104,8 +103,7 @@ defmodule Corex.NumberInput.Connect do
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
-      "data-scope" => "number-input",
-      "data-part" => "label",
+      "data-number-input-label" => assigns.id,
       "id" => "number-input:#{assigns.id}:label",
       "for" => "number-input:#{assigns.id}:input",
       "dir" => Map.get(assigns, :dir),
@@ -116,8 +114,7 @@ defmodule Corex.NumberInput.Connect do
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
-      "data-scope" => "number-input",
-      "data-part" => "control",
+      "data-number-input-control" => assigns.id,
       "id" => "number-input:#{assigns.id}:control",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns),
@@ -128,8 +125,7 @@ defmodule Corex.NumberInput.Connect do
   @spec trigger_group(TriggerGroup.t()) :: map()
   def trigger_group(assigns) do
     %{
-      "data-scope" => "number-input",
-      "data-part" => "trigger-group",
+      "data-number-input-trigger-group" => assigns.id,
       "id" =>
         case Map.get(assigns, :id) do
           id when is_binary(id) and id != "" -> "number-input:#{id}:trigger-group"
@@ -144,8 +140,7 @@ defmodule Corex.NumberInput.Connect do
   @spec input(Input.t()) :: map()
   def input(assigns) do
     base = %{
-      "data-scope" => "number-input",
-      "data-part" => "input",
+      "data-number-input-input" => assigns.id,
       "disabled" => presence_attr(assigns.disabled),
       "id" => "number-input:#{assigns.id}:input",
       "dir" => Map.get(assigns, :dir),
@@ -169,8 +164,7 @@ defmodule Corex.NumberInput.Connect do
   @spec decrement_trigger(DecrementTrigger.t()) :: map()
   def decrement_trigger(assigns) do
     %{
-      "data-scope" => "number-input",
-      "data-part" => "decrement-trigger",
+      "data-number-input-decrement-trigger" => assigns.id,
       "type" => "button",
       "id" => "number-input:#{assigns.id}:dec",
       "aria-label" => assigns.aria_label,
@@ -182,8 +176,7 @@ defmodule Corex.NumberInput.Connect do
   @spec increment_trigger(IncrementTrigger.t()) :: map()
   def increment_trigger(assigns) do
     %{
-      "data-scope" => "number-input",
-      "data-part" => "increment-trigger",
+      "data-number-input-increment-trigger" => assigns.id,
       "type" => "button",
       "id" => "number-input:#{assigns.id}:inc",
       "aria-label" => assigns.aria_label,

@@ -3,7 +3,7 @@ import {
   getBoolean,
   getString,
   syncInputFormAssociation
-} from "./chunk-JPQZXVRQ.mjs";
+} from "./chunk-ZEER4TUN.mjs";
 
 // lib/live-view-form-input.ts
 var PHX_HAS_FOCUSED = "phx-has-focused";
@@ -66,8 +66,7 @@ function createArrayInput(scope, submitName, hostEl, value, empty, index) {
   const input = document.createElement("input");
   input.type = "hidden";
   input.id = arrayInputId(scope, hostEl.id, index);
-  input.setAttribute("data-scope", scope);
-  input.setAttribute("data-part", "array-input");
+  input.setAttribute(`data-${scope}-array-input`, "");
   if (empty) input.setAttribute("data-empty", "true");
   if (submitName) {
     input.name = submitName;
@@ -78,7 +77,7 @@ function createArrayInput(scope, submitName, hostEl, value, empty, index) {
 }
 function syncArrayInputsInPlace(container, scope, submitName, hostEl, values, fieldTouched) {
   const existing = Array.from(
-    container.querySelectorAll(`[data-scope="${scope}"][data-part="array-input"]`)
+    container.querySelectorAll(`[data-${scope}-array-input]`)
   );
   if (values.length === 0) {
     existing.forEach((node) => node.remove());
@@ -108,7 +107,7 @@ function syncArrayInputsInPlace(container, scope, submitName, hostEl, values, fi
     container.appendChild(input);
     valueNodes = Array.from(
       container.querySelectorAll(
-        `[data-scope="${scope}"][data-part="array-input"]:not([data-empty])`
+        `[data-${scope}-array-input]:not([data-empty])`
       )
     );
   }
@@ -140,7 +139,7 @@ function syncArrayHiddenInputsForPhoenix(el, values, options = {}) {
   const allEmpty = padded.length > 0 && padded.every((v) => String(v).trim() === "");
   const normalized = fixedLength !== void 0 && fieldTouched && allEmpty ? [] : padded;
   const container = el.querySelector(
-    `[data-scope="${scope}"][data-part="array-inputs"]`
+    `[data-${scope}-array-inputs]`
   );
   if (!container) return;
   const notifyInput = syncArrayInputsInPlace(
@@ -153,7 +152,7 @@ function syncArrayHiddenInputsForPhoenix(el, values, options = {}) {
   );
   if (fieldTouched) {
     container.querySelectorAll(
-      `[data-scope="${scope}"][data-part="array-input"][name="${CSS.escape(submitName)}"]`
+      `[data-${scope}-array-input][name="${CSS.escape(submitName)}"]`
     ).forEach((input) => reapplyLiveViewValueInputUsage(input));
   }
   const notifyLiveView = options.notifyLiveView ?? false;

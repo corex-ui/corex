@@ -1,5 +1,6 @@
+import { corexPart, partSelector } from "../lib/core";
 import type { HookInterface } from "phoenix_live_view/assets/js/types/view_hook";
-import { collection } from "@zag-js/select";
+import { collection, anatomy } from "@zag-js/select";
 import { Select } from "../components/select";
 import type { Props, ValueChangeDetails } from "@zag-js/select";
 
@@ -20,12 +21,12 @@ import {
 } from "../lib/collection-hook";
 import { createZagLiveHook } from "../lib/zag-live-hook";
 
+const parts = anatomy.build();
+
 type SelectItem = ValueLabelItem;
 
 function selectHiddenSelectForForm(el: HTMLElement): HTMLSelectElement | null {
-  const hiddenSelect = el.querySelector<HTMLSelectElement>(
-    '[data-scope="select"][data-part="hidden-select"]'
-  );
+  const hiddenSelect = el.querySelector<HTMLSelectElement>(partSelector(corexPart("select", "hidden-select")));
   if (!hiddenSelect) return null;
 
   const formArrayName = getString(el, "hiddenSelectName");
@@ -76,9 +77,7 @@ export function syncSelectHiddenInputForPhoenix(
     return;
   }
 
-  const valueInput = el.querySelector<HTMLInputElement>(
-    '[data-scope="select"][data-part="value-input"]'
-  );
+  const valueInput = el.querySelector<HTMLInputElement>(partSelector(corexPart("select", "value-input")));
   if (!valueInput) return;
   notifyPhoenixFormChange(valueInput, formatSelectHiddenValue(el, values));
 }
@@ -89,9 +88,7 @@ export function syncControlledValueInputFromServer(
 ): void {
   if (!getBoolean(el, "controlled")) return;
 
-  const valueInput = el.querySelector<HTMLInputElement>(
-    '[data-scope="select"][data-part="value-input"]'
-  );
+  const valueInput = el.querySelector<HTMLInputElement>(partSelector(corexPart("select", "value-input")));
   if (!valueInput?.name) return;
 
   const next = formatSelectHiddenValue(el, values);
@@ -180,10 +177,10 @@ export function reapplySelectInteractiveState(el: HTMLElement): void {
 
   if (getBoolean(el, "disabled") || getBoolean(el, "readonly")) return;
 
-  const trigger = el.querySelector<HTMLButtonElement>('[data-scope="select"][data-part="trigger"]');
+  const trigger = el.querySelector<HTMLElement>(partSelector(parts.trigger));
   if (!trigger || getBoolean(trigger, "disabled")) return;
 
-  trigger.disabled = false;
+  if (trigger instanceof HTMLButtonElement) trigger.disabled = false;
   trigger.removeAttribute("disabled");
 }
 

@@ -68,8 +68,7 @@ defmodule Corex.Carousel.Connect do
 
     base =
       %{
-        "data-scope" => "carousel",
-        "data-part" => "root",
+        "data-carousel-root" => assigns.id,
         "data-orientation" => assigns.orientation || "horizontal",
         "id" => "carousel:#{assigns.id}",
         "style" => style
@@ -91,8 +90,7 @@ defmodule Corex.Carousel.Connect do
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
-      "data-scope" => "carousel",
-      "data-part" => "control",
+      "data-carousel-control" => assigns.id,
       "data-orientation" => assigns.orientation || "horizontal",
       "id" => "carousel:#{assigns.id}:control"
     }
@@ -116,8 +114,7 @@ defmodule Corex.Carousel.Connect do
       end
 
     %{
-      "data-scope" => "carousel",
-      "data-part" => "item-group",
+      "data-carousel-item-group" => assigns.id,
       "data-orientation" => assigns.orientation || "horizontal",
       "id" => "carousel:#{assigns.id}:item-group",
       "aria-live" => "polite",
@@ -142,8 +139,7 @@ defmodule Corex.Carousel.Connect do
     style = "flex:0 0 auto;#{size_style};scroll-snap-align:start"
 
     %{
-      "data-scope" => "carousel",
-      "data-part" => "item",
+      "data-carousel-item" => assigns.id,
       "data-index" => to_string(assigns.index),
       "data-orientation" => assigns.orientation || "horizontal",
       "id" => "carousel:#{assigns.id}:item:#{assigns.index}",
@@ -164,8 +160,7 @@ defmodule Corex.Carousel.Connect do
   @spec prev_trigger(PrevTrigger.t()) :: map()
   def prev_trigger(assigns) do
     base = %{
-      "data-scope" => "carousel",
-      "data-part" => "prev-trigger",
+      "data-carousel-previous-trigger" => assigns.id,
       "type" => "button",
       "aria-label" => "Previous slide",
       "id" => "carousel:#{assigns.id}:prev"
@@ -187,8 +182,7 @@ defmodule Corex.Carousel.Connect do
   @spec next_trigger(NextTrigger.t()) :: map()
   def next_trigger(assigns) do
     base = %{
-      "data-scope" => "carousel",
-      "data-part" => "next-trigger",
+      "data-carousel-next-trigger" => assigns.id,
       "type" => "button",
       "aria-label" => "Next slide",
       "id" => "carousel:#{assigns.id}:next"
@@ -210,8 +204,7 @@ defmodule Corex.Carousel.Connect do
   @spec indicator_group(IndicatorGroup.t()) :: map()
   def indicator_group(assigns) do
     %{
-      "data-scope" => "carousel",
-      "data-part" => "indicator-group",
+      "data-carousel-indicator-group" => assigns.id,
       "data-orientation" => assigns.orientation || "horizontal",
       "id" => "carousel:#{assigns.id}:indicator-group"
     }
@@ -229,8 +222,7 @@ defmodule Corex.Carousel.Connect do
     page = Map.get(assigns, :page, 1)
 
     %{
-      "data-scope" => "carousel",
-      "data-part" => "indicator",
+      "data-carousel-indicator" => assigns.id,
       "data-index" => to_string(assigns.index),
       "data-current" => presence_attr(assigns.index + 1 == page),
       "data-orientation" => assigns.orientation || "horizontal",

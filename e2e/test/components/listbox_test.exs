@@ -144,7 +144,7 @@ defmodule E2eWeb.ListboxTest do
 
       session
       |> Listbox.click_events_server_item("listbox-events-server", "fra")
-      |> Listbox.wait_for_has(css("#listbox-events-log-server tr[data-part='row']", count: 1),
+      |> Listbox.wait_for_has(css("#listbox-events-log-server tr[data-data-table-row]", count: 1),
         timeout: 10_000
       )
     end
@@ -160,7 +160,7 @@ defmodule E2eWeb.ListboxTest do
       _ =
         session
         |> Listbox.click_events_client_item("listbox-events-client", "bel")
-        |> Listbox.wait_for_has(css("#listbox-events-log-client tr[data-part='row']", count: 1),
+        |> Listbox.wait_for_has(css("#listbox-events-log-client tr[data-data-table-row]", count: 1),
           timeout: 20_000
         )
     end
@@ -199,7 +199,7 @@ defmodule E2eWeb.ListboxTest do
         |> Listbox.click_button_in_section(section, "Reset")
         |> Listbox.wait_root_no_loading("#patterns-dynamic")
         |> assert_has(
-          css(~S|#patterns-dynamic [data-scope="listbox"][data-part="item"][data-value="4"]|,
+          css(~S|#patterns-dynamic [data-listbox-item][data-value="4"]|,
             count: 0,
             visible: :any
           )

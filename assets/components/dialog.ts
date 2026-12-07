@@ -1,11 +1,11 @@
-import { connect, machine, type Props, type Api } from "@zag-js/dialog";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf } from "../lib/core";
+import { connect, machine, anatomy, type Props, type Api} from "@zag-js/dialog";
+import {Component, partSelector, type SchemaOf} from "../lib/core";
 import { stripHiddenFromProps } from "../lib/animation";
 import { getString } from "../lib/util";
 
 export function dialogInitialAriaLabel(rootEl: HTMLElement): string | undefined {
-  const titleEl = rootEl.querySelector<HTMLElement>('[data-scope="dialog"][data-part="title"]');
+  const titleEl = rootEl.querySelector<HTMLElement>(partSelector(parts.title));
   if (titleEl?.textContent?.trim()) return undefined;
   const fromDataset = getString(rootEl, "dialogDefaultLabel")?.trim();
   if (fromDataset) return fromDataset;
@@ -13,7 +13,7 @@ export function dialogInitialAriaLabel(rootEl: HTMLElement): string | undefined 
 }
 
 function syncDialogContentAriaRefs(rootEl: HTMLElement, contentEl: HTMLElement): void {
-  const titleEl = rootEl.querySelector<HTMLElement>('[data-scope="dialog"][data-part="title"]');
+  const titleEl = rootEl.querySelector<HTMLElement>(partSelector(parts.title));
   if (!titleEl?.textContent?.trim()) {
     contentEl.removeAttribute("aria-labelledby");
     const label = dialogInitialAriaLabel(rootEl);
@@ -26,17 +26,19 @@ function syncDialogContentAriaRefs(rootEl: HTMLElement, contentEl: HTMLElement):
     contentEl.removeAttribute("aria-label");
   }
 
-  const descriptionEl = rootEl.querySelector<HTMLElement>(
-    '[data-scope="dialog"][data-part="description"]'
-  );
+  const descriptionEl = rootEl.querySelector<HTMLElement>(partSelector(parts.description));
   if (!descriptionEl?.textContent?.trim()) {
     contentEl.removeAttribute("aria-describedby");
   }
 }
 
+
 type Schema = SchemaOf<typeof machine>;
 
+const parts = anatomy.build();
+
 export class Dialog extends Component<Props, Api, Schema> {
+
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -45,18 +47,14 @@ export class Dialog extends Component<Props, Api, Schema> {
     return this.zagConnect(connect);
   }
 
-  render(): void {
+    render(): void {
     const rootEl = this.el;
     const animation = rootEl.dataset.animation ?? "instant";
 
-    const triggerEl = rootEl.querySelector<HTMLElement>(
-      '[data-scope="dialog"][data-part="trigger"]'
-    );
+    const triggerEl = this.queryPart(parts.trigger, { root: rootEl });
     if (triggerEl) this.spreadProps(triggerEl, this.api.getTriggerProps());
 
-    const backdropEl = rootEl.querySelector<HTMLElement>(
-      '[data-scope="dialog"][data-part="backdrop"]'
-    );
+    const backdropEl = this.queryPart(parts.backdrop, { root: rootEl });
     if (backdropEl) {
       const rawBackdrop = this.api.getBackdropProps() as Record<string, unknown>;
       if (animation === "instant") {
@@ -67,14 +65,10 @@ export class Dialog extends Component<Props, Api, Schema> {
       }
     }
 
-    const positionerEl = rootEl.querySelector<HTMLElement>(
-      '[data-scope="dialog"][data-part="positioner"]'
-    );
+    const positionerEl = this.queryPart(parts.positioner, { root: rootEl });
     if (positionerEl) this.spreadProps(positionerEl, this.api.getPositionerProps());
 
-    const contentEl = rootEl.querySelector<HTMLElement>(
-      '[data-scope="dialog"][data-part="content"]'
-    );
+    const contentEl = this.queryPart(parts.content, { root: rootEl });
     if (contentEl) {
       const rawContent = this.api.getContentProps() as Record<string, unknown>;
       if (animation === "instant") {
@@ -89,17 +83,13 @@ export class Dialog extends Component<Props, Api, Schema> {
       syncDialogContentAriaRefs(rootEl, contentEl);
     }
 
-    const titleEl = rootEl.querySelector<HTMLElement>('[data-scope="dialog"][data-part="title"]');
+    const titleEl = this.queryPart(parts.title, { root: rootEl });
     if (titleEl) this.spreadProps(titleEl, this.api.getTitleProps());
 
-    const descriptionEl = rootEl.querySelector<HTMLElement>(
-      '[data-scope="dialog"][data-part="description"]'
-    );
+    const descriptionEl = this.queryPart(parts.description, { root: rootEl });
     if (descriptionEl) this.spreadProps(descriptionEl, this.api.getDescriptionProps());
 
-    const closeTriggerEl = rootEl.querySelector<HTMLElement>(
-      '[data-scope="dialog"][data-part="close-trigger"]'
-    );
+    const closeTriggerEl = this.queryPart(parts.closeTrigger, { root: rootEl });
     if (closeTriggerEl) this.spreadProps(closeTriggerEl, this.api.getCloseTriggerProps());
   }
 }

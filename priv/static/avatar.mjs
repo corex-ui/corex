@@ -9,88 +9,106 @@ import {
   Component,
   VanillaMachine,
   canPushEvent,
+  corexPart,
   createAnatomy,
   createMachine,
+  createSharedMutationObserver,
   createZagLiveHook,
   getString,
-  observeAttributes,
-  observeChildren
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+  partSelector
+} from "./chunks/chunk-ZEER4TUN.mjs";
 
-// ../node_modules/.pnpm/@zag-js+avatar@1.43.3/node_modules/@zag-js/avatar/dist/avatar.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+avatar@2.0.0-next.4/node_modules/@zag-js/avatar/dist/avatar.anatomy.mjs
 var anatomy = createAnatomy("avatar").parts("root", "image", "fallback");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+avatar@1.43.3/node_modules/@zag-js/avatar/dist/avatar.dom.mjs
-var getRootId = (ctx) => ctx.ids?.root ?? `avatar:${ctx.id}`;
-var getImageId = (ctx) => ctx.ids?.image ?? `avatar:${ctx.id}:image`;
-var getFallbackId = (ctx) => ctx.ids?.fallback ?? `avatar:${ctx.id}:fallback`;
-var getRootEl = (ctx) => ctx.getById(getRootId(ctx));
-var getImageEl = (ctx) => ctx.getById(getImageId(ctx));
-
-// ../node_modules/.pnpm/@zag-js+avatar@1.43.3/node_modules/@zag-js/avatar/dist/avatar.connect.mjs
+// ../node_modules/.pnpm/@zag-js+avatar@2.0.0-next.4/node_modules/@zag-js/avatar/dist/avatar.connect.mjs
 function connect(service, normalize) {
-  const { state, send, prop, scope } = service;
-  const loaded = state.matches("loaded");
+  const { send, prop, scope } = service;
+  const status = getStatus(service);
+  const loaded = status === "loaded";
+  function getRootState() {
+    return { status };
+  }
   return {
+    status,
     loaded,
-    setSrc(src) {
-      const img = getImageEl(scope);
-      img?.setAttribute("src", src);
-    },
     setLoaded() {
-      send({ type: "img.loaded", src: "api" });
+      send({
+        type: "img.loaded",
+        src: "api"
+      });
     },
     setError() {
-      send({ type: "img.error", src: "api" });
+      send({
+        type: "img.error",
+        src: "api"
+      });
     },
+    getRootState,
     getRootProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.root.attrs,
+        ...parts.root.attrs(scope.id),
         dir: prop("dir"),
-        id: getRootId(scope)
+        "data-status": rootState.status
       });
     },
     getImageProps() {
       return normalize.img({
-        ...parts.image.attrs,
+        ...parts.image.attrs(scope.id),
         hidden: !loaded,
         dir: prop("dir"),
-        id: getImageId(scope),
         "data-state": loaded ? "visible" : "hidden",
         onLoad() {
-          send({ type: "img.loaded", src: "element" });
+          send({
+            type: "img.loaded",
+            src: "element"
+          });
         },
         onError() {
-          send({ type: "img.error", src: "element" });
+          send({
+            type: "img.error",
+            src: "element"
+          });
         }
       });
     },
     getFallbackProps() {
       return normalize.element({
-        ...parts.fallback.attrs,
+        ...parts.fallback.attrs(scope.id),
         dir: prop("dir"),
-        id: getFallbackId(scope),
         hidden: loaded,
         "data-state": loaded ? "hidden" : "visible"
       });
     }
   };
 }
+function getStatus(service) {
+  const { state } = service;
+  if (state.matches("error")) return "error";
+  if (state.matches("loaded")) return "loaded";
+  return "loading";
+}
 
-// ../node_modules/.pnpm/@zag-js+avatar@1.43.3/node_modules/@zag-js/avatar/dist/avatar.machine.mjs
+// ../node_modules/.pnpm/@zag-js+avatar@2.0.0-next.4/node_modules/@zag-js/avatar/dist/avatar.dom.mjs
+var getRootEl = (ctx) => ctx.query(ctx.selector(parts.root));
+var getImageEl = (ctx) => ctx.query(ctx.selector(parts.image));
+
+// ../node_modules/.pnpm/@zag-js+avatar@2.0.0-next.4/node_modules/@zag-js/avatar/dist/avatar.machine.mjs
+var imageObserver = /* @__PURE__ */ createSharedMutationObserver({
+  childList: true,
+  subtree: true,
+  attributeFilter: ["src", "srcset"]
+});
 var machine = createMachine({
   initialState() {
     return "loading";
   },
-  effects: ["trackImageRemoval", "trackSrcChange"],
+  effects: ["trackImage"],
   on: {
-    "src.change": {
-      target: "loading"
-    },
-    "img.unmount": {
-      target: "error"
-    }
+    "src.change": { target: "loading" },
+    "img.unmount": { target: "error" }
   },
   states: {
     loading: {
@@ -106,22 +124,14 @@ var machine = createMachine({
         }
       }
     },
-    error: {
-      on: {
-        "img.loaded": {
-          target: "loaded",
-          actions: ["invokeOnLoad"]
-        }
-      }
-    },
-    loaded: {
-      on: {
-        "img.error": {
-          target: "error",
-          actions: ["invokeOnError"]
-        }
-      }
-    }
+    error: { on: { "img.loaded": {
+      target: "loaded",
+      actions: ["invokeOnLoad"]
+    } } },
+    loaded: { on: { "img.error": {
+      target: "error",
+      actions: ["invokeOnError"]
+    } } }
   },
   implementations: {
     actions: {
@@ -131,38 +141,34 @@ var machine = createMachine({
       invokeOnError({ prop }) {
         prop("onStatusChange")?.({ status: "error" });
       },
-      checkImageStatus({ send, scope }) {
+      checkImageStatus({ send, scope, prop }) {
         const imageEl = getImageEl(scope);
-        if (!imageEl?.complete) return;
-        const type = hasLoaded(imageEl) ? "img.loaded" : "img.error";
-        send({ type, src: "ssr" });
+        if (!imageEl?.complete) {
+          prop("onStatusChange")?.({ status: "loading" });
+          return;
+        }
+        send({
+          type: hasLoaded(imageEl) ? "img.loaded" : "img.error",
+          src: "ssr"
+        });
       }
     },
-    effects: {
-      trackImageRemoval({ send, scope }) {
-        const rootEl = getRootEl(scope);
-        return observeChildren(rootEl, {
-          callback(records) {
-            const removedNodes = Array.from(records[0].removedNodes);
-            const removed = removedNodes.find(
-              (node) => node.nodeType === Node.ELEMENT_NODE && node.matches("[data-scope=avatar][data-part=image]")
-            );
-            if (removed) {
-              send({ type: "img.unmount" });
-            }
-          }
-        });
-      },
-      trackSrcChange({ send, scope }) {
-        const imageEl = getImageEl(scope);
-        return observeAttributes(imageEl, {
-          attributes: ["src", "srcset"],
-          callback() {
-            send({ type: "src.change" });
-          }
-        });
-      }
-    }
+    effects: { trackImage({ send, scope }) {
+      const rootEl = getRootEl(scope);
+      if (!rootEl) return;
+      let imageEl = getImageEl(scope);
+      return imageObserver.observe(rootEl, (records) => {
+        const nextEl = getImageEl(scope);
+        const prevEl = imageEl;
+        imageEl = nextEl;
+        if (!nextEl) {
+          if (prevEl) send({ type: "img.unmount" });
+          return;
+        }
+        const srcChanged = records.some((record) => record.type === "attributes" && record.target === nextEl);
+        if (nextEl !== prevEl || srcChanged) send({ type: "src.change" });
+      });
+    } }
   }
 });
 function hasLoaded(image) {
@@ -170,6 +176,7 @@ function hasLoaded(image) {
 }
 
 // components/avatar.ts
+var parts2 = anatomy.build();
 var Avatar = class extends Component {
   initMachine(props) {
     return new VanillaMachine(machine, props);
@@ -178,17 +185,13 @@ var Avatar = class extends Component {
     return this.zagConnect(connect);
   }
   render() {
-    const rootEl = this.el.querySelector('[data-scope="avatar"][data-part="root"]') ?? this.el;
+    const rootEl = this.queryPart(parts2.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
-    const imageEl = this.el.querySelector('[data-scope="avatar"][data-part="image"]');
+    const imageEl = this.queryPart(parts2.image);
     if (imageEl) this.spreadProps(imageEl, this.api.getImageProps());
-    const fallbackEl = this.el.querySelector(
-      '[data-scope="avatar"][data-part="fallback"]'
-    );
+    const fallbackEl = this.queryPart(parts2.fallback);
     if (fallbackEl) this.spreadProps(fallbackEl, this.api.getFallbackProps());
-    const skeletonEl = this.el.querySelector(
-      '[data-scope="avatar"][data-part="skeleton"]'
-    );
+    const skeletonEl = this.queryPart(corexPart("avatar", "skeleton"));
     if (skeletonEl) {
       const state = this.machine.service.state;
       const loaded = state.matches("loaded");
@@ -200,6 +203,13 @@ var Avatar = class extends Component {
 };
 
 // hooks/avatar.ts
+var avatarParts = anatomy.build();
+function setAvatarSrc(root, src) {
+  const image = root.querySelector(partSelector(avatarParts.image));
+  if (!image) return;
+  if (src === "") image.removeAttribute("src");
+  else image.src = src;
+}
 function statusPayload(el, details) {
   return { id: el.id, status: details.status };
 }
@@ -237,7 +247,7 @@ var AvatarHook = createZagLiveHook({
     dom.add("corex:avatar:set-src", (event) => {
       const next = event.detail?.src;
       if (typeof next !== "string") return;
-      zag.api.setSrc(next);
+      setAvatarSrc(el, next);
       hook.lastSrc = next;
       el.dataset.src = next;
     });
@@ -246,7 +256,7 @@ var AvatarHook = createZagLiveHook({
     });
     server.add("avatar_set_src", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
-      zag.api.setSrc(payload.src);
+      setAvatarSrc(el, payload.src);
       hook.lastSrc = payload.src;
       el.dataset.src = payload.src;
     });
@@ -263,11 +273,11 @@ var AvatarHook = createZagLiveHook({
       ...dir !== void 0 ? { dir } : {}
     });
     if (src !== void 0 && src !== hook.lastSrc) {
-      zag.api.setSrc(src);
+      setAvatarSrc(hook.el, src);
       hook.lastSrc = src;
     }
     if (src === void 0 && hook.lastSrc !== void 0) {
-      zag.api.setSrc("");
+      setAvatarSrc(hook.el, "");
       hook.lastSrc = void 0;
     }
   }

@@ -12,6 +12,6 @@ defmodule E2eWeb.PaginationEventsLiveTest do
         "page" => "2"
       })
 
-    assert html =~ ~S(data-part="row")
+    assert html =~ ~S(data-data-table-row)
   end
 end

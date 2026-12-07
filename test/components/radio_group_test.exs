@@ -41,8 +41,8 @@ defmodule Corex.RadioGroupTest do
           items: [["a", "Option A"]]
         )
 
-      assert html =~ ~r/data-scope="radio-group"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-radio-group-/
+      assert html =~ ~r/data-radio-group-root/
     end
 
     test "renders with items as maps" do
@@ -52,33 +52,33 @@ defmodule Corex.RadioGroupTest do
           items: [%{value: "a", label: "A"}, %{value: "b", label: "B", disabled: true}]
         )
 
-      assert html =~ ~r/data-scope="radio-group"/
+      assert html =~ ~r/data-radio-group-/
       assert html =~ ~r/Option A|A/
     end
 
     test "renders with item_control slot" do
       html = render_component(&CorexTest.ComponentHelpers.render_radio_group_with_indicator/1, [])
-      assert html =~ ~r/data-scope="radio-group"/
+      assert html =~ ~r/data-radio-group-/
       assert html =~ ~r/Option A/
       assert html =~ ~r/Option B/
     end
 
     test "renders with controlled" do
       html = render_component(&CorexTest.ComponentHelpers.render_radio_group_controlled/1, [])
-      assert html =~ ~r/data-scope="radio-group"/
+      assert html =~ ~r/data-radio-group-/
       assert html =~ ~r/data-controlled/
     end
 
     test "renders with custom item slot" do
       html = render_component(&CorexTest.ComponentHelpers.render_radio_group_with_item_slot/1, [])
-      assert html =~ ~r/data-scope="radio-group"/
+      assert html =~ ~r/data-radio-group-/
       assert html =~ ~r/data-value="x"/
       assert html =~ ~r/X/
     end
 
     test "renders with form" do
       html = render_component(&CorexTest.ComponentHelpers.render_radio_group_with_form/1, [])
-      assert html =~ ~r/data-scope="radio-group"/
+      assert html =~ ~r/data-radio-group-/
       assert html =~ ~r/data-form/
     end
   end
@@ -142,8 +142,8 @@ defmodule Corex.RadioGroupTest do
       assigns = %{id: "test-radio", dir: "ltr", orientation: "vertical", has_label: false}
       result = Connect.root(assigns)
       assert result["id"] == "radio-group:test-radio"
-      assert result["data-scope"] == "radio-group"
-      assert result["data-part"] == "root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-radio-group-root"] != nil
       assert result["role"] == "radiogroup"
       assert result["data-orientation"] == "vertical"
       refute Map.has_key?(result, "aria-labelledby")
@@ -167,7 +167,7 @@ defmodule Corex.RadioGroupTest do
       assigns = %{id: "test-radio", dir: "ltr"}
       result = Connect.label(assigns)
       assert result["id"] == "radio-group:test-radio:label"
-      assert result["data-part"] == "label"
+      assert result["data-radio-group-label"] != nil
     end
   end
 
@@ -176,7 +176,7 @@ defmodule Corex.RadioGroupTest do
       assigns = %{id: "test-radio", dir: "ltr"}
       result = Connect.indicator(assigns)
       assert result["id"] == "radio-group:test-radio:indicator"
-      assert result["data-part"] == "indicator"
+      assert result["data-radio-group-indicator"] != nil
       assert result["hidden"] == ""
     end
   end
@@ -238,7 +238,7 @@ defmodule Corex.RadioGroupTest do
 
       result = Connect.item_text(assigns)
       assert result["id"] == "radio-group:test-radio:item-text:opt-1"
-      assert result["data-part"] == "item-text"
+      assert result["data-radio-group-item-text"] != nil
       assert result["data-value"] == "opt-1"
     end
   end
@@ -288,7 +288,7 @@ defmodule Corex.RadioGroupTest do
 
       result = Connect.value_input(assigns)
       assert result["id"] == "radio-group:test-radio:value-input"
-      assert result["data-part"] == "value-input"
+      assert result["data-radio-group-value-input"] != nil
       assert result["type"] == "text"
       assert result["hidden"] == "true"
       refute Map.has_key?(result, "name")
@@ -310,9 +310,9 @@ defmodule Corex.RadioGroupTest do
       html = render_component(&radio_group_form_field_with_errors/1, %{field: field})
 
       assert html =~
-               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="user\[choice\]")(?=[^>]*\bdata-part="value-input")/
+               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="user\[choice\]")(?=[^>]*\bdata-radio-group-value-input)/
 
-      assert html =~ ~r/data-part="error"/
+      assert html =~ ~r/data-radio-group-error/
       assert html =~ "blank"
       refute html =~ ~r/\bdata-invalid=""/
     end
@@ -346,9 +346,9 @@ defmodule Corex.RadioGroupTest do
       html = render_component(&radio_group_form_field_with_errors/1, %{field: field})
 
       assert html =~
-               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="user\[choice\]")(?=[^>]*\bdata-part="value-input")/
+               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="user\[choice\]")(?=[^>]*\bdata-radio-group-value-input)/
 
-      refute html =~ ~r/data-part="error"/
+      refute html =~ ~r/data-radio-group-error/
       refute html =~ "data-field-used"
     end
   end

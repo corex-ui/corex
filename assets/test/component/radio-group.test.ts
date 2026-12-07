@@ -8,7 +8,7 @@ describe("RadioGroup", () => {
     const el = radioGroupTree();
     const c = new RadioGroup(el, { id: el.id });
     c.render();
-    const item = el.querySelector<HTMLElement>('[data-part="item"]');
+    const item = el.querySelector<HTMLElement>('[data-radio-group-item]');
     expect(item?.dataset.value).toBe("a");
     c.destroy();
   });

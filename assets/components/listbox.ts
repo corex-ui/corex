@@ -1,4 +1,4 @@
-import { connect, machine, collection, type Props, type Api } from "@zag-js/listbox";
+import { connect, machine, collection, type Props, type Api, anatomy } from "@zag-js/listbox";
 import type { ListCollection } from "@zag-js/collection";
 import { VanillaMachine } from "@zag-js/vanilla";
 import { Component, type SchemaOf } from "../lib/core";
@@ -12,6 +12,8 @@ type Item = {
 };
 
 type Schema = SchemaOf<typeof machine>;
+
+const parts = anatomy.build();
 
 export class Listbox extends Component<Props<Item>, Api, Schema> {
   private _options: Item[] = [];
@@ -51,45 +53,37 @@ export class Listbox extends Component<Props<Item>, Api, Schema> {
   }
 
   applyItemProps(): void {
-    const contentEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="listbox"][data-part="content"]'
-    );
+    const contentEl = this.queryPart(parts.content);
     if (!contentEl) return;
 
     const isOwnedByContent = (el: Element) =>
-      el.closest('[data-scope="listbox"][data-part="content"]') === contentEl;
+      el.closest('[data-listbox-content]') === contentEl;
 
     contentEl
-      .querySelectorAll<HTMLElement>('[data-scope="listbox"][data-part="item-group"]')
+      .querySelectorAll<HTMLElement>('[data-listbox-item-group]')
       .forEach((groupEl) => {
         if (!isOwnedByContent(groupEl)) return;
         const groupId = groupEl.dataset.id ?? "";
         this.spreadProps(groupEl, this.api.getItemGroupProps({ id: groupId }));
-        const labelEl = groupEl.querySelector<HTMLElement>(
-          '[data-scope="listbox"][data-part="item-group-label"]'
-        );
+        const labelEl = this.queryPart(parts.itemGroupLabel, { root: groupEl });
         if (labelEl) {
           this.spreadProps(labelEl, this.api.getItemGroupLabelProps({ htmlFor: groupId }));
         }
       });
 
     contentEl
-      .querySelectorAll<HTMLElement>('[data-scope="listbox"][data-part="item"]')
+      .querySelectorAll<HTMLElement>('[data-listbox-item]')
       .forEach((itemEl) => {
         if (!isOwnedByContent(itemEl)) return;
         const value = itemEl.dataset.value ?? "";
         const item = this.options.find((i) => String(itemValue(i)) === String(value));
         if (!item) return;
         this.spreadProps(itemEl, this.api.getItemProps({ item }));
-        const textEl = itemEl.querySelector<HTMLElement>(
-          '[data-scope="listbox"][data-part="item-text"]'
-        );
+        const textEl = this.queryPart(parts.itemText, { root: itemEl });
         if (textEl) {
           this.spreadProps(textEl, this.api.getItemTextProps({ item }));
         }
-        const indicatorEl = itemEl.querySelector<HTMLElement>(
-          '[data-scope="listbox"][data-part="item-indicator"]'
-        );
+        const indicatorEl = this.queryPart(parts.itemIndicator, { root: itemEl });
         if (indicatorEl) {
           this.spreadProps(indicatorEl, this.api.getItemIndicatorProps({ item }));
         }
@@ -98,20 +92,20 @@ export class Listbox extends Component<Props<Item>, Api, Schema> {
 
   render(): void {
     const rootEl =
-      this.el.querySelector<HTMLElement>('[data-scope="listbox"][data-part="root"]') ?? this.el;
+      this.queryPart(parts.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
 
-    const labelEl = this.el.querySelector<HTMLElement>('[data-scope="listbox"][data-part="label"]');
+    const labelEl = this.queryPart(parts.label);
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
 
-    const inputEl = this.el.querySelector<HTMLElement>('[data-scope="listbox"][data-part="input"]');
+    const inputEl = this.queryPart(parts.input);
     if (inputEl) this.spreadProps(inputEl, this.api.getInputProps());
 
-    const contentEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="listbox"][data-part="content"]'
-    );
+    const contentEl = this.queryPart(parts.content);
     if (contentEl) {
       this.spreadProps(contentEl, this.api.getContentProps());
+      const listEl = this.queryPart(parts.list, { root: contentEl });
+      if (listEl) this.spreadProps(listEl, this.api.getListProps());
       this.applyItemProps();
     }
   }

@@ -127,12 +127,12 @@ describe("closestPartValue matrix", () => {
   ] as const)("%#", (dataValue, expected) => {
     const root = document.createElement("div");
     root.innerHTML = `
-      <div data-scope="accordion" data-part="item" data-value="${dataValue}">
-        <div data-part="item-content">X</div>
+      <div data-accordion-item data-value="${dataValue}">
+        <div data-accordion-item-content>X</div>
       </div>
     `;
-    const content = root.querySelector("[data-part=item-content]") as HTMLElement;
-    const resolve = closestPartValue('[data-scope="accordion"][data-part="item"]');
+    const content = root.querySelector("[data-accordion-item-content]") as HTMLElement;
+    const resolve = closestPartValue('[data-accordion-item]');
     expect(resolve(content)).toBe(expected);
   });
 });

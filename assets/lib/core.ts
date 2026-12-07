@@ -1,6 +1,24 @@
 import { VanillaMachine, spreadProps, normalizeProps } from "@zag-js/vanilla";
 import type { Attrs } from "@zag-js/vanilla";
-import type { Machine, MachineSchema, Service } from "@zag-js/core";
+import type { InputProps, Machine, MachineSchema, Service } from "@zag-js/core";
+
+/** A Zag anatomy part: `anatomy.build()` gives one of these per part. */
+export type ZagPart = { attr: string };
+
+export function partSelector(part: ZagPart, direct = false): string {
+  const sel = `[${part.attr}]`;
+  return direct ? `:scope > ${sel}` : sel;
+}
+
+/** Parts Corex renders that Zag's anatomy does not define (hidden inputs, sentinels). */
+export function corexPart(scope: string, part: string): ZagPart {
+  return { attr: `data-${scope}-${part}` };
+}
+
+/** `get*Props()` results are framework prop bags. `spreadProps` wants `Attrs`. */
+export function asAttrs(props: object): Attrs {
+  return props as Attrs;
+}
 
 /**
  * The state schema behind a Zag machine value, so a component can name its
@@ -147,16 +165,28 @@ export abstract class Component<
     this.machine.stop();
   };
 
-  spreadProps = (el: HTMLElement | Element, props: Attrs) => {
-    const cleanup = spreadProps(el, props, this.machine.scope.id);
+  spreadProps = (el: HTMLElement | Element, props: Attrs | object) => {
+    const cleanup = spreadProps(el, asAttrs(props), this.machine.scope.id);
     this.spreadCleanups.set(el, cleanup);
   };
+
+  /**
+   * Finds a part element. Pass `root` to search under a nested node, and
+   * `direct` for a `:scope >` child (the checkbox hidden input, for example).
+   */
+  queryPart<E extends Element = HTMLElement>(
+    part: ZagPart,
+    options?: { root?: ParentNode; direct?: boolean }
+  ): E | null {
+    const root = options?.root ?? this.el;
+    return root.querySelector<E>(partSelector(part, options?.direct ?? false));
+  }
 
   updateProps(props: Partial<Props>, opts?: { force?: boolean }): boolean {
     const key = stableUpdatePropsKey(props as Record<string, unknown>);
     if (!opts?.force && key === this.lastUpdatePropsKey) return false;
     this.lastUpdatePropsKey = key;
-    this.machine.updateProps(props);
+    this.machine.updateProps(props as InputProps<Schema>);
     return true;
   }
 

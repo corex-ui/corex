@@ -92,8 +92,7 @@ defmodule Corex.TreeView.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "tree-view",
-      "data-part" => "root",
+      "data-tree-view-root" => assigns.id,
       "dir" => assigns.dir,
       "id" => tree_root_id(assigns.id)
     }
@@ -108,8 +107,7 @@ defmodule Corex.TreeView.Connect do
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
-      "data-scope" => "tree-view",
-      "data-part" => "label",
+      "data-tree-view-label" => assigns.id,
       "dir" => assigns.dir,
       "id" => tree_label_id(assigns.id)
     }
@@ -124,8 +122,7 @@ defmodule Corex.TreeView.Connect do
   @spec tree(Props.t()) :: map()
   def tree(assigns) do
     %{
-      "data-scope" => "tree-view",
-      "data-part" => "tree",
+      "data-tree-view-tree" => assigns.id,
       "dir" => assigns.dir,
       "id" => tree_tree_id(assigns.id)
     }
@@ -140,8 +137,7 @@ defmodule Corex.TreeView.Connect do
   @spec item(Item.t()) :: map()
   def item(assigns) do
     base = %{
-      "data-scope" => "tree-view",
-      "data-part" => "item",
+      "data-tree-view-node" => assigns.id,
       "data-value" => assigns.value,
       "data-path" => encode_index_path(assigns.index_path),
       "data-disabled" => presence_attr(assigns.disabled),
@@ -173,8 +169,7 @@ defmodule Corex.TreeView.Connect do
     state = if assigns.expanded, do: "open", else: "closed"
 
     base = %{
-      "data-scope" => "tree-view",
-      "data-part" => "branch",
+      "data-tree-view-node-group" => assigns.id,
       "data-value" => assigns.value,
       "data-path" => encode_index_path(assigns.index_path),
       "data-state" => state,
@@ -199,8 +194,7 @@ defmodule Corex.TreeView.Connect do
     state = if assigns.expanded, do: "open", else: "closed"
 
     base = %{
-      "data-scope" => "tree-view",
-      "data-part" => "branch-control",
+      "data-tree-view-node" => assigns.id,
       "data-value" => assigns.value,
       "data-path" => encode_index_path(assigns.index_path),
       "data-state" => state,
@@ -227,8 +221,7 @@ defmodule Corex.TreeView.Connect do
     animation = Map.get(assigns, :animation, "instant")
 
     base = %{
-      "data-scope" => "tree-view",
-      "data-part" => "branch-content",
+      "data-tree-view-node-group-content" => assigns.id,
       "data-value" => assigns.value,
       "data-path" => encode_index_path(assigns.index_path),
       "data-state" => state,
@@ -262,8 +255,7 @@ defmodule Corex.TreeView.Connect do
     pk = path_key(assigns.index_path)
 
     %{
-      "data-scope" => "tree-view",
-      "data-part" => "branch-indicator",
+      "data-tree-view-node-indicator" => assigns.id,
       "data-value" => assigns.value,
       "data-path" => encode_index_path(assigns.index_path),
       "data-state" => state,
@@ -286,8 +278,7 @@ defmodule Corex.TreeView.Connect do
     pk = path_key(assigns.index_path)
 
     %{
-      "data-scope" => "tree-view",
-      "data-part" => "branch-text",
+      "data-tree-view-node-text" => assigns.id,
       "data-value" => assigns.value,
       "data-path" => encode_index_path(assigns.index_path),
       "dir" => assigns.dir,
@@ -308,8 +299,7 @@ defmodule Corex.TreeView.Connect do
     pk = path_key(assigns.index_path)
 
     %{
-      "data-scope" => "tree-view",
-      "data-part" => "item-text",
+      "data-tree-view-node-text" => assigns.id,
       "data-value" => assigns.value,
       "data-path" => encode_index_path(assigns.index_path),
       "id" => tree_branch_part_id(assigns.id, "item-text", pk)
@@ -329,8 +319,7 @@ defmodule Corex.TreeView.Connect do
     pk = path_key(assigns.index_path)
 
     base = %{
-      "data-scope" => "tree-view",
-      "data-part" => "item-indicator",
+      "data-tree-view-node-indicator" => assigns.id,
       "data-value" => assigns.value,
       "data-path" => encode_index_path(assigns.index_path),
       "data-disabled" => presence_attr(assigns.disabled),
@@ -362,8 +351,7 @@ defmodule Corex.TreeView.Connect do
     pk = path_key(assigns.index_path)
 
     %{
-      "data-scope" => "tree-view",
-      "data-part" => "branch-indent-guide",
+      "data-tree-view-indent-guide" => assigns.id,
       "data-value" => assigns.value,
       "data-path" => encode_index_path(assigns.index_path),
       "dir" => assigns.dir,

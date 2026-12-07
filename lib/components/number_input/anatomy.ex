@@ -53,9 +53,8 @@ defmodule Corex.NumberInput.Anatomy do
     @type t :: %__MODULE__{id: String.t(), dir: String.t(), orientation: String.t()}
 
     @ignored_attrs [
-      "data-scope",
-      "data-part",
-      "id",
+      "data-number-input-root",
+                  "id",
       "dir",
       "data-orientation",
       "data-disabled",
@@ -73,9 +72,8 @@ defmodule Corex.NumberInput.Anatomy do
     @type t :: %__MODULE__{id: String.t(), dir: String.t(), orientation: String.t()}
 
     @ignored_attrs [
-      "data-scope",
-      "data-part",
-      "id",
+      "data-number-input-label",
+                  "id",
       "dir",
       "data-orientation",
       "data-disabled",
@@ -96,9 +94,8 @@ defmodule Corex.NumberInput.Anatomy do
     @type t :: %__MODULE__{id: String.t(), dir: String.t(), orientation: String.t()}
 
     @ignored_attrs [
-      "data-scope",
-      "data-part",
-      "id",
+      "data-number-input-control",
+                  "id",
       "dir",
       "data-orientation",
       "role",
@@ -140,9 +137,8 @@ defmodule Corex.NumberInput.Anatomy do
           }
 
     @ignored_attrs [
-      "data-scope",
-      "data-part",
-      "id",
+      "data-number-input-input",
+                  "id",
       "dir",
       "data-orientation",
       "name",
@@ -200,9 +196,8 @@ defmodule Corex.NumberInput.Anatomy do
           }
 
     @ignored_attrs [
-      "data-scope",
-      "data-part",
-      "id",
+      "data-number-input-decrement-trigger",
+                  "id",
       "dir",
       "data-orientation",
       "disabled",
@@ -230,9 +225,8 @@ defmodule Corex.NumberInput.Anatomy do
           }
 
     @ignored_attrs [
-      "data-scope",
-      "data-part",
-      "id",
+      "data-number-input-increment-trigger",
+                  "id",
       "dir",
       "data-orientation",
       "disabled",

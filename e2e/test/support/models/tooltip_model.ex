@@ -94,7 +94,7 @@ defmodule E2eWeb.TooltipModel do
     hover(
       session,
       css(
-        ~s|section##{section_dom_id} [data-scope="tooltip"][data-part="trigger"]|,
+        ~s|section##{section_dom_id} [data-tooltip-trigger]|,
         visible: :any
       )
     )
@@ -106,7 +106,7 @@ defmodule E2eWeb.TooltipModel do
     wait_for_has(
       session,
       css(
-        ~s|section##{section_dom_id} [data-scope="tooltip"][data-part="content"][data-state="open"]|,
+        ~s|section##{section_dom_id} [data-tooltip-content][data-state="open"]|,
         visible: :any
       ),
       opts
@@ -121,7 +121,7 @@ defmodule E2eWeb.TooltipModel do
     refute_has(
       session,
       css(
-        ~s|section##{section_dom_id} [data-scope="tooltip"][data-part="content"][data-state="open"]|,
+        ~s|section##{section_dom_id} [data-tooltip-content][data-state="open"]|,
         visible: :any
       )
     )
@@ -133,7 +133,7 @@ defmodule E2eWeb.TooltipModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="tooltip"][data-part="content"][data-state="open"]|,
+        ~s|##{host_dom_id} [data-tooltip-content][data-state="open"]|,
         visible: :any
       ),
       opts
@@ -162,6 +162,6 @@ defmodule E2eWeb.TooltipModel do
   end
 
   def tooltip_events_log_has_row?(session) do
-    has?(session, css("#tooltip-events-log tr[data-part='row']"))
+    has?(session, css("#tooltip-events-log tr[data-data-table-row]"))
   end
 end

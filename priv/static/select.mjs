@@ -2,14 +2,20 @@ import {
   getPlacement,
   getPlacementSide,
   getPlacementStyles
-} from "./chunks/chunk-YKCP6S4O.mjs";
+} from "./chunks/chunk-V4CLCILR.mjs";
 import {
+  getDismissReason,
+  getDismissableLayerAttrs,
+  getDismissableLayerStyle,
   trackDismissableElement
-} from "./chunks/chunk-CKZ5NOMG.mjs";
-import "./chunks/chunk-KNSNFBRP.mjs";
+} from "./chunks/chunk-QFEVWS4I.mjs";
+import "./chunks/chunk-JUMSO4NH.mjs";
+import {
+  createLiveRegion
+} from "./chunks/chunk-77CWTJH2.mjs";
 import {
   readPositioningOptions
-} from "./chunks/chunk-4JF6I36R.mjs";
+} from "./chunks/chunk-G5VWPLJK.mjs";
 import {
   applyItems,
   firstSelectedValue,
@@ -18,88 +24,89 @@ import {
   redirectCollectionItem,
   refreshItemsIfChanged,
   zagListCollectionConfig
-} from "./chunks/chunk-CDLVLVGW.mjs";
+} from "./chunks/chunk-WOQDD4AZ.mjs";
 import {
   ListCollection,
   createSelectedItemMap,
   deriveSelectionState,
   resolveSelectedItems
-} from "./chunks/chunk-R3ADGBXU.mjs";
-import "./chunks/chunk-5CUB6Y47.mjs";
+} from "./chunks/chunk-JJJQJQQR.mjs";
+import "./chunks/chunk-2CIZCHZB.mjs";
 import {
   getInteractionModality,
   setInteractionModality,
   trackFocusVisible
-} from "./chunks/chunk-CPYFNSV2.mjs";
+} from "./chunks/chunk-KM66DJG6.mjs";
 import {
   notifyPhoenixFormChange
-} from "./chunks/chunk-F6YUZM6O.mjs";
+} from "./chunks/chunk-RUAALIUB.mjs";
 import {
   readStringListControlledZagProps,
   readUpdatedServerStringList
-} from "./chunks/chunk-I5HWU3ET.mjs";
+} from "./chunks/chunk-ZGXHBDA3.mjs";
 import {
   idMatches,
   notifyChange,
   readPayloadId
 } from "./chunks/chunk-EAQ6WQNO.mjs";
 import {
+  AnimationFrame,
   Component,
   VanillaMachine,
+  addDomEvent,
   addOrRemove,
   ariaAttr,
   canPushEvent,
+  clampValue,
   contains,
+  corexPart,
   createAnatomy,
   createGuards,
   createMachine,
   createZagLiveHook,
   dataAttr,
   ensure,
+  getAdjacentTabbable,
   getBoolean,
   getByTypeahead,
+  getComputedStyle,
   getDir,
+  getDocument,
   getEventKey,
   getEventTarget,
   getInitialFocus,
   getNativeEvent,
+  getScale,
   getString,
+  getWindow,
+  isApple,
+  isComposingEvent,
   isEditableElement,
   isEqual,
   isInternalChangeEvent,
+  isScrollable,
   isValidTabEvent,
+  isWebKit,
   markAsInternalChangeEvent,
   mergeWithDefault,
+  noop,
   observeAttributes,
-  partPropsMethod,
+  partSelector,
   raf,
+  resizeObserverContentBox,
   scrollIntoView,
+  scrollToNearest,
   syncInputFormAssociation,
+  toPx,
   trackFormControl,
   visuallyHiddenStyle
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+} from "./chunks/chunk-ZEER4TUN.mjs";
 
-// ../node_modules/.pnpm/@zag-js+select@1.43.3/node_modules/@zag-js/select/dist/select.anatomy.mjs
-var anatomy = createAnatomy("select").parts(
-  "label",
-  "positioner",
-  "trigger",
-  "indicator",
-  "clearTrigger",
-  "item",
-  "itemText",
-  "itemIndicator",
-  "itemGroup",
-  "itemGroupLabel",
-  "list",
-  "content",
-  "root",
-  "control",
-  "valueText"
-);
+// ../node_modules/.pnpm/@zag-js+select@2.0.0-next.4/node_modules/@zag-js/select/dist/select.anatomy.mjs
+var anatomy = createAnatomy("select").parts("label", "positioner", "trigger", "indicator", "clearTrigger", "input", "empty", "item", "itemText", "itemIndicator", "itemGroup", "itemGroupLabel", "list", "content", "root", "control", "valueText", "scrollArrow");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+select@1.43.3/node_modules/@zag-js/select/dist/select.collection.mjs
+// ../node_modules/.pnpm/@zag-js+select@2.0.0-next.4/node_modules/@zag-js/select/dist/select.collection.mjs
 var collection = (options) => {
   return new ListCollection(options);
 };
@@ -107,51 +114,158 @@ collection.empty = () => {
   return new ListCollection({ items: [] });
 };
 
-// ../node_modules/.pnpm/@zag-js+select@1.43.3/node_modules/@zag-js/select/dist/select.dom.mjs
-var getRootId = (ctx) => ctx.ids?.root ?? `select:${ctx.id}`;
-var getContentId = (ctx) => ctx.ids?.content ?? `select:${ctx.id}:content`;
-var getTriggerId = (ctx) => ctx.ids?.trigger ?? `select:${ctx.id}:trigger`;
-var getClearTriggerId = (ctx) => ctx.ids?.clearTrigger ?? `select:${ctx.id}:clear-trigger`;
-var getLabelId = (ctx) => ctx.ids?.label ?? `select:${ctx.id}:label`;
-var getControlId = (ctx) => ctx.ids?.control ?? `select:${ctx.id}:control`;
-var getItemId = (ctx, id) => ctx.ids?.item?.(id) ?? `select:${ctx.id}:option:${id}`;
-var getHiddenSelectId = (ctx) => ctx.ids?.hiddenSelect ?? `select:${ctx.id}:select`;
-var getPositionerId = (ctx) => ctx.ids?.positioner ?? `select:${ctx.id}:positioner`;
-var getItemGroupId = (ctx, id) => ctx.ids?.itemGroup?.(id) ?? `select:${ctx.id}:optgroup:${id}`;
-var getItemGroupLabelId = (ctx, id) => ctx.ids?.itemGroupLabel?.(id) ?? `select:${ctx.id}:optgroup-label:${id}`;
+// ../node_modules/.pnpm/@zag-js+select@2.0.0-next.4/node_modules/@zag-js/select/dist/select.dom.mjs
+var getContentId = (ctx) => ctx.ids?.content ?? `${ctx.id}:content`;
+var getListId = (ctx) => ctx.ids?.list ?? `${ctx.id}:list`;
+var getInputId = (ctx) => ctx.ids?.input ?? `${ctx.id}:input`;
+var getTriggerId = (ctx) => ctx.ids?.trigger ?? `${ctx.id}:trigger`;
+var getLabelId = (ctx) => ctx.ids?.label ?? `${ctx.id}:label`;
+var getItemId = (ctx, id) => ctx.ids?.item?.(id) ?? `${ctx.id}:option:${id}`;
+var getHiddenSelectId = (ctx) => ctx.ids?.hiddenSelect ?? `${ctx.id}:select`;
+var getItemGroupId = (ctx, id) => ctx.ids?.itemGroup?.(id) ?? `${ctx.id}:optgroup:${id}`;
+var getItemGroupLabelId = (ctx, id) => ctx.ids?.itemGroupLabel?.(id) ?? `${ctx.id}:optgroup-label:${id}`;
 var getHiddenSelectEl = (ctx) => ctx.getById(getHiddenSelectId(ctx));
-var getContentEl = (ctx) => ctx.getById(getContentId(ctx));
-var getTriggerEl = (ctx) => ctx.getById(getTriggerId(ctx));
-var getClearTriggerEl = (ctx) => ctx.getById(getClearTriggerId(ctx));
-var getPositionerEl = (ctx) => ctx.getById(getPositionerId(ctx));
+var getContentEl = (ctx) => ctx.query(ctx.selector(parts.content));
+var getListEl = (ctx) => ctx.query(ctx.selector(parts.list));
+var getTriggerEl = (ctx) => ctx.query(ctx.selector(parts.trigger));
+var getClearTriggerEl = (ctx) => ctx.query(ctx.selector(parts.clearTrigger));
+var getPositionerEl = (ctx) => ctx.query(ctx.selector(parts.positioner));
+var getValueTextEl = (ctx) => ctx.query(ctx.selector(parts.valueText));
+var getSelectedItemTextEl = (ctx) => {
+  return ctx.query(`${ctx.selector(parts.itemText)}[data-state="checked"]`);
+};
+var SCROLL_EDGE_TOLERANCE_PX = 1;
+var AUTO_SCROLL_INTERVAL_MS = 40;
+var SCROLL_ARROW_HEIGHT_PX = 24;
+function clampScroll(value, max) {
+  return Math.max(0, Math.min(max, value));
+}
+function getItemBoundaryScrollTop(items, isTop, scrollTop, clientHeight, arrowHeight, maxScrollTop) {
+  if (isTop) {
+    let firstVisibleIndex = 0;
+    const visibleTop = scrollTop + arrowHeight - SCROLL_EDGE_TOLERANCE_PX;
+    for (let i = 0; i < items.length; i++) if (items[i].offsetTop >= visibleTop) {
+      firstVisibleIndex = i;
+      break;
+    }
+    const targetIndex2 = Math.max(0, firstVisibleIndex - 1);
+    const target2 = items[targetIndex2];
+    return targetIndex2 < firstVisibleIndex && target2 ? clampScroll(target2.offsetTop - arrowHeight, maxScrollTop) : 0;
+  }
+  let lastVisibleIndex = items.length - 1;
+  const visibleBottom = scrollTop + clientHeight - arrowHeight + SCROLL_EDGE_TOLERANCE_PX;
+  for (let i = 0; i < items.length; i++) if (items[i].offsetTop + items[i].offsetHeight > visibleBottom) {
+    lastVisibleIndex = Math.max(0, i - 1);
+    break;
+  }
+  const targetIndex = Math.min(items.length - 1, lastVisibleIndex + 1);
+  const target = items[targetIndex];
+  return targetIndex > lastVisibleIndex && target ? clampScroll(target.offsetTop + target.offsetHeight - clientHeight + arrowHeight, maxScrollTop) : maxScrollTop;
+}
+function createAutoScroll(options) {
+  const { placement, getScroller, getItems, getWin } = options;
+  const arrowHeight = options.scrollArrowHeight ?? SCROLL_ARROW_HEIGHT_PX;
+  const interval = options.interval ?? AUTO_SCROLL_INTERVAL_MS;
+  const isTop = placement === "top";
+  let timerId = null;
+  const stop = () => {
+    if (timerId != null) {
+      getWin().clearTimeout(timerId);
+      timerId = null;
+    }
+  };
+  const tick = () => {
+    const scroller = getScroller();
+    if (!scroller) return stop();
+    const { scrollTop, scrollHeight, clientHeight } = scroller;
+    const maxScrollTop = scrollHeight - clientHeight;
+    if (isTop ? scrollTop <= 0 : scrollTop >= maxScrollTop) return stop();
+    const items = getItems();
+    if (items.length > 0) scroller.scrollTop = getItemBoundaryScrollTop(items, isTop, scrollTop, clientHeight, arrowHeight, maxScrollTop);
+    else {
+      const fallbackItems = Array.from(scroller.querySelectorAll("[data-select-item]"));
+      const avgHeight = fallbackItems.length > 0 ? Math.round(fallbackItems.reduce((sum, el) => sum + el.offsetHeight, 0) / fallbackItems.length) : 32;
+      scroller.scrollTop = isTop ? Math.max(0, scrollTop - avgHeight) : Math.min(maxScrollTop, scrollTop + avgHeight);
+    }
+    options.onStep?.();
+    timerId = getWin().setTimeout(tick, interval);
+  };
+  const start = () => {
+    if (timerId != null) return;
+    tick();
+  };
+  return {
+    start,
+    stop
+  };
+}
+function computeScrollArrowVisibility(scroller) {
+  if (!scroller) return "none";
+  const { scrollTop, scrollHeight, clientHeight } = scroller;
+  const maxScrollTop = scrollHeight - clientHeight;
+  if (maxScrollTop <= SCROLL_EDGE_TOLERANCE_PX) return "none";
+  const style = getComputedStyle(scroller);
+  const topTolerance = Math.max(SCROLL_EDGE_TOLERANCE_PX, parseFloat(style.paddingTop) || 0);
+  const bottomTolerance = Math.max(SCROLL_EDGE_TOLERANCE_PX, parseFloat(style.paddingBottom) || 0);
+  const top = scrollTop > topTolerance;
+  const bottom = scrollTop < maxScrollTop - bottomTolerance;
+  if (top && bottom) return "both";
+  if (top) return "top";
+  if (bottom) return "bottom";
+  return "none";
+}
+var getItemEls = (ctx) => {
+  return Array.from(ctx.queryAll(ctx.selector(parts.item)));
+};
+var getEnabledItemElFromTarget = (ctx, target) => {
+  const el = target?.closest?.(ctx.selector(parts.item));
+  if (!el || el.hasAttribute("data-disabled") || !contains(getContentEl(ctx), el)) return null;
+  return el;
+};
 var getItemEl = (ctx, id) => {
   if (id == null) return null;
-  return ctx.getById(getItemId(ctx, id));
+  return ctx.query(`${ctx.selector(parts.item)}[data-value="${id}"]`);
 };
 
-// ../node_modules/.pnpm/@zag-js+select@1.43.3/node_modules/@zag-js/select/dist/select.connect.mjs
+// ../node_modules/.pnpm/@zag-js+select@2.0.0-next.4/node_modules/@zag-js/select/dist/select.connect.mjs
+var CYCLE_KEYS = /* @__PURE__ */ new Set([
+  "ArrowLeft",
+  "ArrowRight",
+  "Home",
+  "End"
+]);
 var defaultTranslations = {
-  clearTriggerLabel: "Clear value"
+  clearTriggerLabel: "Clear value",
+  itemAnnouncement: ({ label, selected }) => selected ? `${label}, selected` : label
 };
 function connect(service, normalize) {
-  const { context, prop, scope, state, computed, send } = service;
+  const { context, prop, scope, state, computed, send, refs } = service;
+  const layer = context.get("layer");
   const translations = mergeWithDefault(defaultTranslations, prop("translations"));
   const disabled = prop("disabled") || context.get("fieldsetDisabled");
   const invalid = !!prop("invalid");
   const required = !!prop("required");
   const readOnly = !!prop("readOnly");
-  const composite = prop("composite");
   const collection2 = prop("collection");
+  const popupType = prop("popupType");
+  const isDialogPopup = popupType === "dialog";
   const open = state.hasTag("open");
   const focused = state.matches("focused");
+  const scrollArrowVisibility = context.get("scrollArrowVisibility");
+  const scrollTopArrowVisible = scrollArrowVisibility === "top" || scrollArrowVisibility === "both";
+  const scrollBottomArrowVisible = scrollArrowVisibility === "bottom" || scrollArrowVisibility === "both";
+  const scrollArrowsEnabled = refs.get("openMethod") !== "touch";
   const highlightedValue = context.get("highlightedValue");
   const highlightedItem = context.get("highlightedItem");
   const selectedItems = computed("selectedItems");
   const currentPlacement = context.get("currentPlacement");
+  const aligned = context.get("aligned");
+  const alignStyles = context.get("alignStyles");
   const currentPlacementSide = currentPlacement ? getPlacementSide(currentPlacement) : void 0;
   const isTypingAhead = computed("isTypingAhead");
   const interactive = computed("isInteractive");
   const ariaActiveDescendant = highlightedValue ? getItemId(scope, highlightedValue) : void 0;
+  const inputFocused = context.get("inputFocused");
   function getItemState(props) {
     const _disabled = collection2.getItemDisabled(props.item);
     const value = collection2.getItemValue(props.item);
@@ -163,6 +277,31 @@ function connect(service, normalize) {
       selected: context.get("value").includes(value)
     };
   }
+  function getRootState() {
+    return {
+      open,
+      disabled: !!disabled,
+      invalid,
+      readOnly,
+      required,
+      focused
+    };
+  }
+  function getTriggerState() {
+    return {
+      ...getRootState(),
+      placeholderShown: !computed("hasSelectedItems")
+    };
+  }
+  function getContentState() {
+    return {
+      open,
+      nested: !!layer?.nested,
+      hasNested: !!layer?.hasNested,
+      placement: currentPlacement,
+      side: currentPlacementSide
+    };
+  }
   const popperStyles = getPlacementStyles({
     ...prop("positioning"),
     placement: currentPlacement
@@ -170,6 +309,7 @@ function connect(service, normalize) {
   return {
     open,
     focused,
+    scrollArrowVisibility: scrollArrowsEnabled ? scrollArrowVisibility : "none",
     empty: context.get("value").length === 0,
     highlightedItem,
     highlightedValue,
@@ -181,110 +321,162 @@ function connect(service, normalize) {
     multiple: !!prop("multiple"),
     disabled: !!disabled,
     reposition(options = {}) {
-      send({ type: "POSITIONING.SET", options });
+      send({
+        type: "POSITIONING.SET",
+        options
+      });
     },
     focus() {
       getTriggerEl(scope)?.focus({ preventScroll: true });
     },
-    setOpen(nextOpen) {
-      const open2 = state.hasTag("open");
-      if (open2 === nextOpen) return;
-      send({ type: nextOpen ? "OPEN" : "CLOSE" });
+    setOpen(nextOpen, reason = "script") {
+      send({
+        type: nextOpen ? "OPEN" : "CLOSE",
+        src: reason,
+        replaces: "open"
+      });
     },
     selectValue(value) {
-      send({ type: "ITEM.SELECT", value });
+      send({
+        type: "ITEM.SELECT",
+        value,
+        src: "script"
+      });
     },
     setValue(value) {
-      send({ type: "VALUE.SET", value });
+      send({
+        type: "VALUE.SET",
+        value,
+        src: "script"
+      });
     },
     selectAll() {
-      send({ type: "VALUE.SET", value: collection2.getValues() });
+      send({
+        type: "VALUE.SET",
+        value: collection2.getValues(),
+        src: "script"
+      });
     },
-    setHighlightValue(value) {
-      send({ type: "HIGHLIGHTED_VALUE.SET", value });
-    },
-    clearHighlightValue() {
-      send({ type: "HIGHLIGHTED_VALUE.CLEAR" });
+    setHighlightedValue(value) {
+      send({
+        type: "HIGHLIGHTED_VALUE.SET",
+        value
+      });
     },
     clearValue(value) {
-      if (value) {
-        send({ type: "ITEM.CLEAR", value });
-      } else {
-        send({ type: "VALUE.CLEAR" });
-      }
+      if (value) send({
+        type: "ITEM.CLEAR",
+        value,
+        src: "script"
+      });
+      else send({
+        type: "VALUE.CLEAR",
+        src: "script"
+      });
     },
     getItemState,
+    getRootState,
     getRootProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.root.attrs,
+        ...parts.root.attrs(scope.id),
         dir: prop("dir"),
-        id: getRootId(scope),
-        "data-invalid": dataAttr(invalid),
-        "data-readonly": dataAttr(readOnly)
+        "data-state": rootState.open ? "open" : "closed",
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-invalid": dataAttr(rootState.invalid),
+        "data-readonly": dataAttr(rootState.readOnly)
       });
     },
     getLabelProps() {
+      const rootState = getRootState();
       return normalize.label({
         dir: prop("dir"),
         id: getLabelId(scope),
-        ...parts.label.attrs,
-        "data-disabled": dataAttr(disabled),
-        "data-invalid": dataAttr(invalid),
-        "data-readonly": dataAttr(readOnly),
-        "data-required": dataAttr(required),
+        ...parts.label.attrs(scope.id),
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-invalid": dataAttr(rootState.invalid),
+        "data-readonly": dataAttr(rootState.readOnly),
+        "data-required": dataAttr(rootState.required),
         htmlFor: getHiddenSelectId(scope),
         onClick(event) {
           if (event.defaultPrevented) return;
-          if (disabled) return;
+          if (rootState.disabled) return;
           getTriggerEl(scope)?.focus({ preventScroll: true });
         }
       });
     },
     getControlProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.control.attrs,
+        ...parts.control.attrs(scope.id),
         dir: prop("dir"),
-        id: getControlId(scope),
-        "data-state": open ? "open" : "closed",
-        "data-focus": dataAttr(focused),
-        "data-disabled": dataAttr(disabled),
-        "data-invalid": dataAttr(invalid)
+        "data-state": rootState.open ? "open" : "closed",
+        "data-focus": dataAttr(rootState.focused),
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-invalid": dataAttr(rootState.invalid)
       });
     },
     getValueTextProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.valueText.attrs,
+        ...parts.valueText.attrs(scope.id),
         dir: prop("dir"),
-        "data-disabled": dataAttr(disabled),
-        "data-invalid": dataAttr(invalid),
-        "data-focus": dataAttr(focused)
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-invalid": dataAttr(rootState.invalid),
+        "data-focus": dataAttr(rootState.focused)
       });
     },
+    getTriggerState,
     getTriggerProps() {
+      const triggerState = getTriggerState();
       return normalize.button({
         id: getTriggerId(scope),
-        disabled,
+        disabled: triggerState.disabled,
         dir: prop("dir"),
         type: "button",
         role: "combobox",
-        "aria-controls": getContentId(scope),
-        "aria-expanded": open,
-        "aria-haspopup": "listbox",
-        "data-state": open ? "open" : "closed",
-        "aria-invalid": invalid,
-        "aria-required": required,
+        "aria-controls": `${getListId(scope)} ${getContentId(scope)}`,
+        "aria-expanded": triggerState.open,
+        "aria-haspopup": popupType,
+        "data-state": triggerState.open ? "open" : "closed",
+        "aria-invalid": triggerState.invalid,
+        "aria-required": triggerState.required,
         "aria-labelledby": getLabelId(scope),
-        ...parts.trigger.attrs,
-        "data-disabled": dataAttr(disabled),
-        "data-invalid": dataAttr(invalid),
-        "data-readonly": dataAttr(readOnly),
+        ...parts.trigger.attrs(scope.id),
+        "data-disabled": dataAttr(triggerState.disabled),
+        "data-invalid": dataAttr(triggerState.invalid),
+        "data-readonly": dataAttr(triggerState.readOnly),
         "data-placement": currentPlacement,
+        "data-align-with-trigger": dataAttr(aligned),
         "data-side": currentPlacementSide,
-        "data-placeholder-shown": dataAttr(!computed("hasSelectedItems")),
+        "data-placeholder-shown": dataAttr(triggerState.placeholderShown),
+        onPointerDown(event) {
+          refs.set("triggerPointerType", event.pointerType);
+          if (!interactive || event.defaultPrevented) return;
+          if (event.pointerType !== "mouse" || event.button !== 0 || event.ctrlKey) return;
+          refs.set("openMethod", "mouse");
+          send({
+            type: "TRIGGER.POINTER_DOWN",
+            point: {
+              x: event.clientX,
+              y: event.clientY
+            },
+            time: getNativeEvent(event).timeStamp,
+            src: "trigger-click"
+          });
+        },
         onClick(event) {
+          const pressed = refs.get("triggerPointerType") === "mouse";
+          refs.set("triggerPointerType", null);
+          if (pressed) return;
           if (!interactive) return;
           if (event.defaultPrevented) return;
-          send({ type: "TRIGGER.CLICK" });
+          const pointerType = getNativeEvent(event)?.pointerType;
+          refs.set("openMethod", pointerType === "mouse" ? "mouse" : pointerType ? "touch" : "keyboard");
+          send({
+            type: "TRIGGER.CLICK",
+            src: "trigger-click"
+          });
         },
         onFocus() {
           send({ type: "TRIGGER.FOCUS" });
@@ -293,39 +485,71 @@ function connect(service, normalize) {
           send({ type: "TRIGGER.BLUR" });
         },
         onKeyDown(event) {
+          refs.set("triggerPointerType", null);
           if (event.defaultPrevented) return;
           if (!interactive) return;
-          const keyMap = {
+          if (!open && !event.altKey && CYCLE_KEYS.has(getEventKey(event, {
+            dir: prop("dir"),
+            orientation: "vertical"
+          }))) {
+            if (event.currentTarget?.closest("[role=toolbar]")) return;
+          }
+          refs.set("openMethod", "keyboard");
+          const exec = {
             ArrowUp() {
-              send({ type: "TRIGGER.ARROW_UP" });
+              send({
+                type: "TRIGGER.ARROW_UP",
+                src: "arrow-key"
+              });
             },
             ArrowDown(event2) {
-              send({ type: event2.altKey ? "OPEN" : "TRIGGER.ARROW_DOWN" });
+              send({
+                type: event2.altKey ? "OPEN" : "TRIGGER.ARROW_DOWN",
+                src: "arrow-key"
+              });
             },
             ArrowLeft() {
-              send({ type: "TRIGGER.ARROW_LEFT" });
+              send({
+                type: "TRIGGER.ARROW_LEFT",
+                src: "keyboard"
+              });
             },
             ArrowRight() {
-              send({ type: "TRIGGER.ARROW_RIGHT" });
+              send({
+                type: "TRIGGER.ARROW_RIGHT",
+                src: "keyboard"
+              });
             },
             Home() {
-              send({ type: "TRIGGER.HOME" });
+              send({
+                type: "TRIGGER.HOME",
+                src: "keyboard"
+              });
             },
             End() {
-              send({ type: "TRIGGER.END" });
+              send({
+                type: "TRIGGER.END",
+                src: "keyboard"
+              });
             },
             Enter() {
-              send({ type: "TRIGGER.ENTER" });
+              send({
+                type: "TRIGGER.ENTER",
+                src: "trigger-click"
+              });
             },
             Space(event2) {
-              if (isTypingAhead) {
-                send({ type: "TRIGGER.TYPEAHEAD", key: event2.key });
-              } else {
-                send({ type: "TRIGGER.ENTER" });
-              }
+              if (isTypingAhead) send({
+                type: "TRIGGER.TYPEAHEAD",
+                key: event2.key,
+                src: "typeahead"
+              });
+              else send({
+                type: "TRIGGER.ENTER",
+                src: "trigger-click"
+              });
             }
-          };
-          const exec = keyMap[getEventKey(event, {
+          }[getEventKey(event, {
             dir: prop("dir"),
             orientation: "vertical"
           })];
@@ -335,21 +559,26 @@ function connect(service, normalize) {
             return;
           }
           if (getByTypeahead.isValidEvent(event)) {
-            send({ type: "TRIGGER.TYPEAHEAD", key: event.key });
+            send({
+              type: "TRIGGER.TYPEAHEAD",
+              key: event.key,
+              src: "typeahead"
+            });
             event.preventDefault();
           }
         }
       });
     },
     getIndicatorProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.indicator.attrs,
+        ...parts.indicator.attrs(scope.id),
         dir: prop("dir"),
         "aria-hidden": true,
-        "data-state": open ? "open" : "closed",
-        "data-disabled": dataAttr(disabled),
-        "data-invalid": dataAttr(invalid),
-        "data-readonly": dataAttr(readOnly)
+        "data-state": rootState.open ? "open" : "closed",
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-invalid": dataAttr(rootState.invalid),
+        "data-readonly": dataAttr(rootState.readOnly)
       });
     },
     getItemProps(props) {
@@ -357,7 +586,7 @@ function connect(service, normalize) {
       return normalize.element({
         id: getItemId(scope, itemState.value),
         role: "option",
-        ...parts.item.attrs,
+        ...parts.item.attrs(scope.id),
         dir: prop("dir"),
         "data-value": itemState.value,
         "aria-selected": itemState.selected,
@@ -369,12 +598,19 @@ function connect(service, normalize) {
           if (itemState.disabled || event.pointerType !== "mouse") return;
           if (getInteractionModality() !== "pointer") return;
           if (itemState.value === highlightedValue) return;
-          send({ type: "ITEM.POINTER_MOVE", value: itemState.value });
+          send({
+            type: "ITEM.POINTER_MOVE",
+            value: itemState.value
+          });
         },
         onClick(event) {
           if (event.defaultPrevented) return;
           if (itemState.disabled) return;
-          send({ type: "ITEM.CLICK", src: "pointerup", value: itemState.value });
+          send({
+            type: "ITEM.CLICK",
+            src: "item-select",
+            value: itemState.value
+          });
         },
         onPointerLeave(event) {
           if (itemState.disabled) return;
@@ -388,7 +624,7 @@ function connect(service, normalize) {
     getItemTextProps(props) {
       const itemState = getItemState(props);
       return normalize.element({
-        ...parts.itemText.attrs,
+        ...parts.itemText.attrs(scope.id),
         "data-state": itemState.selected ? "checked" : "unchecked",
         "data-disabled": dataAttr(itemState.disabled),
         "data-highlighted": dataAttr(itemState.highlighted)
@@ -398,7 +634,7 @@ function connect(service, normalize) {
       const itemState = getItemState(props);
       return normalize.element({
         "aria-hidden": true,
-        ...parts.itemIndicator.attrs,
+        ...parts.itemIndicator.attrs(scope.id),
         "data-state": itemState.selected ? "checked" : "unchecked",
         hidden: !itemState.selected
       });
@@ -406,7 +642,7 @@ function connect(service, normalize) {
     getItemGroupLabelProps(props) {
       const { htmlFor } = props;
       return normalize.element({
-        ...parts.itemGroupLabel.attrs,
+        ...parts.itemGroupLabel.attrs(scope.id),
         id: getItemGroupLabelId(scope, htmlFor),
         dir: prop("dir"),
         role: "presentation"
@@ -415,7 +651,7 @@ function connect(service, normalize) {
     getItemGroupProps(props) {
       const { id } = props;
       return normalize.element({
-        ...parts.itemGroup.attrs,
+        ...parts.itemGroup.attrs(scope.id),
         "data-disabled": dataAttr(disabled),
         id: getItemGroupId(scope, id),
         "aria-labelledby": getItemGroupLabelId(scope, id),
@@ -424,18 +660,47 @@ function connect(service, normalize) {
       });
     },
     getClearTriggerProps() {
+      const rootState = getRootState();
       return normalize.button({
-        ...parts.clearTrigger.attrs,
-        id: getClearTriggerId(scope),
+        ...parts.clearTrigger.attrs(scope.id),
         type: "button",
         "aria-label": translations.clearTriggerLabel,
-        "data-invalid": dataAttr(invalid),
-        disabled,
+        "data-invalid": dataAttr(rootState.invalid),
+        disabled: rootState.disabled,
         hidden: !computed("hasSelectedItems"),
         dir: prop("dir"),
         onClick(event) {
           if (event.defaultPrevented) return;
-          send({ type: "CLEAR.CLICK" });
+          send({
+            type: "CLEAR.CLICK",
+            src: "clear-trigger"
+          });
+        }
+      });
+    },
+    getScrollArrowProps(props) {
+      const { placement } = props;
+      const enabled = (placement === "top" ? scrollTopArrowVisible : scrollBottomArrowVisible) && scrollArrowsEnabled;
+      return normalize.element({
+        ...parts.scrollArrow.attrs(scope.id),
+        dir: prop("dir"),
+        "data-placement": placement,
+        "data-state": enabled ? "visible" : "hidden",
+        "aria-hidden": true,
+        hidden: !enabled,
+        onMouseMove(event) {
+          if (!enabled) return;
+          if (event.movementX === 0 && event.movementY === 0) return;
+          send({
+            type: "SCROLL_ARROW.POINTER_MOVE",
+            placement
+          });
+        },
+        onMouseLeave() {
+          send({
+            type: "SCROLL_ARROW.POINTER_LEAVE",
+            placement
+          });
         }
       });
     },
@@ -445,14 +710,19 @@ function connect(service, normalize) {
       const handleChange = (e) => {
         const evt = getNativeEvent(e);
         if (isInternalChangeEvent(evt)) return;
-        send({ type: "VALUE.SET", value: getSelectedValues(e.currentTarget) });
+        send({
+          type: "VALUE.SET",
+          value: getSelectedValues(e.currentTarget),
+          src: "autofill"
+        });
       };
+      const rootState = getRootState();
       return normalize.select({
         name: prop("name"),
         form: prop("form"),
-        disabled,
+        disabled: rootState.disabled,
         multiple: prop("multiple"),
-        required: prop("required"),
+        required: rootState.required,
         "aria-hidden": true,
         id: getHiddenSelectId(scope),
         defaultValue,
@@ -461,8 +731,6 @@ function connect(service, normalize) {
         autoComplete: prop("autoComplete"),
         onChange: handleChange,
         onInput: handleChange,
-        // Some browser extensions will focus the hidden select.
-        // Let's forward the focus to the trigger.
         onFocus() {
           getTriggerEl(scope)?.focus({ preventScroll: true });
         },
@@ -471,86 +739,171 @@ function connect(service, normalize) {
     },
     getPositionerProps() {
       return normalize.element({
-        ...parts.positioner.attrs,
+        ...parts.positioner.attrs(scope.id),
         dir: prop("dir"),
-        id: getPositionerId(scope),
-        style: popperStyles.floating
+        ...getDismissableLayerAttrs(layer),
+        style: {
+          ...popperStyles.floating,
+          transform: aligned ? "none" : popperStyles.floating.transform,
+          ...alignStyles ?? {},
+          ...getDismissableLayerStyle(layer)
+        }
       });
     },
+    getContentState,
     getContentProps() {
+      const contentState = getContentState();
       return normalize.element({
-        hidden: !open,
+        hidden: !contentState.open,
         dir: prop("dir"),
         id: getContentId(scope),
-        role: composite ? "listbox" : "dialog",
-        ...parts.content.attrs,
-        "data-state": open ? "open" : "closed",
-        "data-placement": currentPlacement,
-        "data-side": currentPlacementSide,
-        "data-activedescendant": ariaActiveDescendant,
-        "aria-activedescendant": composite ? ariaActiveDescendant : void 0,
-        "aria-multiselectable": prop("multiple") && composite ? true : void 0,
-        "aria-labelledby": getLabelId(scope),
-        tabIndex: 0,
+        role: isDialogPopup ? "dialog" : "presentation",
+        ...parts.content.attrs(scope.id),
+        "data-state": contentState.open ? "open" : "closed",
+        "data-placement": contentState.placement,
+        "data-align-with-trigger": dataAttr(aligned),
+        "data-side": contentState.side,
+        "aria-labelledby": isDialogPopup ? getLabelId(scope) : void 0,
+        ...getDismissableLayerAttrs(layer),
+        style: getDismissableLayerStyle(layer, { pointerEvents: true }),
         onKeyDown(event) {
           if (!interactive) return;
+          if (event.defaultPrevented) return;
           if (!contains(event.currentTarget, getEventTarget(event))) return;
           if (event.key === "Tab") {
-            const valid = isValidTabEvent(event);
-            if (!valid) {
-              event.preventDefault();
-              return;
-            }
-          }
-          const keyMap = {
-            ArrowUp() {
-              send({ type: "CONTENT.ARROW_UP" });
-            },
-            ArrowDown() {
-              send({ type: "CONTENT.ARROW_DOWN" });
-            },
-            Home() {
-              send({ type: "CONTENT.HOME" });
-            },
-            End() {
-              send({ type: "CONTENT.END" });
-            },
-            Enter() {
-              send({ type: "ITEM.CLICK", src: "keydown.enter" });
-            },
-            Space(event2) {
-              if (isTypingAhead) {
-                send({ type: "CONTENT.TYPEAHEAD", key: event2.key });
-              } else {
-                keyMap.Enter?.(event2);
-              }
-            }
-          };
-          const exec = keyMap[getEventKey(event)];
-          if (exec) {
-            exec(event);
+            if (isValidTabEvent(event)) return;
             event.preventDefault();
+            send({
+              type: "CONTENT.TAB",
+              shiftKey: event.shiftKey,
+              restoreFocus: false,
+              src: "tab-key"
+            });
             return;
           }
           const target = getEventTarget(event);
-          if (isEditableElement(target)) {
+          const exec = {
+            ArrowUp(event2) {
+              event2.preventDefault();
+              send({ type: "CONTENT.ARROW_UP" });
+            },
+            ArrowDown(event2) {
+              event2.preventDefault();
+              send({ type: "CONTENT.ARROW_DOWN" });
+            },
+            Home(event2) {
+              if (isEditableElement(target)) return;
+              event2.preventDefault();
+              send({ type: "CONTENT.HOME" });
+            },
+            End(event2) {
+              if (isEditableElement(target)) return;
+              event2.preventDefault();
+              send({ type: "CONTENT.END" });
+            },
+            Enter(event2) {
+              event2.preventDefault();
+              send({
+                type: "ITEM.CLICK",
+                src: "item-select"
+              });
+            },
+            Space(event2) {
+              if (isEditableElement(target)) return;
+              event2.preventDefault();
+              if (isTypingAhead) send({
+                type: "CONTENT.TYPEAHEAD",
+                key: event2.key
+              });
+              else send({
+                type: "ITEM.CLICK",
+                src: "item-select"
+              });
+            }
+          }[getEventKey(event)];
+          if (exec) {
+            exec(event);
             return;
           }
+          if (isEditableElement(target)) return;
           if (getByTypeahead.isValidEvent(event)) {
-            send({ type: "CONTENT.TYPEAHEAD", key: event.key });
+            send({
+              type: "CONTENT.TYPEAHEAD",
+              key: event.key
+            });
             event.preventDefault();
           }
         }
       });
     },
+    getInputProps() {
+      return normalize.input({
+        ...parts.input.attrs(scope.id),
+        id: getInputId(scope),
+        type: "text",
+        role: "searchbox",
+        autoComplete: "off",
+        autoCorrect: "off",
+        spellCheck: "false",
+        dir: prop("dir"),
+        disabled,
+        "aria-autocomplete": "list",
+        "aria-controls": getListId(scope),
+        "aria-activedescendant": ariaActiveDescendant,
+        onFocus() {
+          send({ type: "INPUT.FOCUS" });
+        },
+        onKeyDown(event) {
+          if (event.defaultPrevented || isComposingEvent(event)) return;
+          const hasValue = event.currentTarget.value !== "";
+          const modified = event.shiftKey || event.ctrlKey || event.altKey || event.metaKey;
+          const exec = {
+            Home() {
+              if (modified || hasValue) return false;
+              send({ type: "CONTENT.HOME" });
+              return true;
+            },
+            End() {
+              if (modified || hasValue) return false;
+              send({ type: "CONTENT.END" });
+              return true;
+            },
+            Tab() {
+              if (!event.shiftKey) return false;
+              send({
+                type: "CLOSE",
+                src: "tab-key"
+              });
+              return true;
+            }
+          }[getEventKey(event, { dir: prop("dir") })];
+          if (exec?.()) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }
+      });
+    },
+    getEmptyProps() {
+      return normalize.element({
+        ...parts.empty.attrs(scope.id),
+        dir: prop("dir"),
+        role: "status",
+        "aria-live": "polite",
+        "aria-atomic": true
+      });
+    },
     getListProps() {
       return normalize.element({
-        ...parts.list.attrs,
-        tabIndex: 0,
-        role: !composite ? "listbox" : void 0,
-        "aria-labelledby": getTriggerId(scope),
-        "aria-activedescendant": !composite ? ariaActiveDescendant : void 0,
-        "aria-multiselectable": !composite && prop("multiple") ? true : void 0
+        ...parts.list.attrs(scope.id),
+        id: getListId(scope),
+        role: "listbox",
+        tabIndex: inputFocused ? -1 : 0,
+        dir: prop("dir"),
+        "aria-labelledby": getLabelId(scope),
+        "aria-activedescendant": inputFocused ? void 0 : ariaActiveDescendant,
+        "aria-multiselectable": prop("multiple") ? true : void 0,
+        "data-activedescendant": ariaActiveDescendant
       });
     }
   };
@@ -559,14 +912,314 @@ var getSelectedValues = (el) => {
   return el.multiple ? Array.from(el.selectedOptions, (o) => o.value) : el.value ? [el.value] : [];
 };
 
-// ../node_modules/.pnpm/@zag-js+select@1.43.3/node_modules/@zag-js/select/dist/select.machine.mjs
+// ../node_modules/.pnpm/@zag-js+select@2.0.0-next.4/node_modules/@zag-js/select/dist/align-with-trigger.mjs
+var SCROLL_EDGE_TOLERANCE_PX2 = 1;
+var SCROLL_GROWTH_TOLERANCE_PX = 1;
+var TRANSFORM_ORIGIN_VAR = "--transform-origin";
+var POSITIONER_STYLE_KEYS = [
+  "position",
+  "left",
+  "top",
+  "bottom",
+  "height",
+  "maxHeight",
+  "marginTop",
+  "marginBottom"
+];
+var CONTENT_STYLE_KEYS = ["height"];
+var EMPTY_RESULT = {
+  cleanup: noop,
+  transformOrigin: "50% 50%",
+  styles: {}
+};
+function captureStyles(el, keys) {
+  const prev = {};
+  for (const key of keys) prev[key] = el.style[key];
+  return () => {
+    for (const key of keys) el.style[key] = prev[key];
+    if (el.style.length === 0) el.removeAttribute("style");
+  };
+}
+function getScaledRect(el, scale) {
+  const rect = el.getBoundingClientRect();
+  return {
+    x: rect.x / scale.x,
+    y: rect.y / scale.y,
+    width: rect.width / scale.x,
+    height: rect.height / scale.y,
+    top: rect.top / scale.y,
+    left: rect.left / scale.x,
+    right: rect.right / scale.x,
+    bottom: rect.bottom / scale.y
+  };
+}
+function getOffsetInScroller(el, scroller, scale) {
+  return getScaledRect(el, scale).top - getScaledRect(scroller, scale).top + scroller.scrollTop;
+}
+function alignItemWithTrigger(options) {
+  const { triggerEl, positionerEl, contentEl, scrollerEl: providedScrollerEl, valueTextEl, selectedItemTextEl, padding, minHeight = 100, triggerCollisionThreshold = 20, dir = "ltr", onFallback } = options;
+  if (!triggerEl || !positionerEl || !contentEl || !triggerEl.isConnected || !positionerEl.isConnected) {
+    onFallback?.("missing-element");
+    return EMPTY_RESULT;
+  }
+  const scroller = providedScrollerEl ?? contentEl;
+  const doc = getDocument(triggerEl);
+  if ((getWindow(triggerEl).visualViewport?.scale ?? 1) !== 1 && isWebKit()) {
+    onFallback?.("pinch-zoom");
+    return EMPTY_RESULT;
+  }
+  const scale = getScale(triggerEl);
+  const triggerRect = getScaledRect(triggerEl, scale);
+  const positionerRect = getScaledRect(positionerEl, scale);
+  const scrollerRect = scroller === positionerEl ? positionerRect : getScaledRect(scroller, scale);
+  const contentOffsetTop = scrollerRect.top - positionerRect.top;
+  const scrollHeight = scroller.scrollHeight;
+  const marginTop = padding?.top ?? 10;
+  const marginBottom = padding?.bottom ?? 10;
+  const paddingLeft = padding?.left ?? 5;
+  const paddingRight = padding?.right ?? 5;
+  const viewportHeight = doc.documentElement.clientHeight - marginTop - marginBottom;
+  const viewportWidth = doc.documentElement.clientWidth;
+  const availableSpaceBeneathTrigger = viewportHeight - triggerRect.bottom + triggerRect.height;
+  let valueRect;
+  let selectedTextRect;
+  let selectedOffset = 0;
+  if (valueTextEl && selectedItemTextEl && valueTextEl.isConnected && selectedItemTextEl.isConnected) {
+    valueRect = getScaledRect(valueTextEl, scale);
+    selectedTextRect = getScaledRect(selectedItemTextEl, scale);
+    selectedOffset = getOffsetInScroller(selectedItemTextEl, scroller, scale);
+  }
+  let alignedLeft = dir === "rtl" ? triggerRect.right - positionerRect.width : triggerRect.left;
+  let verticalOffset = 0;
+  if (valueRect && selectedTextRect) {
+    alignedLeft = positionerRect.left + (dir === "rtl" ? valueRect.right - selectedTextRect.right : valueRect.left - selectedTextRect.left);
+    const valueCenterFromTriggerTop = valueRect.top - triggerRect.top + valueRect.height / 2;
+    verticalOffset = contentOffsetTop + selectedOffset + selectedTextRect.height / 2 - valueCenterFromTriggerTop;
+  }
+  const idealHeight = availableSpaceBeneathTrigger + verticalOffset + marginBottom;
+  let height = Math.min(viewportHeight, idealHeight);
+  const maxHeight = viewportHeight - marginTop - marginBottom;
+  const scrollTopTarget = idealHeight - height;
+  const maxRight = viewportWidth - paddingRight;
+  if (triggerRect.top < triggerCollisionThreshold || triggerRect.bottom > viewportHeight - triggerCollisionThreshold) {
+    onFallback?.("viewport-edge");
+    return EMPTY_RESULT;
+  }
+  const clampedLeft = clampValue(alignedLeft, paddingLeft, maxRight - positionerRect.width);
+  let transformOrigin = "50% 50%";
+  if (selectedTextRect) {
+    const textCenterY = selectedTextRect.top + selectedTextRect.height / 2;
+    const originY = positionerRect.height > 0 ? (textCenterY - positionerRect.top) / positionerRect.height * 100 : 50;
+    transformOrigin = `50% ${clampValue(originY, 0, 100)}%`;
+  }
+  const restorePositioner = captureStyles(positionerEl, POSITIONER_STYLE_KEYS);
+  const restoreContent = captureStyles(contentEl, CONTENT_STYLE_KEYS);
+  positionerEl.style.setProperty("--reference-width", toPx(triggerRect.width));
+  positionerEl.style.position = "fixed";
+  positionerEl.style.left = toPx(clampedLeft);
+  positionerEl.style.height = toPx(height);
+  positionerEl.style.maxHeight = "none";
+  positionerEl.style.marginTop = toPx(marginTop);
+  positionerEl.style.marginBottom = toPx(marginBottom);
+  contentEl.style.height = "100%";
+  const actualMaxScrollTop = Math.max(0, scrollHeight - scroller.clientHeight);
+  const isTopPositioned = scrollTopTarget >= actualMaxScrollTop - SCROLL_EDGE_TOLERANCE_PX2;
+  if (isTopPositioned) height = Math.min(viewportHeight, positionerRect.height) - (scrollTopTarget - actualMaxScrollTop);
+  if (Math.ceil(height) + SCROLL_EDGE_TOLERANCE_PX2 < Math.min(scrollHeight, minHeight)) {
+    restoreContent();
+    restorePositioner();
+    onFallback?.("min-height");
+    return EMPTY_RESULT;
+  }
+  if (isTopPositioned) {
+    const topOffset = Math.max(0, viewportHeight - idealHeight);
+    positionerEl.style.top = positionerRect.height >= maxHeight ? "0px" : toPx(topOffset);
+    positionerEl.style.bottom = "auto";
+    const adjustedHeight = Math.max(0, height - contentOffsetTop);
+    positionerEl.style.height = toPx(adjustedHeight);
+    scroller.scrollTop = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+  } else {
+    positionerEl.style.top = "auto";
+    const naturalHeight = positionerRect.height - scrollerRect.height + scrollHeight;
+    if (naturalHeight < height) {
+      positionerEl.style.bottom = toPx(height - naturalHeight);
+      positionerEl.style.height = toPx(naturalHeight);
+    } else positionerEl.style.bottom = "0px";
+    scroller.scrollTop = scrollTopTarget;
+    if (selectedTextRect && selectedItemTextEl?.isConnected) {
+      const drift = getOffsetInScroller(selectedItemTextEl, scroller, scale) - selectedOffset;
+      if (Math.abs(drift) >= 1) scroller.scrollTop += drift;
+    }
+  }
+  const styles = {};
+  const resolved = [
+    ["--reference-width", toPx(triggerRect.width)],
+    ["position", positionerEl.style.position],
+    ["left", positionerEl.style.left],
+    ["top", positionerEl.style.top],
+    ["bottom", positionerEl.style.bottom],
+    ["height", positionerEl.style.height],
+    ["maxHeight", positionerEl.style.maxHeight],
+    ["marginTop", positionerEl.style.marginTop],
+    ["marginBottom", positionerEl.style.marginBottom]
+  ];
+  for (const [key, value] of resolved) if (value !== "" && value != null) styles[key] = value;
+  return {
+    transformOrigin,
+    styles,
+    cleanup() {
+      restoreContent();
+      restorePositioner();
+    }
+  };
+}
+function trackAlignItemWithTrigger(scope, options) {
+  const { defer = true, listeners = true, onFallback, onPlacementChange, onAligned } = options;
+  let currentCleanup;
+  let fallbackCleanup;
+  let disposed = false;
+  let fellBack = false;
+  let reachedMaxHeight = false;
+  let pendingFrame = null;
+  let scheduleHandle = null;
+  const win = scope.getWin();
+  const clearTransformOrigin = () => {
+    getContentEl(scope)?.style.removeProperty(TRANSFORM_ORIGIN_VAR);
+  };
+  const autoGrow = () => {
+    if (disposed || fellBack || reachedMaxHeight) return;
+    const positionerEl = getPositionerEl(scope);
+    const contentEl = getContentEl(scope);
+    const listEl = getListEl(scope);
+    if (!positionerEl || !contentEl || !listEl) return;
+    const isTopPositioned = positionerEl.style.top === "0px";
+    const isBottomPositioned = positionerEl.style.bottom === "0px";
+    if (!isTopPositioned && !isBottomPositioned) return;
+    const scroller = listEl;
+    const scale = getScale(positionerEl);
+    const currentHeight = positionerEl.getBoundingClientRect().height / scale.y;
+    const positionerStyles = getComputedStyle(positionerEl);
+    const marginTop = parseFloat(positionerStyles.marginTop) || 0;
+    const marginBottom = parseFloat(positionerStyles.marginBottom) || 0;
+    const viewportMax = win.document.documentElement.clientHeight - marginTop - marginBottom;
+    const readMaxHeight = (el) => {
+      const value = parseFloat(getComputedStyle(el).maxHeight);
+      return Number.isFinite(value) && value > 0 ? value : Number.POSITIVE_INFINITY;
+    };
+    const maxAvailableHeight = Math.min(viewportMax, readMaxHeight(scroller), readMaxHeight(contentEl));
+    const scrollTop = scroller.scrollTop;
+    const maxScrollTop = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+    const diff = isTopPositioned ? maxScrollTop - scrollTop : scrollTop;
+    if (diff <= SCROLL_GROWTH_TOLERANCE_PX) return;
+    const nextHeight = Math.min(currentHeight + diff, maxAvailableHeight);
+    if (nextHeight - currentHeight <= SCROLL_GROWTH_TOLERANCE_PX) return;
+    positionerEl.style.height = toPx(nextHeight);
+    if (isBottomPositioned) scroller.scrollTop = 0;
+    else scroller.scrollTop = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+    if (nextHeight >= maxAvailableHeight - SCROLL_GROWTH_TOLERANCE_PX) reachedMaxHeight = true;
+  };
+  const runFallbackPlacement = () => {
+    fallbackCleanup?.();
+    fallbackCleanup = getPlacement(() => getTriggerEl(scope), () => getPositionerEl(scope), {
+      defer: true,
+      ...options.positioning,
+      onComplete(data) {
+        onPlacementChange?.(data.placement);
+      }
+    });
+  };
+  const runAlign = () => {
+    if (disposed || fellBack) return;
+    currentCleanup?.();
+    currentCleanup = void 0;
+    reachedMaxHeight = false;
+    const result = alignItemWithTrigger({
+      triggerEl: getTriggerEl(scope),
+      positionerEl: getPositionerEl(scope),
+      contentEl: getContentEl(scope),
+      scrollerEl: getListEl(scope),
+      valueTextEl: getValueTextEl(scope),
+      selectedItemTextEl: getSelectedItemTextEl(scope),
+      dir: options.dir,
+      minHeight: options.minHeight,
+      triggerCollisionThreshold: options.triggerCollisionThreshold,
+      padding: options.padding,
+      onFallback(reason) {
+        fellBack = true;
+        clearTransformOrigin();
+        detachListeners();
+        onFallback?.(reason);
+        if (!disposed) runFallbackPlacement();
+      }
+    });
+    if (disposed) {
+      result.cleanup();
+      return;
+    }
+    if (fellBack) return;
+    currentCleanup = result.cleanup;
+    getContentEl(scope)?.style.setProperty(TRANSFORM_ORIGIN_VAR, result.transformOrigin);
+    onAligned?.(result.styles);
+  };
+  const scheduleAlign = () => {
+    if (disposed || fellBack || pendingFrame != null) return;
+    pendingFrame = win.requestAnimationFrame(() => {
+      pendingFrame = null;
+      runAlign();
+    });
+  };
+  const onScroll = (event) => {
+    if (contains(getContentEl(scope), event.target)) return;
+    scheduleAlign();
+  };
+  const attachListeners = () => {
+    if (!listeners) return;
+    win.addEventListener("scroll", onScroll, {
+      capture: true,
+      passive: true
+    });
+    win.addEventListener("resize", scheduleAlign);
+  };
+  const detachListeners = () => {
+    win.removeEventListener("scroll", onScroll, true);
+    win.removeEventListener("resize", scheduleAlign);
+  };
+  const boot = () => {
+    if (disposed) return;
+    runAlign();
+    if (!fellBack) attachListeners();
+  };
+  if (defer) scheduleHandle = win.requestAnimationFrame(() => {
+    scheduleHandle = null;
+    boot();
+  });
+  else boot();
+  return {
+    realign: scheduleAlign,
+    autoGrow,
+    cleanup() {
+      disposed = true;
+      if (scheduleHandle != null) win.cancelAnimationFrame(scheduleHandle);
+      if (pendingFrame != null) win.cancelAnimationFrame(pendingFrame);
+      detachListeners();
+      currentCleanup?.();
+      fallbackCleanup?.();
+      clearTransformOrigin();
+    }
+  };
+}
+
+// ../node_modules/.pnpm/@zag-js+select@2.0.0-next.4/node_modules/@zag-js/select/dist/select.machine.mjs
 var { and, not, or } = createGuards();
+var MAX_SCROLL_ATTEMPTS = 10;
+var RELEASE_DELAY = 400;
+var RELEASE_DISTANCE = 8;
 var machine = createMachine({
   props({ props }) {
     return {
       loopFocus: false,
       closeOnSelect: !props.multiple,
-      composite: true,
+      popupType: "listbox",
       defaultValue: [],
       ...props,
       collection: props.collection ?? collection.empty(),
@@ -577,10 +1230,11 @@ var machine = createMachine({
       }
     };
   },
-  context({ prop, bindable, getContext }) {
+  context({ prop, bindable, getContext, getEvent }) {
     const initialValue = prop("value") ?? prop("defaultValue") ?? [];
     const initialSelectedItems = prop("collection").findMany(initialValue);
     return {
+      layer: bindable(() => ({ defaultValue: null })),
       value: bindable(() => ({
         defaultValue: prop("defaultValue"),
         value: prop("value"),
@@ -601,7 +1255,11 @@ var machine = createMachine({
             selectedItemMap: proposed.nextSelectedItemMap
           });
           context.set("selectedItemMap", effective.nextSelectedItemMap);
-          return prop("onValueChange")?.({ value, items: proposed.selectedItems });
+          return prop("onValueChange")?.({
+            value,
+            items: proposed.selectedItems,
+            reason: getValueChangeReason(getEvent())
+          });
         }
       })),
       highlightedValue: bindable(() => ({
@@ -615,28 +1273,35 @@ var machine = createMachine({
           });
         }
       })),
-      currentPlacement: bindable(() => ({
-        defaultValue: void 0
-      })),
-      fieldsetDisabled: bindable(() => ({
-        defaultValue: false
-      })),
-      highlightedItem: bindable(() => ({
-        defaultValue: null
-      })),
+      currentPlacement: bindable(() => ({ defaultValue: void 0 })),
+      fieldsetDisabled: bindable(() => ({ defaultValue: false })),
+      highlightedItem: bindable(() => ({ defaultValue: null })),
       selectedItemMap: bindable(() => {
-        return {
-          defaultValue: createSelectedItemMap({
-            selectedItems: initialSelectedItems,
-            collection: prop("collection")
-          })
-        };
-      })
+        return { defaultValue: createSelectedItemMap({
+          selectedItems: initialSelectedItems,
+          collection: prop("collection")
+        }) };
+      }),
+      scrollArrowVisibility: bindable(() => ({ defaultValue: "none" })),
+      aligned: bindable(() => ({ defaultValue: false })),
+      inputFocused: bindable(() => ({ defaultValue: false })),
+      alignStyles: bindable(() => ({ defaultValue: null }))
     };
   },
   refs() {
     return {
-      typeahead: { ...getByTypeahead.defaultOptions }
+      typeahead: { ...getByTypeahead.defaultOptions },
+      openMethod: null,
+      autoScrollTop: null,
+      autoScrollBottom: null,
+      realignWithTrigger: null,
+      autoGrow: null,
+      liveRegion: null,
+      alignedToTrigger: false,
+      initialFocusFrame: AnimationFrame.create(),
+      triggerFocusFrame: AnimationFrame.create(),
+      pressOrigin: null,
+      triggerPointerType: null
     };
   },
   computed: {
@@ -652,86 +1317,81 @@ var machine = createMachine({
     valueAsString: ({ computed, prop }) => prop("collection").stringifyItems(computed("selectedItems"))
   },
   initialState({ prop }) {
-    const open = prop("open") || prop("defaultOpen");
-    return open ? "open" : "idle";
+    return prop("open") || prop("defaultOpen") ? "open" : "idle";
   },
   entry: ["syncSelectElement"],
+  exit: ["cancelFrames"],
   watch({ context, prop, track, action }) {
     track([() => context.get("value").toString()], () => {
-      action(["syncSelectedItems", "syncSelectElement", "dispatchChangeEvent"]);
+      action([
+        "syncSelectedItems",
+        "syncSelectElement",
+        "dispatchChangeEvent"
+      ]);
     });
     track([() => prop("open")], () => {
       action(["toggleVisibility"]);
     });
     track([() => context.get("highlightedValue")], () => {
-      action(["syncHighlightedItem"]);
+      action(["syncHighlightedItem", "announceHighlightedItem"]);
     });
     track([() => prop("collection").toString()], () => {
-      action(["syncCollection"]);
+      action(["syncCollection", "realignWithTrigger"]);
     });
   },
   on: {
-    "HIGHLIGHTED_VALUE.SET": {
-      actions: ["setHighlightedItem"]
-    },
-    "HIGHLIGHTED_VALUE.CLEAR": {
-      actions: ["clearHighlightedItem"]
-    },
-    "ITEM.SELECT": {
-      actions: ["selectItem"]
-    },
-    "ITEM.CLEAR": {
-      actions: ["clearItem"]
-    },
-    "VALUE.SET": {
-      actions: ["setSelectedItems"]
-    },
-    "VALUE.CLEAR": {
-      actions: ["clearSelectedItems"]
-    },
-    "CLEAR.CLICK": {
-      actions: ["clearSelectedItems", "focusTriggerEl"]
-    }
+    "HIGHLIGHTED_VALUE.SET": { actions: ["setHighlightedItem"] },
+    "INPUT.FOCUS": { actions: ["setInputFocused"] },
+    "ITEM.SELECT": { actions: ["selectItem"] },
+    "ITEM.CLEAR": { actions: ["clearItem"] },
+    "VALUE.SET": { actions: ["setSelectedItems"] },
+    "VALUE.CLEAR": { actions: ["clearSelectedItems"] },
+    "CLEAR.CLICK": { actions: ["clearSelectedItems", "focusTriggerEl"] }
   },
   effects: ["trackFormControlState"],
   states: {
     idle: {
       tags: ["closed"],
       on: {
-        "CONTROLLED.OPEN": [
-          {
-            guard: "isTriggerClickEvent",
-            target: "open",
-            actions: ["setInitialFocus", "highlightFirstSelectedItem"]
-          },
-          {
-            target: "open",
-            actions: ["setInitialFocus"]
-          }
-        ],
-        "TRIGGER.CLICK": [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnOpen"]
-          },
-          {
-            target: "open",
-            actions: ["invokeOnOpen", "setInitialFocus", "highlightFirstSelectedItem"]
-          }
-        ],
-        "TRIGGER.FOCUS": {
-          target: "focused"
-        },
-        OPEN: [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnOpen"]
-          },
-          {
-            target: "open",
-            actions: ["setInitialFocus", "invokeOnOpen"]
-          }
-        ]
+        "CONTROLLED.OPEN": [{
+          guard: "isTriggerClickEvent",
+          target: "open",
+          actions: ["setInitialFocus", "highlightFirstSelectedItem"]
+        }, {
+          target: "open",
+          actions: ["setInitialFocus"]
+        }],
+        "TRIGGER.CLICK": [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnOpen"]
+        }, {
+          target: "open",
+          actions: [
+            "invokeOnOpen",
+            "setInitialFocus",
+            "highlightFirstSelectedItem"
+          ]
+        }],
+        "TRIGGER.POINTER_DOWN": [{
+          guard: "isOpenControlled",
+          actions: ["setPressOrigin", "invokeOnOpen"]
+        }, {
+          target: "open",
+          actions: [
+            "setPressOrigin",
+            "invokeOnOpen",
+            "setInitialFocus",
+            "highlightFirstSelectedItem"
+          ]
+        }],
+        "TRIGGER.FOCUS": { target: "focused" },
+        OPEN: [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnOpen"]
+        }, {
+          target: "open",
+          actions: ["setInitialFocus", "invokeOnOpen"]
+        }]
       }
     },
     focused: {
@@ -758,79 +1418,84 @@ var machine = createMachine({
             actions: ["setInitialFocus"]
           }
         ],
-        OPEN: [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnOpen"]
-          },
-          {
-            target: "open",
-            actions: ["setInitialFocus", "invokeOnOpen"]
-          }
-        ],
-        "TRIGGER.BLUR": {
-          target: "idle"
-        },
-        "TRIGGER.CLICK": [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnOpen"]
-          },
-          {
-            target: "open",
-            actions: ["setInitialFocus", "invokeOnOpen", "highlightFirstSelectedItem"]
-          }
-        ],
-        "TRIGGER.ENTER": [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnOpen"]
-          },
-          {
-            target: "open",
-            actions: ["setInitialFocus", "invokeOnOpen", "highlightComputedFirstItem"]
-          }
-        ],
-        "TRIGGER.ARROW_UP": [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnOpen"]
-          },
-          {
-            target: "open",
-            actions: ["setInitialFocus", "invokeOnOpen", "highlightComputedLastItem"]
-          }
-        ],
-        "TRIGGER.ARROW_DOWN": [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnOpen"]
-          },
-          {
-            target: "open",
-            actions: ["setInitialFocus", "invokeOnOpen", "highlightComputedFirstItem"]
-          }
-        ],
-        "TRIGGER.ARROW_LEFT": [
-          {
-            guard: and(not("multiple"), "hasSelectedItems"),
-            actions: ["selectPreviousItem"]
-          },
-          {
-            guard: not("multiple"),
-            actions: ["selectLastItem"]
-          }
-        ],
-        "TRIGGER.ARROW_RIGHT": [
-          {
-            guard: and(not("multiple"), "hasSelectedItems"),
-            actions: ["selectNextItem"]
-          },
-          {
-            guard: not("multiple"),
-            actions: ["selectFirstItem"]
-          }
-        ],
+        OPEN: [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnOpen"]
+        }, {
+          target: "open",
+          actions: ["setInitialFocus", "invokeOnOpen"]
+        }],
+        "TRIGGER.BLUR": { target: "idle" },
+        "TRIGGER.CLICK": [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnOpen"]
+        }, {
+          target: "open",
+          actions: [
+            "setInitialFocus",
+            "invokeOnOpen",
+            "highlightFirstSelectedItem"
+          ]
+        }],
+        "TRIGGER.POINTER_DOWN": [{
+          guard: "isOpenControlled",
+          actions: ["setPressOrigin", "invokeOnOpen"]
+        }, {
+          target: "open",
+          actions: [
+            "setPressOrigin",
+            "setInitialFocus",
+            "invokeOnOpen",
+            "highlightFirstSelectedItem"
+          ]
+        }],
+        "TRIGGER.ENTER": [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnOpen"]
+        }, {
+          target: "open",
+          actions: [
+            "setInitialFocus",
+            "invokeOnOpen",
+            "highlightComputedFirstItem"
+          ]
+        }],
+        "TRIGGER.ARROW_UP": [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnOpen"]
+        }, {
+          target: "open",
+          actions: [
+            "setInitialFocus",
+            "invokeOnOpen",
+            "highlightComputedLastItem"
+          ]
+        }],
+        "TRIGGER.ARROW_DOWN": [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnOpen"]
+        }, {
+          target: "open",
+          actions: [
+            "setInitialFocus",
+            "invokeOnOpen",
+            "highlightComputedFirstItem"
+          ]
+        }],
+        "TRIGGER.ARROW_LEFT": [{
+          guard: and(not("multiple"), "hasSelectedItems"),
+          actions: ["selectPreviousItem"]
+        }, {
+          guard: not("multiple"),
+          actions: ["selectLastItem"]
+        }],
+        "TRIGGER.ARROW_RIGHT": [{
+          guard: and(not("multiple"), "hasSelectedItems"),
+          actions: ["selectNextItem"]
+        }, {
+          guard: not("multiple"),
+          actions: ["selectFirstItem"]
+        }],
         "TRIGGER.HOME": {
           guard: not("multiple"),
           actions: ["selectFirstItem"]
@@ -847,20 +1512,32 @@ var machine = createMachine({
     },
     open: {
       tags: ["open"],
-      exit: ["scrollContentToTop"],
-      effects: ["trackDismissableElement", "trackFocusVisible", "computePlacement", "scrollToHighlightedItem"],
+      exit: [
+        "scrollToTop",
+        "cleanupScrollArrows",
+        "clearPlacementState",
+        "clearInputFocused",
+        "cancelInitialFocus",
+        "clearPressOrigin"
+      ],
+      effects: [
+        "trackDismissableElement",
+        "trackFocusVisible",
+        "computePlacement",
+        "scrollToHighlightedItem",
+        "trackScrollArrowVisibility",
+        "trackLiveRegion",
+        "trackPressRelease"
+      ],
       on: {
-        "CONTROLLED.CLOSE": [
-          {
-            guard: "restoreFocus",
-            target: "focused",
-            actions: ["focusTriggerEl", "clearHighlightedItem"]
-          },
-          {
-            target: "idle",
-            actions: ["clearHighlightedItem"]
-          }
-        ],
+        "CONTROLLED.CLOSE": [{
+          guard: "restoreFocus",
+          target: "focused",
+          actions: ["focusTriggerEl", "clearHighlightedItem"]
+        }, {
+          target: "idle",
+          actions: ["clearHighlightedItem"]
+        }],
         CLOSE: [
           {
             guard: "isOpenControlled",
@@ -869,23 +1546,50 @@ var machine = createMachine({
           {
             guard: "restoreFocus",
             target: "focused",
-            actions: ["invokeOnClose", "focusTriggerEl", "clearHighlightedItem"]
+            actions: [
+              "invokeOnClose",
+              "focusTriggerEl",
+              "clearHighlightedItem"
+            ]
           },
           {
             target: "idle",
             actions: ["invokeOnClose", "clearHighlightedItem"]
           }
         ],
-        "TRIGGER.CLICK": [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnClose"]
-          },
-          {
-            target: "focused",
-            actions: ["invokeOnClose", "clearHighlightedItem"]
-          }
-        ],
+        "TRIGGER.CLICK": [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnClose"]
+        }, {
+          target: "focused",
+          actions: ["invokeOnClose", "clearHighlightedItem"]
+        }],
+        "TRIGGER.POINTER_DOWN": [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnClose"]
+        }, {
+          target: "focused",
+          actions: [
+            "invokeOnClose",
+            "focusTriggerEl",
+            "clearHighlightedItem"
+          ]
+        }],
+        "PRESS.RELEASE": [{
+          guard: and("hasReleasedItem", "isDeliberateRelease"),
+          actions: ["clearPressOrigin", "clickReleasedItem"]
+        }, { actions: ["clearPressOrigin"] }],
+        "CONTENT.TAB": [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnClose", "focusAdjacentTabbable"]
+        }, {
+          target: "idle",
+          actions: [
+            "invokeOnClose",
+            "clearHighlightedItem",
+            "focusAdjacentTabbable"
+          ]
+        }],
         "ITEM.CLICK": [
           {
             guard: and("closeOnSelect", "isOpenControlled"),
@@ -894,18 +1598,17 @@ var machine = createMachine({
           {
             guard: "closeOnSelect",
             target: "focused",
-            actions: ["selectHighlightedItem", "invokeOnClose", "focusTriggerEl", "clearHighlightedItem"]
+            actions: [
+              "selectHighlightedItem",
+              "invokeOnClose",
+              "focusTriggerEl",
+              "clearHighlightedItem"
+            ]
           },
-          {
-            actions: ["selectHighlightedItem"]
-          }
+          { actions: ["selectHighlightedItem"] }
         ],
-        "CONTENT.HOME": {
-          actions: ["highlightFirstItem"]
-        },
-        "CONTENT.END": {
-          actions: ["highlightLastItem"]
-        },
+        "CONTENT.HOME": { actions: ["highlightFirstItem"] },
+        "CONTENT.END": { actions: ["highlightLastItem"] },
         "CONTENT.ARROW_DOWN": [
           {
             guard: and("hasHighlightedItem", "loop", "isLastItemHighlighted"),
@@ -915,9 +1618,7 @@ var machine = createMachine({
             guard: "hasHighlightedItem",
             actions: ["highlightNextItem"]
           },
-          {
-            actions: ["highlightFirstItem"]
-          }
+          { actions: ["highlightFirstItem"] }
         ],
         "CONTENT.ARROW_UP": [
           {
@@ -928,22 +1629,14 @@ var machine = createMachine({
             guard: "hasHighlightedItem",
             actions: ["highlightPreviousItem"]
           },
-          {
-            actions: ["highlightLastItem"]
-          }
+          { actions: ["highlightLastItem"] }
         ],
-        "CONTENT.TYPEAHEAD": {
-          actions: ["highlightMatchingItem"]
-        },
-        "ITEM.POINTER_MOVE": {
-          actions: ["highlightItem"]
-        },
-        "ITEM.POINTER_LEAVE": {
-          actions: ["clearHighlightedItem"]
-        },
-        "POSITIONING.SET": {
-          actions: ["reposition"]
-        }
+        "CONTENT.TYPEAHEAD": { actions: ["highlightMatchingItem"] },
+        "ITEM.POINTER_MOVE": { actions: ["highlightItem"] },
+        "ITEM.POINTER_LEAVE": { actions: ["clearHighlightedItem"] },
+        "POSITIONING.SET": { actions: ["reposition"] },
+        "SCROLL_ARROW.POINTER_MOVE": { actions: ["startAutoScroll"] },
+        "SCROLL_ARROW.POINTER_LEAVE": { actions: ["stopAutoScroll"] }
       }
     }
   },
@@ -957,9 +1650,16 @@ var machine = createMachine({
       isLastItemHighlighted: ({ context, prop }) => context.get("highlightedValue") === prop("collection").lastValue,
       closeOnSelect: ({ prop, event }) => !!(event.closeOnSelect ?? prop("closeOnSelect")),
       restoreFocus: ({ event }) => restoreFocusFn(event),
-      // guard assertions (for controlled mode)
       isOpenControlled: ({ prop }) => prop("open") !== void 0,
-      isTriggerClickEvent: ({ event }) => event.previousEvent?.type === "TRIGGER.CLICK",
+      isTriggerClickEvent: ({ event }) => event.previousEvent?.type === "TRIGGER.CLICK" || event.previousEvent?.type === "TRIGGER.POINTER_DOWN",
+      hasReleasedItem: ({ event }) => event.value != null,
+      isDeliberateRelease: ({ refs, event, context }) => {
+        const origin = refs.get("pressOrigin");
+        if (!origin) return false;
+        if (event.time - origin.time >= RELEASE_DELAY) return true;
+        if (context.get("value").includes(event.value)) return false;
+        return Math.hypot(event.point.x - origin.x, event.point.y - origin.y) >= RELEASE_DISTANCE;
+      },
       isTriggerEnterEvent: ({ event }) => event.previousEvent?.type === "TRIGGER.ENTER",
       isTriggerArrowUpEvent: ({ event }) => event.previousEvent?.type === "TRIGGER.ARROW_UP",
       isTriggerArrowDownEvent: ({ event }) => event.previousEvent?.type === "TRIGGER.ARROW_DOWN"
@@ -979,12 +1679,16 @@ var machine = createMachine({
           }
         });
       },
-      trackDismissableElement({ scope, send, prop }) {
+      trackDismissableElement({ scope, send, prop, context }) {
         const contentEl = () => getContentEl(scope);
         let restoreFocus = true;
         return trackDismissableElement(contentEl, {
           type: "listbox",
+          onLayerChange(layer) {
+            context.set("layer", layer);
+          },
           defer: true,
+          getRootNode: scope.getRootNode,
           exclude: [getTriggerEl(scope), getClearTriggerEl(scope)],
           onFocusOutside: prop("onFocusOutside"),
           onPointerDownOutside: prop("onPointerDownOutside"),
@@ -992,31 +1696,106 @@ var machine = createMachine({
             prop("onInteractOutside")?.(event);
             restoreFocus = !(event.detail.focusable || event.detail.contextmenu);
           },
-          onDismiss() {
-            send({ type: "CLOSE", src: "interact-outside", restoreFocus });
+          onDismiss(event) {
+            send({
+              type: "CLOSE",
+              src: getDismissReason(event),
+              restoreFocus,
+              focusVisible: event?.type === "keydown"
+            });
           }
         });
       },
-      computePlacement({ context, prop, scope }) {
+      computePlacement({ context, prop, scope, refs }) {
         const positioning = prop("positioning");
         context.set("currentPlacement", positioning.placement);
-        const triggerEl = () => getTriggerEl(scope);
-        const positionerEl = () => getPositionerEl(scope);
-        return getPlacement(triggerEl, positionerEl, {
+        const onPlacementChange = (placement) => {
+          context.set("currentPlacement", placement);
+        };
+        if (!prop("alignItemWithTrigger") || prop("popupType") === "dialog" || refs.get("openMethod") === "touch") return getPlacement(() => getTriggerEl(scope), () => getPositionerEl(scope), {
           defer: true,
           ...positioning,
-          onComplete(data) {
-            context.set("currentPlacement", data.placement);
+          onComplete: (data) => onPlacementChange(data.placement)
+        });
+        refs.set("alignedToTrigger", false);
+        const tracker = trackAlignItemWithTrigger(scope, {
+          dir: prop("dir"),
+          positioning,
+          onPlacementChange,
+          onAligned(styles) {
+            refs.set("alignedToTrigger", true);
+            context.set("alignStyles", styles);
+            context.set("aligned", true);
           }
         });
+        refs.set("realignWithTrigger", tracker.realign);
+        refs.set("autoGrow", tracker.autoGrow);
+        return tracker.cleanup;
       },
-      scrollToHighlightedItem({ context, prop, scope }) {
+      trackScrollArrowVisibility({ context, scope }) {
+        const exec = () => {
+          const next = computeScrollArrowVisibility(getListEl(scope));
+          context.set("scrollArrowVisibility", next);
+        };
+        let listEl = null;
+        let unobserveResize;
+        const win = scope.getWin();
+        const cancelFrame = raf(() => {
+          exec();
+          listEl = getListEl(scope);
+          if (!listEl) return;
+          unobserveResize = resizeObserverContentBox.observe(listEl, exec);
+          listEl.addEventListener("scroll", exec, { passive: true });
+          win.addEventListener("resize", exec);
+        });
+        return () => {
+          cancelFrame();
+          unobserveResize?.();
+          listEl?.removeEventListener("scroll", exec);
+          win.removeEventListener("resize", exec);
+        };
+      },
+      trackPressRelease({ refs, scope, send }) {
+        if (!refs.get("pressOrigin")) return;
+        const doc = scope.getDoc();
+        const onPointerUp = (event) => {
+          cleanup();
+          send({
+            type: "PRESS.RELEASE",
+            value: getEnabledItemElFromTarget(scope, getEventTarget(event))?.dataset.value ?? null,
+            point: {
+              x: event.clientX,
+              y: event.clientY
+            },
+            time: event.timeStamp
+          });
+        };
+        const onPressEnd = () => {
+          cleanup();
+          refs.set("pressOrigin", null);
+        };
+        const cleanups = [
+          addDomEvent(doc, "pointerup", onPointerUp, true),
+          addDomEvent(doc, "pointerdown", onPressEnd, true),
+          addDomEvent(doc, "pointercancel", onPressEnd, true)
+        ];
+        const cleanup = () => cleanups.forEach((fn) => fn());
+        return cleanup;
+      },
+      trackLiveRegion({ refs, scope }) {
+        const liveRegion = createLiveRegion({
+          level: "assertive",
+          document: scope.getDoc()
+        });
+        refs.set("liveRegion", liveRegion);
+        return () => liveRegion.destroy();
+      },
+      scrollToHighlightedItem({ context, prop, scope, refs }) {
         const exec = (immediate) => {
           const highlightedValue = context.get("highlightedValue");
           if (highlightedValue == null) return;
-          const modality = getInteractionModality();
-          if (modality === "pointer") return;
-          const contentEl2 = getContentEl(scope);
+          if (getInteractionModality() === "pointer") return;
+          const listEl2 = getListEl(scope);
           const scrollToIndexFn = prop("scrollToIndexFn");
           if (scrollToIndexFn) {
             const highlightedIndex = prop("collection").indexOf(highlightedValue);
@@ -1028,20 +1807,37 @@ var machine = createMachine({
             return;
           }
           const itemEl = getItemEl(scope, highlightedValue);
-          scrollIntoView(itemEl, { rootEl: contentEl2, block: "nearest" });
+          if (immediate) scrollIntoView(itemEl, {
+            rootEl: listEl2,
+            block: "center"
+          });
+          else scrollToNearest(itemEl, { rootEl: listEl2 });
         };
-        raf(() => {
+        let attempts = 0;
+        let cleanupRaf;
+        const scrollWhenScrollable = () => {
+          if (context.get("aligned") || refs.get("alignedToTrigger")) return;
+          const el = getListEl(scope);
+          if (el && !isScrollable(el) && attempts++ < MAX_SCROLL_ATTEMPTS) {
+            cleanupRaf = raf(scrollWhenScrollable);
+            return;
+          }
           setInteractionModality("virtual");
           exec(true);
-        });
-        const contentEl = () => getContentEl(scope);
-        return observeAttributes(contentEl, {
+        };
+        cleanupRaf = raf(scrollWhenScrollable);
+        const listEl = () => getListEl(scope);
+        const cleanupObserver = observeAttributes(listEl, {
           defer: true,
           attributes: ["data-activedescendant"],
           callback() {
             exec(false);
           }
         });
+        return () => {
+          cleanupRaf?.();
+          cleanupObserver?.();
+        };
       }
     },
     actions: {
@@ -1058,7 +1854,10 @@ var machine = createMachine({
         });
       },
       toggleVisibility({ send, prop, event }) {
-        send({ type: prop("open") ? "CONTROLLED.OPEN" : "CONTROLLED.CLOSE", previousEvent: event });
+        send({
+          type: prop("open") ? "CONTROLLED.OPEN" : "CONTROLLED.CLOSE",
+          previousEvent: event
+        });
       },
       highlightPreviousItem({ context, prop }) {
         const highlightedValue = context.get("highlightedValue");
@@ -1082,27 +1881,59 @@ var machine = createMachine({
         const value = prop("collection").lastValue;
         context.set("highlightedValue", value);
       },
-      setInitialFocus({ scope }) {
-        raf(() => {
+      setInitialFocus({ prop, scope, refs }) {
+        refs.get("initialFocusFrame").request(() => {
           const element = getInitialFocus({
-            root: getContentEl(scope)
+            root: getContentEl(scope),
+            getInitialEl: prop("initialFocusEl")
           });
-          element?.focus({ preventScroll: true });
+          if (!element) return;
+          element.focus({ preventScroll: true });
         });
       },
-      focusTriggerEl({ event, scope }) {
+      focusTriggerEl({ event, scope, refs }) {
         if (!restoreFocusFn(event)) return;
-        raf(() => {
-          const element = getTriggerEl(scope);
-          element?.focus({ preventScroll: true });
+        const focusOptions = getReturnFocusOptions(event);
+        refs.get("triggerFocusFrame").request(() => {
+          getTriggerEl(scope)?.focus(focusOptions);
         });
+      },
+      setPressOrigin({ refs, event }) {
+        refs.set("pressOrigin", event.point ? {
+          ...event.point,
+          time: event.time
+        } : null);
+      },
+      clearPressOrigin({ refs }) {
+        refs.set("pressOrigin", null);
+      },
+      clickReleasedItem({ send, event }) {
+        send({
+          type: "ITEM.CLICK",
+          src: "item-select",
+          value: event.value
+        });
+      },
+      focusAdjacentTabbable({ scope, event }) {
+        const triggerEl = getTriggerEl(scope);
+        const exclude = getPositionerEl(scope);
+        (getAdjacentTabbable(triggerEl, {
+          exclude,
+          backward: event.shiftKey
+        }) ?? triggerEl)?.focus({ preventScroll: true });
+      },
+      cancelInitialFocus({ refs }) {
+        refs.get("initialFocusFrame").cancel();
+      },
+      cancelFrames({ refs }) {
+        refs.get("initialFocusFrame").cancel();
+        refs.get("triggerFocusFrame").cancel();
       },
       selectHighlightedItem({ context, prop, event }) {
         let value = event.value ?? context.get("highlightedValue");
         if (value == null || !prop("collection").has(value)) return;
         prop("onSelect")?.({ value });
-        const nullable = prop("deselectable") && !prop("multiple") && context.get("value").includes(value);
-        value = nullable ? null : value;
+        value = prop("deselectable") && !prop("multiple") && context.get("value").includes(value) ? null : value;
         context.set("value", (prev) => {
           if (value == null) return [];
           if (prop("multiple")) return addOrRemove(prev, value);
@@ -1141,10 +1972,15 @@ var machine = createMachine({
       clearHighlightedItem({ context }) {
         context.set("highlightedValue", null);
       },
+      setInputFocused({ context }) {
+        context.set("inputFocused", true);
+      },
+      clearInputFocused({ context }) {
+        context.set("inputFocused", false);
+      },
       selectItem({ context, prop, event }) {
         prop("onSelect")?.({ value: event.value });
-        const nullable = prop("deselectable") && !prop("multiple") && context.get("value").includes(event.value);
-        const value = nullable ? null : event.value;
+        const value = prop("deselectable") && !prop("multiple") && context.get("value").includes(event.value) ? null : event.value;
         context.set("value", (prev) => {
           if (value == null) return [];
           if (prop("multiple")) return addOrRemove(prev, value);
@@ -1186,7 +2022,40 @@ var machine = createMachine({
         if (value == null) return;
         context.set("value", [value]);
       },
-      scrollContentToTop({ prop, scope }) {
+      cleanupScrollArrows({ context, refs }) {
+        context.set("scrollArrowVisibility", "none");
+        refs.get("autoScrollTop")?.stop();
+        refs.get("autoScrollBottom")?.stop();
+      },
+      clearPlacementState({ context }) {
+        context.set("currentPlacement", void 0);
+        context.set("aligned", false);
+        context.set("alignStyles", null);
+      },
+      startAutoScroll({ refs, scope, prop, event }) {
+        const placement = event.placement;
+        const key = placement === "top" ? "autoScrollTop" : "autoScrollBottom";
+        let handlers = refs.get(key);
+        if (!handlers) {
+          handlers = createAutoScroll({
+            placement,
+            getScroller: () => getListEl(scope),
+            getItems: () => prop("scrollToIndexFn") ? [] : getItemEls(scope),
+            getWin: () => scope.getWin(),
+            onStep: () => refs.get("autoGrow")?.()
+          });
+          refs.set(key, handlers);
+        }
+        handlers.start();
+      },
+      stopAutoScroll({ refs, event }) {
+        const key = event.placement === "top" ? "autoScrollTop" : "autoScrollBottom";
+        refs.get(key)?.stop();
+      },
+      realignWithTrigger({ refs }) {
+        refs.get("realignWithTrigger")?.();
+      },
+      scrollToTop({ prop, scope }) {
         if (prop("scrollToIndexFn")) {
           const firstValue = prop("collection").firstValue;
           prop("scrollToIndexFn")?.({
@@ -1194,15 +2063,21 @@ var machine = createMachine({
             immediate: true,
             getElement: () => getItemEl(scope, firstValue)
           });
-        } else {
-          getContentEl(scope)?.scrollTo(0, 0);
-        }
+        } else getListEl(scope)?.scrollTo(0, 0);
       },
-      invokeOnOpen({ prop, context }) {
-        prop("onOpenChange")?.({ open: true, value: context.get("value") });
+      invokeOnOpen({ prop, context, event }) {
+        prop("onOpenChange")?.({
+          open: true,
+          value: context.get("value"),
+          reason: getOpenChangeReason(event)
+        });
       },
-      invokeOnClose({ prop, context }) {
-        prop("onOpenChange")?.({ open: false, value: context.get("value") });
+      invokeOnClose({ prop, context, event }) {
+        prop("onOpenChange")?.({
+          open: false,
+          value: context.get("value"),
+          reason: getOpenChangeReason(event)
+        });
       },
       syncSelectElement({ context, prop, scope }) {
         const selectEl = getHiddenSelectEl(scope);
@@ -1211,14 +2086,18 @@ var machine = createMachine({
           selectEl.selectedIndex = -1;
           return;
         }
-        for (const option of selectEl.options) {
-          option.selected = context.get("value").includes(option.value);
-        }
+        for (const option of selectEl.options) option.selected = context.get("value").includes(option.value);
       },
       syncCollection({ context, prop }) {
         const collection2 = prop("collection");
-        const highlightedItem = collection2.find(context.get("highlightedValue"));
-        if (highlightedItem) context.set("highlightedItem", highlightedItem);
+        const highlightedValue = context.get("highlightedValue");
+        if (highlightedValue != null && !collection2.has(highlightedValue)) {
+          context.set("highlightedValue", null);
+          context.set("highlightedItem", null);
+        } else {
+          const highlightedItem = collection2.find(highlightedValue);
+          if (highlightedItem) context.set("highlightedItem", highlightedItem);
+        }
         const next = deriveSelectionState({
           values: context.get("value"),
           collection: collection2,
@@ -1240,24 +2119,58 @@ var machine = createMachine({
         const highlightedItem = highlightedValue ? collection2.find(highlightedValue) : null;
         context.set("highlightedItem", highlightedItem);
       },
+      announceHighlightedItem({ context, prop, refs, scope }) {
+        const value = context.get("highlightedValue");
+        if (value == null) {
+          refs.get("liveRegion")?.clear();
+          return;
+        }
+        if (scope.isActiveElement(getListEl(scope)) && !isApple()) return;
+        const collection2 = prop("collection");
+        const label = collection2.stringifyItem(collection2.find(value));
+        if (!label) return;
+        const selected = context.get("value").includes(value);
+        const formatter = prop("translations")?.itemAnnouncement;
+        const message = formatter ? formatter({
+          value,
+          label,
+          selected
+        }) : selected ? `${label}, selected` : label;
+        refs.get("liveRegion")?.announce(message);
+      },
       dispatchChangeEvent({ scope }) {
         queueMicrotask(() => {
           const node = getHiddenSelectEl(scope);
           if (!node) return;
-          const win = scope.getWin();
-          const evt = new win.Event("change", { bubbles: true, composed: true });
+          const evt = new (scope.getWin()).Event("change", {
+            bubbles: true,
+            composed: true
+          });
           node.dispatchEvent(markAsInternalChangeEvent(evt));
         });
       }
     }
   }
 });
+function getOpenChangeReason(event) {
+  return event.src;
+}
+function getValueChangeReason(event) {
+  return (event.previousEvent ?? event).src;
+}
 function restoreFocusFn(event) {
   const v = event.restoreFocus ?? event.previousEvent?.restoreFocus;
   return v == null || !!v;
 }
+function getReturnFocusOptions(event) {
+  return event.focusVisible ?? event.previousEvent?.focusVisible ? {
+    preventScroll: true,
+    focusVisible: true
+  } : { preventScroll: true };
+}
 
 // components/select.ts
+var parts2 = anatomy.build();
 var Select = class extends Component {
   _options = [];
   hasGroups = false;
@@ -1294,49 +2207,39 @@ var Select = class extends Component {
     return this.zagConnect(connect);
   }
   applyItemProps() {
-    const contentEl = this.el.querySelector(
-      '[data-scope="select"][data-part="content"]'
-    );
+    const contentEl = this.queryPart(parts2.content);
     if (!contentEl) return;
-    const isOwnedByContent = (el) => el.closest('[data-scope="select"][data-part="content"]') === contentEl;
-    contentEl.querySelectorAll('[data-scope="select"][data-part="item-group"]').forEach((groupEl) => {
+    const isOwnedByContent = (el) => el.closest("[data-select-content]") === contentEl;
+    contentEl.querySelectorAll("[data-select-item-group]").forEach((groupEl) => {
       if (!isOwnedByContent(groupEl)) return;
       const groupId = groupEl.dataset.id ?? "";
       this.spreadProps(groupEl, this.api.getItemGroupProps({ id: groupId }));
-      const labelEl = groupEl.querySelector(
-        '[data-scope="select"][data-part="item-group-label"]'
-      );
+      const labelEl = this.queryPart(parts2.itemGroupLabel, { root: groupEl });
       if (labelEl) {
         this.spreadProps(labelEl, this.api.getItemGroupLabelProps({ htmlFor: groupId }));
       }
     });
-    contentEl.querySelectorAll('[data-scope="select"][data-part="item"]').forEach((itemEl) => {
+    contentEl.querySelectorAll("[data-select-item]").forEach((itemEl) => {
       if (!isOwnedByContent(itemEl)) return;
       const value = itemEl.dataset.value ?? "";
       if (!value) return;
       const item = this.options.find((i) => String(itemValue(i)) === String(value));
       if (!item) return;
       this.spreadProps(itemEl, this.api.getItemProps({ item }));
-      const textEl = itemEl.querySelector(
-        '[data-scope="select"][data-part="item-text"]'
-      );
+      const textEl = this.queryPart(parts2.itemText, { root: itemEl });
       if (textEl) {
         this.spreadProps(textEl, this.api.getItemTextProps({ item }));
       }
-      const indicatorEl = itemEl.querySelector(
-        '[data-scope="select"][data-part="item-indicator"]'
-      );
+      const indicatorEl = this.queryPart(parts2.itemIndicator, { root: itemEl });
       if (indicatorEl) {
         this.spreadProps(indicatorEl, this.api.getItemIndicatorProps({ item }));
       }
     });
   }
   render() {
-    const root = this.el.querySelector('[data-scope="select"][data-part="root"]') ?? this.el;
+    const root = this.queryPart(parts2.root) ?? this.el;
     this.spreadProps(root, this.api.getRootProps());
-    const valueInput = this.el.querySelector(
-      '[data-scope="select"][data-part="value-input"]'
-    );
+    const valueInput = this.queryPart(corexPart("select", "value-input"));
     const formArrayName = getString(this.el, "hiddenSelectName");
     if (valueInput) {
       syncInputFormAssociation(valueInput, this.el);
@@ -1345,9 +2248,7 @@ var Select = class extends Component {
         valueInput.value = valueStr;
       }
     }
-    const hiddenSelect = this.el.querySelector(
-      '[data-scope="select"][data-part="hidden-select"]'
-    );
+    const hiddenSelect = this.queryPart(corexPart("select", "hidden-select"));
     if (hiddenSelect) {
       this.spreadProps(hiddenSelect, this.api.getHiddenSelectProps());
       if (formArrayName) {
@@ -1380,13 +2281,21 @@ var Select = class extends Component {
       }
       syncInputFormAssociation(hiddenSelect, this.el);
     }
-    ["label", "control", "trigger", "indicator", "clear-trigger", "positioner"].forEach((part) => {
-      const el = this.el.querySelector(`[data-scope="select"][data-part="${part}"]`);
-      if (!el) return;
-      this.spreadProps(el, this.api[partPropsMethod(part)]());
-    });
+    const staticParts = [
+      [parts2.label, () => this.api.getLabelProps()],
+      [parts2.control, () => this.api.getControlProps()],
+      [parts2.trigger, () => this.api.getTriggerProps()],
+      [parts2.indicator, () => this.api.getIndicatorProps()],
+      [parts2.clearTrigger, () => this.api.getClearTriggerProps()],
+      [parts2.positioner, () => this.api.getPositionerProps()],
+      [parts2.list, () => this.api.getListProps()]
+    ];
+    for (const [part, props] of staticParts) {
+      const el = this.queryPart(part);
+      if (el) this.spreadProps(el, props());
+    }
     const valueText = this.el.querySelector(
-      '[data-scope="select"][data-part="trigger"] [data-scope="select"][data-part="item-text"]'
+      "[data-select-trigger] [data-select-item-text]"
     );
     if (valueText && this.el.dataset.updateTrigger !== "false") {
       this.refreshPlaceholder();
@@ -1401,9 +2310,7 @@ var Select = class extends Component {
         valueText.textContent = valueAsString || this.placeholder;
       }
     }
-    const contentEl = this.el.querySelector(
-      '[data-scope="select"][data-part="content"]'
-    );
+    const contentEl = this.queryPart(parts2.content);
     if (contentEl) {
       this.spreadProps(contentEl, this.api.getContentProps());
       this.applyItemProps();
@@ -1412,10 +2319,9 @@ var Select = class extends Component {
 };
 
 // hooks/select.ts
+var parts3 = anatomy.build();
 function selectHiddenSelectForForm(el) {
-  const hiddenSelect = el.querySelector(
-    '[data-scope="select"][data-part="hidden-select"]'
-  );
+  const hiddenSelect = el.querySelector(partSelector(corexPart("select", "hidden-select")));
   if (!hiddenSelect) return null;
   const formArrayName = getString(el, "hiddenSelectName");
   if (formArrayName) {
@@ -1450,17 +2356,13 @@ function syncSelectHiddenInputForPhoenix(el, values) {
     syncSelectHiddenSelectForPhoenix(hiddenSelect, values);
     return;
   }
-  const valueInput = el.querySelector(
-    '[data-scope="select"][data-part="value-input"]'
-  );
+  const valueInput = el.querySelector(partSelector(corexPart("select", "value-input")));
   if (!valueInput) return;
   notifyPhoenixFormChange(valueInput, formatSelectHiddenValue(el, values));
 }
 function syncControlledValueInputFromServer(el, values) {
   if (!getBoolean(el, "controlled")) return;
-  const valueInput = el.querySelector(
-    '[data-scope="select"][data-part="value-input"]'
-  );
+  const valueInput = el.querySelector(partSelector(corexPart("select", "value-input")));
   if (!valueInput?.name) return;
   const next = formatSelectHiddenValue(el, values);
   if (valueInput.value !== next) {
@@ -1524,9 +2426,9 @@ function selectZagPropsBase(el, onValueChange) {
 function reapplySelectInteractiveState(el) {
   el.removeAttribute("data-loading");
   if (getBoolean(el, "disabled") || getBoolean(el, "readonly")) return;
-  const trigger = el.querySelector('[data-scope="select"][data-part="trigger"]');
+  const trigger = el.querySelector(partSelector(parts3.trigger));
   if (!trigger || getBoolean(trigger, "disabled")) return;
-  trigger.disabled = false;
+  if (trigger instanceof HTMLButtonElement) trigger.disabled = false;
   trigger.removeAttribute("disabled");
 }
 var SelectHook = createZagLiveHook({

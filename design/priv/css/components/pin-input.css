@@ -6,49 +6,49 @@
  max-width: var(--container-md);
  }
 
- .pin-input[data-loading] [data-scope="pin-input"][data-part="root"] {
+ .pin-input[data-loading] [data-pin-input-root] {
  @apply ui-loading;
  }
 
- .pin-input [data-scope="pin-input"][data-part="root"] {
+ .pin-input [data-pin-input-root] {
  gap: var(--spacing-space);
  position: relative;
  }
 
- .pin-input [data-scope="pin-input"][data-part="array-inputs"] {
+ .pin-input [data-pin-input-array-inputs] {
  display: contents;
  }
 
- .pin-input [data-scope="pin-input"][data-part="root"][data-disabled] {
+ .pin-input [data-pin-input-root][data-disabled] {
  opacity: 0.6;
  pointer-events: none;
  }
 
- .pin-input [data-scope="pin-input"][data-part="label"][data-invalid] {
+ .pin-input [data-pin-input-label][data-invalid] {
  color: var(--color-ink);
  }
 
- .pin-input [data-scope="pin-input"][data-part="label"][data-disabled] {
+ .pin-input [data-pin-input-label][data-disabled] {
  color: var(--color-ink-muted);
  }
 
- .pin-input [data-scope="pin-input"][data-part="label"][data-complete] {
+ .pin-input [data-pin-input-label][data-complete] {
  color: var(--color-success-text);
  }
 
- .pin-input.ui-accent [data-scope="pin-input"][data-part="label"][data-complete],
- .pin-input.ui-brand [data-scope="pin-input"][data-part="label"][data-complete],
- .pin-input.ui-alert [data-scope="pin-input"][data-part="label"][data-complete],
- .pin-input.ui-info [data-scope="pin-input"][data-part="label"][data-complete],
- .pin-input.ui-success [data-scope="pin-input"][data-part="label"][data-complete] {
+ .pin-input.ui-accent [data-pin-input-label][data-complete],
+ .pin-input.ui-brand [data-pin-input-label][data-complete],
+ .pin-input.ui-alert [data-pin-input-label][data-complete],
+ .pin-input.ui-info [data-pin-input-label][data-complete],
+ .pin-input.ui-success [data-pin-input-label][data-complete] {
  color: var(--ctl-fill-ink-text, var(--ctl-ink-text, var(--color-ink)));
  }
 
- .pin-input [data-scope="pin-input"][data-part="label"][data-readonly] {
+ .pin-input [data-pin-input-label][data-readonly] {
  color: var(--color-ink-muted);
  }
 
- .pin-input [data-scope="pin-input"][data-part="control"] {
+ .pin-input [data-pin-input-control] {
  display: flex;
  flex-flow: row nowrap;
  gap: var(--spacing-space);
@@ -57,12 +57,12 @@
  position: relative;
  }
 
- .pin-input [data-scope="pin-input"][data-part="control"][data-readonly] {
+ .pin-input [data-pin-input-control][data-readonly] {
  @apply ui-readonly;
  padding-inline-end: var(--spacing-space);
  }
 
- .pin-input [data-scope="pin-input"][data-part="input"] {
+ .pin-input [data-pin-input-input] {
  height: var(--ctl-size, var(--spacing-size));
  width: var(--ctl-size, var(--spacing-size));
  flex-shrink: 0;
@@ -70,55 +70,55 @@
  padding-inline: 0;
  }
 
- .pin-input [data-scope="pin-input"][data-part="input"]:focus {
+ .pin-input [data-pin-input-input]:focus {
  background-color: var(--color-root);
  outline: none;
  box-shadow: inset 0 0 0 2px var(--color-ink);
  }
 
- .pin-input [data-scope="pin-input"][data-part="input"][data-filled]:not([data-complete]) {
+ .pin-input [data-pin-input-input][data-filled]:not([data-complete]) {
  background-color: var(--color-ui-hover);
  }
 
- .pin-input [data-scope="pin-input"][data-part="input"][data-complete] {
+ .pin-input [data-pin-input-input][data-complete] {
  color: var(--color-ink);
  background-color: var(--color-ui);
  border-color: var(--color-success);
  box-shadow: none;
  }
 
- .pin-input [data-scope="pin-input"][data-part="input"][data-complete]:focus {
+ .pin-input [data-pin-input-input][data-complete]:focus {
  box-shadow: inset 0 0 0 2px var(--color-success);
  }
 
- .pin-input.ui-accent [data-scope="pin-input"][data-part="input"][data-complete],
- .pin-input.ui-brand [data-scope="pin-input"][data-part="input"][data-complete],
- .pin-input.ui-alert [data-scope="pin-input"][data-part="input"][data-complete],
- .pin-input.ui-info [data-scope="pin-input"][data-part="input"][data-complete],
- .pin-input.ui-success [data-scope="pin-input"][data-part="input"][data-complete] {
+ .pin-input.ui-accent [data-pin-input-input][data-complete],
+ .pin-input.ui-brand [data-pin-input-input][data-complete],
+ .pin-input.ui-alert [data-pin-input-input][data-complete],
+ .pin-input.ui-info [data-pin-input-input][data-complete],
+ .pin-input.ui-success [data-pin-input-input][data-complete] {
  border-color: var(--ctl-fill, var(--color-success));
  }
 
- .pin-input.ui-accent [data-scope="pin-input"][data-part="input"][data-complete]:focus,
- .pin-input.ui-brand [data-scope="pin-input"][data-part="input"][data-complete]:focus,
- .pin-input.ui-alert [data-scope="pin-input"][data-part="input"][data-complete]:focus,
- .pin-input.ui-info [data-scope="pin-input"][data-part="input"][data-complete]:focus,
- .pin-input.ui-success [data-scope="pin-input"][data-part="input"][data-complete]:focus {
+ .pin-input.ui-accent [data-pin-input-input][data-complete]:focus,
+ .pin-input.ui-brand [data-pin-input-input][data-complete]:focus,
+ .pin-input.ui-alert [data-pin-input-input][data-complete]:focus,
+ .pin-input.ui-info [data-pin-input-input][data-complete]:focus,
+ .pin-input.ui-success [data-pin-input-input][data-complete]:focus {
  box-shadow: inset 0 0 0 2px var(--ctl-fill, var(--color-success));
  }
 
- .pin-input [data-scope="pin-input"][data-part="input"][data-invalid] {
+ .pin-input [data-pin-input-input][data-invalid] {
  color: var(--color-ink);
  background-color: var(--color-ui);
  box-shadow: inset 0 0 0 var(--ring-width) var(--color-alert);
  }
 
- .pin-input [data-scope="pin-input"][data-part="input"][data-invalid]:focus {
+ .pin-input [data-pin-input-input][data-invalid]:focus {
  box-shadow: inset 0 0 0 var(--ring-width) var(--color-alert);
  outline: none;
  }
 
- .pin-input [data-scope="pin-input"][data-part="input"][data-disabled] {
+ .pin-input [data-pin-input-input][data-disabled] {
  color: var(--color-ink-muted);
  background-color: var(--color-ui-muted);
  cursor: not-allowed;

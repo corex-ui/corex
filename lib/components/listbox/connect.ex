@@ -8,6 +8,7 @@ defmodule Corex.Listbox.Connect do
 
   alias Corex.Listbox.Anatomy.{
     Content,
+    List,
     Item,
     ItemGroup,
     ItemGroupLabel,
@@ -55,8 +56,7 @@ defmodule Corex.Listbox.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "listbox",
-      "data-part" => "root",
+      "data-listbox-root" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "listbox:#{assigns.id}"
@@ -72,8 +72,7 @@ defmodule Corex.Listbox.Connect do
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
-      "data-scope" => "listbox",
-      "data-part" => "label",
+      "data-listbox-label" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "listbox:#{assigns.id}:label"
@@ -89,8 +88,7 @@ defmodule Corex.Listbox.Connect do
   @spec content(Content.t()) :: map()
   def content(assigns) do
     %{
-      "data-scope" => "listbox",
-      "data-part" => "content",
+      "data-listbox-content" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "listbox:#{assigns.id}:content"
@@ -103,11 +101,28 @@ defmodule Corex.Listbox.Connect do
     )
   end
 
+  @spec list(List.t()) :: map()
+  def list(assigns) do
+    %{
+      "data-listbox-list" => assigns.id,
+      "dir" => Map.get(assigns, :dir),
+      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
+      "id" => "listbox:#{assigns.id}:list",
+      "role" => "listbox",
+      "tabindex" => 0
+    }
+  end
+
+  def ignore_list(assigns) do
+    JS.ignore_attributes(List.ignored_attrs(),
+      to: Selectors.css_id("listbox:#{assigns.id}:list")
+    )
+  end
+
   @spec item_group(ItemGroup.t()) :: map()
   def item_group(assigns) do
     %{
-      "data-scope" => "listbox",
-      "data-part" => "item-group",
+      "data-listbox-item-group" => assigns.id,
       "data-id" => assigns.group_id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
@@ -124,8 +139,7 @@ defmodule Corex.Listbox.Connect do
   @spec item_group_label(ItemGroupLabel.t()) :: map()
   def item_group_label(assigns) do
     %{
-      "data-scope" => "listbox",
-      "data-part" => "item-group-label",
+      "data-listbox-item-group-label" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "listbox:#{assigns.id}:item-group-label:#{assigns.html_for}"
@@ -141,8 +155,7 @@ defmodule Corex.Listbox.Connect do
   @spec item(Item.t()) :: map()
   def item(assigns) do
     base = %{
-      "data-scope" => "listbox",
-      "data-part" => "item",
+      "data-listbox-item" => assigns.id,
       "data-value" => assigns.value,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
@@ -169,8 +182,7 @@ defmodule Corex.Listbox.Connect do
     val = item_value(assigns.item)
 
     %{
-      "data-scope" => "listbox",
-      "data-part" => "item-text",
+      "data-listbox-item-text" => assigns.id,
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "listbox:#{assigns.id}:item-text:#{val}"
     }
@@ -189,8 +201,7 @@ defmodule Corex.Listbox.Connect do
     val = item_value(assigns.item)
 
     %{
-      "data-scope" => "listbox",
-      "data-part" => "item-indicator",
+      "data-listbox-item-indicator" => assigns.id,
       "id" => "listbox:#{assigns.id}:item-indicator:#{val}"
     }
   end

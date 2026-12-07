@@ -280,15 +280,15 @@ defmodule Corex.RadioGroup do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `radio-group.css`, then set `class="radio-group"` on `<.radio_group>`.
+  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `radio-group.css`, then set `class="radio-group"` on `<.radio_group>`.
 
   ```css
-  [data-scope="radio-group"][data-part="root"] {}
-  [data-scope="radio-group"][data-part="label"] {}
-  [data-scope="radio-group"][data-part="item"] {}
-  [data-scope="radio-group"][data-part="item-text"] {}
-  [data-scope="radio-group"][data-part="item-control"] {}
-  [data-scope="radio-group"][data-part="item-hidden-input"] {}
+  [data-radio-group-root] {}
+  [data-radio-group-label] {}
+  [data-radio-group-item] {}
+  [data-radio-group-item-text] {}
+  [data-radio-group-item-control] {}
+  [data-radio-group-item-hidden-input] {}
   ```
 
   ```css

@@ -93,12 +93,12 @@ describe("closestPartValue", () => {
   it("resolves value from closest item", () => {
     const root = document.createElement("div");
     root.innerHTML = `
-      <div data-scope="accordion" data-part="item" data-value="one">
-        <div data-part="item-content">X</div>
+      <div data-accordion-item data-value="one">
+        <div data-accordion-item-content>X</div>
       </div>
     `;
-    const content = root.querySelector("[data-part=item-content]")!;
-    const resolve = closestPartValue('[data-scope="accordion"][data-part="item"]');
+    const content = root.querySelector("[data-accordion-item-content]")!;
+    const resolve = closestPartValue('[data-accordion-item]');
     expect(resolve(content as HTMLElement)).toBe("one");
   });
 });
@@ -144,7 +144,7 @@ describe("prepareInitialScaleState", () => {
   it("applies scale closed styles for backdrop", () => {
     const root = animEl();
     const backdrop = document.createElement("div");
-    backdrop.dataset.part = "backdrop";
+    backdrop.setAttribute("data-dialog-backdrop", "");
     backdrop.dataset.state = "closed";
     root.appendChild(backdrop);
     prepareInitialScaleState(root, "div", readScaleAnimationOptions(root));

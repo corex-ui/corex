@@ -77,7 +77,7 @@ defmodule Corex.Design.Components do
     {"badge", :host, :host_badge},
     {"button", :host, :host_trigger},
     {"carousel", "root", :root},
-    {"carousel", "prev-trigger", :trigger},
+    {"carousel", "previous-trigger", :trigger},
     {"carousel", "next-trigger", :trigger},
     {"carousel", "autoplay-trigger", :trigger},
     {"carousel", "indicator", :trigger},
@@ -116,7 +116,7 @@ defmodule Corex.Design.Components do
     {"date-picker", "input", :input},
     {"date-picker", "control", :label},
     {"date-picker", "table-cell-trigger", :item},
-    {"date-picker", "prev-trigger", :trigger},
+    {"date-picker", "previous-trigger", :trigger},
     {"date-picker", "next-trigger", :trigger},
     {"date-picker", "view-trigger", :trigger},
     {"date-picker", "error", :error},
@@ -164,7 +164,7 @@ defmodule Corex.Design.Components do
     {"number-input", "decrement-trigger", :trigger},
     {"number-input", "error", :error},
     {"pagination", "root", :root},
-    {"pagination", "prev-trigger", :trigger},
+    {"pagination", "previous-trigger", :trigger},
     {"pagination", "next-trigger", :trigger},
     {"pagination", "item", :item},
     {"password-input", "root", :root},
@@ -217,9 +217,8 @@ defmodule Corex.Design.Components do
     {"tooltip", "content", :content},
     {"tree-view", "root", :root},
     {"tree-view", "label", :label},
-    {"tree-view", "item", :item},
-    {"tree-view", "branch-control", :item},
-    {"tree-view", "branch-text", :label}
+    {"tree-view", "node", :item},
+    {"tree-view", "node-text", :label}
   ]
 
   @elixir_id_aliases %{
@@ -365,7 +364,7 @@ defmodule Corex.Design.Components do
   def selector(host, :host), do: host_selector(host)
 
   def selector(host, part) when is_binary(part) do
-    ~s|#{host_selector(host)} :where([data-scope="#{scope(host)}"][data-part="#{part}"])|
+    ~s|#{host_selector(host)} :where([data-#{scope(host)}-#{part}])|
   end
 
   def host_selector("code"), do: "pre.code"

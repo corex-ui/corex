@@ -10,8 +10,8 @@ defmodule Corex.TabsTest do
   describe "tabs/1" do
     test "renders with items" do
       html = render_component(&CorexTest.ComponentHelpers.render_tabs/1, [])
-      assert html =~ ~r/data-scope="tabs"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-tabs-/
+      assert html =~ ~r/data-tabs-root/
       assert html =~ ~r//
       assert html =~ ~r/phx-mounted=/
       assert html =~ ~r/Tab1/
@@ -21,7 +21,7 @@ defmodule Corex.TabsTest do
       html =
         render_component(&CorexTest.ComponentHelpers.render_tabs/1, orientation: "horizontal")
 
-      assert html =~ ~r/data-scope="tabs"/
+      assert html =~ ~r/data-tabs-/
       assert html =~ ~r/data-orientation="horizontal"/
     end
 
@@ -29,7 +29,7 @@ defmodule Corex.TabsTest do
       html =
         render_component(&CorexTest.ComponentHelpers.render_tabs_items_with_custom_slots/1, [])
 
-      assert html =~ ~r/data-scope="tabs"/
+      assert html =~ ~r/data-tabs-/
       assert html =~ ~r/A/
       assert html =~ ~r/B/
       assert html =~ ~r/A content/
@@ -76,8 +76,8 @@ defmodule Corex.TabsTest do
       assigns = %{id: "test-tabs", dir: "ltr", orientation: "vertical"}
       result = Connect.root(assigns)
       assert result["id"] == "tabs-test-tabs-root"
-      assert result["data-scope"] == "tabs"
-      assert result["data-part"] == "root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-tabs-root"] != nil
       assert result["data-orientation"] == "vertical"
     end
 
@@ -224,8 +224,8 @@ defmodule Corex.TabsTest do
       }
 
       result = Connect.indicator(assigns)
-      assert result["data-scope"] == "tabs"
-      assert result["data-part"] == "item-indicator"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-tabs-item-indicator"] != nil
       assert result["id"] == "tabs-test-tabs-indicator"
       assert result["data-state"] == "open"
     end

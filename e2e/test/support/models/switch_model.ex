@@ -32,7 +32,7 @@ defmodule E2eWeb.SwitchModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="switch"][data-part="root"][data-state="#{expected}"]|,
+        ~s|##{host_dom_id} [data-switch-root][data-state="#{expected}"]|,
         visible: :any
       ),
       timeout: timeout
@@ -58,13 +58,13 @@ defmodule E2eWeb.SwitchModel do
   def click_playground_switch_control(session) do
     session
     |> assert_has(css("#switch-playground[phx-hook='Switch']:not([data-loading])", visible: :any))
-    |> click(css("#switch-playground [data-scope='switch'][data-part='control']", visible: :any))
+    |> click(css("#switch-playground [data-switch-control]", visible: :any))
   end
 
   def click_control_in_section(session, section_dom_id) do
     session
     |> assert_has(css("##{section_dom_id} [phx-hook='Switch']:not([data-loading])"))
-    |> click(css("##{section_dom_id} [data-scope='switch'][data-part='control']"))
+    |> click(css("##{section_dom_id} [data-switch-control]"))
   end
 
   def click_api_off(session) do
@@ -117,7 +117,7 @@ defmodule E2eWeb.SwitchModel do
         session,
         """
         const root = document.querySelector(
-          '#' + arguments[0] + ' [data-scope="switch"][data-part="root"]'
+          '#' + arguments[0] + ' [data-switch-root]'
         );
         return root ? root.getAttribute('data-state') : null;
         """,
@@ -136,7 +136,7 @@ defmodule E2eWeb.SwitchModel do
         session,
         """
         const root = document.querySelector(
-          '#' + arguments[0] + ' [data-scope="switch"][data-part="root"]'
+          '#' + arguments[0] + ' [data-switch-root]'
         );
         return root ? root.getAttribute('data-state') : null;
         """,
@@ -152,7 +152,7 @@ defmodule E2eWeb.SwitchModel do
     wait_for_has(
       session,
       css(
-        "##{host_dom_id} [data-scope='switch'][data-part='root'][data-state='#{expected}']",
+        "##{host_dom_id} [data-switch-root][data-state='#{expected}']",
         visible: :any
       ),
       timeout: Keyword.get(opts, :timeout, 5_000)
@@ -164,7 +164,7 @@ defmodule E2eWeb.SwitchModel do
     wait_for_has(
       session,
       css(
-        "##{section_dom_id} [data-scope='switch'][data-part='root'][data-state='#{expected}']",
+        "##{section_dom_id} [data-switch-root][data-state='#{expected}']",
         visible: :any
       ),
       timeout: Keyword.get(opts, :timeout, 5_000)
@@ -172,11 +172,11 @@ defmodule E2eWeb.SwitchModel do
   end
 
   def switch_events_client_log_has_row?(session) do
-    has?(session, css("#switch-events-log-client tr[data-part='row']"))
+    has?(session, css("#switch-events-log-client tr[data-data-table-row]"))
   end
 
   def switch_events_server_log_has_row?(session) do
-    has?(session, css("#switch-events-log-server tr[data-part='row']"))
+    has?(session, css("#switch-events-log-server tr[data-data-table-row]"))
   end
 
   def goto_form(session, mode) do
@@ -212,7 +212,7 @@ defmodule E2eWeb.SwitchModel do
     wait_for_has(
       session,
       css(
-        "##{host_dom_id} [data-scope='switch'][data-part='root'][data-state='checked']",
+        "##{host_dom_id} [data-switch-root][data-state='checked']",
         visible: :any
       ),
       timeout: 10_000
@@ -227,7 +227,7 @@ defmodule E2eWeb.SwitchModel do
         session,
         """
         const host = document.getElementById(arguments[0]);
-        const control = host?.querySelector('[data-scope="switch"][data-part="control"]');
+        const control = host?.querySelector('[data-switch-control]');
         if (!control) throw new Error("switch control not found");
         control.click();
         """,
@@ -239,7 +239,7 @@ defmodule E2eWeb.SwitchModel do
 
   def press_space_on_switch(session) do
     session
-    |> focus_element("[data-scope='switch'][data-part='control']")
+    |> focus_element("[data-switch-control]")
     |> then(&Wallaby.Browser.send_keys(&1, [:space]))
   end
 
@@ -260,7 +260,7 @@ defmodule E2eWeb.SwitchModel do
         '[id="#{section_dom_id}"][phx-hook="Switch"]'
       ) || document.getElementById('#{section_dom_id}');
       const input = host && host.querySelector(
-        '[data-scope="switch"][data-part="hidden-input"], input[type="checkbox"]'
+        '[data-switch-hidden-input], input[type="checkbox"]'
       );
       if (!input) return false;
       input.style.cssText =

@@ -2,7 +2,7 @@
 
 Package: [corex_design](https://hexdocs.pm/corex_design). This guide is published on **corex** Hexdocs (full app wiring). The design package docs cover install, config, and build.
 
-Corex components work without any bundled CSS. You style them with your own rules, usually by targeting `data-scope` and `data-part` on the rendered markup (each component’s Hexdocs page lists those selectors).
+Corex components work without any bundled CSS. You style them with your own rules, usually by targeting `data-{scope}-{part}` on the rendered markup (each component’s Hexdocs page lists those selectors). For example, a dialog content node is `[data-dialog-content]`.
 
 **Corex Design** is optional: token-based CSS, ready-made themes, and modifier classes such as `ui-accent` or `ui-size-lg`. Generated apps with `--design` (the default) add the `corex_design` Hex package and build CSS into `assets/corex/`.
 

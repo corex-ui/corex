@@ -7,15 +7,15 @@ describe("SignaturePad", () => {
     const el = signaturePadTree();
     const c = new SignaturePad(el, { id: el.id });
     c.render();
-    expect(el.querySelector('[data-part="segment"]')).toBeTruthy();
-    expect(el.querySelector('[data-part="hidden-input"]')).toBeTruthy();
+    expect(el.querySelector('[data-signature-pad-segment]')).toBeTruthy();
+    expect(el.querySelector('[data-signature-pad-hidden-input]')).toBeTruthy();
     c.destroy();
   });
 
   it("applies dir from host data-dir to clear trigger after render", () => {
     const el = signaturePadTree();
     el.dataset.dir = "rtl";
-    const clear = el.querySelector<HTMLElement>('[data-part="clear-trigger"]');
+    const clear = el.querySelector<HTMLElement>('[data-signature-pad-clear-trigger]');
     clear?.setAttribute("dir", "ltr");
     const c = new SignaturePad(el, { id: el.id, dir: "rtl" });
     c.render();

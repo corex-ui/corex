@@ -122,7 +122,7 @@ const cases: [string, Factory][] = [
     "Carousel",
     () => {
       const el = carouselTree(2);
-      const c = new Carousel(el, { id: el.id, slideCount: 2, defaultPage: 0 });
+      const c = new Carousel(el, { id: el.id, count: 2, defaultPage: 0 });
       return { init: () => c.init(), destroy: () => c.destroy() };
     },
   ],
@@ -130,7 +130,7 @@ const cases: [string, Factory][] = [
     "Carousel loop",
     () => {
       const el = carouselTree(3);
-      const c = new Carousel(el, { id: el.id, slideCount: 3, loop: true, defaultPage: 1 });
+      const c = new Carousel(el, { id: el.id, count: 3, loop: true, defaultPage: 1 });
       return { init: () => c.init(), destroy: () => c.destroy() };
     },
   ],
@@ -244,7 +244,7 @@ const cases: [string, Factory][] = [
     () => {
       const el = document.createElement("div");
       el.id = "mq";
-      el.innerHTML = `<div data-scope="marquee" data-part="root"><div data-part="viewport"><div data-part="content"></div></div></div>`;
+      el.innerHTML = `<div data-marquee-root><div data-marquee-viewport><div data-marquee-content></div></div></div>`;
       const c = new Marquee(el, { id: el.id });
       return { init: () => c.init(), destroy: () => c.destroy() };
     },

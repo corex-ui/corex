@@ -13,7 +13,7 @@ export function setHostDataInvalid(el: HTMLElement, invalid: boolean): void {
 }
 
 export function setScopeErrorsVisible(el: HTMLElement, scope: string, visible: boolean): void {
-  el.querySelectorAll<HTMLElement>(`[data-scope="${scope}"][data-part="error"]`).forEach((node) => {
+  el.querySelectorAll<HTMLElement>(`[data-${scope}-error]`).forEach((node) => {
     node.hidden = !visible;
   });
 }

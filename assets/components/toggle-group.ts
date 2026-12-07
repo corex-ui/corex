@@ -1,11 +1,15 @@
-import { connect, machine, type Props, type Api } from "@zag-js/toggle-group";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf } from "../lib/core";
+import { connect, machine, anatomy, type Props, type Api} from "@zag-js/toggle-group";
+import {Component, partSelector, type SchemaOf} from "../lib/core";
 import { getString, getBoolean } from "../lib/util";
+
 
 type Schema = SchemaOf<typeof machine>;
 
+const parts = anatomy.build();
+
 export class ToggleGroup extends Component<Props, Api, Schema> {
+
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -14,16 +18,12 @@ export class ToggleGroup extends Component<Props, Api, Schema> {
     return this.zagConnect(connect);
   }
 
-  render(): void {
-    const rootEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="toggle-group"][data-part="root"]'
-    );
+    render(): void {
+    const rootEl = this.queryPart(parts.root);
     if (!rootEl) return;
     this.spreadProps(rootEl, this.api.getRootProps());
 
-    const items = this.el.querySelectorAll<HTMLElement>(
-      '[data-scope="toggle-group"][data-part="item"]'
-    );
+    const items = this.el.querySelectorAll<HTMLElement>(partSelector(parts.item));
 
     for (const itemEl of items) {
       const value = getString(itemEl, "value");

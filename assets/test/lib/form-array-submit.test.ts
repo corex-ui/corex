@@ -7,8 +7,7 @@ function hostWithContainer(scope = "tags-input") {
   el.id = "field-1";
   el.dataset.submitName = "post[tags][]";
   const container = document.createElement("div");
-  container.setAttribute("data-scope", scope);
-  container.setAttribute("data-part", "array-inputs");
+  container.setAttribute(`data-${scope}-array-inputs`, "");
   el.appendChild(container);
   document.body.appendChild(el);
   return { el, container };
@@ -31,7 +30,7 @@ describe("syncArrayHiddenInputsForPhoenix", () => {
     });
 
     const inputs = container.querySelectorAll<HTMLInputElement>(
-      '[data-scope="tags-input"][data-part="array-input"]'
+      '[data-tags-input-array-input]'
     );
     expect(inputs).toHaveLength(2);
     expect(inputs[0]?.value).toBe("a");
@@ -58,7 +57,7 @@ describe("syncArrayHiddenInputsForPhoenix", () => {
     });
 
     const empty = container.querySelector<HTMLInputElement>(
-      '[data-scope="tags-input"][data-part="array-input"][data-empty]'
+      '[data-tags-input-array-input][data-empty]'
     );
     expect(empty).not.toBeNull();
     expect(empty?.hasAttribute("name")).toBe(false);
@@ -76,7 +75,7 @@ describe("syncArrayHiddenInputsForPhoenix", () => {
     });
 
     const empty = container.querySelector<HTMLInputElement>(
-      '[data-scope="tags-input"][data-part="array-input"][data-empty]'
+      '[data-tags-input-array-input][data-empty]'
     );
     expect(empty?.getAttribute("name")).toBe("post[tags][]");
 
@@ -95,7 +94,7 @@ describe("syncArrayHiddenInputsForPhoenix", () => {
       fieldTouched: true,
     });
 
-    expect(el.querySelectorAll('[data-scope="tags-input"][data-part="array-input"]')).toHaveLength(
+    expect(el.querySelectorAll('[data-tags-input-array-input]')).toHaveLength(
       0
     );
 
@@ -109,8 +108,7 @@ describe("syncArrayHiddenInputsForPhoenix", () => {
     for (let i = 0; i < 4; i += 1) {
       const input = document.createElement("input");
       input.type = "hidden";
-      input.setAttribute("data-scope", "pin-input");
-      input.setAttribute("data-part", "array-input");
+      input.setAttribute("data-pin-input-array-input", "");
       input.name = "admin[pin][]";
       input.value = "";
       container.appendChild(input);
@@ -124,7 +122,7 @@ describe("syncArrayHiddenInputsForPhoenix", () => {
     });
 
     const untouched = container.querySelectorAll<HTMLInputElement>(
-      '[data-scope="pin-input"][data-part="array-input"]'
+      '[data-pin-input-array-input]'
     );
     expect(untouched).toHaveLength(4);
     untouched.forEach((input) => expect(input.hasAttribute("name")).toBe(false));
@@ -137,7 +135,7 @@ describe("syncArrayHiddenInputsForPhoenix", () => {
     });
 
     const touched = container.querySelectorAll<HTMLInputElement>(
-      '[data-scope="pin-input"][data-part="array-input"]'
+      '[data-pin-input-array-input]'
     );
     expect(touched).toHaveLength(4);
     touched.forEach((input) => expect(input.getAttribute("name")).toBe("admin[pin][]"));
@@ -159,12 +157,12 @@ describe("syncArrayHiddenInputsForPhoenix", () => {
     });
 
     const empty = container.querySelector<HTMLInputElement>(
-      '[data-scope="pin-input"][data-part="array-input"][data-empty]'
+      '[data-pin-input-array-input][data-empty]'
     );
     expect(empty?.getAttribute("name")).toBe("admin[pin][]");
     expect(empty?.value).toBe("");
     expect(
-      container.querySelectorAll('[data-scope="pin-input"][data-part="array-input"]')
+      container.querySelectorAll('[data-pin-input-array-input]')
     ).toHaveLength(1);
 
     el.remove();

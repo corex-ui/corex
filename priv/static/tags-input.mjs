@@ -1,18 +1,18 @@
 import {
-  createLiveRegion
-} from "./chunks/chunk-NUOTFVKH.mjs";
-import {
   trackInteractOutside
-} from "./chunks/chunk-KNSNFBRP.mjs";
+} from "./chunks/chunk-JUMSO4NH.mjs";
+import {
+  createLiveRegion
+} from "./chunks/chunk-77CWTJH2.mjs";
 import {
   bindArrayFieldSubmitIntent,
   isFormFieldUsed,
   setArrayValues
-} from "./chunks/chunk-F6YUZM6O.mjs";
+} from "./chunks/chunk-RUAALIUB.mjs";
 import {
   isZagValueControlled,
   mountTagsBinding
-} from "./chunks/chunk-I5HWU3ET.mjs";
+} from "./chunks/chunk-ZGXHBDA3.mjs";
 import {
   idMatches,
   notifyChange,
@@ -21,11 +21,13 @@ import {
   readPayloadValue
 } from "./chunks/chunk-EAQ6WQNO.mjs";
 import {
+  AnimationFrame,
   Component,
   VanillaMachine,
   ariaAttr,
   canPushEvent,
   contains,
+  corexPart,
   createAnatomy,
   createGuards,
   createMachine,
@@ -51,50 +53,39 @@ import {
   mergeWithDefault,
   nextById,
   parseJsonStringList,
+  partSelector,
   prevById,
-  queryAll,
-  raf,
   removeAt,
   setElementValue,
   templatesContentRoot,
   trackFormControl,
   uniq,
   warn
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+} from "./chunks/chunk-ZEER4TUN.mjs";
 
-// ../node_modules/.pnpm/@zag-js+tags-input@1.43.3/node_modules/@zag-js/tags-input/dist/tags-input.anatomy.mjs
-var anatomy = createAnatomy("tagsInput").parts(
-  "root",
-  "label",
-  "control",
-  "input",
-  "clearTrigger",
-  "item",
-  "itemPreview",
-  "itemInput",
-  "itemText",
-  "itemDeleteTrigger"
-);
+// ../node_modules/.pnpm/@zag-js+tags-input@2.0.0-next.4/node_modules/@zag-js/tags-input/dist/tags-input.anatomy.mjs
+var anatomy = createAnatomy("tagsInput").parts("root", "label", "control", "input", "clearTrigger", "item", "itemPreview", "itemInput", "itemText", "itemDeleteTrigger");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+tags-input@1.43.3/node_modules/@zag-js/tags-input/dist/tags-input.dom.mjs
-var getRootId = (ctx) => ctx.ids?.root ?? `tags-input:${ctx.id}`;
-var getInputId = (ctx) => ctx.ids?.input ?? `tags-input:${ctx.id}:input`;
-var getClearTriggerId = (ctx) => ctx.ids?.clearBtn ?? `tags-input:${ctx.id}:clear-btn`;
-var getHiddenInputId = (ctx) => ctx.ids?.hiddenInput ?? `tags-input:${ctx.id}:hidden-input`;
-var getLabelId = (ctx) => ctx.ids?.label ?? `tags-input:${ctx.id}:label`;
-var getControlId = (ctx) => ctx.ids?.control ?? `tags-input:${ctx.id}:control`;
-var getItemId = (ctx, opt) => ctx.ids?.item?.(opt) ?? `tags-input:${ctx.id}:tag:${opt.value}:${opt.index}`;
-var getItemDeleteTriggerId = (ctx, opt) => ctx.ids?.itemDeleteTrigger?.(opt) ?? `${getItemId(ctx, opt)}:delete-btn`;
-var getItemInputId = (ctx, opt) => ctx.ids?.itemInput?.(opt) ?? `${getItemId(ctx, opt)}:input`;
-var getEditInputId = (id) => `${id}:input`;
+// ../node_modules/.pnpm/@zag-js+tags-input@2.0.0-next.4/node_modules/@zag-js/tags-input/dist/tags-input.dom.mjs
+var getInputId = (ctx) => ctx.ids?.input ?? `${ctx.id}:input`;
+var getHiddenInputId = (ctx) => ctx.ids?.hiddenInput ?? `${ctx.id}:hidden-input`;
+var getItemId = (ctx, opt) => ctx.ids?.item?.(opt) ?? `${ctx.id}:tag:${opt.value}:${opt.index}`;
+var getItemInputId = (ctx, opt) => ctx.ids?.itemInput?.(opt) ?? `${getItemId(ctx, opt)}-input`;
+var getValueOfItemId = (ctx, value, id) => {
+  if (id == null) return null;
+  return value.find((value2, index) => getItemId(ctx, {
+    value: value2,
+    index
+  }) === id) ?? null;
+};
+var getEditInputId = (id) => `${id}-input`;
 var getEditInputEl = (ctx, id) => ctx.getById(getEditInputId(id));
-var getItemEls = (ctx) => queryAll(getRootEl(ctx), `[data-part=item]`);
+var getItemEls = (ctx) => ctx.queryAll(ctx.selector(parts.item));
 var getTagInputEl = (ctx, opt) => ctx.getById(getItemInputId(ctx, opt));
-var getRootEl = (ctx) => ctx.getById(getRootId(ctx));
-var getInputEl = (ctx) => ctx.getById(getInputId(ctx));
+var getInputEl = (ctx) => ctx.query(ctx.selector(parts.input));
 var getHiddenInputEl = (ctx) => ctx.getById(getHiddenInputId(ctx));
-var getTagElements = (ctx) => queryAll(getRootEl(ctx), `[data-part=item-preview]:not([data-disabled])`);
+var getTagElements = (ctx) => ctx.queryAll(`${ctx.selector(parts.itemPreview)}:not([data-disabled])`);
 var getFirstEl = (ctx) => getTagElements(ctx)[0];
 var getLastEl = (ctx) => getTagElements(ctx)[getTagElements(ctx).length - 1];
 var getPrevEl = (ctx, id) => prevById(getTagElements(ctx), id, false);
@@ -102,12 +93,12 @@ var getNextEl = (ctx, id) => nextById(getTagElements(ctx), id, false);
 var getTagElAtIndex = (ctx, index) => getTagElements(ctx)[index];
 var getIndexOfId = (ctx, id) => indexOfId(getTagElements(ctx), id);
 var setHoverIntent = (el) => {
-  const tagEl = el.closest("[data-part=item-preview]");
+  const tagEl = el.closest("[data-tags-input-item-preview]");
   if (!tagEl) return;
   tagEl.dataset.deleteIntent = "";
 };
 var clearHoverIntent = (el) => {
-  const tagEl = el.closest("[data-part=item-preview]");
+  const tagEl = el.closest("[data-tags-input-item-preview]");
   if (!tagEl) return;
   delete tagEl.dataset.deleteIntent;
 };
@@ -117,7 +108,7 @@ var dispatchInputEvent = (ctx, value) => {
   dispatchInputValueEvent(inputEl, { value });
 };
 
-// ../node_modules/.pnpm/@zag-js+tags-input@1.43.3/node_modules/@zag-js/tags-input/dist/tags-input.translations.mjs
+// ../node_modules/.pnpm/@zag-js+tags-input@2.0.0-next.4/node_modules/@zag-js/tags-input/dist/tags-input.translations.mjs
 var defaultTranslations = {
   clearTriggerLabel: "Clear all tags",
   deleteTagTriggerLabel: (value) => `Delete tag ${value}`,
@@ -131,11 +122,45 @@ var defaultTranslations = {
   inputLabel: (count) => count === 1 ? "1 tag" : `${count} tags`
 };
 
-// ../node_modules/.pnpm/@zag-js+tags-input@1.43.3/node_modules/@zag-js/tags-input/dist/tags-input.connect.mjs
+// ../node_modules/.pnpm/@zag-js+tags-input@2.0.0-next.4/node_modules/@zag-js/tags-input/dist/tags-input.utils.mjs
+function trimTrailingDelimiter(value, delimiter) {
+  if (!delimiter) return;
+  if (typeof delimiter === "string") return value.endsWith(delimiter) ? value.slice(0, -delimiter.length) : void 0;
+  const match = new RegExp(`(?:${delimiter.source})$`, delimiter.flags.replace(/[gy]/g, "")).exec(value);
+  if (!match?.[0]) return;
+  return value.slice(0, match.index);
+}
+function getPastedTags(tags, options) {
+  const { max, allowOverflow, allowDuplicates, validate } = options;
+  const value = Array.from(options.value);
+  const added = [];
+  const invalid = [];
+  for (const tag of tags) {
+    if (!tag) continue;
+    if (!allowOverflow && value.length >= max) break;
+    if (validate && !validate({
+      inputValue: tag,
+      value: Array.from(value)
+    })) {
+      invalid.push(tag);
+      continue;
+    }
+    if (!allowDuplicates && value.includes(tag)) continue;
+    value.push(tag);
+    added.push(tag);
+  }
+  return {
+    value,
+    added,
+    invalid
+  };
+}
+
+// ../node_modules/.pnpm/@zag-js+tags-input@2.0.0-next.4/node_modules/@zag-js/tags-input/dist/tags-input.connect.mjs
 function connect(service, normalize) {
   const { state, send, computed, prop, scope, context } = service;
   const interactive = computed("isInteractive");
-  const disabled = !!prop("disabled");
+  const disabled = computed("isDisabled");
   const readOnly = !!prop("readOnly");
   const required = !!prop("required");
   const invalid = prop("invalid") || computed("isOverflowing");
@@ -154,6 +179,15 @@ function connect(service, normalize) {
       disabled: Boolean(options.disabled || disabled)
     };
   }
+  function getRootState() {
+    return {
+      invalid: !!invalid,
+      readOnly,
+      disabled,
+      focused,
+      empty
+    };
+  }
   return {
     empty,
     inputValue: context.get("inputValue"),
@@ -161,42 +195,60 @@ function connect(service, normalize) {
     valueAsString: computed("valueAsString"),
     count: computed("count"),
     atMax: computed("isAtMax"),
+    highlightedValue: computed("highlightedValue"),
     setValue(value) {
-      send({ type: "SET_VALUE", value });
+      send({
+        type: "SET_VALUE",
+        value
+      });
     },
     clearValue(id) {
-      if (id) {
-        send({ type: "CLEAR_TAG", id });
-      } else {
-        send({ type: "CLEAR_VALUE" });
-      }
+      if (id) send({
+        type: "CLEAR_TAG",
+        id
+      });
+      else send({ type: "CLEAR_VALUE" });
     },
     addValue(value) {
-      send({ type: "ADD_TAG", value });
+      send({
+        type: "ADD_TAG",
+        value
+      });
     },
     setValueAtIndex(index, value) {
-      send({ type: "SET_VALUE_AT_INDEX", index, value });
+      send({
+        type: "SET_VALUE_AT_INDEX",
+        index,
+        value
+      });
     },
     setInputValue(value) {
-      send({ type: "SET_INPUT_VALUE", value });
+      send({
+        type: "SET_INPUT_VALUE",
+        value
+      });
     },
     clearInputValue() {
-      send({ type: "SET_INPUT_VALUE", value: "" });
+      send({
+        type: "SET_INPUT_VALUE",
+        value: ""
+      });
     },
     focus() {
       getInputEl(scope)?.focus();
     },
     getItemState,
+    getRootState,
     getRootProps() {
+      const rootState = getRootState();
       return normalize.element({
         dir: prop("dir"),
-        ...parts.root.attrs,
-        "data-invalid": dataAttr(invalid),
-        "data-readonly": dataAttr(readOnly),
-        "data-disabled": dataAttr(disabled),
-        "data-focus": dataAttr(focused),
-        "data-empty": dataAttr(empty),
-        id: getRootId(scope),
+        ...parts.root.attrs(scope.id),
+        "data-invalid": dataAttr(rootState.invalid),
+        "data-readonly": dataAttr(rootState.readOnly),
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-focus": dataAttr(rootState.focused),
+        "data-empty": dataAttr(rootState.empty),
         onPointerDown() {
           if (!interactive) return;
           send({ type: "POINTER_DOWN" });
@@ -205,20 +257,18 @@ function connect(service, normalize) {
     },
     getLabelProps() {
       return normalize.label({
-        ...parts.label.attrs,
+        ...parts.label.attrs(scope.id),
         "data-disabled": dataAttr(disabled),
         "data-invalid": dataAttr(invalid),
         "data-readonly": dataAttr(readOnly),
         "data-required": dataAttr(required),
-        id: getLabelId(scope),
         dir: prop("dir"),
         htmlFor: getInputId(scope)
       });
     },
     getControlProps() {
       return normalize.element({
-        id: getControlId(scope),
-        ...parts.control.attrs,
+        ...parts.control.attrs(scope.id),
         dir: prop("dir"),
         tabIndex: readOnly ? 0 : void 0,
         "data-disabled": dataAttr(disabled),
@@ -229,7 +279,7 @@ function connect(service, normalize) {
     },
     getInputProps() {
       return normalize.input({
-        ...parts.input.attrs,
+        ...parts.input.attrs(scope.id),
         dir: prop("dir"),
         "data-invalid": dataAttr(invalid),
         "aria-invalid": ariaAttr(invalid),
@@ -248,14 +298,27 @@ function connect(service, normalize) {
           const evt = getNativeEvent(event);
           const value = event.currentTarget.value;
           if (evt.inputType === "insertFromPaste") {
-            send({ type: "PASTE", value });
+            send({
+              type: "PASTE",
+              value
+            });
             return;
           }
-          if (endsWith(value, prop("delimiter"))) {
+          const valueBeforeDelimiter = trimTrailingDelimiter(value, prop("delimiter"));
+          if (valueBeforeDelimiter != null) {
+            send({
+              type: "TYPE",
+              value: valueBeforeDelimiter,
+              key: evt.inputType
+            });
             send({ type: "DELIMITER_KEY" });
             return;
           }
-          send({ type: "TYPE", value, key: evt.inputType });
+          send({
+            type: "TYPE",
+            value,
+            key: evt.inputType
+          });
         },
         onFocus() {
           queueMicrotask(() => {
@@ -268,7 +331,7 @@ function connect(service, normalize) {
           const target = event.currentTarget;
           const isCombobox = target.getAttribute("role") === "combobox";
           const isExpanded = target.ariaExpanded === "true";
-          const keyMap = {
+          const exec = {
             ArrowDown() {
               send({ type: "ARROW_DOWN" });
             },
@@ -277,9 +340,7 @@ function connect(service, normalize) {
               send({ type: "ARROW_LEFT" });
             },
             ArrowRight(event2) {
-              if (context.get("highlightedTagId")) {
-                event2.preventDefault();
-              }
+              if (context.get("highlightedTagId")) event2.preventDefault();
               if (isCombobox && isExpanded) return;
               send({ type: "ARROW_RIGHT" });
             },
@@ -299,9 +360,7 @@ function connect(service, normalize) {
               send({ type: "ENTER" });
               event2.preventDefault();
             }
-          };
-          const key = getEventKey(event, { dir: prop("dir") });
-          const exec = keyMap[key];
+          }[getEventKey(event, { dir: prop("dir") })];
           if (exec) {
             exec(event);
             return;
@@ -324,7 +383,7 @@ function connect(service, normalize) {
     },
     getItemProps(props) {
       return normalize.element({
-        ...parts.item.attrs,
+        ...parts.item.attrs(scope.id),
         dir: prop("dir"),
         "data-value": props.value,
         "data-disabled": dataAttr(disabled)
@@ -333,7 +392,7 @@ function connect(service, normalize) {
     getItemPreviewProps(props) {
       const itemState = getItemState(props);
       return normalize.element({
-        ...parts.itemPreview.attrs,
+        ...parts.itemPreview.attrs(scope.id),
         id: itemState.id,
         dir: prop("dir"),
         hidden: itemState.editing,
@@ -344,18 +403,24 @@ function connect(service, normalize) {
           if (!interactive || itemState.disabled) return;
           if (!isLeftClick(event)) return;
           event.preventDefault();
-          send({ type: "POINTER_DOWN_TAG", id: itemState.id });
+          send({
+            type: "POINTER_DOWN_TAG",
+            id: itemState.id
+          });
         },
         onDoubleClick() {
           if (!interactive || itemState.disabled) return;
-          send({ type: "DOUBLE_CLICK_TAG", id: itemState.id });
+          send({
+            type: "DOUBLE_CLICK_TAG",
+            id: itemState.id
+          });
         }
       });
     },
     getItemTextProps(props) {
       const itemState = getItemState(props);
       return normalize.element({
-        ...parts.itemText.attrs,
+        ...parts.itemText.attrs(scope.id),
         dir: prop("dir"),
         "data-disabled": dataAttr(disabled),
         "data-highlighted": dataAttr(itemState.highlighted)
@@ -364,7 +429,7 @@ function connect(service, normalize) {
     getItemInputProps(props) {
       const itemState = getItemState(props);
       return normalize.input({
-        ...parts.itemInput.attrs,
+        ...parts.itemInput.attrs(scope.id),
         dir: prop("dir"),
         "aria-label": translations.tagEdited(props.value),
         disabled,
@@ -374,25 +439,31 @@ function connect(service, normalize) {
         maxLength: prop("maxLength"),
         defaultValue: itemState.editing ? context.get("editedTagValue") : "",
         onInput(event) {
-          send({ type: "TAG_INPUT_TYPE", value: event.currentTarget.value });
+          send({
+            type: "TAG_INPUT_TYPE",
+            value: event.currentTarget.value
+          });
         },
         onBlur(event) {
           queueMicrotask(() => {
-            send({ type: "TAG_INPUT_BLUR", target: event.relatedTarget, id: itemState.id });
+            send({
+              type: "TAG_INPUT_BLUR",
+              target: event.relatedTarget,
+              id: itemState.id
+            });
           });
         },
         onKeyDown(event) {
           if (event.defaultPrevented) return;
           if (isComposingEvent(event)) return;
-          const keyMap = {
+          const exec = {
             Enter() {
               send({ type: "TAG_INPUT_ENTER" });
             },
             Escape() {
               send({ type: "TAG_INPUT_ESCAPE" });
             }
-          };
-          const exec = keyMap[event.key];
+          }[event.key];
           if (exec) {
             event.preventDefault();
             exec(event);
@@ -403,21 +474,18 @@ function connect(service, normalize) {
     getItemDeleteTriggerProps(props) {
       const itemState = getItemState(props);
       return normalize.button({
-        ...parts.itemDeleteTrigger.attrs,
+        ...parts.itemDeleteTrigger.attrs(scope.id),
         dir: prop("dir"),
         "data-disabled": dataAttr(itemState.disabled),
         "aria-disabled": itemState.disabled,
         "data-highlighted": dataAttr(itemState.highlighted),
-        id: getItemDeleteTriggerId(scope, props),
         type: "button",
         disabled: itemState.disabled,
         "aria-label": translations.deleteTagTriggerLabel(props.value),
         tabIndex: -1,
         onPointerDown(event) {
           if (!isLeftClick(event)) return;
-          if (!interactive) {
-            event.preventDefault();
-          }
+          if (!interactive) event.preventDefault();
         },
         onPointerMove(event) {
           if (!interactive) return;
@@ -430,15 +498,17 @@ function connect(service, normalize) {
         onClick(event) {
           if (event.defaultPrevented) return;
           if (!interactive) return;
-          send({ type: "CLICK_DELETE_TAG", id: itemState.id });
+          send({
+            type: "CLICK_DELETE_TAG",
+            id: itemState.id
+          });
         }
       });
     },
     getClearTriggerProps() {
       return normalize.button({
-        ...parts.clearTrigger.attrs,
+        ...parts.clearTrigger.attrs(scope.id),
         dir: prop("dir"),
-        id: getClearTriggerId(scope),
         type: "button",
         "data-readonly": dataAttr(readOnly),
         disabled,
@@ -452,20 +522,15 @@ function connect(service, normalize) {
     }
   };
 }
-function endsWith(str, del) {
-  if (!del) return false;
-  if (typeof del === "string") return str.endsWith(del);
-  return new RegExp(`${del.source}$`).test(str);
-}
 
-// ../node_modules/.pnpm/@zag-js+auto-resize@1.43.3/node_modules/@zag-js/auto-resize/dist/visual-style.mjs
+// ../node_modules/.pnpm/@zag-js+auto-resize@2.0.0-next.4/node_modules/@zag-js/auto-resize/dist/visual-style.mjs
 function getVisualStyles(node) {
   if (!node) return;
   const style = getComputedStyle(node);
   return "box-sizing:" + style.boxSizing + ";border-left:" + style.borderLeftWidth + " solid red;border-right:" + style.borderRightWidth + " solid red;font-family:" + style.fontFamily + ";font-feature-settings:" + style.fontFeatureSettings + ";font-kerning:" + style.fontKerning + ";font-size:" + style.fontSize + ";font-stretch:" + style.fontStretch + ";font-style:" + style.fontStyle + ";font-variant:" + style.fontVariant + ";font-variant-caps:" + style.fontVariantCaps + ";font-variant-ligatures:" + style.fontVariantLigatures + ";font-variant-numeric:" + style.fontVariantNumeric + ";font-weight:" + style.fontWeight + ";letter-spacing:" + style.letterSpacing + ";margin-left:" + style.marginLeft + ";margin-right:" + style.marginRight + ";padding-left:" + style.paddingLeft + ";padding-right:" + style.paddingRight + ";text-indent:" + style.textIndent + ";text-transform:" + style.textTransform;
 }
 
-// ../node_modules/.pnpm/@zag-js+auto-resize@1.43.3/node_modules/@zag-js/auto-resize/dist/autoresize-input.mjs
+// ../node_modules/.pnpm/@zag-js+auto-resize@2.0.0-next.4/node_modules/@zag-js/auto-resize/dist/autoresize-input.mjs
 function createGhostElement(doc) {
   const el = doc.createElement("div");
   el.id = "ghost";
@@ -497,14 +562,14 @@ function autoResizeInput(input) {
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+tags-input@1.43.3/node_modules/@zag-js/tags-input/dist/tags-input.machine.mjs
+// ../node_modules/.pnpm/@zag-js+tags-input@2.0.0-next.4/node_modules/@zag-js/tags-input/dist/tags-input.machine.mjs
 var { and, not, or } = createGuards();
 var machine = createMachine({
   props({ props }) {
     return {
       dir: "ltr",
       addOnPaste: false,
-      editable: true,
+      editable: false,
       validate: () => true,
       allowDuplicates: false,
       delimiter: ",",
@@ -521,10 +586,17 @@ var machine = createMachine({
   refs() {
     return {
       liveRegion: null,
-      log: { current: null, prev: null }
+      log: {
+        current: null,
+        prev: null
+      },
+      highlightFrame: AnimationFrame.create(),
+      focusInputFrame: AnimationFrame.create(),
+      pasteFrame: AnimationFrame.create(),
+      editInputFrame: AnimationFrame.create()
     };
   },
-  context({ bindable, prop }) {
+  context({ bindable, prop, scope, getContext }) {
     return {
       value: bindable(() => ({
         defaultValue: prop("defaultValue"),
@@ -555,8 +627,8 @@ var machine = createMachine({
       highlightedTagId: bindable(() => ({
         defaultValue: null,
         sync: true,
-        onChange(value) {
-          prop("onHighlightChange")?.({ highlightedValue: value });
+        onChange(id) {
+          prop("onHighlightChange")?.({ highlightedValue: getValueOfItemId(scope, getContext().get("value"), id) });
         }
       }))
     };
@@ -565,10 +637,11 @@ var machine = createMachine({
     count: ({ context }) => context.get("value").length,
     valueAsString: ({ context }) => context.hash("value"),
     sanitizedInputValue: ({ context, prop }) => prop("sanitizeValue")(context.get("inputValue")),
-    isDisabled: ({ prop }) => !!prop("disabled"),
-    isInteractive: ({ prop }) => !(prop("readOnly") || !!prop("disabled")),
+    isDisabled: ({ prop, context }) => !!prop("disabled") || context.get("fieldsetDisabled"),
+    isInteractive: ({ prop, computed }) => !(prop("readOnly") || computed("isDisabled")),
     isAtMax: ({ context, prop }) => context.get("value").length === prop("max"),
-    isOverflowing: ({ context, prop }) => context.get("value").length > prop("max")
+    isOverflowing: ({ context, prop }) => context.get("value").length > prop("max"),
+    highlightedValue: ({ context, scope }) => getValueOfItemId(scope, context.get("value"), context.get("highlightedTagId"))
   },
   watch({ track, context, action, computed, refs }) {
     track([() => computed("valueAsString")], () => {
@@ -591,16 +664,14 @@ var machine = createMachine({
     });
   },
   effects: ["trackLiveRegion", "trackFormControlState"],
-  exit: ["clearLog"],
+  exit: ["clearLog", "cancelFrames"],
   on: {
     DOUBLE_CLICK_TAG: {
-      // internal: true,
       guard: "isTagEditable",
       target: "editing:tag",
       actions: ["setEditedId"]
     },
     POINTER_DOWN_TAG: {
-      // internal: true,
       target: "navigating:tag",
       actions: ["highlightTag", "focusInput"]
     },
@@ -608,54 +679,43 @@ var machine = createMachine({
       target: "focused:input",
       actions: ["deleteTag"]
     },
-    SET_INPUT_VALUE: {
-      actions: ["setInputValue"]
-    },
-    SET_VALUE: {
-      actions: ["setValue"]
-    },
-    CLEAR_TAG: {
-      actions: ["deleteTag"]
-    },
-    SET_VALUE_AT_INDEX: {
-      actions: ["setValueAtIndex"]
-    },
-    CLEAR_VALUE: {
-      actions: ["clearTags", "clearInputValue", "focusInput"]
-    },
-    ADD_TAG: {
-      actions: ["addTag"]
-    },
+    SET_INPUT_VALUE: { actions: ["setInputValue"] },
+    SET_VALUE: { actions: ["setValue"] },
+    CLEAR_TAG: { actions: ["deleteTag"] },
+    SET_VALUE_AT_INDEX: { actions: ["setValueAtIndex"] },
+    CLEAR_VALUE: { actions: [
+      "clearTags",
+      "clearInputValue",
+      "focusInput"
+    ] },
+    ADD_TAG: { actions: ["addTag"] },
     INSERT_TAG: {
-      // (!isAtMax || allowOverflow) && !inputValueIsEmpty
       guard: and(or(not("isAtMax"), "allowOverflow"), not("isInputValueEmpty")),
       actions: ["addTag", "clearInputValue"]
     },
-    EXTERNAL_BLUR: [
-      { guard: "addOnBlur", actions: ["raiseInsertTagEvent"] },
-      { guard: "clearOnBlur", actions: ["clearInputValue"] }
-    ]
+    EXTERNAL_BLUR: [{
+      guard: "addOnBlur",
+      actions: ["raiseInsertTagEvent"]
+    }, {
+      guard: "clearOnBlur",
+      actions: ["clearInputValue"]
+    }]
   },
   states: {
-    idle: {
-      on: {
-        FOCUS: {
-          target: "focused:input"
-        },
-        POINTER_DOWN: {
-          guard: not("hasHighlightedTag"),
-          target: "focused:input"
-        }
+    idle: { on: {
+      FOCUS: { target: "focused:input" },
+      POINTER_DOWN: {
+        guard: not("hasHighlightedTag"),
+        target: "focused:input"
       }
-    },
+    } },
     "focused:input": {
       tags: ["focused"],
       entry: ["focusInput", "clearHighlightedId"],
+      exit: ["cancelHighlight", "cancelFocusInput"],
       effects: ["trackInteractOutside"],
       on: {
-        TYPE: {
-          actions: ["setInputValue"]
-        },
+        TYPE: { actions: ["setInputValue"] },
         BLUR: [
           {
             guard: "addOnBlur",
@@ -669,12 +729,8 @@ var machine = createMachine({
           },
           { target: "idle" }
         ],
-        ENTER: {
-          actions: ["raiseInsertTagEvent"]
-        },
-        DELIMITER_KEY: {
-          actions: ["raiseInsertTagEvent"]
-        },
+        ENTER: { actions: ["raiseInsertTagEvent"] },
+        DELIMITER_KEY: { actions: ["raiseInsertTagEvent"] },
         ARROW_LEFT: {
           guard: and("hasTags", "isCaretAtStart"),
           target: "navigating:tag",
@@ -689,37 +745,25 @@ var machine = createMachine({
           guard: "hasHighlightedTag",
           actions: ["deleteHighlightedTag", "highlightTagAtIndex"]
         },
-        PASTE: [
-          {
-            guard: "addOnPaste",
-            actions: ["setInputValue", "addTagFromPaste"]
-          },
-          {
-            actions: ["setInputValue"]
-          }
-        ]
+        PASTE: [{
+          guard: "addOnPaste",
+          actions: ["setInputValue", "addTagFromPaste"]
+        }, { actions: ["setInputValue"] }]
       }
     },
     "navigating:tag": {
       tags: ["focused"],
+      exit: ["cancelHighlight", "cancelFocusInput"],
       effects: ["trackInteractOutside"],
       on: {
-        ARROW_RIGHT: [
-          {
-            guard: and("hasTags", "isCaretAtStart", not("isLastTagHighlighted")),
-            actions: ["highlightNextTag"]
-          },
-          { target: "focused:input" }
-        ],
-        ARROW_LEFT: [
-          {
-            guard: not("isCaretAtStart"),
-            target: "focused:input"
-          },
-          {
-            actions: ["highlightPrevTag"]
-          }
-        ],
+        ARROW_RIGHT: [{
+          guard: and("hasTags", "isCaretAtStart", not("isLastTagHighlighted")),
+          actions: ["highlightNextTag"]
+        }, { target: "focused:input" }],
+        ARROW_LEFT: [{
+          guard: not("isCaretAtStart"),
+          target: "focused:input"
+        }, { actions: ["highlightPrevTag"] }],
         BLUR: {
           target: "idle",
           actions: ["clearHighlightedId"]
@@ -729,12 +773,8 @@ var machine = createMachine({
           target: "editing:tag",
           actions: ["setEditedId", "focusEditedTagInput"]
         },
-        ARROW_DOWN: {
-          target: "focused:input"
-        },
-        ESCAPE: {
-          target: "focused:input"
-        },
+        ARROW_DOWN: { target: "focused:input" },
+        ESCAPE: { target: "focused:input" },
         TYPE: {
           target: "focused:input",
           actions: ["setInputValue"]
@@ -752,31 +792,23 @@ var machine = createMachine({
             guard: "hasHighlightedTag",
             actions: ["deleteHighlightedTag", "highlightPrevTag"]
           },
-          {
-            actions: ["highlightLastTag"]
-          }
+          { actions: ["highlightLastTag"] }
         ],
-        DELETE: [
-          {
-            guard: not("isCaretAtStart"),
-            target: "focused:input"
-          },
-          {
-            target: "focused:input",
-            actions: ["deleteHighlightedTag", "highlightTagAtIndex"]
-          }
-        ],
-        PASTE: [
-          {
-            guard: "addOnPaste",
-            target: "focused:input",
-            actions: ["setInputValue", "addTagFromPaste"]
-          },
-          {
-            target: "focused:input",
-            actions: ["setInputValue"]
-          }
-        ]
+        DELETE: [{
+          guard: not("isCaretAtStart"),
+          target: "focused:input"
+        }, {
+          target: "focused:input",
+          actions: ["deleteHighlightedTag", "highlightTagAtIndex"]
+        }],
+        PASTE: [{
+          guard: "addOnPaste",
+          target: "focused:input",
+          actions: ["setInputValue", "addTagFromPaste"]
+        }, {
+          target: "focused:input",
+          actions: ["setInputValue"]
+        }]
       }
     },
     "editing:tag": {
@@ -784,35 +816,51 @@ var machine = createMachine({
       entry: ["focusEditedTagInput"],
       effects: ["autoResize"],
       on: {
-        TAG_INPUT_TYPE: {
-          actions: ["setEditedTagValue"]
-        },
+        TAG_INPUT_TYPE: { actions: ["setEditedTagValue"] },
         TAG_INPUT_ESCAPE: {
           target: "navigating:tag",
-          actions: ["clearEditedTagValue", "focusInput", "clearEditedId", "highlightTagAtIndex"]
+          actions: [
+            "clearEditedTagValue",
+            "focusInput",
+            "clearEditedId",
+            "highlightTagAtIndex"
+          ]
         },
-        TAG_INPUT_BLUR: [
-          {
-            guard: "isInputRelatedTarget",
-            target: "navigating:tag",
-            actions: ["clearEditedTagValue", "clearHighlightedId", "clearEditedId"]
-          },
-          {
-            target: "idle",
-            actions: ["clearEditedTagValue", "clearHighlightedId", "clearEditedId", "raiseExternalBlurEvent"]
-          }
-        ],
-        TAG_INPUT_ENTER: [
-          {
-            guard: "isEditedTagEmpty",
-            target: "navigating:tag",
-            actions: ["deleteHighlightedTag", "focusInput", "clearEditedId", "highlightTagAtIndex"]
-          },
-          {
-            target: "navigating:tag",
-            actions: ["submitEditedTagValue", "focusInput", "clearEditedId", "highlightTagAtIndex"]
-          }
-        ]
+        TAG_INPUT_BLUR: [{
+          guard: "isInputRelatedTarget",
+          target: "navigating:tag",
+          actions: [
+            "clearEditedTagValue",
+            "clearHighlightedId",
+            "clearEditedId"
+          ]
+        }, {
+          target: "idle",
+          actions: [
+            "clearEditedTagValue",
+            "clearHighlightedId",
+            "clearEditedId",
+            "raiseExternalBlurEvent"
+          ]
+        }],
+        TAG_INPUT_ENTER: [{
+          guard: "isEditedTagEmpty",
+          target: "navigating:tag",
+          actions: [
+            "deleteHighlightedTag",
+            "focusInput",
+            "clearEditedId",
+            "highlightTagAtIndex"
+          ]
+        }, {
+          target: "navigating:tag",
+          actions: [
+            "submitEditedTagValue",
+            "focusInput",
+            "clearEditedId",
+            "highlightTagAtIndex"
+          ]
+        }]
       }
     }
   },
@@ -823,15 +871,19 @@ var machine = createMachine({
       hasHighlightedTag: ({ context }) => context.get("highlightedTagId") != null,
       isFirstTagHighlighted: ({ context, scope }) => {
         const value = context.get("value");
-        const firstItemId = getItemId(scope, { value: value[0], index: 0 });
-        return firstItemId === context.get("highlightedTagId");
+        return getItemId(scope, {
+          value: value[0],
+          index: 0
+        }) === context.get("highlightedTagId");
       },
       isEditedTagEmpty: ({ context, prop }) => prop("sanitizeValue")(context.get("editedTagValue")) === "",
       isLastTagHighlighted: ({ context, scope }) => {
         const value = context.get("value");
         const lastIndex = value.length - 1;
-        const lastItemId = getItemId(scope, { value: value[lastIndex], index: lastIndex });
-        return lastItemId === context.get("highlightedTagId");
+        return getItemId(scope, {
+          value: value[lastIndex],
+          index: lastIndex
+        }) === context.get("highlightedTagId");
       },
       isInputValueEmpty: ({ context, prop }) => prop("sanitizeValue")(context.get("inputValue")).length === 0,
       hasTags: ({ context }) => context.get("value").length > 0,
@@ -847,15 +899,17 @@ var machine = createMachine({
       trackInteractOutside({ scope, prop, send }) {
         return trackInteractOutside(getInputEl(scope), {
           exclude(target) {
-            const itemEls = getItemEls(scope);
-            return itemEls.some((el) => contains(el, target));
+            return getItemEls(scope).some((el) => contains(el, target));
           },
           onFocusOutside: prop("onFocusOutside"),
           onPointerDownOutside: prop("onPointerDownOutside"),
           onInteractOutside(event) {
             prop("onInteractOutside")?.(event);
             if (event.defaultPrevented) return;
-            send({ type: "BLUR", src: "interact-outside" });
+            send({
+              type: "BLUR",
+              src: "interact-outside"
+            });
           }
         });
       },
@@ -865,14 +919,19 @@ var machine = createMachine({
             context.set("fieldsetDisabled", disabled);
           },
           onFormReset() {
-            const value = context.initial("value");
-            send({ type: "SET_VALUE", value, src: "form-reset" });
+            send({
+              type: "SET_VALUE",
+              value: context.initial("value"),
+              src: "form-reset"
+            });
           }
         });
       },
       autoResize({ context, prop, scope }) {
         let fn_cleanup;
+        let cancelled = false;
         queueMicrotask(() => {
+          if (cancelled) return;
           const editedTagValue = context.get("editedTagValue");
           const editedTagIndex = context.get("editedTagIndex");
           if (!editedTagValue || editedTagIndex == null || !prop("editable")) return;
@@ -883,6 +942,7 @@ var machine = createMachine({
           fn_cleanup = autoResizeInput(inputEl);
         });
         return () => {
+          cancelled = true;
           fn_cleanup?.();
         };
       },
@@ -900,7 +960,10 @@ var machine = createMachine({
         send({ type: "INSERT_TAG" });
       },
       raiseExternalBlurEvent({ send, event }) {
-        send({ type: "EXTERNAL_BLUR", id: event.id });
+        send({
+          type: "EXTERNAL_BLUR",
+          id: event.id
+        });
       },
       dispatchChangeEvent({ scope, computed }) {
         queueMicrotask(() => {
@@ -913,8 +976,8 @@ var machine = createMachine({
         const next = getNextEl(scope, highlightedTagId);
         context.set("highlightedTagId", next?.id ?? null);
       },
-      highlightFirstTag({ context, scope }) {
-        raf(() => {
+      highlightFirstTag({ context, scope, refs }) {
+        refs.get("highlightFrame").request(() => {
           const first = getFirstEl(scope);
           context.set("highlightedTagId", first?.id ?? null);
         });
@@ -932,8 +995,8 @@ var machine = createMachine({
       highlightTag({ context, event }) {
         context.set("highlightedTagId", event.id);
       },
-      highlightTagAtIndex({ context, scope }) {
-        raf(() => {
+      highlightTagAtIndex({ context, scope, refs }) {
+        refs.get("highlightFrame").request(() => {
           const idx = context.get("editedTagIndex");
           if (idx == null) return;
           const tagEl = getTagElAtIndex(scope, idx);
@@ -948,7 +1011,10 @@ var machine = createMachine({
         const prevLog = refs.get("log");
         refs.set("log", {
           prev: prevLog.current,
-          current: { type: "delete", value }
+          current: {
+            type: "delete",
+            value
+          }
         });
         context.set("value", (prev) => removeAt(prev, index));
       },
@@ -961,7 +1027,10 @@ var machine = createMachine({
         const prevLog = refs.get("log");
         refs.set("log", {
           prev: prevLog.current,
-          current: { type: "delete", value: value[index] }
+          current: {
+            type: "delete",
+            value: value[index]
+          }
         });
         context.set("value", (prev) => removeAt(prev, index));
       },
@@ -1000,7 +1069,10 @@ var machine = createMachine({
         const prevLog = refs.get("log");
         refs.set("log", {
           prev: prevLog.current,
-          current: { type: "update", value: editedTagValue }
+          current: {
+            type: "update",
+            value: editedTagValue
+          }
         });
       },
       setValueAtIndex({ context, event, refs, prop }) {
@@ -1017,18 +1089,18 @@ var machine = createMachine({
           const prevLog = refs.get("log");
           refs.set("log", {
             prev: prevLog.current,
-            current: { type: "update", value: event.value }
+            current: {
+              type: "update",
+              value: event.value
+            }
           });
-        } else {
-          warn("You need to provide a value for the tag");
-        }
+        } else warn("You need to provide a value for the tag");
       },
-      focusEditedTagInput({ context, scope }) {
-        raf(() => {
+      focusEditedTagInput({ context, scope, refs }) {
+        refs.get("editInputFrame").request(() => {
           const editedTagId = context.get("editedTagId");
           if (!editedTagId) return;
-          const editTagInputEl = getEditInputEl(scope, editedTagId);
-          editTagInputEl?.select();
+          getEditInputEl(scope, editedTagId)?.select();
         });
       },
       setInputValue({ context, event }) {
@@ -1037,15 +1109,25 @@ var machine = createMachine({
       clearHighlightedId({ context }) {
         context.set("highlightedTagId", null);
       },
-      focusInput({ scope }) {
-        raf(() => {
+      focusInput({ scope, refs }) {
+        refs.get("focusInputFrame").request(() => {
           getInputEl(scope)?.focus();
         });
       },
+      cancelHighlight({ refs }) {
+        refs.get("highlightFrame").cancel();
+      },
+      cancelFocusInput({ refs }) {
+        refs.get("focusInputFrame").cancel();
+      },
+      cancelFrames({ refs }) {
+        refs.get("highlightFrame").cancel();
+        refs.get("focusInputFrame").cancel();
+        refs.get("pasteFrame").cancel();
+        refs.get("editInputFrame").cancel();
+      },
       clearInputValue({ context }) {
-        raf(() => {
-          context.set("inputValue", "");
-        });
+        context.set("inputValue", "");
       },
       syncInputValue({ context, scope }) {
         const inputEl = getInputEl(scope);
@@ -1062,42 +1144,53 @@ var machine = createMachine({
       addTag({ context, event, computed, prop, refs }) {
         const inputValue = event.value ?? computed("sanitizedInputValue");
         const value = context.get("value");
-        const guard = prop("validate")?.({ inputValue, value: Array.from(value) });
-        if (guard) {
+        if (prop("validate")?.({
+          inputValue,
+          value: Array.from(value)
+        })) {
           const nextValue = prop("allowDuplicates") ? value.concat(inputValue) : uniq(value.concat(inputValue));
           context.set("value", nextValue);
           const prevLog = refs.get("log");
           refs.set("log", {
             prev: prevLog.current,
-            current: { type: "add", value: inputValue }
+            current: {
+              type: "add",
+              value: inputValue
+            }
           });
-        } else {
-          prop("onValueInvalid")?.({ reason: "invalidTag" });
-        }
+        } else prop("onValueInvalid")?.({
+          reason: "invalidTag",
+          values: [inputValue]
+        });
       },
       addTagFromPaste({ context, computed, prop, refs }) {
-        raf(() => {
-          const inputValue = computed("sanitizedInputValue");
-          const value = context.get("value");
-          const sanitize = prop("sanitizeValue");
-          const guard = prop("validate")?.({
-            inputValue,
-            value: Array.from(value)
+        refs.get("pasteFrame").request(() => {
+          const pasted = computed("sanitizedInputValue");
+          const delimiter = prop("delimiter");
+          const tags = delimiter ? pasted.split(delimiter).map(prop("sanitizeValue")) : [pasted];
+          const { value, added, invalid } = getPastedTags(tags, {
+            value: context.get("value"),
+            max: prop("max"),
+            allowOverflow: prop("allowOverflow"),
+            allowDuplicates: prop("allowDuplicates"),
+            validate: prop("validate")
           });
-          if (guard) {
-            const delimiter = prop("delimiter");
-            const sanitizedValues = delimiter ? inputValue.split(delimiter).map(sanitize) : [inputValue];
-            const nextValue = prop("allowDuplicates") ? value.concat(...sanitizedValues) : uniq(value.concat(...sanitizedValues));
-            context.set("value", nextValue);
+          if (added.length) {
+            context.set("value", value);
             const prevLog = refs.get("log");
             refs.set("log", {
               prev: prevLog.current,
-              current: { type: "paste", values: sanitizedValues }
+              current: {
+                type: "paste",
+                values: added
+              }
             });
-          } else {
-            prop("onValueInvalid")?.({ reason: "invalidTag" });
+            context.set("inputValue", "");
           }
-          context.set("inputValue", "");
+          if (invalid.length) prop("onValueInvalid")?.({
+            reason: "invalidTag",
+            values: invalid
+          });
         });
       },
       clearTags({ context, refs }) {
@@ -1112,9 +1205,7 @@ var machine = createMachine({
         context.set("value", event.value);
       },
       invokeOnInvalid({ prop, computed }) {
-        if (computed("isOverflowing")) {
-          prop("onValueInvalid")?.({ reason: "rangeOverflow" });
-        }
+        if (computed("isOverflowing")) prop("onValueInvalid")?.({ reason: "rangeOverflow" });
       },
       clearLog({ refs }) {
         const log = refs.get("log");
@@ -1129,10 +1220,12 @@ var machine = createMachine({
         const prevLog = refs.get("log");
         refs.set("log", {
           prev: prevLog.current,
-          current: { type: "select", value }
+          current: {
+            type: "select",
+            value
+          }
         });
       },
-      // queue logs with screen reader and get it announced
       announceLog({ refs, prop }) {
         const liveRegion = refs.get("liveRegion");
         const translations = mergeWithDefault(defaultTranslations, prop("translations"));
@@ -1156,17 +1249,11 @@ var machine = createMachine({
             break;
           case "select":
             msg = translations.tagSelected(current.value);
-            if (prev?.type === "delete") {
-              msg = `${translations.tagDeleted(prev.value)}. ${msg}`;
-            } else if (prev?.type === "update") {
-              msg = `${translations.tagUpdated(prev.value)}. ${msg}`;
-            }
+            if (prev?.type === "delete") msg = `${translations.tagDeleted(prev.value)}. ${msg}`;
+            else if (prev?.type === "update") msg = `${translations.tagUpdated(prev.value)}. ${msg}`;
             break;
           case "clear":
             msg = translations.noTagsSelected;
-            break;
-          default:
-            break;
         }
         if (msg) region.announce(msg);
       }
@@ -1203,7 +1290,7 @@ function resolveZagTagsInputTranslations(el) {
 }
 function directItemElements(controlEl) {
   return Array.from(
-    controlEl.querySelectorAll(':scope > [data-scope="tags-input"][data-part="item"]')
+    controlEl.querySelectorAll(":scope > [data-tags-input-item]")
   );
 }
 function itemInputIsEditing(input) {
@@ -1230,6 +1317,7 @@ function normalizeDeleteTriggerContent(delEl) {
     if (child !== keep) delEl.removeChild(child);
   }
 }
+var parts2 = anatomy.build();
 var TagsInput = class extends Component {
   initMachine(props) {
     return new VanillaMachine(machine, props);
@@ -1239,17 +1327,11 @@ var TagsInput = class extends Component {
   }
   spreadItemParts(itemEl, index, value) {
     this.spreadProps(itemEl, this.api.getItemProps({ index, value }));
-    const previewEl = itemEl.querySelector(
-      '[data-scope="tags-input"][data-part="item-preview"]'
-    );
+    const previewEl = this.queryPart(parts2.itemPreview, { root: itemEl });
     if (previewEl) this.spreadProps(previewEl, this.api.getItemPreviewProps({ index, value }));
-    const textEl = itemEl.querySelector(
-      '[data-scope="tags-input"][data-part="item-text"]'
-    );
+    const textEl = this.queryPart(parts2.itemText, { root: itemEl });
     if (textEl) this.spreadProps(textEl, this.api.getItemTextProps({ index, value }));
-    const delEl = itemEl.querySelector(
-      '[data-scope="tags-input"][data-part="item-delete-trigger"]'
-    );
+    const delEl = this.queryPart(parts2.itemDeleteTrigger, { root: itemEl });
     if (delEl) {
       normalizeDeleteTriggerContent(delEl);
       const deleteProps = this.api.getItemDeleteTriggerProps({ index, value });
@@ -1262,27 +1344,21 @@ var TagsInput = class extends Component {
       };
       this.spreadProps(delEl, deleteProps);
     }
-    const itemInputEl = itemEl.querySelector(
-      '[data-scope="tags-input"][data-part="item-input"]'
-    );
+    const itemInputEl = this.queryPart(parts2.itemInput, { root: itemEl });
     if (itemInputEl) this.spreadProps(itemInputEl, this.api.getItemInputProps({ index, value }));
     if (textEl && !itemInputIsEditing(itemInputEl)) {
       textEl.textContent = value;
     }
   }
   renderItems() {
-    const controlEl = this.el.querySelector(
-      '[data-scope="tags-input"][data-part="control"]'
-    );
+    const controlEl = this.queryPart(parts2.control);
     if (!controlEl) return;
-    const mainInputEl = controlEl.querySelector(
-      ':scope > [data-scope="tags-input"][data-part="input"]'
-    );
+    const mainInputEl = this.queryPart(parts2.input, { root: controlEl, direct: true });
     if (!mainInputEl) return;
     const templatesRoot = templatesContentRoot(this.el, "tags-input");
     if (!templatesRoot) return;
     const template = templatesRoot.querySelector(
-      '[data-scope="tags-input"][data-part="item"][data-template]'
+      "[data-tags-input-item][data-template]"
     );
     if (!template) return;
     const values = this.api.value ?? [];
@@ -1295,7 +1371,7 @@ var TagsInput = class extends Component {
       const value = values[index];
       items = directItemElements(controlEl);
       let itemEl = items[index];
-      const isItem = itemEl?.getAttribute("data-scope") === "tags-input" && itemEl?.getAttribute("data-part") === "item";
+      const isItem = itemEl?.hasAttribute("data-tags-input-item");
       if (!itemEl || !isItem) {
         const fresh = template.cloneNode(true);
         fresh.removeAttribute("data-template");
@@ -1305,9 +1381,7 @@ var TagsInput = class extends Component {
         items = directItemElements(controlEl);
         itemEl = items[index];
       }
-      const itemInputEl = itemEl.querySelector(
-        '[data-scope="tags-input"][data-part="item-input"]'
-      );
+      const itemInputEl = this.queryPart(parts2.itemInput, { root: itemEl });
       const editing = itemInputIsEditing(itemInputEl);
       if (!editing && itemEl.dataset.value !== value) {
         itemEl.dataset.value = value;
@@ -1316,23 +1390,15 @@ var TagsInput = class extends Component {
     }
   }
   render() {
-    const rootEl = this.el.querySelector(
-      '[data-scope="tags-input"][data-part="root"]'
-    );
+    const rootEl = this.queryPart(parts2.root);
     if (!rootEl) return;
     this.spreadProps(rootEl, this.api.getRootProps());
-    const labelEl = this.el.querySelector(
-      '[data-scope="tags-input"][data-part="label"]'
-    );
+    const labelEl = this.queryPart(parts2.label);
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
-    const controlEl = this.el.querySelector(
-      '[data-scope="tags-input"][data-part="control"]'
-    );
+    const controlEl = this.queryPart(parts2.control);
     if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
     this.renderItems();
-    const inputEl = this.el.querySelector(
-      '[data-scope="tags-input"][data-part="input"]'
-    );
+    const inputEl = this.queryPart(parts2.input);
     if (inputEl) {
       this.spreadProps(inputEl, this.api.getInputProps());
       if (getString(this.el, "submitName")) {
@@ -1340,9 +1406,7 @@ var TagsInput = class extends Component {
         inputEl.removeAttribute("form");
       }
     }
-    const hiddenEl = this.el.querySelector(
-      '[data-scope="tags-input"][data-part="hidden-input"]'
-    );
+    const hiddenEl = this.queryPart(corexPart("tags-input", "hidden-input"));
     if (hiddenEl) {
       this.spreadProps(hiddenEl, this.api.getHiddenInputProps());
       hiddenEl.removeAttribute("name");
@@ -1365,6 +1429,7 @@ function syncTagsInputFormForPhoenix(el, values, onTouched, opts = {}) {
 }
 
 // hooks/tags-input.ts
+var parts3 = anatomy.build();
 function readUpdatedServerTags(el, before) {
   if (!isZagValueControlled(el)) {
     return {};
@@ -1390,9 +1455,7 @@ function maxProp(el) {
   return n;
 }
 function readPlaceholderFromMainInput(hookEl) {
-  const input = hookEl.querySelector(
-    '[data-scope="tags-input"][data-part="input"]'
-  );
+  const input = hookEl.querySelector(partSelector(parts3.input));
   const v = input?.getAttribute("placeholder");
   return typeof v === "string" && v !== "" ? v : void 0;
 }

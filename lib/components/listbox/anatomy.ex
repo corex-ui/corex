@@ -104,6 +104,30 @@ defmodule Corex.Listbox.Anatomy do
     def ignored_attrs, do: @ignored_attrs
   end
 
+  defmodule List do
+    @moduledoc false
+    defstruct [:id, :dir, :orientation]
+
+    @type t :: %__MODULE__{id: String.t(), dir: String.t(), orientation: String.t()}
+
+    @ignored_attrs [
+      "data-orientation",
+      "dir",
+      "id",
+      "role",
+      "tabindex",
+      "aria-labelledby",
+      "aria-multiselectable",
+      "aria-activedescendant",
+      "data-activedescendant",
+      "data-layout",
+      "data-empty",
+      "data-focus",
+      "data-focus-visible"
+    ]
+    def ignored_attrs, do: @ignored_attrs
+  end
+
   defmodule ItemGroup do
     @moduledoc false
     defstruct [:id, :group_id, :dir, :orientation]

@@ -61,8 +61,7 @@ describe("redirectCollectionItem", () => {
   it("opens a new tab when the item declares data-new-tab", () => {
     const el = document.createElement("div");
     const item = document.createElement("div");
-    item.setAttribute("data-scope", "select");
-    item.setAttribute("data-part", "item");
+    item.setAttribute("data-select-item", "");
     item.setAttribute("data-value", "a");
     item.setAttribute("data-to", "/go");
     item.setAttribute("data-new-tab", "");

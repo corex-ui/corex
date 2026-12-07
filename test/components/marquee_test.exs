@@ -7,13 +7,13 @@ defmodule Corex.MarqueeTest do
   describe "marquee/1" do
     test "renders shell with ssr-preview and items template" do
       html = render_component(&CorexTest.ComponentHelpers.render_marquee/1, [])
-      assert html =~ ~r/data-part="ssr-preview"/
-      assert html =~ ~r/data-part="items-template"/
+      assert html =~ ~r/data-marquee-ssr-preview/
+      assert html =~ ~r/data-marquee-items-template/
       assert html =~ ~r/data-loading/
       assert html =~ ~r/phx-mounted/
-      refute html =~ ~r/data-part="root"/
-      refute html =~ ~r/data-part="viewport"/
-      refute html =~ ~r/data-part="content"/
+      refute html =~ ~r/data-marquee-root/
+      refute html =~ ~r/data-marquee-viewport/
+      refute html =~ ~r/data-marquee-content/
     end
   end
 
@@ -113,8 +113,8 @@ defmodule Corex.MarqueeTest do
 
       result = Connect.root(assigns)
       assert result["id"] == "marquee:test-marquee"
-      assert result["data-scope"] == "marquee"
-      assert result["data-part"] == "root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-marquee-root"] != nil
       assert result["data-orientation"] == "horizontal"
       assert result["data-state"] == "idle"
       assert result["role"] == "region"
@@ -182,8 +182,8 @@ defmodule Corex.MarqueeTest do
       assigns = %{id: "test-marquee", orientation: "horizontal", side: "end"}
       result = Connect.viewport(assigns)
       assert result["id"] == "marquee:test-marquee:viewport"
-      assert result["data-scope"] == "marquee"
-      assert result["data-part"] == "viewport"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-marquee-viewport"] != nil
       assert result["style"] =~ "flex-direction:row-reverse"
 
       assigns = %{id: "test-marquee", orientation: "vertical", side: "bottom"}
@@ -204,7 +204,7 @@ defmodule Corex.MarqueeTest do
     test "returns edge attributes for end side" do
       assigns = %{side: "end", orientation: "horizontal"}
       result = Connect.edge(assigns)
-      assert result["data-part"] == "edge"
+      assert result["data-marquee-edge"] != nil
       assert result["data-side"] == "end"
     end
 
@@ -221,8 +221,8 @@ defmodule Corex.MarqueeTest do
     test "returns item attributes" do
       assigns = %{orientation: "horizontal"}
       result = Connect.item(assigns)
-      assert result["data-scope"] == "marquee"
-      assert result["data-part"] == "item"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-marquee-item"] != nil
 
       assigns = %{orientation: "vertical"}
       result = Connect.item(assigns)
@@ -243,7 +243,7 @@ defmodule Corex.MarqueeTest do
 
       result = Connect.content(assigns)
       assert result["id"] == "marquee:test-marquee:content:0"
-      assert result["data-part"] == "content"
+      assert result["data-marquee-content"] != nil
     end
 
     test "returns content attributes for clone and reverse" do

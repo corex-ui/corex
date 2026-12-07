@@ -1,10 +1,14 @@
-import { connect, machine, type Props, type Api } from "@zag-js/tooltip";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf } from "../lib/core";
+import { connect, machine, anatomy, type Props, type Api} from "@zag-js/tooltip";
+import {Component, partSelector, type SchemaOf} from "../lib/core";
+
 
 type Schema = SchemaOf<typeof machine>;
 
+const parts = anatomy.build();
+
 export class Tooltip extends Component<Props, Api, Schema> {
+
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -13,7 +17,7 @@ export class Tooltip extends Component<Props, Api, Schema> {
     return this.zagConnect(connect);
   }
 
-  syncDom(): void {
+    syncDom(): void {
     this.api = this.initApi();
     this.render();
   }
@@ -21,9 +25,7 @@ export class Tooltip extends Component<Props, Api, Schema> {
   render(): void {
     const rootEl = this.el;
 
-    const triggerEls = rootEl.querySelectorAll<HTMLElement>(
-      '[data-scope="tooltip"][data-part="trigger"]'
-    );
+    const triggerEls = rootEl.querySelectorAll<HTMLElement>(partSelector(parts.trigger));
 
     triggerEls.forEach((triggerEl) => {
       const raw = triggerEl.dataset.value;
@@ -36,22 +38,16 @@ export class Tooltip extends Component<Props, Api, Schema> {
       this.spreadProps(triggerEl, triggerProps);
     });
 
-    const positionerEl = rootEl.querySelector<HTMLElement>(
-      '[data-scope="tooltip"][data-part="positioner"]'
-    );
+    const positionerEl = this.queryPart(parts.positioner, { root: rootEl });
     if (positionerEl) this.spreadProps(positionerEl, this.api.getPositionerProps());
 
-    const contentEl = rootEl.querySelector<HTMLElement>(
-      '[data-scope="tooltip"][data-part="content"]'
-    );
+    const contentEl = this.queryPart(parts.content, { root: rootEl });
     if (contentEl) this.spreadProps(contentEl, this.api.getContentProps());
 
-    const arrowEl = rootEl.querySelector<HTMLElement>('[data-scope="tooltip"][data-part="arrow"]');
+    const arrowEl = this.queryPart(parts.arrow, { root: rootEl });
     if (arrowEl) this.spreadProps(arrowEl, this.api.getArrowProps());
 
-    const arrowTipEl = rootEl.querySelector<HTMLElement>(
-      '[data-scope="tooltip"][data-part="arrow-tip"]'
-    );
+    const arrowTipEl = this.queryPart(parts.arrowTip, { root: rootEl });
     if (arrowTipEl) this.spreadProps(arrowTipEl, this.api.getArrowTipProps());
   }
 }

@@ -141,7 +141,7 @@ describe("Toast hook lifecycle", () => {
     );
 
     const action = el.querySelector<HTMLElement>(
-      '[data-scope="toast"][data-part="action-trigger"]'
+      '[data-toast-action-trigger]'
     );
     expect(action).toBeNull();
 
@@ -171,11 +171,11 @@ describe("Toast hook lifecycle", () => {
 
     createHandler!({ id: "t1", title: "No group" });
     createHandler!({ id: "t2", title: "Wrong group", group_id: "other" });
-    expect(el.querySelector('[data-scope="toast"][data-part="title"]')).toBeNull();
+    expect(el.querySelector('[data-toast-title]')).toBeNull();
 
     createHandler!({ id: "t3", title: "Ok", group_id: groupId });
     await vi.waitFor(() => {
-      expect(el.querySelector('[data-scope="toast"][data-part="title"]')?.textContent).toBe("Ok");
+      expect(el.querySelector('[data-toast-title]')?.textContent).toBe("Ok");
     });
 
     document.body.removeChild(el);
@@ -216,12 +216,12 @@ describe("Toast hook lifecycle", () => {
     );
 
     await vi.waitFor(() => {
-      const title = el.querySelector('[data-scope="toast"][data-part="title"]');
+      const title = el.querySelector('[data-toast-title]');
       expect(title?.textContent).toBe("Saved");
     });
 
     const action = el.querySelector<HTMLElement>(
-      '[data-scope="toast"][data-part="action-trigger"]'
+      '[data-toast-action-trigger]'
     );
     expect(action?.hidden).toBe(true);
     expect(action?.textContent ?? "").toBe("");

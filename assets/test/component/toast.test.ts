@@ -95,7 +95,7 @@ describe("toast group API", () => {
     group.render();
 
     const action = container.querySelector<HTMLElement>(
-      '[data-scope="toast"][data-part="action-trigger"]'
+      '[data-toast-action-trigger]'
     );
     expect(action).toBeTruthy();
     expect(action!.textContent).toBe(malicious);
@@ -124,7 +124,7 @@ describe("toast group API", () => {
     group.render();
 
     const action = container.querySelector<HTMLElement>(
-      '[data-scope="toast"][data-part="action-trigger"]'
+      '[data-toast-action-trigger]'
     );
     expect(action?.querySelector('[data-testid="custom-label"]')).toBeTruthy();
 
@@ -163,10 +163,10 @@ describe("toast group API", () => {
     group.render();
 
     const close = container.querySelector<HTMLElement>(
-      '[data-scope="toast"][data-part="close-trigger"]'
+      '[data-toast-close-trigger]'
     );
     const loading = container.querySelector<HTMLElement>(
-      '[data-scope="toast"][data-part="loading-spinner"]'
+      '[data-toast-loading-spinner]'
     );
 
     expect(close?.querySelector("svg[data-testid='close-icon']")).toBeTruthy();

@@ -14,21 +14,21 @@ defmodule E2eWeb.PaginationModel do
   end
 
   def assert_has_part(session, part) when is_binary(part) do
-    assert_has(session, css(~s/[data-scope="pagination"][data-part="#{part}"]/))
+    assert_has(session, css(~s/[data-pagination-#{part}]/))
     session
   end
 
   def click_item(session, page) when is_integer(page) do
     click(
       session,
-      css(~s/[data-scope="pagination"][data-part="item"], text: "#{page}"/)
+      css(~s/[data-pagination-item], text: "#{page}"/)
     )
   end
 
   def assert_item_selected(session, page) when is_integer(page) do
     assert_has(
       session,
-      css(~s/[data-scope="pagination"][data-part="item"][data-selected], text: "#{page}"/)
+      css(~s/[data-pagination-item][data-selected], text: "#{page}"/)
     )
 
     session
@@ -97,7 +97,7 @@ defmodule E2eWeb.PaginationModel do
   def click_page_in_section(session, section_id, page) when is_integer(page) do
     click(
       session,
-      css("##{section_id} [data-scope='pagination'][data-part='item']", text: "#{page}")
+      css("##{section_id} [data-pagination-item]", text: "#{page}")
     )
 
     session
@@ -107,7 +107,7 @@ defmodule E2eWeb.PaginationModel do
     assert_has(
       session,
       css(
-        "##{section_id} [data-scope='pagination'][data-part='item'][data-selected]",
+        "##{section_id} [data-pagination-item][data-selected]",
         text: "#{page}"
       )
     )
@@ -116,6 +116,6 @@ defmodule E2eWeb.PaginationModel do
   end
 
   def events_server_log_has_row?(session) do
-    has?(session, css("#pagination-events-log-server tr[data-part='row']"))
+    has?(session, css("#pagination-events-log-server tr[data-data-table-row]"))
   end
 end

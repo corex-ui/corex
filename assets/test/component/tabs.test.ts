@@ -16,14 +16,14 @@ describe("Tabs render", () => {
     const el = tabsTree();
     const c = new Tabs(el, { id: el.id, defaultValue: "home" });
     c.render();
-    expect(el.querySelector<HTMLElement>('[data-part="trigger"]')?.dataset.value).toBe("home");
+    expect(el.querySelector<HTMLElement>('[data-tabs-trigger]')?.dataset.value).toBe("home");
     c.destroy();
   });
 
   it("applies disabled trigger props from data-disabled on item", () => {
     const el = tabsTree();
-    const list = el.querySelector<HTMLElement>('[data-part="list"]');
-    const trigger = el.querySelector<HTMLElement>('[data-part="trigger"]');
+    const list = el.querySelector<HTMLElement>('[data-tabs-list]');
+    const trigger = el.querySelector<HTMLElement>('[data-tabs-trigger]');
     expect(list).not.toBeNull();
     expect(trigger).not.toBeNull();
     list!.appendChild(trigger!);

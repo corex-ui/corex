@@ -54,8 +54,7 @@ defmodule Corex.Accordion.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "accordion",
-      "data-part" => "root",
+      "data-accordion-root" => assigns.id,
       "data-orientation" => assigns.orientation,
       "id" => root_id(assigns.id)
     }
@@ -69,8 +68,7 @@ defmodule Corex.Accordion.Connect do
   @spec item(Item.t()) :: map()
   def item(assigns) do
     %{
-      "data-scope" => "accordion",
-      "data-part" => "item",
+      "data-accordion-item" => assigns.id,
       "data-value" => assigns.value,
       "data-disabled" => presence_attr(assigns.disabled),
       "data-focus" => presence_attr(false),
@@ -93,8 +91,7 @@ defmodule Corex.Accordion.Connect do
     expanded = assigns.value in assigns.values
 
     base_trigger = %{
-      "data-scope" => "accordion",
-      "data-part" => "item-trigger",
+      "data-accordion-item-trigger" => assigns.id,
       "type" => "button",
       "aria-expanded" => if(expanded, do: "true", else: "false"),
       "aria-disabled" => if(assigns.disabled, do: "true", else: "false"),
@@ -129,8 +126,7 @@ defmodule Corex.Accordion.Connect do
     expanded = assigns.value in assigns.values
 
     base = %{
-      "data-scope" => "accordion",
-      "data-part" => "item-content",
+      "data-accordion-item-content" => assigns.id,
       "role" => "region",
       "tabindex" => "0",
       "data-state" => if(expanded, do: "open", else: "closed"),
@@ -180,8 +176,7 @@ defmodule Corex.Accordion.Connect do
     expanded = assigns.value in assigns.values
 
     %{
-      "data-scope" => "accordion",
-      "data-part" => "item-indicator",
+      "data-accordion-item-indicator" => assigns.id,
       "aria-hidden" => "true",
       "data-state" => if(expanded, do: "open", else: "closed"),
       "data-disabled" => presence_attr(assigns.disabled),

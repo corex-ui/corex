@@ -21,8 +21,8 @@ defmodule Corex.NumberInputTest do
           %{}
         )
 
-      assert html =~ ~r/data-scope="number-input"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-number-input-/
+      assert html =~ ~r/data-number-input-root/
     end
 
     test "renders with label, min, max, step, disabled, invalid" do
@@ -166,7 +166,7 @@ defmodule Corex.NumberInputTest do
         )
 
       assert html =~ ~S(data-default-value="5")
-      assert html =~ ~r/<input\b[^>]*\bvalue="5"[^>]*\bdata-part="input"/
+      assert html =~ ~r/<input\b[^>]*\bvalue="5"[^>]*\bdata-number-input-input/
     end
 
     test "display and submit values differ when grouping applies" do
@@ -186,10 +186,10 @@ defmodule Corex.NumberInputTest do
         )
 
       assert html =~ ~S(data-default-value="1234")
-      assert html =~ ~r/<input\b(?=[^>]*\bdata-part="input")(?=[^>]*\bvalue="1,234")[^>]*>/
+      assert html =~ ~r/<input\b(?=[^>]*\bdata-number-input-input)(?=[^>]*\bvalue="1,234")[^>]*>/
 
       refute html =~
-               ~r/<input\b(?=[^>]*\bdata-part="value-input")(?=[^>]*\bvalue="1,234")[^>]*>/
+               ~r/<input\b(?=[^>]*\bdata-number-input-value-input)(?=[^>]*\bvalue="1,234")[^>]*>/
     end
 
     test "formats float value for whole step on server" do
@@ -209,7 +209,7 @@ defmodule Corex.NumberInputTest do
         )
 
       assert html =~ ~S(data-default-value="10")
-      assert html =~ ~r/<input\b[^>]*\bvalue="10"[^>]*\bdata-part="input"/
+      assert html =~ ~r/<input\b[^>]*\bvalue="10"[^>]*\bdata-number-input-input/
       refute html =~ ~S(value="10.0")
     end
 
@@ -239,8 +239,8 @@ defmodule Corex.NumberInputTest do
       assert html =~ ~S(data-default-value="99")
       refute html =~ ~S(data-value="99")
       assert html =~ ~r/name="item\[value\]"/
-      assert html =~ ~r/value="99"[^>]*data-part="value-input"/
-      assert html =~ ~r/<input\b[^>]*\bvalue="99"[^>]*\bdata-part="input"/
+      assert html =~ ~r/value="99"[^>]*data-number-input-value-input/
+      assert html =~ ~r/<input\b[^>]*\bvalue="99"[^>]*\bdata-number-input-input/
     end
 
     test "hidden form input ignores LiveView patches to value and uses text type for used_input tracking" do
@@ -266,10 +266,10 @@ defmodule Corex.NumberInputTest do
         )
 
       assert html =~
-               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="item\[amount\]")(?=[^>]*\bvalue="42")[^>]*\bdata-part="value-input"/
+               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="item\[amount\]")(?=[^>]*\bvalue="42")[^>]*\bdata-number-input-value-input/
 
       assert html =~
-               ~r/<input\b(?=[^>]*\bdata-part="value-input")[^>]*\bphx-mounted="[^"]*ignore_attrs[^"]*value/
+               ~r/<input\b(?=[^>]*\bdata-number-input-value-input)[^>]*\bphx-mounted="[^"]*ignore_attrs[^"]*value/
     end
 
     test "visible input renders server-side value attribute to survive morphdom patches" do
@@ -288,7 +288,7 @@ defmodule Corex.NumberInputTest do
           %{}
         )
 
-      assert html =~ ~r/<input\b[^>]*\bvalue="5,000"[^>]*\bdata-part="input"/
+      assert html =~ ~r/<input\b[^>]*\bvalue="5,000"[^>]*\bdata-number-input-input/
     end
 
     test "visible input renders empty value attribute when no value is provided" do
@@ -307,7 +307,7 @@ defmodule Corex.NumberInputTest do
           %{}
         )
 
-      assert html =~ ~r/<input\b[^>]*\bvalue=""[^>]*\bdata-part="input"/
+      assert html =~ ~r/<input\b[^>]*\bvalue=""[^>]*\bdata-number-input-input/
     end
   end
 
@@ -380,8 +380,8 @@ defmodule Corex.NumberInputTest do
       assigns = %{id: "test-number"}
       result = Connect.root(assigns)
       assert result["id"] == "number-input:test-number"
-      assert result["data-scope"] == "number-input"
-      assert result["data-part"] == "root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-number-input-root"] != nil
     end
   end
 

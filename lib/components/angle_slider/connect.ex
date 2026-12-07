@@ -89,8 +89,7 @@ defmodule Corex.AngleSlider.Connect do
     angle = "#{format_number(display_angle(value, assigns))}deg"
 
     %{
-      "data-scope" => "angle-slider",
-      "data-part" => "root",
+      "data-angle-slider-root" => assigns.id,
       "id" => "angle-slider:#{assigns.id}",
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
@@ -110,8 +109,7 @@ defmodule Corex.AngleSlider.Connect do
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
-      "data-scope" => "angle-slider",
-      "data-part" => "label",
+      "data-angle-slider-label" => assigns.id,
       "id" => "angle-slider:#{assigns.id}:label",
       "for" => "angle-slider:#{assigns.id}:input",
       "dir" => assigns.dir,
@@ -131,8 +129,7 @@ defmodule Corex.AngleSlider.Connect do
   @spec hidden_input(HiddenInput.t()) :: map()
   def hidden_input(assigns) do
     base = %{
-      "data-scope" => "angle-slider",
-      "data-part" => "hidden-input",
+      "data-angle-slider-hidden-input" => assigns.id,
       "type" => "hidden",
       "disabled" => presence_attr(assigns.disabled),
       "id" => "angle-slider:#{assigns.id}:input",
@@ -160,8 +157,7 @@ defmodule Corex.AngleSlider.Connect do
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
-      "data-scope" => "angle-slider",
-      "data-part" => "control",
+      "data-angle-slider-control" => assigns.id,
       "role" => "presentation",
       "id" => "angle-slider:#{assigns.id}:control",
       "dir" => assigns.dir,
@@ -183,8 +179,7 @@ defmodule Corex.AngleSlider.Connect do
     value = effective_angle_value(Map.get(assigns, :value))
 
     %{
-      "data-scope" => "angle-slider",
-      "data-part" => "thumb",
+      "data-angle-slider-thumb" => assigns.id,
       "id" => "angle-slider:#{assigns.id}:thumb",
       "dir" => assigns.dir,
       "style" => "rotate:var(--angle);",
@@ -208,8 +203,7 @@ defmodule Corex.AngleSlider.Connect do
   @spec value_text(ValueText.t()) :: map()
   def value_text(assigns) do
     %{
-      "data-scope" => "angle-slider",
-      "data-part" => "value-text",
+      "data-angle-slider-value-text" => assigns.id,
       "dir" => assigns.dir,
       "id" => "angle-slider:#{assigns.id}:value-text"
     }
@@ -224,24 +218,21 @@ defmodule Corex.AngleSlider.Connect do
   @spec value(Value.t()) :: map()
   def value(_assigns) do
     %{
-      "data-scope" => "angle-slider",
-      "data-part" => "value"
+      "data-angle-slider-value" => ""
     }
   end
 
   @spec text(Text.t()) :: map()
   def text(_assigns) do
     %{
-      "data-scope" => "angle-slider",
-      "data-part" => "text"
+      "data-angle-slider-text" => ""
     }
   end
 
   @spec marker_group(MarkerGroup.t()) :: map()
   def marker_group(assigns) do
     %{
-      "data-scope" => "angle-slider",
-      "data-part" => "marker-group",
+      "data-angle-slider-marker-group" => assigns.id,
       "dir" => assigns.dir,
       "id" => "angle-slider:#{assigns.id}:marker-group"
     }
@@ -267,8 +258,7 @@ defmodule Corex.AngleSlider.Connect do
     marker_display = display_angle(assigns.value, assigns)
 
     %{
-      "data-scope" => "angle-slider",
-      "data-part" => "marker",
+      "data-angle-slider-marker" => assigns.id,
       "data-value" => format_number(assigns.value),
       "data-state" => state,
       "id" => "angle-slider:#{assigns.id}:marker:#{assigns.value}",

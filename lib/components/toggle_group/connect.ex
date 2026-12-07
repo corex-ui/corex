@@ -38,8 +38,7 @@ defmodule Corex.ToggleGroup.Connect do
   def root(assigns) do
     base =
       %{
-        "data-scope" => "toggle-group",
-        "data-part" => "root",
+        "data-toggle-group-root" => assigns.id,
         "data-orientation" => Map.get(assigns, :orientation, "vertical"),
         "id" => "toggle-group:#{assigns.id}",
         "data-disabled" => assigns.disabled,
@@ -66,8 +65,7 @@ defmodule Corex.ToggleGroup.Connect do
     aria_label = assigns.aria_label || value
 
     %{
-      "data-scope" => "toggle-group",
-      "data-part" => "item",
+      "data-toggle-group-item" => assigns.id,
       "data-value" => value,
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "type" => "button",

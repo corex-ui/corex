@@ -12,7 +12,7 @@ defmodule E2eWeb.DialogEventsLiveTest do
       })
 
     assert html =~ "server"
-    assert html =~ ~S(data-part="row")
+    assert html =~ ~S(data-data-table-row)
   end
 
   test "dialog_open_client_changed inserts log row in table", %{conn: conn} do
@@ -25,6 +25,6 @@ defmodule E2eWeb.DialogEventsLiveTest do
       })
 
     assert html =~ "client"
-    assert html =~ ~S(data-part="row")
+    assert html =~ ~S(data-data-table-row)
   end
 end

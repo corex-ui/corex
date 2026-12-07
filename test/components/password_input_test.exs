@@ -10,20 +10,20 @@ defmodule Corex.PasswordInputTest do
       html =
         render_component(&PasswordInput.password_input/1, id: "test-password-input", name: "pass")
 
-      assert html =~ ~r/data-scope="password-input"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-password-input-/
+      assert html =~ ~r/data-password-input-root/
     end
 
     test "renders with all slots" do
       html = render_component(&CorexTest.ComponentHelpers.render_password_input_full/1, [])
-      assert html =~ ~r/data-scope="password-input"/
+      assert html =~ ~r/data-password-input-/
       assert html =~ ~r/Password/
       assert html =~ ~r/Show|Hide/
     end
 
     test "renders with field" do
       html = render_component(&CorexTest.ComponentHelpers.render_password_input_with_field/1, [])
-      assert html =~ ~r/data-scope="password-input"/
+      assert html =~ ~r/data-password-input-/
       assert html =~ ~r/name="user\[password\]"/
     end
 
@@ -36,10 +36,10 @@ defmodule Corex.PasswordInputTest do
           dir: "rtl"
         )
 
-      assert [{"div", root_attrs, _} | _] = find_in_html(html, ~S([data-part="root"]))
+      assert [{"div", root_attrs, _} | _] = find_in_html(html, ~S([data-password-input-root]))
       assert {"dir", "rtl"} in root_attrs
 
-      assert [{"input", input_attrs, _} | _] = find_in_html(html, ~S([data-part="input"]))
+      assert [{"input", input_attrs, _} | _] = find_in_html(html, ~S([data-password-input-input]))
       refute Enum.any?(input_attrs, fn {k, _} -> k == "dir" end)
     end
   end
@@ -49,8 +49,8 @@ defmodule Corex.PasswordInputTest do
       assigns = %{id: "test-password", dir: "ltr"}
       result = Connect.root(assigns)
       assert result["id"] == "password-input:test-password"
-      assert result["data-scope"] == "password-input"
-      assert result["data-part"] == "root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-password-input-root"] != nil
       assert result["dir"] == "ltr"
     end
 
@@ -65,8 +65,8 @@ defmodule Corex.PasswordInputTest do
     test "returns label attributes without dir" do
       assigns = %{id: "test-password"}
       result = Connect.label(assigns)
-      assert result["data-scope"] == "password-input"
-      assert result["data-part"] == "label"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-password-input-label"] != nil
       assert result["for"] == "p-input-test-password-input"
       refute Map.has_key?(result, "dir")
     end
@@ -77,7 +77,7 @@ defmodule Corex.PasswordInputTest do
       assigns = %{id: "test-password"}
       result = Connect.control(assigns)
       assert result["id"] == "password-input:test-password:control"
-      assert result["data-part"] == "control"
+      assert result["data-password-input-control"] != nil
       refute Map.has_key?(result, "dir")
     end
   end
@@ -88,7 +88,7 @@ defmodule Corex.PasswordInputTest do
       result = Connect.input(assigns)
       assert result["id"] == "p-input-test-password-input"
       assert result["name"] == "pass"
-      assert result["data-part"] == "input"
+      assert result["data-password-input-input"] != nil
       refute Map.has_key?(result, "dir")
     end
   end
@@ -101,7 +101,7 @@ defmodule Corex.PasswordInputTest do
       }
 
       result = Connect.visibility_trigger(assigns)
-      assert result["data-part"] == "visibility-trigger"
+      assert result["data-password-input-visibility-trigger"] != nil
       assert result["aria-label"] == "Toggle password visibility"
       refute Map.has_key?(result, "dir")
     end
@@ -111,7 +111,7 @@ defmodule Corex.PasswordInputTest do
     test "returns indicator attributes without dir" do
       assigns = %{id: "test-password"}
       result = Connect.indicator(assigns)
-      assert result["data-part"] == "indicator"
+      assert result["data-password-input-indicator"] != nil
       assert result["aria-hidden"] == "true"
       refute Map.has_key?(result, "dir")
     end

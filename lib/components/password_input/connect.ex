@@ -86,8 +86,7 @@ defmodule Corex.PasswordInput.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "password-input",
-      "data-part" => "root",
+      "data-password-input-root" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns),
       "id" => "password-input:#{assigns.id}",
@@ -98,8 +97,7 @@ defmodule Corex.PasswordInput.Connect do
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
-      "data-scope" => "password-input",
-      "data-part" => "label",
+      "data-password-input-label" => assigns.id,
       "data-orientation" => orientation(assigns),
       "id" => "password-input:#{assigns.id}:label",
       "for" => "p-input-#{assigns.id}-input"
@@ -109,8 +107,7 @@ defmodule Corex.PasswordInput.Connect do
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
-      "data-scope" => "password-input",
-      "data-part" => "control",
+      "data-password-input-control" => assigns.id,
       "data-orientation" => orientation(assigns),
       "id" => "password-input:#{assigns.id}:control"
     }
@@ -119,8 +116,7 @@ defmodule Corex.PasswordInput.Connect do
   @spec input(Input.t()) :: map()
   def input(assigns) do
     base = %{
-      "data-scope" => "password-input",
-      "data-part" => "input",
+      "data-password-input-input" => assigns.id,
       "disabled" => presence_attr(assigns.disabled),
       "id" => "p-input-#{assigns.id}-input",
       "name" => Map.get(assigns, :name),
@@ -135,8 +131,7 @@ defmodule Corex.PasswordInput.Connect do
   @spec visibility_trigger(VisibilityTrigger.t()) :: map()
   def visibility_trigger(assigns) do
     %{
-      "data-scope" => "password-input",
-      "data-part" => "visibility-trigger",
+      "data-password-input-visibility-trigger" => assigns.id,
       "type" => "button",
       "id" => "password-input:#{assigns.id}:visibility-trigger",
       "data-orientation" => orientation(assigns),
@@ -147,8 +142,7 @@ defmodule Corex.PasswordInput.Connect do
   @spec indicator(Indicator.t()) :: map()
   def indicator(assigns) do
     %{
-      "data-scope" => "password-input",
-      "data-part" => "indicator",
+      "data-password-input-indicator" => assigns.id,
       "id" => "password-input:#{assigns.id}:indicator",
       "data-orientation" => orientation(assigns),
       "aria-hidden" => "true",
