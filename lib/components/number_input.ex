@@ -138,15 +138,15 @@ defmodule Corex.NumberInput do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `number-input.css`, then set `class="number-input"` on `<.number_input>`.
+  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `number-input.css`, then set `class="number-input"` on `<.number_input>`.
 
   ```css
-  [data-scope="number-input"][data-part="root"] {}
-  [data-scope="number-input"][data-part="control"] {}
-  [data-scope="number-input"][data-part="input"] {}
-  [data-scope="number-input"][data-part="trigger-group"] {}
-  [data-scope="number-input"][data-part="decrement-trigger"] {}
-  [data-scope="number-input"][data-part="increment-trigger"] {}
+  [data-number-input-root] {}
+  [data-number-input-control] {}
+  [data-number-input-input] {}
+  [data-number-input-trigger-group] {}
+  [data-number-input-decrement-trigger] {}
+  [data-number-input-increment-trigger] {}
   ```
 
   ```css
@@ -323,8 +323,7 @@ defmodule Corex.NumberInput do
         tabindex="-1"
         name={@name}
         value={@submit_value || ""}
-        data-scope="number-input"
-        data-part="value-input"
+        data-number-input-value-input
         phx-mounted={JS.ignore_attributes(["value"], to: Selectors.css_id("number-input:#{@id}:value-input"))}
       />
       <div {Connect.mounted_root(%Root{id: @id, dir: @dir, orientation: @orientation, read_only: @read_only})}>

@@ -226,7 +226,7 @@ defmodule E2eWeb.ComboboxTest do
       Combobox.wait_for_has(
         session,
         css(
-          ~s|section##{section} [data-scope="combobox"][data-part="content"][data-state="open"]|,
+          ~s|section##{section} [data-combobox-content][data-state="open"]|,
           visible: :any
         ),
         timeout: 5_000

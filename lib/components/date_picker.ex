@@ -235,13 +235,13 @@ defmodule Corex.DatePicker do
   Use data attributes to target elements:
 
   ```css
-  [data-scope="date-picker"][data-part="root"] {}
-  [data-scope="date-picker"][data-part="label"] {}
-  [data-scope="date-picker"][data-part="control"] {}
-  [data-scope="date-picker"][data-part="input"] {}
-  [data-scope="date-picker"][data-part="trigger"] {}
-  [data-scope="date-picker"][data-part="positioner"] {}
-  [data-scope="date-picker"][data-part="content"] {}
+  [data-date-picker-root] {}
+  [data-date-picker-label] {}
+  [data-date-picker-control] {}
+  [data-date-picker-input] {}
+  [data-date-picker-trigger] {}
+  [data-date-picker-positioner] {}
+  [data-date-picker-content] {}
   ```
 
   ```css
@@ -595,16 +595,14 @@ defmodule Corex.DatePicker do
         <div {Connect.mounted_control(%Anatomy.Control{id: @id, dir: @dir})}>
           <div
             :if={@array_form_submit}
-            data-scope="date-picker"
-            data-part="array-inputs"
+            data-date-picker-array-inputs
             id={"date-picker:#{@id}:array-inputs"}
           >
             <input
               :for={{iso, index} <- Enum.with_index(@array_iso_values)}
               type="hidden"
               id={"date-picker:#{@id}:array-input-#{index}"}
-              data-scope="date-picker"
-              data-part="array-input"
+              data-date-picker-array-input
               name={@submit_name}
               value={iso}
               phx-mounted={
@@ -617,8 +615,7 @@ defmodule Corex.DatePicker do
               :if={@array_iso_values == []}
               type="hidden"
               id={"date-picker:#{@id}:array-input-empty"}
-              data-scope="date-picker"
-              data-part="array-input"
+              data-date-picker-array-input
               data-empty
               name={@empty_array_name}
               value=""
@@ -636,20 +633,19 @@ defmodule Corex.DatePicker do
             id={"#{@id}-value"}
             name={@name}
             value={normalize_date_value(@value) || ""}
-            data-scope="date-picker"
-            data-part="value-input"
+            data-date-picker-value-input
             aria-hidden="true"
             phx-mounted={Connect.ignore_value_input(@id)}
           />
           <%= if @selection_mode == "range" do %>
-            <div data-scope="date-picker" data-part="control-inputs" data-range>
-              <span data-scope="date-picker" data-part="range-label" id={"#{@id}-range-start-label"}>{@translation.range_start}</span>
+            <div data-date-picker-control-inputs data-range>
+              <span data-date-picker-range-label id={"#{@id}-range-start-label"}>{@translation.range_start}</span>
               <input
                 {Connect.mounted_input(%Anatomy.Input{id: @id, dir: @dir, index: 0})}
                 aria-labelledby={@id <> "-range-start-label"}
                 aria-label={@translation.input}
               />
-              <span data-scope="date-picker" data-part="range-label" id={"#{@id}-range-end-label"}>{@translation.range_end}</span>
+              <span data-date-picker-range-label id={"#{@id}-range-end-label"}>{@translation.range_end}</span>
               <input
                 {Connect.mounted_input(%Anatomy.Input{id: @id, dir: @dir, index: 1})}
                 aria-labelledby={@id <> "-range-end-label"}
@@ -682,8 +678,8 @@ defmodule Corex.DatePicker do
           {Connect.mounted_positioner(%Anatomy.Positioner{id: @id, dir: @dir, positioning: @positioning})}
         >
           <div {Connect.mounted_content(%Anatomy.Content{id: @id, dir: @dir})}>
-            <div id={@id <> "-day-view"} data-scope="date-picker" data-part="day-view" hidden>
-              <div data-scope="date-picker" data-part="view-control" data-view="day">
+            <div id={@id <> "-day-view"} data-date-picker-day-view hidden>
+              <div data-date-picker-view-control data-view="day">
                 <button
                   phx-mounted={Connect.ignore_view_prev(%{id: @id, view: "day"})}
                   {Connect.view_prev(%{id: @id, view: "day", dir: @dir || "ltr"})}
@@ -701,18 +697,18 @@ defmodule Corex.DatePicker do
                 {render_slot(@next_trigger)}
                 </button>
               </div>
-              <table data-scope="date-picker" data-part="day-table">
-                <thead data-scope="date-picker" data-part="day-table-header">
-                  <tr data-scope="date-picker" data-part="day-table-row">
+              <table data-date-picker-day-table>
+                <thead data-date-picker-day-table-header>
+                  <tr data-date-picker-day-table-row>
                   </tr>
                 </thead>
-                <tbody data-scope="date-picker" data-part="day-table-body">
+                <tbody data-date-picker-day-table-body>
 
                 </tbody>
               </table>
             </div>
-            <div data-scope="date-picker" data-part="month-view" hidden>
-              <div data-scope="date-picker" data-part="view-control" data-view="month">
+            <div data-date-picker-month-view hidden>
+              <div data-date-picker-view-control data-view="month">
                 <button
                   phx-mounted={Connect.ignore_view_prev(%{id: @id, view: "month"})}
                   {Connect.view_prev(%{id: @id, view: "month", dir: @dir || "ltr"})}
@@ -730,13 +726,13 @@ defmodule Corex.DatePicker do
                 {render_slot(@next_trigger)}
                 </button>
               </div>
-              <table data-scope="date-picker" data-part="month-table">
-                <tbody data-scope="date-picker" data-part="month-table-body">
+              <table data-date-picker-month-table>
+                <tbody data-date-picker-month-table-body>
                 </tbody>
               </table>
             </div>
-            <div data-scope="date-picker" data-part="year-view" hidden>
-              <div data-scope="date-picker" data-part="view-control" data-view="year">
+            <div data-date-picker-year-view hidden>
+              <div data-date-picker-view-control data-view="year">
                 <button
                   phx-mounted={Connect.ignore_view_prev(%{id: @id, view: "year"})}
                   {Connect.view_prev(%{id: @id, view: "year", dir: @dir || "ltr"})}
@@ -751,8 +747,8 @@ defmodule Corex.DatePicker do
                 {render_slot(@next_trigger)}
                 </button>
               </div>
-              <table data-scope="date-picker" data-part="year-table">
-                <tbody data-scope="date-picker" data-part="year-table-body">
+              <table data-date-picker-year-table>
+                <tbody data-date-picker-year-table-body>
                 </tbody>
               </table>
             </div>

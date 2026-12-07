@@ -52,7 +52,7 @@ defmodule E2eWeb.DatePickerModel do
     click(
       session,
       css(
-        ~s|section##{section_dom_id} [phx-hook="DatePicker"] [data-scope="date-picker"][data-part="trigger"]|,
+        ~s|section##{section_dom_id} [phx-hook="DatePicker"] [data-date-picker-trigger]|,
         visible: :any
       )
     )
@@ -67,7 +67,7 @@ defmodule E2eWeb.DatePickerModel do
     wait_for_has(
       session,
       css(
-        ~s|section##{section_dom_id} [data-scope="date-picker"][data-part="content"][data-state="open"]|,
+        ~s|section##{section_dom_id} [data-date-picker-content][data-state="open"]|,
         visible: :any
       ),
       opts
@@ -86,7 +86,7 @@ defmodule E2eWeb.DatePickerModel do
 
     open_q =
       css(
-        ~s|section##{section_dom_id} [data-scope="date-picker"][data-part="content"][data-state="open"]|,
+        ~s|section##{section_dom_id} [data-date-picker-content][data-state="open"]|,
         visible: :any,
         timeout: 250
       )
@@ -98,7 +98,7 @@ defmodule E2eWeb.DatePickerModel do
           """
           const section = document.getElementById(arguments[0]);
           const trigger = section?.querySelector(
-            '[phx-hook="DatePicker"] [data-scope="date-picker"][data-part="trigger"]'
+            '[phx-hook="DatePicker"] [data-date-picker-trigger]'
           );
           if (trigger) trigger.click();
           """,
@@ -109,7 +109,7 @@ defmodule E2eWeb.DatePickerModel do
     wait_for_has(
       session,
       css(
-        ~s|section##{section_dom_id} [data-scope="date-picker"][data-part="content"][data-state="open"]|,
+        ~s|section##{section_dom_id} [data-date-picker-content][data-state="open"]|,
         count: 0,
         visible: :any
       ),
@@ -125,7 +125,7 @@ defmodule E2eWeb.DatePickerModel do
     click(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="date-picker"][data-part="trigger"]|,
+        ~s|##{host_dom_id} [data-date-picker-trigger]|,
         visible: :any
       )
     )
@@ -181,7 +181,7 @@ defmodule E2eWeb.DatePickerModel do
         session,
         """
         const section = document.getElementById(arguments[0]);
-        const input = section?.querySelector('[data-scope="date-picker"][data-part="input"]');
+        const input = section?.querySelector('[data-date-picker-input]');
         const val = input?.value ?? "";
         const iso = arguments[1];
         if (!val) return false;
@@ -207,7 +207,7 @@ defmodule E2eWeb.DatePickerModel do
         session,
         """
         const section = document.getElementById(arguments[0]);
-        const input = section?.querySelector('[data-scope="date-picker"][data-part="input"]');
+        const input = section?.querySelector('[data-date-picker-input]');
         return input?.value ?? "";
         """,
         [section_dom_id],
@@ -218,15 +218,15 @@ defmodule E2eWeb.DatePickerModel do
   end
 
   def date_picker_events_server_value_log_has_row?(session) do
-    has?(session, css("#date-picker-events-log-sv tr[data-part='row']"))
+    has?(session, css("#date-picker-events-log-sv tr[data-data-table-row]"))
   end
 
   def date_picker_events_client_open_log_has_row?(session) do
-    has?(session, css("#date-picker-events-log-co tr[data-part='row']"))
+    has?(session, css("#date-picker-events-log-co tr[data-data-table-row]"))
   end
 
   def date_picker_events_client_value_log_has_row?(session) do
-    has?(session, css("#date-picker-events-log-cv tr[data-part='row']"))
+    has?(session, css("#date-picker-events-log-cv tr[data-data-table-row]"))
   end
 
   def goto_form(session, mode) do

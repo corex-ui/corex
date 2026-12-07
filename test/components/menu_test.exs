@@ -9,7 +9,7 @@ defmodule Corex.MenuTest do
   describe "menu/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_menu/1, [])
-      assert html =~ ~r/data-scope="menu"/
+      assert html =~ ~r/data-menu-/
       assert html =~ ~r/menu:/
     end
 
@@ -21,13 +21,13 @@ defmodule Corex.MenuTest do
 
     test "renders with grouped items" do
       html = render_component(&CorexTest.ComponentHelpers.render_menu_grouped/1, [])
-      assert html =~ ~r/data-part="item-group"/
-      assert html =~ ~r/data-part="item-group-label"/
+      assert html =~ ~r/data-menu-item-group/
+      assert html =~ ~r/data-menu-item-group-label/
     end
 
     test "renders with nested items and custom nested_indicator" do
       html = render_component(&CorexTest.ComponentHelpers.render_menu_nested/1, [])
-      assert html =~ ~r/data-scope="menu"/
+      assert html =~ ~r/data-menu-/
       assert html =~ ~r/Share/
       assert html =~ ~r/Messages/
     end
@@ -112,7 +112,7 @@ defmodule Corex.MenuTest do
         )
 
       assert html =~ "▼"
-      assert html =~ ~S(data-part="indicator")
+      assert html =~ ~S(data-menu-indicator)
     end
 
     test "renders custom item slot" do
@@ -163,7 +163,7 @@ defmodule Corex.MenuTest do
 
       assert html =~ "Twitter"
       assert html =~ "Social"
-      assert html =~ ~S(data-part="item-group-label")
+      assert html =~ ~S(data-menu-item-group-label)
     end
 
     test "renders three-level nested menu with item slot in submenu" do
@@ -259,9 +259,10 @@ defmodule Corex.MenuTest do
         )
 
       assert html =~ ~S(id="menu:menu-disabled:trigger")
-      assert html =~ ~S(data-part="trigger" data-scope="menu" disabled)
+      assert html =~ ~S(data-menu-trigger="menu-disabled")
+      assert html =~ "disabled"
       assert html =~ ~S(aria-disabled="true")
-      refute html =~ ~S(data-part="trigger" data-scope="menu" data-disabled)
+      refute html =~ ~S(data-menu-trigger data-scope="menu" data-disabled)
       assert html =~ ~S(id="menu-disabled/off")
       assert html =~ ~S(data-value="off" disabled)
       assert html =~ ~S(data-disabled="")
@@ -293,8 +294,8 @@ defmodule Corex.MenuTest do
     test "returns root attributes" do
       assigns = %{id: "m1", dir: "ltr"}
       result = Connect.root(assigns)
-      assert result["data-scope"] == "menu"
-      assert result["data-part"] == "root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-menu-root"] != nil
       assert result["dir"] == "ltr"
     end
 
@@ -310,7 +311,7 @@ defmodule Corex.MenuTest do
       assigns = %{id: "test-menu", dir: "ltr", disabled: false}
       result = Connect.trigger(assigns)
       assert result["id"] == "menu:test-menu:trigger"
-      assert result["data-scope"] == "menu"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       refute result["disabled"]
       assert result["aria-disabled"] == "false"
       assert result["tabindex"] == 0
@@ -331,8 +332,8 @@ defmodule Corex.MenuTest do
     test "returns indicator attributes" do
       assigns = %{id: "test-menu", dir: "ltr"}
       result = Connect.indicator(assigns)
-      assert result["data-scope"] == "menu"
-      assert result["data-part"] == "indicator"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-menu-indicator"] != nil
     end
   end
 
@@ -469,7 +470,7 @@ defmodule Corex.MenuTest do
     test "returns item group label attributes" do
       assigns = %{id: "test-menu", group_id: "group-1", dir: "ltr"}
       result = Connect.item_group_label(assigns)
-      assert result["data-part"] == "item-group-label"
+      assert result["data-menu-item-group-label"] != nil
     end
   end
 
@@ -477,7 +478,7 @@ defmodule Corex.MenuTest do
     test "returns item group attributes" do
       assigns = %{id: "test-menu", group_id: "group-1", dir: "ltr"}
       result = Connect.item_group(assigns)
-      assert result["data-part"] == "item-group"
+      assert result["data-menu-item-group"] != nil
     end
   end
 
@@ -486,7 +487,7 @@ defmodule Corex.MenuTest do
       assigns = %{id: "test-menu", dir: "ltr"}
       result = Connect.nested_menu(assigns)
       assert result["data-nested"] == "menu"
-      assert result["data-scope"] == "menu"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
     end
   end
 

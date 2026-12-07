@@ -55,7 +55,7 @@ defmodule E2eWeb.EditableModel do
 
     click(
       session,
-      css(~s|##{host_dom_id} [data-scope="editable"][data-part="edit-trigger"]|, visible: :any)
+      css(~s|##{host_dom_id} [data-editable-edit-trigger]|, visible: :any)
     )
 
     session
@@ -64,7 +64,7 @@ defmodule E2eWeb.EditableModel do
   def click_submit_trigger_in_host(session, host_dom_id) do
     click(
       session,
-      css(~s|##{host_dom_id} [data-scope="editable"][data-part="submit-trigger"]|, visible: :any)
+      css(~s|##{host_dom_id} [data-editable-submit-trigger]|, visible: :any)
     )
 
     session
@@ -76,7 +76,7 @@ defmodule E2eWeb.EditableModel do
         session,
         """
         const root = document.getElementById(arguments[0]);
-        const input = root?.querySelector('[data-scope="editable"][data-part="input"]');
+        const input = root?.querySelector('[data-editable-input]');
         if (input) input.focus();
         """,
         [host_dom_id]
@@ -93,7 +93,7 @@ defmodule E2eWeb.EditableModel do
   def type_in_host(session, host_dom_id, text) when is_binary(text) do
     fill_in(
       session,
-      css(~s|##{host_dom_id} [data-scope="editable"][data-part="input"]|, visible: :any),
+      css(~s|##{host_dom_id} [data-editable-input]|, visible: :any),
       with: text
     )
   end
@@ -102,7 +102,7 @@ defmodule E2eWeb.EditableModel do
     el =
       find(
         session,
-        css(~s|##{host_dom_id} [data-scope="editable"][data-part="preview"]|, visible: :any)
+        css(~s|##{host_dom_id} [data-editable-preview]|, visible: :any)
       )
 
     Wallaby.Element.text(el)
@@ -116,9 +116,7 @@ defmodule E2eWeb.EditableModel do
 
     wait_for_has(
       session,
-      xpath(
-        "//*[@id='#{host_dom_id}']//*[@data-scope='editable'][@data-part='preview'][contains(., '#{substring}')]"
-      ),
+      xpath("//*[@id='#{host_dom_id}']//*[@data-editable-preview][contains(., '#{substring}')]"),
       opts
     )
 
@@ -140,11 +138,11 @@ defmodule E2eWeb.EditableModel do
   end
 
   def editable_events_server_log_has_row?(session) do
-    has?(session, css("#editable-events-log-server tr[data-part='row']", visible: :any))
+    has?(session, css("#editable-events-log-server tr[data-data-table-row]", visible: :any))
   end
 
   def editable_events_client_log_has_row?(session) do
-    has?(session, css("#editable-events-log-client tr[data-part='row']", visible: :any))
+    has?(session, css("#editable-events-log-client tr[data-data-table-row]", visible: :any))
   end
 
   def set_live_form_text(session, text) when is_binary(text) do

@@ -116,13 +116,13 @@ defmodule Corex.Avatar do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `avatar.css`, then set `class="avatar"` on `<.avatar>`.
+  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `avatar.css`, then set `class="avatar"` on `<.avatar>`.
 
   ```css
-  [data-scope="avatar"][data-part="root"] {}
-  [data-scope="avatar"][data-part="image"] {}
-  [data-scope="avatar"][data-part="fallback"] {}
-  [data-scope="avatar"][data-part="skeleton"] {}
+  [data-avatar-root] {}
+  [data-avatar-image] {}
+  [data-avatar-fallback] {}
+  [data-avatar-skeleton] {}
   ```
 
   ```css
@@ -150,7 +150,7 @@ defmodule Corex.Avatar do
 
   ### Variant
 
-  Visual treatment of `[data-part="fallback"]`.
+  Visual treatment of `[data-avatar-fallback]`.
 
   | Modifier | Classes |
   | -------- | ------- |
@@ -305,9 +305,9 @@ defmodule Corex.Avatar do
   def avatar_skeleton(assigns) do
     ~H"""
     <div {@rest}>
-      <div data-scope="avatar" data-part="root" data-loading>
-        <span data-scope="avatar" data-part="fallback" aria-hidden="true"></span>
-        <span data-scope="avatar" data-part="skeleton"></span>
+      <div data-avatar-root data-loading>
+        <span data-avatar-fallback aria-hidden="true"></span>
+        <span data-avatar-skeleton></span>
       </div>
     </div>
     """

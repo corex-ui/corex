@@ -1,3 +1,4 @@
+import { corexPart, partSelector } from "../lib/core";
 import { Switch } from "../components/switch";
 import type { CheckedChangeDetails } from "@zag-js/switch";
 
@@ -55,7 +56,7 @@ const SwitchHook = createZagLiveHook<SwitchHookState, Switch>({
         });
 
         const input = el.querySelector<HTMLInputElement>(
-          '[data-scope="switch"][data-part="hidden-input"]'
+          partSelector(corexPart("switch", "hidden-input"))
         );
         if (input) {
           syncCheckedHiddenInput(input, details.checked === true, { markUsed: false });

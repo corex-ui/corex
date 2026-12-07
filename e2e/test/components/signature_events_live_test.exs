@@ -12,6 +12,6 @@ defmodule E2eWeb.SignatureEventsLiveTest do
         "url" => "data:image/png;base64,AAAA"
       })
 
-    assert html =~ ~S(data-part="row")
+    assert html =~ ~S(data-data-table-row)
   end
 end

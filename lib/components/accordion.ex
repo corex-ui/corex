@@ -631,16 +631,16 @@ defmodule Corex.Accordion do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `accordion.css`, then set `class="accordion"` on `<.accordion
+  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `accordion.css`, then set `class="accordion"` on `<.accordion
     id="faq">`.
 
   ```css
-  [data-scope="accordion"][data-part="root"] {}
-  [data-scope="accordion"][data-part="item"] {}
-  [data-scope="accordion"][data-part="item-trigger"] {}
-  [data-scope="accordion"][data-part="item-text"] {}
-  [data-scope="accordion"][data-part="item-content"] {}
-  [data-scope="accordion"][data-part="item-indicator"] {}
+  [data-accordion-root] {}
+  [data-accordion-item] {}
+  [data-accordion-item-trigger] {}
+  [data-accordion-item-text] {}
+  [data-accordion-item-content] {}
+  [data-accordion-item-indicator] {}
   ```
 
   ```css
@@ -1148,7 +1148,7 @@ defmodule Corex.Accordion do
     ~H"""
     <h3>
       <button {Connect.mounted_trigger(@item)} {@rest}>
-        <span data-scope="accordion" data-part="item-text">
+        <span data-accordion-item-text>
           {render_slot(@inner_block)}
         </span>
         {render_slot(@indicator)}
@@ -1240,13 +1240,13 @@ defmodule Corex.Accordion do
   def accordion_skeleton(assigns) do
     ~H"""
     <div {@rest}>
-      <div data-scope="accordion" data-part="root" data-async>
-        <div :for={_item <- 1..@count} data-scope="accordion" data-part="item">
-          <div data-scope="accordion" data-part="item-trigger">
-            <span data-scope="accordion" data-part="item-text">
+      <div data-accordion-root data-async>
+        <div :for={_item <- 1..@count} data-accordion-item>
+          <div data-accordion-item-trigger>
+            <span data-accordion-item-text>
               {render_slot(@trigger)}
             </span>
-            <span data-scope="accordion" data-part="item-indicator">
+            <span data-accordion-item-indicator>
               {render_slot(@indicator)}
             </span>
           </div>

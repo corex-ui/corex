@@ -12,6 +12,6 @@ defmodule E2eWeb.PinInputEventsLiveTest do
         "value" => "1234"
       })
 
-    assert html =~ ~S(data-part="row")
+    assert html =~ ~S(data-data-table-row)
   end
 end

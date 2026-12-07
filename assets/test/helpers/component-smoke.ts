@@ -61,8 +61,7 @@ export function carouselTree(slides = 1): HTMLElement {
   el.dataset.slideCount = String(slides);
   for (let i = 0; i < slides; i++) {
     const item = document.createElement("div");
-    item.dataset.scope = "carousel";
-    item.dataset.part = "item";
+    item.setAttribute("data-carousel-item", "");
     item.dataset.index = String(i);
     el.appendChild(item);
   }
@@ -84,7 +83,7 @@ export function colorPickerTree(): HTMLElement {
   const el = withId(document.createElement("div"));
   for (const part of ["root", "label", "hidden-input", "control", "trigger"]) {
     const node = document.createElement("div");
-    node.dataset.part = part;
+    node.setAttribute(`data-color-picker-${part}`, "");
     el.appendChild(node);
   }
   return el;
@@ -100,8 +99,7 @@ export function comboboxTree(): HTMLElement {
     ])
   );
   const hidden = document.createElement("input");
-  hidden.dataset.scope = "combobox";
-  hidden.dataset.part = "hidden-input";
+  hidden.setAttribute("data-combobox-hidden-input", "");
   el.prepend(hidden);
   return el;
 }
@@ -202,11 +200,10 @@ export function pinInputTree(count = 4): HTMLElement {
       },
     ])
   );
-  const control = el.querySelector('[data-part="control"]')!;
+  const control = el.querySelector("[data-pin-input-control]")!;
   for (let i = 0; i < count; i++) {
     const input = document.createElement("input");
-    input.dataset.scope = "pin-input";
-    input.dataset.part = "input";
+    input.setAttribute("data-pin-input-input", "");
     control.appendChild(input);
   }
   return el;
@@ -275,13 +272,11 @@ export function timerTree(): HTMLElement {
   el.dataset.segments = "minutes,seconds";
   for (const type of ["minutes", "seconds"]) {
     const item = document.createElement("div");
-    item.dataset.scope = "timer";
-    item.dataset.part = "item";
+    item.setAttribute("data-timer-item", "");
     item.dataset.type = type;
     el.appendChild(item);
     const label = document.createElement("div");
-    label.dataset.scope = "timer";
-    label.dataset.part = "item-label";
+    label.setAttribute("data-timer-item-label", "");
     label.dataset.type = type;
     el.appendChild(label);
   }
@@ -530,10 +525,9 @@ export function paginationTree(): HTMLElement {
   );
   const li = document.createElement("li");
   const item = document.createElement("a");
-  item.dataset.scope = "pagination";
-  item.dataset.part = "item";
+  item.setAttribute("data-pagination-item", "");
   li.appendChild(item);
-  el.querySelector('[data-part="root"]')?.appendChild(li);
+  el.querySelector("[data-pagination-root]")?.appendChild(li);
   return el;
 }
 

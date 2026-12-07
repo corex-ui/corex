@@ -209,14 +209,14 @@ defmodule Corex.Collapsible do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`. Content exposes `--height`, `--collapsed-height`, and related CSS variables for height animations.
+  Target parts with `data-{scope}-{part}`. Content exposes `--height`, `--collapsed-height`, and related CSS variables for height animations.
 
   ```css
-  [data-scope="collapsible"][data-part="root"] {}
-  [data-scope="collapsible"][data-part="trigger"] {}
-  [data-scope="collapsible"][data-part="content"] {}
-  [data-scope="collapsible"][data-part="closed"] {}
-  [data-scope="collapsible"][data-part="opened"] {}
+  [data-collapsible-root] {}
+  [data-collapsible-trigger] {}
+  [data-collapsible-content] {}
+  [data-collapsible-closed] {}
+  [data-collapsible-opened] {}
   ```
 
   ```css
@@ -446,16 +446,14 @@ defmodule Corex.Collapsible do
     ~H"""
     <div data-dir={@dir} data-orientation={@orientation} {@rest}>
       <div
-        data-scope="collapsible"
-        data-part="root"
+        data-collapsible-root
         data-loading
         dir={@dir}
         data-orientation={@orientation}
       >
         <button
           type="button"
-          data-scope="collapsible"
-          data-part="trigger"
+          data-collapsible-trigger
           aria-hidden="true"
           tabindex="-1"
         >

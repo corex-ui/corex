@@ -85,7 +85,7 @@ defmodule E2eWeb.ColorPickerTest do
       session
       |> ColorPicker.click_preset_by_host_id("color-picker-ev-sv", 0)
       |> ColorPicker.wait_for_has(
-        css("#color-picker-events-sv-table tr[data-part='row']", count: 1),
+        css("#color-picker-events-sv-table tr[data-data-table-row]", count: 1),
         timeout: 10_000
       )
     end

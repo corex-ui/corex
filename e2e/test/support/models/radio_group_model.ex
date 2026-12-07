@@ -63,11 +63,7 @@ defmodule E2eWeb.RadioGroupModel do
         visible: :any
       )
     )
-    |> click(
-      css(
-        ~s|section##{section_dom_id} [data-scope="radio-group"][data-part="item"][data-value="#{value}"]|
-      )
-    )
+    |> click(css(~s|section##{section_dom_id} [data-radio-group-item][data-value="#{value}"]|))
   end
 
   def click_item_by_host_id(session, host_dom_id, value) do
@@ -79,16 +75,14 @@ defmodule E2eWeb.RadioGroupModel do
     |> assert_has(
       css(~s|##{host_dom_id}[phx-hook="RadioGroup"]:not([data-loading])|, visible: :any)
     )
-    |> click(
-      css(~s|##{host_dom_id} [data-scope="radio-group"][data-part="item"][data-value="#{value}"]|)
-    )
+    |> click(css(~s|##{host_dom_id} [data-radio-group-item][data-value="#{value}"]|))
   end
 
   def item_checked_in_section?(session, section_dom_id, value) do
     has?(
       session,
       css(
-        ~s|section##{section_dom_id} [data-scope="radio-group"][data-part="item"][data-value="#{value}"][data-state="checked"]|
+        ~s|section##{section_dom_id} [data-radio-group-item][data-value="#{value}"][data-state="checked"]|
       )
     )
   end
@@ -96,9 +90,7 @@ defmodule E2eWeb.RadioGroupModel do
   def item_checked_by_host_id?(session, host_dom_id, value) do
     has?(
       session,
-      css(
-        "##{host_dom_id} [data-scope='radio-group'][data-part='item'][data-value='#{value}'][data-state='checked']"
-      )
+      css("##{host_dom_id} [data-radio-group-item][data-value='#{value}'][data-state='checked']")
     )
   end
 
@@ -116,11 +108,11 @@ defmodule E2eWeb.RadioGroupModel do
   end
 
   def radio_group_events_server_log_has_row?(session) do
-    has?(session, css("#radio-group-events-log-server tr[data-part='row']"))
+    has?(session, css("#radio-group-events-log-server tr[data-data-table-row]"))
   end
 
   def radio_group_events_client_log_has_row?(session) do
-    has?(session, css("#radio-group-events-log-client tr[data-part='row']"))
+    has?(session, css("#radio-group-events-log-client tr[data-data-table-row]"))
   end
 
   def events_log_text(session, log_dom_id) when is_binary(log_dom_id) do
@@ -141,9 +133,7 @@ defmodule E2eWeb.RadioGroupModel do
   def wait_item_checked_by_host_id(session, host_dom_id, value, opts \\ []) do
     wait_for_has(
       session,
-      css(
-        "##{host_dom_id} [data-scope='radio-group'][data-part='item'][data-value='#{value}'][data-state='checked']"
-      ),
+      css("##{host_dom_id} [data-radio-group-item][data-value='#{value}'][data-state='checked']"),
       opts
     )
 
@@ -153,9 +143,7 @@ defmodule E2eWeb.RadioGroupModel do
   def wait_item_not_checked_by_host_id(session, host_dom_id, value, opts \\ []) do
     wait_for_refute_has(
       session,
-      css(
-        "##{host_dom_id} [data-scope='radio-group'][data-part='item'][data-value='#{value}'][data-state='checked']"
-      ),
+      css("##{host_dom_id} [data-radio-group-item][data-value='#{value}'][data-state='checked']"),
       opts
     )
 
@@ -268,7 +256,7 @@ defmodule E2eWeb.RadioGroupModel do
     assert_has(
       session,
       css(
-        ~s|section##{section_dom_id} input[data-scope="radio-group"][data-part="item-hidden-input"][value="#{value}"]:checked|,
+        ~s|section##{section_dom_id} input[data-radio-group-item-hidden-input][value="#{value}"]:checked|,
         visible: :any
       )
     )
@@ -324,7 +312,7 @@ defmodule E2eWeb.RadioGroupModel do
         '[id="#{section_dom_id}"][phx-hook="RadioGroup"]'
       );
       const input = host && host.querySelector(
-        '[data-scope="radio-group"][data-part="item-hidden-input"][value="#{value}"]'
+        '[data-radio-group-item-hidden-input][value="#{value}"]'
       );
       if (!input) return false;
       input.style.cssText =
@@ -349,7 +337,7 @@ defmodule E2eWeb.RadioGroupModel do
     wait_for_has(
       session,
       css(
-        ~s|section##{section_dom_id} [data-scope="radio-group"][data-part="item"][data-value="#{value}"][data-state="checked"]|,
+        ~s|section##{section_dom_id} [data-radio-group-item][data-value="#{value}"][data-state="checked"]|,
         visible: :any
       ),
       opts

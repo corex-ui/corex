@@ -1,6 +1,13 @@
-import { connect, machine, type Props, type Api, type ItemType } from "@zag-js/file-upload";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf } from "../lib/core";
+import {
+  connect,
+  machine,
+  type ItemType,
+  anatomy,
+  type Props,
+  type Api,
+} from "@zag-js/file-upload";
+import { Component, partSelector, corexPart, type SchemaOf } from "../lib/core";
 
 const ACCEPTED: ItemType = "accepted";
 
@@ -87,10 +94,9 @@ function setInputFiles(inputEl: HTMLInputElement, files: File[]): void {
 
 type Schema = SchemaOf<typeof machine>;
 
-export class FileUpload extends Component<Props, Api, Schema> {
-  private previewCleanup = new Map<HTMLElement, VoidFunction>();
-  private sentinelSnapshot = "";
+const parts = anatomy.build();
 
+export class FileUpload extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -99,68 +105,56 @@ export class FileUpload extends Component<Props, Api, Schema> {
     return this.zagConnect(connect);
   }
 
+  private previewCleanup = new Map<HTMLElement, VoidFunction>();
+  private sentinelSnapshot = "";
+
   cleanupPreviews(): void {
     for (const cleanup of this.previewCleanup.values()) cleanup();
     this.previewCleanup.clear();
   }
 
   render(): void {
-    const rootEl =
-      this.el.querySelector<HTMLElement>('[data-scope="file-upload"][data-part="root"]') ?? this.el;
+    const rootEl = this.queryPart(parts.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
 
-    const labelEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="file-upload"][data-part="label"]'
-    );
+    const labelEl = this.queryPart(parts.label);
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
 
-    const dropzoneEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="file-upload"][data-part="dropzone"]'
-    );
+    const dropzoneEl = this.queryPart(parts.dropzone);
     if (dropzoneEl) this.spreadProps(dropzoneEl, this.api.getDropzoneProps());
 
-    const triggerEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="file-upload"][data-part="trigger"]'
-    );
+    const triggerEl = this.queryPart(parts.trigger);
     if (triggerEl) this.spreadProps(triggerEl, this.api.getTriggerProps());
 
     const hiddenInputEl =
-      this.el.querySelector<HTMLElement>('[data-scope="file-upload"][data-part="hidden-input"]') ??
+      this.queryPart<HTMLInputElement>(corexPart("file-upload", "hidden-input")) ??
       rootEl.querySelector<HTMLElement>('input[type="file"]');
     if (hiddenInputEl) this.spreadProps(hiddenInputEl, this.api.getHiddenInputProps());
 
     const acceptedGroup = this.el.querySelector<HTMLElement>(
-      'ul[data-scope="file-upload"][data-part="item-group"][data-file-type="accepted"]'
+      'ul[data-file-upload-item-group][data-file-type="accepted"]'
     );
     if (acceptedGroup) {
       this.spreadProps(acceptedGroup, this.api.getItemGroupProps({ type: ACCEPTED }));
       this.syncAcceptedItems(acceptedGroup);
     }
 
-    const itemEls = this.el.querySelectorAll<HTMLElement>(
-      '[data-scope="file-upload"][data-part="item"]'
-    );
+    const itemEls = this.el.querySelectorAll<HTMLElement>(partSelector(parts.item));
     for (const itemEl of Array.from(itemEls)) {
       const file = this.getAcceptedFileForElement(itemEl);
       if (!file) continue;
 
       this.spreadProps(itemEl, this.api.getItemProps({ file, type: ACCEPTED }));
 
-      const itemNameEl = itemEl.querySelector<HTMLElement>(
-        '[data-scope="file-upload"][data-part="item-name"]'
-      );
+      const itemNameEl = this.queryPart(parts.itemName, { root: itemEl });
       if (itemNameEl)
         this.spreadProps(itemNameEl, this.api.getItemNameProps({ file, type: ACCEPTED }));
 
-      const itemPreviewEl = itemEl.querySelector<HTMLElement>(
-        '[data-scope="file-upload"][data-part="item-preview"]'
-      );
+      const itemPreviewEl = this.queryPart(parts.itemPreview, { root: itemEl });
       if (itemPreviewEl)
         this.spreadProps(itemPreviewEl, this.api.getItemPreviewProps({ file, type: ACCEPTED }));
 
-      const itemPreviewImageEl = itemEl.querySelector<HTMLElement>(
-        '[data-scope="file-upload"][data-part="item-preview-image"]'
-      );
+      const itemPreviewImageEl = this.queryPart(parts.itemPreviewImage, { root: itemEl });
       if (itemPreviewImageEl && file.type.startsWith("image/")) {
         const fk = fileKeyFor(file);
         const needsInit =
@@ -197,17 +191,13 @@ export class FileUpload extends Component<Props, Api, Schema> {
         }
       }
 
-      const itemSizeTextEl = itemEl.querySelector<HTMLElement>(
-        '[data-scope="file-upload"][data-part="item-size-text"]'
-      );
+      const itemSizeTextEl = this.queryPart(parts.itemSizeText, { root: itemEl });
       if (itemSizeTextEl) {
         this.spreadProps(itemSizeTextEl, this.api.getItemSizeTextProps({ file, type: ACCEPTED }));
         itemSizeTextEl.textContent = this.api.getFileSize(file);
       }
 
-      const itemDeleteTriggerEl = itemEl.querySelector<HTMLElement>(
-        '[data-scope="file-upload"][data-part="item-delete-trigger"]'
-      );
+      const itemDeleteTriggerEl = this.queryPart(parts.itemDeleteTrigger, { root: itemEl });
       if (itemDeleteTriggerEl) {
         this.spreadProps(
           itemDeleteTriggerEl,
@@ -221,10 +211,10 @@ export class FileUpload extends Component<Props, Api, Schema> {
   }
 
   syncFormSubmitInputs(opts: { forSubmit?: boolean } = {}): void {
-    const fileInput = this.el.querySelector<HTMLInputElement>(
-      '[data-scope="file-upload"][data-part="hidden-input"]'
+    const fileInput = this.queryPart<HTMLInputElement>(corexPart("file-upload", "hidden-input"));
+    const sentinel = this.el.querySelector<HTMLInputElement>(
+      partSelector(corexPart("file-upload", "hidden-input-sentinel"))
     );
-    const sentinel = this.el.querySelector<HTMLInputElement>('[data-part="hidden-input-sentinel"]');
     const files = this.api.acceptedFiles;
     const name = this.el.dataset.submitName ?? this.el.dataset.name;
     const fieldUsed = this.el.dataset.fieldUsed === "true";
@@ -250,19 +240,20 @@ export class FileUpload extends Component<Props, Api, Schema> {
 
     const labelFieldName = labelFieldNameFor(fieldName);
 
-    const region =
-      this.el.querySelector<HTMLElement>('[data-scope="file-upload"][data-part="region"]') ??
-      this.el;
+    const region = this.queryPart<HTMLInputElement>(corexPart("file-upload", "region")) ?? this.el;
 
-    let labelInput = region.querySelector<HTMLInputElement>(
-      '[data-scope="file-upload"][data-part="accepted-names-hidden"]'
+    let labelInput = this.queryPart<HTMLInputElement>(
+      corexPart("file-upload", "accepted-names-hidden"),
+      { root: region }
     );
 
     if (!labelInput) {
       labelInput = document.createElement("input");
       labelInput.type = "hidden";
-      labelInput.setAttribute("data-scope", "file-upload");
-      labelInput.setAttribute("data-part", "accepted-names-hidden");
+      labelInput.setAttribute(
+        corexPart("file-upload", "accepted-names-hidden").attr,
+        this.machine.scope.id ?? ""
+      );
       region.appendChild(labelInput);
     }
 
@@ -290,7 +281,9 @@ export class FileUpload extends Component<Props, Api, Schema> {
   }
 
   private touchSentinel(): void {
-    const sentinel = this.el.querySelector<HTMLInputElement>('[data-part="hidden-input-sentinel"]');
+    const sentinel = this.el.querySelector<HTMLInputElement>(
+      partSelector(corexPart("file-upload", "hidden-input-sentinel"))
+    );
     if (!sentinel) return;
     const snap = this.api.acceptedFiles.map((f) => fileKeyFor(f)).join(",");
     if (snap === this.sentinelSnapshot) return;
@@ -316,13 +309,15 @@ export class FileUpload extends Component<Props, Api, Schema> {
       if (!desiredSet.has(k)) {
         const li = byKey.get(k);
         if (!li) continue;
-        li.querySelectorAll<HTMLElement>('img[data-part="item-preview-image"]').forEach((img) => {
-          const c = this.previewCleanup.get(img);
-          if (c) {
-            c();
-            this.previewCleanup.delete(img);
+        li.querySelectorAll<HTMLElement>("img[data-file-upload-item-preview-image]").forEach(
+          (img) => {
+            const c = this.previewCleanup.get(img);
+            if (c) {
+              c();
+              this.previewCleanup.delete(img);
+            }
           }
-        });
+        );
         li.remove();
         byKey.delete(k);
       }
@@ -342,41 +337,34 @@ export class FileUpload extends Component<Props, Api, Schema> {
   private buildItemLi(file: File, key: string): HTMLLIElement {
     const doc = this.doc;
     const li = doc.createElement("li");
-    li.setAttribute("data-scope", "file-upload");
-    li.setAttribute("data-part", "item");
+    li.setAttribute(parts.item.attr, this.machine.scope.id ?? "");
     li.setAttribute("data-corex-file-item", "");
     li.dataset.fileKey = key;
     li.dataset.fileType = ACCEPTED;
 
     const lead = doc.createElement("div");
-    lead.setAttribute("data-scope", "file-upload");
-    lead.setAttribute("data-part", "item-lead");
+    lead.setAttribute(corexPart("file-upload", "item-lead").attr, this.machine.scope.id ?? "");
     if (file.type.startsWith("image/")) {
       const prev = doc.createElement("div");
-      prev.setAttribute("data-scope", "file-upload");
-      prev.setAttribute("data-part", "item-preview");
+      prev.setAttribute(parts.itemPreview.attr, this.machine.scope.id ?? "");
       const img = doc.createElement("img");
-      img.setAttribute("data-scope", "file-upload");
-      img.setAttribute("data-part", "item-preview-image");
+      img.setAttribute(parts.itemPreviewImage.attr, this.machine.scope.id ?? "");
       prev.appendChild(img);
       lead.appendChild(prev);
     }
     li.appendChild(lead);
 
     const nameEl = doc.createElement("div");
-    nameEl.setAttribute("data-scope", "file-upload");
-    nameEl.setAttribute("data-part", "item-name");
+    nameEl.setAttribute(parts.itemName.attr, this.machine.scope.id ?? "");
     nameEl.textContent = file.name;
     li.appendChild(nameEl);
 
     const sizeEl = doc.createElement("div");
-    sizeEl.setAttribute("data-scope", "file-upload");
-    sizeEl.setAttribute("data-part", "item-size-text");
+    sizeEl.setAttribute(parts.itemSizeText.attr, this.machine.scope.id ?? "");
     li.appendChild(sizeEl);
 
     const del = doc.createElement("button");
-    del.setAttribute("data-scope", "file-upload");
-    del.setAttribute("data-part", "item-delete-trigger");
+    del.setAttribute(parts.itemDeleteTrigger.attr, this.machine.scope.id ?? "");
     del.type = "button";
     this.fillDeleteTriggerContent(del);
     li.appendChild(del);

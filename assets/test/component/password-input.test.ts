@@ -7,7 +7,7 @@ describe("PasswordInput", () => {
     const el = passwordInputTree();
     const c = new PasswordInput(el, { id: el.id });
     c.render();
-    expect(el.querySelector('[data-part="visibility-trigger"]')).toBeTruthy();
+    expect(el.querySelector("[data-password-input-visibility-trigger]")).toBeTruthy();
     c.destroy();
   });
 });

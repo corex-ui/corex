@@ -23,8 +23,7 @@ defmodule Corex.Switch.Connect do
     orientation = Map.get(assigns, :orientation, "horizontal")
 
     %{
-      "data-scope" => "switch",
-      "data-part" => "root",
+      "data-switch-root" => assigns.id,
       "data-orientation" => orientation,
       "id" => "switch:#{assigns.id}",
       "htmlFor" => "switch:#{assigns.id}:input",
@@ -58,8 +57,7 @@ defmodule Corex.Switch.Connect do
     orientation = Map.get(assigns, :orientation, "horizontal")
 
     %{
-      "data-scope" => "switch",
-      "data-part" => "control",
+      "data-switch-control" => assigns.id,
       "data-orientation" => orientation,
       "aria-hidden" => "true",
       "id" => "switch:#{assigns.id}:control",
@@ -80,8 +78,7 @@ defmodule Corex.Switch.Connect do
     orientation = Map.get(assigns, :orientation, "horizontal")
 
     %{
-      "data-scope" => "switch",
-      "data-part" => "thumb",
+      "data-switch-thumb" => assigns.id,
       "data-orientation" => orientation,
       "aria-hidden" => "true",
       "id" => "switch:#{assigns.id}:thumb",
@@ -102,8 +99,7 @@ defmodule Corex.Switch.Connect do
     orientation = Map.get(assigns, :orientation, "horizontal")
 
     %{
-      "data-scope" => "switch",
-      "data-part" => "label",
+      "data-switch-label" => assigns.id,
       "data-orientation" => orientation,
       "aria-hidden" => "true",
       "id" => "switch:#{assigns.id}:label",

@@ -1,6 +1,6 @@
 defmodule Corex.FileUploadLive do
   @moduledoc ~S'''
-  LiveView uploads wrapper that shares [`Corex.FileUpload`](Corex.FileUpload.html) layout tokens (`data-scope` / `data-part`) and styling.
+  LiveView uploads wrapper that shares [`Corex.FileUpload`](Corex.FileUpload.html) layout tokens (`data-file-upload-*`) and styling.
 
   Use after [`allow_upload/3`](https://hexdocs.pm/phoenix_live_view/Phoenix.LiveView.html#allow_upload/3). Pass `upload={@uploads.name}` and `upload_name` matching the atom given to `allow_upload`. Renders [`live_file_input`](https://hexdocs.pm/phoenix_live_view/Phoenix.Component.html#live_file_input/1) and `phx-drop-target`; **no** Zag `FileUpload` hook. Do not combine this component with `<.file_upload>` on the same file control.
 
@@ -199,34 +199,30 @@ defmodule Corex.FileUploadLive do
     ~H"""
     <div id={@id} {@rest}>
       <div
-        data-scope="file-upload"
-        data-part="root"
+        data-file-upload-root
         id={"file:#{@id}"}
         dir={@dir}
         data-invalid={@invalid && ""}
       >
         <label
           :if={@label != []}
-          data-scope="file-upload"
-          data-part="label"
+          data-file-upload-label
           for={@upload.ref}
           id={"file:#{@id}:label"}
           dir={@dir}
         >
           {render_slot(@label)}
         </label>
-        <div data-scope="file-upload" data-part="region">
+        <div data-file-upload-region>
           <.live_file_input
             upload={@upload}
             disabled={@disabled}
-            data-scope="file-upload"
-            data-part="hidden-input"
+            data-file-upload-hidden-input
           />
           <label
             for={@upload.ref}
             phx-drop-target={@upload.ref}
-            data-scope="file-upload"
-            data-part="dropzone"
+            data-file-upload-dropzone
             id={"file:#{@id}:dropzone"}
             dir={@dir}
           >
@@ -238,8 +234,7 @@ defmodule Corex.FileUploadLive do
           </label>
           <label
             for={@upload.ref}
-            data-scope="file-upload"
-            data-part="trigger"
+            data-file-upload-trigger
             id={"file:#{@id}:trigger"}
             dir={@dir}
           >
@@ -252,8 +247,7 @@ defmodule Corex.FileUploadLive do
         </div>
         <ul
           :if={@upload.entries != []}
-          data-scope="file-upload"
-          data-part="item-group"
+          data-file-upload-item-group
           data-file-type="accepted"
           data-type="accepted"
           id={"file:#{@id}:item-group:accepted"}
@@ -261,34 +255,31 @@ defmodule Corex.FileUploadLive do
         >
           <li
             :for={entry <- @upload.entries}
-            data-scope="file-upload"
-            data-part="item"
+            data-file-upload-item
           >
-            <div data-scope="file-upload" data-part="item-lead">
-              <div :if={image_entry?(entry)} data-scope="file-upload" data-part="item-preview">
+            <div data-file-upload-item-lead>
+              <div :if={image_entry?(entry)} data-file-upload-item-preview>
                 <.live_img_preview
                   entry={entry}
-                  data-scope="file-upload"
-                  data-part="item-preview-image"
+                  data-file-upload-item-preview-image
                 />
               </div>
             </div>
-            <span data-scope="file-upload" data-part="item-name">{entry.client_name}</span>
-            <span data-scope="file-upload" data-part="item-size-text">{format_bytes(entry.client_size)}</span>
+            <span data-file-upload-item-name>{entry.client_name}</span>
+            <span data-file-upload-item-size-text>{format_bytes(entry.client_size)}</span>
             <button
               type="button"
               phx-click={@cancel_event}
               phx-value-ref={entry.ref}
               phx-value-upload_field={Atom.to_string(@upload_name)}
-              data-scope="file-upload"
-              data-part="item-delete-trigger"
+              data-file-upload-item-delete-trigger
             >
               {render_slot(@close)}
             </button>
           </li>
         </ul>
         <%= for err <- upload_errors(@upload) do %>
-          <div data-scope="file-upload" data-part="error">
+          <div data-file-upload-error>
             <%= if @error != [] do %>
               {render_slot(@error, upload_err_text(err))}
             <% else %>

@@ -45,7 +45,7 @@ defmodule E2eWeb.SliderModel do
         session,
         """
         const s = document.querySelector(#{Jason.encode!("#" <> section_dom_id)});
-        const t = s && s.querySelector('[data-scope="slider"][data-part="thumb"]');
+        const t = s && s.querySelector('[data-slider-thumb]');
         if (t) t.focus();
         """,
         []
@@ -113,7 +113,7 @@ defmodule E2eWeb.SliderModel do
   end
 
   defp section_root_style(session, section_id) do
-    selector = "##{section_id} [data-scope='slider'][data-part='root']"
+    selector = "##{section_id} [data-slider-root]"
 
     if has?(session, css(selector, visible: :any)) do
       el = find(session, css(selector, visible: :any))
@@ -129,7 +129,7 @@ defmodule E2eWeb.SliderModel do
   end
 
   def value_text_in_section(session, section_dom_id) do
-    selector = "##{section_dom_id} [data-scope='slider'][data-part='value']"
+    selector = "##{section_dom_id} [data-slider-value]"
 
     if has?(session, css(selector, visible: :any)) do
       el = find(session, css(selector, visible: :any))
@@ -222,7 +222,7 @@ defmodule E2eWeb.SliderModel do
   end
 
   def root_style_in_section(session, section_dom_id) do
-    el = find(session, css("##{section_dom_id} [data-scope='slider'][data-part='root']"))
+    el = find(session, css("##{section_dom_id} [data-slider-root]"))
     Wallaby.Element.attr(el, "style")
   end
 
@@ -320,7 +320,7 @@ defmodule E2eWeb.SliderModel do
     el =
       find(
         session,
-        css("#slider-api-set-value-binding [data-scope='slider'][data-part='root']")
+        css("#slider-api-set-value-binding [data-slider-root]")
       )
 
     Wallaby.Element.attr(el, "style")
@@ -350,19 +350,19 @@ defmodule E2eWeb.SliderModel do
   end
 
   def slider_events_server_log_has_row?(session) do
-    has?(session, css("#slider-events-log-server tr[data-part='row']"))
+    has?(session, css("#slider-events-log-server tr[data-data-table-row]"))
   end
 
   def slider_events_client_log_has_row?(session) do
-    has?(session, css("#slider-events-log-client tr[data-part='row']"))
+    has?(session, css("#slider-events-log-client tr[data-data-table-row]"))
   end
 
   def slider_events_range_server_log_has_row?(session) do
-    has?(session, css("#slider-events-log-range-server tr[data-part='row']"))
+    has?(session, css("#slider-events-log-range-server tr[data-data-table-row]"))
   end
 
   def slider_events_range_client_log_has_row?(session) do
-    has?(session, css("#slider-events-log-range-client tr[data-part='row']"))
+    has?(session, css("#slider-events-log-range-client tr[data-data-table-row]"))
   end
 
   def slider_events_range_server_dispatch(session) do
@@ -406,7 +406,7 @@ defmodule E2eWeb.SliderModel do
     el =
       find(
         session,
-        css("#slider-api-set-value-js [data-scope='slider'][data-part='root']",
+        css("#slider-api-set-value-js [data-slider-root]",
           visible: :any
         )
       )
@@ -418,7 +418,7 @@ defmodule E2eWeb.SliderModel do
     el =
       find(
         session,
-        css("#slider-api-set-value-server [data-scope='slider'][data-part='root']",
+        css("#slider-api-set-value-server [data-slider-root]",
           visible: :any
         )
       )

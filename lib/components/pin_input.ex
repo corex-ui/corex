@@ -80,10 +80,10 @@ defmodule Corex.PinInput do
   Use data attributes to target elements:
 
   ```css
-  [data-scope="pin-input"][data-part="root"] {}
-  [data-scope="pin-input"][data-part="label"] {}
-  [data-scope="pin-input"][data-part="control"] {}
-  [data-scope="pin-input"][data-part="input"] {}
+  [data-pin-input-root] {}
+  [data-pin-input-label] {}
+  [data-pin-input-control] {}
+  [data-pin-input-input] {}
   ```
 
   ```css
@@ -286,16 +286,14 @@ defmodule Corex.PinInput do
         </label>
         <div
           :if={@submit_name}
-          data-scope="pin-input"
-          data-part="array-inputs"
+          data-pin-input-array-inputs
           id={"pin-input:#{@id}:array-inputs"}
         >
           <input
             :for={{digit, index} <- Enum.with_index(@padded_digits)}
             type="hidden"
             id={"pin-input:#{@id}:array-input-#{index}"}
-            data-scope="pin-input"
-            data-part="array-input"
+            data-pin-input-array-input
             name={@array_input_name}
             value={digit}
             phx-mounted={

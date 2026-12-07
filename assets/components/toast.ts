@@ -10,10 +10,13 @@ import {
   type Store,
   type StoreProps,
   type Options,
+  anatomy,
 } from "@zag-js/toast";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf } from "../lib/core";
+import { Component, corexPart, partSelector, type SchemaOf } from "../lib/core";
 import { cloneTemplateChildren, getDir } from "../lib/util";
+
+const toastParts = anatomy.build();
 
 export function actionClassTokens(action: unknown): string[] {
   if (action == null || typeof action !== "object") return [];
@@ -68,37 +71,36 @@ export class ToastItem<T = unknown> extends Component<ToastItemProps<T>, Api, It
     this.showLoading = props.meta?.loading === true;
     this.hadAction = Boolean(props.action?.label);
 
-    this.el.setAttribute("data-scope", "toast");
-    this.el.setAttribute("data-part", "root");
+    this.el.setAttribute(toastParts.root.attr, this.machine.scope.id ?? "");
 
     this.el.innerHTML = `
-      <span data-scope="toast" data-part="ghost-before"></span>
+      <span data-toast-ghost-before></span>
 
-      <div data-scope="toast" data-part="content">
-        <div data-scope="toast" data-part="progressbar"></div>
-        <div data-scope="toast" data-part="header">
-          <div data-scope="toast" data-part="loading-spinner" style="display: none;"></div>
-          <div data-scope="toast" data-part="title"></div>
-          <button type="button" data-scope="toast" data-part="close-trigger"></button>
+      <div data-toast-content>
+        <div data-toast-progressbar></div>
+        <div data-toast-header>
+          <div data-toast-loading-spinner style="display: none;"></div>
+          <div data-toast-title></div>
+          <button type="button" data-toast-close-trigger></button>
         </div>
-        <div data-scope="toast" data-part="description"></div>
-        <div data-scope="toast" data-part="actions">
-          <button type="button" data-scope="toast" data-part="action-trigger" hidden></button>
+        <div data-toast-description></div>
+        <div data-toast-actions>
+          <button type="button" data-toast-action-trigger hidden></button>
         </div>
       </div>
 
-      <span data-scope="toast" data-part="ghost-after"></span>
+      <span data-toast-ghost-after></span>
     `;
 
     this.parts = {
-      title: this.el.querySelector('[data-part="title"]')!,
-      description: this.el.querySelector('[data-part="description"]')!,
-      close: this.el.querySelector('[data-part="close-trigger"]')!,
-      action: this.el.querySelector('[data-part="action-trigger"]') as HTMLElement,
-      ghostBefore: this.el.querySelector('[data-part="ghost-before"]')!,
-      ghostAfter: this.el.querySelector('[data-part="ghost-after"]')!,
-      progressbar: this.el.querySelector('[data-part="progressbar"]')!,
-      loadingSpinner: this.el.querySelector('[data-part="loading-spinner"]')!,
+      title: this.el.querySelector(partSelector(toastParts.title))!,
+      description: this.el.querySelector(partSelector(toastParts.description))!,
+      close: this.el.querySelector(partSelector(toastParts.closeTrigger))!,
+      action: this.el.querySelector(partSelector(toastParts.actionTrigger)) as HTMLElement,
+      ghostBefore: this.el.querySelector(partSelector(corexPart("toast", "ghost-before")))!,
+      ghostAfter: this.el.querySelector(partSelector(corexPart("toast", "ghost-after")))!,
+      progressbar: this.el.querySelector(partSelector(corexPart("toast", "progressbar")))!,
+      loadingSpinner: this.el.querySelector(partSelector(corexPart("toast", "loading-spinner")))!,
     };
   }
 
@@ -154,8 +156,7 @@ export class ToastItem<T = unknown> extends Component<ToastItemProps<T>, Api, It
     if (this.hadAction && !hasAction) {
       const next = document.createElement("button");
       next.type = "button";
-      next.setAttribute("data-scope", "toast");
-      next.setAttribute("data-part", "action-trigger");
+      next.setAttribute(toastParts.actionTrigger.attr, this.machine.scope.id ?? "");
       next.hidden = true;
       this.parts.action.replaceWith(next);
       this.parts.action = next as HTMLElement;
@@ -231,11 +232,10 @@ export class ToastGroup extends Component<GroupProps, GroupApi, GroupSchema> {
     this.store = props.store;
 
     this.groupEl =
-      el.querySelector('[data-part="group"]') ??
+      el.querySelector(partSelector(toastParts.group)) ??
       (() => {
         const g = document.createElement("div");
-        g.setAttribute("data-scope", "toast");
-        g.setAttribute("data-part", "group");
+        g.setAttribute(toastParts.group.attr, this.machine.scope.id ?? "");
         el.appendChild(g);
         return g;
       })();
@@ -263,8 +263,7 @@ export class ToastGroup extends Component<GroupProps, GroupApi, GroupSchema> {
 
       if (!item) {
         const el = document.createElement("div");
-        el.setAttribute("data-scope", "toast");
-        el.setAttribute("data-part", "root");
+        el.setAttribute(toastParts.root.attr, "");
         this.groupEl.appendChild(el);
 
         item = new ToastItem(el, {

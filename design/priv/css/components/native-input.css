@@ -9,16 +9,16 @@
  gap: var(--spacing-space);
  }
 
- .native-input[data-loading] [data-scope="native-input"][data-part="root"] {
+ .native-input[data-loading] [data-native-input-root] {
  @apply ui-loading;
  }
 
- .native-input [data-scope="native-input"][data-part="root"] {
+ .native-input [data-native-input-root] {
  gap: var(--spacing-space);
  position: relative;
  }
 
- .native-input [data-scope="native-input"][data-part="control"] {
+ .native-input [data-native-input-control] {
  display: flex;
  flex-flow: row nowrap;
  align-items: stretch;
@@ -27,25 +27,25 @@
  min-width: 0;
  }
 
- .native-input [data-scope="native-input"][data-part="control"][data-readonly],
- .native-input [data-scope="native-input"][data-part="input"][data-readonly] {
+ .native-input [data-native-input-control][data-readonly],
+ .native-input [data-native-input-input][data-readonly] {
  @apply ui-readonly;
  padding-inline-end: var(--spacing-space);
  }
 
- .native-input [data-scope="native-input"][data-part="input"] {
+ .native-input [data-native-input-input] {
  flex: 1 1 auto;
  min-width: 0;
  }
 
- .native-input textarea[data-scope="native-input"][data-part="input"] {
+ .native-input textarea[data-native-input-input] {
  padding-block-start: var(--spacing-space);
  padding-block-end: var(--spacing-space);
  line-height: var(--text-base--line-height);
  resize: vertical;
  }
 
- .native-input [data-scope="native-input"][data-part="icon"] {
+ .native-input [data-native-input-icon] {
  position: absolute;
  inset-block: 0;
  inset-inline-start: 0;
@@ -58,43 +58,43 @@
  pointer-events: none;
  }
 
- .native-input [data-scope="native-input"][data-part="icon"] .icon,
- .native-input [data-scope="native-input"][data-part="icon"] svg {
+ .native-input [data-native-input-icon] .icon,
+ .native-input [data-native-input-icon] svg {
  @apply ui-icon;
  }
 
- .native-input[data-no-icon] [data-scope="native-input"][data-part="input"] {
+ .native-input[data-no-icon] [data-native-input-input] {
  padding-inline-start: var(--spacing-space);
  }
 
- .native-input:not([data-no-icon]) [data-scope="native-input"][data-part="input"] {
+ .native-input:not([data-no-icon]) [data-native-input-input] {
  padding-inline-start: var(--spacing-size);
  }
 
- .native-input [data-scope="native-input"][data-part="control"] label[data-part="label"] {
+ .native-input [data-native-input-control] label[data-native-input-label] {
  display: inline-flex;
  align-items: center;
  gap: var(--spacing-space);
  cursor: pointer;
  }
 
- .native-input [data-scope="native-input"][data-part="control"][data-has-items] {
+ .native-input [data-native-input-control][data-has-items] {
  flex-direction: column;
  align-items: flex-start;
  gap: var(--spacing-space);
  }
 
- .native-input [data-scope="native-input"][data-part="item"] {
+ .native-input [data-native-input-item] {
  display: flex;
  align-items: center;
  gap: var(--spacing-space);
  }
 
- .native-input [data-scope="native-input"][data-part="item"] label {
+ .native-input [data-native-input-item] label {
  cursor: pointer;
  }
 
- .native-input [data-scope="native-input"][data-part="control"]:has(select)::after {
+ .native-input [data-native-input-control]:has(select)::after {
  content: "▼";
  position: absolute;
  inset-block: 0;
@@ -106,18 +106,18 @@
  color: var(--color-ink);
  }
 
- .native-input select[data-scope="native-input"][data-part="input"] {
+ .native-input select[data-native-input-input] {
  width: 100%;
  padding-inline-end: var(--spacing-size);
  -webkit-appearance: none;
  appearance: none;
  }
 
- .native-input:not([data-no-icon]) select[data-scope="native-input"][data-part="input"] {
+ .native-input:not([data-no-icon]) select[data-native-input-input] {
  padding-inline-start: var(--spacing-space);
  }
 
- .native-input [data-scope="native-input"][data-part="control"]:has(
+ .native-input [data-native-input-control]:has(
  input[type="date"],
  input[type="datetime-local"],
  input[type="time"],
@@ -129,11 +129,11 @@
  max-width: 100%;
  }
 
- .native-input input[type="date"][data-scope="native-input"][data-part="input"],
- .native-input input[type="datetime-local"][data-scope="native-input"][data-part="input"],
- .native-input input[type="time"][data-scope="native-input"][data-part="input"],
- .native-input input[type="month"][data-scope="native-input"][data-part="input"],
- .native-input input[type="week"][data-scope="native-input"][data-part="input"] {
+ .native-input input[type="date"][data-native-input-input],
+ .native-input input[type="datetime-local"][data-native-input-input],
+ .native-input input[type="time"][data-native-input-input],
+ .native-input input[type="month"][data-native-input-input],
+ .native-input input[type="week"][data-native-input-input] {
  display: flex;
  align-items: center;
  justify-content: center;
@@ -147,11 +147,11 @@
  color-scheme: light dark;
  }
 
- .native-input input[type="date"][data-scope="native-input"][data-part="input"]::-webkit-datetime-edit,
- .native-input input[type="datetime-local"][data-scope="native-input"][data-part="input"]::-webkit-datetime-edit,
- .native-input input[type="time"][data-scope="native-input"][data-part="input"]::-webkit-datetime-edit,
- .native-input input[type="month"][data-scope="native-input"][data-part="input"]::-webkit-datetime-edit,
- .native-input input[type="week"][data-scope="native-input"][data-part="input"]::-webkit-datetime-edit {
+ .native-input input[type="date"][data-native-input-input]::-webkit-datetime-edit,
+ .native-input input[type="datetime-local"][data-native-input-input]::-webkit-datetime-edit,
+ .native-input input[type="time"][data-native-input-input]::-webkit-datetime-edit,
+ .native-input input[type="month"][data-native-input-input]::-webkit-datetime-edit,
+ .native-input input[type="week"][data-native-input-input]::-webkit-datetime-edit {
  display: inline-flex;
  flex: 0 1 auto;
  align-items: center;
@@ -163,43 +163,43 @@
  text-align: center;
  }
 
- .native-input input[type="date"][data-scope="native-input"][data-part="input"]::-webkit-datetime-edit-fields-wrapper,
- .native-input input[type="datetime-local"][data-scope="native-input"][data-part="input"]::-webkit-datetime-edit-fields-wrapper,
- .native-input input[type="time"][data-scope="native-input"][data-part="input"]::-webkit-datetime-edit-fields-wrapper,
- .native-input input[type="month"][data-scope="native-input"][data-part="input"]::-webkit-datetime-edit-fields-wrapper,
- .native-input input[type="week"][data-scope="native-input"][data-part="input"]::-webkit-datetime-edit-fields-wrapper {
+ .native-input input[type="date"][data-native-input-input]::-webkit-datetime-edit-fields-wrapper,
+ .native-input input[type="datetime-local"][data-native-input-input]::-webkit-datetime-edit-fields-wrapper,
+ .native-input input[type="time"][data-native-input-input]::-webkit-datetime-edit-fields-wrapper,
+ .native-input input[type="month"][data-native-input-input]::-webkit-datetime-edit-fields-wrapper,
+ .native-input input[type="week"][data-native-input-input]::-webkit-datetime-edit-fields-wrapper {
  display: inline-flex;
  align-items: center;
  justify-content: center;
  text-align: center;
  }
 
- .native-input input[type="date"][data-scope="native-input"][data-part="input"]::-webkit-datetime-edit-text,
- .native-input input[type="datetime-local"][data-scope="native-input"][data-part="input"]::-webkit-datetime-edit-text,
- .native-input input[type="time"][data-scope="native-input"][data-part="input"]::-webkit-datetime-edit-text,
- .native-input input[type="month"][data-scope="native-input"][data-part="input"]::-webkit-datetime-edit-text,
- .native-input input[type="week"][data-scope="native-input"][data-part="input"]::-webkit-datetime-edit-text {
+ .native-input input[type="date"][data-native-input-input]::-webkit-datetime-edit-text,
+ .native-input input[type="datetime-local"][data-native-input-input]::-webkit-datetime-edit-text,
+ .native-input input[type="time"][data-native-input-input]::-webkit-datetime-edit-text,
+ .native-input input[type="month"][data-native-input-input]::-webkit-datetime-edit-text,
+ .native-input input[type="week"][data-native-input-input]::-webkit-datetime-edit-text {
  padding-inline: 0.12em;
  color: var(--color-ink-muted);
  }
 
- .native-input input[type="date"][data-scope="native-input"][data-part="input"]:not(:placeholder-shown)::-webkit-datetime-edit-text,
+ .native-input input[type="date"][data-native-input-input]:not(:placeholder-shown)::-webkit-datetime-edit-text,
  .native-input
- input[type="datetime-local"][data-scope="native-input"][data-part="input"]:not(
+ input[type="datetime-local"][data-native-input-input]:not(
  :placeholder-shown
  )::-webkit-datetime-edit-text,
- .native-input input[type="time"][data-scope="native-input"][data-part="input"]:not(:placeholder-shown)::-webkit-datetime-edit-text,
- .native-input input[type="month"][data-scope="native-input"][data-part="input"]:not(:placeholder-shown)::-webkit-datetime-edit-text,
- .native-input input[type="week"][data-scope="native-input"][data-part="input"]:not(:placeholder-shown)::-webkit-datetime-edit-text {
+ .native-input input[type="time"][data-native-input-input]:not(:placeholder-shown)::-webkit-datetime-edit-text,
+ .native-input input[type="month"][data-native-input-input]:not(:placeholder-shown)::-webkit-datetime-edit-text,
+ .native-input input[type="week"][data-native-input-input]:not(:placeholder-shown)::-webkit-datetime-edit-text {
  color: var(--color-ink);
  }
 
- .native-input input[type="date"][data-scope="native-input"][data-part="input"]::-webkit-calendar-picker-indicator,
+ .native-input input[type="date"][data-native-input-input]::-webkit-calendar-picker-indicator,
  .native-input
- input[type="datetime-local"][data-scope="native-input"][data-part="input"]::-webkit-calendar-picker-indicator,
- .native-input input[type="time"][data-scope="native-input"][data-part="input"]::-webkit-calendar-picker-indicator,
- .native-input input[type="month"][data-scope="native-input"][data-part="input"]::-webkit-calendar-picker-indicator,
- .native-input input[type="week"][data-scope="native-input"][data-part="input"]::-webkit-calendar-picker-indicator {
+ input[type="datetime-local"][data-native-input-input]::-webkit-calendar-picker-indicator,
+ .native-input input[type="time"][data-native-input-input]::-webkit-calendar-picker-indicator,
+ .native-input input[type="month"][data-native-input-input]::-webkit-calendar-picker-indicator,
+ .native-input input[type="week"][data-native-input-input]::-webkit-calendar-picker-indicator {
  position: static;
  flex: 0 0 auto;
  align-self: center;
@@ -211,7 +211,7 @@
  opacity: 0.9;
  }
 
- .native-input input[type="color"][data-scope="native-input"][data-part="input"] {
+ .native-input input[type="color"][data-native-input-input] {
  display: block;
  flex: 0 0 auto;
  width: var(--spacing-size);
@@ -226,16 +226,16 @@
  -webkit-appearance: none;
  }
 
- .native-input input[type="color"][data-scope="native-input"][data-part="input"]::-webkit-color-swatch-wrapper {
+ .native-input input[type="color"][data-native-input-input]::-webkit-color-swatch-wrapper {
  padding: 0;
  }
 
- .native-input input[type="color"][data-scope="native-input"][data-part="input"]::-webkit-color-swatch {
+ .native-input input[type="color"][data-native-input-input]::-webkit-color-swatch {
  border: 1px solid var(--color-border);
  border-radius: var(--radius-sm);
  }
 
- .native-input input[type="checkbox"][data-scope="native-input"][data-part="input"] {
+ .native-input input[type="checkbox"][data-native-input-input] {
  appearance: none;
  box-sizing: border-box;
  width: calc(var(--spacing-size) * 0.6);
@@ -251,7 +251,7 @@
  flex: none;
  }
 
- .native-input input[type="checkbox"][data-scope="native-input"][data-part="input"]:checked {
+ .native-input input[type="checkbox"][data-native-input-input]:checked {
  background-color: var(--color-accent-active);
  border-color: var(--color-accent-active);
  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='white'%3E%3Cpath d='M12.207 4.793a1 1 0 0 1 0 1.414l-5 5a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L6.5 9.086l4.293-4.293a1 1 0 0 1 1.414 0z'/%3E%3C/svg%3E");
@@ -260,38 +260,38 @@
  background-repeat: no-repeat;
  }
 
- .native-input input[type="checkbox"][data-scope="native-input"][data-part="input"]:hover {
+ .native-input input[type="checkbox"][data-native-input-input]:hover {
  background-color: var(--color-ui-hover);
  }
 
- .native-input input[type="checkbox"][data-scope="native-input"][data-part="input"]:checked:hover {
+ .native-input input[type="checkbox"][data-native-input-input]:checked:hover {
  background-color: var(--color-accent-hover);
  border-color: var(--color-accent-hover);
  }
 
- .native-input input[type="checkbox"][data-scope="native-input"][data-part="input"]:active {
+ .native-input input[type="checkbox"][data-native-input-input]:active {
  background-color: var(--color-ui-active);
  }
 
- .native-input input[type="checkbox"][data-scope="native-input"][data-part="input"]:checked:active {
+ .native-input input[type="checkbox"][data-native-input-input]:checked:active {
  background-color: var(--color-accent);
  border-color: var(--color-accent);
  }
 
- .native-input input[type="checkbox"][data-scope="native-input"][data-part="input"]:focus-visible {
+ .native-input input[type="checkbox"][data-native-input-input]:focus-visible {
  outline: none;
  box-shadow: inset 0 0 0 2px var(--color-ink);
  }
 
- .native-input input[type="checkbox"][data-scope="native-input"][data-part="input"]:checked:focus-visible {
+ .native-input input[type="checkbox"][data-native-input-input]:checked:focus-visible {
  box-shadow: inset 0 0 0 2px var(--ctl-fill-ink, var(--color-accent-contrast));
  }
 
- .native-input input[type="checkbox"][data-scope="native-input"][data-part="input"][data-invalid] {
+ .native-input input[type="checkbox"][data-native-input-input][data-invalid] {
  box-shadow: inset 0 0 0 var(--ring-width) var(--color-alert);
  }
 
- .native-input input[type="radio"][data-scope="native-input"][data-part="input"] {
+ .native-input input[type="radio"][data-native-input-input] {
  appearance: none;
  box-sizing: border-box;
  width: calc(var(--spacing-size) * 0.6);
@@ -307,7 +307,7 @@
  flex: none;
  }
 
- .native-input input[type="radio"][data-scope="native-input"][data-part="input"]:checked {
+ .native-input input[type="radio"][data-native-input-input]:checked {
  background-color: var(--ctl-fill, var(--color-accent));
  border-color: var(--ctl-fill, var(--color-accent));
  background-image: radial-gradient(
@@ -321,49 +321,49 @@
  background-repeat: no-repeat;
  }
 
- .native-input input[type="radio"][data-scope="native-input"][data-part="input"]:hover {
+ .native-input input[type="radio"][data-native-input-input]:hover {
  background-color: var(--color-ui-hover);
  }
 
- .native-input input[type="radio"][data-scope="native-input"][data-part="input"]:checked:hover {
+ .native-input input[type="radio"][data-native-input-input]:checked:hover {
  background-color: var(--ctl-fill-hover, var(--color-accent-hover));
  border-color: var(--ctl-fill-hover, var(--color-accent-hover));
  }
 
- .native-input input[type="radio"][data-scope="native-input"][data-part="input"]:active {
+ .native-input input[type="radio"][data-native-input-input]:active {
  background-color: var(--color-ui-active);
  }
 
- .native-input input[type="radio"][data-scope="native-input"][data-part="input"]:checked:active {
+ .native-input input[type="radio"][data-native-input-input]:checked:active {
  background-color: var(--ctl-fill-active, var(--color-accent-active));
  border-color: var(--ctl-fill-active, var(--color-accent-active));
  }
 
- .native-input input[type="radio"][data-scope="native-input"][data-part="input"]:focus-visible {
+ .native-input input[type="radio"][data-native-input-input]:focus-visible {
  outline: none;
  box-shadow: inset 0 0 0 2px var(--color-ink);
  }
 
- .native-input input[type="radio"][data-scope="native-input"][data-part="input"]:checked:focus-visible {
+ .native-input input[type="radio"][data-native-input-input]:checked:focus-visible {
  box-shadow: inset 0 0 0 2px var(--ctl-fill-ink, white);
  }
 
- .native-input input[type="radio"][data-scope="native-input"][data-part="input"][data-invalid] {
+ .native-input input[type="radio"][data-native-input-input][data-invalid] {
  box-shadow: inset 0 0 0 var(--ring-width) var(--color-alert);
  }
 
- .native-input [data-scope="native-input"][data-part="date-wrapper"] {
+ .native-input [data-native-input-date-wrapper] {
  position: relative;
  flex: 1;
  display: flex;
  min-width: 0;
  }
 
- .native-input [data-scope="native-input"][data-part="date-wrapper"] input {
+ .native-input [data-native-input-date-wrapper] input {
  flex: 1;
  }
 
- .native-input [data-scope="native-input"][data-part="placeholder-overlay"] {
+ .native-input [data-native-input-placeholder-overlay] {
  position: absolute;
  inset: 0;
  display: flex;
@@ -373,7 +373,7 @@
  color: var(--color-ink);
  }
 
- .native-input [data-scope="native-input"][data-part="date-wrapper"]:focus-within [data-part="placeholder-overlay"] {
+ .native-input [data-native-input-date-wrapper]:focus-within [data-native-input-placeholder-overlay] {
  visibility: hidden;
  }
 }

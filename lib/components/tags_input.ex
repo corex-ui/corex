@@ -150,12 +150,12 @@ defmodule Corex.TagsInput do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `tags-input.css`, then set `class="tags-input"` on `<.tags_input>`.
+  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `tags-input.css`, then set `class="tags-input"` on `<.tags_input>`.
 
   ```css
-  [data-scope="tags-input"][data-part="root"] {}
-  [data-scope="tags-input"][data-part="control"] {}
-  [data-scope="tags-input"][data-part="input"] {}
+  [data-tags-input-root] {}
+  [data-tags-input-control] {}
+  [data-tags-input-input] {}
   ```
 
   ```css
@@ -339,16 +339,14 @@ defmodule Corex.TagsInput do
       >
         <div
           :if={@submit_name}
-          data-scope="tags-input"
-          data-part="array-inputs"
+          data-tags-input-array-inputs
           id={"tags-input:#{@id}:array-inputs"}
         >
           <input
             :for={{tag, index} <- Enum.with_index(@value_list)}
             type="hidden"
             id={"tags-input:#{@id}:array-input-#{index}"}
-            data-scope="tags-input"
-            data-part="array-input"
+            data-tags-input-array-input
             name={@submit_name}
             value={tag}
             phx-mounted={
@@ -361,8 +359,7 @@ defmodule Corex.TagsInput do
             :if={@value_list == []}
             type="hidden"
             id={"tags-input:#{@id}:array-input-empty"}
-            data-scope="tags-input"
-            data-part="array-input"
+            data-tags-input-array-input
             data-empty
             name={@empty_array_name}
             value=""
@@ -489,18 +486,17 @@ defmodule Corex.TagsInput do
         phx-update="ignore"
       >
         <span
-          data-scope="tags-input"
-          data-part="item"
+          data-tags-input-item
           data-template="true"
           data-value=""
         >
-          <div data-scope="tags-input" data-part="item-preview">
-            <span data-scope="tags-input" data-part="item-text"></span>
-            <button type="button" data-scope="tags-input" data-part="item-delete-trigger">
+          <div data-tags-input-item-preview>
+            <span data-tags-input-item-text></span>
+            <button type="button" data-tags-input-item-delete-trigger>
               {render_slot(@close)}
             </button>
           </div>
-          <input data-scope="tags-input" data-part="item-input" />
+          <input data-tags-input-item-input />
         </span>
       </div>
     </div>

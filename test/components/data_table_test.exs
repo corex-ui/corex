@@ -30,12 +30,12 @@ defmodule Corex.DataTableTest do
           ]
         )
 
-      assert html =~ ~S(data-scope="data-table")
-      assert html =~ ~S(data-part="root")
-      assert html =~ ~S(data-part="thead")
-      assert html =~ ~S(data-part="tbody")
-      assert html =~ ~S(data-part="row")
-      assert html =~ ~S(data-part="cell")
+      assert html =~ ~S(data-data-table-)
+      assert html =~ ~S(data-data-table-root)
+      assert html =~ ~S(data-data-table-thead)
+      assert html =~ ~S(data-data-table-tbody)
+      assert html =~ ~S(data-data-table-row)
+      assert html =~ ~S(data-data-table-cell)
 
       assert html =~ "Alice"
       assert html =~ "Bob"
@@ -60,8 +60,8 @@ defmodule Corex.DataTableTest do
           ]
         )
 
-      assert html =~ ~S(data-part="sort-header")
-      assert html =~ ~S(data-part="sort-trigger")
+      assert html =~ ~S(data-data-table-sort-header)
+      assert html =~ ~S(data-data-table-sort-trigger)
       assert html =~ ~S(phx-click="sort_event")
       assert html =~ ~S(phx-value-sort_by="name")
       assert html =~ ~S(phx-value-table_id="users")
@@ -86,8 +86,8 @@ defmodule Corex.DataTableTest do
           ]
         )
 
-      assert html =~ ~S(data-part="selection-header")
-      assert html =~ ~S(data-part="selection-cell")
+      assert html =~ ~S(data-data-table-selection-header)
+      assert html =~ ~S(data-data-table-selection-cell)
 
       # Check for header checkbox
       assert html =~ ~S(id="users-select-all")
@@ -117,9 +117,9 @@ defmodule Corex.DataTableTest do
           ]
         )
 
-      assert html =~ ~S(data-part="action-header")
-      assert html =~ ~S(data-part="action-cell")
-      assert html =~ ~S(data-part="actions")
+      assert html =~ ~S(data-data-table-action-header)
+      assert html =~ ~S(data-data-table-action-cell)
+      assert html =~ ~S(data-data-table-actions)
       assert html =~ "Edit Alice"
     end
 
@@ -151,7 +151,7 @@ defmodule Corex.DataTableTest do
           %{rows: []}
         )
 
-      assert html =~ ~S(data-part="empty-row")
+      assert html =~ ~S(data-data-table-empty-row)
       assert html =~ "No users yet"
     end
 
@@ -191,7 +191,7 @@ defmodule Corex.DataTableTest do
         )
 
       assert html =~ "Notes"
-      refute html =~ ~S(data-part="sort-header")
+      refute html =~ ~S(data-data-table-sort-header)
     end
 
     test "select-all checkbox checked when every row is selected" do

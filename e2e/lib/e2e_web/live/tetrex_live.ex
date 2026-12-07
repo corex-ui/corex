@@ -876,8 +876,7 @@ defmodule E2eWeb.TetrexLive do
       ]}
     >
       <div
-        data-scope="checkbox"
-        data-part="control"
+        data-checkbox-control
         data-state={if @cell.filled, do: "checked", else: "unchecked"}
         class="w-full h-full min-h-0"
         aria-hidden="true"

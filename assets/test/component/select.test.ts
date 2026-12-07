@@ -33,7 +33,7 @@ describe("Select", () => {
       collection: collection(zagListCollectionConfig(items, false)),
     });
     c.render();
-    const item = c.el.querySelector('[data-part="item"]');
+    const item = c.el.querySelector("[data-select-item]");
     expect(item?.hasAttribute("data-value")).toBe(true);
     c.destroy();
   });
@@ -43,12 +43,12 @@ describe("Select", () => {
     root.id = "sel-form";
     root.dataset.name = "user[country]";
     root.innerHTML = `
-      <input data-scope="select" data-part="value-input" type="text" hidden name="user[country]" />
-      <select data-scope="select" data-part="hidden-select">
+      <input data-select-value-input type="text" hidden name="user[country]" />
+      <select data-select-hidden-select>
         <option value=""></option>
         <option value="fra">France</option>
       </select>
-      <div data-scope="select" data-part="root"></div>
+      <div data-select-root></div>
     `;
 
     const c = new Select(root, {
@@ -58,9 +58,7 @@ describe("Select", () => {
     });
     c.init();
 
-    const hiddenSelect = root.querySelector<HTMLSelectElement>(
-      '[data-scope="select"][data-part="hidden-select"]'
-    )!;
+    const hiddenSelect = root.querySelector<HTMLSelectElement>("[data-select-hidden-select]")!;
     expect(hiddenSelect.name).toBe("");
     expect(hiddenSelect.disabled).toBe(true);
 
@@ -73,12 +71,12 @@ describe("Select", () => {
     root.dataset.controlled = "";
     root.dataset.name = "user[country]";
     root.innerHTML = `
-      <input data-scope="select" data-part="value-input" type="text" hidden name="user[country]" value="fra" />
-      <select data-scope="select" data-part="hidden-select">
+      <input data-select-value-input type="text" hidden name="user[country]" value="fra" />
+      <select data-select-hidden-select>
         <option value=""></option>
         <option value="fra">France</option>
       </select>
-      <div data-scope="select" data-part="root"></div>
+      <div data-select-root></div>
     `;
 
     const c = new Select(root, {
@@ -89,9 +87,7 @@ describe("Select", () => {
     });
     c.init();
 
-    const valueInput = root.querySelector<HTMLInputElement>(
-      '[data-scope="select"][data-part="value-input"]'
-    )!;
+    const valueInput = root.querySelector<HTMLInputElement>("[data-select-value-input]")!;
     expect(valueInput.value).toBe("fra");
 
     c.destroy();

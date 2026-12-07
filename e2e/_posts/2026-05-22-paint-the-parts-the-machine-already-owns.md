@@ -24,7 +24,7 @@ This post is about how that separation works, why it stays clean even on big app
 
 The hook does not read your `site.css`. It does not care whether your combobox input uses the neo or uno theme. It does not know what radius you set. It writes `data-state="open"`, it writes `aria-expanded="true"`, it moves focus when a key is pressed. That is its whole job.
 
-CSS shows up after the fact, on a page that is already moving. The honest move, on a library that takes behavior seriously, is to let CSS aim at the parts the machine maintains. Components expose `[data-scope="combobox"][data-part="input"]`. Design says: that is where input styling goes. The names are stable across every Corex install and every page in your app.
+CSS shows up after the fact, on a page that is already moving. The honest move, on a library that takes behavior seriously, is to let CSS aim at the parts the machine maintains. Components expose `[data-combobox-input]`. Design says: that is where input styling goes. The names are stable across every Corex install and every page in your app.
 
 That is the quiet contract underneath the whole design system. The selector you write today will still match next year, even if the markup grows wrappers, even if the design changes radius, even if the machine adds a new state. The names do not move.
 

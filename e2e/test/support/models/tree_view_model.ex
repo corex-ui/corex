@@ -65,7 +65,7 @@ defmodule E2eWeb.TreeViewModel do
     click(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="tree-view"][data-part="branch-control"]|,
+        ~s|##{host_dom_id} [data-tree-view-node]|,
         at: 0,
         visible: :any
       )
@@ -80,7 +80,7 @@ defmodule E2eWeb.TreeViewModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="tree-view"][data-part="branch-content"][data-value="#{branch_value}"][data-state="open"]|,
+        ~s|##{host_dom_id} [data-tree-view-node-group-content][data-value="#{branch_value}"][data-state="open"]|,
         visible: :any
       ),
       opts
@@ -93,7 +93,7 @@ defmodule E2eWeb.TreeViewModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="tree-view"][data-part="branch-content"][data-state="open"]|,
+        ~s|##{host_dom_id} [data-tree-view-node-group-content][data-state="open"]|,
         visible: :any
       ),
       opts
@@ -106,7 +106,7 @@ defmodule E2eWeb.TreeViewModel do
     has?(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="tree-view"][data-part="branch-content"][data-state="open"]|,
+        ~s|##{host_dom_id} [data-tree-view-node-group-content][data-state="open"]|,
         visible: :any
       )
     )
@@ -132,11 +132,11 @@ defmodule E2eWeb.TreeViewModel do
   end
 
   def tree_view_events_server_log_has_row?(session) do
-    has?(session, css("#tree-events-log-server tr[data-part='row']", visible: :any))
+    has?(session, css("#tree-events-log-server tr[data-data-table-row]", visible: :any))
   end
 
   def tree_view_events_client_log_has_row?(session) do
-    has?(session, css("#tree-events-log-client tr[data-part='row']", visible: :any))
+    has?(session, css("#tree-events-log-client tr[data-data-table-row]", visible: :any))
   end
 
   def events_log_text(session, log_dom_id) when is_binary(log_dom_id) do
@@ -160,7 +160,7 @@ defmodule E2eWeb.TreeViewModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="tree-view"][data-part="item"][data-value="#{item_value}"][data-selected]|,
+        ~s|##{host_dom_id} [data-tree-view-node][data-value="#{item_value}"][data-selected]|,
         visible: :any
       ),
       opts
@@ -179,7 +179,7 @@ defmodule E2eWeb.TreeViewModel do
       """
       const root = document.getElementById('#{host_dom_id}');
       const control = root && root.querySelector(
-        '[data-scope="tree-view"][data-part="branch-control"][data-value="#{branch_value}"]'
+        '[data-tree-view-node][data-value="#{branch_value}"]'
       );
       if (control) control.focus();
       return !!(control && document.activeElement === control);
@@ -204,7 +204,7 @@ defmodule E2eWeb.TreeViewModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="tree-view"][data-part="branch-content"][data-value="#{branch_value}"][data-state="closed"]|,
+        ~s|##{host_dom_id} [data-tree-view-node-group-content][data-value="#{branch_value}"][data-state="closed"]|,
         visible: :any
       ),
       opts

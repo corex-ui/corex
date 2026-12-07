@@ -1,6 +1,6 @@
 import {
   readPressedControlledZagUpdate
-} from "./chunks/chunk-I5HWU3ET.mjs";
+} from "./chunks/chunk-ZGXHBDA3.mjs";
 import {
   idMatches,
   notifyChange,
@@ -19,50 +19,61 @@ import {
   getBooleanValue,
   getDir,
   getString
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+} from "./chunks/chunk-ZEER4TUN.mjs";
 
-// ../node_modules/.pnpm/@zag-js+toggle@1.43.3/node_modules/@zag-js/toggle/dist/toggle.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+toggle@2.0.0-next.4/node_modules/@zag-js/toggle/dist/toggle.anatomy.mjs
 var anatomy = createAnatomy("toggle", ["root", "indicator"]);
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+toggle@1.43.3/node_modules/@zag-js/toggle/dist/toggle.connect.mjs
+// ../node_modules/.pnpm/@zag-js+toggle@2.0.0-next.4/node_modules/@zag-js/toggle/dist/toggle.connect.mjs
 function connect(service, normalize) {
-  const { context, prop, send } = service;
+  const { context, prop, send, scope } = service;
   const pressed = context.get("pressed");
+  const disabled = !!prop("disabled");
+  function getRootState() {
+    return {
+      pressed,
+      disabled
+    };
+  }
   return {
     pressed,
-    disabled: !!prop("disabled"),
+    disabled,
     setPressed(value) {
-      send({ type: "PRESS.SET", value });
+      send({
+        type: "PRESS.SET",
+        value
+      });
     },
+    getRootState,
     getRootProps() {
+      const rootState = getRootState();
       return normalize.element({
         type: "button",
-        ...parts.root.attrs,
-        disabled: prop("disabled"),
-        "aria-pressed": pressed,
-        "data-state": pressed ? "on" : "off",
-        "data-pressed": dataAttr(pressed),
-        "data-disabled": dataAttr(prop("disabled")),
+        ...parts.root.attrs(scope.id),
+        disabled: rootState.disabled,
+        "aria-pressed": rootState.pressed,
+        "data-pressed": dataAttr(rootState.pressed),
+        "data-disabled": dataAttr(rootState.disabled),
         onClick(event) {
           if (event.defaultPrevented) return;
-          if (prop("disabled")) return;
+          if (rootState.disabled) return;
           send({ type: "PRESS.TOGGLE" });
         }
       });
     },
     getIndicatorProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.indicator.attrs,
-        "data-disabled": dataAttr(prop("disabled")),
-        "data-pressed": dataAttr(pressed),
-        "data-state": pressed ? "on" : "off"
+        ...parts.indicator.attrs(scope.id),
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-pressed": dataAttr(rootState.pressed)
       });
     }
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+toggle@1.43.3/node_modules/@zag-js/toggle/dist/toggle.machine.mjs
+// ../node_modules/.pnpm/@zag-js+toggle@2.0.0-next.4/node_modules/@zag-js/toggle/dist/toggle.machine.mjs
 var machine = createMachine({
   props({ props }) {
     return {
@@ -71,43 +82,34 @@ var machine = createMachine({
     };
   },
   context({ prop, bindable }) {
-    return {
-      pressed: bindable(() => ({
-        value: prop("pressed"),
-        defaultValue: prop("defaultPressed"),
-        onChange(value) {
-          prop("onPressedChange")?.(value);
-        }
-      }))
-    };
+    return { pressed: bindable(() => ({
+      value: prop("pressed"),
+      defaultValue: prop("defaultPressed"),
+      onChange(value) {
+        prop("onPressedChange")?.(value);
+      }
+    })) };
   },
   initialState() {
     return "idle";
   },
   on: {
-    "PRESS.TOGGLE": {
-      actions: ["togglePressed"]
+    "PRESS.TOGGLE": { actions: ["togglePressed"] },
+    "PRESS.SET": { actions: ["setPressed"] }
+  },
+  states: { idle: {} },
+  implementations: { actions: {
+    togglePressed({ context }) {
+      context.set("pressed", !context.get("pressed"));
     },
-    "PRESS.SET": {
-      actions: ["setPressed"]
+    setPressed({ context, event }) {
+      context.set("pressed", event.value);
     }
-  },
-  states: {
-    idle: {}
-  },
-  implementations: {
-    actions: {
-      togglePressed({ context }) {
-        context.set("pressed", !context.get("pressed"));
-      },
-      setPressed({ context, event }) {
-        context.set("pressed", event.value);
-      }
-    }
-  }
+  } }
 });
 
 // components/toggle.ts
+var parts2 = anatomy.build();
 var Toggle = class extends Component {
   initMachine(props) {
     return new VanillaMachine(machine, props);
@@ -116,12 +118,10 @@ var Toggle = class extends Component {
     return this.zagConnect(connect);
   }
   render() {
-    const rootEl = this.el.querySelector('[data-scope="toggle"][data-part="root"]');
+    const rootEl = this.queryPart(parts2.root);
     if (!rootEl) return;
     this.spreadProps(rootEl, this.api.getRootProps());
-    const indicatorEl = rootEl.querySelector(
-      ':scope > [data-scope="toggle"][data-part="indicator"]'
-    );
+    const indicatorEl = this.queryPart(parts2.indicator, { root: rootEl, direct: true });
     if (indicatorEl) {
       this.spreadProps(indicatorEl, this.api.getIndicatorProps());
     }

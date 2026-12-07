@@ -466,20 +466,20 @@ defmodule Corex.Select do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`:
+  Target parts with `data-{scope}-{part}`:
 
   ```css
-  [data-scope="select"][data-part="root"] {}
-  [data-scope="select"][data-part="control"] {}
-  [data-scope="select"][data-part="label"] {}
-  [data-scope="select"][data-part="input"] {}
-  [data-scope="select"][data-part="error"] {}
-  [data-scope="select"][data-part="trigger"] {}
-  [data-scope="select"][data-part="item-group"] {}
-  [data-scope="select"][data-part="item-group-label"] {}
-  [data-scope="select"][data-part="item"] {}
-  [data-scope="select"][data-part="item-text"] {}
-  [data-scope="select"][data-part="item-indicator"] {}
+  [data-select-root] {}
+  [data-select-control] {}
+  [data-select-label] {}
+  [data-select-input] {}
+  [data-select-error] {}
+  [data-select-trigger] {}
+  [data-select-item-group] {}
+  [data-select-item-group-label] {}
+  [data-select-item] {}
+  [data-select-item-text] {}
+  [data-select-item-indicator] {}
   ```
 
   ```css
@@ -573,6 +573,7 @@ defmodule Corex.Select do
     ItemIndicator,
     ItemText,
     Label,
+    List,
     Positioner,
     Props,
     Root,
@@ -749,7 +750,8 @@ defmodule Corex.Select do
         </div>
         <Corex.Component.Errors.field_errors scope="select" errors={@errors} error={@error} />
         <div {Connect.mounted_positioner(%Positioner{id: @id, dir: @dir, orientation: @orientation})}>
-          <ul {Connect.mounted_content(%Content{id: @id, dir: @dir, orientation: @orientation})}>
+          <div {Connect.mounted_content(%Content{id: @id, dir: @dir, orientation: @orientation})}>
+            <ul {Connect.mounted_list(%List{id: @id, dir: @dir, orientation: @orientation})}>
             <li :if={@has_groups} :for={{group, group_items} <- @grouped_items} {Connect.mounted_item_group(%ItemGroup{id: @id, group_id: group || "default", dir: @dir, orientation: @orientation})}>
               <div :if={group} {Connect.mounted_item_group_label(%ItemGroupLabel{id: @id, group_id: group, dir: @dir, orientation: @orientation})}>
                 {group}
@@ -779,7 +781,8 @@ defmodule Corex.Select do
                 {render_slot(@item_indicator)}
               </span>
             </li>
-          </ul>
+            </ul>
+          </div>
         </div>
       </div>
     </div>

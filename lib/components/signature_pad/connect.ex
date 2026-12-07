@@ -94,8 +94,7 @@ defmodule Corex.SignaturePad.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "signature-pad",
-      "data-part" => "root",
+      "data-signature-pad-root" => assigns.id,
       "dir" => assigns.dir,
       "id" => zag_root_id(assigns.id)
     }
@@ -110,8 +109,7 @@ defmodule Corex.SignaturePad.Connect do
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
-      "data-scope" => "signature-pad",
-      "data-part" => "label",
+      "data-signature-pad-label" => assigns.id,
       "dir" => assigns.dir,
       "id" => zag_label_id(assigns.id)
     }
@@ -126,8 +124,7 @@ defmodule Corex.SignaturePad.Connect do
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
-      "data-scope" => "signature-pad",
-      "data-part" => "control",
+      "data-signature-pad-control" => assigns.id,
       "dir" => assigns.dir,
       "id" => zag_control_id(assigns.id)
     }
@@ -142,8 +139,7 @@ defmodule Corex.SignaturePad.Connect do
   @spec segment(Segment.t()) :: map()
   def segment(assigns) do
     %{
-      "data-scope" => "signature-pad",
-      "data-part" => "segment",
+      "data-signature-pad-segment" => assigns.id,
       "dir" => assigns.dir,
       "id" => "signature-pad:#{assigns.id}:segment"
     }
@@ -158,8 +154,7 @@ defmodule Corex.SignaturePad.Connect do
   @spec path(Path.t()) :: map()
   def path(assigns) do
     %{
-      "data-scope" => "signature-pad",
-      "data-part" => "path",
+      "data-signature-pad-segment-path" => assigns.id,
       "id" => "signature-pad:#{assigns.id}:path:#{assigns.index}"
     }
   end
@@ -173,8 +168,7 @@ defmodule Corex.SignaturePad.Connect do
   @spec guide(Guide.t()) :: map()
   def guide(assigns) do
     %{
-      "data-scope" => "signature-pad",
-      "data-part" => "guide",
+      "data-signature-pad-guide" => assigns.id,
       "dir" => assigns.dir,
       "id" => "signature-pad:#{assigns.id}:guide"
     }
@@ -189,8 +183,7 @@ defmodule Corex.SignaturePad.Connect do
   @spec clear_trigger(ClearTrigger.t()) :: map()
   def clear_trigger(assigns) do
     base = %{
-      "data-scope" => "signature-pad",
-      "data-part" => "clear-trigger",
+      "data-signature-pad-clear-trigger" => assigns.id,
       "type" => "button",
       "dir" => assigns.dir,
       "id" => "signature-pad:#{assigns.id}:clear-trigger",
@@ -213,8 +206,7 @@ defmodule Corex.SignaturePad.Connect do
   @spec hidden_input(HiddenInput.t()) :: map()
   def hidden_input(assigns) do
     base = %{
-      "data-scope" => "signature-pad",
-      "data-part" => "hidden-input",
+      "data-signature-pad-hidden-input" => assigns.id,
       "type" => "text",
       "dir" => assigns.dir,
       "id" => zag_hidden_input_id(assigns.id),
@@ -245,8 +237,7 @@ defmodule Corex.SignaturePad.Connect do
   @spec error(Error.t()) :: map()
   def error(assigns) do
     %{
-      "data-scope" => "signature-pad",
-      "data-part" => "error",
+      "data-signature-pad-error" => assigns.id,
       "id" => "signature-pad:#{assigns.id}:error:#{assigns.index}"
     }
   end

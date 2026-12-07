@@ -17,8 +17,8 @@ export function corexPaginationConnect(service: PaginationService, normalize: No
 
   return {
     ...api,
-    getPrevTriggerProps() {
-      return adjustDeadLinkTriggerProps(api.getPrevTriggerProps() as Record<string, unknown>);
+    getPreviousTriggerProps() {
+      return adjustDeadLinkTriggerProps(api.getPreviousTriggerProps() as Record<string, unknown>);
     },
     getNextTriggerProps() {
       return adjustDeadLinkTriggerProps(api.getNextTriggerProps() as Record<string, unknown>);

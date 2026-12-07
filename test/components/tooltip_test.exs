@@ -22,11 +22,11 @@ defmodule Corex.TooltipTest do
           %{}
         )
 
-      assert html =~ ~S(data-scope="tooltip")
+      assert html =~ ~S(data-tooltip-)
       assert html =~ ~S(id="tooltip:tip-unit:popper")
       assert html =~ "Hover"
       assert html =~ "Details"
-      assert html =~ ~S(data-part="arrow")
+      assert html =~ ~S(data-tooltip-arrow)
     end
 
     test "omits arrow when show_arrow is false" do
@@ -43,7 +43,7 @@ defmodule Corex.TooltipTest do
           %{}
         )
 
-      refute html =~ ~S(data-part="arrow")
+      refute html =~ ~S(data-tooltip-arrow)
     end
 
     test "renders multiple triggers with distinct ids and data-value" do
@@ -260,9 +260,9 @@ defmodule Corex.TooltipTest do
       base = %{id: "t", dir: "ltr", open: true, disabled: false, orientation: "vertical"}
 
       assert Connect.positioner(base)["id"] == "tooltip:t:popper"
-      assert Connect.content(base)["data-part"] == "content"
-      assert Connect.arrow(base)["data-part"] == "arrow"
-      assert Connect.arrow_tip(base)["data-part"] == "arrow-tip"
+      assert Connect.content(base)["data-tooltip-content"] != nil
+      assert Connect.arrow(base)["data-tooltip-arrow"] != nil
+      assert Connect.arrow_tip(base)["data-tooltip-arrow-tip"] != nil
 
       for fun <- [
             &Connect.ignore_trigger/1,

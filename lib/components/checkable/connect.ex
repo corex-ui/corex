@@ -60,8 +60,6 @@ defmodule Corex.Checkable.Connect do
     input_value = Keyword.get(opts, :input_value, assigns.value)
 
     %{
-      "data-scope" => scope,
-      "data-part" => "hidden-input",
       "id" => "#{scope}:#{assigns.id}:input",
       "type" => "checkbox",
       "checked" => native_checked(assigns.checked),
@@ -73,5 +71,6 @@ defmodule Corex.Checkable.Connect do
       "aria-invalid" => if(assigns.invalid, do: "true", else: "false"),
       "style" => visually_hidden_style()
     }
+    |> Map.merge(Corex.Part.attr(scope, "hidden-input", assigns.id))
   end
 end

@@ -150,7 +150,7 @@ defmodule Corex.ToastTest do
       result =
         render_component(&Corex.Toast.toast_group/1, id: "layout-toast")
 
-      assert [_] = find_in_html(result, ~S([data-scope="toast"][data-part="group"]))
+      assert [_] = find_in_html(result, ~S([data-toast-group]))
     end
 
     test "renders toast group with flash" do
@@ -160,7 +160,7 @@ defmodule Corex.ToastTest do
           flash: %{info: "Hello", error: "Oops"}
         )
 
-      assert [_] = find_in_html(result, ~S([data-scope="toast"]))
+      assert [_] = find_in_html(result, ~S([data-toast-group]))
     end
 
     test "renders toast group with flash structs" do
@@ -491,8 +491,8 @@ defmodule Corex.ToastTest do
     test "group maps anatomy attrs" do
       m = Connect.group(%Group{id: "g1"})
       assert m["id"] == "toast:g1:group"
-      assert m["data-scope"] == "toast"
-      assert m["data-part"] == "group"
+      assert Enum.any?(Map.keys(m), &String.starts_with?(&1, "data-"))
+      assert m["data-toast-group"] != nil
     end
 
     test "ignore_group returns JS" do

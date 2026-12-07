@@ -11,7 +11,7 @@ defmodule E2eWeb.ToggleEventsLiveTest do
         "pressed" => "true"
       })
 
-    assert html =~ ~S(data-part="row")
+    assert html =~ ~S(data-data-table-row)
   end
 
   test "toggle_client_changed inserts a client log row", %{conn: conn} do
@@ -23,6 +23,6 @@ defmodule E2eWeb.ToggleEventsLiveTest do
         "pressed" => "true"
       })
 
-    assert html =~ ~S(data-part="row")
+    assert html =~ ~S(data-data-table-row)
   end
 end

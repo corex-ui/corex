@@ -214,8 +214,7 @@ defmodule Corex.Slider.Connect do
     thumb_alignment = Map.get(assigns, :thumb_alignment)
 
     %{
-      "data-scope" => "slider",
-      "data-part" => "root",
+      "data-slider-root" => assigns.id,
       "id" => "slider:#{assigns.id}",
       "dir" => assigns.dir,
       "data-orientation" => orient,
@@ -244,8 +243,7 @@ defmodule Corex.Slider.Connect do
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
-      "data-scope" => "slider",
-      "data-part" => "label",
+      "data-slider-label" => assigns.id,
       "id" => "slider:#{assigns.id}:label",
       "for" => "slider:#{assigns.id}:input:0",
       "dir" => assigns.dir,
@@ -267,8 +265,7 @@ defmodule Corex.Slider.Connect do
     index = Map.get(assigns, :index, 0)
 
     %{
-      "data-scope" => "slider",
-      "data-part" => "hidden-input",
+      "data-slider-hidden-input" => assigns.id,
       "data-index" => Integer.to_string(index),
       "type" => "hidden",
       "disabled" => presence_attr(assigns.disabled),
@@ -298,8 +295,7 @@ defmodule Corex.Slider.Connect do
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
-      "data-scope" => "slider",
-      "data-part" => "control",
+      "data-slider-control" => assigns.id,
       "id" => "slider:#{assigns.id}:control",
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
@@ -318,8 +314,7 @@ defmodule Corex.Slider.Connect do
   @spec track(Track.t()) :: map()
   def track(assigns) do
     %{
-      "data-scope" => "slider",
-      "data-part" => "track",
+      "data-slider-track" => assigns.id,
       "id" => "slider:#{assigns.id}:track",
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
@@ -343,8 +338,7 @@ defmodule Corex.Slider.Connect do
     origin = Map.get(assigns, :origin, "start")
 
     %{
-      "data-scope" => "slider",
-      "data-part" => "range",
+      "data-slider-range" => assigns.id,
       "id" => "slider:#{assigns.id}:range",
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
@@ -371,8 +365,7 @@ defmodule Corex.Slider.Connect do
     value = Map.get(assigns, :value, 0)
 
     %{
-      "data-scope" => "slider",
-      "data-part" => "thumb",
+      "data-slider-thumb" => assigns.id,
       "data-index" => Integer.to_string(index),
       "id" => "slider:#{assigns.id}:thumb:#{index}",
       "dir" => assigns.dir,
@@ -400,8 +393,7 @@ defmodule Corex.Slider.Connect do
   @spec value_text(ValueText.t()) :: map()
   def value_text(assigns) do
     %{
-      "data-scope" => "slider",
-      "data-part" => "value-text",
+      "data-slider-value-text" => assigns.id,
       "dir" => assigns.dir,
       "id" => "slider:#{assigns.id}:value-text"
     }
@@ -416,16 +408,14 @@ defmodule Corex.Slider.Connect do
   @spec value(Value.t()) :: map()
   def value(_assigns) do
     %{
-      "data-scope" => "slider",
-      "data-part" => "value"
+      "data-slider-value" => ""
     }
   end
 
   @spec marker_group(MarkerGroup.t()) :: map()
   def marker_group(assigns) do
     %{
-      "data-scope" => "slider",
-      "data-part" => "marker-group",
+      "data-slider-marker-group" => assigns.id,
       "dir" => assigns.dir,
       "id" => "slider:#{assigns.id}:marker-group"
     }
@@ -457,8 +447,7 @@ defmodule Corex.Slider.Connect do
       end
 
     %{
-      "data-scope" => "slider",
-      "data-part" => "marker",
+      "data-slider-marker" => assigns.id,
       "data-value" => format_number(assigns.value),
       "data-state" => state,
       "id" => "slider:#{assigns.id}:marker:#{assigns.value}",

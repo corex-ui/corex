@@ -50,12 +50,12 @@ defmodule Corex.Accordion.Connect do
   defp item_id(id, value), do: "accordion:#{id}:item:#{value}"
   defp content_id(id, value), do: "accordion:#{id}:content:#{value}"
   defp trigger_id(id, value), do: "accordion:#{id}:trigger:#{value}"
+  defp indicator_id(id, value), do: "accordion:#{id}:indicator:#{value}"
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "accordion",
-      "data-part" => "root",
+      "data-accordion-root" => assigns.id,
       "data-orientation" => assigns.orientation,
       "id" => root_id(assigns.id)
     }
@@ -69,8 +69,7 @@ defmodule Corex.Accordion.Connect do
   @spec item(Item.t()) :: map()
   def item(assigns) do
     %{
-      "data-scope" => "accordion",
-      "data-part" => "item",
+      "data-accordion-item" => assigns.id,
       "data-value" => assigns.value,
       "data-disabled" => presence_attr(assigns.disabled),
       "data-focus" => presence_attr(false),
@@ -93,8 +92,7 @@ defmodule Corex.Accordion.Connect do
     expanded = assigns.value in assigns.values
 
     base_trigger = %{
-      "data-scope" => "accordion",
-      "data-part" => "item-trigger",
+      "data-accordion-item-trigger" => assigns.id,
       "type" => "button",
       "aria-expanded" => if(expanded, do: "true", else: "false"),
       "aria-disabled" => if(assigns.disabled, do: "true", else: "false"),
@@ -129,8 +127,7 @@ defmodule Corex.Accordion.Connect do
     expanded = assigns.value in assigns.values
 
     base = %{
-      "data-scope" => "accordion",
-      "data-part" => "item-content",
+      "data-accordion-item-content" => assigns.id,
       "role" => "region",
       "tabindex" => "0",
       "data-state" => if(expanded, do: "open", else: "closed"),
@@ -180,8 +177,8 @@ defmodule Corex.Accordion.Connect do
     expanded = assigns.value in assigns.values
 
     %{
-      "data-scope" => "accordion",
-      "data-part" => "item-indicator",
+      "id" => indicator_id(assigns.id, assigns.value),
+      "data-accordion-item-indicator" => assigns.id,
       "aria-hidden" => "true",
       "data-state" => if(expanded, do: "open", else: "closed"),
       "data-disabled" => presence_attr(assigns.disabled),
@@ -194,7 +191,7 @@ defmodule Corex.Accordion.Connect do
   @spec ignore_indicator(Item.t()) :: JS.t()
   def ignore_indicator(assigns) do
     JS.ignore_attributes(ItemIndicator.ignored_attrs(),
-      to: Selectors.css_id("accordion:#{assigns.id}:indicator:#{assigns.value}")
+      to: Selectors.css_id(indicator_id(assigns.id, assigns.value))
     )
   end
 end

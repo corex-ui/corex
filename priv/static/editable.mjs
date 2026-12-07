@@ -1,13 +1,13 @@
 import {
   trackInteractOutside
-} from "./chunks/chunk-KNSNFBRP.mjs";
+} from "./chunks/chunk-JUMSO4NH.mjs";
 import {
   setScalarValue
-} from "./chunks/chunk-F6YUZM6O.mjs";
+} from "./chunks/chunk-422EUDLN.mjs";
 import {
   mountStringBinding,
   readUpdatedServerString
-} from "./chunks/chunk-I5HWU3ET.mjs";
+} from "./chunks/chunk-ZGXHBDA3.mjs";
 import {
   idMatches,
   notifyChange,
@@ -15,6 +15,7 @@ import {
   readPayloadValue
 } from "./chunks/chunk-EAQ6WQNO.mjs";
 import {
+  AnimationFrame,
   Component,
   VanillaMachine,
   ariaAttr,
@@ -30,42 +31,37 @@ import {
   isApple,
   isComposingEvent,
   mergeWithDefault,
-  raf,
+  recordCursor,
+  restoreCursor,
   setElementValue,
   syncInputFormAssociation
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+} from "./chunks/chunk-ZEER4TUN.mjs";
 
-// ../node_modules/.pnpm/@zag-js+editable@1.43.3/node_modules/@zag-js/editable/dist/editable.anatomy.mjs
-var anatomy = createAnatomy("editable").parts(
-  "root",
-  "area",
-  "label",
-  "preview",
-  "input",
-  "editTrigger",
-  "submitTrigger",
-  "cancelTrigger",
-  "control"
-);
+// ../node_modules/.pnpm/@zag-js+editable@2.0.0-next.4/node_modules/@zag-js/editable/dist/editable.anatomy.mjs
+var anatomy = createAnatomy("editable").parts("root", "area", "label", "preview", "input", "editTrigger", "submitTrigger", "cancelTrigger", "control");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+editable@1.43.3/node_modules/@zag-js/editable/dist/editable.dom.mjs
-var getRootId = (ctx) => ctx.ids?.root ?? `editable:${ctx.id}`;
-var getAreaId = (ctx) => ctx.ids?.area ?? `editable:${ctx.id}:area`;
-var getLabelId = (ctx) => ctx.ids?.label ?? `editable:${ctx.id}:label`;
-var getPreviewId = (ctx) => ctx.ids?.preview ?? `editable:${ctx.id}:preview`;
-var getInputId = (ctx) => ctx.ids?.input ?? `editable:${ctx.id}:input`;
-var getControlId = (ctx) => ctx.ids?.control ?? `editable:${ctx.id}:control`;
-var getSubmitTriggerId = (ctx) => ctx.ids?.submitTrigger ?? `editable:${ctx.id}:submit`;
-var getCancelTriggerId = (ctx) => ctx.ids?.cancelTrigger ?? `editable:${ctx.id}:cancel`;
-var getEditTriggerId = (ctx) => ctx.ids?.editTrigger ?? `editable:${ctx.id}:edit`;
-var getInputEl = (ctx) => ctx.getById(getInputId(ctx));
-var getPreviewEl = (ctx) => ctx.getById(getPreviewId(ctx));
-var getSubmitTriggerEl = (ctx) => ctx.getById(getSubmitTriggerId(ctx));
-var getCancelTriggerEl = (ctx) => ctx.getById(getCancelTriggerId(ctx));
-var getEditTriggerEl = (ctx) => ctx.getById(getEditTriggerId(ctx));
+// ../node_modules/.pnpm/@zag-js+editable@2.0.0-next.4/node_modules/@zag-js/editable/dist/editable.dom.mjs
+var getLabelId = (ctx) => ctx.ids?.label ?? `${ctx.id}:label`;
+var getPreviewId = (ctx) => ctx.ids?.preview ?? `${ctx.id}:preview`;
+var getInputId = (ctx) => ctx.ids?.input ?? `${ctx.id}:input`;
+var getSubmitTriggerId = (ctx) => ctx.ids?.submitTrigger ?? `${ctx.id}:submit`;
+var getCancelTriggerId = (ctx) => ctx.ids?.cancelTrigger ?? `${ctx.id}:cancel`;
+var getEditTriggerId = (ctx) => ctx.ids?.editTrigger ?? `${ctx.id}:edit`;
+var getInputEl = (ctx) => ctx.query(ctx.selector(parts.input));
+var getPreviewEl = (ctx) => ctx.query(ctx.selector(parts.preview));
+var getSubmitTriggerEl = (ctx) => ctx.query(ctx.selector(parts.submitTrigger));
+var getCancelTriggerEl = (ctx) => ctx.query(ctx.selector(parts.cancelTrigger));
+var getEditTriggerEl = (ctx) => ctx.query(ctx.selector(parts.editTrigger));
+var syncInputValue = (ctx, value, typed) => {
+  const inputEl = getInputEl(ctx);
+  if (!inputEl) return;
+  const selection = typed ?? recordCursor(inputEl);
+  if (inputEl.value !== value) setElementValue(inputEl, value);
+  if (selection && selection.value !== value) restoreCursor(inputEl, selection);
+};
 
-// ../node_modules/.pnpm/@zag-js+editable@1.43.3/node_modules/@zag-js/editable/dist/editable.connect.mjs
+// ../node_modules/.pnpm/@zag-js+editable@2.0.0-next.4/node_modules/@zag-js/editable/dist/editable.connect.mjs
 var defaultTranslations = {
   input: "editable input",
   edit: "edit",
@@ -83,20 +79,42 @@ function connect(service, normalize) {
   const translations = mergeWithDefault(defaultTranslations, prop("translations"));
   const editing = state.matches("edit");
   const placeholderProp = prop("placeholder");
-  const placeholder = typeof placeholderProp === "string" ? { edit: placeholderProp, preview: placeholderProp } : placeholderProp;
+  const placeholder = typeof placeholderProp === "string" ? {
+    edit: placeholderProp,
+    preview: placeholderProp
+  } : placeholderProp;
   const value = context.get("value");
   const empty = value.trim() === "";
   const valueText = empty ? placeholder?.preview ?? "" : value;
+  function getRootState() {
+    return {
+      editing,
+      disabled,
+      readOnly,
+      invalid,
+      required,
+      empty,
+      autoResize
+    };
+  }
   return {
     editing,
     empty,
     value,
     valueText,
     setValue(value2) {
-      send({ type: "VALUE.SET", value: value2, src: "setValue" });
+      send({
+        type: "VALUE.SET",
+        value: value2,
+        src: "setValue"
+      });
     },
     clearValue() {
-      send({ type: "VALUE.SET", value: "", src: "clearValue" });
+      send({
+        type: "VALUE.SET",
+        value: "",
+        src: "clearValue"
+      });
     },
     edit() {
       if (!interactive) return;
@@ -110,72 +128,80 @@ function connect(service, normalize) {
       if (!interactive) return;
       send({ type: "SUBMIT" });
     },
+    getRootState,
     getRootProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.root.attrs,
-        id: getRootId(scope),
-        dir: prop("dir")
+        ...parts.root.attrs(scope.id),
+        dir: prop("dir"),
+        "data-focus": dataAttr(rootState.editing),
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-readonly": dataAttr(rootState.readOnly),
+        "data-invalid": dataAttr(rootState.invalid)
       });
     },
     getAreaProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.area.attrs,
-        id: getAreaId(scope),
+        ...parts.area.attrs(scope.id),
         dir: prop("dir"),
         style: autoResize ? { display: "inline-grid" } : void 0,
-        "data-focus": dataAttr(editing),
-        "data-disabled": dataAttr(disabled),
-        "data-placeholder-shown": dataAttr(empty)
+        "data-focus": dataAttr(rootState.editing),
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-placeholder-shown": dataAttr(rootState.empty)
       });
     },
     getLabelProps() {
+      const rootState = getRootState();
       return normalize.label({
-        ...parts.label.attrs,
+        ...parts.label.attrs(scope.id),
         id: getLabelId(scope),
         dir: prop("dir"),
         htmlFor: getInputId(scope),
-        "data-focus": dataAttr(editing),
-        "data-invalid": dataAttr(invalid),
-        "data-required": dataAttr(required),
+        "data-focus": dataAttr(rootState.editing),
+        "data-invalid": dataAttr(rootState.invalid),
+        "data-required": dataAttr(rootState.required),
         onClick() {
           if (editing) return;
-          const previewEl = getPreviewEl(scope);
-          previewEl?.focus({ preventScroll: true });
+          getPreviewEl(scope)?.focus({ preventScroll: true });
         }
       });
     },
     getInputProps() {
+      const rootState = getRootState();
       return normalize.input({
-        ...parts.input.attrs,
+        ...parts.input.attrs(scope.id),
         dir: prop("dir"),
         "aria-label": translations?.input,
+        "aria-labelledby": getLabelId(scope),
         name: prop("name"),
         form: prop("form"),
         id: getInputId(scope),
-        hidden: autoResize ? void 0 : !editing,
+        hidden: autoResize ? void 0 : !rootState.editing,
         placeholder: placeholder?.edit,
         maxLength: prop("maxLength"),
         required: prop("required"),
-        disabled,
-        "data-disabled": dataAttr(disabled),
-        readOnly,
-        "data-readonly": dataAttr(readOnly),
-        "aria-invalid": ariaAttr(invalid),
-        "data-invalid": dataAttr(invalid),
-        "data-autoresize": dataAttr(autoResize),
+        disabled: rootState.disabled,
+        "data-disabled": dataAttr(rootState.disabled),
+        readOnly: rootState.readOnly,
+        "data-readonly": dataAttr(rootState.readOnly),
+        "aria-invalid": ariaAttr(rootState.invalid),
+        "data-invalid": dataAttr(rootState.invalid),
+        "data-autoresize": dataAttr(rootState.autoResize),
         defaultValue: value,
         size: autoResize ? 1 : void 0,
         onChange(event) {
           send({
             type: "VALUE.SET",
             src: "input.change",
-            value: event.currentTarget.value
+            value: event.currentTarget.value,
+            selection: recordCursor(event.currentTarget)
           });
         },
         onKeyDown(event) {
           if (event.defaultPrevented) return;
           if (isComposingEvent(event)) return;
-          const keyMap = {
+          const exec = {
             Escape() {
               send({ type: "CANCEL" });
               event.preventDefault();
@@ -184,66 +210,77 @@ function connect(service, normalize) {
               if (!computed("submitOnEnter")) return;
               const { localName } = event2.currentTarget;
               if (localName === "textarea") {
-                const submitMod = isApple() ? event2.metaKey : event2.ctrlKey;
-                if (!submitMod) return;
-                send({ type: "SUBMIT", src: "keydown.enter" });
+                if (!(isApple() ? event2.metaKey : event2.ctrlKey)) return;
+                send({
+                  type: "SUBMIT",
+                  src: "keydown.enter"
+                });
                 return;
               }
               if (localName === "input" && !event2.shiftKey && !event2.metaKey) {
-                send({ type: "SUBMIT", src: "keydown.enter" });
+                send({
+                  type: "SUBMIT",
+                  src: "keydown.enter"
+                });
                 event2.preventDefault();
               }
             }
-          };
-          const exec = keyMap[event.key];
-          if (exec) {
-            exec(event);
-          }
+          }[event.key];
+          if (exec) exec(event);
         },
         style: autoResize ? {
           gridArea: "1 / 1 / auto / auto",
-          visibility: !editing ? "hidden" : void 0
+          visibility: !rootState.editing ? "hidden" : void 0
         } : void 0
       });
     },
     getPreviewProps() {
+      const rootState = getRootState();
       return normalize.element({
         id: getPreviewId(scope),
-        ...parts.preview.attrs,
+        ...parts.preview.attrs(scope.id),
         dir: prop("dir"),
-        "data-placeholder-shown": dataAttr(empty),
-        "aria-readonly": ariaAttr(readOnly),
-        "data-readonly": dataAttr(disabled),
-        "data-disabled": dataAttr(disabled),
-        "aria-disabled": ariaAttr(disabled),
-        "aria-invalid": ariaAttr(invalid),
-        "data-invalid": dataAttr(invalid),
+        "data-placeholder-shown": dataAttr(rootState.empty),
+        "aria-readonly": ariaAttr(rootState.readOnly),
+        "data-readonly": dataAttr(rootState.readOnly),
+        "data-disabled": dataAttr(rootState.disabled),
+        "aria-disabled": ariaAttr(rootState.disabled),
+        "aria-invalid": ariaAttr(rootState.invalid),
+        "data-invalid": dataAttr(rootState.invalid),
         "aria-label": translations?.edit,
-        "data-autoresize": dataAttr(autoResize),
+        "data-autoresize": dataAttr(rootState.autoResize),
         children: valueText,
-        hidden: autoResize ? void 0 : editing,
+        hidden: autoResize ? void 0 : rootState.editing,
         tabIndex: interactive ? 0 : void 0,
         onClick() {
           if (!interactive) return;
           if (prop("activationMode") !== "click") return;
-          send({ type: "EDIT", src: "click" });
+          send({
+            type: "EDIT",
+            src: "click"
+          });
         },
         onFocus() {
           if (!interactive) return;
           if (prop("activationMode") !== "focus") return;
-          send({ type: "EDIT", src: "focus" });
+          send({
+            type: "EDIT",
+            src: "focus"
+          });
         },
         onDoubleClick(event) {
           if (event.defaultPrevented) return;
           if (!interactive) return;
           if (prop("activationMode") !== "dblclick") return;
-          send({ type: "EDIT", src: "dblclick" });
+          send({
+            type: "EDIT",
+            src: "dblclick"
+          });
         },
         style: autoResize ? {
           whiteSpace: "pre",
           gridArea: "1 / 1 / auto / auto",
-          visibility: editing ? "hidden" : void 0,
-          // in event the preview overflow's the parent element
+          visibility: rootState.editing ? "hidden" : void 0,
           overflow: "hidden",
           textOverflow: "ellipsis"
         } : void 0
@@ -251,7 +288,7 @@ function connect(service, normalize) {
     },
     getEditTriggerProps() {
       return normalize.button({
-        ...parts.editTrigger.attrs,
+        ...parts.editTrigger.attrs(scope.id),
         id: getEditTriggerId(scope),
         dir: prop("dir"),
         "aria-label": translations?.edit,
@@ -261,20 +298,22 @@ function connect(service, normalize) {
         onClick(event) {
           if (event.defaultPrevented) return;
           if (!interactive) return;
-          send({ type: "EDIT", src: "edit.click" });
+          send({
+            type: "EDIT",
+            src: "edit.click"
+          });
         }
       });
     },
     getControlProps() {
       return normalize.element({
-        id: getControlId(scope),
-        ...parts.control.attrs,
+        ...parts.control.attrs(scope.id),
         dir: prop("dir")
       });
     },
     getSubmitTriggerProps() {
       return normalize.button({
-        ...parts.submitTrigger.attrs,
+        ...parts.submitTrigger.attrs(scope.id),
         dir: prop("dir"),
         id: getSubmitTriggerId(scope),
         "aria-label": translations?.submit,
@@ -284,13 +323,16 @@ function connect(service, normalize) {
         onClick(event) {
           if (event.defaultPrevented) return;
           if (!interactive) return;
-          send({ type: "SUBMIT", src: "submit.click" });
+          send({
+            type: "SUBMIT",
+            src: "submit.click"
+          });
         }
       });
     },
     getCancelTriggerProps() {
       return normalize.button({
-        ...parts.cancelTrigger.attrs,
+        ...parts.cancelTrigger.attrs(scope.id),
         dir: prop("dir"),
         "aria-label": translations?.cancel,
         id: getCancelTriggerId(scope),
@@ -300,14 +342,17 @@ function connect(service, normalize) {
         onClick(event) {
           if (event.defaultPrevented) return;
           if (!interactive) return;
-          send({ type: "CANCEL", src: "cancel.click" });
+          send({
+            type: "CANCEL",
+            src: "cancel.click"
+          });
         }
       });
     }
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+editable@1.43.3/node_modules/@zag-js/editable/dist/editable.machine.mjs
+// ../node_modules/.pnpm/@zag-js+editable@2.0.0-next.4/node_modules/@zag-js/editable/dist/editable.machine.mjs
 var machine = createMachine({
   props({ props }) {
     return {
@@ -319,10 +364,16 @@ var machine = createMachine({
     };
   },
   initialState({ prop }) {
-    const edit = prop("edit") || prop("defaultEdit");
-    return edit ? "edit" : "preview";
+    return prop("edit") || prop("defaultEdit") ? "edit" : "preview";
   },
   entry: ["focusInputIfNeeded"],
+  exit: ["cancelFrames"],
+  refs() {
+    return {
+      focusFrame: AnimationFrame.create(),
+      syncFrame: AnimationFrame.create()
+    };
+  },
   context: ({ bindable, prop }) => {
     return {
       value: bindable(() => ({
@@ -332,9 +383,7 @@ var machine = createMachine({
           return prop("onValueChange")?.({ value });
         }
       })),
-      previousValue: bindable(() => ({
-        defaultValue: ""
-      }))
+      previousValue: bindable(() => ({ defaultValue: prop("value") ?? prop("defaultValue") }))
     };
   },
   watch({ track, action, context, prop }) {
@@ -358,11 +407,7 @@ var machine = createMachine({
       return !(prop("disabled") || prop("readOnly"));
     }
   },
-  on: {
-    "VALUE.SET": {
-      actions: ["setValue"]
-    }
-  },
+  on: { "VALUE.SET": { actions: ["setValue", "reconcileInputValue"] } },
   states: {
     preview: {
       entry: ["blurInput"],
@@ -371,53 +416,63 @@ var machine = createMachine({
           target: "edit",
           actions: ["setPreviousValue", "focusInput"]
         },
-        EDIT: [
-          {
-            guard: "isEditControlled",
-            actions: ["invokeOnEdit"]
-          },
-          {
-            target: "edit",
-            actions: ["setPreviousValue", "focusInput", "invokeOnEdit"]
-          }
-        ]
+        EDIT: [{
+          guard: "isEditControlled",
+          actions: ["invokeOnEdit"]
+        }, {
+          target: "edit",
+          actions: [
+            "setPreviousValue",
+            "focusInput",
+            "invokeOnEdit"
+          ]
+        }]
       }
     },
     edit: {
       effects: ["trackInteractOutside"],
       entry: ["syncInputValue"],
       on: {
-        "CONTROLLED.PREVIEW": [
-          {
-            guard: "isSubmitEvent",
-            target: "preview",
-            actions: ["setPreviousValue", "restoreFocus", "invokeOnSubmit"]
-          },
-          {
-            target: "preview",
-            actions: ["revertValue", "restoreFocus", "invokeOnCancel"]
-          }
-        ],
-        CANCEL: [
-          {
-            guard: "isEditControlled",
-            actions: ["invokeOnPreview"]
-          },
-          {
-            target: "preview",
-            actions: ["revertValue", "restoreFocus", "invokeOnCancel", "invokeOnPreview"]
-          }
-        ],
-        SUBMIT: [
-          {
-            guard: "isEditControlled",
-            actions: ["invokeOnPreview"]
-          },
-          {
-            target: "preview",
-            actions: ["setPreviousValue", "restoreFocus", "invokeOnSubmit", "invokeOnPreview"]
-          }
-        ]
+        "CONTROLLED.PREVIEW": [{
+          guard: "isSubmitEvent",
+          target: "preview",
+          actions: [
+            "setPreviousValue",
+            "restoreFocus",
+            "invokeOnSubmit"
+          ]
+        }, {
+          target: "preview",
+          actions: [
+            "revertValue",
+            "restoreFocus",
+            "invokeOnCancel"
+          ]
+        }],
+        CANCEL: [{
+          guard: "isEditControlled",
+          actions: ["invokeOnPreview"]
+        }, {
+          target: "preview",
+          actions: [
+            "revertValue",
+            "restoreFocus",
+            "invokeOnCancel",
+            "invokeOnPreview"
+          ]
+        }],
+        SUBMIT: [{
+          guard: "isEditControlled",
+          actions: ["invokeOnPreview"]
+        }, {
+          target: "preview",
+          actions: [
+            "setPreviousValue",
+            "restoreFocus",
+            "invokeOnSubmit",
+            "invokeOnPreview"
+          ]
+        }]
       }
     }
   },
@@ -426,53 +481,49 @@ var machine = createMachine({
       isEditControlled: ({ prop }) => prop("edit") != void 0,
       isSubmitEvent: ({ event }) => event.previousEvent?.type === "SUBMIT"
     },
-    effects: {
-      trackInteractOutside({ send, scope, prop, computed }) {
-        return trackInteractOutside(getInputEl(scope), {
-          exclude(target) {
-            const ignore = [getCancelTriggerEl(scope), getSubmitTriggerEl(scope)];
-            return ignore.some((el) => contains(el, target));
-          },
-          onFocusOutside: prop("onFocusOutside"),
-          onPointerDownOutside: prop("onPointerDownOutside"),
-          onInteractOutside(event) {
-            prop("onInteractOutside")?.(event);
-            if (event.defaultPrevented) return;
-            const { focusable } = event.detail;
-            send({
-              type: computed("submitOnBlur") ? "SUBMIT" : "CANCEL",
-              src: "interact-outside",
-              focusable
-            });
-          }
-        });
-      }
-    },
+    effects: { trackInteractOutside({ send, scope, prop, computed }) {
+      return trackInteractOutside(getInputEl(scope), {
+        exclude(target) {
+          return [getCancelTriggerEl(scope), getSubmitTriggerEl(scope)].some((el) => contains(el, target));
+        },
+        onFocusOutside: prop("onFocusOutside"),
+        onPointerDownOutside: prop("onPointerDownOutside"),
+        onInteractOutside(event) {
+          prop("onInteractOutside")?.(event);
+          if (event.defaultPrevented) return;
+          const { focusable } = event.detail;
+          send({
+            type: computed("submitOnBlur") ? "SUBMIT" : "CANCEL",
+            src: "interact-outside",
+            focusable
+          });
+        }
+      });
+    } },
     actions: {
-      restoreFocus({ event, scope, prop }) {
+      restoreFocus({ event, scope, prop, refs }) {
         if (event.focusable) return;
-        raf(() => {
-          const finalEl = prop("finalFocusEl")?.() ?? getEditTriggerEl(scope);
-          finalEl?.focus({ preventScroll: true });
+        refs.get("focusFrame").request(() => {
+          (prop("finalFocusEl")?.() ?? getEditTriggerEl(scope))?.focus({ preventScroll: true });
         });
+      },
+      cancelFrames({ refs }) {
+        refs.get("focusFrame").cancel();
+        refs.get("syncFrame").cancel();
       },
       clearValue({ context }) {
         context.set("value", "");
       },
       focusInputIfNeeded({ action, prop }) {
-        const edit = prop("edit") || prop("defaultEdit");
-        if (!edit) return;
+        if (!(prop("edit") || prop("defaultEdit"))) return;
         action(["focusInput"]);
       },
-      focusInput({ scope, prop }) {
-        raf(() => {
+      focusInput({ scope, prop, refs }) {
+        refs.get("focusFrame").request(() => {
           const inputEl = getInputEl(scope);
           if (!inputEl) return;
-          if (prop("selectOnFocus")) {
-            inputEl.select();
-          } else {
-            inputEl.focus({ preventScroll: true });
-          }
+          if (prop("selectOnFocus")) inputEl.select();
+          else inputEl.focus({ preventScroll: true });
         });
       },
       invokeOnCancel({ prop, context }) {
@@ -496,9 +547,10 @@ var machine = createMachine({
         });
       },
       syncInputValue({ context, scope }) {
-        const inputEl = getInputEl(scope);
-        if (!inputEl) return;
-        setElementValue(inputEl, context.get("value"));
+        syncInputValue(scope, context.get("value"));
+      },
+      reconcileInputValue({ context, scope, refs, event }) {
+        refs.get("syncFrame").request(() => syncInputValue(scope, context.get("value"), event.selection));
       },
       setValue({ context, prop, event }) {
         const max = prop("maxLength");
@@ -509,9 +561,7 @@ var machine = createMachine({
         context.set("previousValue", context.get("value"));
       },
       revertValue({ context }) {
-        const value = context.get("previousValue");
-        if (!value) return;
-        context.set("value", value);
+        context.set("value", context.get("previousValue"));
       },
       blurInput({ scope }) {
         getInputEl(scope)?.blur();
@@ -521,6 +571,7 @@ var machine = createMachine({
 });
 
 // components/editable.ts
+var parts2 = anatomy.build();
 var Editable = class extends Component {
   initMachine(props) {
     return new VanillaMachine(machine, props);
@@ -529,11 +580,9 @@ var Editable = class extends Component {
     return this.zagConnect(connect);
   }
   render() {
-    const rootEl = this.el.querySelector('[data-scope="editable"][data-part="root"]') ?? this.el;
+    const rootEl = this.queryPart(parts2.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
-    const controlEl = this.el.querySelector(
-      '[data-scope="editable"][data-part="control"]'
-    );
+    const controlEl = this.queryPart(parts2.control);
     if (controlEl) {
       this.spreadProps(controlEl, this.api.getControlProps());
       if (this.el.hasAttribute("data-readonly")) {
@@ -542,36 +591,24 @@ var Editable = class extends Component {
         controlEl.removeAttribute("data-readonly");
       }
     }
-    const areaEl = this.el.querySelector('[data-scope="editable"][data-part="area"]');
+    const areaEl = this.queryPart(parts2.area);
     if (areaEl) this.spreadProps(areaEl, this.api.getAreaProps());
-    const labelEl = this.el.querySelector(
-      '[data-scope="editable"][data-part="label"]'
-    );
+    const labelEl = this.queryPart(parts2.label);
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
     const formValueEl = this.el.querySelector(`#${this.el.id}-value`);
     if (formValueEl) {
       formValueEl.value = this.api.value;
       syncInputFormAssociation(formValueEl, this.el);
     }
-    const inputEl = this.el.querySelector(
-      '[data-scope="editable"][data-part="input"]'
-    );
+    const inputEl = this.queryPart(parts2.input);
     if (inputEl) this.spreadProps(inputEl, this.api.getInputProps());
-    const previewEl = this.el.querySelector(
-      '[data-scope="editable"][data-part="preview"]'
-    );
+    const previewEl = this.queryPart(parts2.preview);
     if (previewEl) this.spreadProps(previewEl, this.api.getPreviewProps());
-    const editTriggerEl = this.el.querySelector(
-      '[data-scope="editable"][data-part="edit-trigger"]'
-    );
+    const editTriggerEl = this.queryPart(parts2.editTrigger);
     if (editTriggerEl) this.spreadProps(editTriggerEl, this.api.getEditTriggerProps());
-    const submitTriggerEl = this.el.querySelector(
-      '[data-scope="editable"][data-part="submit-trigger"]'
-    );
+    const submitTriggerEl = this.queryPart(parts2.submitTrigger);
     if (submitTriggerEl) this.spreadProps(submitTriggerEl, this.api.getSubmitTriggerProps());
-    const cancelTriggerEl = this.el.querySelector(
-      '[data-scope="editable"][data-part="cancel-trigger"]'
-    );
+    const cancelTriggerEl = this.queryPart(parts2.cancelTrigger);
     if (cancelTriggerEl) this.spreadProps(cancelTriggerEl, this.api.getCancelTriggerProps());
   }
 };
@@ -589,7 +626,7 @@ function syncEditableFormValue(el, value, options = {}) {
     setScalarValue(hidden, value, options);
     return;
   }
-  const inputEl = el.querySelector('[data-scope="editable"][data-part="input"]');
+  const inputEl = el.querySelector("[data-editable-input]");
   if (inputEl) {
     setScalarValue(inputEl, value, options);
   }
@@ -620,9 +657,7 @@ function bindFormSubmitSync(el, zag) {
   };
   const onSubmit = () => {
     if (!zag.api.editing) return;
-    const inputEl = el.querySelector(
-      '[data-scope="editable"][data-part="input"]'
-    );
+    const inputEl = el.querySelector("[data-editable-input]");
     syncEditableFormValue(el, inputEl?.value ?? zag.api.value, { markUsed: false });
   };
   form.addEventListener("submit", onSubmit, true);

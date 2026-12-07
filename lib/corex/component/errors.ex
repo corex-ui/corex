@@ -18,13 +18,14 @@ defmodule Corex.Component.Errors do
       :if={@error != [] and @errors != []}
       :for={msg <- @errors}
       class={error_class(@error)}
-      data-scope={@scope}
-      data-part="error"
+      {error_part(@scope)}
     >
       {render_slot(@error, msg)}
     </div>
     """
   end
+
+  defp error_part(scope) when is_binary(scope), do: %{"data-#{scope}-error" => ""}
 
   defp error_class([entry | _rest]) when is_map(entry), do: Map.get(entry, :class)
   defp error_class(_error), do: nil

@@ -7,7 +7,7 @@ describe("Avatar", () => {
     const el = avatarTree();
     const c = new Avatar(el, { id: el.id });
     c.render();
-    expect(el.querySelector('[data-part="fallback"]')).toBeTruthy();
+    expect(el.querySelector("[data-avatar-fallback]")).toBeTruthy();
     c.destroy();
   });
 });

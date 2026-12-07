@@ -24,8 +24,7 @@ defmodule Corex.Avatar.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "avatar",
-      "data-part" => "root",
+      "data-avatar-root" => assigns.id,
       "id" => "avatar:#{assigns.id}",
       "dir" => Map.get(assigns, :dir)
     }
@@ -35,8 +34,7 @@ defmodule Corex.Avatar.Connect do
   @spec image(Image.t()) :: map()
   def image(assigns) do
     %{
-      "data-scope" => "avatar",
-      "data-part" => "image",
+      "data-avatar-image" => assigns.id,
       "id" => "avatar:#{assigns.id}:image",
       "dir" => Map.get(assigns, :dir)
     }
@@ -47,8 +45,7 @@ defmodule Corex.Avatar.Connect do
   @spec fallback(Fallback.t()) :: map()
   def fallback(assigns) do
     %{
-      "data-scope" => "avatar",
-      "data-part" => "fallback",
+      "data-avatar-fallback" => assigns.id,
       "id" => "avatar:#{assigns.id}:fallback",
       "dir" => Map.get(assigns, :dir)
     }
@@ -58,8 +55,7 @@ defmodule Corex.Avatar.Connect do
   @spec skeleton(Skeleton.t()) :: map()
   def skeleton(assigns) do
     %{
-      "data-scope" => "avatar",
-      "data-part" => "skeleton",
+      "data-avatar-skeleton" => assigns.id,
       "id" => "avatar:#{assigns.id}:skeleton"
     }
   end

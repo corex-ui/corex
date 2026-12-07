@@ -42,7 +42,7 @@ const CarouselHook = createZagLiveHook<CarouselHookState, Carousel>({
     }
     const zag = new Carousel(el, {
       id: el.id,
-      slideCount,
+      count: slideCount,
       defaultPage: readCorexPage(el, "defaultPage"),
       dir: getDir(el),
       orientation: getString<"horizontal" | "vertical">(el, "orientation"),
@@ -50,7 +50,7 @@ const CarouselHook = createZagLiveHook<CarouselHookState, Carousel>({
       slidesPerMove:
         getString(el, "slidesPerMove") === "auto" ? "auto" : getNumber(el, "slidesPerMove"),
       loop: getBoolean(el, "loop"),
-      autoplay: getBoolean(el, "autoplay") ? { delay: getNumber(el, "autoplayDelay") } : false,
+      autoPlay: getBoolean(el, "autoplay") ? { delay: getNumber(el, "autoplayDelay") } : false,
       allowMouseDrag: getBoolean(el, "allowMouseDrag"),
       spacing: getString(el, "spacing"),
       padding: getString(el, "padding"),
@@ -82,7 +82,7 @@ const CarouselHook = createZagLiveHook<CarouselHookState, Carousel>({
       zag.api.scrollNext(readInstant(event.detail));
     });
     dom.add<CustomEvent>("corex:carousel:scroll-prev", (event) => {
-      zag.api.scrollPrev(readInstant(event.detail));
+      zag.api.scrollPrevious(readInstant(event.detail));
     });
     server.add("carousel_play", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
@@ -98,7 +98,7 @@ const CarouselHook = createZagLiveHook<CarouselHookState, Carousel>({
     });
     server.add("carousel_scroll_prev", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
-      zag.api.scrollPrev(readInstant(payload));
+      zag.api.scrollPrevious(readInstant(payload));
     });
 
     return zag;
@@ -109,7 +109,7 @@ const CarouselHook = createZagLiveHook<CarouselHookState, Carousel>({
     if (slideCount == null || slideCount < 1) return;
     zag.updateProps({
       id: hook.el.id,
-      slideCount,
+      count: slideCount,
       dir: getDir(hook.el),
       orientation: getString<"horizontal" | "vertical">(hook.el, "orientation"),
       slidesPerPage: getNumber(hook.el, "slidesPerPage"),
@@ -118,7 +118,7 @@ const CarouselHook = createZagLiveHook<CarouselHookState, Carousel>({
           ? "auto"
           : getNumber(hook.el, "slidesPerMove"),
       loop: getBoolean(hook.el, "loop"),
-      autoplay: getBoolean(hook.el, "autoplay")
+      autoPlay: getBoolean(hook.el, "autoplay")
         ? { delay: getNumber(hook.el, "autoplayDelay") }
         : false,
       allowMouseDrag: getBoolean(hook.el, "allowMouseDrag"),

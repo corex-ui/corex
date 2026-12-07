@@ -12,6 +12,6 @@ defmodule E2eWeb.TabsEventsLiveTest do
         "value" => "duis"
       })
 
-    assert html =~ ~S(data-part="row")
+    assert html =~ ~S(data-data-table-row)
   end
 end

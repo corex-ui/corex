@@ -2,7 +2,7 @@
 @import "./scrollbar.css";
 
 @layer components {
- .collapsible[data-loading] [data-scope="collapsible"][data-part="root"] {
+ .collapsible[data-loading] [data-collapsible-root] {
  @apply ui-loading;
  }
 
@@ -11,17 +11,17 @@
  max-width: var(--container-md);
  }
 
- .collapsible [data-scope="collapsible"][data-part="root"][data-orientation="vertical"] {
+ .collapsible [data-collapsible-root][data-orientation="vertical"] {
  flex-direction: column;
  align-items: stretch;
  }
 
- .collapsible [data-scope="collapsible"][data-part="root"][data-orientation="horizontal"] {
+ .collapsible [data-collapsible-root][data-orientation="horizontal"] {
  flex-flow: row nowrap;
  align-items: flex-start;
  }
 
- .collapsible [data-scope="collapsible"][data-part="trigger"] {
+ .collapsible [data-collapsible-trigger] {
  justify-content: space-between;
  max-width: var(--container-5xs);
  place-self: flex-start;
@@ -31,94 +31,94 @@
  }
 
  .collapsible
- [data-scope="collapsible"][data-part="root"][data-orientation="horizontal"]
- [data-scope="collapsible"][data-part="trigger"] {
+ [data-collapsible-root][data-orientation="horizontal"]
+ [data-collapsible-trigger] {
  flex-shrink: 0;
  max-width: none;
  }
 
- .collapsible [data-scope="collapsible"][data-part="trigger"] svg {
+ .collapsible [data-collapsible-trigger] svg {
  @apply ui-icon;
  }
 
  .collapsible
- [data-scope="collapsible"][data-part="trigger"][data-state="closed"]:has(
- [data-scope="collapsible"][data-part="opened"]
+ [data-collapsible-trigger][data-state="closed"]:has(
+ [data-collapsible-opened]
  )
- [data-scope="collapsible"][data-part="opened"] {
+ [data-collapsible-opened] {
  display: none;
  }
 
  .collapsible
- [data-scope="collapsible"][data-part="trigger"][data-state="open"]:has(
- [data-scope="collapsible"][data-part="opened"]
+ [data-collapsible-trigger][data-state="open"]:has(
+ [data-collapsible-opened]
  )
- [data-scope="collapsible"][data-part="closed"] {
+ [data-collapsible-closed] {
  display: none;
  }
 
- .collapsible [data-scope="collapsible"][data-part="closed"] {
+ .collapsible [data-collapsible-closed] {
  display: inline-flex;
  transition: transform 0.2s ease;
  }
 
  .collapsible
- [data-scope="collapsible"][data-part="root"][data-orientation="vertical"]
- [data-scope="collapsible"][data-part="trigger"][data-state="open"]:not(
- :has([data-scope="collapsible"][data-part="opened"])
+ [data-collapsible-root][data-orientation="vertical"]
+ [data-collapsible-trigger][data-state="open"]:not(
+ :has([data-collapsible-opened])
  )
- [data-scope="collapsible"][data-part="closed"] {
+ [data-collapsible-closed] {
  transform: rotate(90deg);
  }
 
  .collapsible
- [data-scope="collapsible"][data-part="root"][data-orientation="vertical"]
- [data-scope="collapsible"][data-part="trigger"][dir="rtl"][data-state="open"]:not(
- :has([data-scope="collapsible"][data-part="opened"])
+ [data-collapsible-root][data-orientation="vertical"]
+ [data-collapsible-trigger][dir="rtl"][data-state="open"]:not(
+ :has([data-collapsible-opened])
  )
- [data-scope="collapsible"][data-part="closed"] {
+ [data-collapsible-closed] {
  transform: rotate(-90deg);
  }
 
  .collapsible
- [data-scope="collapsible"][data-part="root"][data-orientation="horizontal"]
- [data-scope="collapsible"][data-part="trigger"][data-state="open"]:not(
- :has([data-scope="collapsible"][data-part="opened"])
+ [data-collapsible-root][data-orientation="horizontal"]
+ [data-collapsible-trigger][data-state="open"]:not(
+ :has([data-collapsible-opened])
  )
- [data-scope="collapsible"][data-part="closed"] {
+ [data-collapsible-closed] {
  transform: rotate(90deg);
  }
 
  .collapsible
- [data-scope="collapsible"][data-part="root"][data-orientation="horizontal"]
- [data-scope="collapsible"][data-part="trigger"][dir="rtl"][data-state="open"]:not(
- :has([data-scope="collapsible"][data-part="opened"])
+ [data-collapsible-root][data-orientation="horizontal"]
+ [data-collapsible-trigger][dir="rtl"][data-state="open"]:not(
+ :has([data-collapsible-opened])
  )
- [data-scope="collapsible"][data-part="closed"] {
+ [data-collapsible-closed] {
  transform: rotate(-90deg);
  }
 
  .collapsible
- [data-scope="collapsible"][data-part="content"][data-orientation="vertical"][data-state="open"] {
+ [data-collapsible-content][data-orientation="vertical"][data-state="open"] {
  animation: collapsible-slide-down 200ms ease;
  }
 
  .collapsible
- [data-scope="collapsible"][data-part="content"][data-orientation="vertical"][data-state="closed"] {
+ [data-collapsible-content][data-orientation="vertical"][data-state="closed"] {
  animation: collapsible-slide-up 200ms ease;
  }
 
  .collapsible
- [data-scope="collapsible"][data-part="content"][data-orientation="horizontal"][data-state="open"] {
+ [data-collapsible-content][data-orientation="horizontal"][data-state="open"] {
  animation: collapsible-slide-right 200ms ease;
  }
 
  .collapsible
- [data-scope="collapsible"][data-part="content"][data-orientation="horizontal"][data-state="closed"] {
+ [data-collapsible-content][data-orientation="horizontal"][data-state="closed"] {
  animation: collapsible-slide-left 200ms ease;
  }
 
- .collapsible [data-scope="collapsible"][data-part="content"] {
+ .collapsible [data-collapsible-content] {
  display: flex;
  flex-direction: column;
  width: 100%;
@@ -133,25 +133,25 @@
  overflow-y: var(--ctl-max-height-overflow, hidden);
  }
 
- .collapsible [data-scope="collapsible"][data-part="content"] > * {
+ .collapsible [data-collapsible-content] > * {
  margin: 0;
  min-width: 0;
  }
 
- .collapsible[class*="ui-max-height-"] [data-scope="collapsible"][data-part="content"] {
+ .collapsible[class*="ui-max-height-"] [data-collapsible-content] {
  @apply scrollbar scrollbar--sm;
  }
 
  .collapsible
- [data-scope="collapsible"][data-part="root"][data-orientation="horizontal"]
- [data-scope="collapsible"][data-part="content"] {
+ [data-collapsible-root][data-orientation="horizontal"]
+ [data-collapsible-content] {
  flex: 1 1 auto;
  min-width: 0;
  width: auto;
  }
 
- .collapsible [data-scope="collapsible"][data-part="root"][data-loading],
- [data-scope="collapsible"][data-part="root"][data-loading] {
+ .collapsible [data-collapsible-root][data-loading],
+ [data-collapsible-root][data-loading] {
  @apply ui-loading;
 
  min-height: var(--spacing-size);
@@ -159,10 +159,10 @@
  }
 
  .collapsible
- [data-scope="collapsible"][data-part="root"][data-loading]
- [data-scope="collapsible"][data-part="trigger"],
- [data-scope="collapsible"][data-part="root"][data-loading]
- [data-scope="collapsible"][data-part="trigger"] {
+ [data-collapsible-root][data-loading]
+ [data-collapsible-trigger],
+ [data-collapsible-root][data-loading]
+ [data-collapsible-trigger] {
  border-color: var(--color-border);
  background-color: var(--color-ui-active);
  animation: corex-skeleton 1.4s ease-in-out infinite;

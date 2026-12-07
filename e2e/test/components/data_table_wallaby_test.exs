@@ -22,7 +22,7 @@ defmodule E2eWeb.DataTableWallabyTest do
 
       assert_has(
         session,
-        css("#data-table-anatomy-minimal [data-part='row']", text: "Alice", minimum: 1)
+        css("#data-table-anatomy-minimal [data-data-table-row]", text: "Alice", minimum: 1)
       )
     end
 
@@ -79,7 +79,9 @@ defmodule E2eWeb.DataTableWallabyTest do
         session
         |> ComponentBehaviorSpec.visit_ready(DataTable, :data_table, :patterns)
         |> DataTable.prepare_live_form()
-        |> click(css("#data-table-patterns-row-click [data-part='row']", at: 0, visible: true))
+        |> click(
+          css("#data-table-patterns-row-click [data-data-table-row]", at: 0, visible: true)
+        )
 
       DataTable.see_in_section(session, "data-table-patterns-row-click", "Row clicked: Alice")
     end
@@ -98,7 +100,7 @@ defmodule E2eWeb.DataTableWallabyTest do
       assert_has(
         session,
         css(
-          "#data-table-patterns-stream tr[data-scope='data-table'][data-part='row']",
+          "#data-table-patterns-stream tr[data-data-table-row]",
           minimum: 3,
           visible: :any
         )
@@ -108,7 +110,7 @@ defmodule E2eWeb.DataTableWallabyTest do
       |> click(css("#data-table-patterns-stream [phx-click='pattern_stream_add']", visible: :any))
       |> DataTable.wait_for_has(
         css(
-          "#data-table-patterns-stream tr[data-scope='data-table'][data-part='row']",
+          "#data-table-patterns-stream tr[data-data-table-row]",
           minimum: 4,
           visible: :any
         ),

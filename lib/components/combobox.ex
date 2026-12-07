@@ -215,21 +215,21 @@ defmodule Corex.Combobox do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`:
+  Target parts with `data-{scope}-{part}`:
 
   ```css
-  [data-scope="combobox"][data-part="root"] {}
-  [data-scope="combobox"][data-part="control"] {}
-  [data-scope="combobox"][data-part="input"] {}
-  [data-scope="combobox"][data-part="trigger"] {}
-  [data-scope="combobox"][data-part="clear-trigger"] {}
-  [data-scope="combobox"][data-part="content"] {}
-  [data-scope="combobox"][data-part="empty"] {}
-  [data-scope="combobox"][data-part="item-group"] {}
-  [data-scope="combobox"][data-part="item-group-label"] {}
-  [data-scope="combobox"][data-part="item"] {}
-  [data-scope="combobox"][data-part="item-text"] {}
-  [data-scope="combobox"][data-part="item-indicator"] {}
+  [data-combobox-root] {}
+  [data-combobox-control] {}
+  [data-combobox-input] {}
+  [data-combobox-trigger] {}
+  [data-combobox-clear-trigger] {}
+  [data-combobox-content] {}
+  [data-combobox-empty] {}
+  [data-combobox-item-group] {}
+  [data-combobox-item-group-label] {}
+  [data-combobox-item] {}
+  [data-combobox-item-text] {}
+  [data-combobox-item-indicator] {}
   ```
 
   If you wish to use the default Corex styling, you can use the class `combobox` on the component.
@@ -635,16 +635,14 @@ defmodule Corex.Combobox do
       <div {Connect.mounted_root(%Root{id: @id, invalid: @invalid, read_only: @read_only, orientation: @orientation, dir: @dir})}>
         <div
           :if={@submit_name}
-          data-scope="combobox"
-          data-part="array-inputs"
+          data-combobox-array-inputs
           id={"combobox:#{@id}:array-inputs"}
         >
           <input
             :for={{v, index} <- Enum.with_index(@value)}
             type="hidden"
             id={"combobox:#{@id}:array-input-#{index}"}
-            data-scope="combobox"
-            data-part="array-input"
+            data-combobox-array-input
             name={@submit_name}
             value={v}
             phx-mounted={
@@ -657,8 +655,7 @@ defmodule Corex.Combobox do
             :if={@value == []}
             type="hidden"
             id={"combobox:#{@id}:array-input-empty"}
-            data-scope="combobox"
-            data-part="array-input"
+            data-combobox-array-input
             data-empty
             name={@empty_array_name}
             value=""
@@ -677,8 +674,7 @@ defmodule Corex.Combobox do
         tabindex="-1"
         id={"#{@id}-hidden-value"}
         name={if(@submit_name, do: nil, else: @name)}
-        data-scope="combobox"
-        data-part="hidden-input"
+        data-combobox-hidden-input
         value={@value_for_hidden_input}
         phx-mounted={JS.ignore_attributes(["value"], to: Selectors.css_id("#{@id}-hidden-value"))}
       />
@@ -739,7 +735,7 @@ defmodule Corex.Combobox do
       </div>
       <Corex.Component.Errors.field_errors scope="combobox" errors={@errors} error={@error} />
       <div style="display: none;" data-templates="combobox">
-        <li data-scope="combobox" data-part="empty" data-template="true">
+        <li data-combobox-empty data-template="true">
           {if Enum.empty?(@empty), do: @empty_text, else: render_slot(@empty)}
         </li>
 

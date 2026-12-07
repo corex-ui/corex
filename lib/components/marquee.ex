@@ -95,14 +95,14 @@ defmodule Corex.Marquee do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `marquee.css`, then set `class="marquee"` on `<.marquee>`.
+  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `marquee.css`, then set `class="marquee"` on `<.marquee>`.
 
   ```css
-  [data-scope="marquee"][data-part="root"] {}
-  [data-scope="marquee"][data-part="viewport"] {}
-  [data-scope="marquee"][data-part="content"] {}
-  [data-scope="marquee"][data-part="item"] {}
-  [data-scope="marquee"][data-part="edge"] {}
+  [data-marquee-root] {}
+  [data-marquee-viewport] {}
+  [data-marquee-content] {}
+  [data-marquee-item] {}
+  [data-marquee-edge] {}
   ```
 
   ```css
@@ -271,12 +271,12 @@ defmodule Corex.Marquee do
       {@rest}
       {Connect.props(@connect_props)}
     >
-      <div data-part="ssr-preview" data-orientation={@orientation} aria-hidden="true">
+      <div data-marquee-ssr-preview={@id} data-orientation={@orientation} aria-hidden="true">
         <div :for={item <- @items} {Connect.item(%Item{orientation: @orientation, dir: @dir})}>
           {render_slot(@item, item)}
         </div>
       </div>
-      <template data-part="items-template" style="display:none" aria-hidden="true">
+      <template data-marquee-items-template={@id} style="display:none" aria-hidden="true">
         <div :for={item <- @items} {Connect.item(%Item{orientation: @orientation, dir: @dir})}>
           {render_slot(@item, item)}
         </div>

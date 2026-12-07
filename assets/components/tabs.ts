@@ -1,4 +1,4 @@
-import { connect, machine, type Props, type Api } from "@zag-js/tabs";
+import { connect, machine, type Props, type Api, anatomy } from "@zag-js/tabs";
 import { VanillaMachine } from "@zag-js/vanilla";
 import { Component, type SchemaOf } from "../lib/core";
 
@@ -22,6 +22,8 @@ export function tabsDomIds(rootId: string): TabsDomIds {
 
 type Schema = SchemaOf<typeof machine>;
 
+const parts = anatomy.build();
+
 export class Tabs extends Component<Props, Api, Schema> {
   private withDomIds(props: Partial<Props>): Partial<Props> {
     const id = props.id ?? this.el.id;
@@ -41,19 +43,15 @@ export class Tabs extends Component<Props, Api, Schema> {
   }
 
   render(): void {
-    const rootEl = this.el.querySelector<HTMLElement>('[data-scope="tabs"][data-part="root"]');
+    const rootEl = this.queryPart(parts.root);
     if (!rootEl) return;
     this.spreadProps(rootEl, this.api.getRootProps());
 
-    const listEl = rootEl.querySelector<HTMLElement>(
-      ':scope > [data-scope="tabs"][data-part="list"]'
-    );
+    const listEl = this.queryPart(parts.list, { root: rootEl, direct: true });
     if (!listEl) return;
     this.spreadProps(listEl, this.api.getListProps());
 
-    const triggers = listEl.querySelectorAll<HTMLElement>(
-      ':scope > [data-scope="tabs"][data-part="trigger"]'
-    );
+    const triggers = listEl.querySelectorAll<HTMLElement>(":scope > [data-tabs-trigger]");
 
     triggers.forEach((triggerEl) => {
       const value = triggerEl.dataset.value;
@@ -64,9 +62,7 @@ export class Tabs extends Component<Props, Api, Schema> {
       this.spreadProps(triggerEl, this.api.getTriggerProps({ value, disabled }));
     });
 
-    const contents = rootEl.querySelectorAll<HTMLElement>(
-      ':scope > [data-scope="tabs"][data-part="content"]'
-    );
+    const contents = rootEl.querySelectorAll<HTMLElement>(":scope > [data-tabs-content]");
 
     contents.forEach((contentEl) => {
       const value = contentEl.dataset.value;

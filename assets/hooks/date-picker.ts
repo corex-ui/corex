@@ -1,3 +1,4 @@
+import { corexPart, partSelector } from "../lib/core";
 import {
   DatePicker,
   buildZagDatePickerTranslations,
@@ -163,7 +164,7 @@ function isoListFromValues(values: unknown[] | undefined): string[] {
 
 function hiddenValueInputIsoList(el: HTMLElement): string[] {
   const hiddenInput = el.querySelector<HTMLInputElement>(
-    '[data-scope="date-picker"][data-part="value-input"]'
+    partSelector(corexPart("date-picker", "value-input"))
   );
   if (!hiddenInput?.value) return [];
 
@@ -217,7 +218,7 @@ export function syncDatePickerValueInput(
   notifyForm = false
 ): void {
   const hiddenInput = el.querySelector<HTMLInputElement>(
-    '[data-scope="date-picker"][data-part="value-input"]'
+    partSelector(corexPart("date-picker", "value-input"))
   );
   if (!hiddenInput) return;
 

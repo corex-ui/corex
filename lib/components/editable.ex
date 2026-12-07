@@ -92,16 +92,16 @@ defmodule Corex.Editable do
   Use data attributes to target elements:
 
   ```css
-  [data-scope="editable"][data-part="root"] {}
-  [data-scope="editable"][data-part="area"] {}
-  [data-scope="editable"][data-part="label"] {}
-  [data-scope="editable"][data-part="input"] {}
-  [data-scope="editable"][data-part="preview"] {}
-  [data-scope="editable"][data-part="edit-trigger"] {}
-  [data-scope="editable"][data-part="control"] {}
-  [data-scope="editable"][data-part="submit-trigger"] {}
-  [data-scope="editable"][data-part="cancel-trigger"] {}
-  [data-scope="editable"][data-part="error"] {}
+  [data-editable-root] {}
+  [data-editable-area] {}
+  [data-editable-label] {}
+  [data-editable-input] {}
+  [data-editable-preview] {}
+  [data-editable-edit-trigger] {}
+  [data-editable-control] {}
+  [data-editable-submit-trigger] {}
+  [data-editable-cancel-trigger] {}
+  [data-editable-error] {}
   ```
 
   If you wish to use the default Corex styling, you can use the class `editable` on the component.

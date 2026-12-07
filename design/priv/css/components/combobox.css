@@ -11,33 +11,33 @@
  max-width: var(--container-md);
  }
 
- .combobox[data-loading] [data-scope="combobox"][data-part="root"] {
+ .combobox[data-loading] [data-combobox-root] {
  @apply ui-loading;
  }
 
- .combobox [data-scope="combobox"][data-part="root"] {
+ .combobox [data-combobox-root] {
  gap: var(--spacing-space);
  width: 100%;
  position: relative;
  }
 
- .combobox [data-scope="combobox"][data-part="empty"] {
+ .combobox [data-combobox-empty] {
  list-style: none;
  padding-inline: var(--spacing-space);
  padding-block: var(--spacing-space);
  }
 
- .combobox [data-scope="combobox"][data-part="control"] {
+ .combobox [data-combobox-control] {
  display: flex;
  position: relative;
  }
 
- .combobox [data-scope="combobox"][data-part="control"][data-readonly] {
+ .combobox [data-combobox-control][data-readonly] {
  @apply ui-readonly;
  padding-inline-end: var(--spacing-space);
  }
 
- .combobox [data-scope="combobox"][data-part="input"] {
+ .combobox [data-combobox-input] {
  flex: 1;
  padding-inline: var(--spacing-space);
  border-end-end-radius: 0;
@@ -49,15 +49,15 @@
  }
 
  .combobox
- [data-scope="combobox"][data-part="input"][data-invalid]
- ~ [data-scope="combobox"][data-part="clear-trigger"],
+ [data-combobox-input][data-invalid]
+ ~ [data-combobox-clear-trigger],
  .combobox
- [data-scope="combobox"][data-part="input"][data-invalid]
- ~ [data-scope="combobox"][data-part="trigger"] {
+ [data-combobox-input][data-invalid]
+ ~ [data-combobox-trigger] {
  box-shadow: inset 0 0 0 var(--ring-width) var(--color-alert);
  }
 
- .combobox [data-scope="combobox"][data-part="trigger"] {
+ .combobox [data-combobox-trigger] {
  aspect-ratio: 1 / 1;
  padding: 0;
  justify-content: center;
@@ -71,7 +71,7 @@
  flex-shrink: 0;
  }
 
- .combobox [data-scope="combobox"][data-part="clear-trigger"] {
+ .combobox [data-combobox-clear-trigger] {
  /* Semantic always alert; soft (default) chrome only — ignore host variant. */
  --ctl-fill: var(--color-alert);
  --ctl-fill-hover: var(--color-alert-hover);
@@ -98,12 +98,12 @@
  flex-shrink: 0;
  }
 
- .combobox [data-scope="combobox"][data-part="positioner"] {
+ .combobox [data-combobox-positioner] {
  position: relative;
  z-index: 50;
  }
 
- .combobox [data-scope="combobox"][data-part="content"] {
+ .combobox [data-combobox-content] {
  @apply scrollbar scrollbar--sm;
 
  z-index: 50;
@@ -115,23 +115,23 @@
  box-shadow: var(--shadow-ui);
  }
 
- .combobox[class*="ui-max-height-"] [data-scope="combobox"][data-part="content"] {
+ .combobox[class*="ui-max-height-"] [data-combobox-content] {
  @apply scrollbar scrollbar--sm;
  }
 
- .combobox [data-scope="combobox"][data-part="item-group"] {
+ .combobox [data-combobox-item-group] {
  display: flex;
  flex-direction: column;
  min-height: fit-content;
  }
 
- .combobox [data-scope="combobox"][data-part="list"] {
+ .combobox [data-combobox-list] {
  min-height: fit-content;
  display: flex;
  flex-direction: column;
  }
 
- .combobox [data-scope="combobox"][data-part="item-group-label"] {
+ .combobox [data-combobox-item-group-label] {
  display: flex;
  align-items: center;
  font-size: var(--text-sm);
@@ -146,7 +146,7 @@
  border-bottom: 1px solid var(--color-border);
  }
 
- .combobox [data-scope="combobox"][data-part="content"] [data-part="item-text"] {
+ .combobox [data-combobox-content] [data-combobox-item-text] {
  flex: 1 1 0%;
  min-width: 0;
  max-width: 100%;
@@ -161,11 +161,11 @@
  text-align: start;
  }
 
- .combobox [data-scope="combobox"][data-part="item-indicator"] {
+ .combobox [data-combobox-item-indicator] {
  @apply ui-icon;
  }
 
- .combobox [data-scope="combobox"][data-part="content"] [data-part="item-indicator"] {
+ .combobox [data-combobox-content] [data-combobox-item-indicator] {
  display: flex;
  align-items: center;
  justify-content: center;
@@ -178,13 +178,13 @@
  }
 
  .combobox
- [data-scope="combobox"][data-part="content"]
- [data-scope="combobox"][data-part="item-indicator"][hidden] {
+ [data-combobox-content]
+ [data-combobox-item-indicator][hidden] {
  display: flex !important;
  visibility: hidden;
  }
 
- .combobox [data-scope="combobox"][data-part="error"].absolute {
+ .combobox [data-combobox-error].absolute {
  padding-block: 0;
  display: block;
  }

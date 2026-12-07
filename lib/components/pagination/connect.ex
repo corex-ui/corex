@@ -67,8 +67,7 @@ defmodule Corex.Pagination.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "pagination",
-      "data-part" => "root",
+      "data-pagination-root" => assigns.id,
       "id" => "pagination:#{assigns.id}"
     }
     |> put_dir_attr_from_assigns(assigns)
@@ -82,8 +81,7 @@ defmodule Corex.Pagination.Connect do
   @spec prev_trigger(PrevTrigger.t()) :: map()
   def prev_trigger(assigns) do
     %{
-      "data-scope" => "pagination",
-      "data-part" => "prev-trigger",
+      "data-pagination-previous-trigger" => assigns.id,
       "data-pagination-part" => "prev",
       "type" => if(assigns.tag == "link", do: nil, else: "button"),
       "id" => "pagination:#{assigns.id}:prev"
@@ -105,8 +103,7 @@ defmodule Corex.Pagination.Connect do
   @spec next_trigger(NextTrigger.t()) :: map()
   def next_trigger(assigns) do
     %{
-      "data-scope" => "pagination",
-      "data-part" => "next-trigger",
+      "data-pagination-next-trigger" => assigns.id,
       "data-pagination-part" => "next",
       "type" => if(assigns.tag == "link", do: nil, else: "button"),
       "id" => "pagination:#{assigns.id}:next"
@@ -128,9 +125,7 @@ defmodule Corex.Pagination.Connect do
   @spec ssr_page_item(SsrPageItem.t()) :: map()
   def ssr_page_item(%SsrPageItem{} = a) do
     %{
-      "data-scope" => "pagination",
-      "data-part" => "item",
-      "data-pagination-part" => "page",
+      "data-pagination-item" => a.id,
       "data-index" => to_string(a.page),
       "id" => "pagination:#{a.id}:item:#{a.page}",
       "type" => if(a.tag == "link", do: nil, else: "button")
@@ -152,9 +147,7 @@ defmodule Corex.Pagination.Connect do
   @spec ssr_ellipsis(SsrEllipsis.t()) :: map()
   def ssr_ellipsis(%SsrEllipsis{} = a) do
     %{
-      "data-scope" => "pagination",
-      "data-part" => "ellipsis",
-      "data-pagination-part" => "page",
+      "data-pagination-ellipsis" => a.id,
       "id" => "pagination:#{a.id}:ellipsis:#{a.index}"
     }
     |> put_dir_attr_from_assigns(a)

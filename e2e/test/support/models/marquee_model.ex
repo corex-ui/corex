@@ -113,14 +113,14 @@ defmodule E2eWeb.MarqueeModel do
   def marquee_events_server_log_has_row?(session) do
     has?(
       session,
-      css("#marquee-events-log-server tr[data-part='row']", visible: :any)
+      css("#marquee-events-log-server tr[data-data-table-row]", visible: :any)
     )
   end
 
   def marquee_events_client_log_has_row?(session) do
     has?(
       session,
-      css("#marquee-events-log-client tr[data-part='row']", visible: :any)
+      css("#marquee-events-log-client tr[data-data-table-row]", visible: :any)
     )
   end
 end

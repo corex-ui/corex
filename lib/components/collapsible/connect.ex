@@ -28,8 +28,7 @@ defmodule Corex.Collapsible.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "collapsible",
-      "data-part" => "root",
+      "data-collapsible-root" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "collapsible:#{assigns.id}",
@@ -46,8 +45,7 @@ defmodule Corex.Collapsible.Connect do
   @spec trigger(Trigger.t()) :: map()
   def trigger(assigns) do
     %{
-      "data-scope" => "collapsible",
-      "data-part" => "trigger",
+      "data-collapsible-trigger" => assigns.id,
       "type" => "button",
       "tabindex" => if(assigns.disabled, do: -1, else: 0),
       "aria-expanded" => if(assigns.open, do: "true", else: "false"),
@@ -72,8 +70,7 @@ defmodule Corex.Collapsible.Connect do
   @spec content(Content.t()) :: map()
   def content(assigns) do
     %{
-      "data-scope" => "collapsible",
-      "data-part" => "content",
+      "data-collapsible-content" => assigns.id,
       "data-collapsible" => "",
       "id" => "collapsible:#{assigns.id}:content",
       "tabindex" => "0",
@@ -100,8 +97,7 @@ defmodule Corex.Collapsible.Connect do
   @spec closed_part(Closed.t()) :: map()
   def closed_part(assigns) do
     %{
-      "data-scope" => "collapsible",
-      "data-part" => "closed",
+      "data-collapsible-closed" => assigns.id,
       "aria-hidden" => true,
       "id" => "collapsible:#{assigns.id}:closed",
       "dir" => assigns.dir,
@@ -119,8 +115,7 @@ defmodule Corex.Collapsible.Connect do
   @spec opened_part(Opened.t()) :: map()
   def opened_part(assigns) do
     %{
-      "data-scope" => "collapsible",
-      "data-part" => "opened",
+      "data-collapsible-opened" => assigns.id,
       "aria-hidden" => true,
       "id" => "collapsible:#{assigns.id}:opened",
       "dir" => assigns.dir,

@@ -1,4 +1,5 @@
 import {
+  anatomy,
   applyItems,
   buildCollection,
   collection,
@@ -10,14 +11,14 @@ import {
   redirectCollectionItem,
   refreshItemsIfChanged,
   zagListCollectionConfig
-} from "./chunks/chunk-CDLVLVGW.mjs";
-import "./chunks/chunk-R3ADGBXU.mjs";
-import "./chunks/chunk-5CUB6Y47.mjs";
-import "./chunks/chunk-CPYFNSV2.mjs";
+} from "./chunks/chunk-WOQDD4AZ.mjs";
+import "./chunks/chunk-JJJQJQQR.mjs";
+import "./chunks/chunk-2CIZCHZB.mjs";
+import "./chunks/chunk-KM66DJG6.mjs";
 import {
   readStringListControlledZagProps,
   readStringListControlledZagUpdate
-} from "./chunks/chunk-I5HWU3ET.mjs";
+} from "./chunks/chunk-ZGXHBDA3.mjs";
 import {
   createValueEmitter,
   idMatches,
@@ -33,9 +34,10 @@ import {
   getBoolean,
   getDir,
   getString
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+} from "./chunks/chunk-ZEER4TUN.mjs";
 
 // components/listbox.ts
+var parts = anatomy.build();
 var Listbox = class extends Component {
   _options = [];
   hasGroups = false;
@@ -66,54 +68,46 @@ var Listbox = class extends Component {
     return this.zagConnect(connect);
   }
   applyItemProps() {
-    const contentEl = this.el.querySelector(
-      '[data-scope="listbox"][data-part="content"]'
-    );
+    const contentEl = this.queryPart(parts.content);
     if (!contentEl) return;
-    const isOwnedByContent = (el) => el.closest('[data-scope="listbox"][data-part="content"]') === contentEl;
-    contentEl.querySelectorAll('[data-scope="listbox"][data-part="item-group"]').forEach((groupEl) => {
+    const isOwnedByContent = (el) => el.closest("[data-listbox-content]") === contentEl;
+    contentEl.querySelectorAll("[data-listbox-item-group]").forEach((groupEl) => {
       if (!isOwnedByContent(groupEl)) return;
       const groupId = groupEl.dataset.id ?? "";
       this.spreadProps(groupEl, this.api.getItemGroupProps({ id: groupId }));
-      const labelEl = groupEl.querySelector(
-        '[data-scope="listbox"][data-part="item-group-label"]'
-      );
+      const labelEl = this.queryPart(parts.itemGroupLabel, { root: groupEl });
       if (labelEl) {
         this.spreadProps(labelEl, this.api.getItemGroupLabelProps({ htmlFor: groupId }));
       }
     });
-    contentEl.querySelectorAll('[data-scope="listbox"][data-part="item"]').forEach((itemEl) => {
+    contentEl.querySelectorAll("[data-listbox-item]").forEach((itemEl) => {
       if (!isOwnedByContent(itemEl)) return;
       const value = itemEl.dataset.value ?? "";
       const item = this.options.find((i) => String(itemValue(i)) === String(value));
       if (!item) return;
       this.spreadProps(itemEl, this.api.getItemProps({ item }));
-      const textEl = itemEl.querySelector(
-        '[data-scope="listbox"][data-part="item-text"]'
-      );
+      const textEl = this.queryPart(parts.itemText, { root: itemEl });
       if (textEl) {
         this.spreadProps(textEl, this.api.getItemTextProps({ item }));
       }
-      const indicatorEl = itemEl.querySelector(
-        '[data-scope="listbox"][data-part="item-indicator"]'
-      );
+      const indicatorEl = this.queryPart(parts.itemIndicator, { root: itemEl });
       if (indicatorEl) {
         this.spreadProps(indicatorEl, this.api.getItemIndicatorProps({ item }));
       }
     });
   }
   render() {
-    const rootEl = this.el.querySelector('[data-scope="listbox"][data-part="root"]') ?? this.el;
+    const rootEl = this.queryPart(parts.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
-    const labelEl = this.el.querySelector('[data-scope="listbox"][data-part="label"]');
+    const labelEl = this.queryPart(parts.label);
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
-    const inputEl = this.el.querySelector('[data-scope="listbox"][data-part="input"]');
+    const inputEl = this.queryPart(parts.input);
     if (inputEl) this.spreadProps(inputEl, this.api.getInputProps());
-    const contentEl = this.el.querySelector(
-      '[data-scope="listbox"][data-part="content"]'
-    );
+    const contentEl = this.queryPart(parts.content);
     if (contentEl) {
       this.spreadProps(contentEl, this.api.getContentProps());
+      const listEl = this.queryPart(parts.list, { root: contentEl });
+      if (listEl) this.spreadProps(listEl, this.api.getListProps());
       this.applyItemProps();
     }
   }

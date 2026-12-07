@@ -20,22 +20,22 @@ function applyOpenHeight(el) {
 }
 function findAccordionContent(rootEl, value) {
   return rootEl.querySelector(
-    `[data-scope="accordion"][data-part="item"][data-value="${CSS.escape(value)}"] [data-part="item-content"]`
+    `[data-accordion-item][data-value="${CSS.escape(value)}"] [data-accordion-item-content]`
   );
 }
 function findTreeBranch(rootEl, value) {
   return rootEl.querySelector(
-    `[data-scope="tree-view"][data-part="branch-content"][data-value="${CSS.escape(value)}"]`
+    `[data-tree-view-node-group-content][data-value="${CSS.escape(value)}"]`
   );
 }
 function findDialogBackdrop(rootEl) {
-  return rootEl.querySelector('[data-scope="dialog"][data-part="backdrop"]');
+  return rootEl.querySelector("[data-dialog-backdrop]");
 }
 function findDialogContent(rootEl) {
-  return rootEl.querySelector('[data-scope="dialog"][data-part="content"]');
+  return rootEl.querySelector("[data-dialog-content]");
 }
 function applyClosedScale(el, opts = {}) {
-  const isBackdrop = el.dataset.part === "backdrop";
+  const isBackdrop = el.hasAttribute("data-dialog-backdrop");
   const opacityStart = opts.opacityStart ?? DEFAULT_OPACITY_START;
   const scaleStart = opts.scaleStart ?? DEFAULT_SCALE_START;
   el.style.opacity = String(opacityStart);
@@ -94,7 +94,7 @@ function animateHeightClose(el, opts) {
   ).then(() => void 0);
 }
 function animateScaleOpen(el, opts) {
-  const isBackdrop = el.dataset.part === "backdrop";
+  const isBackdrop = el.hasAttribute("data-dialog-backdrop");
   if (reducedMotion()) {
     applyOpenScale(el);
     return Promise.resolve();
@@ -118,7 +118,7 @@ function animateScaleOpen(el, opts) {
   ).then(() => void 0);
 }
 function animateScaleClose(el, opts) {
-  const isBackdrop = el.dataset.part === "backdrop";
+  const isBackdrop = el.hasAttribute("data-dialog-backdrop");
   if (reducedMotion()) {
     applyClosedScale(el, { scaleStart: opts.scaleStart, opacityStart: opts.opacityStart });
     return Promise.resolve();

@@ -268,14 +268,14 @@ defmodule Corex.Checkbox do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`, or import `checkbox.css` and stack modifiers on the host.
+  Target parts with `data-{scope}-{part}`, or import `checkbox.css` and stack modifiers on the host.
 
   ```css
-  [data-scope="checkbox"][data-part="root"] {}
-  [data-scope="checkbox"][data-part="control"] {}
-  [data-scope="checkbox"][data-part="label"] {}
-  [data-scope="checkbox"][data-part="hidden-input"] {}
-  [data-scope="checkbox"][data-part="error"] {}
+  [data-checkbox-root] {}
+  [data-checkbox-control] {}
+  [data-checkbox-label] {}
+  [data-checkbox-hidden-input] {}
+  [data-checkbox-error] {}
   ```
 
   ```css
@@ -704,8 +704,7 @@ defmodule Corex.Checkbox do
         :if={@error != []}
         :for={msg <- @errors}
         class={Map.get(Enum.at(@error, 0), :class, nil)}
-        data-scope="checkbox"
-        data-part="error"
+        data-checkbox-error
       >
         {render_slot(@error, msg)}
       </div>
@@ -825,20 +824,18 @@ defmodule Corex.Checkbox do
     ~H"""
     <div data-dir={@dir} data-orientation={@orientation} {@rest}>
       <div
-        data-scope="checkbox"
-        data-part="root"
+        data-checkbox-root
         data-loading
         dir={@dir}
         data-orientation={@orientation}
       >
-        <div data-scope="checkbox" data-part="control" aria-hidden="true">
-          <span data-scope="checkbox" data-part="indicator">
+        <div data-checkbox-control aria-hidden="true">
+          <span data-checkbox-indicator>
           </span>
         </div>
         <div
           :if={@skeleton_label}
-          data-scope="checkbox"
-          data-part="label"
+          data-checkbox-label
           aria-hidden="true"
         >
         </div>

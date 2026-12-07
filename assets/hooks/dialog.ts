@@ -1,6 +1,8 @@
+import { partSelector } from "../lib/core";
 import type { HookInterface } from "phoenix_live_view/assets/js/types/view_hook";
 import { Dialog, dialogInitialAriaLabel } from "../components/dialog";
 import type { OpenChangeDetails } from "@zag-js/dialog";
+import { anatomy } from "@zag-js/dialog";
 
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
 import { readBooleanControlledZagProps, readControlledOrDefaultBoolean } from "../lib/read-props";
@@ -15,14 +17,15 @@ import { resolveFocusElement } from "../lib/focus";
 import { type DialogOpenChangedDetail } from "../lib/event-details";
 import { createZagLiveHook } from "../lib/zag-live-hook";
 
+const parts = anatomy.build();
+
 type DialogHookState = {
   dialog?: Dialog;
   lastOpen?: boolean;
   previousOpen?: boolean;
 };
 
-const DIALOG_SCALE_SELECTOR =
-  '[data-scope="dialog"][data-part="backdrop"], [data-scope="dialog"][data-part="content"]';
+const DIALOG_SCALE_SELECTOR = "[data-dialog-backdrop], [data-dialog-content]";
 
 export function readDialogLayoutProps(el: HTMLElement) {
   const role = getString(el, "role", ["dialog", "alertdialog"] as const) ?? "dialog";
@@ -46,8 +49,8 @@ export function readDialogLayoutProps(el: HTMLElement) {
 function runDialogScaleTransitions(el: HTMLElement, isOpen: boolean): void {
   const opts = readScaleAnimationOptions(el);
   const blockRoot = opts.blockInteraction ? el : undefined;
-  const backdrop = el.querySelector<HTMLElement>('[data-scope="dialog"][data-part="backdrop"]');
-  const content = el.querySelector<HTMLElement>('[data-scope="dialog"][data-part="content"]');
+  const backdrop = el.querySelector<HTMLElement>(partSelector(parts.backdrop));
+  const content = el.querySelector<HTMLElement>(partSelector(parts.content));
   if (backdrop) runScaleAnimation(backdrop, isOpen, opts, blockRoot);
   if (content) runScaleAnimation(content, isOpen, opts, blockRoot);
 }

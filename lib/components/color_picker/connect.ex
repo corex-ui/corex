@@ -44,8 +44,7 @@ defmodule Corex.ColorPicker.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "color-picker",
-      "data-part" => "root",
+      "data-color-picker-root" => machine_id(assigns),
       "id" => "color-picker:#{assigns.id}",
       "dir" => assigns.dir,
       "data-disabled" => presence_attr(assigns.disabled),
@@ -67,8 +66,7 @@ defmodule Corex.ColorPicker.Connect do
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
-      "data-scope" => "color-picker",
-      "data-part" => "label",
+      "data-color-picker-label" => machine_id(assigns),
       "id" => "color-picker:#{assigns.id}:label",
       "for" => "color-picker:#{assigns.id}:hidden-input",
       "dir" => assigns.dir,
@@ -88,8 +86,7 @@ defmodule Corex.ColorPicker.Connect do
   @spec hidden_input(HiddenInput.t()) :: map()
   def hidden_input(assigns) do
     base = %{
-      "data-scope" => "color-picker",
-      "data-part" => "hidden-input",
+      "data-color-picker-hidden-input" => machine_id(assigns),
       "id" => "color-picker:#{assigns.id}:hidden-input",
       "type" => "text",
       "tabindex" => -1,
@@ -112,8 +109,7 @@ defmodule Corex.ColorPicker.Connect do
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
-      "data-scope" => "color-picker",
-      "data-part" => "control",
+      "data-color-picker-control" => machine_id(assigns),
       "id" => "color-picker:#{assigns.id}:control",
       "data-disabled" => presence_attr(assigns.disabled),
       "data-readonly" => presence_attr(assigns.read_only),
@@ -131,8 +127,7 @@ defmodule Corex.ColorPicker.Connect do
   @spec trigger(Trigger.t()) :: map()
   def trigger(assigns) do
     %{
-      "data-scope" => "color-picker",
-      "data-part" => "trigger",
+      "data-color-picker-trigger" => machine_id(assigns),
       "id" => "color-picker:#{assigns.id}:trigger",
       "type" => "button",
       "dir" => assigns.dir,
@@ -160,8 +155,7 @@ defmodule Corex.ColorPicker.Connect do
     size = assigns.size
 
     %{
-      "data-scope" => "color-picker",
-      "data-part" => "transparency-grid",
+      "data-color-picker-transparency-grid" => machine_id(assigns),
       "data-size" => size,
       "id" => "color-picker:#{assigns.id}:transparency:#{assigns.variant}",
       "style" =>
@@ -185,8 +179,7 @@ defmodule Corex.ColorPicker.Connect do
     variant = Map.get(assigns, :variant) || "main"
 
     %{
-      "data-scope" => "color-picker",
-      "data-part" => "swatch",
+      "data-color-picker-swatch" => machine_id(assigns),
       "id" => swatch_dom_id(assigns.id, variant),
       "style" => swatch_style(assigns.color)
     }
@@ -216,8 +209,7 @@ defmodule Corex.ColorPicker.Connect do
   @spec swatch_trigger(SwatchTrigger.t()) :: map()
   def swatch_trigger(assigns) do
     base = %{
-      "data-scope" => "color-picker",
-      "data-part" => "swatch-trigger",
+      "data-color-picker-swatch-trigger" => machine_id(assigns),
       "type" => "button",
       "id" => "color-picker:#{assigns.id}:swatch-trigger:#{assigns.index}",
       "data-value" => assigns.value,
@@ -241,8 +233,7 @@ defmodule Corex.ColorPicker.Connect do
   @spec preset_swatch(PresetSwatch.t()) :: map()
   def preset_swatch(assigns) do
     base = %{
-      "data-scope" => "color-picker",
-      "data-part" => "swatch",
+      "data-color-picker-swatch" => machine_id(assigns),
       "id" => "color-picker:#{assigns.id}:preset-swatch:#{assigns.index}",
       "data-value" => assigns.value,
       "data-state" => if(assigns.checked, do: "checked", else: "unchecked")
@@ -269,8 +260,7 @@ defmodule Corex.ColorPicker.Connect do
   @spec positioner(Positioner.t()) :: map()
   def positioner(assigns) do
     %{
-      "data-scope" => "color-picker",
-      "data-part" => "positioner",
+      "data-color-picker-positioner" => machine_id(assigns),
       "id" => "color-picker:#{assigns.id}:positioner",
       "dir" => assigns.dir,
       "style" => @positioner_style
@@ -286,8 +276,7 @@ defmodule Corex.ColorPicker.Connect do
   @spec content(Content.t()) :: map()
   def content(assigns) do
     base = %{
-      "data-scope" => "color-picker",
-      "data-part" => "content",
+      "data-color-picker-content" => machine_id(assigns),
       "id" => "color-picker:#{assigns.id}:content",
       "role" => "dialog",
       "tabindex" => -1,
@@ -313,8 +302,7 @@ defmodule Corex.ColorPicker.Connect do
   @spec area(Area.t()) :: map()
   def area(assigns) do
     %{
-      "data-scope" => "color-picker",
-      "data-part" => "area",
+      "data-color-picker-area" => machine_id(assigns),
       "id" => "#{picker(assigns.picker_id)}:area",
       "dir" => assigns.dir
     }
@@ -329,8 +317,7 @@ defmodule Corex.ColorPicker.Connect do
   @spec area_background(AreaBackground.t()) :: map()
   def area_background(assigns) do
     %{
-      "data-scope" => "color-picker",
-      "data-part" => "area-background",
+      "data-color-picker-area-background" => machine_id(assigns),
       "id" => "#{picker(assigns.picker_id)}:area-background"
     }
   end
@@ -344,8 +331,7 @@ defmodule Corex.ColorPicker.Connect do
   @spec area_thumb(AreaThumb.t()) :: map()
   def area_thumb(assigns) do
     %{
-      "data-scope" => "color-picker",
-      "data-part" => "area-thumb",
+      "data-color-picker-area-thumb" => machine_id(assigns),
       "id" => "#{picker(assigns.picker_id)}:area-thumb"
     }
   end
@@ -359,8 +345,7 @@ defmodule Corex.ColorPicker.Connect do
   @spec swatch_group(SwatchGroup.t()) :: map()
   def swatch_group(assigns) do
     %{
-      "data-scope" => "color-picker",
-      "data-part" => "swatch-group",
+      "data-color-picker-swatch-group" => machine_id(assigns),
       "id" => "#{picker(assigns.picker_id)}:swatch-group"
     }
   end
@@ -379,8 +364,7 @@ defmodule Corex.ColorPicker.Connect do
 
   def channel_input(assigns, extra) do
     base = %{
-      "data-scope" => "color-picker",
-      "data-part" => "channel-input",
+      "data-color-picker-channel-input" => assigns.picker_id,
       "data-channel" => assigns.channel,
       "id" => channel_input_dom_id(assigns.picker_id, assigns.qualifier),
       "style" => @channel_input_style
@@ -400,8 +384,7 @@ defmodule Corex.ColorPicker.Connect do
   @spec channel_slider(ChannelSlider.t()) :: map()
   def channel_slider(assigns) do
     %{
-      "data-scope" => "color-picker",
-      "data-part" => "channel-slider",
+      "data-color-picker-channel-slider" => assigns.picker_id,
       "data-channel" => assigns.channel,
       "id" => channel_slider_dom_id(assigns.picker_id, assigns.channel)
     }
@@ -418,8 +401,7 @@ defmodule Corex.ColorPicker.Connect do
   @spec channel_slider_track(ChannelSliderTrack.t()) :: map()
   def channel_slider_track(assigns) do
     %{
-      "data-scope" => "color-picker",
-      "data-part" => "channel-slider-track",
+      "data-color-picker-channel-slider-track" => assigns.picker_id,
       "data-channel" => assigns.channel,
       "id" => channel_slider_track_dom_id(assigns.picker_id, assigns.channel)
     }
@@ -436,8 +418,7 @@ defmodule Corex.ColorPicker.Connect do
   @spec channel_slider_thumb(ChannelSliderThumb.t()) :: map()
   def channel_slider_thumb(assigns) do
     %{
-      "data-scope" => "color-picker",
-      "data-part" => "channel-slider-thumb",
+      "data-color-picker-channel-slider-thumb" => assigns.picker_id,
       "data-channel" => assigns.channel,
       "id" => channel_slider_thumb_dom_id(assigns.picker_id, assigns.channel)
     }
@@ -498,4 +479,8 @@ defmodule Corex.ColorPicker.Connect do
     Map.merge(base, event_attrs)
     |> FormField.put_form_field_attrs(assigns)
   end
+
+  defp machine_id(%{id: id}) when is_binary(id), do: id
+  defp machine_id(%{picker_id: id}) when is_binary(id), do: id
+  defp machine_id(_assigns), do: ""
 end

@@ -39,8 +39,7 @@ describe("resolveIsoListForFormSync", () => {
 
   it("falls back to hidden input then data-value when api is empty", () => {
     const node = el({ formField: true, value: "1990-01-15" });
-    node.innerHTML =
-      '<input data-scope="date-picker" data-part="value-input" value="1990-01-15" />';
+    node.innerHTML = '<input data-date-picker-value-input value="1990-01-15" />';
 
     expect(resolveIsoListForFormSync(node, [])).toEqual(["1990-01-15"]);
   });
@@ -58,14 +57,14 @@ describe("applyServerIsoToZagIfNeeded", () => {
     const host = document.createElement("div");
     host.id = "dp-form-field";
     host.innerHTML = `
-      <div data-scope="date-picker" data-part="root"></div>
-      <div data-scope="date-picker" data-part="control">
-        <input data-scope="date-picker" data-part="input" />
-        <input data-scope="date-picker" data-part="value-input" value="1990-01-15" />
+      <div data-date-picker-root></div>
+      <div data-date-picker-control>
+        <input data-date-picker-input />
+        <input data-date-picker-value-input value="1990-01-15" />
       </div>
-      <div data-scope="date-picker" data-part="positioner" hidden>
-        <div data-scope="date-picker" data-part="content" hidden>
-          <div data-part="day-view"><table><thead></thead><tbody></tbody></table></div>
+      <div data-date-picker-positioner hidden>
+        <div data-date-picker-content hidden>
+          <div data-date-picker-day-view><table><thead></thead><tbody></tbody></table></div>
         </div>
       </div>
     `;

@@ -35,7 +35,7 @@ defmodule E2eWeb.DataTableModel do
   def assert_row_count(session, table_id, count) when is_integer(count) do
     assert_has(
       session,
-      css("##{table_id} [data-scope='data-table'][data-part='row']", count: count, visible: :any)
+      css("##{table_id} [data-data-table-row]", count: count, visible: :any)
     )
 
     session
@@ -70,9 +70,7 @@ defmodule E2eWeb.DataTableModel do
   def click_select_all(session) do
     click(
       session,
-      css(
-        "#data-table-patterns-select th[data-part='selection-header'] [data-scope='checkbox'][data-part='control']"
-      )
+      css("#data-table-patterns-select th[data-part='selection-header'] [data-checkbox-control]")
     )
   end
 
@@ -96,7 +94,7 @@ defmodule E2eWeb.DataTableModel do
       if (!table) return JSON.stringify({ ok: false, error: "missing-table" });
 
       var backdrop = table.querySelector(
-        '[data-scope="dialog"][data-part="backdrop"][data-state="open"]'
+        '[data-dialog-backdrop][data-state="open"]'
       );
 
       function zIndex(el) {
@@ -140,16 +138,16 @@ defmodule E2eWeb.DataTableModel do
       }
 
       var openCell = table.querySelector(
-        '[data-scope="data-table"][data-part="action-cell"]:has([data-scope="dialog"][data-part="backdrop"][data-state="open"])'
+        '[data-data-table-action-cell]:has([data-dialog-backdrop][data-state="open"])'
       );
 
       var otherCell = table.querySelector(
-        '[data-scope="data-table"][data-part="action-cell"]:not(:has([data-scope="dialog"][data-part="backdrop"][data-state="open"]))'
+        '[data-data-table-action-cell]:not(:has([data-dialog-backdrop][data-state="open"]))'
       );
 
-      var thead = table.querySelector('[data-scope="data-table"][data-part="thead"]');
+      var thead = table.querySelector('[data-data-table-thead]');
       var actionHeader = table.querySelector(
-        '[data-scope="data-table"][data-part="thead"] th[data-part="action-header"]'
+        '[data-data-table-thead] th[data-part="action-header"]'
       );
 
       var headerTargets = [thead, actionHeader].filter(Boolean);

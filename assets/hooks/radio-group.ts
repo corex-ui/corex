@@ -1,3 +1,4 @@
+import { corexPart, partSelector } from "../lib/core";
 import { RadioGroup } from "../components/radio-group";
 import type { Props, ValueChangeDetails } from "@zag-js/radio-group";
 import { getString, getBoolean, getDir, canPushEvent, syncInputFormAssociation } from "../lib/util";
@@ -27,7 +28,7 @@ function syncRadioGroupValueInputForPhoenix(
   options: { markUsed?: boolean } = {}
 ) {
   const valueInput = el.querySelector<HTMLInputElement>(
-    '[data-scope="radio-group"][data-part="value-input"]'
+    partSelector(corexPart("radio-group", "value-input"))
   );
   if (!valueInput) return;
   notifyPhoenixFormChange(valueInput, value ?? "", options);
@@ -68,7 +69,7 @@ const RadioGroupHook = createZagLiveHook<RadioGroupHookState, RadioGroup>({
       onValueChange: (details: ValueChangeDetails) => {
         const selected = details.value;
         el.querySelectorAll<HTMLInputElement>(
-          '[data-scope="radio-group"][data-part="item-hidden-input"]'
+          partSelector(corexPart("radio-group", "item-hidden-input"))
         ).forEach((input) => {
           const on = input.value === selected;
           if (input.checked !== on) input.checked = on;
@@ -82,11 +83,11 @@ const RadioGroupHook = createZagLiveHook<RadioGroupHookState, RadioGroup>({
         }
 
         const valueInput = el.querySelector<HTMLInputElement>(
-          '[data-scope="radio-group"][data-part="value-input"]'
+          partSelector(corexPart("radio-group", "value-input"))
         );
         if (!valueInput) {
           const checked = el.querySelector<HTMLInputElement>(
-            '[data-scope="radio-group"][data-part="item-hidden-input"]:checked'
+            "[data-radio-group-item-hidden-input]:checked"
           );
           if (checked) {
             reapplyLiveViewValueInputUsage(checked);
@@ -110,7 +111,7 @@ const RadioGroupHook = createZagLiveHook<RadioGroupHookState, RadioGroup>({
     });
 
     const valueInput = el.querySelector<HTMLInputElement>(
-      '[data-scope="radio-group"][data-part="value-input"]'
+      partSelector(corexPart("radio-group", "value-input"))
     );
     if (valueInput) syncInputFormAssociation(valueInput, el);
 

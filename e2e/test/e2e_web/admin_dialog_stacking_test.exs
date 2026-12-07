@@ -26,7 +26,7 @@ defmodule E2eWeb.AdminDialogStackingTest do
       """
       var table = document.getElementById("admins");
       var trigger = document.querySelector(
-        "##{host} [data-scope='dialog'][data-part='trigger']"
+        "##{host} [data-dialog-trigger]"
       );
       if (trigger) trigger.scrollIntoView({ block: "center", inline: "center" });
       if (table) table.scrollTop = 0;

@@ -8,8 +8,8 @@
   min-height: 0;
 }
 
-#tetrex-board .checkbox [data-scope="checkbox"][data-part="root"],
-#tetrex-next .checkbox [data-scope="checkbox"][data-part="root"] {
+#tetrex-board .checkbox [data-checkbox-root],
+#tetrex-next .checkbox [data-checkbox-root] {
   gap: 0;
   padding: 0;
   padding-inline-end: 0;
@@ -19,9 +19,9 @@
   min-height: 0;
 }
 
-#tetrex-board .checkbox [data-scope="checkbox"][data-part="control"],
-#tetrex-next .checkbox [data-scope="checkbox"][data-part="control"],
-#tetrex-next [data-preview] [data-scope="checkbox"][data-part="control"] {
+#tetrex-board .checkbox [data-checkbox-control],
+#tetrex-next .checkbox [data-checkbox-control],
+#tetrex-next [data-preview] [data-checkbox-control] {
   padding: 0;
   margin: 0;
   width: 100%;
@@ -33,61 +33,61 @@
   box-shadow: none;
 }
 
-#tetrex-board .checkbox [data-scope="checkbox"][data-part="control"]:focus-visible,
-#tetrex-board .checkbox [data-scope="checkbox"][data-part="control"][data-focus],
-#tetrex-next .checkbox [data-scope="checkbox"][data-part="control"]:focus-visible,
-#tetrex-next .checkbox [data-scope="checkbox"][data-part="control"][data-focus] {
+#tetrex-board .checkbox [data-checkbox-control]:focus-visible,
+#tetrex-board .checkbox [data-checkbox-control][data-focus],
+#tetrex-next .checkbox [data-checkbox-control]:focus-visible,
+#tetrex-next .checkbox [data-checkbox-control][data-focus] {
   box-shadow: none;
 }
 
-#tetrex-board .checkbox [data-scope="checkbox"][data-part="indicator"],
-#tetrex-board .checkbox [data-scope="checkbox"][data-part="indeterminate"] {
+#tetrex-board .checkbox [data-checkbox-indicator],
+#tetrex-board .checkbox [data-checkbox-indeterminate] {
   display: none !important;
 }
 
-#tetrex-board .checkbox [data-scope="checkbox"][data-part="root"][data-readonly]::after {
+#tetrex-board .checkbox [data-checkbox-root][data-readonly]::after {
   display: none;
 }
 
-#tetrex-board .checkbox.ui-accent [data-scope="checkbox"][data-part="control"][data-state="checked"],
-#tetrex-board .checkbox.ui-accent [data-scope="checkbox"][data-part="control"][data-state="indeterminate"],
-#tetrex-board .checkbox.ui-accent [data-scope="checkbox"][data-part="control"][data-state="checked"]:hover,
-#tetrex-board .checkbox.ui-accent [data-scope="checkbox"][data-part="control"][data-state="checked"]:active,
-#tetrex-next .checkbox.ui-accent [data-scope="checkbox"][data-part="control"][data-state="checked"],
-#tetrex-next .checkbox.ui-accent [data-scope="checkbox"][data-part="control"][data-state="indeterminate"] {
+#tetrex-board .checkbox.ui-accent [data-checkbox-control][data-state="checked"],
+#tetrex-board .checkbox.ui-accent [data-checkbox-control][data-state="indeterminate"],
+#tetrex-board .checkbox.ui-accent [data-checkbox-control][data-state="checked"]:hover,
+#tetrex-board .checkbox.ui-accent [data-checkbox-control][data-state="checked"]:active,
+#tetrex-next .checkbox.ui-accent [data-checkbox-control][data-state="checked"],
+#tetrex-next .checkbox.ui-accent [data-checkbox-control][data-state="indeterminate"] {
   background-color: var(--color-accent-text);
   border-color: var(--color-border);
   color: var(--color-accent-text);
 }
 
-#tetrex-board .checkbox.ui-brand [data-scope="checkbox"][data-part="control"][data-state="checked"],
-#tetrex-board .checkbox.ui-brand [data-scope="checkbox"][data-part="control"][data-state="indeterminate"],
-#tetrex-board .checkbox.ui-brand [data-scope="checkbox"][data-part="control"][data-state="checked"]:hover,
-#tetrex-board .checkbox.ui-brand [data-scope="checkbox"][data-part="control"][data-state="checked"]:active,
-#tetrex-next .checkbox.ui-brand [data-scope="checkbox"][data-part="control"][data-state="checked"],
-#tetrex-next .checkbox.ui-brand [data-scope="checkbox"][data-part="control"][data-state="indeterminate"] {
+#tetrex-board .checkbox.ui-brand [data-checkbox-control][data-state="checked"],
+#tetrex-board .checkbox.ui-brand [data-checkbox-control][data-state="indeterminate"],
+#tetrex-board .checkbox.ui-brand [data-checkbox-control][data-state="checked"]:hover,
+#tetrex-board .checkbox.ui-brand [data-checkbox-control][data-state="checked"]:active,
+#tetrex-next .checkbox.ui-brand [data-checkbox-control][data-state="checked"],
+#tetrex-next .checkbox.ui-brand [data-checkbox-control][data-state="indeterminate"] {
   background-color: var(--color-brand-text);
   border-color: var(--color-border);
   color: var(--color-brand-text);
 }
 
-#tetrex-board .checkbox.ui-alert [data-scope="checkbox"][data-part="control"][data-state="checked"],
-#tetrex-board .checkbox.ui-alert [data-scope="checkbox"][data-part="control"][data-state="indeterminate"],
-#tetrex-board .checkbox.ui-alert [data-scope="checkbox"][data-part="control"][data-state="checked"]:hover,
-#tetrex-board .checkbox.ui-alert [data-scope="checkbox"][data-part="control"][data-state="checked"]:active,
-#tetrex-next .checkbox.ui-alert [data-scope="checkbox"][data-part="control"][data-state="checked"],
-#tetrex-next .checkbox.ui-alert [data-scope="checkbox"][data-part="control"][data-state="indeterminate"] {
+#tetrex-board .checkbox.ui-alert [data-checkbox-control][data-state="checked"],
+#tetrex-board .checkbox.ui-alert [data-checkbox-control][data-state="indeterminate"],
+#tetrex-board .checkbox.ui-alert [data-checkbox-control][data-state="checked"]:hover,
+#tetrex-board .checkbox.ui-alert [data-checkbox-control][data-state="checked"]:active,
+#tetrex-next .checkbox.ui-alert [data-checkbox-control][data-state="checked"],
+#tetrex-next .checkbox.ui-alert [data-checkbox-control][data-state="indeterminate"] {
   background-color: var(--color-alert-text);
   border-color: var(--color-border);
   color: var(--color-alert-text);
 }
 
-#tetrex-board .checkbox.ui-success [data-scope="checkbox"][data-part="control"][data-state="checked"],
-#tetrex-board .checkbox.ui-success [data-scope="checkbox"][data-part="control"][data-state="indeterminate"],
-#tetrex-board .checkbox.ui-success [data-scope="checkbox"][data-part="control"][data-state="checked"]:hover,
-#tetrex-board .checkbox.ui-success [data-scope="checkbox"][data-part="control"][data-state="checked"]:active,
-#tetrex-next .checkbox.ui-success [data-scope="checkbox"][data-part="control"][data-state="checked"],
-#tetrex-next .checkbox.ui-success [data-scope="checkbox"][data-part="control"][data-state="indeterminate"] {
+#tetrex-board .checkbox.ui-success [data-checkbox-control][data-state="checked"],
+#tetrex-board .checkbox.ui-success [data-checkbox-control][data-state="indeterminate"],
+#tetrex-board .checkbox.ui-success [data-checkbox-control][data-state="checked"]:hover,
+#tetrex-board .checkbox.ui-success [data-checkbox-control][data-state="checked"]:active,
+#tetrex-next .checkbox.ui-success [data-checkbox-control][data-state="checked"],
+#tetrex-next .checkbox.ui-success [data-checkbox-control][data-state="indeterminate"] {
   background-color: var(--color-success-text);
   border-color: var(--color-border);
   color: var(--color-success-text);

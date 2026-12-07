@@ -1,6 +1,6 @@
-import { connect, machine, type Props, type Api } from "@zag-js/menu";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf } from "../lib/core";
+import { connect, machine, anatomy, type Props, type Api } from "@zag-js/menu";
+import { Component, partSelector, type SchemaOf } from "../lib/core";
 
 function triggerDisabledAttrs(disabled: boolean) {
   return {
@@ -12,10 +12,9 @@ function triggerDisabledAttrs(disabled: boolean) {
 
 type Schema = SchemaOf<typeof machine>;
 
-export class Menu extends Component<Props, Api, Schema> {
-  children: Menu[] = [];
-  private submenuTriggerUnsubs: Array<() => void> = [];
+const parts = anatomy.build();
 
+export class Menu extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -23,6 +22,9 @@ export class Menu extends Component<Props, Api, Schema> {
   initApi(): Api {
     return this.zagConnect(connect);
   }
+
+  children: Menu[] = [];
+  private submenuTriggerUnsubs: Array<() => void> = [];
 
   setChild(child: Menu) {
     this.api.setChild(child.machine.service);
@@ -50,9 +52,7 @@ export class Menu extends Component<Props, Api, Schema> {
   renderSubmenuTriggers() {
     this.clearSubmenuTriggerSubscriptions();
 
-    const contentEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="menu"][data-part="content"]'
-    );
+    const contentEl = this.queryPart(parts.content);
     if (!contentEl) return;
 
     const triggerItems = contentEl.querySelectorAll<HTMLElement>(
@@ -92,9 +92,7 @@ export class Menu extends Component<Props, Api, Schema> {
   };
 
   render(): void {
-    const triggerEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="menu"][data-part="trigger"]'
-    );
+    const triggerEl = this.queryPart(parts.trigger);
     if (triggerEl) {
       const disabled = triggerEl.hasAttribute("disabled");
       this.spreadProps(triggerEl, {
@@ -104,12 +102,8 @@ export class Menu extends Component<Props, Api, Schema> {
       if (disabled && this.api.open) this.api.setOpen(false);
     }
 
-    const positionerEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="menu"][data-part="positioner"]'
-    );
-    const contentEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="menu"][data-part="content"]'
-    );
+    const positionerEl = this.queryPart(parts.positioner);
+    const contentEl = this.queryPart(parts.content);
 
     if (positionerEl && contentEl) {
       this.spreadProps(positionerEl, this.api.getPositionerProps());
@@ -118,14 +112,10 @@ export class Menu extends Component<Props, Api, Schema> {
 
       positionerEl.hidden = !this.api.open;
 
-      const isNested = !this.el.querySelector<HTMLElement>(
-        '[data-scope="menu"][data-part="trigger"]'
-      );
+      const isNested = !this.queryPart(parts.trigger);
       const shouldApplyItems = this.api.open || isNested;
       if (shouldApplyItems) {
-        const items = contentEl.querySelectorAll<HTMLElement>(
-          '[data-scope="menu"][data-part="item"]'
-        );
+        const items = contentEl.querySelectorAll<HTMLElement>(partSelector(parts.item));
         items.forEach((itemEl) => {
           if (!this.isOwnElement(itemEl)) return;
 
@@ -139,9 +129,7 @@ export class Menu extends Component<Props, Api, Schema> {
           }
         });
 
-        const itemGroups = contentEl.querySelectorAll<HTMLElement>(
-          '[data-scope="menu"][data-part="item-group"]'
-        );
+        const itemGroups = contentEl.querySelectorAll<HTMLElement>(partSelector(parts.itemGroup));
         itemGroups.forEach((groupEl) => {
           if (!this.isOwnElement(groupEl)) return;
 
@@ -150,17 +138,13 @@ export class Menu extends Component<Props, Api, Schema> {
 
           this.spreadProps(groupEl, this.api.getItemGroupProps({ id: groupId }));
 
-          const labelEl = groupEl.querySelector<HTMLElement>(
-            '[data-scope="menu"][data-part="item-group-label"]'
-          );
+          const labelEl = this.queryPart(parts.itemGroupLabel, { root: groupEl });
           if (labelEl) {
             this.spreadProps(labelEl, this.api.getItemGroupLabelProps({ htmlFor: groupId }));
           }
         });
 
-        const separators = contentEl.querySelectorAll<HTMLElement>(
-          '[data-scope="menu"][data-part="separator"]'
-        );
+        const separators = contentEl.querySelectorAll<HTMLElement>(partSelector(parts.separator));
         separators.forEach((separatorEl) => {
           if (!this.isOwnElement(separatorEl)) return;
           this.spreadProps(separatorEl, this.api.getSeparatorProps());
@@ -168,9 +152,7 @@ export class Menu extends Component<Props, Api, Schema> {
       }
     }
 
-    const indicatorEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="menu"][data-part="indicator"]'
-    );
+    const indicatorEl = this.queryPart(parts.indicator);
     if (indicatorEl) {
       this.spreadProps(indicatorEl, this.api.getIndicatorProps());
     }

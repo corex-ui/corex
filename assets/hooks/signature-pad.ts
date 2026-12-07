@@ -1,3 +1,4 @@
+import { corexPart, partSelector } from "../lib/core";
 import { SignaturePad } from "../components/signature-pad";
 import type { Props } from "@zag-js/signature-pad";
 
@@ -63,7 +64,7 @@ function syncSignatureFormForPhoenix(
   }
 
   const input = el.querySelector<HTMLInputElement>(
-    '[data-scope="signature-pad"][data-part="hidden-input"]'
+    partSelector(corexPart("signature-pad", "hidden-input"))
   );
   if (!input) return;
 

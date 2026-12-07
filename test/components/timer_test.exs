@@ -10,8 +10,8 @@ defmodule Corex.TimerTest do
   describe "timer/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_timer/1, [])
-      assert html =~ ~r/data-scope="timer"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-timer-/
+      assert html =~ ~r/data-timer-root/
       assert html =~ "data-auto-start"
     end
 
@@ -34,7 +34,7 @@ defmodule Corex.TimerTest do
           %{}
         )
 
-      refute html =~ ~S(data-part="separator")
+      refute html =~ ~S(data-timer-separator)
     end
   end
 
@@ -43,8 +43,8 @@ defmodule Corex.TimerTest do
       assigns = %{id: "test-timer"}
       result = Connect.root(assigns)
       assert result["id"] == "timer:test-timer:root"
-      assert result["data-scope"] == "timer"
-      assert result["data-part"] == "root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-timer-root"] != nil
     end
   end
 
@@ -77,7 +77,7 @@ defmodule Corex.TimerTest do
         )
 
       assert html =~ ~S(id="timer-sk")
-      assert html =~ ~S(data-part="action-trigger")
+      assert html =~ ~S(data-timer-action-trigger)
       assert html =~ ~S(data-timer-segment)
     end
   end
@@ -156,7 +156,7 @@ defmodule Corex.TimerTest do
           %{}
         )
 
-      assert html =~ ~S(data-scope="timer")
+      assert html =~ ~S(data-timer-)
     end
   end
 

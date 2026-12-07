@@ -44,7 +44,7 @@ defmodule E2eWeb.PasswordInputTest do
       assert_has(
         session,
         css(
-          ~s|section##{section} [data-scope="password-input"][data-part="input"][type="text"]|,
+          ~s|section##{section} [data-password-input-input][type="text"]|,
           visible: :any
         )
       )
@@ -63,7 +63,7 @@ defmodule E2eWeb.PasswordInputTest do
       assert_has(
         session,
         css(
-          ~s|section##{section} [data-scope="password-input"][data-part="input"][type="text"]|,
+          ~s|section##{section} [data-password-input-input][type="text"]|,
           visible: :any
         )
       )
@@ -82,7 +82,7 @@ defmodule E2eWeb.PasswordInputTest do
       assert_has(
         session,
         css(
-          ~s|section##{section} [data-scope="password-input"][data-part="input"][type="text"]|,
+          ~s|section##{section} [data-password-input-input][type="text"]|,
           visible: :any
         )
       )

@@ -4,7 +4,7 @@ import { accordionTree } from "../helpers/component-smoke";
 import { scopeTree } from "../helpers/component-fixture";
 
 function contentEl(host: HTMLElement) {
-  return host.querySelector<HTMLElement>('[data-part="item-content"]')!;
+  return host.querySelector<HTMLElement>("[data-accordion-item-content]")!;
 }
 
 describe("Accordion", () => {
@@ -15,7 +15,7 @@ describe("Accordion", () => {
       c.init();
       c.render();
     }).not.toThrow();
-    expect(el.querySelector('[data-part="item-trigger"]')).toBeTruthy();
+    expect(el.querySelector("[data-accordion-item-trigger]")).toBeTruthy();
     c.destroy();
   });
 

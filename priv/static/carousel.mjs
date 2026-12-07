@@ -1,19 +1,19 @@
 import {
-  clampValue
-} from "./chunks/chunk-AJX2XHOK.mjs";
-import {
   idMatches,
   notifyChange,
   readPayloadId
 } from "./chunks/chunk-EAQ6WQNO.mjs";
 import {
+  AnimationFrame,
   Component,
+  Timeout,
   VanillaMachine,
   add,
   addDomEvent,
   ariaAttr,
   callAll,
   canPushEvent,
+  clampValue,
   contains,
   createAnatomy,
   createMachine,
@@ -21,7 +21,7 @@ import {
   dataAttr,
   ensureProps,
   getBoolean,
-  getComputedStyle as getComputedStyle2,
+  getComputedStyle,
   getDir,
   getEventKey,
   getEventTarget,
@@ -41,35 +41,22 @@ import {
   resizeObserverBorderBox,
   throttle,
   trackPointerMove,
+  trackScrollEnd,
   uniq
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+} from "./chunks/chunk-ZEER4TUN.mjs";
 
-// ../node_modules/.pnpm/@zag-js+carousel@1.43.3/node_modules/@zag-js/carousel/dist/carousel.anatomy.mjs
-var anatomy = createAnatomy("carousel").parts(
-  "root",
-  "itemGroup",
-  "item",
-  "control",
-  "nextTrigger",
-  "prevTrigger",
-  "indicatorGroup",
-  "indicator",
-  "autoplayTrigger",
-  "progressText"
-);
+// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.4/node_modules/@zag-js/carousel/dist/carousel.anatomy.mjs
+var anatomy = createAnatomy("carousel").parts("root", "itemGroup", "item", "control", "nextTrigger", "previousTrigger", "indicatorGroup", "indicator", "autoplayTrigger", "progressText");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+carousel@1.43.3/node_modules/@zag-js/carousel/dist/carousel.dom.mjs
-var getRootId = (ctx) => ctx.ids?.root ?? `carousel:${ctx.id}`;
-var getItemId = (ctx, index) => ctx.ids?.item?.(index) ?? `carousel:${ctx.id}:item:${index}`;
-var getItemGroupId = (ctx) => ctx.ids?.itemGroup ?? `carousel:${ctx.id}:item-group`;
-var getNextTriggerId = (ctx) => ctx.ids?.nextTrigger ?? `carousel:${ctx.id}:next-trigger`;
-var getPrevTriggerId = (ctx) => ctx.ids?.prevTrigger ?? `carousel:${ctx.id}:prev-trigger`;
-var getIndicatorGroupId = (ctx) => ctx.ids?.indicatorGroup ?? `carousel:${ctx.id}:indicator-group`;
-var getIndicatorId = (ctx, index) => ctx.ids?.indicator?.(index) ?? `carousel:${ctx.id}:indicator:${index}`;
-var getItemGroupEl = (ctx) => ctx.getById(getItemGroupId(ctx));
-var getItemEls = (ctx) => queryAll(getItemGroupEl(ctx), `[data-part=item]`);
-var getIndicatorEl = (ctx, page) => ctx.getById(getIndicatorId(ctx, page));
+// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.4/node_modules/@zag-js/carousel/dist/carousel.dom.mjs
+var getItemId = (ctx, index) => ctx.ids?.item?.(index) ?? `${ctx.id}:item:${index}`;
+var getItemGroupId = (ctx) => ctx.ids?.itemGroup ?? `${ctx.id}:item-group`;
+var getNextTriggerId = (ctx) => ctx.ids?.nextTrigger ?? `${ctx.id}:next-trigger`;
+var getPreviousTriggerId = (ctx) => ctx.ids?.previousTrigger ?? `${ctx.id}:previous-trigger`;
+var getItemGroupEl = (ctx) => ctx.query(ctx.selector(parts.itemGroup));
+var getItemEls = (ctx) => queryAll(getItemGroupEl(ctx), `[${parts.item.attr}]`);
+var getIndicatorEl = (ctx, page) => ctx.query(`${ctx.selector(parts.indicator)}[data-index="${page}"]`);
 var syncTabIndex = (ctx) => {
   const el = getItemGroupEl(ctx);
   if (!el) return;
@@ -77,10 +64,46 @@ var syncTabIndex = (ctx) => {
   el.setAttribute("tabindex", tabbables.length > 0 ? "-1" : "0");
 };
 
-// ../node_modules/.pnpm/@zag-js+carousel@1.43.3/node_modules/@zag-js/carousel/dist/carousel.connect.mjs
+// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.4/node_modules/@zag-js/carousel/dist/carousel.utils.mjs
+var getSlidesPerMove = (slidesPerMove, slidesPerPage) => slidesPerMove === "auto" ? Math.floor(slidesPerPage) : slidesPerMove;
+var isSnapTarget = (index, perMove) => (index + perMove) % perMove === 0;
+var getPageForIndex = (index, perMove, pageCount) => {
+  if (perMove <= 0 || pageCount <= 0) return;
+  return clampValue(Math.floor(index / perMove), 0, pageCount - 1);
+};
+var VELOCITY_WINDOW = 100;
+var IDLE_TIMEOUT = 50;
+var FLICK_VELOCITY = 0.3;
+var FLICK_DISTANCE = 10;
+var getReleaseVelocity = (samples, releaseTime, distance) => {
+  const last = samples[samples.length - 1];
+  if (!last || releaseTime - last.time > IDLE_TIMEOUT || Math.abs(distance) < FLICK_DISTANCE) return 0;
+  let sum = 0;
+  let start = releaseTime;
+  for (const sample of samples) {
+    if (releaseTime - sample.time > VELOCITY_WINDOW) continue;
+    sum += sample.delta;
+    start = Math.min(start, sample.time);
+  }
+  const velocity = sum / Math.max(releaseTime - start, 16);
+  return Math.abs(velocity) < FLICK_VELOCITY ? 0 : velocity;
+};
+function getPageSnapPoints(totalSlides, slidesPerMove, slidesPerPage) {
+  if (totalSlides == null || slidesPerPage <= 0) return [];
+  const snapPoints = [];
+  const perMove = getSlidesPerMove(slidesPerMove, slidesPerPage);
+  if (perMove <= 0) return [];
+  for (let i = 0; i < totalSlides; i += perMove) {
+    if (i + slidesPerPage > totalSlides) break;
+    snapPoints.push(i);
+  }
+  return snapPoints;
+}
+
+// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.4/node_modules/@zag-js/carousel/dist/carousel.connect.mjs
 var defaultTranslations = {
   nextTrigger: "Next slide",
-  prevTrigger: "Previous slide",
+  previousTrigger: "Previous slide",
   indicator: (index) => `Go to slide ${index + 1}`,
   item: (index, count) => `${index + 1} of ${count}`,
   autoplayStart: "Start slide rotation",
@@ -91,41 +114,72 @@ function connect(service, normalize) {
   const { state, context, computed, send, scope, prop } = service;
   const isPlaying = state.matches("autoplay");
   const isDragging = state.matches("dragging");
+  const isSettling = state.matches("settling");
   const canScrollNext = computed("canScrollNext");
-  const canScrollPrev = computed("canScrollPrev");
+  const canScrollPrevious = computed("canScrollPrevious");
   const horizontal = computed("isHorizontal");
   const autoSize = prop("autoSize");
   const pageSnapPoints = Array.from(context.get("pageSnapPoints"));
   const page = context.get("page");
   const activePage = pageSnapPoints.length ? clampValue(page, 0, pageSnapPoints.length - 1) : 0;
   const slidesPerPage = prop("slidesPerPage");
-  const padding = prop("padding");
+  const itemSpacing = prop("itemSpacing");
   const translations = mergeWithDefault(defaultTranslations, prop("translations"));
+  function getItemState(props) {
+    return {
+      index: props.index,
+      inView: context.get("slidesInView").includes(props.index)
+    };
+  }
+  function getIndicatorState(props) {
+    return {
+      index: props.index,
+      current: props.index === activePage,
+      readOnly: !!props.readOnly
+    };
+  }
   return {
     isPlaying,
     isDragging,
     page: activePage,
     pageSnapPoints,
     canScrollNext,
-    canScrollPrev,
+    canScrollPrevious,
     getProgress() {
       return activePage / pageSnapPoints.length;
     },
     getProgressText() {
-      const details = { page: activePage + 1, totalPages: pageSnapPoints.length };
+      const details = {
+        page: activePage + 1,
+        totalPages: pageSnapPoints.length
+      };
       return translations.progressText?.(details) ?? "";
     },
     scrollToIndex(index, instant) {
-      send({ type: "INDEX.SET", index, instant });
+      send({
+        type: "INDEX.SET",
+        index,
+        instant
+      });
     },
     scrollTo(index, instant) {
-      send({ type: "PAGE.SET", index, instant });
+      send({
+        type: "PAGE.SET",
+        index,
+        instant
+      });
     },
     scrollNext(instant) {
-      send({ type: "PAGE.NEXT", instant });
+      send({
+        type: "PAGE.NEXT",
+        instant
+      });
     },
-    scrollPrev(instant) {
-      send({ type: "PAGE.PREV", instant });
+    scrollPrevious(instant) {
+      send({
+        type: "PAGE.PREV",
+        instant
+      });
     },
     play() {
       send({ type: "AUTOPLAY.START" });
@@ -141,8 +195,7 @@ function connect(service, normalize) {
     },
     getRootProps() {
       return normalize.element({
-        ...parts.root.attrs,
-        id: getRootId(scope),
+        ...parts.root.attrs(scope.id),
         role: "region",
         "aria-roledescription": "carousel",
         "data-orientation": prop("orientation"),
@@ -156,7 +209,7 @@ function connect(service, normalize) {
     },
     getItemGroupProps() {
       return normalize.element({
-        ...parts.itemGroup.attrs,
+        ...parts.itemGroup.attrs(scope.id),
         id: getItemGroupId(scope),
         "data-orientation": prop("orientation"),
         "data-dragging": dataAttr(isDragging),
@@ -181,10 +234,8 @@ function connect(service, normalize) {
         },
         onWheel: throttle((event) => {
           const axis = prop("orientation") === "horizontal" ? "deltaX" : "deltaY";
-          const isScrollingLeft = event[axis] < 0;
-          if (isScrollingLeft && !computed("canScrollPrev")) return;
-          const isScrollingRight = event[axis] > 0;
-          if (isScrollingRight && !computed("canScrollNext")) return;
+          if (event[axis] < 0 && !computed("canScrollPrevious")) return;
+          if (event[axis] > 0 && !computed("canScrollNext")) return;
           send({ type: "USER.SCROLL" });
         }, 150),
         onTouchStart() {
@@ -193,68 +244,66 @@ function connect(service, normalize) {
         style: {
           display: autoSize ? "flex" : "grid",
           gap: "var(--slide-spacing)",
-          scrollSnapType: [horizontal ? "x" : "y", prop("snapType")].join(" "),
+          scrollSnapType: isDragging || isSettling ? "none" : [horizontal ? "x" : "y", prop("snapType")].join(" "),
           gridAutoFlow: horizontal ? "column" : "row",
           scrollbarWidth: "none",
           overscrollBehaviorX: "contain",
           [horizontal ? "gridAutoColumns" : "gridAutoRows"]: autoSize ? void 0 : "var(--slide-item-size)",
-          [horizontal ? "scrollPaddingInline" : "scrollPaddingBlock"]: padding,
-          [horizontal ? "paddingInline" : "paddingBlock"]: padding,
+          [horizontal ? "scrollPaddingInline" : "scrollPaddingBlock"]: itemSpacing,
+          [horizontal ? "paddingInline" : "paddingBlock"]: itemSpacing,
           [horizontal ? "overflowX" : "overflowY"]: "auto"
         }
       });
     },
+    getItemState,
     getItemProps(props) {
-      const isInView = context.get("slidesInView").includes(props.index);
+      const itemState = getItemState(props);
       return normalize.element({
-        ...parts.item.attrs,
+        ...parts.item.attrs(scope.id),
         id: getItemId(scope, props.index),
         dir: prop("dir"),
         role: "group",
         "data-index": props.index,
-        "data-inview": dataAttr(isInView),
+        "data-inview": dataAttr(itemState.inView),
         "aria-roledescription": "slide",
         "data-orientation": prop("orientation"),
-        "aria-label": translations.item?.(props.index, prop("slideCount")),
-        "aria-hidden": ariaAttr(!isInView),
+        "aria-label": translations.item(props.index, prop("count")),
+        "aria-hidden": ariaAttr(!itemState.inView),
         style: {
           flex: "0 0 auto",
           [horizontal ? "maxWidth" : "maxHeight"]: "100%",
-          scrollSnapAlign: (() => {
-            const snapAlign = props.snapAlign ?? "start";
-            const slidesPerMove = prop("slidesPerMove");
-            const perMove = slidesPerMove === "auto" ? Math.floor(prop("slidesPerPage")) : slidesPerMove;
-            const shouldSnap = (props.index + perMove) % perMove === 0;
-            return shouldSnap ? snapAlign : void 0;
-          })()
+          scrollSnapAlign: isSnapTarget(props.index, getSlidesPerMove(prop("slidesPerMove"), prop("slidesPerPage"))) ? props.snapAlign ?? "start" : void 0
         }
       });
     },
     getControlProps() {
       return normalize.element({
-        ...parts.control.attrs,
+        ...parts.control.attrs(scope.id),
         "data-orientation": prop("orientation")
       });
     },
-    getPrevTriggerProps() {
+    getPreviousTriggerProps() {
       return normalize.button({
-        ...parts.prevTrigger.attrs,
-        id: getPrevTriggerId(scope),
+        ...parts.previousTrigger.attrs(scope.id),
+        id: getPreviousTriggerId(scope),
         type: "button",
-        disabled: !canScrollPrev,
+        disabled: !canScrollPrevious,
         dir: prop("dir"),
-        "aria-label": translations.prevTrigger,
+        "aria-label": translations.previousTrigger,
         "data-orientation": prop("orientation"),
         "aria-controls": getItemGroupId(scope),
         onClick(event) {
           if (event.defaultPrevented) return;
-          send({ type: "PAGE.PREV", src: "trigger" });
+          send({
+            type: "PAGE.PREV",
+            src: "trigger"
+          });
         }
       });
     },
     getNextTriggerProps() {
       return normalize.button({
-        ...parts.nextTrigger.attrs,
+        ...parts.nextTrigger.attrs(scope.id),
         dir: prop("dir"),
         id: getNextTriggerId(scope),
         type: "button",
@@ -264,79 +313,104 @@ function connect(service, normalize) {
         disabled: !canScrollNext,
         onClick(event) {
           if (event.defaultPrevented) return;
-          send({ type: "PAGE.NEXT", src: "trigger" });
+          send({
+            type: "PAGE.NEXT",
+            src: "trigger"
+          });
         }
       });
     },
     getIndicatorGroupProps() {
       return normalize.element({
-        ...parts.indicatorGroup.attrs,
+        ...parts.indicatorGroup.attrs(scope.id),
         dir: prop("dir"),
-        id: getIndicatorGroupId(scope),
         "data-orientation": prop("orientation"),
         onKeyDown(event) {
           if (event.defaultPrevented) return;
           const src = "indicator";
-          const keyMap = {
+          const exec = {
             ArrowDown(event2) {
               if (horizontal) return;
-              send({ type: "PAGE.NEXT", src });
+              send({
+                type: "PAGE.NEXT",
+                src
+              });
               event2.preventDefault();
             },
             ArrowUp(event2) {
               if (horizontal) return;
-              send({ type: "PAGE.PREV", src });
+              send({
+                type: "PAGE.PREV",
+                src
+              });
               event2.preventDefault();
             },
             ArrowRight(event2) {
               if (!horizontal) return;
-              send({ type: "PAGE.NEXT", src });
+              send({
+                type: "PAGE.NEXT",
+                src
+              });
               event2.preventDefault();
             },
             ArrowLeft(event2) {
               if (!horizontal) return;
-              send({ type: "PAGE.PREV", src });
+              send({
+                type: "PAGE.PREV",
+                src
+              });
               event2.preventDefault();
             },
             Home(event2) {
-              send({ type: "PAGE.SET", index: 0, src });
+              send({
+                type: "PAGE.SET",
+                index: 0,
+                src
+              });
               event2.preventDefault();
             },
             End(event2) {
-              send({ type: "PAGE.SET", index: pageSnapPoints.length - 1, src });
+              send({
+                type: "PAGE.SET",
+                index: pageSnapPoints.length - 1,
+                src
+              });
               event2.preventDefault();
             }
-          };
-          const key = getEventKey(event, {
+          }[getEventKey(event, {
             dir: prop("dir"),
             orientation: prop("orientation")
-          });
-          const exec = keyMap[key];
+          })];
           exec?.(event);
         }
       });
     },
+    getIndicatorState,
     getIndicatorProps(props) {
+      const indicatorState = getIndicatorState(props);
       return normalize.button({
-        ...parts.indicator.attrs,
+        ...parts.indicator.attrs(scope.id),
         dir: prop("dir"),
-        id: getIndicatorId(scope, props.index),
         type: "button",
         "data-orientation": prop("orientation"),
         "data-index": props.index,
-        "data-readonly": dataAttr(props.readOnly),
-        "data-current": dataAttr(props.index === activePage),
-        "aria-label": translations.indicator?.(props.index),
+        "data-readonly": dataAttr(indicatorState.readOnly),
+        "data-current": dataAttr(indicatorState.current),
+        "aria-label": translations.indicator(props.index),
         onClick(event) {
           if (event.defaultPrevented) return;
-          if (props.readOnly) return;
-          send({ type: "PAGE.SET", index: props.index, src: "indicator" });
+          if (indicatorState.readOnly) return;
+          send({
+            type: "PAGE.SET",
+            index: props.index,
+            src: "indicator"
+          });
         }
       });
     },
     getAutoplayTriggerProps() {
       return normalize.button({
-        ...parts.autoplayTrigger.attrs,
+        ...parts.autoplayTrigger.attrs(scope.id),
         type: "button",
         "data-orientation": prop("orientation"),
         "data-pressed": dataAttr(isPlaying),
@@ -348,196 +422,147 @@ function connect(service, normalize) {
       });
     },
     getProgressTextProps() {
-      return normalize.element({
-        ...parts.progressText.attrs
-      });
+      return normalize.element({ ...parts.progressText.attrs(scope.id) });
     }
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+scroll-snap@1.43.3/node_modules/@zag-js/scroll-snap/dist/index.mjs
-var getDirection = (element) => getComputedStyle2(element).direction;
-var convert = (raw, size) => {
-  let n = parseFloat(raw);
-  if (/%/.test(raw)) {
-    n /= 100;
-    n *= size;
-  }
-  return Number.isNaN(n) ? 0 : n;
-};
+// ../node_modules/.pnpm/@zag-js+scroll-snap@2.0.0-next.4/node_modules/@zag-js/scroll-snap/dist/utils.mjs
+var getDirection = (element) => getComputedStyle(element).direction;
+var toPx = (raw, size) => (parseFloat(raw) || 0) * (raw.includes("%") ? size / 100 : 1);
 function getScrollPadding(element) {
-  const style = getComputedStyle2(element);
-  const layoutWidth = element.offsetWidth;
-  const layoutHeight = element.offsetHeight;
-  let xBeforeRaw = style.getPropertyValue("scroll-padding-left").replace("auto", "0px");
-  let yBeforeRaw = style.getPropertyValue("scroll-padding-top").replace("auto", "0px");
-  let xAfterRaw = style.getPropertyValue("scroll-padding-right").replace("auto", "0px");
-  let yAfterRaw = style.getPropertyValue("scroll-padding-bottom").replace("auto", "0px");
-  let xBefore = convert(xBeforeRaw, layoutWidth);
-  let yBefore = convert(yBeforeRaw, layoutHeight);
-  let xAfter = convert(xAfterRaw, layoutWidth);
-  let yAfter = convert(yAfterRaw, layoutHeight);
+  const style = getComputedStyle(element);
+  const width = element.offsetWidth;
+  const height = element.offsetHeight;
+  const pad = (side, size) => toPx(style.getPropertyValue(`scroll-padding-${side}`), size);
   return {
-    x: { before: xBefore, after: xAfter },
-    y: { before: yBefore, after: yAfter }
+    x: {
+      before: pad("left", width),
+      after: pad("right", width)
+    },
+    y: {
+      before: pad("top", height),
+      after: pad("bottom", height)
+    }
   };
 }
-function isRectIntersecting(a, b, axis = "both") {
-  return axis === "x" && a.right >= b.left && a.left <= b.right || axis === "y" && a.bottom >= b.top && a.top <= b.bottom || axis === "both" && a.right >= b.left && a.left <= b.right && a.bottom >= b.top && a.top <= b.bottom;
-}
-function getDescendants(parent) {
-  let children = [];
-  for (const child of parent.children) {
-    children = children.concat(child, getDescendants(child));
-  }
-  return children;
-}
+var uniq2 = (arr) => [...new Set(arr)];
+var clamp = (value, max) => Math.max(0, Math.min(max, value));
+
+// ../node_modules/.pnpm/@zag-js+scroll-snap@2.0.0-next.4/node_modules/@zag-js/scroll-snap/dist/snap-positions.mjs
+var AXES = ["x", "y"];
+var ALIGNS = [
+  "start",
+  "center",
+  "end"
+];
+var ALIGN_FACTOR = {
+  start: 0,
+  center: 0.5,
+  end: 1
+};
 function getSnapPositions(parent, subtree = false) {
   const parentRect = parent.getBoundingClientRect();
-  const dir = getDirection(parent);
-  const isRtl = dir === "rtl";
+  const isRtl = getDirection(parent) === "rtl";
   const scale = getScale(parent);
   const positions = {
-    x: { start: [], center: [], end: [] },
-    y: { start: [], center: [], end: [] }
+    x: {
+      start: [],
+      center: [],
+      end: []
+    },
+    y: {
+      start: [],
+      center: [],
+      end: []
+    }
   };
-  const children = subtree ? getDescendants(parent) : parent.children;
-  for (const axis of ["x", "y"]) {
-    const orthogonalAxis = axis === "x" ? "y" : "x";
-    const axisStart = axis === "x" ? "left" : "top";
-    const axisEnd = axis === "x" ? "right" : "bottom";
-    const axisSize = axis === "x" ? "width" : "height";
-    const axisScroll = axis === "x" ? "scrollLeft" : "scrollTop";
-    const axisScale = axis === "x" ? scale.x : scale.y;
-    const useRtlCalc = isRtl && axis === "x";
-    for (const child of children) {
-      const childRect = child.getBoundingClientRect();
-      if (!isRectIntersecting(parentRect, childRect, orthogonalAxis)) {
-        continue;
-      }
-      const childStyle = getComputedStyle2(child);
-      let [childAlignY, childAlignX] = childStyle.getPropertyValue("scroll-snap-align").split(" ");
-      if (typeof childAlignX === "undefined") {
-        childAlignX = childAlignY;
-      }
-      const childAlign = axis === "x" ? childAlignX : childAlignY;
-      let childOffsetStart;
-      let childOffsetEnd;
-      let childOffsetCenter;
-      if (useRtlCalc) {
-        const scrollOffset = Math.abs(parent[axisScroll]);
-        const rightOffset = (parentRect[axisEnd] - childRect[axisEnd]) / axisScale + scrollOffset;
-        childOffsetStart = rightOffset;
-        childOffsetEnd = rightOffset + childRect[axisSize] / axisScale;
-        childOffsetCenter = rightOffset + childRect[axisSize] / (2 * axisScale);
-      } else {
-        childOffsetStart = (childRect[axisStart] - parentRect[axisStart]) / axisScale + parent[axisScroll];
-        childOffsetEnd = childOffsetStart + childRect[axisSize] / axisScale;
-        childOffsetCenter = childOffsetStart + childRect[axisSize] / (2 * axisScale);
-      }
-      switch (childAlign) {
-        case "none":
-          break;
-        case "start":
-          positions[axis].start.push({ node: child, position: childOffsetStart });
-          break;
-        case "center":
-          positions[axis].center.push({ node: child, position: childOffsetCenter });
-          break;
-        case "end":
-          positions[axis].end.push({ node: child, position: childOffsetEnd });
-          break;
-      }
+  for (const child of subtree ? parent.querySelectorAll("*") : parent.children) {
+    const rect = child.getBoundingClientRect();
+    const [alignY, alignX = alignY] = getComputedStyle(child).getPropertyValue("scroll-snap-align").split(" ");
+    for (const axis of AXES) {
+      const x = axis === "x";
+      const align = x ? alignX : alignY;
+      const factor = ALIGN_FACTOR[align];
+      if (factor === void 0) continue;
+      if (x ? rect.bottom < parentRect.top || rect.top > parentRect.bottom : rect.right < parentRect.left || rect.left > parentRect.right) continue;
+      const s = x ? scale.x : scale.y;
+      const size = (x ? rect.width : rect.height) / s;
+      const start = x && isRtl ? (parentRect.right - rect.right) / s + Math.abs(parent.scrollLeft) : (x ? rect.left - parentRect.left : rect.top - parentRect.top) / s + (x ? parent.scrollLeft : parent.scrollTop);
+      positions[axis][align].push({
+        node: child,
+        position: start + size * factor
+      });
     }
   }
   return positions;
 }
-function getScrollSnapPositions(element) {
-  const dir = getDirection(element);
-  const scrollPadding = getScrollPadding(element);
+function resolveScrollSnapPositions(element) {
+  const isRtl = getDirection(element) === "rtl";
+  const padding = getScrollPadding(element);
   const snapPositions = getSnapPositions(element);
-  const layoutWidth = element.offsetWidth;
-  const layoutHeight = element.offsetHeight;
-  const maxScroll = {
-    x: element.scrollWidth - element.offsetWidth,
-    y: element.scrollHeight - element.offsetHeight
+  const negate = isRtl && element.scrollLeft <= 0;
+  const resolve = (axis) => {
+    const x = axis === "x";
+    const size = x ? element.offsetWidth : element.offsetHeight;
+    const max = (x ? element.scrollWidth : element.scrollHeight) - size;
+    const before = x ? padding.x[isRtl ? "after" : "before"] : padding.y.before;
+    const after = x ? padding.x[isRtl ? "before" : "after"] : padding.y.after;
+    return ALIGNS.flatMap((align) => snapPositions[axis][align].map((v) => {
+      const offset = align === "start" ? before : align === "center" ? size / 2 : size - after;
+      const position = clamp(v.position - offset, max);
+      return {
+        ...v,
+        position: x && negate ? -position : position
+      };
+    }));
   };
-  const isRtl = dir === "rtl";
-  const usesNegativeScrollLeft = isRtl && element.scrollLeft <= 0;
-  let xPositions;
-  if (isRtl) {
-    xPositions = uniq2(
-      [
-        ...snapPositions.x.start.map((v) => v.position - scrollPadding.x.after),
-        ...snapPositions.x.center.map((v) => v.position - layoutWidth / 2),
-        ...snapPositions.x.end.map((v) => v.position - layoutWidth + scrollPadding.x.before)
-      ].map(clamp(0, maxScroll.x))
-    );
-    if (usesNegativeScrollLeft) {
-      xPositions = xPositions.map((pos) => -pos);
-    }
-  } else {
-    xPositions = uniq2(
-      [
-        ...snapPositions.x.start.map((v) => v.position - scrollPadding.x.before),
-        ...snapPositions.x.center.map((v) => v.position - layoutWidth / 2),
-        ...snapPositions.x.end.map((v) => v.position - layoutWidth + scrollPadding.x.after)
-      ].map(clamp(0, maxScroll.x))
-    );
-  }
   return {
-    x: xPositions,
-    y: uniq2(
-      [
-        ...snapPositions.y.start.map((v) => v.position - scrollPadding.y.before),
-        ...snapPositions.y.center.map((v) => v.position - layoutHeight / 2),
-        ...snapPositions.y.end.map((v) => v.position - layoutHeight + scrollPadding.y.after)
-      ].map(clamp(0, maxScroll.y))
-    )
+    x: resolve("x"),
+    y: resolve("y")
+  };
+}
+function getScrollSnapPositions(element) {
+  const { x, y } = resolveScrollSnapPositions(element);
+  return {
+    x: uniq2(x.map((v) => v.position)),
+    y: uniq2(y.map((v) => v.position))
   };
 }
 function findSnapPoint(parent, axis, predicate) {
-  const dir = getDirection(parent);
-  const scrollPadding = getScrollPadding(parent);
-  const snapPositions = getSnapPositions(parent);
-  const isRtl = dir === "rtl";
-  const usesNegativeScrollLeft = isRtl && axis === "x" && parent.scrollLeft <= 0;
-  const layoutSize = axis === "x" ? parent.offsetWidth : parent.offsetHeight;
-  const maxScroll = axis === "x" ? parent.scrollWidth - parent.offsetWidth : parent.scrollHeight - parent.offsetHeight;
-  for (const alignment of ["start", "center", "end"]) {
-    for (const item of snapPositions[axis][alignment]) {
-      if (!predicate(item.node)) continue;
-      let position = item.position;
-      if (alignment === "center") {
-        position -= layoutSize / 2;
-      } else if (alignment === "end") {
-        position -= layoutSize - (axis === "x" ? isRtl ? scrollPadding.x.before : scrollPadding.x.after : scrollPadding.y.after);
-      } else {
-        position -= axis === "x" ? isRtl ? scrollPadding.x.after : scrollPadding.x.before : scrollPadding.y.before;
-      }
-      position = clamp(0, maxScroll)(position);
-      return usesNegativeScrollLeft ? -position : position;
-    }
-  }
+  return resolveScrollSnapPositions(parent)[axis].find((v) => predicate(v.node))?.position;
 }
-var uniq2 = (arr) => [...new Set(arr)];
-var clamp = (min, max) => (value) => Math.max(min, Math.min(max, value));
 
-// ../node_modules/.pnpm/@zag-js+carousel@1.43.3/node_modules/@zag-js/carousel/dist/carousel.machine.mjs
+// ../node_modules/.pnpm/@zag-js+scroll-snap@2.0.0-next.4/node_modules/@zag-js/scroll-snap/dist/snap-selection.mjs
+function getClosestSnapIndex(snapPoints, position) {
+  return snapPoints.reduce((closest, point, index) => Math.abs(point - position) < Math.abs(snapPoints[closest] - position) ? index : closest, 0);
+}
+function getReleaseSnapIndex(snapPoints, position, velocity = 0) {
+  if (!velocity) return getClosestSnapIndex(snapPoints, position);
+  const sign = Math.sign(velocity);
+  let target = -1;
+  snapPoints.forEach((point, index) => {
+    if ((point - position) * sign <= 0) return;
+    if (target === -1 || Math.abs(point - position) < Math.abs(snapPoints[target] - position)) target = index;
+  });
+  return target === -1 ? getClosestSnapIndex(snapPoints, position) : target;
+}
+
+// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.4/node_modules/@zag-js/carousel/dist/carousel.machine.mjs
 var DRIFT_THRESHOLD = 1;
 var machine = createMachine({
   props({ props }) {
-    ensureProps(props, ["slideCount"], "carousel");
+    ensureProps(props, ["count"], "carousel");
     return {
       dir: "ltr",
       defaultPage: 0,
       orientation: "horizontal",
       snapType: "mandatory",
-      loop: !!props.autoplay,
+      loop: !!props.autoPlay,
       slidesPerPage: 1,
       slidesPerMove: "auto",
       spacing: "0px",
-      autoplay: false,
+      autoPlay: false,
       allowMouseDrag: false,
       inViewThreshold: 0.6,
       autoSize: false,
@@ -546,11 +571,13 @@ var machine = createMachine({
   },
   refs() {
     return {
-      timeoutRef: void 0
+      scrollEndTimeout: Timeout.create(),
+      scrollFrame: AnimationFrame.create(),
+      focusFrame: AnimationFrame.create()
     };
   },
   initialState({ prop }) {
-    return prop("autoplay") ? "autoplay" : "idle";
+    return prop("autoPlay") ? "autoplay" : "idle";
   },
   context({ prop, bindable, getContext }) {
     return {
@@ -558,46 +585,57 @@ var machine = createMachine({
         defaultValue: prop("defaultPage"),
         value: prop("page"),
         onChange(page) {
-          const ctx = getContext();
-          const pageSnapPoints = ctx.get("pageSnapPoints");
-          prop("onPageChange")?.({ page, pageSnapPoint: pageSnapPoints[page] });
+          const pageSnapPoints = getContext().get("pageSnapPoints");
+          prop("onPageChange")?.({
+            page,
+            pageSnapPoint: pageSnapPoints[page]
+          });
         }
       })),
       pageSnapPoints: bindable(() => {
-        return {
-          defaultValue: prop("autoSize") ? Array.from({ length: prop("slideCount") }, (_, i) => i) : getPageSnapPoints(prop("slideCount"), prop("slidesPerMove"), prop("slidesPerPage"))
-        };
+        return { defaultValue: prop("autoSize") ? Array.from({ length: prop("count") }, (_, i) => i) : getPageSnapPoints(prop("count"), prop("slidesPerMove"), prop("slidesPerPage")) };
       }),
-      slidesInView: bindable(() => ({
-        defaultValue: []
-      }))
+      slidesInView: bindable(() => ({ defaultValue: [] }))
     };
   },
   computed: {
     isRtl: ({ prop }) => prop("dir") === "rtl",
     isHorizontal: ({ prop }) => prop("orientation") === "horizontal",
     canScrollNext: ({ prop, context }) => prop("loop") || context.get("page") < context.get("pageSnapPoints").length - 1,
-    canScrollPrev: ({ prop, context }) => prop("loop") || context.get("page") > 0,
+    canScrollPrevious: ({ prop, context }) => prop("loop") || context.get("page") > 0,
     autoplayInterval: ({ prop }) => {
-      const autoplay = prop("autoplay");
-      return isObject(autoplay) ? autoplay.delay : 4e3;
+      const autoPlay = prop("autoPlay");
+      return isObject(autoPlay) ? autoPlay.delay : 4e3;
     }
   },
-  watch({ track, action, context, prop, send }) {
+  watch({ track, action, context, prop, send, flush }) {
     track([() => prop("slidesPerPage"), () => prop("slidesPerMove")], () => {
       action(["setSnapPoints"]);
     });
     track([() => context.get("page")], () => {
       action(["scrollToPage", "focusIndicatorEl"]);
     });
-    track([() => prop("orientation"), () => prop("autoSize"), () => prop("dir")], () => {
-      action(["setSnapPoints", "scrollToPage"]);
+    track([
+      () => prop("orientation"),
+      () => prop("autoSize"),
+      () => prop("dir")
+    ], () => {
+      flush(() => action(["setSnapPoints", "scrollToPage"]));
     });
-    track([() => prop("slideCount")], () => {
-      send({ type: "SNAP.REFRESH", src: "slide.count" });
+    track([() => context.get("pageSnapPoints").join(",")], () => {
+      send({ type: "SNAP.CHANGE" });
     });
-    track([() => !!prop("autoplay")], () => {
-      send({ type: prop("autoplay") ? "AUTOPLAY.START" : "AUTOPLAY.PAUSE", src: "autoplay.prop.change" });
+    track([() => prop("count")], () => {
+      send({
+        type: "SNAP.REFRESH",
+        src: "slide.count"
+      });
+    });
+    track([() => !!prop("autoPlay")], () => {
+      send({
+        type: prop("autoPlay") ? "AUTOPLAY.START" : "AUTOPLAY.PAUSE",
+        src: "autoplay.prop.change"
+      });
     });
   },
   on: {
@@ -617,65 +655,46 @@ var machine = createMachine({
       target: "idle",
       actions: ["clearScrollEndTimer", "setMatchingPage"]
     },
-    "SNAP.REFRESH": {
-      actions: ["setSnapPoints", "scrollToPageIfDrifted"]
-    },
-    "PAGE.SCROLL": {
-      actions: ["scrollToPage"]
-    }
+    "SNAP.REFRESH": { actions: ["setSnapPoints"] },
+    "PAGE.SCROLL": { actions: ["scrollToPage"] }
   },
-  effects: ["trackSlideMutation", "trackSlideIntersections", "trackSlideResize"],
+  effects: [
+    "trackSlideMutation",
+    "trackSlideIntersections",
+    "trackSlideResize"
+  ],
   entry: ["setSnapPoints", "setPage"],
-  exit: ["clearScrollEndTimer"],
+  exit: ["clearScrollEndTimer", "cancelFrames"],
   states: {
-    idle: {
-      on: {
-        "DRAGGING.START": {
-          target: "dragging",
-          actions: ["invokeDragStart"]
-        },
-        "AUTOPLAY.START": {
-          target: "autoplay",
-          actions: ["invokeAutoplayStart"]
-        },
-        "USER.SCROLL": {
-          target: "userScroll"
-        },
-        "VIEWPORT.FOCUS": {
-          target: "focus"
-        }
-      }
-    },
+    idle: { on: {
+      "SNAP.CHANGE": { actions: ["scrollToPageIfDrifted"] },
+      "DRAGGING.START": {
+        target: "dragging",
+        actions: ["invokeDragStart"]
+      },
+      "AUTOPLAY.START": {
+        target: "autoplay",
+        actions: ["invokeAutoplayStart"]
+      },
+      "USER.SCROLL": { target: "userScroll" },
+      "VIEWPORT.FOCUS": { target: "focus" }
+    } },
     focus: {
       effects: ["trackKeyboardScroll"],
       on: {
-        "VIEWPORT.BLUR": {
-          target: "idle"
-        },
-        "PAGE.NEXT": {
-          actions: ["clearScrollEndTimer", "setNextPage"]
-        },
-        "PAGE.PREV": {
-          actions: ["clearScrollEndTimer", "setPrevPage"]
-        },
-        "PAGE.SET": {
-          actions: ["clearScrollEndTimer", "setPage"]
-        },
-        "INDEX.SET": {
-          actions: ["clearScrollEndTimer", "setMatchingPage"]
-        },
-        "USER.SCROLL": {
-          target: "userScroll"
-        }
+        "SNAP.CHANGE": { actions: ["scrollToPageIfDrifted"] },
+        "VIEWPORT.BLUR": { target: "idle" },
+        "PAGE.NEXT": { actions: ["clearScrollEndTimer", "setNextPage"] },
+        "PAGE.PREV": { actions: ["clearScrollEndTimer", "setPrevPage"] },
+        "PAGE.SET": { actions: ["clearScrollEndTimer", "setPage"] },
+        "INDEX.SET": { actions: ["clearScrollEndTimer", "setMatchingPage"] },
+        "USER.SCROLL": { target: "userScroll" }
       }
     },
     dragging: {
       effects: ["trackPointerMove"],
-      entry: ["disableScrollSnap"],
       on: {
-        DRAGGING: {
-          actions: ["scrollSlides", "invokeDragging"]
-        },
+        DRAGGING: { actions: ["scrollSlides", "invokeDragging"] },
         "DRAGGING.END": {
           target: "settling",
           actions: ["endDragging"]
@@ -689,17 +708,22 @@ var machine = createMachine({
           target: "dragging",
           actions: ["clearScrollEndTimer", "invokeDragStart"]
         },
-        "SCROLL.END": [
-          {
-            guard: "isFocused",
-            target: "focus",
-            actions: ["clearScrollEndTimer", "setClosestPage", "invokeDraggingEnd"]
-          },
-          {
-            target: "idle",
-            actions: ["clearScrollEndTimer", "setClosestPage", "invokeDraggingEnd"]
-          }
-        ]
+        "SCROLL.END": [{
+          guard: "isFocused",
+          target: "focus",
+          actions: [
+            "clearScrollEndTimer",
+            "setClosestPage",
+            "invokeDraggingEnd"
+          ]
+        }, {
+          target: "idle",
+          actions: [
+            "clearScrollEndTimer",
+            "setClosestPage",
+            "invokeDraggingEnd"
+          ]
+        }]
       }
     },
     userScroll: {
@@ -709,40 +733,36 @@ var machine = createMachine({
           target: "dragging",
           actions: ["invokeDragStart"]
         },
-        "SCROLL.END": [
-          {
-            guard: "isFocused",
-            target: "focus",
-            actions: ["setClosestPage"]
-          },
-          {
-            target: "idle",
-            actions: ["setClosestPage"]
-          }
-        ]
+        "SCROLL.END": [{
+          guard: "isFocused",
+          target: "focus",
+          actions: ["setClosestPage"]
+        }, {
+          target: "idle",
+          actions: ["setClosestPage"]
+        }]
       }
     },
     autoplay: {
-      effects: ["trackDocumentVisibility", "trackScroll", "autoUpdateSlide"],
+      effects: [
+        "trackDocumentVisibility",
+        "trackScroll",
+        "autoUpdateSlide"
+      ],
       exit: ["invokeAutoplayEnd"],
       on: {
-        "AUTOPLAY.TICK": {
-          actions: ["setNextPage", "invokeAutoplay"]
-        },
+        "SNAP.CHANGE": { actions: ["scrollToPageIfDrifted"] },
+        "AUTOPLAY.TICK": { actions: ["setNextPage", "invokeAutoplay"] },
         "DRAGGING.START": {
           target: "dragging",
           actions: ["invokeDragStart"]
         },
-        "AUTOPLAY.PAUSE": {
-          target: "idle"
-        }
+        "AUTOPLAY.PAUSE": { target: "idle" }
       }
     }
   },
   implementations: {
-    guards: {
-      isFocused: ({ scope }) => scope.isActiveElement(getItemGroupEl(scope))
-    },
+    guards: { isFocused: ({ scope }) => scope.isActiveElement(getItemGroupEl(scope)) },
     effects: {
       autoUpdateSlide({ computed, send }) {
         const id = setInterval(() => {
@@ -756,111 +776,113 @@ var machine = createMachine({
       trackSlideMutation({ scope, send }) {
         const el = getItemGroupEl(scope);
         if (!el) return;
-        const win = scope.getWin();
-        const observer = new win.MutationObserver(() => {
-          send({ type: "SNAP.REFRESH", src: "slide.mutation" });
+        const observer = new (scope.getWin()).MutationObserver(() => {
+          send({
+            type: "SNAP.REFRESH",
+            src: "slide.mutation"
+          });
           syncTabIndex(scope);
         });
         syncTabIndex(scope);
-        observer.observe(el, { childList: true, subtree: true });
+        observer.observe(el, {
+          childList: true,
+          subtree: true
+        });
         return () => observer.disconnect();
       },
       trackSlideResize({ scope, send }) {
         const el = getItemGroupEl(scope);
         if (!el) return;
         const exec = () => {
-          send({ type: "SNAP.REFRESH", src: "slide.resize" });
+          send({
+            type: "SNAP.REFRESH",
+            src: "slide.resize"
+          });
         };
-        raf(() => {
+        const cancelInitialSync = raf(() => {
           exec();
-          raf(() => {
-            send({ type: "PAGE.SCROLL", instant: true });
+          return raf(() => {
+            send({
+              type: "PAGE.SCROLL",
+              instant: true
+            });
           });
         });
         const itemEls = getItemEls(scope);
         itemEls.forEach(exec);
         const cleanups = [
           resizeObserverBorderBox.observe(el, exec),
-          ...itemEls.map((el2) => resizeObserverBorderBox.observe(el2, exec))
+          ...itemEls.map((el2) => resizeObserverBorderBox.observe(el2, exec)),
+          cancelInitialSync
         ];
         return callAll(...cleanups);
       },
       trackSlideIntersections({ scope, prop, context }) {
         const el = getItemGroupEl(scope);
-        const win = scope.getWin();
-        const observer = new win.IntersectionObserver(
-          (entries) => {
-            const slidesInView = entries.reduce((acc, entry) => {
-              const target = entry.target;
-              const index = Number(target.dataset.index ?? "-1");
-              if (index == null || Number.isNaN(index) || index === -1) return acc;
-              return entry.isIntersecting ? add(acc, index) : remove(acc, index);
-            }, context.get("slidesInView"));
-            context.set("slidesInView", uniq(slidesInView));
-          },
-          {
-            root: el,
-            threshold: prop("inViewThreshold")
-          }
-        );
+        const observer = new (scope.getWin()).IntersectionObserver((entries) => {
+          const slidesInView = entries.reduce((acc, entry) => {
+            const target = entry.target;
+            const index = Number(target.dataset.index ?? "-1");
+            if (index == null || Number.isNaN(index) || index === -1) return acc;
+            return entry.isIntersecting ? add(acc, index) : remove(acc, index);
+          }, context.get("slidesInView"));
+          context.set("slidesInView", uniq(slidesInView));
+        }, {
+          root: el,
+          threshold: prop("inViewThreshold")
+        });
         getItemEls(scope).forEach((slide) => observer.observe(slide));
         return () => observer.disconnect();
       },
       trackScroll({ send, refs, scope }) {
         const el = getItemGroupEl(scope);
         if (!el) return;
-        const onScroll = () => {
-          clearTimeout(refs.get("timeoutRef"));
-          refs.set("timeoutRef", void 0);
-          refs.set(
-            "timeoutRef",
-            setTimeout(() => {
-              send({ type: "SCROLL.END" });
-            }, 150)
-          );
-        };
-        return addDomEvent(el, "scroll", onScroll, { passive: true });
+        return trackScrollEnd(el, () => send({ type: "SCROLL.END" }), { timeout: refs.get("scrollEndTimeout") });
       },
       trackSettlingScroll({ send, refs, scope }) {
         const el = getItemGroupEl(scope);
         if (!el) return;
-        const startTimer = () => {
-          clearTimeout(refs.get("timeoutRef"));
-          refs.set("timeoutRef", void 0);
-          refs.set(
-            "timeoutRef",
-            setTimeout(() => {
-              send({ type: "SCROLL.END" });
-            }, 200)
-          );
-        };
-        startTimer();
-        const onScroll = () => {
-          startTimer();
-        };
-        const cleanup = addDomEvent(el, "scroll", onScroll, { passive: true });
-        return () => {
-          cleanup();
-          clearTimeout(refs.get("timeoutRef"));
-          refs.set("timeoutRef", void 0);
-        };
+        return trackScrollEnd(el, () => send({ type: "SCROLL.END" }), {
+          delay: 200,
+          immediate: true,
+          timeout: refs.get("scrollEndTimeout")
+        });
       },
       trackDocumentVisibility({ scope, send }) {
         const doc = scope.getDoc();
         const onVisibilityChange = () => {
           if (doc.visibilityState === "visible") return;
-          send({ type: "AUTOPLAY.PAUSE", src: "doc.hidden" });
+          send({
+            type: "AUTOPLAY.PAUSE",
+            src: "doc.hidden"
+          });
         };
         return addDomEvent(doc, "visibilitychange", onVisibilityChange);
       },
-      trackPointerMove({ scope, send }) {
-        const doc = scope.getDoc();
-        return trackPointerMove(doc, {
+      trackPointerMove({ scope, send, computed }) {
+        const samples = [];
+        let distance = 0;
+        return trackPointerMove(scope.getDoc(), {
           onPointerMove({ event }) {
-            send({ type: "DRAGGING", left: -event.movementX, top: -event.movementY });
+            const left = -event.movementX;
+            const top = -event.movementY;
+            const delta = computed("isHorizontal") ? left : top;
+            distance += delta;
+            samples.push({
+              time: event.timeStamp,
+              delta
+            });
+            send({
+              type: "DRAGGING",
+              left,
+              top
+            });
           },
-          onPointerUp() {
-            send({ type: "DRAGGING.END" });
+          onPointerUp({ event }) {
+            send({
+              type: "DRAGGING.END",
+              velocity: event.type === "pointerup" ? getReleaseVelocity(samples, event.timeStamp, distance) : 0
+            });
           }
         });
       },
@@ -878,11 +900,17 @@ var machine = createMachine({
               break;
             case "Home":
               event.preventDefault();
-              send({ type: "PAGE.SET", index: 0 });
+              send({
+                type: "PAGE.SET",
+                index: 0
+              });
               break;
             case "End":
               event.preventDefault();
-              send({ type: "PAGE.SET", index: context.get("pageSnapPoints").length - 1 });
+              send({
+                type: "PAGE.SET",
+                index: context.get("pageSnapPoints").length - 1
+              });
           }
         };
         return addDomEvent(win, "keydown", onKeyDown, { capture: true });
@@ -890,18 +918,23 @@ var machine = createMachine({
     },
     actions: {
       clearScrollEndTimer({ refs }) {
-        if (refs.get("timeoutRef") == null) return;
-        clearTimeout(refs.get("timeoutRef"));
-        refs.set("timeoutRef", void 0);
+        refs.get("scrollEndTimeout").cancel();
+      },
+      cancelFrames({ refs }) {
+        refs.get("scrollFrame").cancel();
+        refs.get("focusFrame").cancel();
       },
       scrollToPage({ context, event, scope, computed, flush }) {
         const behavior = event.instant ? "instant" : "smooth";
-        const index = clampValue(event.index ?? context.get("page"), 0, context.get("pageSnapPoints").length - 1);
+        const index = clampValue(context.get("page"), 0, context.get("pageSnapPoints").length - 1);
         const el = getItemGroupEl(scope);
         if (!el) return;
         const axis = computed("isHorizontal") ? "left" : "top";
         flush(() => {
-          el.scrollTo({ [axis]: context.get("pageSnapPoints")[index], behavior });
+          el.scrollTo({
+            [axis]: context.get("pageSnapPoints")[index],
+            behavior
+          });
         });
       },
       scrollToPageIfDrifted({ context, scope, computed }) {
@@ -912,7 +945,10 @@ var machine = createMachine({
         const scrollPos = computed("isHorizontal") ? el.scrollLeft : el.scrollTop;
         if (Math.abs(scrollPos - snapPoint) <= DRIFT_THRESHOLD) return;
         const axis = computed("isHorizontal") ? "left" : "top";
-        el.scrollTo({ [axis]: snapPoint, behavior: "instant" });
+        el.scrollTo({
+          [axis]: snapPoint,
+          behavior: "instant"
+        });
       },
       setClosestPage({ context, scope, computed }) {
         const el = getItemGroupEl(scope);
@@ -920,12 +956,7 @@ var machine = createMachine({
         const scrollPosition = computed("isHorizontal") ? el.scrollLeft : el.scrollTop;
         const snapPoints = context.get("pageSnapPoints");
         if (!snapPoints.length) return;
-        const page = snapPoints.reduce((closestIndex, snapPoint, index) => {
-          const currentDistance = Math.abs(snapPoint - scrollPosition);
-          const closestDistance = Math.abs(snapPoints[closestIndex] - scrollPosition);
-          return currentDistance < closestDistance ? index : closestIndex;
-        }, 0);
-        context.set("page", page);
+        context.set("page", getClosestSnapIndex(snapPoints, scrollPosition));
       },
       setNextPage({ context, prop, state }) {
         const loop = state.matches("autoplay") || prop("loop");
@@ -937,17 +968,19 @@ var machine = createMachine({
         const page = prevIndex(context.get("pageSnapPoints"), context.get("page"), { loop });
         context.set("page", page);
       },
-      setMatchingPage({ context, event, computed, scope }) {
+      setMatchingPage({ context, event, computed, scope, prop }) {
         const el = getItemGroupEl(scope);
         if (!el) return;
-        const snapPoint = findSnapPoint(
-          el,
-          computed("isHorizontal") ? "x" : "y",
-          (node) => node.dataset.index === event.index.toString()
-        );
-        if (snapPoint == null) return;
-        const page = context.get("pageSnapPoints").findIndex((point) => Math.abs(point - snapPoint) < 1);
-        context.set("page", page);
+        const pageSnapPoints = context.get("pageSnapPoints");
+        const snapPoint = findSnapPoint(el, computed("isHorizontal") ? "x" : "y", (node) => node.dataset.index === event.index.toString());
+        const page = snapPoint == null ? -1 : pageSnapPoints.findIndex((point) => Math.abs(point - snapPoint) < 1);
+        if (page !== -1) {
+          context.set("page", page);
+          return;
+        }
+        const perMove = getSlidesPerMove(prop("slidesPerMove"), prop("slidesPerPage"));
+        const fallbackPage = getPageForIndex(event.index, perMove, pageSnapPoints.length);
+        if (fallbackPage != null) context.set("page", fallbackPage);
       },
       setPage({ context, event }) {
         const page = event.index ?? context.get("page");
@@ -960,87 +993,87 @@ var machine = createMachine({
         const pageSnapPoints = computed("isHorizontal") ? scrollSnapPoints.x : scrollSnapPoints.y;
         context.set("pageSnapPoints", pageSnapPoints);
         if (!pageSnapPoints.length) return;
-        const index = clampValue(context.get("page"), 0, pageSnapPoints.length - 1);
-        context.set("page", index);
-      },
-      disableScrollSnap({ scope }) {
-        const el = getItemGroupEl(scope);
-        if (!el) return;
-        const styles = getComputedStyle(el);
-        el.dataset.scrollSnapType = styles.getPropertyValue("scroll-snap-type");
-        el.style.setProperty("scroll-snap-type", "none");
+        const page = context.get("page");
+        const index = clampValue(page, 0, pageSnapPoints.length - 1);
+        if (index !== page) context.set("page", index);
       },
       scrollSlides({ scope, event }) {
-        const el = getItemGroupEl(scope);
-        el?.scrollBy({ left: event.left, top: event.top, behavior: "instant" });
+        getItemGroupEl(scope)?.scrollBy({
+          left: event.left,
+          top: event.top,
+          behavior: "instant"
+        });
       },
-      endDragging({ scope, context, computed }) {
+      endDragging({ scope, context, computed, event, refs }) {
         const el = getItemGroupEl(scope);
         if (!el) return;
         const isHorizontal = computed("isHorizontal");
         const scrollPos = isHorizontal ? el.scrollLeft : el.scrollTop;
         const snapPoints = context.get("pageSnapPoints");
         if (!snapPoints.length) return;
-        const closest = snapPoints.reduce((closest2, curr) => {
-          return Math.abs(curr - scrollPos) < Math.abs(closest2 - scrollPos) ? curr : closest2;
-        }, snapPoints[0]);
-        raf(() => {
+        const target = snapPoints[getReleaseSnapIndex(snapPoints, scrollPos, event.velocity)];
+        refs.get("scrollFrame").request(() => {
           el.scrollTo({
-            left: isHorizontal ? closest : el.scrollLeft,
-            top: isHorizontal ? el.scrollTop : closest,
+            left: isHorizontal ? target : el.scrollLeft,
+            top: isHorizontal ? el.scrollTop : target,
             behavior: "smooth"
           });
-          const scrollSnapType = el.dataset.scrollSnapType;
-          if (scrollSnapType) {
-            el.style.setProperty("scroll-snap-type", scrollSnapType);
-            delete el.dataset.scrollSnapType;
-          }
         });
       },
-      focusIndicatorEl({ context, event, scope }) {
+      focusIndicatorEl({ context, event, scope, refs }) {
         if (event.src !== "indicator") return;
         const el = getIndicatorEl(scope, context.get("page"));
         if (!el) return;
-        raf(() => el.focus({ preventScroll: true }));
+        refs.get("focusFrame").request(() => el.focus({ preventScroll: true }));
       },
       invokeDragStart({ context, prop }) {
-        prop("onDragStatusChange")?.({ type: "dragging.start", isDragging: true, page: context.get("page") });
+        prop("onDragStatusChange")?.({
+          type: "dragging.start",
+          isDragging: true,
+          page: context.get("page")
+        });
       },
       invokeDragging({ context, prop }) {
-        prop("onDragStatusChange")?.({ type: "dragging", isDragging: true, page: context.get("page") });
+        prop("onDragStatusChange")?.({
+          type: "dragging",
+          isDragging: true,
+          page: context.get("page")
+        });
       },
       invokeDraggingEnd({ context, prop }) {
-        prop("onDragStatusChange")?.({ type: "dragging.end", isDragging: false, page: context.get("page") });
+        prop("onDragStatusChange")?.({
+          type: "dragging.end",
+          isDragging: false,
+          page: context.get("page")
+        });
       },
       invokeAutoplay({ context, prop }) {
-        prop("onAutoplayStatusChange")?.({ type: "autoplay", isPlaying: true, page: context.get("page") });
+        prop("onAutoplayStatusChange")?.({
+          type: "autoplay",
+          isPlaying: true,
+          page: context.get("page")
+        });
       },
       invokeAutoplayStart({ context, prop }) {
-        prop("onAutoplayStatusChange")?.({ type: "autoplay.start", isPlaying: true, page: context.get("page") });
+        prop("onAutoplayStatusChange")?.({
+          type: "autoplay.start",
+          isPlaying: true,
+          page: context.get("page")
+        });
       },
       invokeAutoplayEnd({ context, prop }) {
-        prop("onAutoplayStatusChange")?.({ type: "autoplay.stop", isPlaying: false, page: context.get("page") });
+        prop("onAutoplayStatusChange")?.({
+          type: "autoplay.stop",
+          isPlaying: false,
+          page: context.get("page")
+        });
       }
     }
   }
 });
-function getPageSnapPoints(totalSlides, slidesPerMove, slidesPerPage) {
-  if (totalSlides == null || slidesPerPage <= 0) {
-    return [];
-  }
-  const snapPoints = [];
-  const perMove = slidesPerMove === "auto" ? Math.floor(slidesPerPage) : slidesPerMove;
-  if (perMove <= 0) {
-    return [];
-  }
-  for (let i = 0; i < totalSlides; i += perMove) {
-    if (i + slidesPerPage > totalSlides) break;
-    snapPoints.push(i);
-  }
-  return snapPoints;
-}
 
 // components/carousel.ts
+var parts2 = anatomy.build();
 var Carousel = class extends Component {
   initMachine(props) {
     return new VanillaMachine(machine, props);
@@ -1054,53 +1087,37 @@ var Carousel = class extends Component {
     return applied;
   }
   render() {
-    const rootEl = this.el.querySelector('[data-scope="carousel"][data-part="root"]') ?? this.el;
+    const rootEl = this.queryPart(parts2.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
-    const controlEl = this.el.querySelector(
-      '[data-scope="carousel"][data-part="control"]'
-    );
+    const controlEl = this.queryPart(parts2.control);
     if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
-    const itemGroupEl = this.el.querySelector(
-      '[data-scope="carousel"][data-part="item-group"]'
-    );
+    const itemGroupEl = this.queryPart(parts2.itemGroup);
     if (itemGroupEl) this.spreadProps(itemGroupEl, this.api.getItemGroupProps());
     const slideCount = Number(this.el.dataset.slideCount) || 0;
     for (let i = 0; i < slideCount; i++) {
-      const itemEl = this.el.querySelector(
-        `[data-scope="carousel"][data-part="item"][data-index="${i}"]`
-      );
+      const itemEl = this.el.querySelector(`[data-carousel-item][data-index="${i}"]`);
       if (itemEl) {
         this.spreadProps(itemEl, this.api.getItemProps({ index: i }));
         this.syncSlideInert(itemEl);
       }
     }
-    const prevTriggerEl = this.el.querySelector(
-      '[data-scope="carousel"][data-part="prev-trigger"]'
-    );
-    if (prevTriggerEl) this.spreadProps(prevTriggerEl, this.api.getPrevTriggerProps());
-    const nextTriggerEl = this.el.querySelector(
-      '[data-scope="carousel"][data-part="next-trigger"]'
-    );
+    const prevTriggerEl = this.queryPart(parts2.previousTrigger);
+    if (prevTriggerEl) this.spreadProps(prevTriggerEl, this.api.getPreviousTriggerProps());
+    const nextTriggerEl = this.queryPart(parts2.nextTrigger);
     if (nextTriggerEl) this.spreadProps(nextTriggerEl, this.api.getNextTriggerProps());
-    const autoplayTriggerEl = this.el.querySelector(
-      '[data-scope="carousel"][data-part="autoplay-trigger"]'
-    );
+    const autoplayTriggerEl = this.queryPart(parts2.autoplayTrigger);
     if (autoplayTriggerEl) this.spreadProps(autoplayTriggerEl, this.api.getAutoplayTriggerProps());
-    const indicatorGroupEl = this.el.querySelector(
-      '[data-scope="carousel"][data-part="indicator-group"]'
-    );
+    const indicatorGroupEl = this.queryPart(parts2.indicatorGroup);
     if (indicatorGroupEl) this.spreadProps(indicatorGroupEl, this.api.getIndicatorGroupProps());
     const indicatorCount = this.api.pageSnapPoints.length;
     for (let i = 0; i < indicatorCount; i++) {
       const indicatorEl = this.el.querySelector(
-        `[data-scope="carousel"][data-part="indicator"][data-index="${i}"]`
+        `[data-carousel-indicator][data-index="${i}"]`
       );
       if (indicatorEl)
         this.spreadProps(indicatorEl, this.api.getIndicatorProps({ index: i }));
     }
-    const progressTextEl = this.el.querySelector(
-      '[data-scope="carousel"][data-part="progress-text"]'
-    );
+    const progressTextEl = this.queryPart(parts2.progressText);
     if (progressTextEl) this.spreadProps(progressTextEl, this.api.getProgressTextProps());
   }
   syncSlideInert(itemEl) {
@@ -1139,14 +1156,14 @@ var CarouselHook = createZagLiveHook({
     }
     const zag = new Carousel(el, {
       id: el.id,
-      slideCount,
+      count: slideCount,
       defaultPage: readCorexPage(el, "defaultPage"),
       dir: getDir(el),
       orientation: getString(el, "orientation"),
       slidesPerPage: getNumber(el, "slidesPerPage"),
       slidesPerMove: getString(el, "slidesPerMove") === "auto" ? "auto" : getNumber(el, "slidesPerMove"),
       loop: getBoolean(el, "loop"),
-      autoplay: getBoolean(el, "autoplay") ? { delay: getNumber(el, "autoplayDelay") } : false,
+      autoPlay: getBoolean(el, "autoplay") ? { delay: getNumber(el, "autoplayDelay") } : false,
       allowMouseDrag: getBoolean(el, "allowMouseDrag"),
       spacing: getString(el, "spacing"),
       padding: getString(el, "padding"),
@@ -1178,7 +1195,7 @@ var CarouselHook = createZagLiveHook({
       zag.api.scrollNext(readInstant(event.detail));
     });
     dom.add("corex:carousel:scroll-prev", (event) => {
-      zag.api.scrollPrev(readInstant(event.detail));
+      zag.api.scrollPrevious(readInstant(event.detail));
     });
     server.add("carousel_play", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
@@ -1194,7 +1211,7 @@ var CarouselHook = createZagLiveHook({
     });
     server.add("carousel_scroll_prev", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
-      zag.api.scrollPrev(readInstant(payload));
+      zag.api.scrollPrevious(readInstant(payload));
     });
     return zag;
   },
@@ -1203,13 +1220,13 @@ var CarouselHook = createZagLiveHook({
     if (slideCount == null || slideCount < 1) return;
     zag.updateProps({
       id: hook.el.id,
-      slideCount,
+      count: slideCount,
       dir: getDir(hook.el),
       orientation: getString(hook.el, "orientation"),
       slidesPerPage: getNumber(hook.el, "slidesPerPage"),
       slidesPerMove: getString(hook.el, "slidesPerMove") === "auto" ? "auto" : getNumber(hook.el, "slidesPerMove"),
       loop: getBoolean(hook.el, "loop"),
-      autoplay: getBoolean(hook.el, "autoplay") ? { delay: getNumber(hook.el, "autoplayDelay") } : false,
+      autoPlay: getBoolean(hook.el, "autoplay") ? { delay: getNumber(hook.el, "autoplayDelay") } : false,
       allowMouseDrag: getBoolean(hook.el, "allowMouseDrag"),
       spacing: getString(hook.el, "spacing"),
       padding: getString(hook.el, "padding"),

@@ -91,7 +91,7 @@ defmodule E2eWeb.DataListTest do
       session
       |> click(
         css(
-          "#data-list-playground #orientation [data-scope='toggle-group'][data-part='item'][data-value='horizontal']",
+          "#data-list-playground #orientation [data-toggle-group-item][data-value='horizontal']",
           visible: :any
         )
       )

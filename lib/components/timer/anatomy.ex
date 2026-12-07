@@ -67,12 +67,12 @@ defmodule Corex.Timer.Anatomy do
           }
 
     @ignored_attrs [
+      "data-timer-area",
       "data-orientation",
       "id",
       "role",
       "aria-label",
       "aria-atomic",
-      "data-scope",
       "data-part"
     ]
 
@@ -107,12 +107,11 @@ defmodule Corex.Timer.Anatomy do
           }
 
     @ignored_attrs [
+      "data-timer-item",
       "id",
       "data-type",
       "style",
       "data-orientation",
-      "data-scope",
-      "data-part",
       "data-value",
       "data-plain",
       "data-state",
@@ -135,11 +134,10 @@ defmodule Corex.Timer.Anatomy do
           }
 
     @ignored_attrs [
+      "data-timer-item-label",
       "id",
       "data-type",
       "data-orientation",
-      "data-part",
-      "data-scope",
       "aria-labelledby",
       "aria-label"
     ]
@@ -173,11 +171,11 @@ defmodule Corex.Timer.Anatomy do
           }
 
     @ignored_attrs [
+      "data-timer-separator",
       "id",
       "aria-hidden",
       "data-orientation",
       "hidden",
-      "data-scope",
       "data-part"
     ]
 
@@ -197,6 +195,7 @@ defmodule Corex.Timer.Anatomy do
           }
 
     @ignored_attrs [
+      "data-timer-action-trigger",
       "hidden",
       "type",
       "aria-label",
@@ -205,8 +204,6 @@ defmodule Corex.Timer.Anatomy do
       "id",
       "disabled",
       "data-disabled",
-      "data-scope",
-      "data-part",
       "tabindex",
       "tabIndex"
     ]

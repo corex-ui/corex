@@ -273,27 +273,27 @@ defmodule Corex.DataTable do
   Use data attributes to target elements:
 
   ```css
-  [data-scope="data-table"][data-part="root"] {}
-  [data-scope="data-table"][data-part="thead"] {}
-  [data-scope="data-table"][data-part="tbody"] {}
-  [data-scope="data-table"][data-part="row"] {}
-  [data-scope="data-table"][data-part="cell"] {}
-  [data-scope="data-table"][data-part="grow-cell"] {}
-  [data-scope="data-table"][data-part="col-grow"] {}
-  [data-scope="data-table"][data-part="sort-header"] {}
-  [data-scope="data-table"][data-part="sort-text"] {}
-  [data-scope="data-table"][data-part="sort-icon-container"] {}
-  [data-scope="data-table"][data-part="sort-trigger"] {}
-  [data-scope="data-table"][data-part="selection-header"] {}
-  [data-scope="data-table"][data-part="selection-cell"] {}
-  [data-scope="data-table"][data-part="action-header"] {}
-  [data-scope="data-table"][data-part="action-cell"] {}
-  [data-scope="data-table"][data-part="actions"] {}
-  [data-scope="data-table"][data-part="empty-row"] {}
-  [data-scope="data-table"][data-part="empty"] {}
+  [data-data-table-root] {}
+  [data-data-table-thead] {}
+  [data-data-table-tbody] {}
+  [data-data-table-row] {}
+  [data-data-table-cell] {}
+  [data-data-table-grow-cell] {}
+  [data-data-table-col-grow] {}
+  [data-data-table-sort-header] {}
+  [data-data-table-sort-text] {}
+  [data-data-table-sort-icon-container] {}
+  [data-data-table-sort-trigger] {}
+  [data-data-table-selection-header] {}
+  [data-data-table-selection-cell] {}
+  [data-data-table-action-header] {}
+  [data-data-table-action-cell] {}
+  [data-data-table-actions] {}
+  [data-data-table-empty-row] {}
+  [data-data-table-empty] {}
   ```
 
-  With the `data-table` class, the stylesheet hides `[data-part="empty-row"]` when it is not the only row in the tbody so list and stream tables can use `<:empty>` without server-side row counts.
+  With the `data-table` class, the stylesheet hides `[data-data-table-empty-row]` when it is not the only row in the tbody so list and stream tables can use `<:empty>` without server-side row counts.
 
   If you wish to use the default Corex styling, use the class `data-table` on the component.
 
@@ -401,15 +401,15 @@ defmodule Corex.DataTable do
 
     ~H"""
     <div tabindex="0" dir={@dir} {@rest}>
-      <table data-scope="data-table" data-part="root">
+      <table data-data-table-root>
         <colgroup>
-          <col :if={@selectable} data-part="col-selection" />
-          <col :for={{_col, index} <- Enum.with_index(@col)} data-part={col_data_part(index, length(@col))} />
-          <col :if={@action != []} data-part="col-action" />
+          <col :if={@selectable} {part_attr(@id, "col-selection")} />
+          <col :for={{_col, index} <- Enum.with_index(@col)} {part_attr(@id, col_data_part(index, length(@col)))} />
+          <col :if={@action != []} {part_attr(@id, "col-action")} />
         </colgroup>
-        <thead data-scope="data-table" data-part="thead">
+        <thead data-data-table-thead>
           <tr>
-            <th :if={@selectable} data-scope="data-table" data-part="selection-header" scope="col" aria-label={@translation.select_all}>
+            <th :if={@selectable} data-data-table-selection-header scope="col" aria-label={@translation.select_all}>
               <Corex.Checkbox.checkbox
                 id={"#{@id}-select-all"}
                 class={@checkbox_class}
@@ -423,24 +423,22 @@ defmodule Corex.DataTable do
                 </:indicator>
               </Corex.Checkbox.checkbox>
             </th>
-            <th :for={{col, index} <- Enum.with_index(@col)} data-scope="data-table" data-part={cell_data_part(index, length(@col))}>
-              <div :if={@on_sort != nil && col[:name]} data-scope="data-table" data-part="sort-header">
-                <span data-scope="data-table" data-part="sort-text">{col[:label]}</span>
-                <span data-scope="data-table" data-part="sort-icon-container">
+            <th :for={{col, index} <- Enum.with_index(@col)} {part_attr(@id, cell_data_part(index, length(@col)))}>
+              <div :if={@on_sort != nil && col[:name]} data-data-table-sort-header>
+                <span data-data-table-sort-text>{col[:label]}</span>
+                <span data-data-table-sort-icon-container>
                   <button
                     phx-click={@on_sort}
                     phx-value-sort_by={col[:name]}
                     phx-value-table_id={@id}
                     aria-label={"Sort by #{col[:label]}"}
-                    data-scope="data-table"
-                    data-part="sort-trigger"
+                    data-data-table-sort-trigger
                     data-active={to_string(@sort_by == col[:name])}
                   >
                     <span
                       :if={@sort_icon != []}
                       :for={icon <- @sort_icon}
-                      data-scope="data-table"
-                      data-part="sort-icon"
+                      data-data-table-sort-icon
                     >
                       {render_slot(icon, %{direction: if(@sort_by == col[:name], do: @sort_order, else: :none)})}
                     </span>
@@ -451,29 +449,28 @@ defmodule Corex.DataTable do
                 {col[:label]}
               </span>
             </th>
-            <th :if={@action != []} data-scope="data-table" data-part="action-header" scope="col">
+            <th :if={@action != []} data-data-table-action-header scope="col">
               {@translation.actions}
             </th>
           </tr>
         </thead>
-        <tbody data-scope="data-table" data-part="tbody" id={@id} phx-update={is_struct(@rows, Phoenix.LiveView.LiveStream) && "stream"}>
-          <tr :if={@empty != []} id={"#{@id}-empty"} data-scope="data-table" data-part="empty-row">
-            <td :if={@selectable} data-scope="data-table" data-part="selection-cell"></td>
+        <tbody data-data-table-tbody id={@id} phx-update={is_struct(@rows, Phoenix.LiveView.LiveStream) && "stream"}>
+          <tr :if={@empty != []} id={"#{@id}-empty"} data-data-table-empty-row>
+            <td :if={@selectable} data-data-table-selection-cell></td>
             <td
               :for={{_col, index} <- Enum.with_index(@col)}
-              data-scope="data-table"
-              data-part={cell_data_part(index, length(@col))}
+              {part_attr(@id, cell_data_part(index, length(@col)))}
             >
-              <div :if={index == 0} data-scope="data-table" data-part="empty">
+              <div :if={index == 0} data-data-table-empty>
                 {render_slot(@empty)}
               </div>
             </td>
-            <td :if={@action != []} data-scope="data-table" data-part="action-cell"></td>
+            <td :if={@action != []} data-data-table-action-cell></td>
           </tr>
           <%= for row <- @rows do %>
             <% row_id = @row_id && @row_id.(row) %>
-            <tr id={row_id} data-scope="data-table" data-part="row" data-clickable={!!@row_click || nil}>
-              <td :if={@selectable} data-scope="data-table" data-part="selection-cell">
+            <tr id={row_id} data-data-table-row data-clickable={!!@row_click || nil}>
+              <td :if={@selectable} data-data-table-selection-cell>
                 <Corex.Checkbox.checkbox
                   id={"#{@id}-select-#{row_id}"}
                   class={@checkbox_class}
@@ -493,13 +490,12 @@ defmodule Corex.DataTable do
               <td
                 :for={{col, index} <- Enum.with_index(@col)}
                 phx-click={@row_click && @row_click.(row)}
-                data-scope="data-table"
-                data-part={cell_data_part(index, length(@col))}
+                {part_attr(@id, cell_data_part(index, length(@col)))}
               >
                 {render_slot(col, @row_item.(row))}
               </td>
-              <td :if={@action != []} data-scope="data-table" data-part="action-cell">
-                <div data-scope="data-table" data-part="actions">
+              <td :if={@action != []} data-data-table-action-cell>
+                <div data-data-table-actions>
                   {render_slot(@action, @row_item.(row))}
                 </div>
               </td>
@@ -539,4 +535,6 @@ defmodule Corex.DataTable do
 
   defp cell_data_part(index, count) when index == count - 1, do: "grow-cell"
   defp cell_data_part(_, _), do: "cell"
+
+  defp part_attr(id, part), do: Corex.Part.attr("data-table", part, id || "")
 end

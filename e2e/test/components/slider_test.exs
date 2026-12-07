@@ -149,7 +149,7 @@ defmodule E2eWeb.SliderTest do
         33.0
       )
       |> Slider.wait_for_has(
-        css("#slider-events-log-client tr[data-part='row']", count: 1),
+        css("#slider-events-log-client tr[data-data-table-row]", count: 1),
         timeout: 10_000
       )
 
@@ -170,7 +170,7 @@ defmodule E2eWeb.SliderTest do
         [30.0, 70.0]
       )
       |> Slider.wait_for_has(
-        css("#slider-events-log-range-client tr[data-part='row']", count: 1),
+        css("#slider-events-log-range-client tr[data-data-table-row]", count: 1),
         timeout: 10_000
       )
 

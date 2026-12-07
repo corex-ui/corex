@@ -1,9 +1,11 @@
-import { connect, machine, type Props, type Api } from "@zag-js/editable";
 import { VanillaMachine } from "@zag-js/vanilla";
+import { connect, machine, anatomy, type Props, type Api } from "@zag-js/editable";
 import { Component, type SchemaOf } from "../lib/core";
 import { syncInputFormAssociation } from "../lib/util";
 
 type Schema = SchemaOf<typeof machine>;
+
+const parts = anatomy.build();
 
 export class Editable extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
@@ -15,13 +17,10 @@ export class Editable extends Component<Props, Api, Schema> {
   }
 
   render(): void {
-    const rootEl =
-      this.el.querySelector<HTMLElement>('[data-scope="editable"][data-part="root"]') ?? this.el;
+    const rootEl = this.queryPart(parts.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
 
-    const controlEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="editable"][data-part="control"]'
-    );
+    const controlEl = this.queryPart(parts.control);
     if (controlEl) {
       this.spreadProps(controlEl, this.api.getControlProps());
       // Zag control props omit data-readonly; keep host/SSR signal for ui-readonly.
@@ -32,12 +31,10 @@ export class Editable extends Component<Props, Api, Schema> {
       }
     }
 
-    const areaEl = this.el.querySelector<HTMLElement>('[data-scope="editable"][data-part="area"]');
+    const areaEl = this.queryPart(parts.area);
     if (areaEl) this.spreadProps(areaEl, this.api.getAreaProps());
 
-    const labelEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="editable"][data-part="label"]'
-    );
+    const labelEl = this.queryPart(parts.label);
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
 
     const formValueEl = this.el.querySelector<HTMLInputElement>(`#${this.el.id}-value`);
@@ -46,29 +43,19 @@ export class Editable extends Component<Props, Api, Schema> {
       syncInputFormAssociation(formValueEl, this.el);
     }
 
-    const inputEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="editable"][data-part="input"]'
-    );
+    const inputEl = this.queryPart(parts.input);
     if (inputEl) this.spreadProps(inputEl, this.api.getInputProps());
 
-    const previewEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="editable"][data-part="preview"]'
-    );
+    const previewEl = this.queryPart(parts.preview);
     if (previewEl) this.spreadProps(previewEl, this.api.getPreviewProps());
 
-    const editTriggerEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="editable"][data-part="edit-trigger"]'
-    );
+    const editTriggerEl = this.queryPart(parts.editTrigger);
     if (editTriggerEl) this.spreadProps(editTriggerEl, this.api.getEditTriggerProps());
 
-    const submitTriggerEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="editable"][data-part="submit-trigger"]'
-    );
+    const submitTriggerEl = this.queryPart(parts.submitTrigger);
     if (submitTriggerEl) this.spreadProps(submitTriggerEl, this.api.getSubmitTriggerProps());
 
-    const cancelTriggerEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="editable"][data-part="cancel-trigger"]'
-    );
+    const cancelTriggerEl = this.queryPart(parts.cancelTrigger);
     if (cancelTriggerEl) this.spreadProps(cancelTriggerEl, this.api.getCancelTriggerProps());
   }
 }

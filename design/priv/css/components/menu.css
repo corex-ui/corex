@@ -2,15 +2,15 @@
 @import "./scrollbar.css";
 
 @layer components {
- .menu[data-loading] [data-scope="menu"][data-part="root"] {
+ .menu[data-loading] [data-menu-root] {
  @apply ui-loading;
  }
 
- .menu[class*="ui-max-height-"] [data-scope="menu"][data-part="content"] {
+ .menu[class*="ui-max-height-"] [data-menu-content] {
  @apply scrollbar scrollbar--sm;
  }
 
- .menu [data-scope="menu"][data-part="content"] {
+ .menu [data-menu-content] {
  @apply scrollbar scrollbar--sm;
 
  border: 1px solid var(--color-border);
@@ -27,7 +27,7 @@
  }
  }
 
- .menu [data-scope="menu"][data-part="root"] > [data-scope="menu"][data-part="trigger"] {
+ .menu [data-menu-root] > [data-menu-trigger] {
  justify-content: space-between;
  width: 100%;
  margin-inline-end: var(--spacing-space);
@@ -35,7 +35,7 @@
  min-width: var(--container-7xs);
  }
 
- .menu [data-scope="menu"][data-part="root"] > [data-scope="menu"][data-part="trigger"] > [data-part="item-text"] {
+ .menu [data-menu-root] > [data-menu-trigger] > [data-menu-item-text] {
  flex: 1 1 0%;
  min-width: 0;
  max-width: 100%;
@@ -47,28 +47,28 @@
  text-align: start;
  }
 
- .menu [data-scope="menu"][data-part="root"] > [data-scope="menu"][data-part="trigger"] > [data-part="indicator"] {
+ .menu [data-menu-root] > [data-menu-trigger] > [data-menu-indicator] {
  flex-shrink: 0;
  }
 
- .menu [data-scope="menu"][data-part="context-trigger"] {
+ .menu [data-menu-context-trigger] {
  border: 1px dashed var(--color-border);
  cursor: context-menu;
  }
 
- .menu [data-scope="menu"][data-part="separator"] {
+ .menu [data-menu-separator] {
  height: 1px;
  width: 100%;
  background: var(--color-border);
  }
 
- .menu [data-scope="menu"][data-part="item-group"] {
+ .menu [data-menu-item-group] {
  display: flex;
  flex-direction: column;
  background-color: transparent;
  }
 
- .menu [data-scope="menu"][data-part="item-group-label"] {
+ .menu [data-menu-item-group-label] {
  display: flex;
  align-items: center;
  font-size: var(--text-sm);
@@ -85,12 +85,12 @@
  pointer-events: none;
  }
 
- .menu [data-scope="menu"][data-part="item-group"]:not(:first-child) [data-part="item-group-label"] {
+ .menu [data-menu-item-group]:not(:first-child) [data-menu-item-group-label] {
  border-top: 1px solid var(--color-border);
  }
 
- .menu [data-scope="menu"][data-part="item"],
- .menu [data-scope="menu"][data-part="trigger-item"] {
+ .menu [data-menu-item],
+ .menu [data-menu-trigger-item] {
  width: 100%;
  min-width: 0;
  box-sizing: border-box;
@@ -99,7 +99,7 @@
  padding-inline: var(--ctl-space, var(--spacing-space));
  }
 
- .menu [data-scope="menu"][data-part="trigger-item"] {
+ .menu [data-menu-trigger-item] {
  display: inline-flex;
  align-items: center;
  flex-direction: row;
@@ -108,12 +108,12 @@
  padding-inline: var(--ctl-space, var(--spacing-space));
  }
 
- .menu [data-scope="menu"][data-part="item"] [data-part="item-indicator"],
- .menu [data-scope="menu"][data-part="trigger-item"] [data-part="item-indicator"] {
+ .menu [data-menu-item] [data-menu-item-indicator],
+ .menu [data-menu-trigger-item] [data-menu-item-indicator] {
  transition: none !important;
  }
 
- .menu [data-scope="menu"][data-part="content"] [data-part="item-text"] {
+ .menu [data-menu-content] [data-menu-item-text] {
  flex: 1 1 0%;
  min-width: 0;
  max-width: 100%;
@@ -129,13 +129,13 @@
  text-align: start;
  }
 
- .menu [data-scope="menu"][data-part="content"] [data-part="item-text"] > .icon,
- .menu [data-scope="menu"][data-part="content"] [data-part="item-text"] > [class^="hero-"] {
+ .menu [data-menu-content] [data-menu-item-text] > .icon,
+ .menu [data-menu-content] [data-menu-item-text] > [class^="hero-"] {
  margin-inline-start: auto;
  flex-shrink: 0;
  }
 
- .menu [data-scope="menu"][data-part="content"] [data-part="item-indicator"] {
+ .menu [data-menu-content] [data-menu-item-indicator] {
  @apply ui-icon;
 
  display: flex;
@@ -148,62 +148,62 @@
  margin-inline-start: auto;
  }
 
- .menu [data-scope="menu"][data-part="indicator"] [class^="hero-"],
- .menu [data-scope="menu"][data-part="content"] [data-part="item-indicator"],
- .menu [data-scope="menu"][data-part="content"] [data-part="item-indicator"] [class^="hero-"] {
+ .menu [data-menu-indicator] [class^="hero-"],
+ .menu [data-menu-content] [data-menu-item-indicator],
+ .menu [data-menu-content] [data-menu-item-indicator] [class^="hero-"] {
  transition: none !important;
  }
 
- .menu [data-scope="menu"][data-part="content"] [data-part="item-indicator"],
- .menu [data-scope="menu"][data-part="content"] [data-part="item"] > [data-part="item-indicator"],
- .menu [data-scope="menu"][data-part="content"] [data-part="trigger-item"] > [data-part="item-indicator"],
- .menu [data-scope="menu"] [data-part="item"][data-state="open"] > [data-part="item-indicator"],
- .menu [data-scope="menu"] [data-part="item-indicator"][data-state="open"],
+ .menu [data-menu-content] [data-menu-item-indicator],
+ .menu [data-menu-content] [data-menu-item] > [data-menu-item-indicator],
+ .menu [data-menu-content] [data-menu-trigger-item] > [data-menu-item-indicator],
+ .menu [data-menu-item][data-state="open"] > [data-menu-item-indicator],
+ .menu [data-menu-item-indicator][data-state="open"],
  .menu
- [data-scope="menu"][data-part="content"]
- [data-part="trigger-item"][data-state="open"]
- > [data-part="item-indicator"] {
+ [data-menu-content]
+ [data-menu-trigger-item][data-state="open"]
+ > [data-menu-item-indicator] {
  transform: none !important;
  }
 
- .menu [data-scope="menu"][data-part="content"] [data-part="item-indicator"] [class^="hero-"],
- .menu [data-scope="menu"][data-part="content"] [data-part="item"] > [data-part="item-indicator"] [class^="hero-"],
+ .menu [data-menu-content] [data-menu-item-indicator] [class^="hero-"],
+ .menu [data-menu-content] [data-menu-item] > [data-menu-item-indicator] [class^="hero-"],
  .menu
- [data-scope="menu"][data-part="content"]
- [data-part="trigger-item"]
- > [data-part="item-indicator"]
+ [data-menu-content]
+ [data-menu-trigger-item]
+ > [data-menu-item-indicator]
  [class^="hero-"] {
  transform: none !important;
  transition: none !important;
  }
 
- .menu [data-scope="menu"][data-part="content"][dir="rtl"] [data-part="item-indicator"] [class^="hero-"],
+ .menu [data-menu-content][dir="rtl"] [data-menu-item-indicator] [class^="hero-"],
  .menu
- [data-scope="menu"][data-part="content"]
- [data-part="item"][dir="rtl"]
- > [data-part="item-indicator"]
+ [data-menu-content]
+ [data-menu-item][dir="rtl"]
+ > [data-menu-item-indicator]
  [class^="hero-"],
  .menu
- [data-scope="menu"][data-part="content"]
- [data-part="trigger-item"][dir="rtl"]
- > [data-part="item-indicator"]
+ [data-menu-content]
+ [data-menu-trigger-item][dir="rtl"]
+ > [data-menu-item-indicator]
  [class^="hero-"],
  .menu
- [data-scope="menu"][data-part="content"]
- [data-part="item-indicator"][dir="rtl"]
+ [data-menu-content]
+ [data-menu-item-indicator][dir="rtl"]
  [class^="hero-"] {
  transform: scaleX(-1) !important;
  }
 
- .menu [data-scope="menu"][data-part="content"] [data-part="item"]:has(> div:has([data-nested="menu"])),
- .menu [data-scope="menu"][data-part="content"] [data-part="trigger-item"]:has(> div:has([data-nested="menu"])) {
+ .menu [data-menu-content] [data-menu-item]:has(> div:has([data-nested="menu"])),
+ .menu [data-menu-content] [data-menu-trigger-item]:has(> div:has([data-nested="menu"])) {
  position: relative;
  }
 
- .menu [data-scope="menu"][data-part="content"]:not([dir="rtl"]) [data-part="item"] > div:has([data-nested="menu"]),
+ .menu [data-menu-content]:not([dir="rtl"]) [data-menu-item] > div:has([data-nested="menu"]),
  .menu
- [data-scope="menu"][data-part="content"]:not([dir="rtl"])
- [data-part="trigger-item"]
+ [data-menu-content]:not([dir="rtl"])
+ [data-menu-trigger-item]
  > div:has([data-nested="menu"]) {
  position: absolute;
  inset-inline-end: 0;
@@ -216,10 +216,10 @@
  pointer-events: none;
  }
 
- .menu [data-scope="menu"][data-part="content"][dir="rtl"] [data-part="item"] > div:has([data-nested="menu"]),
+ .menu [data-menu-content][dir="rtl"] [data-menu-item] > div:has([data-nested="menu"]),
  .menu
- [data-scope="menu"][data-part="content"][dir="rtl"]
- [data-part="trigger-item"]
+ [data-menu-content][dir="rtl"]
+ [data-menu-trigger-item]
  > div:has([data-nested="menu"]) {
  position: absolute;
  inset-inline-start: 0;
@@ -233,13 +233,13 @@
  }
 
  .menu
- [data-scope="menu"][data-part="content"]
- [data-part="item"]
+ [data-menu-content]
+ [data-menu-item]
  > div:has([data-nested="menu"])
  *,
  .menu
- [data-scope="menu"][data-part="content"]
- [data-part="trigger-item"]
+ [data-menu-content]
+ [data-menu-trigger-item]
  > div:has([data-nested="menu"])
  * {
  pointer-events: auto;

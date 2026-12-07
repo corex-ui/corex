@@ -44,7 +44,7 @@ defmodule E2eWeb.EditableTest do
 
       assert_has(
         session,
-        css(~s|##{host} [data-scope="editable"][data-part="input"]|, visible: :any)
+        css(~s|##{host} [data-editable-input]|, visible: :any)
       )
     end
   end
