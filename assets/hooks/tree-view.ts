@@ -98,8 +98,7 @@ const TreeViewHook = createZagLiveHook<TreeViewHookState, TreeView>({
             )
           : null;
         // Branch triggers share data-tree-view-node with leaves. Only leaves navigate.
-        const isItem =
-          !!itemEl && !itemEl.parentElement?.matches("[data-tree-view-node-group]");
+        const isItem = !!itemEl && !itemEl.parentElement?.matches("[data-tree-view-node-group]");
 
         if (redirectOn && isItem) {
           performRedirect(readDomItemRedirect(itemEl, value), { liveSocket: hook.liveSocket });
