@@ -7487,7 +7487,7 @@ var Corex = (() => {
             autoPlay: getBoolean(el, "autoplay") ? { delay: getNumber(el, "autoplayDelay") } : false,
             allowMouseDrag: getBoolean(el, "allowMouseDrag"),
             spacing: getString(el, "spacing"),
-            padding: getString(el, "padding"),
+            itemSpacing: getString(el, "padding"),
             inViewThreshold: getNumber(el, "inViewThreshold"),
             snapType: getString(el, "snapType"),
             autoSize: getBoolean(el, "autoSize"),
@@ -7550,7 +7550,7 @@ var Corex = (() => {
             autoPlay: getBoolean(hook.el, "autoplay") ? { delay: getNumber(hook.el, "autoplayDelay") } : false,
             allowMouseDrag: getBoolean(hook.el, "allowMouseDrag"),
             spacing: getString(hook.el, "spacing"),
-            padding: getString(hook.el, "padding"),
+            itemSpacing: getString(hook.el, "padding"),
             inViewThreshold: getNumber(hook.el, "inViewThreshold"),
             snapType: getString(hook.el, "snapType"),
             autoSize: getBoolean(hook.el, "autoSize")
