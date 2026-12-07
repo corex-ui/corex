@@ -14,7 +14,7 @@ describe("TreeView", () => {
     const branch = document.createElement("div");
     branch.setAttribute("data-tree-view-node-group", "");
     branch.setAttribute("data-path", "0");
-    el.querySelector('[data-tree-view-tree]')?.appendChild(branch);
+    el.querySelector("[data-tree-view-tree]")?.appendChild(branch);
     const c = new TreeView(el, { id: "tv", rootNode: sampleTreeRoot });
     expect(() => c.render()).not.toThrow();
     c.destroy();

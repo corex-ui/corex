@@ -8,8 +8,8 @@ describe("Toggle", () => {
     const el = toggleTree();
     const c = new Toggle(el, { id: el.id } as unknown as ToggleProps);
     c.render();
-    expect(el.querySelector('[data-toggle-control]')).toBeTruthy();
-    expect(el.querySelector('[data-toggle-indicator]')).toBeTruthy();
+    expect(el.querySelector("[data-toggle-control]")).toBeTruthy();
+    expect(el.querySelector("[data-toggle-indicator]")).toBeTruthy();
     c.destroy();
   });
 });

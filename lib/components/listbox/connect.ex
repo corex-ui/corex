@@ -8,13 +8,13 @@ defmodule Corex.Listbox.Connect do
 
   alias Corex.Listbox.Anatomy.{
     Content,
-    List,
     Item,
     ItemGroup,
     ItemGroupLabel,
     ItemIndicator,
     ItemText,
     Label,
+    List,
     Props,
     Root
   }

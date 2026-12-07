@@ -92,9 +92,7 @@ export function syncArrayInputsInPlace(
     );
     container.appendChild(input);
     valueNodes = Array.from(
-      container.querySelectorAll<HTMLInputElement>(
-        `[data-${scope}-array-input]:not([data-empty])`
-      )
+      container.querySelectorAll<HTMLInputElement>(`[data-${scope}-array-input]:not([data-empty])`)
     );
   }
 
@@ -138,9 +136,7 @@ export function syncArrayHiddenInputsForPhoenix(
   const normalized =
     fixedLength !== undefined && fieldTouched && allEmpty ? ([] as string[]) : padded;
 
-  const container = el.querySelector<HTMLElement>(
-    `[data-${scope}-array-inputs]`
-  );
+  const container = el.querySelector<HTMLElement>(`[data-${scope}-array-inputs]`);
 
   if (!container) return;
 

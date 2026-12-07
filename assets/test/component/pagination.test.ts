@@ -109,7 +109,7 @@ describe("applyPhoenixLinkAttrsToNavigableParts", () => {
     elTree.dataset.to = "/items";
     elTree.dataset.redirect = "patch";
     applyPhoenixLinkAttrsToNavigableParts(elTree);
-    const item = elTree.querySelector('[data-pagination-item]');
+    const item = elTree.querySelector("[data-pagination-item]");
     expect(item?.getAttribute("data-phx-link")).toBe("patch");
   });
 });
@@ -198,7 +198,7 @@ describe("Pagination link trigger aria-label", () => {
     });
     pagination.init();
 
-    const next = host.querySelector<HTMLElement>('[data-pagination-next-trigger]');
+    const next = host.querySelector<HTMLElement>("[data-pagination-next-trigger]");
     expect(next?.hasAttribute("data-disabled")).toBe(true);
     expect(next?.hasAttribute("href")).toBe(false);
     expect(next?.hasAttribute("aria-label")).toBe(false);
@@ -247,9 +247,7 @@ describe("Pagination ellipsis template", () => {
     });
     pagination.init();
 
-    const ellipsis = root.querySelector<HTMLElement>(
-      '[data-pagination-ellipsis]'
-    );
+    const ellipsis = root.querySelector<HTMLElement>("[data-pagination-ellipsis]");
     expect(ellipsis?.querySelector("[data-testid='ellipsis-icon']")).toBeTruthy();
     expect(ellipsisTemplate.querySelector("[data-testid='ellipsis-icon']")).toBeTruthy();
 

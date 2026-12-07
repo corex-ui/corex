@@ -1,14 +1,12 @@
 import { VanillaMachine } from "@zag-js/vanilla";
-import { connect, machine, anatomy, type Props, type Api} from "@zag-js/collapsible";
-import {Component, type SchemaOf} from "../lib/core";
-
+import { connect, machine, anatomy, type Props, type Api } from "@zag-js/collapsible";
+import { Component, type SchemaOf } from "../lib/core";
 
 type Schema = SchemaOf<typeof machine>;
 
 const parts = anatomy.build();
 
 export class Collapsible extends Component<Props, Api, Schema> {
-
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -17,7 +15,7 @@ export class Collapsible extends Component<Props, Api, Schema> {
     return this.zagConnect(connect);
   }
 
-    render(): void {
+  render(): void {
     const orientation = this.el.dataset.orientation;
     const rootEl = this.queryPart(parts.root);
     if (rootEl) {

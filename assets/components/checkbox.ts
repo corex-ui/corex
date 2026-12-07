@@ -1,15 +1,13 @@
 import { VanillaMachine } from "@zag-js/vanilla";
-import { connect, machine, anatomy, type Props, type Api} from "@zag-js/checkbox";
-import {Component, corexPart, type SchemaOf} from "../lib/core";
+import { connect, machine, anatomy, type Props, type Api } from "@zag-js/checkbox";
+import { Component, corexPart, type SchemaOf } from "../lib/core";
 import { syncCheckableHiddenInput } from "../lib/checkable-form-sync";
-
 
 type Schema = SchemaOf<typeof machine>;
 
 const parts = anatomy.build();
 
 export class Checkbox extends Component<Props, Api, Schema> {
-
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -18,12 +16,15 @@ export class Checkbox extends Component<Props, Api, Schema> {
     return this.zagConnect(connect);
   }
 
-    render(): void {
+  render(): void {
     const rootEl = this.queryPart(parts.root);
     if (!rootEl) return;
     this.spreadProps(rootEl, this.api.getRootProps());
 
-    const inputEl = this.queryPart<HTMLInputElement>(corexPart("checkbox", "hidden-input"), { root: rootEl, direct: true });
+    const inputEl = this.queryPart<HTMLInputElement>(corexPart("checkbox", "hidden-input"), {
+      root: rootEl,
+      direct: true,
+    });
     if (inputEl instanceof HTMLInputElement) {
       syncCheckableHiddenInput(
         inputEl,

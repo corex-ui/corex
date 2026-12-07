@@ -31,9 +31,7 @@ describe("syncTagsArrayInputsForPhoenix", () => {
       fieldTouched: true,
     });
 
-    const inputs = root.querySelectorAll<HTMLInputElement>(
-      '[data-tags-input-array-input]'
-    );
+    const inputs = root.querySelectorAll<HTMLInputElement>("[data-tags-input-array-input]");
     expect(inputs).toHaveLength(2);
     expect(inputs[0]!.name).toBe("post[tags][]");
     expect(inputs[0]!.value).toBe("alpha");
@@ -50,9 +48,7 @@ describe("syncTagsArrayInputsForPhoenix", () => {
 
     syncTagsArrayInputsForPhoenix(root, ["alpha", "beta"]);
 
-    const inputs = root.querySelectorAll<HTMLInputElement>(
-      '[data-tags-input-array-input]'
-    );
+    const inputs = root.querySelectorAll<HTMLInputElement>("[data-tags-input-array-input]");
     expect(inputs).toHaveLength(2);
     expect(inputs[0]!.name).toBe("");
     expect(inputs[0]!.value).toBe("alpha");
@@ -70,7 +66,7 @@ describe("syncTagsArrayInputsForPhoenix", () => {
     syncTagsArrayInputsForPhoenix(root, []);
 
     const input = root.querySelector<HTMLInputElement>(
-      '[data-tags-input-array-input][data-empty]'
+      "[data-tags-input-array-input][data-empty]"
     )!;
     expect(input.name).toBe("");
     expect(input.value).toBe("");
@@ -87,7 +83,7 @@ describe("syncTagsArrayInputsForPhoenix", () => {
     syncTagsArrayInputsForPhoenix(root, [], undefined, { fieldTouched: true });
 
     const input = root.querySelector<HTMLInputElement>(
-      '[data-tags-input-array-input][data-empty]'
+      "[data-tags-input-array-input][data-empty]"
     )!;
     expect(input.name).toBe("post[tags][]");
   });
@@ -106,9 +102,7 @@ describe("syncTagsArrayInputsForPhoenix", () => {
 
     syncTagsArrayInputsForPhoenix(root, ["alpha"], undefined, { fieldTouched: true });
 
-    const input = root.querySelector<HTMLInputElement>(
-      '[data-tags-input-array-input]'
-    )!;
+    const input = root.querySelector<HTMLInputElement>("[data-tags-input-array-input]")!;
     expect(input.name).toBe("post[tags][]");
     expect(input.hasAttribute("form")).toBe(false);
     form.remove();
@@ -120,9 +114,7 @@ describe("syncTagsArrayInputsForPhoenix", () => {
 
     syncTagsArrayInputsForPhoenix(root, ["alpha"]);
 
-    expect(
-      root.querySelectorAll('[data-tags-input-array-input]')
-    ).toHaveLength(0);
+    expect(root.querySelectorAll("[data-tags-input-array-input]")).toHaveLength(0);
   });
 });
 
@@ -137,9 +129,7 @@ describe("syncTagsInputFormForPhoenix", () => {
 
     syncTagsInputFormForPhoenix(root, ["alpha"]);
 
-    const inputs = root.querySelectorAll<HTMLInputElement>(
-      '[data-tags-input-array-input]'
-    );
+    const inputs = root.querySelectorAll<HTMLInputElement>("[data-tags-input-array-input]");
     expect(inputs).toHaveLength(1);
     expect(inputs[0]!.value).toBe("alpha");
   });

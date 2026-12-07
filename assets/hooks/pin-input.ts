@@ -90,7 +90,9 @@ export function syncPinInputFormForPhoenix(
     return;
   }
 
-  const hiddenInput = el.querySelector<HTMLInputElement>(partSelector(corexPart("pin-input", "hidden-input")));
+  const hiddenInput = el.querySelector<HTMLInputElement>(
+    partSelector(corexPart("pin-input", "hidden-input"))
+  );
   if (!hiddenInput) return;
   if (opts.notifyLiveView === false) {
     setScalarValue(hiddenInput, values.join(""), {

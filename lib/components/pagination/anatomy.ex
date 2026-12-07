@@ -64,7 +64,7 @@ defmodule Corex.Pagination.Anatomy do
       "data-pagination-root",
       "id",
       "dir",
-                  "aria-label"
+      "aria-label"
     ]
 
     def ignored_attrs, do: @ignored_attrs
@@ -96,7 +96,7 @@ defmodule Corex.Pagination.Anatomy do
       "data-pagination-previous-trigger",
       "id",
       "dir",
-                  "type",
+      "type",
       "disabled",
       "data-disabled",
       "href",
@@ -137,7 +137,7 @@ defmodule Corex.Pagination.Anatomy do
       "data-pagination-next-trigger",
       "id",
       "dir",
-                  "type",
+      "type",
       "disabled",
       "data-disabled",
       "href",
@@ -187,7 +187,7 @@ defmodule Corex.Pagination.Anatomy do
       "href",
       "data-phx-link",
       "data-phx-link-state",
-                  "data-index",
+      "data-index",
       "data-selected",
       "aria-current",
       "aria-label",
@@ -213,7 +213,7 @@ defmodule Corex.Pagination.Anatomy do
       "data-pagination-ssr-ellipsis",
       "id",
       "dir",
-                  "tabindex",
+      "tabindex",
       "data-focus",
       "data-focus-visible"
     ]

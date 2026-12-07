@@ -69,9 +69,7 @@ describe("phoenix-form-bridge re-exports", () => {
       fieldTouched: true,
     });
 
-    expect(
-      container.querySelectorAll('[data-tags-input-array-input]')
-    ).toHaveLength(2);
+    expect(container.querySelectorAll("[data-tags-input-array-input]")).toHaveLength(2);
 
     host.remove();
   });

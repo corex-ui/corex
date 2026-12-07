@@ -163,7 +163,9 @@ function isoListFromValues(values: unknown[] | undefined): string[] {
 }
 
 function hiddenValueInputIsoList(el: HTMLElement): string[] {
-  const hiddenInput = el.querySelector<HTMLInputElement>(partSelector(corexPart("date-picker", "value-input")));
+  const hiddenInput = el.querySelector<HTMLInputElement>(
+    partSelector(corexPart("date-picker", "value-input"))
+  );
   if (!hiddenInput?.value) return [];
 
   return hiddenInput.value
@@ -215,7 +217,9 @@ export function syncDatePickerValueInput(
   isoStr: string,
   notifyForm = false
 ): void {
-  const hiddenInput = el.querySelector<HTMLInputElement>(partSelector(corexPart("date-picker", "value-input")));
+  const hiddenInput = el.querySelector<HTMLInputElement>(
+    partSelector(corexPart("date-picker", "value-input"))
+  );
   if (!hiddenInput) return;
 
   if (notifyForm) {

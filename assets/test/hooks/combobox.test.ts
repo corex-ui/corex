@@ -165,9 +165,7 @@ describe("Combobox hook lifecycle", () => {
     callHookMounted(ComboboxHook, hook);
     expect(hook.combobox!.api.value).toEqual(["fra"]);
 
-    const hidden = root.querySelector<HTMLInputElement>(
-      '[data-combobox-hidden-input]'
-    )!;
+    const hidden = root.querySelector<HTMLInputElement>("[data-combobox-hidden-input]")!;
     expect(hidden.value).toBe("fra");
 
     hidden.value = "";

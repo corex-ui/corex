@@ -89,9 +89,7 @@ describe("syncSelectHiddenInputForPhoenix", () => {
 
     syncSelectHiddenInputForPhoenix(root, ["option1", "option2"]);
 
-    const hiddenSelect = root.querySelector<HTMLSelectElement>(
-      '[data-select-hidden-select]'
-    )!;
+    const hiddenSelect = root.querySelector<HTMLSelectElement>("[data-select-hidden-select]")!;
     expect(hiddenSelect.name).toBe("post[tags][]");
     const selected = Array.from(hiddenSelect.selectedOptions).map((option) => option.value);
     expect(selected).toEqual(["option1", "option2"]);
@@ -103,9 +101,7 @@ describe("syncSelectHiddenInputForPhoenix", () => {
 
     syncSelectHiddenInputForPhoenix(root, ["draft"]);
 
-    const valueInput = root.querySelector<HTMLInputElement>(
-      '[data-select-value-input]'
-    )!;
+    const valueInput = root.querySelector<HTMLInputElement>("[data-select-value-input]")!;
     expect(valueInput.value).toBe("draft");
   });
 });
@@ -133,9 +129,7 @@ describe("syncControlledValueInputFromServer", () => {
   it("updates value-input without dispatching change", () => {
     const root = el({ controlled: true, value: "fra" });
     root.innerHTML = `<input data-select-value-input type="text" hidden name="post[country]" value="" />`;
-    const valueInput = root.querySelector<HTMLInputElement>(
-      '[data-select-value-input]'
-    )!;
+    const valueInput = root.querySelector<HTMLInputElement>("[data-select-value-input]")!;
     const changeHandler = vi.fn();
     valueInput.addEventListener("change", changeHandler);
 
@@ -151,9 +145,7 @@ describe("syncControlledValueInputFromServer", () => {
 
     syncControlledValueInputFromServer(root, ["fra"]);
 
-    const valueInput = root.querySelector<HTMLInputElement>(
-      '[data-select-value-input]'
-    )!;
+    const valueInput = root.querySelector<HTMLInputElement>("[data-select-value-input]")!;
     expect(valueInput.value).toBe("fra");
   });
 });
@@ -227,7 +219,7 @@ describe("Select hook morph sync", () => {
     callHookMounted(SelectHook, hook);
 
     const valueText = root.querySelector<HTMLElement>(
-      '[data-select-trigger] [data-select-item-text]'
+      "[data-select-trigger] [data-select-item-text]"
     )!;
     expect(hook.select!.api.value).toEqual(["fra"]);
     expect(valueText.textContent).toBe("France");

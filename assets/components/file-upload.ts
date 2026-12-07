@@ -1,6 +1,13 @@
 import { VanillaMachine } from "@zag-js/vanilla";
-import { connect, machine, type ItemType, anatomy, type Props, type Api} from "@zag-js/file-upload";
-import {Component, partSelector, corexPart, type SchemaOf} from "../lib/core";
+import {
+  connect,
+  machine,
+  type ItemType,
+  anatomy,
+  type Props,
+  type Api,
+} from "@zag-js/file-upload";
+import { Component, partSelector, corexPart, type SchemaOf } from "../lib/core";
 
 const ACCEPTED: ItemType = "accepted";
 
@@ -85,13 +92,11 @@ function setInputFiles(inputEl: HTMLInputElement, files: File[]): void {
   }
 }
 
-
 type Schema = SchemaOf<typeof machine>;
 
 const parts = anatomy.build();
 
 export class FileUpload extends Component<Props, Api, Schema> {
-
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -103,14 +108,13 @@ export class FileUpload extends Component<Props, Api, Schema> {
   private previewCleanup = new Map<HTMLElement, VoidFunction>();
   private sentinelSnapshot = "";
 
-    cleanupPreviews(): void {
+  cleanupPreviews(): void {
     for (const cleanup of this.previewCleanup.values()) cleanup();
     this.previewCleanup.clear();
   }
 
   render(): void {
-    const rootEl =
-      this.queryPart(parts.root) ?? this.el;
+    const rootEl = this.queryPart(parts.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
 
     const labelEl = this.queryPart(parts.label);
@@ -208,7 +212,9 @@ export class FileUpload extends Component<Props, Api, Schema> {
 
   syncFormSubmitInputs(opts: { forSubmit?: boolean } = {}): void {
     const fileInput = this.queryPart<HTMLInputElement>(corexPart("file-upload", "hidden-input"));
-    const sentinel = this.el.querySelector<HTMLInputElement>(partSelector(corexPart("file-upload", "hidden-input-sentinel")));
+    const sentinel = this.el.querySelector<HTMLInputElement>(
+      partSelector(corexPart("file-upload", "hidden-input-sentinel"))
+    );
     const files = this.api.acceptedFiles;
     const name = this.el.dataset.submitName ?? this.el.dataset.name;
     const fieldUsed = this.el.dataset.fieldUsed === "true";
@@ -234,16 +240,20 @@ export class FileUpload extends Component<Props, Api, Schema> {
 
     const labelFieldName = labelFieldNameFor(fieldName);
 
-    const region =
-      this.queryPart<HTMLInputElement>(corexPart("file-upload", "region")) ??
-      this.el;
+    const region = this.queryPart<HTMLInputElement>(corexPart("file-upload", "region")) ?? this.el;
 
-    let labelInput = this.queryPart<HTMLInputElement>(corexPart("file-upload", "accepted-names-hidden"), { root: region });
+    let labelInput = this.queryPart<HTMLInputElement>(
+      corexPart("file-upload", "accepted-names-hidden"),
+      { root: region }
+    );
 
     if (!labelInput) {
       labelInput = document.createElement("input");
       labelInput.type = "hidden";
-      labelInput.setAttribute(corexPart("file-upload", "accepted-names-hidden").attr, this.machine.scope.id ?? "");
+      labelInput.setAttribute(
+        corexPart("file-upload", "accepted-names-hidden").attr,
+        this.machine.scope.id ?? ""
+      );
       region.appendChild(labelInput);
     }
 
@@ -271,7 +281,9 @@ export class FileUpload extends Component<Props, Api, Schema> {
   }
 
   private touchSentinel(): void {
-    const sentinel = this.el.querySelector<HTMLInputElement>(partSelector(corexPart("file-upload", "hidden-input-sentinel")));
+    const sentinel = this.el.querySelector<HTMLInputElement>(
+      partSelector(corexPart("file-upload", "hidden-input-sentinel"))
+    );
     if (!sentinel) return;
     const snap = this.api.acceptedFiles.map((f) => fileKeyFor(f)).join(",");
     if (snap === this.sentinelSnapshot) return;
@@ -297,13 +309,15 @@ export class FileUpload extends Component<Props, Api, Schema> {
       if (!desiredSet.has(k)) {
         const li = byKey.get(k);
         if (!li) continue;
-        li.querySelectorAll<HTMLElement>('img[data-file-upload-item-preview-image]').forEach((img) => {
-          const c = this.previewCleanup.get(img);
-          if (c) {
-            c();
-            this.previewCleanup.delete(img);
+        li.querySelectorAll<HTMLElement>("img[data-file-upload-item-preview-image]").forEach(
+          (img) => {
+            const c = this.previewCleanup.get(img);
+            if (c) {
+              c();
+              this.previewCleanup.delete(img);
+            }
           }
-        });
+        );
         li.remove();
         byKey.delete(k);
       }

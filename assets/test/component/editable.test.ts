@@ -7,8 +7,8 @@ describe("Editable", () => {
     const el = editableTree();
     const c = new Editable(el, { id: el.id, defaultValue: "Edit me" });
     c.render();
-    expect(el.querySelector('[data-editable-preview]')).toBeTruthy();
-    expect(el.querySelector('[data-editable-input]')).toBeTruthy();
+    expect(el.querySelector("[data-editable-preview]")).toBeTruthy();
+    expect(el.querySelector("[data-editable-input]")).toBeTruthy();
     c.destroy();
   });
 

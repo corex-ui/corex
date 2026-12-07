@@ -45,7 +45,9 @@ function syncColorHiddenAndNotify(el: HTMLElement, valueAsString: string | undef
   if (valueAsString === undefined) {
     return;
   }
-  const hidden = el.querySelector<HTMLInputElement>(partSelector(corexPart("color-picker", "hidden-input")));
+  const hidden = el.querySelector<HTMLInputElement>(
+    partSelector(corexPart("color-picker", "hidden-input"))
+  );
   if (hidden) {
     notifyPhoenixFormChange(hidden, valueAsString, { force: true });
   }

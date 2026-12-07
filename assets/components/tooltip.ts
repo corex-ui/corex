@@ -1,14 +1,12 @@
 import { VanillaMachine } from "@zag-js/vanilla";
-import { connect, machine, anatomy, type Props, type Api} from "@zag-js/tooltip";
-import {Component, partSelector, type SchemaOf} from "../lib/core";
-
+import { connect, machine, anatomy, type Props, type Api } from "@zag-js/tooltip";
+import { Component, partSelector, type SchemaOf } from "../lib/core";
 
 type Schema = SchemaOf<typeof machine>;
 
 const parts = anatomy.build();
 
 export class Tooltip extends Component<Props, Api, Schema> {
-
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -17,7 +15,7 @@ export class Tooltip extends Component<Props, Api, Schema> {
     return this.zagConnect(connect);
   }
 
-    syncDom(): void {
+  syncDom(): void {
     this.api = this.initApi();
     this.render();
   }

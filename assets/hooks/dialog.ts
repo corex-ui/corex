@@ -25,8 +25,7 @@ type DialogHookState = {
   previousOpen?: boolean;
 };
 
-const DIALOG_SCALE_SELECTOR =
-  '[data-dialog-backdrop], [data-dialog-content]';
+const DIALOG_SCALE_SELECTOR = "[data-dialog-backdrop], [data-dialog-content]";
 
 export function readDialogLayoutProps(el: HTMLElement) {
   const role = getString(el, "role", ["dialog", "alertdialog"] as const) ?? "dialog";

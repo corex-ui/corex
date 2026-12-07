@@ -46,7 +46,9 @@ export class SignaturePad extends Component<Props, Api, Schema> {
       segment.innerHTML = "";
       this.imageURL = "";
       this.paths = [];
-      const hiddenInput = this.queryPart<HTMLInputElement>(corexPart("signature-pad", "hidden-input"));
+      const hiddenInput = this.queryPart<HTMLInputElement>(
+        corexPart("signature-pad", "hidden-input")
+      );
       if (hiddenInput && hiddenInput.value !== "") {
         hiddenInput.value = "";
       }
@@ -64,7 +66,10 @@ export class SignaturePad extends Component<Props, Api, Schema> {
 
     if (this.api.currentPath) {
       const currentPathEl = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      currentPathEl.setAttribute(corexPart("signature-pad", "current-path").attr, this.machine.scope.id ?? "");
+      currentPathEl.setAttribute(
+        corexPart("signature-pad", "current-path").attr,
+        this.machine.scope.id ?? ""
+      );
       this.spreadProps(currentPathEl, this.api.getSegmentPathProps({ path: this.api.currentPath }));
       segment.appendChild(currentPathEl);
     }
@@ -94,9 +99,7 @@ export class SignaturePad extends Component<Props, Api, Schema> {
       this.applyPartDir(segment);
     }
 
-    const guide = rootEl.querySelector<SVGRectElement | HTMLElement>(
-      '[data-signature-pad-guide]'
-    );
+    const guide = rootEl.querySelector<SVGRectElement | HTMLElement>("[data-signature-pad-guide]");
     if (guide) {
       this.spreadProps(guide, this.api.getGuideProps());
       this.applyPartDir(guide);
@@ -108,7 +111,10 @@ export class SignaturePad extends Component<Props, Api, Schema> {
       this.applyPartDir(clearBtn);
     }
 
-    const hiddenInput = this.queryPart<HTMLInputElement>(corexPart("signature-pad", "hidden-input"), { root: rootEl });
+    const hiddenInput = this.queryPart<HTMLInputElement>(
+      corexPart("signature-pad", "hidden-input"),
+      { root: rootEl }
+    );
     if (hiddenInput) {
       this.spreadProps(
         hiddenInput,

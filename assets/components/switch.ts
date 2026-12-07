@@ -1,15 +1,13 @@
 import { VanillaMachine } from "@zag-js/vanilla";
-import { connect, machine, anatomy, type Props, type Api} from "@zag-js/switch";
-import {Component, corexPart, type SchemaOf} from "../lib/core";
+import { connect, machine, anatomy, type Props, type Api } from "@zag-js/switch";
+import { Component, corexPart, type SchemaOf } from "../lib/core";
 import { syncCheckableHiddenInput } from "../lib/checkable-form-sync";
-
 
 type Schema = SchemaOf<typeof machine>;
 
 const parts = anatomy.build();
 
 export class Switch extends Component<Props, Api, Schema> {
-
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -18,12 +16,15 @@ export class Switch extends Component<Props, Api, Schema> {
     return this.zagConnect(connect);
   }
 
-    render(): void {
+  render(): void {
     const rootEl = this.queryPart(parts.root);
     if (!rootEl) return;
     this.spreadProps(rootEl, this.api.getRootProps());
 
-    const inputEl = this.queryPart<HTMLInputElement>(corexPart("switch", "hidden-input"), { root: rootEl, direct: true });
+    const inputEl = this.queryPart<HTMLInputElement>(corexPart("switch", "hidden-input"), {
+      root: rootEl,
+      direct: true,
+    });
     if (inputEl instanceof HTMLInputElement) {
       syncCheckableHiddenInput(
         inputEl,
@@ -34,11 +35,9 @@ export class Switch extends Component<Props, Api, Schema> {
       );
     }
 
-    rootEl
-      .querySelectorAll<HTMLElement>(':scope > [data-switch-label]')
-      .forEach((labelEl) => {
-        this.spreadProps(labelEl, this.api.getLabelProps());
-      });
+    rootEl.querySelectorAll<HTMLElement>(":scope > [data-switch-label]").forEach((labelEl) => {
+      this.spreadProps(labelEl, this.api.getLabelProps());
+    });
 
     const controlEl = this.queryPart(parts.control, { root: rootEl, direct: true });
     if (controlEl) {

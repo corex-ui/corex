@@ -63,11 +63,7 @@ defmodule E2eWeb.RadioGroupModel do
         visible: :any
       )
     )
-    |> click(
-      css(
-        ~s|section##{section_dom_id} [data-radio-group-item][data-value="#{value}"]|
-      )
-    )
+    |> click(css(~s|section##{section_dom_id} [data-radio-group-item][data-value="#{value}"]|))
   end
 
   def click_item_by_host_id(session, host_dom_id, value) do
@@ -79,9 +75,7 @@ defmodule E2eWeb.RadioGroupModel do
     |> assert_has(
       css(~s|##{host_dom_id}[phx-hook="RadioGroup"]:not([data-loading])|, visible: :any)
     )
-    |> click(
-      css(~s|##{host_dom_id} [data-radio-group-item][data-value="#{value}"]|)
-    )
+    |> click(css(~s|##{host_dom_id} [data-radio-group-item][data-value="#{value}"]|))
   end
 
   def item_checked_in_section?(session, section_dom_id, value) do
@@ -96,9 +90,7 @@ defmodule E2eWeb.RadioGroupModel do
   def item_checked_by_host_id?(session, host_dom_id, value) do
     has?(
       session,
-      css(
-        "##{host_dom_id} [data-radio-group-item][data-value='#{value}'][data-state='checked']"
-      )
+      css("##{host_dom_id} [data-radio-group-item][data-value='#{value}'][data-state='checked']")
     )
   end
 
@@ -141,9 +133,7 @@ defmodule E2eWeb.RadioGroupModel do
   def wait_item_checked_by_host_id(session, host_dom_id, value, opts \\ []) do
     wait_for_has(
       session,
-      css(
-        "##{host_dom_id} [data-radio-group-item][data-value='#{value}'][data-state='checked']"
-      ),
+      css("##{host_dom_id} [data-radio-group-item][data-value='#{value}'][data-state='checked']"),
       opts
     )
 
@@ -153,9 +143,7 @@ defmodule E2eWeb.RadioGroupModel do
   def wait_item_not_checked_by_host_id(session, host_dom_id, value, opts \\ []) do
     wait_for_refute_has(
       session,
-      css(
-        "##{host_dom_id} [data-radio-group-item][data-value='#{value}'][data-state='checked']"
-      ),
+      css("##{host_dom_id} [data-radio-group-item][data-value='#{value}'][data-state='checked']"),
       opts
     )
 

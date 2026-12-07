@@ -33,8 +33,8 @@ type AccordionHookState = {
   lastValue?: string[];
 };
 
-const ITEM_CONTENT_SELECTOR = '[data-accordion-item-content]';
-const ITEM_SELECTOR = '[data-accordion-item]';
+const ITEM_CONTENT_SELECTOR = "[data-accordion-item-content]";
+const ITEM_SELECTOR = "[data-accordion-item]";
 const resolveAccordionValue = closestPartValue(ITEM_SELECTOR);
 
 export function readAccordionLayoutProps(el: HTMLElement) {

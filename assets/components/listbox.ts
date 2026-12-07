@@ -56,43 +56,37 @@ export class Listbox extends Component<Props<Item>, Api, Schema> {
     const contentEl = this.queryPart(parts.content);
     if (!contentEl) return;
 
-    const isOwnedByContent = (el: Element) =>
-      el.closest('[data-listbox-content]') === contentEl;
+    const isOwnedByContent = (el: Element) => el.closest("[data-listbox-content]") === contentEl;
 
-    contentEl
-      .querySelectorAll<HTMLElement>('[data-listbox-item-group]')
-      .forEach((groupEl) => {
-        if (!isOwnedByContent(groupEl)) return;
-        const groupId = groupEl.dataset.id ?? "";
-        this.spreadProps(groupEl, this.api.getItemGroupProps({ id: groupId }));
-        const labelEl = this.queryPart(parts.itemGroupLabel, { root: groupEl });
-        if (labelEl) {
-          this.spreadProps(labelEl, this.api.getItemGroupLabelProps({ htmlFor: groupId }));
-        }
-      });
+    contentEl.querySelectorAll<HTMLElement>("[data-listbox-item-group]").forEach((groupEl) => {
+      if (!isOwnedByContent(groupEl)) return;
+      const groupId = groupEl.dataset.id ?? "";
+      this.spreadProps(groupEl, this.api.getItemGroupProps({ id: groupId }));
+      const labelEl = this.queryPart(parts.itemGroupLabel, { root: groupEl });
+      if (labelEl) {
+        this.spreadProps(labelEl, this.api.getItemGroupLabelProps({ htmlFor: groupId }));
+      }
+    });
 
-    contentEl
-      .querySelectorAll<HTMLElement>('[data-listbox-item]')
-      .forEach((itemEl) => {
-        if (!isOwnedByContent(itemEl)) return;
-        const value = itemEl.dataset.value ?? "";
-        const item = this.options.find((i) => String(itemValue(i)) === String(value));
-        if (!item) return;
-        this.spreadProps(itemEl, this.api.getItemProps({ item }));
-        const textEl = this.queryPart(parts.itemText, { root: itemEl });
-        if (textEl) {
-          this.spreadProps(textEl, this.api.getItemTextProps({ item }));
-        }
-        const indicatorEl = this.queryPart(parts.itemIndicator, { root: itemEl });
-        if (indicatorEl) {
-          this.spreadProps(indicatorEl, this.api.getItemIndicatorProps({ item }));
-        }
-      });
+    contentEl.querySelectorAll<HTMLElement>("[data-listbox-item]").forEach((itemEl) => {
+      if (!isOwnedByContent(itemEl)) return;
+      const value = itemEl.dataset.value ?? "";
+      const item = this.options.find((i) => String(itemValue(i)) === String(value));
+      if (!item) return;
+      this.spreadProps(itemEl, this.api.getItemProps({ item }));
+      const textEl = this.queryPart(parts.itemText, { root: itemEl });
+      if (textEl) {
+        this.spreadProps(textEl, this.api.getItemTextProps({ item }));
+      }
+      const indicatorEl = this.queryPart(parts.itemIndicator, { root: itemEl });
+      if (indicatorEl) {
+        this.spreadProps(indicatorEl, this.api.getItemIndicatorProps({ item }));
+      }
+    });
   }
 
   render(): void {
-    const rootEl =
-      this.queryPart(parts.root) ?? this.el;
+    const rootEl = this.queryPart(parts.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
 
     const labelEl = this.queryPart(parts.label);

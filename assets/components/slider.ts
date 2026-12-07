@@ -76,8 +76,7 @@ export class Slider extends Component<Props, Api, Schema> {
   }
 
   render(): void {
-    const rootEl =
-      this.queryPart(parts.root) ?? this.el;
+    const rootEl = this.queryPart(parts.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
 
     const labelEl = this.queryPart(parts.label);
@@ -96,33 +95,29 @@ export class Slider extends Component<Props, Api, Schema> {
     const gatedName = this.el.dataset.name;
     const gateHiddenName = Boolean(submitName && !gatedName);
 
-    this.el
-      .querySelectorAll<HTMLElement>('[data-slider-thumb]')
-      .forEach((thumbEl) => {
-        const index = thumbIndex(thumbEl);
-        this.spreadProps(thumbEl, this.api.getThumbProps({ index }));
-      });
+    this.el.querySelectorAll<HTMLElement>("[data-slider-thumb]").forEach((thumbEl) => {
+      const index = thumbIndex(thumbEl);
+      this.spreadProps(thumbEl, this.api.getThumbProps({ index }));
+    });
 
-    this.el
-      .querySelectorAll<HTMLElement>('[data-slider-hidden-input]')
-      .forEach((hiddenEl) => {
-        if (!(hiddenEl instanceof HTMLInputElement)) return;
-        const index = thumbIndex(hiddenEl);
-        const value = this.api.value[index];
-        syncHiddenInputValue(
-          hiddenEl,
-          this.el,
-          value === undefined ? "" : String(value),
-          (el, props) => this.spreadProps(el, props),
-          this.api.getHiddenInputProps({ index }) as Record<string, unknown>
-        );
-        if (gateHiddenName) {
-          hiddenEl.removeAttribute("name");
-          hiddenEl.removeAttribute("form");
-        } else if (submitName && !hiddenEl.getAttribute("name")) {
-          hiddenEl.setAttribute("name", submitName);
-        }
-      });
+    this.el.querySelectorAll<HTMLElement>("[data-slider-hidden-input]").forEach((hiddenEl) => {
+      if (!(hiddenEl instanceof HTMLInputElement)) return;
+      const index = thumbIndex(hiddenEl);
+      const value = this.api.value[index];
+      syncHiddenInputValue(
+        hiddenEl,
+        this.el,
+        value === undefined ? "" : String(value),
+        (el, props) => this.spreadProps(el, props),
+        this.api.getHiddenInputProps({ index }) as Record<string, unknown>
+      );
+      if (gateHiddenName) {
+        hiddenEl.removeAttribute("name");
+        hiddenEl.removeAttribute("form");
+      } else if (submitName && !hiddenEl.getAttribute("name")) {
+        hiddenEl.setAttribute("name", submitName);
+      }
+    });
 
     const valueTextEl = this.queryPart(parts.valueText);
     if (valueTextEl) {
@@ -135,14 +130,12 @@ export class Slider extends Component<Props, Api, Schema> {
     const markerGroupEl = this.queryPart(parts.markerGroup);
     if (markerGroupEl) this.spreadProps(markerGroupEl, this.api.getMarkerGroupProps());
 
-    this.el
-      .querySelectorAll<HTMLElement>('[data-slider-marker]')
-      .forEach((markerEl) => {
-        const valueStr = markerEl.dataset.value;
-        if (valueStr == null) return;
-        const value = Number(valueStr);
-        if (Number.isNaN(value)) return;
-        this.spreadProps(markerEl, this.api.getMarkerProps({ value }));
-      });
+    this.el.querySelectorAll<HTMLElement>("[data-slider-marker]").forEach((markerEl) => {
+      const valueStr = markerEl.dataset.value;
+      if (valueStr == null) return;
+      const value = Number(valueStr);
+      if (Number.isNaN(value)) return;
+      this.spreadProps(markerEl, this.api.getMarkerProps({ value }));
+    });
   }
 }

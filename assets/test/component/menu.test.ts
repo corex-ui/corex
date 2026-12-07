@@ -88,7 +88,7 @@ describe("Menu", () => {
     el.id = "menu:disabled-trigger";
     document.body.appendChild(el);
 
-    const trigger = el.querySelector<HTMLElement>('[data-menu-trigger]')!;
+    const trigger = el.querySelector<HTMLElement>("[data-menu-trigger]")!;
     trigger.setAttribute("disabled", "");
 
     const menu = new Menu(el, { id: "disabled-trigger" });
@@ -106,7 +106,7 @@ describe("Menu", () => {
     el.id = "menu:disabled-toggle";
     document.body.appendChild(el);
 
-    const trigger = el.querySelector<HTMLElement>('[data-menu-trigger]')!;
+    const trigger = el.querySelector<HTMLElement>("[data-menu-trigger]")!;
     trigger.setAttribute("aria-disabled", "true");
     trigger.setAttribute("tabindex", "-1");
     trigger.setAttribute("disabled", "");
@@ -144,7 +144,7 @@ describe("Menu", () => {
     positioner.setAttribute("data-menu-positioner", "");
     el.appendChild(positioner);
 
-    const content = el.querySelector<HTMLElement>('[data-menu-content]')!;
+    const content = el.querySelector<HTMLElement>("[data-menu-content]")!;
     const item = document.createElement("div");
     item.setAttribute("data-menu-item", "");
     item.dataset.value = "a";

@@ -1,17 +1,15 @@
 import { VanillaMachine } from "@zag-js/vanilla";
-import { connect, machine, anatomy, type Props, type Api} from "@zag-js/number-input";
-import {Component, corexPart, type SchemaOf} from "../lib/core";
+import { connect, machine, anatomy, type Props, type Api } from "@zag-js/number-input";
+import { Component, corexPart, type SchemaOf } from "../lib/core";
 import { getNumber } from "../lib/util";
 import { resolveNumberInputSubmitValue } from "../lib/number-input-format";
 import { syncHiddenInputValue } from "../lib/value-form-sync";
-
 
 type Schema = SchemaOf<typeof machine>;
 
 const parts = anatomy.build();
 
 export class NumberInput extends Component<Props, Api, Schema> {
-
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -20,10 +18,8 @@ export class NumberInput extends Component<Props, Api, Schema> {
     return this.zagConnect(connect);
   }
 
-    render(): void {
-    const rootEl =
-      this.queryPart(parts.root) ??
-      this.el;
+  render(): void {
+    const rootEl = this.queryPart(parts.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
 
     const labelEl = this.queryPart(parts.label);

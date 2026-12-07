@@ -1,12 +1,11 @@
 import { VanillaMachine } from "@zag-js/vanilla";
-import { connect, machine, parse, type Props, type Api} from "@zag-js/color-picker";
-import {Component, type SchemaOf} from "../lib/core";
+import { connect, machine, parse, type Props, type Api } from "@zag-js/color-picker";
+import { Component, type SchemaOf } from "../lib/core";
 import { syncHiddenInputValue } from "../lib/value-form-sync";
 
 type Schema = SchemaOf<typeof machine>;
 
 export class ColorPicker extends Component<Props, Api, Schema> {
-
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -15,7 +14,7 @@ export class ColorPicker extends Component<Props, Api, Schema> {
     return this.zagConnect(connect);
   }
 
-    private reassertSwatchColor(swatchEl: HTMLElement, colorValue: unknown): void {
+  private reassertSwatchColor(swatchEl: HTMLElement, colorValue: unknown): void {
     this.spreadProps(swatchEl, this.api.getSwatchProps({ value: colorValue as never }));
     let color =
       typeof colorValue === "string"
@@ -41,13 +40,15 @@ export class ColorPicker extends Component<Props, Api, Schema> {
   }
 
   render(): void {
-    const rootEl = this.el.querySelector<HTMLElement>('[data-color-picker-root]');
+    const rootEl = this.el.querySelector<HTMLElement>("[data-color-picker-root]");
     if (rootEl) this.spreadProps(rootEl, this.api.getRootProps());
 
-    const labelEl = this.el.querySelector<HTMLElement>('[data-color-picker-label]');
+    const labelEl = this.el.querySelector<HTMLElement>("[data-color-picker-label]");
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
 
-    const hiddenInputEl = this.el.querySelector<HTMLInputElement>('[data-color-picker-hidden-input]');
+    const hiddenInputEl = this.el.querySelector<HTMLInputElement>(
+      "[data-color-picker-hidden-input]"
+    );
     if (hiddenInputEl) {
       syncHiddenInputValue(
         hiddenInputEl,
@@ -58,21 +59,21 @@ export class ColorPicker extends Component<Props, Api, Schema> {
       );
     }
 
-    const controlEl = this.el.querySelector<HTMLElement>('[data-color-picker-control]');
+    const controlEl = this.el.querySelector<HTMLElement>("[data-color-picker-control]");
     if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
 
-    const triggerEl = this.el.querySelector<HTMLElement>('[data-color-picker-trigger]');
+    const triggerEl = this.el.querySelector<HTMLElement>("[data-color-picker-trigger]");
     if (triggerEl) this.spreadProps(triggerEl, this.api.getTriggerProps());
 
     const transparencyGrids = this.el.querySelectorAll<HTMLElement>(
-      '[data-color-picker-transparency-grid]'
+      "[data-color-picker-transparency-grid]"
     );
     transparencyGrids.forEach((el) => {
       const size = el.getAttribute("data-size") || "12px";
       this.spreadProps(el, this.api.getTransparencyGridProps({ size }));
     });
 
-    const triggerSwatch = triggerEl?.querySelector<HTMLElement>('[data-color-picker-swatch]');
+    const triggerSwatch = triggerEl?.querySelector<HTMLElement>("[data-color-picker-swatch]");
     if (triggerSwatch) {
       this.reassertSwatchColor(triggerSwatch, this.api.value);
     }
@@ -91,19 +92,19 @@ export class ColorPicker extends Component<Props, Api, Schema> {
       this.spreadProps(el, this.api.getChannelInputProps({ channel: "alpha" }))
     );
 
-    const positionerEl = this.el.querySelector<HTMLElement>('[data-color-picker-positioner]');
+    const positionerEl = this.el.querySelector<HTMLElement>("[data-color-picker-positioner]");
     if (positionerEl) this.spreadProps(positionerEl, this.api.getPositionerProps());
 
-    const contentEl = this.el.querySelector<HTMLElement>('[data-color-picker-content]');
+    const contentEl = this.el.querySelector<HTMLElement>("[data-color-picker-content]");
     if (contentEl) this.spreadProps(contentEl, this.api.getContentProps());
 
-    const areaEl = this.el.querySelector<HTMLElement>('[data-color-picker-area]');
+    const areaEl = this.el.querySelector<HTMLElement>("[data-color-picker-area]");
     if (areaEl) this.spreadProps(areaEl, this.api.getAreaProps());
 
-    const areaBgEl = this.el.querySelector<HTMLElement>('[data-color-picker-area-background]');
+    const areaBgEl = this.el.querySelector<HTMLElement>("[data-color-picker-area-background]");
     if (areaBgEl) this.spreadProps(areaBgEl, this.api.getAreaBackgroundProps());
 
-    const areaThumbEl = this.el.querySelector<HTMLElement>('[data-color-picker-area-thumb]');
+    const areaThumbEl = this.el.querySelector<HTMLElement>("[data-color-picker-area-thumb]");
     if (areaThumbEl) this.spreadProps(areaThumbEl, this.api.getAreaThumbProps());
 
     const hueSliderEl = this.el.querySelector<HTMLElement>(
@@ -175,16 +176,16 @@ export class ColorPicker extends Component<Props, Api, Schema> {
       this.spreadProps(el, this.api.getChannelInputProps({ channel: "blue" }))
     );
 
-    const swatchGroupEl = this.el.querySelector<HTMLElement>('[data-color-picker-swatch-group]');
+    const swatchGroupEl = this.el.querySelector<HTMLElement>("[data-color-picker-swatch-group]");
     if (swatchGroupEl) this.spreadProps(swatchGroupEl, this.api.getSwatchGroupProps());
 
     const swatchTriggers = this.el.querySelectorAll<HTMLElement>(
-      '[data-color-picker-swatch-trigger][data-value]'
+      "[data-color-picker-swatch-trigger][data-value]"
     );
     swatchTriggers.forEach((trigger) => {
       const value = trigger.getAttribute("data-value");
       if (value) this.spreadProps(trigger, this.api.getSwatchTriggerProps({ value }));
-      const swatchEl = trigger.querySelector<HTMLElement>('[data-color-picker-swatch][data-value]');
+      const swatchEl = trigger.querySelector<HTMLElement>("[data-color-picker-swatch][data-value]");
       if (swatchEl) {
         const swatchValue = swatchEl.getAttribute("data-value");
         if (swatchValue) this.reassertSwatchColor(swatchEl, swatchValue);

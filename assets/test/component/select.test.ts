@@ -33,7 +33,7 @@ describe("Select", () => {
       collection: collection(zagListCollectionConfig(items, false)),
     });
     c.render();
-    const item = c.el.querySelector('[data-select-item]');
+    const item = c.el.querySelector("[data-select-item]");
     expect(item?.hasAttribute("data-value")).toBe(true);
     c.destroy();
   });
@@ -58,9 +58,7 @@ describe("Select", () => {
     });
     c.init();
 
-    const hiddenSelect = root.querySelector<HTMLSelectElement>(
-      '[data-select-hidden-select]'
-    )!;
+    const hiddenSelect = root.querySelector<HTMLSelectElement>("[data-select-hidden-select]")!;
     expect(hiddenSelect.name).toBe("");
     expect(hiddenSelect.disabled).toBe(true);
 
@@ -89,9 +87,7 @@ describe("Select", () => {
     });
     c.init();
 
-    const valueInput = root.querySelector<HTMLInputElement>(
-      '[data-select-value-input]'
-    )!;
+    const valueInput = root.querySelector<HTMLInputElement>("[data-select-value-input]")!;
     expect(valueInput.value).toBe("fra");
 
     c.destroy();

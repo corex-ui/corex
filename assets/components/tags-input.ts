@@ -1,6 +1,6 @@
 import { VanillaMachine } from "@zag-js/vanilla";
-import { connect, machine, type Props, anatomy, type Api} from "@zag-js/tags-input";
-import {Component, corexPart, type SchemaOf} from "../lib/core";
+import { connect, machine, type Props, anatomy, type Api } from "@zag-js/tags-input";
+import { Component, corexPart, type SchemaOf } from "../lib/core";
 import { getString, templatesContentRoot } from "../lib/util";
 type ZagTagsInputTranslations = NonNullable<Props["translations"]>;
 
@@ -43,9 +43,7 @@ export function resolveZagTagsInputTranslations(el: HTMLElement): {
 }
 
 function directItemElements(controlEl: HTMLElement): HTMLElement[] {
-  return Array.from(
-    controlEl.querySelectorAll<HTMLElement>(':scope > [data-tags-input-item]')
-  );
+  return Array.from(controlEl.querySelectorAll<HTMLElement>(":scope > [data-tags-input-item]"));
 }
 
 function itemInputIsEditing(input: HTMLElement | null): boolean {
@@ -77,13 +75,11 @@ export function normalizeDeleteTriggerContent(delEl: HTMLElement): void {
   }
 }
 
-
 type Schema = SchemaOf<typeof machine>;
 
 const parts = anatomy.build();
 
 export class TagsInput extends Component<Props, Api, Schema> {
-
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -92,7 +88,7 @@ export class TagsInput extends Component<Props, Api, Schema> {
     return this.zagConnect(connect);
   }
 
-    private spreadItemParts(itemEl: HTMLElement, index: number, value: string): void {
+  private spreadItemParts(itemEl: HTMLElement, index: number, value: string): void {
     this.spreadProps(itemEl, this.api.getItemProps({ index, value }));
     const previewEl = this.queryPart(parts.itemPreview, { root: itemEl });
     if (previewEl) this.spreadProps(previewEl, this.api.getItemPreviewProps({ index, value }));
@@ -129,7 +125,7 @@ export class TagsInput extends Component<Props, Api, Schema> {
     if (!templatesRoot) return;
 
     const template = templatesRoot.querySelector<HTMLElement>(
-      '[data-tags-input-item][data-template]'
+      "[data-tags-input-item][data-template]"
     );
     if (!template) return;
 
@@ -145,8 +141,7 @@ export class TagsInput extends Component<Props, Api, Schema> {
       const value = values[index]!;
       items = directItemElements(controlEl);
       let itemEl = items[index];
-      const isItem =
-        itemEl?.hasAttribute("data-tags-input-item");
+      const isItem = itemEl?.hasAttribute("data-tags-input-item");
 
       if (!itemEl || !isItem) {
         const fresh = template.cloneNode(true) as HTMLElement;

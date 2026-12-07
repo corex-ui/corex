@@ -70,9 +70,7 @@ defmodule E2eWeb.DataTableModel do
   def click_select_all(session) do
     click(
       session,
-      css(
-        "#data-table-patterns-select th[data-part='selection-header'] [data-checkbox-control]"
-      )
+      css("#data-table-patterns-select th[data-part='selection-header'] [data-checkbox-control]")
     )
   end
 

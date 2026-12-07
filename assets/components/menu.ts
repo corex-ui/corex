@@ -1,6 +1,6 @@
 import { VanillaMachine } from "@zag-js/vanilla";
-import { connect, machine, anatomy, type Props, type Api} from "@zag-js/menu";
-import {Component, partSelector, type SchemaOf} from "../lib/core";
+import { connect, machine, anatomy, type Props, type Api } from "@zag-js/menu";
+import { Component, partSelector, type SchemaOf } from "../lib/core";
 
 function triggerDisabledAttrs(disabled: boolean) {
   return {
@@ -10,13 +10,11 @@ function triggerDisabledAttrs(disabled: boolean) {
   };
 }
 
-
 type Schema = SchemaOf<typeof machine>;
 
 const parts = anatomy.build();
 
 export class Menu extends Component<Props, Api, Schema> {
-
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -28,7 +26,7 @@ export class Menu extends Component<Props, Api, Schema> {
   children: Menu[] = [];
   private submenuTriggerUnsubs: Array<() => void> = [];
 
-    setChild(child: Menu) {
+  setChild(child: Menu) {
     this.api.setChild(child.machine.service);
     if (!this.children.includes(child)) {
       this.children.push(child);

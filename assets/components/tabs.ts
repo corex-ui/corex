@@ -51,9 +51,7 @@ export class Tabs extends Component<Props, Api, Schema> {
     if (!listEl) return;
     this.spreadProps(listEl, this.api.getListProps());
 
-    const triggers = listEl.querySelectorAll<HTMLElement>(
-      ':scope > [data-tabs-trigger]'
-    );
+    const triggers = listEl.querySelectorAll<HTMLElement>(":scope > [data-tabs-trigger]");
 
     triggers.forEach((triggerEl) => {
       const value = triggerEl.dataset.value;
@@ -64,9 +62,7 @@ export class Tabs extends Component<Props, Api, Schema> {
       this.spreadProps(triggerEl, this.api.getTriggerProps({ value, disabled }));
     });
 
-    const contents = rootEl.querySelectorAll<HTMLElement>(
-      ':scope > [data-tabs-content]'
-    );
+    const contents = rootEl.querySelectorAll<HTMLElement>(":scope > [data-tabs-content]");
 
     contents.forEach((contentEl) => {
       const value = contentEl.dataset.value;

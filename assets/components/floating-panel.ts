@@ -1,15 +1,13 @@
 import { VanillaMachine } from "@zag-js/vanilla";
-import { connect, machine, anatomy, type Props, type Api} from "@zag-js/floating-panel";
+import { connect, machine, anatomy, type Props, type Api } from "@zag-js/floating-panel";
 import type { StageTriggerProps } from "@zag-js/floating-panel";
-import {Component, type SchemaOf} from "../lib/core";
-
+import { Component, type SchemaOf } from "../lib/core";
 
 type Schema = SchemaOf<typeof machine>;
 
 const parts = anatomy.build();
 
 export class FloatingPanel extends Component<Props, Api, Schema> {
-
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -18,7 +16,7 @@ export class FloatingPanel extends Component<Props, Api, Schema> {
     return this.zagConnect(connect);
   }
 
-    render(): void {
+  render(): void {
     const triggerEl = this.queryPart(parts.trigger);
     if (triggerEl) this.spreadProps(triggerEl, this.api.getTriggerProps());
 
@@ -45,8 +43,7 @@ export class FloatingPanel extends Component<Props, Api, Schema> {
       const resizeEl = this.el.querySelector<HTMLElement>(
         `[${parts.resizeTrigger.attr}][data-placement="${axis}"]`
       );
-      if (resizeEl)
-        this.spreadProps(resizeEl, this.api.getResizeTriggerProps({ placement: axis }));
+      if (resizeEl) this.spreadProps(resizeEl, this.api.getResizeTriggerProps({ placement: axis }));
     });
 
     const closeTriggerEl = this.queryPart(parts.closeTrigger);

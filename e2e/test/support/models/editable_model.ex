@@ -116,9 +116,7 @@ defmodule E2eWeb.EditableModel do
 
     wait_for_has(
       session,
-      xpath(
-        "//*[@id='#{host_dom_id}']//*[@data-editable-preview][contains(., '#{substring}')]"
-      ),
+      xpath("//*[@id='#{host_dom_id}']//*[@data-editable-preview][contains(., '#{substring}')]"),
       opts
     )
 

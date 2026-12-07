@@ -63,7 +63,9 @@ function syncSignatureFormForPhoenix(
     return;
   }
 
-  const input = el.querySelector<HTMLInputElement>(partSelector(corexPart("signature-pad", "hidden-input")));
+  const input = el.querySelector<HTMLInputElement>(
+    partSelector(corexPart("signature-pad", "hidden-input"))
+  );
   if (!input) return;
 
   if (opts.notifyLiveView === false) {

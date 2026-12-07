@@ -1,18 +1,16 @@
 import { VanillaMachine } from "@zag-js/vanilla";
-import { machine, type Props, anatomy, type Api} from "@zag-js/pagination";
+import { machine, type Props, anatomy, type Api } from "@zag-js/pagination";
 import type { IntlTranslations } from "@zag-js/pagination";
-import {Component, type SchemaOf} from "../lib/core";
+import { Component, type SchemaOf } from "../lib/core";
 import { corexPaginationConnect } from "./pagination-connect";
 import { isAllowedRedirectDestination } from "../lib/redirect";
 import { cloneTemplateChildren, getString } from "../lib/util";
-
 
 type Schema = SchemaOf<typeof machine>;
 
 const parts = anatomy.build();
 
 export class Pagination extends Component<Props, Api, Schema> {
-
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -21,7 +19,7 @@ export class Pagination extends Component<Props, Api, Schema> {
     return this.zagConnect(corexPaginationConnect);
   }
 
-    render(): void {
+  render(): void {
     const rootEl = this.queryPart(parts.root);
     if (rootEl) this.spreadProps(rootEl, this.api.getRootProps());
 
@@ -169,9 +167,9 @@ export function applyPhoenixLinkAttrs(rootEl: HTMLElement, anchorEl: HTMLElement
 
 export function applyPhoenixLinkAttrsToNavigableParts(rootEl: HTMLElement): void {
   const selectors = [
-    '[data-pagination-item]',
-    '[data-pagination-previous-trigger]',
-    '[data-pagination-next-trigger]',
+    "[data-pagination-item]",
+    "[data-pagination-previous-trigger]",
+    "[data-pagination-next-trigger]",
   ];
 
   for (const selector of selectors) {

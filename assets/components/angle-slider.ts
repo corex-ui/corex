@@ -1,15 +1,13 @@
 import { VanillaMachine } from "@zag-js/vanilla";
-import { connect, machine, anatomy, type Props, type Api} from "@zag-js/angle-slider";
-import {Component, corexPart, type SchemaOf} from "../lib/core";
+import { connect, machine, anatomy, type Props, type Api } from "@zag-js/angle-slider";
+import { Component, corexPart, type SchemaOf } from "../lib/core";
 import { syncHiddenInputValue } from "../lib/value-form-sync";
-
 
 type Schema = SchemaOf<typeof machine>;
 
 const parts = anatomy.build();
 
 export class AngleSlider extends Component<Props, Api, Schema> {
-
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -18,16 +16,16 @@ export class AngleSlider extends Component<Props, Api, Schema> {
     return this.zagConnect(connect);
   }
 
-    render(): void {
-    const rootEl =
-      this.queryPart(parts.root) ??
-      this.el;
+  render(): void {
+    const rootEl = this.queryPart(parts.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
 
     const labelEl = this.queryPart(parts.label);
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
 
-    const hiddenInputEl = this.queryPart<HTMLInputElement>(corexPart("angle-slider", "hidden-input"));
+    const hiddenInputEl = this.queryPart<HTMLInputElement>(
+      corexPart("angle-slider", "hidden-input")
+    );
     if (hiddenInputEl instanceof HTMLInputElement) {
       syncHiddenInputValue(
         hiddenInputEl,
@@ -55,7 +53,9 @@ export class AngleSlider extends Component<Props, Api, Schema> {
     const valueTextEl = this.queryPart(parts.valueText);
     if (valueTextEl) {
       this.spreadProps(valueTextEl, this.api.getValueTextProps());
-      const valueSpan = this.queryPart<HTMLInputElement>(corexPart("angle-slider", "value"), { root: valueTextEl });
+      const valueSpan = this.queryPart<HTMLInputElement>(corexPart("angle-slider", "value"), {
+        root: valueTextEl,
+      });
       const format = this.el.dataset.valueTextAs;
       const nextValue =
         format === "raw"
@@ -67,14 +67,12 @@ export class AngleSlider extends Component<Props, Api, Schema> {
     const markerGroupEl = this.queryPart(parts.markerGroup);
     if (markerGroupEl) this.spreadProps(markerGroupEl, this.api.getMarkerGroupProps());
 
-    this.el
-      .querySelectorAll<HTMLElement>('[data-angle-slider-marker]')
-      .forEach((markerEl) => {
-        const valueStr = markerEl.dataset.value;
-        if (valueStr == null) return;
-        const value = Number(valueStr);
-        if (Number.isNaN(value)) return;
-        this.spreadProps(markerEl, this.api.getMarkerProps({ value }));
-      });
+    this.el.querySelectorAll<HTMLElement>("[data-angle-slider-marker]").forEach((markerEl) => {
+      const valueStr = markerEl.dataset.value;
+      if (valueStr == null) return;
+      const value = Number(valueStr);
+      if (Number.isNaN(value)) return;
+      this.spreadProps(markerEl, this.api.getMarkerProps({ value }));
+    });
   }
 }

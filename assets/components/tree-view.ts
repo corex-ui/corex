@@ -1,6 +1,6 @@
 import { VanillaMachine } from "@zag-js/vanilla";
-import { collection, connect, machine, type Props, anatomy, type Api} from "@zag-js/tree-view";
-import {Component, partSelector, type SchemaOf} from "../lib/core";
+import { collection, connect, machine, type Props, anatomy, type Api } from "@zag-js/tree-view";
+import { Component, partSelector, type SchemaOf } from "../lib/core";
 import { stripHiddenFromProps } from "../lib/animation";
 
 export interface TreeNode {
@@ -21,13 +21,11 @@ function createTreeCollection(rootNode: TreeNode) {
   });
 }
 
-
 type Schema = SchemaOf<typeof machine>;
 
 const parts = anatomy.build();
 
 export class TreeView extends Component<Props, Api, Schema> {
-
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -51,7 +49,7 @@ export class TreeView extends Component<Props, Api, Schema> {
     this.updateProps({ collection: treeCollection });
   }
 
-    private getNodeAt(indexPath: number[]): TreeNode | undefined {
+  private getNodeAt(indexPath: number[]): TreeNode | undefined {
     if (indexPath.length === 0) return undefined;
     let current: TreeNode | undefined = this.treeCollection.rootNode as TreeNode;
     for (const i of indexPath) {
@@ -66,8 +64,7 @@ export class TreeView extends Component<Props, Api, Schema> {
 
     const animation = this.el.dataset.animation ?? "instant";
 
-    const isOwnedByTree = (el: Element) =>
-      el.closest('[data-tree-view-tree]') === treeEl;
+    const isOwnedByTree = (el: Element) => el.closest("[data-tree-view-tree]") === treeEl;
 
     const branches = treeEl.querySelectorAll<HTMLElement>(partSelector(parts.nodeGroup));
     for (const branchEl of branches) {
@@ -89,7 +86,10 @@ export class TreeView extends Component<Props, Api, Schema> {
 
       const indicatorEl = this.queryPart(parts.nodeIndicator, { root: branchEl });
       if (indicatorEl)
-        this.spreadProps(indicatorEl, this.api.getNodeIndicatorProps({ ...nodeProps, type: "expanded" }));
+        this.spreadProps(
+          indicatorEl,
+          this.api.getNodeIndicatorProps({ ...nodeProps, type: "expanded" })
+        );
 
       const contentEl = this.queryPart(parts.nodeGroupContent, { root: branchEl });
       if (contentEl) {
@@ -106,8 +106,7 @@ export class TreeView extends Component<Props, Api, Schema> {
       }
 
       const indentGuideEl = this.queryPart(parts.indentGuide, { root: branchEl });
-      if (indentGuideEl)
-        this.spreadProps(indentGuideEl, this.api.getIndentGuideProps(nodeProps));
+      if (indentGuideEl) this.spreadProps(indentGuideEl, this.api.getIndentGuideProps(nodeProps));
     }
 
     const items = treeEl.querySelectorAll<HTMLElement>(partSelector(parts.node));
@@ -143,8 +142,7 @@ export class TreeView extends Component<Props, Api, Schema> {
   };
 
   render(): void {
-    const rootEl =
-      this.queryPart(parts.root) ?? this.el;
+    const rootEl = this.queryPart(parts.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
 
     const label = this.queryPart(parts.label);

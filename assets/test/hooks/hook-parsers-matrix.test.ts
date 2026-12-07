@@ -115,7 +115,7 @@ describe("combobox helpers matrix", () => {
 
   it("syncVisibleInputAttribute sets value on input", () => {
     const root = document.createElement("div");
-    root.innerHTML = '<input data-combobox-input />';
+    root.innerHTML = "<input data-combobox-input />";
     syncVisibleInputAttribute(root, "hello");
     expect(root.querySelector("input")?.getAttribute("value")).toBe("hello");
   });

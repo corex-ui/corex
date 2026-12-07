@@ -96,9 +96,7 @@ describe("Combobox", () => {
     const root = comboboxTree();
     const c = new Combobox(root, { id: "cb", defaultValue: ["b"] }, items, false);
     c.init();
-    const hidden = root.querySelector<HTMLInputElement>(
-      '[data-combobox-hidden-input]'
-    );
+    const hidden = root.querySelector<HTMLInputElement>("[data-combobox-hidden-input]");
     expect(hidden?.value).toBe("b");
     c.destroy();
   });
@@ -108,9 +106,7 @@ describe("Combobox", () => {
     root.dataset.defaultValue = "a";
     const c = new Combobox(root, { id: "cb" }, items, false);
     c.init();
-    const hidden = root.querySelector<HTMLInputElement>(
-      '[data-combobox-hidden-input]'
-    );
+    const hidden = root.querySelector<HTMLInputElement>("[data-combobox-hidden-input]");
     expect(hidden?.value).toBe("a");
     c.destroy();
   });
@@ -132,12 +128,12 @@ describe("Combobox", () => {
     c.init();
     c.render({ syncList: true });
 
-    const list = root.querySelector('[data-combobox-list]');
-    const firstItem = list?.querySelector('[data-combobox-item]:not([data-template])');
+    const list = root.querySelector("[data-combobox-list]");
+    const firstItem = list?.querySelector("[data-combobox-item]:not([data-template])");
     expect(firstItem).toBeTruthy();
 
     c.render();
-    expect(list?.querySelector('[data-combobox-item]:not([data-template])')).toBe(firstItem);
+    expect(list?.querySelector("[data-combobox-item]:not([data-template])")).toBe(firstItem);
 
     c.destroy();
   });
@@ -148,7 +144,7 @@ describe("Combobox", () => {
     c.init();
     c.render({ syncList: true });
 
-    const list = root.querySelector('[data-combobox-list]')!;
+    const list = root.querySelector("[data-combobox-list]")!;
     const alpha = list.querySelector<HTMLElement>('[data-value="a"]');
     expect(alpha).toBeTruthy();
 
@@ -172,15 +168,15 @@ describe("Combobox", () => {
     c.init();
     c.render({ syncList: true });
 
-    const list = root.querySelector('[data-combobox-list]');
-    const firstGroup = list?.querySelector('[data-combobox-item-group]:not([data-template])');
-    const firstItem = list?.querySelector('[data-combobox-item]:not([data-template])');
+    const list = root.querySelector("[data-combobox-list]");
+    const firstGroup = list?.querySelector("[data-combobox-item-group]:not([data-template])");
+    const firstItem = list?.querySelector("[data-combobox-item]:not([data-template])");
     expect(firstGroup).toBeTruthy();
     expect(firstItem).toBeTruthy();
 
     c.render();
-    expect(list?.querySelector('[data-combobox-item-group]:not([data-template])')).toBe(firstGroup);
-    expect(list?.querySelector('[data-combobox-item]:not([data-template])')).toBe(firstItem);
+    expect(list?.querySelector("[data-combobox-item-group]:not([data-template])")).toBe(firstGroup);
+    expect(list?.querySelector("[data-combobox-item]:not([data-template])")).toBe(firstItem);
 
     c.destroy();
   });

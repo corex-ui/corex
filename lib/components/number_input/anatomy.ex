@@ -54,7 +54,7 @@ defmodule Corex.NumberInput.Anatomy do
 
     @ignored_attrs [
       "data-number-input-root",
-                  "id",
+      "id",
       "dir",
       "data-orientation",
       "data-disabled",
@@ -73,7 +73,7 @@ defmodule Corex.NumberInput.Anatomy do
 
     @ignored_attrs [
       "data-number-input-label",
-                  "id",
+      "id",
       "dir",
       "data-orientation",
       "data-disabled",
@@ -95,7 +95,7 @@ defmodule Corex.NumberInput.Anatomy do
 
     @ignored_attrs [
       "data-number-input-control",
-                  "id",
+      "id",
       "dir",
       "data-orientation",
       "role",
@@ -138,7 +138,7 @@ defmodule Corex.NumberInput.Anatomy do
 
     @ignored_attrs [
       "data-number-input-input",
-                  "id",
+      "id",
       "dir",
       "data-orientation",
       "name",
@@ -197,7 +197,7 @@ defmodule Corex.NumberInput.Anatomy do
 
     @ignored_attrs [
       "data-number-input-decrement-trigger",
-                  "id",
+      "id",
       "dir",
       "data-orientation",
       "disabled",
@@ -226,7 +226,7 @@ defmodule Corex.NumberInput.Anatomy do
 
     @ignored_attrs [
       "data-number-input-increment-trigger",
-                  "id",
+      "id",
       "dir",
       "data-orientation",
       "disabled",

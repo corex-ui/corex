@@ -1,6 +1,6 @@
 import { VanillaMachine } from "@zag-js/vanilla";
-import { connect, machine, anatomy, type Props, type Api} from "@zag-js/marquee";
-import {Component, corexPart, partSelector, type SchemaOf} from "../lib/core";
+import { connect, machine, anatomy, type Props, type Api } from "@zag-js/marquee";
+import { Component, corexPart, partSelector, type SchemaOf } from "../lib/core";
 
 const PHX_ATTR_PREFIX = "phx-";
 
@@ -41,13 +41,11 @@ function sanitizeClone(source: Element): HTMLElement {
   return clone;
 }
 
-
 type Schema = SchemaOf<typeof machine>;
 
 const parts = anatomy.build();
 
 export class Marquee extends Component<Props, Api, Schema> {
-
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -61,7 +59,7 @@ export class Marquee extends Component<Props, Api, Schema> {
   private resizeRaf = 0;
   private settleGeneration = 0;
 
-    init = () => {
+  init = () => {
     try {
       this.machine.start();
       this.api = this.initApi();
@@ -96,7 +94,7 @@ export class Marquee extends Component<Props, Api, Schema> {
     }
     if (!this.items) return;
 
-    const existingRoot = this.el.querySelector('[data-marquee-root]');
+    const existingRoot = this.el.querySelector("[data-marquee-root]");
     if (existingRoot) existingRoot.remove();
 
     const root = document.createElement("div");
@@ -124,13 +122,15 @@ export class Marquee extends Component<Props, Api, Schema> {
     root.appendChild(edgeEnd);
     this.spreadProps(edgeEnd, this.api.getEdgeProps({ side: "end" }));
 
-    const ssrPreview = this.el.querySelector(`${partSelector(corexPart("marquee", "ssr-preview"))}`);
+    const ssrPreview = this.el.querySelector(
+      `${partSelector(corexPart("marquee", "ssr-preview"))}`
+    );
     if (ssrPreview) ssrPreview.remove();
   }
 
   ensureDom(): void {
     if (!this.items) return;
-    if (!this.el.querySelector('[data-marquee-root]')) {
+    if (!this.el.querySelector("[data-marquee-root]")) {
       this.buildDom();
     }
     this.render();
@@ -145,7 +145,9 @@ export class Marquee extends Component<Props, Api, Schema> {
     this.spreadProps(root, this.api.getRootProps());
     this.applyExplicitDuration(root);
 
-    const edgeStart = root.querySelector<HTMLElement>(`${partSelector(parts.edge)}[data-side="start"]`);
+    const edgeStart = root.querySelector<HTMLElement>(
+      `${partSelector(parts.edge)}[data-side="start"]`
+    );
     if (edgeStart) this.spreadProps(edgeStart, this.api.getEdgeProps({ side: "start" }));
 
     const viewport = root.querySelector<HTMLElement>(`${partSelector(parts.viewport)}`);
@@ -210,7 +212,9 @@ export class Marquee extends Component<Props, Api, Schema> {
     if (!viewport) return;
 
     const clones = Array.from(
-      viewport.querySelectorAll<HTMLElement>(`:scope > ${partSelector(parts.content)}:not([data-index="0"])`)
+      viewport.querySelectorAll<HTMLElement>(
+        `:scope > ${partSelector(parts.content)}:not([data-index="0"])`
+      )
     );
 
     for (const clone of clones) {
@@ -283,7 +287,9 @@ export class Marquee extends Component<Props, Api, Schema> {
   private fillPrimaryContent(contentEl: HTMLElement): void {
     if (!this.items) return;
 
-    const ssrPreview = this.el.querySelector(`${partSelector(corexPart("marquee", "ssr-preview"))}`);
+    const ssrPreview = this.el.querySelector(
+      `${partSelector(corexPart("marquee", "ssr-preview"))}`
+    );
     if (ssrPreview) {
       const liveItems = Array.from(
         ssrPreview.querySelectorAll<HTMLElement>(`:scope > ${partSelector(parts.item)}`)

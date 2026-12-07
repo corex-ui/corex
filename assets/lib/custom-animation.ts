@@ -62,11 +62,11 @@ export function findTreeBranch(rootEl: HTMLElement, value: string): HTMLElement 
 }
 
 export function findDialogBackdrop(rootEl: HTMLElement): HTMLElement | null {
-  return rootEl.querySelector<HTMLElement>('[data-dialog-backdrop]');
+  return rootEl.querySelector<HTMLElement>("[data-dialog-backdrop]");
 }
 
 export function findDialogContent(rootEl: HTMLElement): HTMLElement | null {
-  return rootEl.querySelector<HTMLElement>('[data-dialog-content]');
+  return rootEl.querySelector<HTMLElement>("[data-dialog-content]");
 }
 
 export function applyClosedScale(

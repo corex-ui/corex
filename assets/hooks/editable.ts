@@ -31,7 +31,7 @@ function syncEditableFormValue(
     return;
   }
 
-  const inputEl = el.querySelector('[data-editable-input]') as {
+  const inputEl = el.querySelector("[data-editable-input]") as {
     value: string;
     dispatchEvent: (e: Event) => boolean;
   } | null;
@@ -77,9 +77,7 @@ function bindFormSubmitSync(el: HTMLElement, zag: Editable): () => void {
   const onSubmit = () => {
     if (!zag.api.editing) return;
 
-    const inputEl = el.querySelector(
-      '[data-editable-input]'
-    ) as HTMLInputElement | null;
+    const inputEl = el.querySelector("[data-editable-input]") as HTMLInputElement | null;
 
     syncEditableFormValue(el, inputEl?.value ?? zag.api.value, { markUsed: false });
   };

@@ -9,7 +9,6 @@ defmodule Corex.Select.Connect do
   alias Corex.Select.Anatomy.{
     Content,
     Control,
-    List,
     HiddenSelect,
     Item,
     ItemGroup,
@@ -17,6 +16,7 @@ defmodule Corex.Select.Connect do
     ItemIndicator,
     ItemText,
     Label,
+    List,
     Positioner,
     Props,
     Root,

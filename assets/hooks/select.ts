@@ -26,7 +26,9 @@ const parts = anatomy.build();
 type SelectItem = ValueLabelItem;
 
 function selectHiddenSelectForForm(el: HTMLElement): HTMLSelectElement | null {
-  const hiddenSelect = el.querySelector<HTMLSelectElement>(partSelector(corexPart("select", "hidden-select")));
+  const hiddenSelect = el.querySelector<HTMLSelectElement>(
+    partSelector(corexPart("select", "hidden-select"))
+  );
   if (!hiddenSelect) return null;
 
   const formArrayName = getString(el, "hiddenSelectName");
@@ -77,7 +79,9 @@ export function syncSelectHiddenInputForPhoenix(
     return;
   }
 
-  const valueInput = el.querySelector<HTMLInputElement>(partSelector(corexPart("select", "value-input")));
+  const valueInput = el.querySelector<HTMLInputElement>(
+    partSelector(corexPart("select", "value-input"))
+  );
   if (!valueInput) return;
   notifyPhoenixFormChange(valueInput, formatSelectHiddenValue(el, values));
 }
@@ -88,7 +92,9 @@ export function syncControlledValueInputFromServer(
 ): void {
   if (!getBoolean(el, "controlled")) return;
 
-  const valueInput = el.querySelector<HTMLInputElement>(partSelector(corexPart("select", "value-input")));
+  const valueInput = el.querySelector<HTMLInputElement>(
+    partSelector(corexPart("select", "value-input"))
+  );
   if (!valueInput?.name) return;
 
   const next = formatSelectHiddenValue(el, values);

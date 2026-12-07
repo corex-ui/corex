@@ -17,8 +17,10 @@ describe("Clipboard", () => {
     `;
     const c = new Clipboard(el, { id: el.id });
     c.render();
-    expect(el.querySelector('[data-clipboard-input]')?.getAttribute("aria-label")).toBe("Copy value");
-    expect(el.querySelector('[data-clipboard-trigger]')?.getAttribute("aria-label")).toBe("Copy");
+    expect(el.querySelector("[data-clipboard-input]")?.getAttribute("aria-label")).toBe(
+      "Copy value"
+    );
+    expect(el.querySelector("[data-clipboard-trigger]")?.getAttribute("aria-label")).toBe("Copy");
     c.destroy();
   });
 });

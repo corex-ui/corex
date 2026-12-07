@@ -76,9 +76,7 @@ defmodule E2eWeb.CollapsibleModel do
 
     session
     |> scroll_host_into_view(host_dom_id)
-    |> click(
-      css(~s|##{host_dom_id} [data-collapsible-trigger]|, visible: :any)
-    )
+    |> click(css(~s|##{host_dom_id} [data-collapsible-trigger]|, visible: :any))
 
     session
   end

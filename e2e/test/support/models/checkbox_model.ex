@@ -199,9 +199,7 @@ defmodule E2eWeb.CheckboxModel do
 
     click(
       session,
-      css(
-        "#checkbox-events-client #checkbox-on-checked-change-client [data-checkbox-control]"
-      )
+      css("#checkbox-events-client #checkbox-on-checked-change-client [data-checkbox-control]")
     )
 
     session

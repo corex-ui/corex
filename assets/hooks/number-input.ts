@@ -62,7 +62,9 @@ export function syncNumberInputValueInput(
   notifyForm = false,
   valueAsNumber?: number
 ): void {
-  const valueInput = el.querySelector<HTMLInputElement>(partSelector(corexPart("number-input", "value-input")));
+  const valueInput = el.querySelector<HTMLInputElement>(
+    partSelector(corexPart("number-input", "value-input"))
+  );
   if (!valueInput) return;
   const step = getNumber(el, "step") ?? 1;
   const v = resolveNumberInputSubmitValue(valueAsNumber, value, step);
@@ -288,10 +290,16 @@ const NumberInputHook = createZagLiveHook<NumberInputHookState, NumberInput>({
 
   afterInit(hook, zag) {
     const el = hook.el;
-    const initialSubmit = submitValueForHost(el, zag.api.value ?? Number.NaN, zag.api.formattedValue);
+    const initialSubmit = submitValueForHost(
+      el,
+      zag.api.value ?? Number.NaN,
+      zag.api.formattedValue
+    );
     syncNumberInputValueInput(el, zag.api.formattedValue, false, zag.api.value ?? undefined);
 
-    const valueInput = el.querySelector<HTMLInputElement>(partSelector(corexPart("number-input", "value-input")));
+    const valueInput = el.querySelector<HTMLInputElement>(
+      partSelector(corexPart("number-input", "value-input"))
+    );
     if (valueInput) {
       syncFormInput(valueInput, () => initialSubmit);
     }

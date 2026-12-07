@@ -99,7 +99,11 @@ defmodule Corex.Layout.Heading do
   )
 
   slot(:title, doc: "Main heading text. Rendered with `data-layout-heading-title`.")
-  slot(:subtitle, doc: "Optional line below the title. Rendered with `data-layout-heading-subtitle`.")
+
+  slot(:subtitle,
+    doc: "Optional line below the title. Rendered with `data-layout-heading-subtitle`."
+  )
+
   slot(:actions, doc: "Optional controls aligned to the end of the row (buttons, links).")
   slot(:inner_pre, doc: "Content rendered inside the wrapper, before the heading root.")
   slot(:inner_post, doc: "Content rendered inside the wrapper, after the heading root.")

@@ -35,7 +35,9 @@ function formSubmitName(el: HTMLElement): string | undefined {
 }
 
 function hiddenInput(el: HTMLElement): HTMLInputElement | null {
-  return el.querySelector<HTMLInputElement>(partSelector(corexPart("angle-slider", "hidden-input")));
+  return el.querySelector<HTMLInputElement>(
+    partSelector(corexPart("angle-slider", "hidden-input"))
+  );
 }
 
 function ensureHiddenInputName(el: HTMLElement): HTMLInputElement | null {

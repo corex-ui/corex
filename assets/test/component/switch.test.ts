@@ -7,8 +7,8 @@ describe("Switch", () => {
     const el = toggleInputTree("switch");
     const c = new Switch(el, { id: el.id, defaultChecked: false });
     c.init();
-    expect(el.querySelector('[data-switch-control]')).toBeTruthy();
-    expect(el.querySelector('[data-switch-thumb]')).toBeTruthy();
+    expect(el.querySelector("[data-switch-control]")).toBeTruthy();
+    expect(el.querySelector("[data-switch-thumb]")).toBeTruthy();
     c.destroy();
   });
 });

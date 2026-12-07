@@ -39,8 +39,7 @@ describe("resolveIsoListForFormSync", () => {
 
   it("falls back to hidden input then data-value when api is empty", () => {
     const node = el({ formField: true, value: "1990-01-15" });
-    node.innerHTML =
-      '<input data-date-picker-value-input value="1990-01-15" />';
+    node.innerHTML = '<input data-date-picker-value-input value="1990-01-15" />';
 
     expect(resolveIsoListForFormSync(node, [])).toEqual(["1990-01-15"]);
   });

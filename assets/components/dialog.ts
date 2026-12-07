@@ -1,6 +1,6 @@
 import { VanillaMachine } from "@zag-js/vanilla";
-import { connect, machine, anatomy, type Props, type Api} from "@zag-js/dialog";
-import {Component, partSelector, type SchemaOf} from "../lib/core";
+import { connect, machine, anatomy, type Props, type Api } from "@zag-js/dialog";
+import { Component, partSelector, type SchemaOf } from "../lib/core";
 import { stripHiddenFromProps } from "../lib/animation";
 import { getString } from "../lib/util";
 
@@ -32,13 +32,11 @@ function syncDialogContentAriaRefs(rootEl: HTMLElement, contentEl: HTMLElement):
   }
 }
 
-
 type Schema = SchemaOf<typeof machine>;
 
 const parts = anatomy.build();
 
 export class Dialog extends Component<Props, Api, Schema> {
-
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -47,7 +45,7 @@ export class Dialog extends Component<Props, Api, Schema> {
     return this.zagConnect(connect);
   }
 
-    render(): void {
+  render(): void {
     const rootEl = this.el;
     const animation = rootEl.dataset.animation ?? "instant";
 

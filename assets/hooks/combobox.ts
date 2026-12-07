@@ -65,13 +65,17 @@ export function syncComboboxHiddenInputForPhoenix(
     return;
   }
 
-  const hidden = el.querySelector<HTMLInputElement>(partSelector(corexPart("combobox", "hidden-input")));
+  const hidden = el.querySelector<HTMLInputElement>(
+    partSelector(corexPart("combobox", "hidden-input"))
+  );
   if (!hidden) return;
   syncFormInput(hidden, () => formatComboboxHiddenValue(el, values), onTouched);
 }
 
 function reapplyComboboxHiddenInputUsage(el: HTMLElement): void {
-  const hidden = el.querySelector<HTMLInputElement>(partSelector(corexPart("combobox", "hidden-input")));
+  const hidden = el.querySelector<HTMLInputElement>(
+    partSelector(corexPart("combobox", "hidden-input"))
+  );
   if (hidden) markUsed(hidden);
 }
 
@@ -90,7 +94,9 @@ export function syncVisibleInputAttribute(el: HTMLElement, value: string): void 
 
 function zagName(el: HTMLElement): string | undefined {
   if (getString(el, "submitName")) return undefined;
-  const hidden = el.querySelector<HTMLInputElement>(partSelector(corexPart("combobox", "hidden-input")));
+  const hidden = el.querySelector<HTMLInputElement>(
+    partSelector(corexPart("combobox", "hidden-input"))
+  );
   if (hidden?.name) return undefined;
   return getString(el, "name");
 }

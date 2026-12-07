@@ -160,7 +160,8 @@ defmodule E2eWeb.ListboxTest do
       _ =
         session
         |> Listbox.click_events_client_item("listbox-events-client", "bel")
-        |> Listbox.wait_for_has(css("#listbox-events-log-client tr[data-data-table-row]", count: 1),
+        |> Listbox.wait_for_has(
+          css("#listbox-events-log-client tr[data-data-table-row]", count: 1),
           timeout: 20_000
         )
     end

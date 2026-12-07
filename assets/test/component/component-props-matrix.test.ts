@@ -99,7 +99,7 @@ describe("tabsDomIds matrix", () => {
 
 describe("dialog aria matrix", () => {
   it.each([
-    ['<h2 data-dialog-title>T</h2>', undefined],
+    ["<h2 data-dialog-title>T</h2>", undefined],
     ["", "Fallback"],
     ["", undefined],
   ] as const)("%#", (html, defaultLabel) => {

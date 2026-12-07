@@ -24,10 +24,10 @@ describe("Marquee", () => {
     `;
     const c = new Marquee(el, { id: el.id });
     c.buildDom();
-    expect(el.querySelector('[data-marquee-ssr-preview]')).toBeNull();
-    expect(el.querySelector('[data-marquee-root]')).toBeTruthy();
-    expect(el.querySelectorAll('[data-marquee-content]').length).toBe(1);
-    expect(el.querySelectorAll('[data-marquee-item]').length).toBe(2);
+    expect(el.querySelector("[data-marquee-ssr-preview]")).toBeNull();
+    expect(el.querySelector("[data-marquee-root]")).toBeTruthy();
+    expect(el.querySelectorAll("[data-marquee-content]").length).toBe(1);
+    expect(el.querySelectorAll("[data-marquee-item]").length).toBe(2);
     c.destroy();
   });
 
@@ -101,13 +101,12 @@ describe("Marquee", () => {
     const c = new Marquee(el, { id: el.id, autoFill: false });
     c.buildDom();
     c.init();
-    const root = el.querySelector<HTMLElement>('[data-marquee-root]');
+    const root = el.querySelector<HTMLElement>("[data-marquee-root]");
     expect(root).toBeTruthy();
     expect(root!.style.getPropertyValue("--marquee-duration")).toBe("28s");
-    expect(
-      el.querySelectorAll(':scope > [data-marquee-root] [data-marquee-content]')
-        .length
-    ).toBe(c.api.contentCount);
+    expect(el.querySelectorAll(":scope > [data-marquee-root] [data-marquee-content]").length).toBe(
+      c.api.contentCount
+    );
     expect(el.hasAttribute("data-loading")).toBe(false);
 
     const cloneContents = el.querySelectorAll<HTMLElement>(
@@ -133,11 +132,11 @@ describe("Marquee", () => {
     const c = new Marquee(el, { id: el.id, autoFill: false });
     c.buildDom();
     c.init();
-    el.querySelector('[data-marquee-root]')?.remove();
-    expect(el.querySelector('[data-marquee-root]')).toBeNull();
+    el.querySelector("[data-marquee-root]")?.remove();
+    expect(el.querySelector("[data-marquee-root]")).toBeNull();
     c.ensureDom();
-    expect(el.querySelector('[data-marquee-root]')).toBeTruthy();
-    expect(el.querySelectorAll('[data-marquee-item]').length).toBeGreaterThan(0);
+    expect(el.querySelector("[data-marquee-root]")).toBeTruthy();
+    expect(el.querySelectorAll("[data-marquee-item]").length).toBeGreaterThan(0);
     c.destroy();
   });
 

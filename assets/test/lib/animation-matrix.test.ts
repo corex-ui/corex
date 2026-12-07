@@ -132,7 +132,7 @@ describe("closestPartValue matrix", () => {
       </div>
     `;
     const content = root.querySelector("[data-accordion-item-content]") as HTMLElement;
-    const resolve = closestPartValue('[data-accordion-item]');
+    const resolve = closestPartValue("[data-accordion-item]");
     expect(resolve(content)).toBe(expected);
   });
 });

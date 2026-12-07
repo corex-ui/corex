@@ -65,7 +65,7 @@ function ensureEmptySentinelNamed(
   opts: { markUsed?: boolean; notify?: boolean } = {}
 ): void {
   zag.syncFormSubmitInputs({ forSubmit: true });
-  const sentinel = el.querySelector<HTMLInputElement>('[data-file-upload-hidden-input-sentinel]');
+  const sentinel = el.querySelector<HTMLInputElement>("[data-file-upload-hidden-input-sentinel]");
   if (!sentinel || zag.api.acceptedFiles.length > 0) return;
   const name = formSubmitName(el);
   if (name) sentinel.setAttribute("name", name);

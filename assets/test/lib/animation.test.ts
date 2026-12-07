@@ -98,7 +98,7 @@ describe("closestPartValue", () => {
       </div>
     `;
     const content = root.querySelector("[data-accordion-item-content]")!;
-    const resolve = closestPartValue('[data-accordion-item]');
+    const resolve = closestPartValue("[data-accordion-item]");
     expect(resolve(content as HTMLElement)).toBe("one");
   });
 });

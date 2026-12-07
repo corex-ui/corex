@@ -1,15 +1,13 @@
 import { VanillaMachine } from "@zag-js/vanilla";
-import { connect, machine, type Props, anatomy, type Api} from "@zag-js/carousel";
+import { connect, machine, type Props, anatomy, type Api } from "@zag-js/carousel";
 import type { ItemProps, IndicatorProps } from "@zag-js/carousel";
-import {Component, type SchemaOf} from "../lib/core";
-
+import { Component, type SchemaOf } from "../lib/core";
 
 type Schema = SchemaOf<typeof machine>;
 
 const parts = anatomy.build();
 
 export class Carousel extends Component<Props, Api, Schema> {
-
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -18,15 +16,14 @@ export class Carousel extends Component<Props, Api, Schema> {
     return this.zagConnect(connect);
   }
 
-    updateProps(props: Partial<Props>): boolean {
+  updateProps(props: Partial<Props>): boolean {
     const applied = super.updateProps(props);
     this.machine.service.send({ type: "SNAP.REFRESH" });
     return applied;
   }
 
   render(): void {
-    const rootEl =
-      this.queryPart(parts.root) ?? this.el;
+    const rootEl = this.queryPart(parts.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
 
     const controlEl = this.queryPart(parts.control);
@@ -37,9 +34,7 @@ export class Carousel extends Component<Props, Api, Schema> {
 
     const slideCount = Number(this.el.dataset.slideCount) || 0;
     for (let i = 0; i < slideCount; i++) {
-      const itemEl = this.el.querySelector<HTMLElement>(
-        `[data-carousel-item][data-index="${i}"]`
-      );
+      const itemEl = this.el.querySelector<HTMLElement>(`[data-carousel-item][data-index="${i}"]`);
       if (itemEl) {
         this.spreadProps(itemEl, this.api.getItemProps({ index: i } as ItemProps));
         this.syncSlideInert(itemEl);

@@ -223,7 +223,7 @@ defmodule Corex.DatePicker.Anatomy do
       "aria-controls",
       "data-state",
       "hidden",
-                  "data-view"
+      "data-view"
     ]
     def ignored_attrs, do: @ignored_attrs
   end

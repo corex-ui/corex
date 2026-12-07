@@ -51,7 +51,9 @@ const CheckboxHook = createZagLiveHook<CheckboxHookState, Checkbox>({
           clientEventName: getString(el, "onCheckedChangeClient"),
         });
 
-        const input = el.querySelector<HTMLInputElement>(partSelector(corexPart("checkbox", "hidden-input")));
+        const input = el.querySelector<HTMLInputElement>(
+          partSelector(corexPart("checkbox", "hidden-input"))
+        );
         if (input) {
           syncCheckedHiddenInput(input, details.checked === true, { markUsed: false });
         }

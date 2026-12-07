@@ -66,9 +66,7 @@ defmodule E2eWeb.TabsModel do
 
     click(
       session,
-      xpath(
-        "//*[@id='#{host_dom_id}']//*[@data-tabs-trigger][normalize-space(.)='#{label}']"
-      )
+      xpath("//*[@id='#{host_dom_id}']//*[@data-tabs-trigger][normalize-space(.)='#{label}']")
     )
 
     session

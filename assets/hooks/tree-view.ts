@@ -56,7 +56,7 @@ export function parseRootNode(el: HTMLElement): TreeNode {
   return safeParseJson<TreeNode>(raw, empty);
 }
 
-const BRANCH_CONTENT_SELECTOR = '[data-tree-view-node-group-content]';
+const BRANCH_CONTENT_SELECTOR = "[data-tree-view-node-group-content]";
 
 export function readTreeViewInteractionProps(el: HTMLElement) {
   return {

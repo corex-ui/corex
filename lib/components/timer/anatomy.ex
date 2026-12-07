@@ -73,7 +73,7 @@ defmodule Corex.Timer.Anatomy do
       "role",
       "aria-label",
       "aria-atomic",
-            "data-part"
+      "data-part"
     ]
 
     def ignored_attrs, do: @ignored_attrs
@@ -112,7 +112,7 @@ defmodule Corex.Timer.Anatomy do
       "data-type",
       "style",
       "data-orientation",
-                  "data-value",
+      "data-value",
       "data-plain",
       "data-state",
       "hidden",
@@ -138,7 +138,7 @@ defmodule Corex.Timer.Anatomy do
       "id",
       "data-type",
       "data-orientation",
-                  "aria-labelledby",
+      "aria-labelledby",
       "aria-label"
     ]
 
@@ -176,7 +176,7 @@ defmodule Corex.Timer.Anatomy do
       "aria-hidden",
       "data-orientation",
       "hidden",
-            "data-part"
+      "data-part"
     ]
 
     def ignored_attrs, do: @ignored_attrs
@@ -204,7 +204,7 @@ defmodule Corex.Timer.Anatomy do
       "id",
       "disabled",
       "data-disabled",
-                  "tabindex",
+      "tabindex",
       "tabIndex"
     ]
 

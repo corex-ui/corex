@@ -7,7 +7,7 @@ describe("Carousel", () => {
     const el = carouselTree(2);
     const c = new Carousel(el, { id: el.id, count: 2, defaultPage: 0 });
     c.init();
-    const items = el.querySelectorAll('[data-carousel-item]');
+    const items = el.querySelectorAll("[data-carousel-item]");
     expect(items.length).toBe(2);
     c.destroy();
   });
@@ -24,8 +24,8 @@ describe("Carousel", () => {
     c.init();
 
     const prev = el.querySelector<HTMLElement>("[data-carousel-previous-trigger]")!;
-    const next = el.querySelector<HTMLElement>('[data-carousel-next-trigger]')!;
-    const control = el.querySelector<HTMLElement>('[data-carousel-control]')!;
+    const next = el.querySelector<HTMLElement>("[data-carousel-next-trigger]")!;
+    const control = el.querySelector<HTMLElement>("[data-carousel-control]")!;
 
     c.updateProps({ orientation: "vertical" });
 
@@ -49,7 +49,7 @@ describe("Carousel", () => {
     });
     c.init();
 
-    const next = el.querySelector<HTMLElement>('[data-carousel-next-trigger]')!;
+    const next = el.querySelector<HTMLElement>("[data-carousel-next-trigger]")!;
 
     c.updateProps({ orientation: "vertical" });
 

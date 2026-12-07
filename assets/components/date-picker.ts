@@ -1,6 +1,6 @@
 import { VanillaMachine } from "@zag-js/vanilla";
-import { connect, machine, type Props, anatomy, type Api} from "@zag-js/date-picker";
-import {Component, partSelector, type SchemaOf} from "../lib/core";
+import { connect, machine, type Props, anatomy, type Api } from "@zag-js/date-picker";
+import { Component, partSelector, type SchemaOf } from "../lib/core";
 
 type ZagDatePickerTranslations = NonNullable<Props["translations"]>;
 
@@ -98,10 +98,7 @@ export function applyInputAriaIfNeeded(
   inputs: HTMLInputElement[],
   selectionMode: string | undefined
 ): void {
-  if (
-    selectionMode === "range" ||
-    el.querySelector('[data-date-picker-label]')
-  ) {
+  if (selectionMode === "range" || el.querySelector("[data-date-picker-label]")) {
     return;
   }
   let tr: DatePickerMessageMap | null = null;
@@ -122,13 +119,11 @@ export function applyInputAriaIfNeeded(
   }
 }
 
-
 type Schema = SchemaOf<typeof machine>;
 
 const parts = anatomy.build();
 
 export class DatePicker extends Component<Props, Api, Schema> {
-
   initMachine(props: Props): VanillaMachine<Schema> {
     return new VanillaMachine(machine, props);
   }
@@ -137,7 +132,7 @@ export class DatePicker extends Component<Props, Api, Schema> {
     return this.zagConnect(connect);
   }
 
-    private getDayView = () => this.el.querySelector<HTMLElement>("[data-date-picker-day-view]");
+  private getDayView = () => this.el.querySelector<HTMLElement>("[data-date-picker-day-view]");
   private getMonthView = () => this.el.querySelector<HTMLElement>("[data-date-picker-month-view]");
   private getYearView = () => this.el.querySelector<HTMLElement>("[data-date-picker-year-view]");
 

@@ -147,12 +147,8 @@ describe("Accordion hook item disabled morph", () => {
 
     callHookMounted(AccordionHook, hook);
 
-    const item = root.querySelector<HTMLElement>(
-      '[data-accordion-item][data-value="lorem"]'
-    )!;
-    const trigger = item.querySelector<HTMLElement>(
-      '[data-accordion-item-trigger]'
-    )!;
+    const item = root.querySelector<HTMLElement>('[data-accordion-item][data-value="lorem"]')!;
+    const trigger = item.querySelector<HTMLElement>("[data-accordion-item-trigger]")!;
     expect(trigger.hasAttribute("disabled")).toBe(false);
 
     item.setAttribute("data-disabled", "");
