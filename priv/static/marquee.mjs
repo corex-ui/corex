@@ -483,7 +483,9 @@ var Marquee = class extends Component {
     const edgeEnd = document.createElement("div");
     root.appendChild(edgeEnd);
     this.spreadProps(edgeEnd, this.api.getEdgeProps({ side: "end" }));
-    const ssrPreview = this.el.querySelector(`${partSelector(corexPart("marquee", "ssr-preview"))}`);
+    const ssrPreview = this.el.querySelector(
+      `${partSelector(corexPart("marquee", "ssr-preview"))}`
+    );
     if (ssrPreview) ssrPreview.remove();
   }
   ensureDom() {
@@ -500,7 +502,9 @@ var Marquee = class extends Component {
     if (!root) return;
     this.spreadProps(root, this.api.getRootProps());
     this.applyExplicitDuration(root);
-    const edgeStart = root.querySelector(`${partSelector(parts2.edge)}[data-side="start"]`);
+    const edgeStart = root.querySelector(
+      `${partSelector(parts2.edge)}[data-side="start"]`
+    );
     if (edgeStart) this.spreadProps(edgeStart, this.api.getEdgeProps({ side: "start" }));
     const viewport = root.querySelector(`${partSelector(parts2.viewport)}`);
     if (!viewport) return;
@@ -550,7 +554,9 @@ var Marquee = class extends Component {
     const viewport = this.el.querySelector(`${partSelector(parts2.viewport)}`);
     if (!viewport) return;
     const clones = Array.from(
-      viewport.querySelectorAll(`:scope > ${partSelector(parts2.content)}:not([data-index="0"])`)
+      viewport.querySelectorAll(
+        `:scope > ${partSelector(parts2.content)}:not([data-index="0"])`
+      )
     );
     for (const clone of clones) {
       while (clone.firstChild) clone.removeChild(clone.firstChild);
@@ -610,7 +616,9 @@ var Marquee = class extends Component {
   }
   fillPrimaryContent(contentEl) {
     if (!this.items) return;
-    const ssrPreview = this.el.querySelector(`${partSelector(corexPart("marquee", "ssr-preview"))}`);
+    const ssrPreview = this.el.querySelector(
+      `${partSelector(corexPart("marquee", "ssr-preview"))}`
+    );
     if (ssrPreview) {
       const liveItems = Array.from(
         ssrPreview.querySelectorAll(`:scope > ${partSelector(parts2.item)}`)

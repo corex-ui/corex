@@ -5235,7 +5235,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-RUAALIUB.mjs
+  // ../priv/static/chunks/chunk-422EUDLN.mjs
   function reapplyLiveViewValueInputUsage(input) {
     const p2 = input;
     if (!p2.phxPrivate) p2.phxPrivate = {};
@@ -5335,9 +5335,7 @@ var Corex = (() => {
       );
       container.appendChild(input);
       valueNodes = Array.from(
-        container.querySelectorAll(
-          `[data-${scope}-array-input]:not([data-empty])`
-        )
+        container.querySelectorAll(`[data-${scope}-array-input]:not([data-empty])`)
       );
     }
     while (valueNodes.length > values.length) {
@@ -5369,9 +5367,7 @@ var Corex = (() => {
     const fieldTouched = isFormFieldUsed(el, options.fieldTouched === true);
     const allEmpty = padded.length > 0 && padded.every((v2) => String(v2).trim() === "");
     const normalized = fixedLength !== void 0 && fieldTouched && allEmpty ? [] : padded;
-    const container = el.querySelector(
-      `[data-${scope}-array-inputs]`
-    );
+    const container = el.querySelector(`[data-${scope}-array-inputs]`);
     if (!container) return;
     const notifyInput = syncArrayInputsInPlace(
       container,
@@ -5441,8 +5437,8 @@ var Corex = (() => {
     syncLiveViewFormInput(input, getValue, onTouched);
   }
   var PHX_HAS_FOCUSED;
-  var init_chunk_RUAALIUB = __esm({
-    "../priv/static/chunks/chunk-RUAALIUB.mjs"() {
+  var init_chunk_422EUDLN = __esm({
+    "../priv/static/chunks/chunk-422EUDLN.mjs"() {
       "use strict";
       init_chunk_ZEER4TUN();
       PHX_HAS_FOCUSED = "phx-has-focused";
@@ -5705,7 +5701,9 @@ var Corex = (() => {
     return (_a4 = getString(el, "submitName")) != null ? _a4 : getString(el, "name");
   }
   function hiddenInput(el) {
-    return el.querySelector(partSelector(corexPart("angle-slider", "hidden-input")));
+    return el.querySelector(
+      partSelector(corexPart("angle-slider", "hidden-input"))
+    );
   }
   function ensureHiddenInputName(el) {
     const input = hiddenInput(el);
@@ -5745,7 +5743,7 @@ var Corex = (() => {
     "../priv/static/angle-slider.mjs"() {
       "use strict";
       init_chunk_F3XRXUJH();
-      init_chunk_RUAALIUB();
+      init_chunk_422EUDLN();
       init_chunk_ZGXHBDA3();
       init_chunk_EAQ6WQNO();
       init_chunk_ZEER4TUN();
@@ -5931,7 +5929,9 @@ var Corex = (() => {
           this.spreadProps(rootEl, this.api.getRootProps());
           const labelEl = this.queryPart(parts22.label);
           if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
-          const hiddenInputEl = this.queryPart(corexPart("angle-slider", "hidden-input"));
+          const hiddenInputEl = this.queryPart(
+            corexPart("angle-slider", "hidden-input")
+          );
           if (hiddenInputEl instanceof HTMLInputElement) {
             syncHiddenInputValue(
               hiddenInputEl,
@@ -5954,7 +5954,9 @@ var Corex = (() => {
           const valueTextEl = this.queryPart(parts22.valueText);
           if (valueTextEl) {
             this.spreadProps(valueTextEl, this.api.getValueTextProps());
-            const valueSpan = this.queryPart(corexPart("angle-slider", "value"), { root: valueTextEl });
+            const valueSpan = this.queryPart(corexPart("angle-slider", "value"), {
+              root: valueTextEl
+            });
             const format = this.el.dataset.valueTextAs;
             const nextValue = format === "raw" ? String(this.api.value) : String((_b = this.api.valueAsDegree) != null ? _b : this.api.value);
             if (valueSpan && valueSpan.textContent !== nextValue) valueSpan.textContent = nextValue;
@@ -7434,9 +7436,7 @@ var Corex = (() => {
           if (itemGroupEl) this.spreadProps(itemGroupEl, this.api.getItemGroupProps());
           const slideCount = Number(this.el.dataset.slideCount) || 0;
           for (let i2 = 0; i2 < slideCount; i2++) {
-            const itemEl = this.el.querySelector(
-              `[data-carousel-item][data-index="${i2}"]`
-            );
+            const itemEl = this.el.querySelector(`[data-carousel-item][data-index="${i2}"]`);
             if (itemEl) {
               this.spreadProps(itemEl, this.api.getItemProps({ index: i2 }));
               this.syncSlideInert(itemEl);
@@ -7967,7 +7967,7 @@ var Corex = (() => {
     "../priv/static/checkbox.mjs"() {
       "use strict";
       init_chunk_KM66DJG6();
-      init_chunk_RUAALIUB();
+      init_chunk_422EUDLN();
       init_chunk_ZGXHBDA3();
       init_chunk_EAQ6WQNO();
       init_chunk_ZEER4TUN();
@@ -8118,7 +8118,10 @@ var Corex = (() => {
           const rootEl = this.queryPart(parts25.root);
           if (!rootEl) return;
           this.spreadProps(rootEl, this.api.getRootProps());
-          const inputEl = this.queryPart(corexPart("checkbox", "hidden-input"), { root: rootEl, direct: true });
+          const inputEl = this.queryPart(corexPart("checkbox", "hidden-input"), {
+            root: rootEl,
+            direct: true
+          });
           if (inputEl instanceof HTMLInputElement) {
             syncCheckableHiddenInput(
               inputEl,
@@ -8169,7 +8172,9 @@ var Corex = (() => {
                 serverEventName: getString(el, "onCheckedChange"),
                 clientEventName: getString(el, "onCheckedChangeClient")
               });
-              const input = el.querySelector(partSelector(corexPart("checkbox", "hidden-input")));
+              const input = el.querySelector(
+                partSelector(corexPart("checkbox", "hidden-input"))
+              );
               if (input) {
                 syncCheckedHiddenInput(input, details.checked === true, { markUsed: false });
               }
@@ -9071,23 +9076,21 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-XTRKHET3.mjs
+  // ../priv/static/chunks/chunk-CMKVPYCU.mjs
   function hasArraySubmitName(el) {
     return getString(el, "submitName") !== void 0;
   }
   function stripZagSubmitNames(el, scope, parts48 = ["hidden-input"]) {
     if (!hasArraySubmitName(el)) return;
     for (const part of parts48) {
-      el.querySelectorAll(`[data-${scope}-${part}]`).forEach(
-        (node) => {
-          node.removeAttribute("name");
-          node.removeAttribute("form");
-        }
-      );
+      el.querySelectorAll(`[data-${scope}-${part}]`).forEach((node) => {
+        node.removeAttribute("name");
+        node.removeAttribute("form");
+      });
     }
   }
-  var init_chunk_XTRKHET3 = __esm({
-    "../priv/static/chunks/chunk-XTRKHET3.mjs"() {
+  var init_chunk_CMKVPYCU = __esm({
+    "../priv/static/chunks/chunk-CMKVPYCU.mjs"() {
       "use strict";
       init_chunk_ZEER4TUN();
     }
@@ -15305,12 +15308,16 @@ var Corex = (() => {
       });
       return;
     }
-    const hidden = el.querySelector(partSelector(corexPart("combobox", "hidden-input")));
+    const hidden = el.querySelector(
+      partSelector(corexPart("combobox", "hidden-input"))
+    );
     if (!hidden) return;
     syncFormInput(hidden, () => formatComboboxHiddenValue(el, values), onTouched);
   }
   function reapplyComboboxHiddenInputUsage(el) {
-    const hidden = el.querySelector(partSelector(corexPart("combobox", "hidden-input")));
+    const hidden = el.querySelector(
+      partSelector(corexPart("combobox", "hidden-input"))
+    );
     if (hidden) markUsed(hidden);
   }
   function selectedItemLabel(items) {
@@ -15324,7 +15331,9 @@ var Corex = (() => {
   }
   function zagName(el) {
     if (getString(el, "submitName")) return void 0;
-    const hidden = el.querySelector(partSelector(corexPart("combobox", "hidden-input")));
+    const hidden = el.querySelector(
+      partSelector(corexPart("combobox", "hidden-input"))
+    );
     if (hidden == null ? void 0 : hidden.name) return void 0;
     return getString(el, "name");
   }
@@ -15457,7 +15466,7 @@ var Corex = (() => {
   var init_combobox = __esm({
     "../priv/static/combobox.mjs"() {
       "use strict";
-      init_chunk_XTRKHET3();
+      init_chunk_CMKVPYCU();
       init_chunk_V4CLCILR();
       init_chunk_QFEVWS4I();
       init_chunk_JUMSO4NH();
@@ -15467,7 +15476,7 @@ var Corex = (() => {
       init_chunk_JJJQJQQR();
       init_chunk_2CIZCHZB();
       init_chunk_KM66DJG6();
-      init_chunk_RUAALIUB();
+      init_chunk_422EUDLN();
       init_chunk_ZGXHBDA3();
       init_chunk_EAQ6WQNO();
       init_chunk_ZEER4TUN();
@@ -16683,9 +16692,7 @@ var Corex = (() => {
         }
         listPartElements(listEl, part) {
           return Array.from(
-            listEl.querySelectorAll(
-              `[data-combobox-${part}]:not([data-template])`
-            )
+            listEl.querySelectorAll(`[data-combobox-${part}]:not([data-template])`)
           ).filter((el) => this.isOwnedByList(listEl, el));
         }
         directListPartElements(listEl, part) {
@@ -16757,9 +16764,7 @@ var Corex = (() => {
           const desiredSet = new Set(desiredValues);
           const groupId = (_a4 = groupEl.dataset.id) != null ? _a4 : "";
           Array.from(
-            ul.querySelectorAll(
-              "[data-combobox-item]:not([data-template])"
-            )
+            ul.querySelectorAll("[data-combobox-item]:not([data-template])")
           ).forEach((itemEl) => {
             var _a5;
             const value = (_a5 = itemEl.dataset.value) != null ? _a5 : "";
@@ -16920,9 +16925,7 @@ var Corex = (() => {
           if (!listEl) return;
           const desired = new Set(this.activeItems().map((item) => this.getItemValue(item)));
           const allValues = new Set(this.allOptions.map((item) => this.getItemValue(item)));
-          listEl.querySelectorAll(
-            "[data-combobox-item]:not([data-template])"
-          ).forEach((itemEl) => {
+          listEl.querySelectorAll("[data-combobox-item]:not([data-template])").forEach((itemEl) => {
             var _a4;
             if (itemEl.closest("[data-combobox-list]") !== listEl) return;
             const value = (_a4 = itemEl.dataset.value) != null ? _a4 : "";
@@ -18427,7 +18430,9 @@ var Corex = (() => {
     if (valueAsString === void 0) {
       return;
     }
-    const hidden = el.querySelector(partSelector(corexPart("color-picker", "hidden-input")));
+    const hidden = el.querySelector(
+      partSelector(corexPart("color-picker", "hidden-input"))
+    );
     if (hidden) {
       notifyPhoenixFormChange(hidden, valueAsString, { force: true });
     }
@@ -18444,7 +18449,7 @@ var Corex = (() => {
       init_chunk_QFEVWS4I();
       init_chunk_JUMSO4NH();
       init_chunk_G5VWPLJK();
-      init_chunk_RUAALIUB();
+      init_chunk_422EUDLN();
       init_chunk_ZGXHBDA3();
       init_chunk_EAQ6WQNO();
       init_chunk_ZEER4TUN();
@@ -20241,7 +20246,9 @@ var Corex = (() => {
           if (rootEl) this.spreadProps(rootEl, this.api.getRootProps());
           const labelEl = this.el.querySelector("[data-color-picker-label]");
           if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
-          const hiddenInputEl = this.el.querySelector("[data-color-picker-hidden-input]");
+          const hiddenInputEl = this.el.querySelector(
+            "[data-color-picker-hidden-input]"
+          );
           if (hiddenInputEl) {
             syncHiddenInputValue(
               hiddenInputEl,
@@ -22955,7 +22962,9 @@ var Corex = (() => {
     return (values == null ? void 0 : values.length) ? values.map((d2) => valueToIsoString(d2)).filter(Boolean) : [];
   }
   function hiddenValueInputIsoList(el) {
-    const hiddenInput2 = el.querySelector(partSelector(corexPart("date-picker", "value-input")));
+    const hiddenInput2 = el.querySelector(
+      partSelector(corexPart("date-picker", "value-input"))
+    );
     if (!(hiddenInput2 == null ? void 0 : hiddenInput2.value)) return [];
     return hiddenInput2.value.split(",").map((v2) => v2.trim()).filter(Boolean);
   }
@@ -22984,7 +22993,9 @@ var Corex = (() => {
     return isoListFromValues(datePickerInstance.api.value);
   }
   function syncDatePickerValueInput(el, isoStr, notifyForm = false) {
-    const hiddenInput2 = el.querySelector(partSelector(corexPart("date-picker", "value-input")));
+    const hiddenInput2 = el.querySelector(
+      partSelector(corexPart("date-picker", "value-input"))
+    );
     if (!hiddenInput2) return;
     if (notifyForm) {
       setScalarValue(hiddenInput2, isoStr);
@@ -23016,7 +23027,7 @@ var Corex = (() => {
       init_chunk_JUMSO4NH();
       init_chunk_77CWTJH2();
       init_chunk_G5VWPLJK();
-      init_chunk_RUAALIUB();
+      init_chunk_422EUDLN();
       init_chunk_ZGXHBDA3();
       init_chunk_EAQ6WQNO();
       init_chunk_ZEER4TUN();
@@ -27268,9 +27279,7 @@ var Corex = (() => {
     const onSubmit = () => {
       var _a4;
       if (!zag.api.editing) return;
-      const inputEl = el.querySelector(
-        "[data-editable-input]"
-      );
+      const inputEl = el.querySelector("[data-editable-input]");
       syncEditableFormValue(el, (_a4 = inputEl == null ? void 0 : inputEl.value) != null ? _a4 : zag.api.value, { markUsed: false });
     };
     form.addEventListener("submit", onSubmit, true);
@@ -27285,7 +27294,7 @@ var Corex = (() => {
     "../priv/static/editable.mjs"() {
       "use strict";
       init_chunk_JUMSO4NH();
-      init_chunk_RUAALIUB();
+      init_chunk_422EUDLN();
       init_chunk_ZGXHBDA3();
       init_chunk_EAQ6WQNO();
       init_chunk_ZEER4TUN();
@@ -28312,7 +28321,7 @@ var Corex = (() => {
     "../priv/static/file-upload.mjs"() {
       "use strict";
       init_chunk_77CWTJH2();
-      init_chunk_RUAALIUB();
+      init_chunk_422EUDLN();
       init_chunk_EAQ6WQNO();
       init_chunk_ZEER4TUN();
       anatomy14 = createAnatomy("file-upload").parts("root", "dropzone", "item", "itemDeleteTrigger", "itemGroup", "itemName", "itemPreview", "itemPreviewImage", "itemSizeText", "label", "trigger", "clearTrigger");
@@ -28752,7 +28761,9 @@ ${err}`);
         syncFormSubmitInputs(opts = {}) {
           var _a4;
           const fileInput = this.queryPart(corexPart("file-upload", "hidden-input"));
-          const sentinel = this.el.querySelector(partSelector(corexPart("file-upload", "hidden-input-sentinel")));
+          const sentinel = this.el.querySelector(
+            partSelector(corexPart("file-upload", "hidden-input-sentinel"))
+          );
           const files = this.api.acceptedFiles;
           const name = (_a4 = this.el.dataset.submitName) != null ? _a4 : this.el.dataset.name;
           const fieldUsed = this.el.dataset.fieldUsed === "true";
@@ -28774,11 +28785,17 @@ ${err}`);
           if (!fieldName) return;
           const labelFieldName = labelFieldNameFor(fieldName);
           const region = (_a4 = this.queryPart(corexPart("file-upload", "region"))) != null ? _a4 : this.el;
-          let labelInput = this.queryPart(corexPart("file-upload", "accepted-names-hidden"), { root: region });
+          let labelInput = this.queryPart(
+            corexPart("file-upload", "accepted-names-hidden"),
+            { root: region }
+          );
           if (!labelInput) {
             labelInput = document.createElement("input");
             labelInput.type = "hidden";
-            labelInput.setAttribute(corexPart("file-upload", "accepted-names-hidden").attr, (_b = this.machine.scope.id) != null ? _b : "");
+            labelInput.setAttribute(
+              corexPart("file-upload", "accepted-names-hidden").attr,
+              (_b = this.machine.scope.id) != null ? _b : ""
+            );
             region.appendChild(labelInput);
           }
           const names = files.map((file) => file.name).filter(Boolean).join(", ");
@@ -28799,7 +28816,9 @@ ${err}`);
           }
         }
         touchSentinel() {
-          const sentinel = this.el.querySelector(partSelector(corexPart("file-upload", "hidden-input-sentinel")));
+          const sentinel = this.el.querySelector(
+            partSelector(corexPart("file-upload", "hidden-input-sentinel"))
+          );
           if (!sentinel) return;
           const snap = this.api.acceptedFiles.map((f2) => fileKeyFor(f2)).join(",");
           if (snap === this.sentinelSnapshot) return;
@@ -28821,13 +28840,15 @@ ${err}`);
             if (!desiredSet.has(k2)) {
               const li = byKey.get(k2);
               if (!li) continue;
-              li.querySelectorAll("img[data-file-upload-item-preview-image]").forEach((img) => {
-                const c2 = this.previewCleanup.get(img);
-                if (c2) {
-                  c2();
-                  this.previewCleanup.delete(img);
+              li.querySelectorAll("img[data-file-upload-item-preview-image]").forEach(
+                (img) => {
+                  const c2 = this.previewCleanup.get(img);
+                  if (c2) {
+                    c2();
+                    this.previewCleanup.delete(img);
+                  }
                 }
-              });
+              );
               li.remove();
               byKey.delete(k2);
             }
@@ -30222,8 +30243,7 @@ ${err}`);
             const resizeEl = this.el.querySelector(
               `[${parts213.resizeTrigger.attr}][data-placement="${axis}"]`
             );
-            if (resizeEl)
-              this.spreadProps(resizeEl, this.api.getResizeTriggerProps({ placement: axis }));
+            if (resizeEl) this.spreadProps(resizeEl, this.api.getResizeTriggerProps({ placement: axis }));
           });
           const closeTriggerEl = this.queryPart(parts213.closeTrigger);
           if (closeTriggerEl) this.spreadProps(closeTriggerEl, this.api.getCloseTriggerProps());
@@ -31008,7 +31028,9 @@ ${err}`);
           const edgeEnd = document.createElement("div");
           root.appendChild(edgeEnd);
           this.spreadProps(edgeEnd, this.api.getEdgeProps({ side: "end" }));
-          const ssrPreview = this.el.querySelector(`${partSelector(corexPart("marquee", "ssr-preview"))}`);
+          const ssrPreview = this.el.querySelector(
+            `${partSelector(corexPart("marquee", "ssr-preview"))}`
+          );
           if (ssrPreview) ssrPreview.remove();
         }
         ensureDom() {
@@ -31025,7 +31047,9 @@ ${err}`);
           if (!root) return;
           this.spreadProps(root, this.api.getRootProps());
           this.applyExplicitDuration(root);
-          const edgeStart = root.querySelector(`${partSelector(parts214.edge)}[data-side="start"]`);
+          const edgeStart = root.querySelector(
+            `${partSelector(parts214.edge)}[data-side="start"]`
+          );
           if (edgeStart) this.spreadProps(edgeStart, this.api.getEdgeProps({ side: "start" }));
           const viewport = root.querySelector(`${partSelector(parts214.viewport)}`);
           if (!viewport) return;
@@ -31075,7 +31099,9 @@ ${err}`);
           const viewport = this.el.querySelector(`${partSelector(parts214.viewport)}`);
           if (!viewport) return;
           const clones = Array.from(
-            viewport.querySelectorAll(`:scope > ${partSelector(parts214.content)}:not([data-index="0"])`)
+            viewport.querySelectorAll(
+              `:scope > ${partSelector(parts214.content)}:not([data-index="0"])`
+            )
           );
           for (const clone of clones) {
             while (clone.firstChild) clone.removeChild(clone.firstChild);
@@ -31140,7 +31166,9 @@ ${err}`);
         }
         fillPrimaryContent(contentEl) {
           if (!this.items) return;
-          const ssrPreview = this.el.querySelector(`${partSelector(corexPart("marquee", "ssr-preview"))}`);
+          const ssrPreview = this.el.querySelector(
+            `${partSelector(corexPart("marquee", "ssr-preview"))}`
+          );
           if (ssrPreview) {
             const liveItems = Array.from(
               ssrPreview.querySelectorAll(`:scope > ${partSelector(parts214.item)}`)
@@ -34627,7 +34655,9 @@ ${err}`);
   }
   function syncNumberInputValueInput(el, value, notifyForm = false, valueAsNumber) {
     var _a4;
-    const valueInput = el.querySelector(partSelector(corexPart("number-input", "value-input")));
+    const valueInput = el.querySelector(
+      partSelector(corexPart("number-input", "value-input"))
+    );
     if (!valueInput) return;
     const step = (_a4 = getNumber(el, "step")) != null ? _a4 : 1;
     const v2 = resolveNumberInputSubmitValue(valueAsNumber, value, step);
@@ -34737,7 +34767,7 @@ ${err}`);
   var init_number_input = __esm({
     "../priv/static/number-input.mjs"() {
       "use strict";
-      init_chunk_RUAALIUB();
+      init_chunk_422EUDLN();
       init_chunk_ZGXHBDA3();
       init_chunk_EAQ6WQNO();
       init_chunk_ZEER4TUN();
@@ -35807,9 +35837,15 @@ ${err}`);
         afterInit(hook, zag) {
           var _a4, _b;
           const el = hook.el;
-          const initialSubmit = submitValueForHost(el, (_a4 = zag.api.value) != null ? _a4 : Number.NaN, zag.api.formattedValue);
+          const initialSubmit = submitValueForHost(
+            el,
+            (_a4 = zag.api.value) != null ? _a4 : Number.NaN,
+            zag.api.formattedValue
+          );
           syncNumberInputValueInput(el, zag.api.formattedValue, false, (_b = zag.api.value) != null ? _b : void 0);
-          const valueInput = el.querySelector(partSelector(corexPart("number-input", "value-input")));
+          const valueInput = el.querySelector(
+            partSelector(corexPart("number-input", "value-input"))
+          );
           if (valueInput) {
             syncFormInput(valueInput, () => initialSubmit);
           }
@@ -37230,7 +37266,9 @@ ${err}`);
       });
       return;
     }
-    const hiddenInput2 = el.querySelector(partSelector(corexPart("pin-input", "hidden-input")));
+    const hiddenInput2 = el.querySelector(
+      partSelector(corexPart("pin-input", "hidden-input"))
+    );
     if (!hiddenInput2) return;
     if (opts.notifyLiveView === false) {
       setScalarValue(hiddenInput2, values.join(""), {
@@ -37322,8 +37360,8 @@ ${err}`);
   var init_pin_input = __esm({
     "../priv/static/pin-input.mjs"() {
       "use strict";
-      init_chunk_XTRKHET3();
-      init_chunk_RUAALIUB();
+      init_chunk_CMKVPYCU();
+      init_chunk_422EUDLN();
       init_chunk_ZGXHBDA3();
       init_chunk_EAQ6WQNO();
       init_chunk_ZEER4TUN();
@@ -37680,14 +37718,10 @@ ${err}`);
           stripZagSubmitNames(this.el, "pin-input", ["hidden-input", "input"]);
           const controlEl = this.queryPart(parts219.control);
           if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
-          const inputEls = Array.from(
-            this.el.querySelectorAll(partSelector(parts219.input))
-          );
+          const inputEls = Array.from(this.el.querySelectorAll(partSelector(parts219.input)));
           const count = Math.max((_d = (_c = this.api.items) == null ? void 0 : _c.length) != null ? _d : 0, inputEls.length);
           for (let i2 = 0; i2 < count; i2 += 1) {
-            const inputEl = (_e = inputEls[i2]) != null ? _e : this.el.querySelector(
-              `[data-pin-input-input][data-index="${i2}"]`
-            );
+            const inputEl = (_e = inputEls[i2]) != null ? _e : this.el.querySelector(`[data-pin-input-input][data-index="${i2}"]`);
             if (!inputEl) continue;
             this.spreadProps(inputEl, this.api.getInputProps({ index: i2 }));
             inputEl.removeAttribute("name");
@@ -38088,7 +38122,9 @@ ${err}`);
     return value != null && value !== "";
   }
   function syncRadioGroupValueInputForPhoenix(el, value, options = {}) {
-    const valueInput = el.querySelector(partSelector(corexPart("radio-group", "value-input")));
+    const valueInput = el.querySelector(
+      partSelector(corexPart("radio-group", "value-input"))
+    );
     if (!valueInput) return;
     notifyPhoenixFormChange(valueInput, value != null ? value : "", options);
   }
@@ -38103,7 +38139,7 @@ ${err}`);
     "../priv/static/radio-group.mjs"() {
       "use strict";
       init_chunk_KM66DJG6();
-      init_chunk_RUAALIUB();
+      init_chunk_422EUDLN();
       init_chunk_ZGXHBDA3();
       init_chunk_EAQ6WQNO();
       init_chunk_ZEER4TUN();
@@ -38345,7 +38381,10 @@ ${err}`);
                   invalid
                 })
               );
-            const hiddenInputEl = this.queryPart(corexPart("radio-group", "item-hidden-input"), { root: itemEl });
+            const hiddenInputEl = this.queryPart(
+              corexPart("radio-group", "item-hidden-input"),
+              { root: itemEl }
+            );
             if (hiddenInputEl instanceof HTMLInputElement) {
               this.spreadProps(
                 hiddenInputEl,
@@ -38383,7 +38422,9 @@ ${err}`);
             orientation: getString(el, "orientation"),
             onValueChange: (details) => {
               const selected = details.value;
-              el.querySelectorAll(partSelector(corexPart("radio-group", "item-hidden-input"))).forEach((input) => {
+              el.querySelectorAll(
+                partSelector(corexPart("radio-group", "item-hidden-input"))
+              ).forEach((input) => {
                 const on = input.value === selected;
                 if (input.checked !== on) input.checked = on;
                 syncInputFormAssociation(input, el);
@@ -38393,7 +38434,9 @@ ${err}`);
                 clearCorexFormFieldFeedback(el, "radio-group");
                 zag.updateProps({ invalid: false });
               }
-              const valueInput2 = el.querySelector(partSelector(corexPart("radio-group", "value-input")));
+              const valueInput2 = el.querySelector(
+                partSelector(corexPart("radio-group", "value-input"))
+              );
               if (!valueInput2) {
                 const checked = el.querySelector(
                   "[data-radio-group-item-hidden-input]:checked"
@@ -38418,7 +38461,9 @@ ${err}`);
             if (!isCorexFormField(el)) return;
             syncRadioGroupValueInputForPhoenix(el, (_a4 = zag.api.value) != null ? _a4 : null, { markUsed: false });
           });
-          const valueInput = el.querySelector(partSelector(corexPart("radio-group", "value-input")));
+          const valueInput = el.querySelector(
+            partSelector(corexPart("radio-group", "value-input"))
+          );
           if (valueInput) syncInputFormAssociation(valueInput, el);
           const emitValue = createValueEmitter(
             { el, pushEvent, canPushServer: canPush },
@@ -39529,7 +39574,9 @@ ${err}`);
     } : { preventScroll: true };
   }
   function selectHiddenSelectForForm(el) {
-    const hiddenSelect = el.querySelector(partSelector(corexPart("select", "hidden-select")));
+    const hiddenSelect = el.querySelector(
+      partSelector(corexPart("select", "hidden-select"))
+    );
     if (!hiddenSelect) return null;
     const formArrayName = getString(el, "hiddenSelectName");
     if (formArrayName) {
@@ -39565,13 +39612,17 @@ ${err}`);
       syncSelectHiddenSelectForPhoenix(hiddenSelect, values);
       return;
     }
-    const valueInput = el.querySelector(partSelector(corexPart("select", "value-input")));
+    const valueInput = el.querySelector(
+      partSelector(corexPart("select", "value-input"))
+    );
     if (!valueInput) return;
     notifyPhoenixFormChange(valueInput, formatSelectHiddenValue(el, values));
   }
   function syncControlledValueInputFromServer(el, values) {
     if (!getBoolean(el, "controlled")) return;
-    const valueInput = el.querySelector(partSelector(corexPart("select", "value-input")));
+    const valueInput = el.querySelector(
+      partSelector(corexPart("select", "value-input"))
+    );
     if (!(valueInput == null ? void 0 : valueInput.name)) return;
     const next = formatSelectHiddenValue(el, values);
     if (valueInput.value !== next) {
@@ -39653,7 +39704,7 @@ ${err}`);
       init_chunk_JJJQJQQR();
       init_chunk_2CIZCHZB();
       init_chunk_KM66DJG6();
-      init_chunk_RUAALIUB();
+      init_chunk_422EUDLN();
       init_chunk_ZGXHBDA3();
       init_chunk_EAQ6WQNO();
       init_chunk_ZEER4TUN();
@@ -41328,7 +41379,9 @@ ${err}`);
       });
       return;
     }
-    const input = el.querySelector(partSelector(corexPart("signature-pad", "hidden-input")));
+    const input = el.querySelector(
+      partSelector(corexPart("signature-pad", "hidden-input"))
+    );
     if (!input) return;
     if (opts.notifyLiveView === false) {
       input.value = paths.length > 0 ? paths.join("\n") : "";
@@ -41340,8 +41393,8 @@ ${err}`);
   var init_signature_pad = __esm({
     "../priv/static/signature-pad.mjs"() {
       "use strict";
-      init_chunk_XTRKHET3();
-      init_chunk_RUAALIUB();
+      init_chunk_CMKVPYCU();
+      init_chunk_422EUDLN();
       init_chunk_ZGXHBDA3();
       init_chunk_EAQ6WQNO();
       init_chunk_ZEER4TUN();
@@ -41518,7 +41571,9 @@ ${err}`);
               segment.innerHTML = "";
               this.imageURL = "";
               this.paths = [];
-              const hiddenInput2 = this.queryPart(corexPart("signature-pad", "hidden-input"));
+              const hiddenInput2 = this.queryPart(
+                corexPart("signature-pad", "hidden-input")
+              );
               if (hiddenInput2 && hiddenInput2.value !== "") {
                 hiddenInput2.value = "";
               }
@@ -41534,7 +41589,10 @@ ${err}`);
             });
             if (this.api.currentPath) {
               const currentPathEl = document.createElementNS("http://www.w3.org/2000/svg", "path");
-              currentPathEl.setAttribute(corexPart("signature-pad", "current-path").attr, (_a4 = this.machine.scope.id) != null ? _a4 : "");
+              currentPathEl.setAttribute(
+                corexPart("signature-pad", "current-path").attr,
+                (_a4 = this.machine.scope.id) != null ? _a4 : ""
+              );
               this.spreadProps(currentPathEl, this.api.getSegmentPathProps({ path: this.api.currentPath }));
               segment.appendChild(currentPathEl);
             }
@@ -41573,9 +41631,7 @@ ${err}`);
             this.spreadProps(segment, this.api.getSegmentProps());
             this.applyPartDir(segment);
           }
-          const guide = rootEl.querySelector(
-            "[data-signature-pad-guide]"
-          );
+          const guide = rootEl.querySelector("[data-signature-pad-guide]");
           if (guide) {
             this.spreadProps(guide, this.api.getGuideProps());
             this.applyPartDir(guide);
@@ -41585,7 +41641,10 @@ ${err}`);
             this.spreadProps(clearBtn, this.api.getClearTriggerProps());
             this.applyPartDir(clearBtn);
           }
-          const hiddenInput2 = this.queryPart(corexPart("signature-pad", "hidden-input"), { root: rootEl });
+          const hiddenInput2 = this.queryPart(
+            corexPart("signature-pad", "hidden-input"),
+            { root: rootEl }
+          );
           if (hiddenInput2) {
             this.spreadProps(
               hiddenInput2,
@@ -42550,7 +42609,7 @@ ${err}`);
   var init_slider = __esm({
     "../priv/static/slider.mjs"() {
       "use strict";
-      init_chunk_RUAALIUB();
+      init_chunk_422EUDLN();
       init_chunk_ZGXHBDA3();
       init_chunk_EAQ6WQNO();
       init_chunk_ZEER4TUN();
@@ -43347,7 +43406,7 @@ ${err}`);
     "../priv/static/switch.mjs"() {
       "use strict";
       init_chunk_KM66DJG6();
-      init_chunk_RUAALIUB();
+      init_chunk_422EUDLN();
       init_chunk_ZGXHBDA3();
       init_chunk_EAQ6WQNO();
       init_chunk_ZEER4TUN();
@@ -43490,7 +43549,10 @@ ${err}`);
           const rootEl = this.queryPart(parts224.root);
           if (!rootEl) return;
           this.spreadProps(rootEl, this.api.getRootProps());
-          const inputEl = this.queryPart(corexPart("switch", "hidden-input"), { root: rootEl, direct: true });
+          const inputEl = this.queryPart(corexPart("switch", "hidden-input"), {
+            root: rootEl,
+            direct: true
+          });
           if (inputEl instanceof HTMLInputElement) {
             syncCheckableHiddenInput(
               inputEl,
@@ -43546,7 +43608,9 @@ ${err}`);
                 serverEventName: getString(el, "onCheckedChange"),
                 clientEventName: getString(el, "onCheckedChangeClient")
               });
-              const input = el.querySelector(partSelector(corexPart("switch", "hidden-input")));
+              const input = el.querySelector(
+                partSelector(corexPart("switch", "hidden-input"))
+              );
               if (input) {
                 syncCheckedHiddenInput(input, details.checked === true, { markUsed: false });
               }
@@ -44071,9 +44135,7 @@ ${err}`);
     }
   }
   function directItemElements(controlEl) {
-    return Array.from(
-      controlEl.querySelectorAll(":scope > [data-tags-input-item]")
-    );
+    return Array.from(controlEl.querySelectorAll(":scope > [data-tags-input-item]"));
   }
   function itemInputIsEditing(input) {
     if (!input) return false;
@@ -44150,7 +44212,7 @@ ${err}`);
       "use strict";
       init_chunk_JUMSO4NH();
       init_chunk_77CWTJH2();
-      init_chunk_RUAALIUB();
+      init_chunk_422EUDLN();
       init_chunk_ZGXHBDA3();
       init_chunk_EAQ6WQNO();
       init_chunk_ZEER4TUN();
@@ -45864,18 +45926,14 @@ ${err}`);
           const listEl = this.queryPart(parts226.list, { root: rootEl, direct: true });
           if (!listEl) return;
           this.spreadProps(listEl, this.api.getListProps());
-          const triggers = listEl.querySelectorAll(
-            ":scope > [data-tabs-trigger]"
-          );
+          const triggers = listEl.querySelectorAll(":scope > [data-tabs-trigger]");
           triggers.forEach((triggerEl) => {
             const value = triggerEl.dataset.value;
             const disabled = triggerEl.dataset.disabled === "";
             if (!value) return;
             this.spreadProps(triggerEl, this.api.getTriggerProps({ value, disabled }));
           });
-          const contents = rootEl.querySelectorAll(
-            ":scope > [data-tabs-content]"
-          );
+          const contents = rootEl.querySelectorAll(":scope > [data-tabs-content]");
           contents.forEach((contentEl) => {
             const value = contentEl.dataset.value;
             if (!value) return;
@@ -46138,9 +46196,7 @@ ${err}`);
           segmentEl.removeAttribute("hidden");
         }
       }
-      const itemEl = root.querySelector(
-        `[data-timer-item][data-type="${type}"]`
-      );
+      const itemEl = root.querySelector(`[data-timer-item][data-type="${type}"]`);
       if (itemEl) {
         if (hidden[i2]) {
           itemEl.setAttribute("hidden", "");
@@ -46426,9 +46482,7 @@ ${err}`);
           if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
           const timeParts = ["days", "hours", "minutes", "seconds"];
           timeParts.forEach((type) => {
-            const itemEl = this.el.querySelector(
-              `[data-timer-item][data-type="${type}"]`
-            );
+            const itemEl = this.el.querySelector(`[data-timer-item][data-type="${type}"]`);
             if (itemEl) {
               this.spreadProps(itemEl, this.api.getItemProps({ type }));
               if (type === "days") {
@@ -51820,7 +51874,10 @@ ${err}`);
             if (textEl) this.spreadProps(textEl, this.api.getNodeTextProps(nodeProps));
             const indicatorEl = this.queryPart(parts231.nodeIndicator, { root: branchEl });
             if (indicatorEl)
-              this.spreadProps(indicatorEl, this.api.getNodeIndicatorProps(__spreadProps(__spreadValues({}, nodeProps), { type: "expanded" })));
+              this.spreadProps(
+                indicatorEl,
+                this.api.getNodeIndicatorProps(__spreadProps(__spreadValues({}, nodeProps), { type: "expanded" }))
+              );
             const contentEl = this.queryPart(parts231.nodeGroupContent, { root: branchEl });
             if (contentEl) {
               const contentPropsRaw = this.api.getNodeGroupContentProps(nodeProps);
@@ -51835,8 +51892,7 @@ ${err}`);
               }
             }
             const indentGuideEl = this.queryPart(parts231.indentGuide, { root: branchEl });
-            if (indentGuideEl)
-              this.spreadProps(indentGuideEl, this.api.getIndentGuideProps(nodeProps));
+            if (indentGuideEl) this.spreadProps(indentGuideEl, this.api.getIndentGuideProps(nodeProps));
           }
           const items = treeEl.querySelectorAll(partSelector(parts231.node));
           for (const itemEl of items) {
@@ -51892,18 +51948,18 @@ ${err}`);
             typeahead: el.dataset.typeahead !== "false",
             dir: getDir(el),
             onSelectionChange: (details) => {
-              var _a5, _b2, _c2;
+              var _a5, _b2, _c2, _d2;
               const redirectOn = getBoolean(el, "redirect");
               const value = ((_a5 = details.selectedValue) == null ? void 0 : _a5.length) ? details.selectedValue[0] : void 0;
               const itemEl = value ? el.querySelector(
                 `[data-tree-view-node][data-value="${CSS.escape(value)}"]`
               ) : null;
-              const isItem = !!itemEl;
+              const isItem = !!itemEl && !((_b2 = itemEl.parentElement) == null ? void 0 : _b2.matches("[data-tree-view-node-group]"));
               if (redirectOn && isItem) {
                 performRedirect(readDomItemRedirect(itemEl, value), { liveSocket: hook.liveSocket });
               }
-              const next = (_b2 = details.selectedValue) != null ? _b2 : [];
-              const previousSelectedValue = (_c2 = self.lastSelected) != null ? _c2 : [];
+              const next = (_c2 = details.selectedValue) != null ? _c2 : [];
+              const previousSelectedValue = (_d2 = self.lastSelected) != null ? _d2 : [];
               const { added, removed } = diffStringValues(next, previousSelectedValue);
               self.lastSelected = next;
               const payload = {

@@ -39,7 +39,7 @@ import {
 } from "./chunks/chunk-KM66DJG6.mjs";
 import {
   notifyPhoenixFormChange
-} from "./chunks/chunk-RUAALIUB.mjs";
+} from "./chunks/chunk-422EUDLN.mjs";
 import {
   readStringListControlledZagProps,
   readUpdatedServerStringList
@@ -2321,7 +2321,9 @@ var Select = class extends Component {
 // hooks/select.ts
 var parts3 = anatomy.build();
 function selectHiddenSelectForForm(el) {
-  const hiddenSelect = el.querySelector(partSelector(corexPart("select", "hidden-select")));
+  const hiddenSelect = el.querySelector(
+    partSelector(corexPart("select", "hidden-select"))
+  );
   if (!hiddenSelect) return null;
   const formArrayName = getString(el, "hiddenSelectName");
   if (formArrayName) {
@@ -2356,13 +2358,17 @@ function syncSelectHiddenInputForPhoenix(el, values) {
     syncSelectHiddenSelectForPhoenix(hiddenSelect, values);
     return;
   }
-  const valueInput = el.querySelector(partSelector(corexPart("select", "value-input")));
+  const valueInput = el.querySelector(
+    partSelector(corexPart("select", "value-input"))
+  );
   if (!valueInput) return;
   notifyPhoenixFormChange(valueInput, formatSelectHiddenValue(el, values));
 }
 function syncControlledValueInputFromServer(el, values) {
   if (!getBoolean(el, "controlled")) return;
-  const valueInput = el.querySelector(partSelector(corexPart("select", "value-input")));
+  const valueInput = el.querySelector(
+    partSelector(corexPart("select", "value-input"))
+  );
   if (!valueInput?.name) return;
   const next = formatSelectHiddenValue(el, values);
   if (valueInput.value !== next) {

@@ -5,7 +5,7 @@ import {
 import {
   syncCheckableHiddenInput,
   syncCheckedHiddenInput
-} from "./chunks/chunk-RUAALIUB.mjs";
+} from "./chunks/chunk-422EUDLN.mjs";
 import {
   mountCheckedBinding,
   readUpdatedServerChecked
@@ -341,7 +341,10 @@ var Switch = class extends Component {
     const rootEl = this.queryPart(parts2.root);
     if (!rootEl) return;
     this.spreadProps(rootEl, this.api.getRootProps());
-    const inputEl = this.queryPart(corexPart("switch", "hidden-input"), { root: rootEl, direct: true });
+    const inputEl = this.queryPart(corexPart("switch", "hidden-input"), {
+      root: rootEl,
+      direct: true
+    });
     if (inputEl instanceof HTMLInputElement) {
       syncCheckableHiddenInput(
         inputEl,
@@ -399,7 +402,9 @@ var SwitchHook = createZagLiveHook({
           serverEventName: getString(el, "onCheckedChange"),
           clientEventName: getString(el, "onCheckedChangeClient")
         });
-        const input = el.querySelector(partSelector(corexPart("switch", "hidden-input")));
+        const input = el.querySelector(
+          partSelector(corexPart("switch", "hidden-input"))
+        );
         if (input) {
           syncCheckedHiddenInput(input, details.checked === true, { markUsed: false });
         }

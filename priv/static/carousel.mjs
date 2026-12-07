@@ -1095,9 +1095,7 @@ var Carousel = class extends Component {
     if (itemGroupEl) this.spreadProps(itemGroupEl, this.api.getItemGroupProps());
     const slideCount = Number(this.el.dataset.slideCount) || 0;
     for (let i = 0; i < slideCount; i++) {
-      const itemEl = this.el.querySelector(
-        `[data-carousel-item][data-index="${i}"]`
-      );
+      const itemEl = this.el.querySelector(`[data-carousel-item][data-index="${i}"]`);
       if (itemEl) {
         this.spreadProps(itemEl, this.api.getItemProps({ index: i }));
         this.syncSlideInert(itemEl);

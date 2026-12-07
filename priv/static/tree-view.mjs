@@ -1393,7 +1393,10 @@ var TreeView = class extends Component {
       if (textEl) this.spreadProps(textEl, this.api.getNodeTextProps(nodeProps));
       const indicatorEl = this.queryPart(parts2.nodeIndicator, { root: branchEl });
       if (indicatorEl)
-        this.spreadProps(indicatorEl, this.api.getNodeIndicatorProps({ ...nodeProps, type: "expanded" }));
+        this.spreadProps(
+          indicatorEl,
+          this.api.getNodeIndicatorProps({ ...nodeProps, type: "expanded" })
+        );
       const contentEl = this.queryPart(parts2.nodeGroupContent, { root: branchEl });
       if (contentEl) {
         const contentPropsRaw = this.api.getNodeGroupContentProps(nodeProps);
@@ -1408,8 +1411,7 @@ var TreeView = class extends Component {
         }
       }
       const indentGuideEl = this.queryPart(parts2.indentGuide, { root: branchEl });
-      if (indentGuideEl)
-        this.spreadProps(indentGuideEl, this.api.getIndentGuideProps(nodeProps));
+      if (indentGuideEl) this.spreadProps(indentGuideEl, this.api.getIndentGuideProps(nodeProps));
     }
     const items = treeEl.querySelectorAll(partSelector(parts2.node));
     for (const itemEl of items) {
@@ -1498,7 +1500,7 @@ var TreeViewHook = createZagLiveHook({
         const itemEl = value ? el.querySelector(
           `[data-tree-view-node][data-value="${CSS.escape(value)}"]`
         ) : null;
-        const isItem = !!itemEl;
+        const isItem = !!itemEl && !itemEl.parentElement?.matches("[data-tree-view-node-group]");
         if (redirectOn && isItem) {
           performRedirect(readDomItemRedirect(itemEl, value), { liveSocket: hook.liveSocket });
         }

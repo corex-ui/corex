@@ -9,12 +9,10 @@ function hasArraySubmitName(el) {
 function stripZagSubmitNames(el, scope, parts = ["hidden-input"]) {
   if (!hasArraySubmitName(el)) return;
   for (const part of parts) {
-    el.querySelectorAll(`[data-${scope}-${part}]`).forEach(
-      (node) => {
-        node.removeAttribute("name");
-        node.removeAttribute("form");
-      }
-    );
+    el.querySelectorAll(`[data-${scope}-${part}]`).forEach((node) => {
+      node.removeAttribute("name");
+      node.removeAttribute("form");
+    });
   }
 }
 

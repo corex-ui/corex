@@ -106,9 +106,7 @@ function syncArrayInputsInPlace(container, scope, submitName, hostEl, values, fi
     );
     container.appendChild(input);
     valueNodes = Array.from(
-      container.querySelectorAll(
-        `[data-${scope}-array-input]:not([data-empty])`
-      )
+      container.querySelectorAll(`[data-${scope}-array-input]:not([data-empty])`)
     );
   }
   while (valueNodes.length > values.length) {
@@ -138,9 +136,7 @@ function syncArrayHiddenInputsForPhoenix(el, values, options = {}) {
   const fieldTouched = isFormFieldUsed(el, options.fieldTouched === true);
   const allEmpty = padded.length > 0 && padded.every((v) => String(v).trim() === "");
   const normalized = fixedLength !== void 0 && fieldTouched && allEmpty ? [] : padded;
-  const container = el.querySelector(
-    `[data-${scope}-array-inputs]`
-  );
+  const container = el.querySelector(`[data-${scope}-array-inputs]`);
   if (!container) return;
   const notifyInput = syncArrayInputsInPlace(
     container,

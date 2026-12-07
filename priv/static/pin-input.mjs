@@ -1,13 +1,13 @@
 import {
   stripZagSubmitNames
-} from "./chunks/chunk-XTRKHET3.mjs";
+} from "./chunks/chunk-CMKVPYCU.mjs";
 import {
   bindArrayFieldSubmitIntent,
   isFormFieldUsed,
   setArrayValues,
   setScalarValue,
   syncHiddenInputValue
-} from "./chunks/chunk-RUAALIUB.mjs";
+} from "./chunks/chunk-422EUDLN.mjs";
 import {
   getJsonStringList,
   mountStringListBinding,
@@ -744,14 +744,10 @@ var PinInput = class extends Component {
     stripZagSubmitNames(this.el, "pin-input", ["hidden-input", "input"]);
     const controlEl = this.queryPart(parts2.control);
     if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
-    const inputEls = Array.from(
-      this.el.querySelectorAll(partSelector(parts2.input))
-    );
+    const inputEls = Array.from(this.el.querySelectorAll(partSelector(parts2.input)));
     const count = Math.max(this.api.items?.length ?? 0, inputEls.length);
     for (let i = 0; i < count; i += 1) {
-      const inputEl = inputEls[i] ?? this.el.querySelector(
-        `[data-pin-input-input][data-index="${i}"]`
-      );
+      const inputEl = inputEls[i] ?? this.el.querySelector(`[data-pin-input-input][data-index="${i}"]`);
       if (!inputEl) continue;
       this.spreadProps(inputEl, this.api.getInputProps({ index: i }));
       inputEl.removeAttribute("name");
@@ -808,7 +804,9 @@ function syncPinInputFormForPhoenix(el, values, onTouched, opts = {}) {
     });
     return;
   }
-  const hiddenInput = el.querySelector(partSelector(corexPart("pin-input", "hidden-input")));
+  const hiddenInput = el.querySelector(
+    partSelector(corexPart("pin-input", "hidden-input"))
+  );
   if (!hiddenInput) return;
   if (opts.notifyLiveView === false) {
     setScalarValue(hiddenInput, values.join(""), {

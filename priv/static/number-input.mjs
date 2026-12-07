@@ -3,7 +3,7 @@ import {
   markUsed,
   syncFormInput,
   syncHiddenInputValue
-} from "./chunks/chunk-RUAALIUB.mjs";
+} from "./chunks/chunk-422EUDLN.mjs";
 import {
   formatDisplayValue,
   mergeFormatOptions,
@@ -1671,7 +1671,9 @@ function submitValueForHost(el, valueAsNumber, displayValue = "") {
   return resolveNumberInputSubmitValue(valueAsNumber, displayValue, step);
 }
 function syncNumberInputValueInput(el, value, notifyForm = false, valueAsNumber) {
-  const valueInput = el.querySelector(partSelector(corexPart("number-input", "value-input")));
+  const valueInput = el.querySelector(
+    partSelector(corexPart("number-input", "value-input"))
+  );
   if (!valueInput) return;
   const step = getNumber(el, "step") ?? 1;
   const v = resolveNumberInputSubmitValue(valueAsNumber, value, step);
@@ -1859,9 +1861,15 @@ var NumberInputHook = createZagLiveHook({
   },
   afterInit(hook, zag) {
     const el = hook.el;
-    const initialSubmit = submitValueForHost(el, zag.api.value ?? Number.NaN, zag.api.formattedValue);
+    const initialSubmit = submitValueForHost(
+      el,
+      zag.api.value ?? Number.NaN,
+      zag.api.formattedValue
+    );
     syncNumberInputValueInput(el, zag.api.formattedValue, false, zag.api.value ?? void 0);
-    const valueInput = el.querySelector(partSelector(corexPart("number-input", "value-input")));
+    const valueInput = el.querySelector(
+      partSelector(corexPart("number-input", "value-input"))
+    );
     if (valueInput) {
       syncFormInput(valueInput, () => initialSubmit);
     }

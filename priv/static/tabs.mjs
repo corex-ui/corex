@@ -676,18 +676,14 @@ var Tabs = class extends Component {
     const listEl = this.queryPart(parts2.list, { root: rootEl, direct: true });
     if (!listEl) return;
     this.spreadProps(listEl, this.api.getListProps());
-    const triggers = listEl.querySelectorAll(
-      ":scope > [data-tabs-trigger]"
-    );
+    const triggers = listEl.querySelectorAll(":scope > [data-tabs-trigger]");
     triggers.forEach((triggerEl) => {
       const value = triggerEl.dataset.value;
       const disabled = triggerEl.dataset.disabled === "";
       if (!value) return;
       this.spreadProps(triggerEl, this.api.getTriggerProps({ value, disabled }));
     });
-    const contents = rootEl.querySelectorAll(
-      ":scope > [data-tabs-content]"
-    );
+    const contents = rootEl.querySelectorAll(":scope > [data-tabs-content]");
     contents.forEach((contentEl) => {
       const value = contentEl.dataset.value;
       if (!value) return;

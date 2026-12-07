@@ -8,7 +8,7 @@ import {
   bindArrayFieldSubmitIntent,
   isFormFieldUsed,
   setArrayValues
-} from "./chunks/chunk-RUAALIUB.mjs";
+} from "./chunks/chunk-422EUDLN.mjs";
 import {
   isZagValueControlled,
   mountTagsBinding
@@ -1289,9 +1289,7 @@ function resolveZagTagsInputTranslations(el) {
   }
 }
 function directItemElements(controlEl) {
-  return Array.from(
-    controlEl.querySelectorAll(":scope > [data-tags-input-item]")
-  );
+  return Array.from(controlEl.querySelectorAll(":scope > [data-tags-input-item]"));
 }
 function itemInputIsEditing(input) {
   if (!input) return false;

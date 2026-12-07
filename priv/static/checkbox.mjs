@@ -5,7 +5,7 @@ import {
 import {
   syncCheckableHiddenInput,
   syncCheckedHiddenInput
-} from "./chunks/chunk-RUAALIUB.mjs";
+} from "./chunks/chunk-422EUDLN.mjs";
 import {
   mountCheckedBinding,
   readUpdatedServerChecked
@@ -355,7 +355,10 @@ var Checkbox = class extends Component {
     const rootEl = this.queryPart(parts2.root);
     if (!rootEl) return;
     this.spreadProps(rootEl, this.api.getRootProps());
-    const inputEl = this.queryPart(corexPart("checkbox", "hidden-input"), { root: rootEl, direct: true });
+    const inputEl = this.queryPart(corexPart("checkbox", "hidden-input"), {
+      root: rootEl,
+      direct: true
+    });
     if (inputEl instanceof HTMLInputElement) {
       syncCheckableHiddenInput(
         inputEl,
@@ -408,7 +411,9 @@ var CheckboxHook = createZagLiveHook({
           serverEventName: getString(el, "onCheckedChange"),
           clientEventName: getString(el, "onCheckedChangeClient")
         });
-        const input = el.querySelector(partSelector(corexPart("checkbox", "hidden-input")));
+        const input = el.querySelector(
+          partSelector(corexPart("checkbox", "hidden-input"))
+        );
         if (input) {
           syncCheckedHiddenInput(input, details.checked === true, { markUsed: false });
         }

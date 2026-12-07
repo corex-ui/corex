@@ -351,9 +351,7 @@ function applyTimerItemVisibility(root, api) {
         segmentEl.removeAttribute("hidden");
       }
     }
-    const itemEl = root.querySelector(
-      `[data-timer-item][data-type="${type}"]`
-    );
+    const itemEl = root.querySelector(`[data-timer-item][data-type="${type}"]`);
     if (itemEl) {
       if (hidden[i]) {
         itemEl.setAttribute("hidden", "");
@@ -393,9 +391,7 @@ var Timer = class extends Component {
     if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
     const timeParts = ["days", "hours", "minutes", "seconds"];
     timeParts.forEach((type) => {
-      const itemEl = this.el.querySelector(
-        `[data-timer-item][data-type="${type}"]`
-      );
+      const itemEl = this.el.querySelector(`[data-timer-item][data-type="${type}"]`);
       if (itemEl) {
         this.spreadProps(itemEl, this.api.getItemProps({ type }));
         if (type === "days") {

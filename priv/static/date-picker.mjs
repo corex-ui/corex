@@ -19,7 +19,7 @@ import {
 import {
   setArrayValues,
   setScalarValue
-} from "./chunks/chunk-RUAALIUB.mjs";
+} from "./chunks/chunk-422EUDLN.mjs";
 import {
   mountStringListBinding,
   readDatasetStringList,
@@ -4751,7 +4751,9 @@ function isoListFromValues(values) {
   return values?.length ? values.map((d) => valueToIsoString(d)).filter(Boolean) : [];
 }
 function hiddenValueInputIsoList(el) {
-  const hiddenInput = el.querySelector(partSelector(corexPart("date-picker", "value-input")));
+  const hiddenInput = el.querySelector(
+    partSelector(corexPart("date-picker", "value-input"))
+  );
   if (!hiddenInput?.value) return [];
   return hiddenInput.value.split(",").map((v) => v.trim()).filter(Boolean);
 }
@@ -4780,7 +4782,9 @@ function applyServerIsoToZagIfNeeded(datePickerInstance, isoList) {
   return isoListFromValues(datePickerInstance.api.value);
 }
 function syncDatePickerValueInput(el, isoStr, notifyForm = false) {
-  const hiddenInput = el.querySelector(partSelector(corexPart("date-picker", "value-input")));
+  const hiddenInput = el.querySelector(
+    partSelector(corexPart("date-picker", "value-input"))
+  );
   if (!hiddenInput) return;
   if (notifyForm) {
     setScalarValue(hiddenInput, isoStr);

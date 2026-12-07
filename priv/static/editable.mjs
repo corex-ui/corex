@@ -3,7 +3,7 @@ import {
 } from "./chunks/chunk-JUMSO4NH.mjs";
 import {
   setScalarValue
-} from "./chunks/chunk-RUAALIUB.mjs";
+} from "./chunks/chunk-422EUDLN.mjs";
 import {
   mountStringBinding,
   readUpdatedServerString
@@ -657,9 +657,7 @@ function bindFormSubmitSync(el, zag) {
   };
   const onSubmit = () => {
     if (!zag.api.editing) return;
-    const inputEl = el.querySelector(
-      "[data-editable-input]"
-    );
+    const inputEl = el.querySelector("[data-editable-input]");
     syncEditableFormValue(el, inputEl?.value ?? zag.api.value, { markUsed: false });
   };
   form.addEventListener("submit", onSubmit, true);

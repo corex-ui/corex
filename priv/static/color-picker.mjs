@@ -16,7 +16,7 @@ import {
 import {
   notifyPhoenixFormChange,
   syncHiddenInputValue
-} from "./chunks/chunk-RUAALIUB.mjs";
+} from "./chunks/chunk-422EUDLN.mjs";
 import {
   mountStringBinding,
   readUpdatedServerString
@@ -3248,7 +3248,9 @@ var ColorPicker = class extends Component {
     if (rootEl) this.spreadProps(rootEl, this.api.getRootProps());
     const labelEl = this.el.querySelector("[data-color-picker-label]");
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
-    const hiddenInputEl = this.el.querySelector("[data-color-picker-hidden-input]");
+    const hiddenInputEl = this.el.querySelector(
+      "[data-color-picker-hidden-input]"
+    );
     if (hiddenInputEl) {
       syncHiddenInputValue(
         hiddenInputEl,
@@ -3397,7 +3399,9 @@ function syncColorHiddenAndNotify(el, valueAsString) {
   if (valueAsString === void 0) {
     return;
   }
-  const hidden = el.querySelector(partSelector(corexPart("color-picker", "hidden-input")));
+  const hidden = el.querySelector(
+    partSelector(corexPart("color-picker", "hidden-input"))
+  );
   if (hidden) {
     notifyPhoenixFormChange(hidden, valueAsString, { force: true });
   }

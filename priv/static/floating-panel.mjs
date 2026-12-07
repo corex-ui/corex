@@ -1146,8 +1146,7 @@ var FloatingPanel = class extends Component {
       const resizeEl = this.el.querySelector(
         `[${parts2.resizeTrigger.attr}][data-placement="${axis}"]`
       );
-      if (resizeEl)
-        this.spreadProps(resizeEl, this.api.getResizeTriggerProps({ placement: axis }));
+      if (resizeEl) this.spreadProps(resizeEl, this.api.getResizeTriggerProps({ placement: axis }));
     });
     const closeTriggerEl = this.queryPart(parts2.closeTrigger);
     if (closeTriggerEl) this.spreadProps(closeTriggerEl, this.api.getCloseTriggerProps());

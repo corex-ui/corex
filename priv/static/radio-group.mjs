@@ -7,7 +7,7 @@ import {
   hiddenInputPropsWithoutChecked,
   notifyPhoenixFormChange,
   reapplyLiveViewValueInputUsage
-} from "./chunks/chunk-RUAALIUB.mjs";
+} from "./chunks/chunk-422EUDLN.mjs";
 import {
   readStringControlledZagProps,
   readUpdatedServerString
@@ -504,7 +504,10 @@ var RadioGroup = class extends Component {
             invalid
           })
         );
-      const hiddenInputEl = this.queryPart(corexPart("radio-group", "item-hidden-input"), { root: itemEl });
+      const hiddenInputEl = this.queryPart(
+        corexPart("radio-group", "item-hidden-input"),
+        { root: itemEl }
+      );
       if (hiddenInputEl instanceof HTMLInputElement) {
         this.spreadProps(
           hiddenInputEl,
@@ -549,7 +552,9 @@ function hasCorexFormFieldValue(value) {
 
 // hooks/radio-group.ts
 function syncRadioGroupValueInputForPhoenix(el, value, options = {}) {
-  const valueInput = el.querySelector(partSelector(corexPart("radio-group", "value-input")));
+  const valueInput = el.querySelector(
+    partSelector(corexPart("radio-group", "value-input"))
+  );
   if (!valueInput) return;
   notifyPhoenixFormChange(valueInput, value ?? "", options);
 }
@@ -579,7 +584,9 @@ var RadioGroupHook = createZagLiveHook({
       orientation: getString(el, "orientation"),
       onValueChange: (details) => {
         const selected = details.value;
-        el.querySelectorAll(partSelector(corexPart("radio-group", "item-hidden-input"))).forEach((input) => {
+        el.querySelectorAll(
+          partSelector(corexPart("radio-group", "item-hidden-input"))
+        ).forEach((input) => {
           const on = input.value === selected;
           if (input.checked !== on) input.checked = on;
           syncInputFormAssociation(input, el);
@@ -589,7 +596,9 @@ var RadioGroupHook = createZagLiveHook({
           clearCorexFormFieldFeedback(el, "radio-group");
           zag.updateProps({ invalid: false });
         }
-        const valueInput2 = el.querySelector(partSelector(corexPart("radio-group", "value-input")));
+        const valueInput2 = el.querySelector(
+          partSelector(corexPart("radio-group", "value-input"))
+        );
         if (!valueInput2) {
           const checked = el.querySelector(
             "[data-radio-group-item-hidden-input]:checked"
@@ -613,7 +622,9 @@ var RadioGroupHook = createZagLiveHook({
       if (!isCorexFormField(el)) return;
       syncRadioGroupValueInputForPhoenix(el, zag.api.value ?? null, { markUsed: false });
     });
-    const valueInput = el.querySelector(partSelector(corexPart("radio-group", "value-input")));
+    const valueInput = el.querySelector(
+      partSelector(corexPart("radio-group", "value-input"))
+    );
     if (valueInput) syncInputFormAssociation(valueInput, el);
     const emitValue = createValueEmitter(
       { el, pushEvent, canPushServer: canPush },

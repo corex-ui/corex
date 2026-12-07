@@ -1,12 +1,12 @@
 import {
   stripZagSubmitNames
-} from "./chunks/chunk-XTRKHET3.mjs";
+} from "./chunks/chunk-CMKVPYCU.mjs";
 import {
   bindArrayFieldSubmitIntent,
   isFormFieldUsed,
   setArrayValues,
   syncFormInput
-} from "./chunks/chunk-RUAALIUB.mjs";
+} from "./chunks/chunk-422EUDLN.mjs";
 import {
   getJsonStringList,
   readFormFieldServerPaths
@@ -565,7 +565,9 @@ var SignaturePad = class extends Component {
       segment.innerHTML = "";
       this.imageURL = "";
       this.paths = [];
-      const hiddenInput = this.queryPart(corexPart("signature-pad", "hidden-input"));
+      const hiddenInput = this.queryPart(
+        corexPart("signature-pad", "hidden-input")
+      );
       if (hiddenInput && hiddenInput.value !== "") {
         hiddenInput.value = "";
       }
@@ -580,7 +582,10 @@ var SignaturePad = class extends Component {
     });
     if (this.api.currentPath) {
       const currentPathEl = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      currentPathEl.setAttribute(corexPart("signature-pad", "current-path").attr, this.machine.scope.id ?? "");
+      currentPathEl.setAttribute(
+        corexPart("signature-pad", "current-path").attr,
+        this.machine.scope.id ?? ""
+      );
       this.spreadProps(currentPathEl, this.api.getSegmentPathProps({ path: this.api.currentPath }));
       segment.appendChild(currentPathEl);
     }
@@ -605,9 +610,7 @@ var SignaturePad = class extends Component {
       this.spreadProps(segment, this.api.getSegmentProps());
       this.applyPartDir(segment);
     }
-    const guide = rootEl.querySelector(
-      "[data-signature-pad-guide]"
-    );
+    const guide = rootEl.querySelector("[data-signature-pad-guide]");
     if (guide) {
       this.spreadProps(guide, this.api.getGuideProps());
       this.applyPartDir(guide);
@@ -617,7 +620,10 @@ var SignaturePad = class extends Component {
       this.spreadProps(clearBtn, this.api.getClearTriggerProps());
       this.applyPartDir(clearBtn);
     }
-    const hiddenInput = this.queryPart(corexPart("signature-pad", "hidden-input"), { root: rootEl });
+    const hiddenInput = this.queryPart(
+      corexPart("signature-pad", "hidden-input"),
+      { root: rootEl }
+    );
     if (hiddenInput) {
       this.spreadProps(
         hiddenInput,
@@ -674,7 +680,9 @@ function syncSignatureFormForPhoenix(el, paths, opts) {
     });
     return;
   }
-  const input = el.querySelector(partSelector(corexPart("signature-pad", "hidden-input")));
+  const input = el.querySelector(
+    partSelector(corexPart("signature-pad", "hidden-input"))
+  );
   if (!input) return;
   if (opts.notifyLiveView === false) {
     input.value = paths.length > 0 ? paths.join("\n") : "";

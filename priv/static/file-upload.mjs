@@ -5,7 +5,7 @@ import {
   bindArrayFieldSubmitIntent,
   notifyPhoenixFormChange,
   reapplyLiveViewValueInputUsage
-} from "./chunks/chunk-RUAALIUB.mjs";
+} from "./chunks/chunk-422EUDLN.mjs";
 import {
   idMatches,
   notifyChange,
@@ -1080,7 +1080,9 @@ var FileUpload = class extends Component {
   }
   syncFormSubmitInputs(opts = {}) {
     const fileInput = this.queryPart(corexPart("file-upload", "hidden-input"));
-    const sentinel = this.el.querySelector(partSelector(corexPart("file-upload", "hidden-input-sentinel")));
+    const sentinel = this.el.querySelector(
+      partSelector(corexPart("file-upload", "hidden-input-sentinel"))
+    );
     const files = this.api.acceptedFiles;
     const name = this.el.dataset.submitName ?? this.el.dataset.name;
     const fieldUsed = this.el.dataset.fieldUsed === "true";
@@ -1101,11 +1103,17 @@ var FileUpload = class extends Component {
     if (!fieldName) return;
     const labelFieldName = labelFieldNameFor(fieldName);
     const region = this.queryPart(corexPart("file-upload", "region")) ?? this.el;
-    let labelInput = this.queryPart(corexPart("file-upload", "accepted-names-hidden"), { root: region });
+    let labelInput = this.queryPart(
+      corexPart("file-upload", "accepted-names-hidden"),
+      { root: region }
+    );
     if (!labelInput) {
       labelInput = document.createElement("input");
       labelInput.type = "hidden";
-      labelInput.setAttribute(corexPart("file-upload", "accepted-names-hidden").attr, this.machine.scope.id ?? "");
+      labelInput.setAttribute(
+        corexPart("file-upload", "accepted-names-hidden").attr,
+        this.machine.scope.id ?? ""
+      );
       region.appendChild(labelInput);
     }
     const names = files.map((file) => file.name).filter(Boolean).join(", ");
@@ -1126,7 +1134,9 @@ var FileUpload = class extends Component {
     }
   }
   touchSentinel() {
-    const sentinel = this.el.querySelector(partSelector(corexPart("file-upload", "hidden-input-sentinel")));
+    const sentinel = this.el.querySelector(
+      partSelector(corexPart("file-upload", "hidden-input-sentinel"))
+    );
     if (!sentinel) return;
     const snap = this.api.acceptedFiles.map((f) => fileKeyFor(f)).join(",");
     if (snap === this.sentinelSnapshot) return;
@@ -1148,13 +1158,15 @@ var FileUpload = class extends Component {
       if (!desiredSet.has(k)) {
         const li = byKey.get(k);
         if (!li) continue;
-        li.querySelectorAll("img[data-file-upload-item-preview-image]").forEach((img) => {
-          const c = this.previewCleanup.get(img);
-          if (c) {
-            c();
-            this.previewCleanup.delete(img);
+        li.querySelectorAll("img[data-file-upload-item-preview-image]").forEach(
+          (img) => {
+            const c = this.previewCleanup.get(img);
+            if (c) {
+              c();
+              this.previewCleanup.delete(img);
+            }
           }
-        });
+        );
         li.remove();
         byKey.delete(k);
       }

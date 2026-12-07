@@ -5,7 +5,7 @@ import {
 import {
   notifyPhoenixFormChange,
   syncHiddenInputValue
-} from "./chunks/chunk-RUAALIUB.mjs";
+} from "./chunks/chunk-422EUDLN.mjs";
 import {
   mountNumberBinding,
   readUpdatedServerNumber
@@ -464,7 +464,9 @@ var AngleSlider = class extends Component {
     this.spreadProps(rootEl, this.api.getRootProps());
     const labelEl = this.queryPart(parts2.label);
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
-    const hiddenInputEl = this.queryPart(corexPart("angle-slider", "hidden-input"));
+    const hiddenInputEl = this.queryPart(
+      corexPart("angle-slider", "hidden-input")
+    );
     if (hiddenInputEl instanceof HTMLInputElement) {
       syncHiddenInputValue(
         hiddenInputEl,
@@ -487,7 +489,9 @@ var AngleSlider = class extends Component {
     const valueTextEl = this.queryPart(parts2.valueText);
     if (valueTextEl) {
       this.spreadProps(valueTextEl, this.api.getValueTextProps());
-      const valueSpan = this.queryPart(corexPart("angle-slider", "value"), { root: valueTextEl });
+      const valueSpan = this.queryPart(corexPart("angle-slider", "value"), {
+        root: valueTextEl
+      });
       const format = this.el.dataset.valueTextAs;
       const nextValue = format === "raw" ? String(this.api.value) : String(this.api.valueAsDegree ?? this.api.value);
       if (valueSpan && valueSpan.textContent !== nextValue) valueSpan.textContent = nextValue;
@@ -516,7 +520,9 @@ function formSubmitName(el) {
   return getString(el, "submitName") ?? getString(el, "name");
 }
 function hiddenInput(el) {
-  return el.querySelector(partSelector(corexPart("angle-slider", "hidden-input")));
+  return el.querySelector(
+    partSelector(corexPart("angle-slider", "hidden-input"))
+  );
 }
 function ensureHiddenInputName(el) {
   const input = hiddenInput(el);
