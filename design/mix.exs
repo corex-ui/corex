@@ -42,7 +42,7 @@ defmodule CorexDesign.MixProject do
 
   defp deps do
     [
-      {:color, "~> 0.11"},
+      {:color, "~> 1.0"},
       {:nimble_options, "~> 1.1"},
       {:ex_doc, "~> 0.40", only: :docs, runtime: false},
       {:excoveralls, "~> 0.18", only: :test},
