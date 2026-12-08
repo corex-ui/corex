@@ -164,8 +164,8 @@ importers:
         specifier: ^8.3.0
         version: 8.3.0
       phoenix_live_view:
-        specifier: ^1.2.11
-        version: 1.2.11
+        specifier: ^1.2.15
+        version: 1.2.15
       prettier:
         specifier: ^3.9.10
         version: 3.9.10
@@ -1186,8 +1186,8 @@ packages:
   perfect-freehand@1.2.3:
     resolution: {integrity: sha512-bHZSfqDHGNlPpgH2yxXgPHlQSPpEbo+qg7li0M78J9vNAi2yjwLeA4x79BEQhX44lEWpCLSFCeRZwpw0niiXPA==}
 
-  phoenix_live_view@1.2.11:
-    resolution: {integrity: sha512-52aAL+cW0IGxZT9QMEkN+3+pRfCTCBEQZUL6C1gRgAlqmOf15VkMFxISHX71IAj+Px7uQl31ROmYUsWXDUT95g==}
+  phoenix_live_view@1.2.15:
+    resolution: {integrity: sha512-TMZWjlAeN9dgLFOpKe0spY1vUV8hINkG5b4BX1gdcEtt0nd0HBX3N7ZTCMAYksLkosPP1rAkqEO9R5Y24FDSUA==}
 
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
@@ -2526,7 +2526,7 @@ snapshots:
 
   perfect-freehand@1.2.3: {}
 
-  phoenix_live_view@1.2.11: {}
+  phoenix_live_view@1.2.15: {}
 
   picocolors@1.1.1: {}
 
