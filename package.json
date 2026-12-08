@@ -232,7 +232,7 @@
     "globals": "^17.13.0",
     "happy-dom": "^21.0.4",
     "match-sorter": "^8.3.0",
-    "phoenix_live_view": "^1.2.11",
+    "phoenix_live_view": "^1.2.15",
     "prettier": "^3.9.10",
     "typescript": "^6.0.3",
     "vite": "^7.3.7",
