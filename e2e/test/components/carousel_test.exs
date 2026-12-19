@@ -86,7 +86,7 @@ defmodule E2eWeb.CarouselTest do
       session
       |> Carousel.click_next_in_host("carousel-events-server")
       |> Carousel.wait_for_has(
-        css("#carousel-events-log-server tr[data-part='row']"),
+        css("#carousel-events-log-server tr[data-data-table-row]"),
         timeout: 10_000
       )
 
@@ -105,7 +105,7 @@ defmodule E2eWeb.CarouselTest do
       session
       |> Carousel.click_next_in_host("carousel-events-client")
       |> Carousel.wait_for_has(
-        css("#carousel-events-log-client tr[data-part='row']"),
+        css("#carousel-events-log-client tr[data-data-table-row]"),
         timeout: 10_000
       )
 

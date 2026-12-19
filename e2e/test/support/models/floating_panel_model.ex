@@ -83,7 +83,7 @@ defmodule E2eWeb.FloatingPanelModel do
   def click_trigger_in_host(session, host_dom_id) do
     click(
       session,
-      css(~s|##{host_dom_id} [data-scope="floating-panel"][data-part="trigger"]|, visible: :any)
+      css(~s|##{host_dom_id} [data-floating-panel-trigger]|, visible: :any)
     )
 
     session
@@ -93,7 +93,7 @@ defmodule E2eWeb.FloatingPanelModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="floating-panel"][data-part="trigger"][data-state="open"]|,
+        ~s|##{host_dom_id} [data-floating-panel-trigger][data-state="open"]|,
         visible: :any
       ),
       opts
@@ -106,7 +106,7 @@ defmodule E2eWeb.FloatingPanelModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="floating-panel"][data-part="content"][data-state="open"]|,
+        ~s|##{host_dom_id} [data-floating-panel-content][data-state="open"]|,
         visible: :any
       ),
       opts
@@ -119,7 +119,7 @@ defmodule E2eWeb.FloatingPanelModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="floating-panel"][data-part="trigger"][data-state="closed"]|,
+        ~s|##{host_dom_id} [data-floating-panel-trigger][data-state="closed"]|,
         visible: :any
       ),
       opts
@@ -143,10 +143,10 @@ defmodule E2eWeb.FloatingPanelModel do
   end
 
   def floating_panel_events_log_has_row?(session) do
-    has?(session, css("#floating-panel-events-log-server tr[data-part='row']", visible: :any))
+    has?(session, css("#floating-panel-events-log-server tr[data-data-table-row]", visible: :any))
   end
 
   def floating_panel_events_client_log_has_row?(session) do
-    has?(session, css("#floating-panel-events-log-client tr[data-part='row']", visible: :any))
+    has?(session, css("#floating-panel-events-log-client tr[data-data-table-row]", visible: :any))
   end
 end

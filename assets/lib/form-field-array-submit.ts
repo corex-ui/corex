@@ -13,11 +13,9 @@ export function stripZagSubmitNames(
   if (!hasArraySubmitName(el)) return;
 
   for (const part of parts) {
-    el.querySelectorAll<HTMLElement>(`[data-scope="${scope}"][data-part="${part}"]`).forEach(
-      (node) => {
-        node.removeAttribute("name");
-        node.removeAttribute("form");
-      }
-    );
+    el.querySelectorAll<HTMLElement>(`[data-${scope}-${part}]`).forEach((node) => {
+      node.removeAttribute("name");
+      node.removeAttribute("form");
+    });
   }
 }

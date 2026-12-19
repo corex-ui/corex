@@ -583,7 +583,7 @@ defmodule Corex.Dialog do
           phx-mounted={Connect.ignore_content(@content_struct)}
           {Connect.content(@content_struct, @animation)}
         >
-          <div :if={@show_header} data-scope="dialog" data-part="header">
+          <div :if={@show_header} data-dialog-header>
             <h2
               :if={@title != []}
               {Connect.mounted_title(@title_struct)}

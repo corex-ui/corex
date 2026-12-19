@@ -180,7 +180,7 @@ defmodule E2eWeb.NumberInputTest do
       session
       |> NumberInput.click_increment_in_section(section)
       |> NumberInput.wait_for_has(
-        css("#number-input-events-log-server tr[data-part='row']", count: 1),
+        css("#number-input-events-log-server tr[data-data-table-row]", count: 1),
         timeout: 10_000
       )
     end
@@ -199,7 +199,7 @@ defmodule E2eWeb.NumberInputTest do
       session
       |> NumberInput.click_increment_in_section(section)
       |> NumberInput.wait_for_has(
-        css("#number-input-events-log-client tr[data-part='row']", count: 1),
+        css("#number-input-events-log-client tr[data-data-table-row]", count: 1),
         timeout: 10_000
       )
     end

@@ -182,12 +182,12 @@ defmodule Corex.PasswordInput do
   Use data attributes to target elements:
 
   ```css
-  [data-scope="password-input"][data-part="root"] {}
-  [data-scope="password-input"][data-part="label"] {}
-  [data-scope="password-input"][data-part="control"] {}
-  [data-scope="password-input"][data-part="input"] {}
-  [data-scope="password-input"][data-part="visibility-trigger"] {}
-  [data-scope="password-input"][data-part="indicator"] {}
+  [data-password-input-root] {}
+  [data-password-input-label] {}
+  [data-password-input-control] {}
+  [data-password-input-input] {}
+  [data-password-input-visibility-trigger] {}
+  [data-password-input-indicator] {}
   ```
 
   ```css
@@ -379,7 +379,7 @@ defmodule Corex.PasswordInput do
           </button>
         </div>
       </div>
-      <div :if={@error != []} :for={msg <- @errors} class={Map.get(Enum.at(@error, 0), :class, nil)} data-scope="password-input" data-part="error">
+      <div :if={@error != []} :for={msg <- @errors} class={Map.get(Enum.at(@error, 0), :class, nil)} data-password-input-error>
         {render_slot(@error, msg)}
       </div>
     </div>

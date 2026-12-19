@@ -45,8 +45,7 @@ defmodule Corex.Tabs.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "tabs",
-      "data-part" => "root",
+      "data-tabs-root" => assigns.id,
       "data-orientation" => assigns.orientation,
       "id" => root_id(assigns.id)
     }
@@ -60,8 +59,7 @@ defmodule Corex.Tabs.Connect do
   @spec list(List.t()) :: map()
   def list(assigns) do
     %{
-      "data-scope" => "tabs",
-      "data-part" => "list",
+      "data-tabs-list" => assigns.id,
       "role" => "tablist",
       "data-orientation" => assigns.orientation,
       "id" => list_id(assigns.id)
@@ -80,8 +78,7 @@ defmodule Corex.Tabs.Connect do
     expanded = assigns.value in assigns.values
 
     %{
-      "data-scope" => "tabs",
-      "data-part" => "trigger",
+      "data-tabs-trigger" => assigns.id,
       "data-value" => assigns.value,
       "type" => "button",
       "tabindex" => if(assigns.disabled, do: -1, else: 0),
@@ -112,8 +109,7 @@ defmodule Corex.Tabs.Connect do
     data_state = if assigns.values != [], do: "open", else: "closed"
 
     %{
-      "data-scope" => "tabs",
-      "data-part" => "item-indicator",
+      "data-tabs-item-indicator" => assigns.id,
       "aria-hidden" => true,
       "data-state" => data_state,
       "data-disabled" => false,
@@ -135,8 +131,7 @@ defmodule Corex.Tabs.Connect do
     data_state = if expanded, do: "open", else: "closed"
 
     %{
-      "data-scope" => "tabs",
-      "data-part" => "content",
+      "data-tabs-content" => assigns.id,
       "role" => "tabpanel",
       "data-value" => assigns.value,
       "data-state" => data_state,

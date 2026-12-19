@@ -11,8 +11,8 @@ describe("Slider", () => {
     const el = sliderTree();
     const c = new Slider(el, { id: el.id, defaultValue: [30] });
     c.render();
-    expect(el.querySelector('[data-part="control"]')).toBeTruthy();
-    expect(el.querySelector('[data-part="value"]')?.textContent).toBe("30");
+    expect(el.querySelector("[data-slider-control]")).toBeTruthy();
+    expect(el.querySelector("[data-slider-value]")?.textContent).toBe("30");
     c.destroy();
   });
 
@@ -20,8 +20,8 @@ describe("Slider", () => {
     const el = sliderTree(2);
     const c = new Slider(el, { id: el.id, defaultValue: [20, 80] });
     c.render();
-    expect(el.querySelectorAll('[data-part="thumb"]').length).toBe(2);
-    expect(el.querySelector('[data-part="value"]')?.textContent).toBe("20 – 80");
+    expect(el.querySelectorAll("[data-slider-thumb]").length).toBe(2);
+    expect(el.querySelector("[data-slider-value]")?.textContent).toBe("20 – 80");
     c.destroy();
   });
 
@@ -35,10 +35,10 @@ describe("Slider", () => {
       const c = new Slider(el, { id: el.id, defaultValue: [30] });
       c.init();
 
-      const thumb = el.querySelector<HTMLElement>('[data-part="thumb"]');
+      const thumb = el.querySelector<HTMLElement>("[data-slider-thumb]");
       expect(thumb?.style.visibility).not.toBe("hidden");
 
-      const marker = el.querySelector<HTMLElement>('[data-part="marker"]');
+      const marker = el.querySelector<HTMLElement>("[data-slider-marker]");
       expect(marker?.style.visibility).not.toBe("hidden");
 
       c.destroy();
@@ -59,7 +59,7 @@ describe("Slider", () => {
       });
       c.init();
 
-      const markers = Array.from(el.querySelectorAll<HTMLElement>('[data-part="marker"]'));
+      const markers = Array.from(el.querySelectorAll<HTMLElement>("[data-slider-marker]"));
       expect(markers).toHaveLength(3);
 
       const insets = markers.map(markerInset);

@@ -70,7 +70,7 @@ defmodule E2eWeb.ComboboxModel do
     click(
       session,
       css(
-        ~s|section##{section_dom_id} [phx-hook="Combobox"] [data-scope="combobox"][data-part="trigger"]|,
+        ~s|section##{section_dom_id} [phx-hook="Combobox"] [data-combobox-trigger]|,
         visible: :any
       )
     )
@@ -84,7 +84,7 @@ defmodule E2eWeb.ComboboxModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="combobox"][data-part="content"][data-state="open"]|,
+        ~s|##{host_dom_id} [data-combobox-content][data-state="open"]|,
         visible: :any
       ),
       opts
@@ -102,7 +102,7 @@ defmodule E2eWeb.ComboboxModel do
       click(
         session,
         css(
-          ~s|##{host_dom_id}[phx-hook="Combobox"] [data-scope="combobox"][data-part="trigger"]|,
+          ~s|##{host_dom_id}[phx-hook="Combobox"] [data-combobox-trigger]|,
           visible: :any
         )
       )
@@ -121,7 +121,7 @@ defmodule E2eWeb.ComboboxModel do
 
     open_q =
       css(
-        ~s|##{host_dom_id} [data-scope="combobox"][data-part="content"][data-state="open"]|,
+        ~s|##{host_dom_id} [data-combobox-content][data-state="open"]|,
         visible: :any,
         timeout: 250
       )
@@ -133,7 +133,7 @@ defmodule E2eWeb.ComboboxModel do
           """
           const root = document.getElementById(arguments[0]);
           const trigger = root?.querySelector(
-            '[data-scope="combobox"][data-part="trigger"]'
+            '[data-combobox-trigger]'
           );
           if (trigger) trigger.click();
           """,
@@ -144,7 +144,7 @@ defmodule E2eWeb.ComboboxModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="combobox"][data-part="content"][data-state="open"]|,
+        ~s|##{host_dom_id} [data-combobox-content][data-state="open"]|,
         count: 0,
         visible: :any
       ),
@@ -167,14 +167,14 @@ defmodule E2eWeb.ComboboxModel do
 
     item_query =
       css(
-        ~s|section##{section_dom_id} [phx-hook="Combobox"] [data-scope="combobox"][data-part="item"][data-value="#{value}"]:not([data-template])|,
+        ~s|section##{section_dom_id} [phx-hook="Combobox"] [data-combobox-item][data-value="#{value}"]:not([data-template])|,
         visible: :any
       )
 
     session = wait_for_has(session, item_query, timeout: timeout)
 
     item_sel =
-      ~s|[data-scope="combobox"][data-part="item"][data-value="#{value}"]:not([data-template])|
+      ~s|[data-combobox-item][data-value="#{value}"]:not([data-template])|
 
     _ =
       execute_script(
@@ -211,14 +211,14 @@ defmodule E2eWeb.ComboboxModel do
 
     item_query =
       css(
-        ~s|##{host_dom_id} [data-scope="combobox"][data-part="item"][data-value="#{value}"]:not([data-template])|,
+        ~s|##{host_dom_id} [data-combobox-item][data-value="#{value}"]:not([data-template])|,
         visible: :any
       )
 
     session = wait_for_has(session, item_query, timeout: timeout)
 
     item_sel =
-      ~s|[data-scope="combobox"][data-part="item"][data-value="#{value}"]:not([data-template])|
+      ~s|[data-combobox-item][data-value="#{value}"]:not([data-template])|
 
     _ =
       execute_script(
@@ -271,7 +271,7 @@ defmodule E2eWeb.ComboboxModel do
         session,
         """
         const root = document.querySelector(arguments[0]);
-        const input = root?.querySelector('[data-scope="combobox"][data-part="hidden-input"]');
+        const input = root?.querySelector('[data-combobox-hidden-input]');
         return input?.value ?? "";
         """,
         [root_selector],
@@ -324,7 +324,7 @@ defmodule E2eWeb.ComboboxModel do
   def disable_playground_close_on_select(session) do
     q =
       css(
-        ~S|#close_on_select [data-scope="switch"][data-part="control"][data-state="checked"]|,
+        ~S|#close_on_select [data-switch-control][data-state="checked"]|,
         visible: :any
       )
 
@@ -348,32 +348,32 @@ defmodule E2eWeb.ComboboxModel do
     )
     |> click(
       css(
-        ~S|#combobox-playground-disabled-items [data-scope="select"][data-part="trigger"]|,
+        ~S|#combobox-playground-disabled-items [data-select-trigger]|,
         visible: :any
       )
     )
     |> wait_for_has(
       css(
-        ~S|#combobox-playground-disabled-items [data-scope="select"][data-part="content"][data-state="open"]|,
+        ~S|#combobox-playground-disabled-items [data-select-content][data-state="open"]|,
         visible: :any
       ),
       timeout: 8_000
     )
     |> click(
       css(
-        ~s|#combobox-playground-disabled-items [data-scope="select"][data-part="item"][data-value="#{value}"]|,
+        ~s|#combobox-playground-disabled-items [data-select-item][data-value="#{value}"]|,
         visible: :any
       )
     )
     |> click(
       css(
-        ~S|#combobox-playground-disabled-items [data-scope="select"][data-part="trigger"]|,
+        ~S|#combobox-playground-disabled-items [data-select-trigger]|,
         visible: :any
       )
     )
     |> wait_for_has(
       css(
-        ~S|#combobox-playground-disabled-items [data-scope="select"][data-part="content"][data-state="open"]|,
+        ~S|#combobox-playground-disabled-items [data-select-content][data-state="open"]|,
         count: 0,
         visible: :any
       ),
@@ -395,9 +395,9 @@ defmodule E2eWeb.ComboboxModel do
         """
         const root = document.getElementById(arguments[0]);
         const item = root?.querySelector(
-          '[data-scope="combobox"][data-part="item"][data-value="' + arguments[1] + '"]:not([data-template])'
+          '[data-combobox-item][data-value="' + arguments[1] + '"]:not([data-template])'
         );
-        const text = item?.querySelector('[data-scope="combobox"][data-part="item-text"]');
+        const text = item?.querySelector('[data-combobox-item-text]');
         const hasMedia = !!(text && (text.querySelector('svg') || text.querySelector('img') || text.children.length > 0));
         const label = (text?.textContent || '').trim();
         return hasMedia && label.length > 0;
@@ -420,7 +420,7 @@ defmodule E2eWeb.ComboboxModel do
         session,
         """
         const root = document.getElementById(arguments[0]);
-        const item = root?.querySelector('[data-scope="combobox"][data-part="item"]:not([data-template])');
+        const item = root?.querySelector('[data-combobox-item]:not([data-template])');
         return item?.getAttribute('data-value') ?? '';
         """,
         [host_dom_id],
@@ -439,11 +439,11 @@ defmodule E2eWeb.ComboboxModel do
   end
 
   def events_server_log_has_row?(session) do
-    has?(session, css("#combobox-events-log-server tr[data-part='row']"))
+    has?(session, css("#combobox-events-log-server tr[data-data-table-row]"))
   end
 
   def events_client_log_has_row?(session) do
-    has?(session, css("#combobox-events-log-client tr[data-part='row']"))
+    has?(session, css("#combobox-events-log-client tr[data-data-table-row]"))
   end
 
   def events_log_text(session, log_dom_id) when is_binary(log_dom_id) do
@@ -472,7 +472,7 @@ defmodule E2eWeb.ComboboxModel do
       """
       const section = document.getElementById('#{section_dom_id}');
       const trigger = section && section.querySelector(
-        '[data-scope="combobox"][data-part="trigger"]'
+        '[data-combobox-trigger]'
       );
       if (trigger) trigger.focus();
       return !!(trigger && document.activeElement === trigger);
@@ -492,7 +492,7 @@ defmodule E2eWeb.ComboboxModel do
     has?(
       session,
       css(
-        ~s|section##{section_dom_id} [data-scope="combobox"][data-part="content"][data-state="open"]|,
+        ~s|section##{section_dom_id} [data-combobox-content][data-state="open"]|,
         visible: :any
       )
     )
@@ -507,7 +507,7 @@ defmodule E2eWeb.ComboboxModel do
       const section = document.getElementById('#{section_dom_id}');
       if (!section) return false;
       const item = section.querySelector(
-        '[data-scope="combobox"][data-part="item"][data-value="#{value}"][data-highlighted]'
+        '[data-combobox-item][data-value="#{value}"][data-highlighted]'
       );
       return !!item;
       """,
@@ -545,7 +545,7 @@ defmodule E2eWeb.ComboboxModel do
         session
       end
 
-    click(session, css("##{form_id} [data-scope='combobox'][data-part='trigger']"))
+    click(session, css("##{form_id} [data-combobox-trigger]"))
   end
 
   def submit_form(session, mode \\ :live, form \\ :phoenix) do
@@ -566,7 +566,7 @@ defmodule E2eWeb.ComboboxModel do
 
   def select_item(session, value) when is_binary(value) do
     session
-    |> assert_has(css(~S([data-scope='combobox'][data-part='content'][data-state='open'])))
-    |> click(css("[data-scope='combobox'][data-part='item'][data-value='#{value}']"))
+    |> assert_has(css(~S([data-combobox-content][data-state='open'])))
+    |> click(css("[data-combobox-item][data-value='#{value}']"))
   end
 end

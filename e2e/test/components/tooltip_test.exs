@@ -31,7 +31,7 @@ defmodule E2eWeb.TooltipTest do
       assert_has(
         session,
         css(
-          ~s|section##{section} [data-scope="tooltip"][data-part="content"][data-state="open"]|,
+          ~s|section##{section} [data-tooltip-content][data-state="open"]|,
           visible: :any
         )
       )
@@ -100,7 +100,7 @@ defmodule E2eWeb.TooltipTest do
 
       session
       |> Tooltip.open_tooltip_by_host_id("tooltip-events")
-      |> Tooltip.wait_for_has(css("#tooltip-events-log tr[data-part='row']"), timeout: 10_000)
+      |> Tooltip.wait_for_has(css("#tooltip-events-log tr[data-data-table-row]"), timeout: 10_000)
 
       assert Tooltip.tooltip_events_log_has_row?(session)
     end

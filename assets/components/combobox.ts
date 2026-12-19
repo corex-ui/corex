@@ -6,11 +6,12 @@ import {
   type Api,
   type OpenChangeDetails,
   type InputValueChangeDetails,
+  anatomy,
 } from "@zag-js/combobox";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf } from "../lib/core";
+import { Component, corexPart, type SchemaOf } from "../lib/core";
 import { stripZagSubmitNames } from "../lib/form-field-array-submit";
-import { getString, getStringList, partPropsMethod } from "../lib/util";
+import { getString, getStringList } from "../lib/util";
 import { itemValue, zagListCollectionConfig } from "../lib/list-collection";
 import { templatesContentRoot } from "../lib/util";
 
@@ -53,6 +54,8 @@ export type ComboboxItem = {
 };
 
 type Schema = SchemaOf<typeof machine>;
+
+const parts = anatomy.build();
 
 export class Combobox extends Component<Props, Api, Schema> {
   options!: ComboboxItem[];
@@ -168,14 +171,12 @@ export class Combobox extends Component<Props, Api, Schema> {
   }
 
   private isOwnedByList(listEl: HTMLElement, el: Element): boolean {
-    return el.closest('[data-scope="combobox"][data-part="list"]') === listEl;
+    return el.closest("[data-combobox-list]") === listEl;
   }
 
   private listPartElements(listEl: HTMLElement, part: string): HTMLElement[] {
     return Array.from(
-      listEl.querySelectorAll<HTMLElement>(
-        `[data-scope="combobox"][data-part="${part}"]:not([data-template])`
-      )
+      listEl.querySelectorAll<HTMLElement>(`[data-combobox-${part}]:not([data-template])`)
     ).filter((el) => this.isOwnedByList(listEl, el));
   }
 
@@ -183,8 +184,7 @@ export class Combobox extends Component<Props, Api, Schema> {
     return Array.from(listEl.children).filter(
       (el): el is HTMLElement =>
         el instanceof HTMLElement &&
-        el.getAttribute("data-scope") === "combobox" &&
-        el.getAttribute("data-part") === part &&
+        el.hasAttribute(`data-combobox-${part}`) &&
         !el.hasAttribute("data-template")
     );
   }
@@ -200,7 +200,7 @@ export class Combobox extends Component<Props, Api, Schema> {
     value: string
   ): HTMLElement | null {
     const template = templatesRoot.querySelector<HTMLElement>(
-      `:scope > [data-scope="combobox"][data-part="item"][data-value="${CSS.escape(value)}"][data-template]`
+      `:scope > [data-combobox-item][data-value="${CSS.escape(value)}"][data-template]`
     );
     if (!template) return null;
     const itemEl = template.cloneNode(true) as HTMLElement;
@@ -213,7 +213,7 @@ export class Combobox extends Component<Props, Api, Schema> {
     groupId: string
   ): HTMLElement | null {
     const groupTemplate = templatesRoot.querySelector<HTMLElement>(
-      `[data-scope="combobox"][data-part="item-group"][data-id="${CSS.escape(groupId)}"][data-template]`
+      `[data-combobox-item-group][data-id="${CSS.escape(groupId)}"][data-template]`
     );
     if (!groupTemplate) return null;
     const groupEl = groupTemplate.cloneNode(true) as HTMLElement;
@@ -275,9 +275,7 @@ export class Combobox extends Component<Props, Api, Schema> {
     const groupId = groupEl.dataset.id ?? "";
 
     Array.from(
-      ul.querySelectorAll<HTMLElement>(
-        '[data-scope="combobox"][data-part="item"]:not([data-template])'
-      )
+      ul.querySelectorAll<HTMLElement>("[data-combobox-item]:not([data-template])")
     ).forEach((itemEl) => {
       const value = itemEl.dataset.value ?? "";
       if (!desiredSet.has(value)) itemEl.remove();
@@ -286,7 +284,7 @@ export class Combobox extends Component<Props, Api, Schema> {
     const byValue = new Map<string, HTMLElement>();
     Array.from(ul.children).forEach((child) => {
       if (!(child instanceof HTMLElement)) return;
-      if (child.getAttribute("data-part") !== "item") return;
+      if (!child.hasAttribute("data-combobox-item")) return;
       byValue.set(child.dataset.value ?? "", child);
     });
 
@@ -295,10 +293,10 @@ export class Combobox extends Component<Props, Api, Schema> {
       let itemEl = byValue.get(value);
       if (!itemEl) {
         const groupTemplate = templatesRoot.querySelector<HTMLElement>(
-          `[data-scope="combobox"][data-part="item-group"][data-id="${CSS.escape(groupId)}"][data-template]`
+          `[data-combobox-item-group][data-id="${CSS.escape(groupId)}"][data-template]`
         );
         const itemTemplate = groupTemplate?.querySelector<HTMLElement>(
-          `[data-scope="combobox"][data-part="item"][data-value="${CSS.escape(value)}"]`
+          `[data-combobox-item][data-value="${CSS.escape(value)}"]`
         );
         if (!itemTemplate) continue;
         itemEl = itemTemplate.cloneNode(true) as HTMLElement;
@@ -364,7 +362,7 @@ export class Combobox extends Component<Props, Api, Schema> {
     if (this.listPartElements(listEl, "empty").length > 0) return;
 
     const emptyTemplate = templatesRoot.querySelector<HTMLElement>(
-      '[data-scope="combobox"][data-part="empty"][data-template]'
+      "[data-combobox-empty][data-template]"
     );
     if (!emptyTemplate) return;
 
@@ -374,7 +372,7 @@ export class Combobox extends Component<Props, Api, Schema> {
   }
 
   renderItems(): void {
-    const listEl = this.el.querySelector<HTMLElement>('[data-scope="combobox"][data-part="list"]');
+    const listEl = this.queryPart(parts.list);
     if (!listEl) return;
 
     const templatesRoot = templatesContentRoot(this.el, "combobox");
@@ -399,25 +397,20 @@ export class Combobox extends Component<Props, Api, Schema> {
   }
 
   applyItemProps(): void {
-    const listEl = this.el.querySelector<HTMLElement>('[data-scope="combobox"][data-part="list"]');
+    const listEl = this.queryPart(parts.list);
     if (!listEl) return;
 
-    const isOwnedByList = (el: Element) =>
-      el.closest('[data-scope="combobox"][data-part="list"]') === listEl;
+    const isOwnedByList = (el: Element) => el.closest("[data-combobox-list]") === listEl;
 
-    listEl
-      .querySelectorAll<HTMLElement>('[data-scope="combobox"][data-part="item-group"]')
-      .forEach((groupEl) => {
-        if (!isOwnedByList(groupEl)) return;
-        const groupId = groupEl.dataset.id ?? "";
-        this.spreadProps(groupEl, this.api.getItemGroupProps({ id: groupId }));
-        const labelEl = groupEl.querySelector<HTMLElement>(
-          '[data-scope="combobox"][data-part="item-group-label"]'
-        );
-        if (labelEl) {
-          this.spreadProps(labelEl, this.api.getItemGroupLabelProps({ htmlFor: groupId }));
-        }
-      });
+    listEl.querySelectorAll<HTMLElement>("[data-combobox-item-group]").forEach((groupEl) => {
+      if (!isOwnedByList(groupEl)) return;
+      const groupId = groupEl.dataset.id ?? "";
+      this.spreadProps(groupEl, this.api.getItemGroupProps({ id: groupId }));
+      const labelEl = this.queryPart(parts.itemGroupLabel, { root: groupEl });
+      if (labelEl) {
+        this.spreadProps(labelEl, this.api.getItemGroupLabelProps({ htmlFor: groupId }));
+      }
+    });
 
     const sourceItems = this.activeItems();
     const byValue = new Map<string, ComboboxItem>();
@@ -429,27 +422,21 @@ export class Combobox extends Component<Props, Api, Schema> {
       if (!byValue.has(v)) byValue.set(v, item);
     }
 
-    listEl
-      .querySelectorAll<HTMLElement>('[data-scope="combobox"][data-part="item"]')
-      .forEach((itemEl) => {
-        if (!isOwnedByList(itemEl)) return;
-        const value = itemEl.dataset.value ?? "";
-        const item = byValue.get(value);
-        if (!item) return;
-        this.spreadProps(itemEl, this.api.getItemProps({ item }));
-        const textEl = itemEl.querySelector<HTMLElement>(
-          '[data-scope="combobox"][data-part="item-text"]'
-        );
-        if (textEl) {
-          this.spreadProps(textEl, this.api.getItemTextProps({ item }));
-        }
-        const indicatorEl = itemEl.querySelector<HTMLElement>(
-          '[data-scope="combobox"][data-part="item-indicator"]'
-        );
-        if (indicatorEl) {
-          this.spreadProps(indicatorEl, this.api.getItemIndicatorProps({ item }));
-        }
-      });
+    listEl.querySelectorAll<HTMLElement>("[data-combobox-item]").forEach((itemEl) => {
+      if (!isOwnedByList(itemEl)) return;
+      const value = itemEl.dataset.value ?? "";
+      const item = byValue.get(value);
+      if (!item) return;
+      this.spreadProps(itemEl, this.api.getItemProps({ item }));
+      const textEl = this.queryPart(parts.itemText, { root: itemEl });
+      if (textEl) {
+        this.spreadProps(textEl, this.api.getItemTextProps({ item }));
+      }
+      const indicatorEl = this.queryPart(parts.itemIndicator, { root: itemEl });
+      if (indicatorEl) {
+        this.spreadProps(indicatorEl, this.api.getItemIndicatorProps({ item }));
+      }
+    });
   }
 
   private hiddenInputValue(): string {
@@ -466,18 +453,16 @@ export class Combobox extends Component<Props, Api, Schema> {
    * Prefer this over remove/clone so custom :item slots survive filter + select.
    */
   applyFilterVisibility(): void {
-    const listEl = this.el.querySelector<HTMLElement>('[data-scope="combobox"][data-part="list"]');
+    const listEl = this.queryPart(parts.list);
     if (!listEl) return;
 
     const desired = new Set(this.activeItems().map((item) => this.getItemValue(item)));
     const allValues = new Set(this.allOptions.map((item) => this.getItemValue(item)));
 
     listEl
-      .querySelectorAll<HTMLElement>(
-        '[data-scope="combobox"][data-part="item"]:not([data-template])'
-      )
+      .querySelectorAll<HTMLElement>("[data-combobox-item]:not([data-template])")
       .forEach((itemEl) => {
-        if (itemEl.closest('[data-scope="combobox"][data-part="list"]') !== listEl) return;
+        if (itemEl.closest("[data-combobox-list]") !== listEl) return;
         const value = itemEl.dataset.value ?? "";
         if (!allValues.has(value)) return;
         itemEl.hidden = !desired.has(value);
@@ -488,13 +473,11 @@ export class Combobox extends Component<Props, Api, Schema> {
     // Default false: Zag subscribe + metadata updates must not rebuild list DOM.
     // Opt in only for real membership changes (hook) or empty→items sync.
     const syncList = options.syncList === true;
-    const root = this.el.querySelector<HTMLElement>('[data-scope="combobox"][data-part="root"]');
+    const root = this.queryPart(parts.root);
     if (!root) return;
     this.spreadProps(root, this.api.getRootProps());
 
-    const hiddenInput = this.el.querySelector<HTMLInputElement>(
-      '[data-scope="combobox"][data-part="hidden-input"]'
-    );
+    const hiddenInput = this.queryPart<HTMLInputElement>(corexPart("combobox", "hidden-input"));
     if (hiddenInput) {
       const valueStr = this.hiddenInputValue();
       if (hiddenInput.value !== valueStr) hiddenInput.value = valueStr;
@@ -506,22 +489,20 @@ export class Combobox extends Component<Props, Api, Schema> {
 
     stripZagSubmitNames(this.el, "combobox", ["hidden-input", "input"]);
 
-    [
-      "label",
-      "control",
-      "input",
-      "trigger",
-      "clear-trigger",
-      "positioner",
-      "content",
-      "list",
-    ].forEach((part) => {
-      const el = this.el.querySelector<HTMLElement>(`[data-scope="combobox"][data-part="${part}"]`);
-      if (!el) return;
-
-      // @ts-expect-error dynamic
-      this.spreadProps(el, this.api[partPropsMethod(part)]());
-    });
+    const staticParts = [
+      [parts.label, () => this.api.getLabelProps()],
+      [parts.control, () => this.api.getControlProps()],
+      [parts.input, () => this.api.getInputProps()],
+      [parts.trigger, () => this.api.getTriggerProps()],
+      [parts.clearTrigger, () => this.api.getClearTriggerProps()],
+      [parts.positioner, () => this.api.getPositionerProps()],
+      [parts.content, () => this.api.getContentProps()],
+      [parts.list, () => this.api.getListProps()],
+    ] as const;
+    for (const [part, props] of staticParts) {
+      const el = this.queryPart(part);
+      if (el) this.spreadProps(el, props());
+    }
 
     // Rebuild list DOM only when membership requires it. Metadata-only
     // data-items updates (e.g. disabled) must not syncFlatItems — that fights

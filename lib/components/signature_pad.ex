@@ -231,13 +231,13 @@ defmodule Corex.SignaturePad do
   Use data attributes to target elements:
 
   ```css
-  [data-scope="signature-pad"][data-part="root"] {}
-  [data-scope="signature-pad"][data-part="label"] {}
-  [data-scope="signature-pad"][data-part="control"] {}
-  [data-scope="signature-pad"][data-part="segment"] {}
-  [data-scope="signature-pad"][data-part="guide"] {}
-  [data-scope="signature-pad"][data-part="clear-trigger"] {}
-  [data-scope="signature-pad"][data-part="hidden-input"] {}
+  [data-signature-pad-root] {}
+  [data-signature-pad-label] {}
+  [data-signature-pad-control] {}
+  [data-signature-pad-segment] {}
+  [data-signature-pad-guide] {}
+  [data-signature-pad-clear-trigger] {}
+  [data-signature-pad-hidden-input] {}
   ```
 
   If you wish to use the default Corex styling, you can use the class `signature-pad` on the component.
@@ -270,7 +270,7 @@ defmodule Corex.SignaturePad do
 
   Default clear trigger treatment is subtle. Add `signature-pad ui-solid` for a filled clear button.
 
-  The guide line (`data-part="guide"`) is not themed by semantic modifiers.
+  The guide line (`data-signature-pad-guide`) is not themed by semantic modifiers.
 
   '''
 
@@ -461,16 +461,14 @@ defmodule Corex.SignaturePad do
       <div {Connect.mounted_root(%Root{id: @id, dir: @dir})}>
         <div
           :if={@submit_name}
-          data-scope="signature-pad"
-          data-part="array-inputs"
+          data-signature-pad-array-inputs
           id={"signature-pad:#{@id}:array-inputs"}
         >
           <input
             :for={{path, index} <- Enum.with_index(@paths)}
             type="hidden"
             id={"signature-pad:#{@id}:array-input-#{index}"}
-            data-scope="signature-pad"
-            data-part="array-input"
+            data-signature-pad-array-input
             name={@submit_name}
             value={path}
             phx-mounted={
@@ -483,8 +481,7 @@ defmodule Corex.SignaturePad do
             :if={@paths == []}
             type="hidden"
             id={"signature-pad:#{@id}:array-input-empty"}
-            data-scope="signature-pad"
-            data-part="array-input"
+            data-signature-pad-array-input
             data-empty
             name={@empty_array_name}
             value=""

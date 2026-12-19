@@ -350,6 +350,8 @@ defmodule Corex.Listbox do
 
   alias Phoenix.LiveView.JS
 
+  alias Corex.Listbox.Anatomy.List, as: ListPart
+
   alias Corex.Listbox.Anatomy.{
     Content,
     Item,
@@ -489,8 +491,9 @@ defmodule Corex.Listbox do
          <label {Connect.mounted_label(%Label{id: @id, dir: @dir, orientation: @orientation})}>
           {if @label != [], do: render_slot(@label), else: @aria_label}
         </label>
-        <div phx-mounted={Connect.ignore_content(%Content{id: @id, dir: @dir, orientation: @orientation})} {content_attrs(@id, @dir, @orientation, @label != [] || @aria_label != nil)}>
-          <div :if={@items == [] && @empty != []} data-scope="listbox" data-part="empty">
+        <div phx-mounted={Connect.ignore_content(%Content{id: @id, dir: @dir, orientation: @orientation})} {content_attrs(@id, @dir, @orientation)}>
+          <div phx-mounted={Connect.ignore_list(%ListPart{id: @id, dir: @dir, orientation: @orientation})} {list_attrs(@id, @dir, @orientation, @label != [] || @aria_label != nil)}>
+          <div :if={@items == [] && @empty != []} data-listbox-empty>
             {render_slot(@empty)}
           </div>
           <div :for={{group_id, group_entries} <- @grouped_items} {Connect.mounted_item_group(%ItemGroup{id: @id, group_id: group_id, dir: @dir, orientation: @orientation})}>
@@ -526,15 +529,20 @@ defmodule Corex.Listbox do
               {if @item_indicator != [], do: render_slot(@item_indicator), else: nil}
             </span>
           </div>
+          </div>
         </div>
       </div>
     </div>
     """
   end
 
-  defp content_attrs(id, dir, orientation, has_label) do
+  defp content_attrs(id, dir, orientation) do
     Connect.content(%Content{id: id, dir: dir, orientation: orientation})
     |> Map.put("data-layout", "list")
+  end
+
+  defp list_attrs(id, dir, orientation, has_label) do
+    Connect.list(%ListPart{id: id, dir: dir, orientation: orientation})
     |> then(fn attrs ->
       if has_label, do: Map.put(attrs, "aria-labelledby", "listbox:#{id}:label"), else: attrs
     end)

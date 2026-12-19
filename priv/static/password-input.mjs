@@ -15,31 +15,24 @@ import {
   dataAttr,
   getBoolean,
   getDir,
+  getNativeEvent,
   getString,
   isLeftClick,
+  isVirtualClick,
   mergeWithDefault,
   uuid
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+} from "./chunks/chunk-ZEER4TUN.mjs";
 
-// ../node_modules/.pnpm/@zag-js+password-input@1.43.3/node_modules/@zag-js/password-input/dist/password-input.anatomy.mjs
-var anatomy = createAnatomy("password-input").parts(
-  "root",
-  "input",
-  "label",
-  "control",
-  "indicator",
-  "visibilityTrigger"
-);
+// ../node_modules/.pnpm/@zag-js+password-input@2.0.0-next.4/node_modules/@zag-js/password-input/dist/password-input.anatomy.mjs
+var anatomy = createAnatomy("password-input").parts("root", "input", "label", "control", "indicator", "visibilityTrigger");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+password-input@1.43.3/node_modules/@zag-js/password-input/dist/password-input.dom.mjs
-var getInputId = (ctx) => ctx.ids?.input ?? `p-input-${ctx.id}-input`;
-var getInputEl = (ctx) => ctx.getById(getInputId(ctx));
+// ../node_modules/.pnpm/@zag-js+password-input@2.0.0-next.4/node_modules/@zag-js/password-input/dist/password-input.dom.mjs
+var getInputId = (ctx) => ctx.ids?.input ?? `${ctx.id}:input`;
+var getInputEl = (ctx) => ctx.query(ctx.selector(parts.input));
 
-// ../node_modules/.pnpm/@zag-js+password-input@1.43.3/node_modules/@zag-js/password-input/dist/password-input.connect.mjs
-var defaultTranslations = {
-  visibilityTrigger: (visible) => visible ? "Hide password" : "Show password"
-};
+// ../node_modules/.pnpm/@zag-js+password-input@2.0.0-next.4/node_modules/@zag-js/password-input/dist/password-input.connect.mjs
+var defaultTranslations = { visibilityTrigger: (visible) => visible ? "Hide password" : "Show password" };
 function connect(service, normalize) {
   const { scope, prop, context } = service;
   const visible = context.get("visible");
@@ -49,6 +42,15 @@ function connect(service, normalize) {
   const required = !!prop("required");
   const interactive = !(readOnly || disabled);
   const translations = mergeWithDefault(defaultTranslations, prop("translations"));
+  function getRootState() {
+    return {
+      disabled,
+      invalid,
+      readOnly,
+      required,
+      visible
+    };
+  }
   return {
     visible,
     disabled,
@@ -57,104 +59,121 @@ function connect(service, normalize) {
       getInputEl(scope)?.focus();
     },
     setVisible(value) {
-      service.send({ type: "VISIBILITY.SET", value });
+      service.send({
+        type: "VISIBILITY.SET",
+        value
+      });
     },
     toggleVisible() {
-      service.send({ type: "VISIBILITY.SET", value: !visible });
+      service.send({
+        type: "VISIBILITY.SET",
+        value: !visible
+      });
     },
+    getRootState,
     getRootProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.root.attrs,
+        ...parts.root.attrs(scope.id),
         dir: prop("dir"),
-        "data-disabled": dataAttr(disabled),
-        "data-invalid": dataAttr(invalid),
-        "data-readonly": dataAttr(readOnly)
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-invalid": dataAttr(rootState.invalid),
+        "data-readonly": dataAttr(rootState.readOnly)
       });
     },
     getLabelProps() {
+      const rootState = getRootState();
       return normalize.label({
-        ...parts.label.attrs,
+        ...parts.label.attrs(scope.id),
         htmlFor: getInputId(scope),
-        "data-disabled": dataAttr(disabled),
-        "data-invalid": dataAttr(invalid),
-        "data-readonly": dataAttr(readOnly),
-        "data-required": dataAttr(required)
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-invalid": dataAttr(rootState.invalid),
+        "data-readonly": dataAttr(rootState.readOnly),
+        "data-required": dataAttr(rootState.required)
       });
     },
     getInputProps() {
+      const rootState = getRootState();
       return normalize.input({
-        ...parts.input.attrs,
+        ...parts.input.attrs(scope.id),
         id: getInputId(scope),
         autoCapitalize: "off",
         name: prop("name"),
-        required: prop("required"),
+        required: rootState.required,
         autoComplete: prop("autoComplete"),
         spellCheck: false,
-        readOnly,
-        disabled,
-        type: visible ? "text" : "password",
-        "data-state": visible ? "visible" : "hidden",
-        "aria-invalid": ariaAttr(invalid),
-        "data-disabled": dataAttr(disabled),
-        "data-invalid": dataAttr(invalid),
-        "data-readonly": dataAttr(readOnly),
+        readOnly: rootState.readOnly,
+        disabled: rootState.disabled,
+        type: rootState.visible ? "text" : "password",
+        "data-state": rootState.visible ? "visible" : "hidden",
+        "aria-invalid": ariaAttr(rootState.invalid),
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-invalid": dataAttr(rootState.invalid),
+        "data-readonly": dataAttr(rootState.readOnly),
         ...prop("ignorePasswordManagers") ? passwordManagerProps : {}
       });
     },
     getVisibilityTriggerProps() {
+      const rootState = getRootState();
       return normalize.button({
-        ...parts.visibilityTrigger.attrs,
+        ...parts.visibilityTrigger.attrs(scope.id),
         type: "button",
-        tabIndex: -1,
         "aria-controls": getInputId(scope),
-        "aria-expanded": visible,
-        "data-readonly": dataAttr(readOnly),
-        disabled,
-        "data-disabled": dataAttr(disabled),
-        "data-state": visible ? "visible" : "hidden",
-        "aria-label": translations?.visibilityTrigger?.(visible),
+        "data-readonly": dataAttr(rootState.readOnly),
+        disabled: rootState.disabled,
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-state": rootState.visible ? "visible" : "hidden",
+        "aria-label": translations?.visibilityTrigger?.(rootState.visible),
         onPointerDown(event) {
           if (!isLeftClick(event)) return;
           if (!interactive) return;
           event.preventDefault();
-          service.send({ type: "TRIGGER.CLICK" });
+          service.send({
+            type: "TRIGGER.CLICK",
+            src: "pointer"
+          });
+        },
+        onClick(event) {
+          if (!isVirtualClick(getNativeEvent(event))) return;
+          if (!interactive) return;
+          service.send({
+            type: "TRIGGER.CLICK",
+            src: "keyboard"
+          });
         }
       });
     },
     getIndicatorProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.indicator.attrs,
+        ...parts.indicator.attrs(scope.id),
         "aria-hidden": true,
-        "data-state": visible ? "visible" : "hidden",
-        "data-disabled": dataAttr(disabled),
-        "data-invalid": dataAttr(invalid),
-        "data-readonly": dataAttr(readOnly)
+        "data-state": rootState.visible ? "visible" : "hidden",
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-invalid": dataAttr(rootState.invalid),
+        "data-readonly": dataAttr(rootState.readOnly)
       });
     },
     getControlProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.control.attrs,
-        "data-disabled": dataAttr(disabled),
-        "data-invalid": dataAttr(invalid),
-        "data-readonly": dataAttr(readOnly)
+        ...parts.control.attrs(scope.id),
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-invalid": dataAttr(rootState.invalid),
+        "data-readonly": dataAttr(rootState.readOnly)
       });
     }
   };
 }
 var passwordManagerProps = {
-  // 1Password
   "data-1p-ignore": "",
-  // LastPass
   "data-lpignore": "true",
-  // Bitwarden
   "data-bwignore": "true",
-  // Dashlane
   "data-form-type": "other",
-  // Proton Pass
   "data-protonpass-ignore": "true"
 };
 
-// ../node_modules/.pnpm/@zag-js+password-input@1.43.3/node_modules/@zag-js/password-input/dist/password-input.machine.mjs
+// ../node_modules/.pnpm/@zag-js+password-input@2.0.0-next.4/node_modules/@zag-js/password-input/dist/password-input.machine.mjs
 var machine = createMachine({
   props({ props }) {
     return {
@@ -166,33 +185,27 @@ var machine = createMachine({
     };
   },
   context({ prop, bindable }) {
-    return {
-      visible: bindable(() => ({
-        value: prop("visible"),
-        defaultValue: prop("defaultVisible"),
-        onChange(value) {
-          prop("onVisibilityChange")?.({ visible: value });
-        }
-      }))
-    };
+    return { visible: bindable(() => ({
+      value: prop("visible"),
+      defaultValue: prop("defaultVisible"),
+      onChange(value) {
+        prop("onVisibilityChange")?.({ visible: value });
+      }
+    })) };
   },
   initialState() {
     return "idle";
   },
   effects: ["trackFormEvents"],
-  states: {
-    idle: {
-      on: {
-        "VISIBILITY.SET": {
-          actions: ["setVisibility"]
-        },
-        "TRIGGER.CLICK": {
-          actions: ["toggleVisibility", "focusInputEl"]
-        }
-      }
-    }
-  },
+  states: { idle: { on: {
+    "VISIBILITY.SET": { actions: ["setVisibility"] },
+    "TRIGGER.CLICK": [{
+      guard: "isKeyboardClick",
+      actions: ["toggleVisibility"]
+    }, { actions: ["toggleVisibility", "focusInputEl"] }]
+  } } },
   implementations: {
+    guards: { isKeyboardClick: ({ event }) => event.src === "keyboard" },
     actions: {
       setVisibility({ context, event }) {
         context.set("visible", event.value);
@@ -201,39 +214,33 @@ var machine = createMachine({
         context.set("visible", (c) => !c);
       },
       focusInputEl({ scope }) {
-        const inputEl = getInputEl(scope);
-        inputEl?.focus();
+        getInputEl(scope)?.focus();
       }
     },
-    effects: {
-      trackFormEvents({ scope, send }) {
-        const inputEl = getInputEl(scope);
-        const form = inputEl?.form;
-        if (!form) return;
-        const win = scope.getWin();
-        const controller = new win.AbortController();
-        form.addEventListener(
-          "reset",
-          (event) => {
-            if (event.defaultPrevented) return;
-            send({ type: "VISIBILITY.SET", value: false });
-          },
-          { signal: controller.signal }
-        );
-        form.addEventListener(
-          "submit",
-          () => {
-            send({ type: "VISIBILITY.SET", value: false });
-          },
-          { signal: controller.signal }
-        );
-        return () => controller.abort();
-      }
-    }
+    effects: { trackFormEvents({ scope, send }) {
+      const form = getInputEl(scope)?.form;
+      if (!form) return;
+      const controller = new (scope.getWin()).AbortController();
+      form.addEventListener("reset", (event) => {
+        if (event.defaultPrevented) return;
+        send({
+          type: "VISIBILITY.SET",
+          value: false
+        });
+      }, { signal: controller.signal });
+      form.addEventListener("submit", () => {
+        send({
+          type: "VISIBILITY.SET",
+          value: false
+        });
+      }, { signal: controller.signal });
+      return () => controller.abort();
+    } }
   }
 });
 
 // components/password-input.ts
+var parts2 = anatomy.build();
 var PasswordInput = class extends Component {
   initMachine(props) {
     return new VanillaMachine(machine, props);
@@ -242,27 +249,17 @@ var PasswordInput = class extends Component {
     return this.zagConnect(connect);
   }
   render() {
-    const rootEl = this.el.querySelector('[data-scope="password-input"][data-part="root"]') ?? this.el;
+    const rootEl = this.queryPart(parts2.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
-    const labelEl = this.el.querySelector(
-      '[data-scope="password-input"][data-part="label"]'
-    );
+    const labelEl = this.queryPart(parts2.label);
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
-    const controlEl = this.el.querySelector(
-      '[data-scope="password-input"][data-part="control"]'
-    );
+    const controlEl = this.queryPart(parts2.control);
     if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
-    const inputEl = this.el.querySelector(
-      '[data-scope="password-input"][data-part="input"]'
-    );
+    const inputEl = this.queryPart(parts2.input);
     if (inputEl) this.spreadProps(inputEl, this.api.getInputProps());
-    const triggerEl = this.el.querySelector(
-      '[data-scope="password-input"][data-part="visibility-trigger"]'
-    );
+    const triggerEl = this.queryPart(parts2.visibilityTrigger);
     if (triggerEl) this.spreadProps(triggerEl, this.api.getVisibilityTriggerProps());
-    const indicatorEl = this.el.querySelector(
-      '[data-scope="password-input"][data-part="indicator"]'
-    );
+    const indicatorEl = this.queryPart(parts2.indicator);
     if (indicatorEl) this.spreadProps(indicatorEl, this.api.getIndicatorProps());
   }
 };

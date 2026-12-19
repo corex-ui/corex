@@ -1,21 +1,133 @@
 import {
   compact,
-  getComputedStyle as getComputedStyle2,
   getWindow,
   isHTMLElement,
   isNull,
   noop,
   raf
-} from "./chunk-JPQZXVRQ.mjs";
+} from "./chunk-ZEER4TUN.mjs";
 
-// ../node_modules/.pnpm/@zag-js+popper@1.43.3/node_modules/@zag-js/popper/dist/placement.mjs
+// ../node_modules/.pnpm/@zag-js+popper@2.0.0-next.4/node_modules/@zag-js/popper/dist/placement.mjs
 function getPlacementDetails(placement) {
   const [side, align] = placement.split("-");
-  return { side, align, hasAlign: align != null };
+  return {
+    side,
+    align,
+    hasAlign: align != null
+  };
 }
 function getPlacementSide(placement) {
   return placement.split("-")[0];
 }
+
+// ../node_modules/.pnpm/@zag-js+popper@2.0.0-next.4/node_modules/@zag-js/popper/dist/get-anchor.mjs
+function createDOMRect(x = 0, y = 0, width = 0, height = 0) {
+  if (typeof DOMRect === "function") return new DOMRect(x, y, width, height);
+  const rect = {
+    x,
+    y,
+    width,
+    height,
+    top: y,
+    right: x + width,
+    bottom: y + height,
+    left: x
+  };
+  return {
+    ...rect,
+    toJSON: () => rect
+  };
+}
+function getDOMRect(anchorRect) {
+  if (!anchorRect) return createDOMRect();
+  const { x, y, width, height } = anchorRect;
+  return createDOMRect(x, y, width, height);
+}
+function getAnchorElement(anchorElement, getAnchorRect) {
+  const getRect = () => {
+    const anchor = anchorElement;
+    const anchorRect = getAnchorRect?.(anchor);
+    if (anchorRect || !anchor) return getDOMRect(anchorRect);
+    return anchor.getBoundingClientRect();
+  };
+  return {
+    contextElement: isHTMLElement(anchorElement) ? anchorElement : anchorElement?.contextElement,
+    getBoundingClientRect: getRect,
+    getClientRects: () => {
+      if (isHTMLElement(anchorElement) && !getAnchorRect) return anchorElement.getClientRects();
+      return [getRect()];
+    }
+  };
+}
+
+// ../node_modules/.pnpm/@zag-js+popper@2.0.0-next.4/node_modules/@zag-js/popper/dist/middleware.mjs
+var toVar = (value) => ({
+  variable: value,
+  reference: `var(${value})`
+});
+var cssVars = {
+  arrowSize: toVar("--arrow-size"),
+  arrowSizeHalf: toVar("--arrow-size-half"),
+  arrowBg: toVar("--arrow-background"),
+  transformOrigin: toVar("--transform-origin"),
+  arrowOffset: toVar("--arrow-offset")
+};
+var getSideAxis = (side) => side === "top" || side === "bottom" ? "y" : "x";
+function createTransformOriginMiddleware(opts, arrowEl) {
+  return {
+    name: "transformOrigin",
+    fn(state) {
+      const { elements, middlewareData, placement, rects, y } = state;
+      const side = placement.split("-")[0];
+      const axis = getSideAxis(side);
+      const arrowX = middlewareData.arrow?.x || 0;
+      const arrowY = middlewareData.arrow?.y || 0;
+      const arrowWidth = arrowEl?.clientWidth || 0;
+      const arrowHeight = arrowEl?.clientHeight || 0;
+      const transformX = arrowX + arrowWidth / 2;
+      const transformY = arrowY + arrowHeight / 2;
+      const shiftY = Math.abs(middlewareData.shift?.y || 0);
+      const halfAnchorHeight = rects.reference.height / 2;
+      const arrowOffset = arrowHeight / 2;
+      const gutter = opts.offset?.mainAxis ?? opts.gutter;
+      const sideOffsetValue = typeof gutter === "number" ? gutter + arrowOffset : gutter ?? arrowOffset;
+      const isOverlappingAnchor = shiftY > sideOffsetValue;
+      const adjacentTransformOrigin = {
+        top: `${transformX}px calc(100% + ${sideOffsetValue}px)`,
+        bottom: `${transformX}px ${-sideOffsetValue}px`,
+        left: `calc(100% + ${sideOffsetValue}px) ${transformY}px`,
+        right: `${-sideOffsetValue}px ${transformY}px`
+      }[side];
+      const overlapTransformOrigin = `${transformX}px ${rects.reference.y + halfAnchorHeight - y}px`;
+      const useOverlap = Boolean(opts.overlap) && axis === "y" && isOverlappingAnchor;
+      elements.floating.style.setProperty(cssVars.transformOrigin.variable, useOverlap ? overlapTransformOrigin : adjacentTransformOrigin);
+      return { data: { transformOrigin: useOverlap ? overlapTransformOrigin : adjacentTransformOrigin } };
+    }
+  };
+}
+var rectMiddleware = {
+  name: "rects",
+  fn({ rects }) {
+    return { data: rects };
+  }
+};
+var shiftArrowMiddleware = (arrowEl) => {
+  if (!arrowEl) return;
+  return {
+    name: "shiftArrow",
+    fn({ placement, middlewareData }) {
+      if (!middlewareData.arrow) return {};
+      const { x, y } = middlewareData.arrow;
+      const dir = placement.split("-")[0];
+      Object.assign(arrowEl.style, {
+        left: x != null ? `${x}px` : "",
+        top: y != null ? `${y}px` : "",
+        [dir]: `calc(100% + ${cssVars.arrowOffset.reference})`
+      });
+      return {};
+    }
+  };
+};
 
 // ../node_modules/.pnpm/@floating-ui+utils@0.2.11/node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs
 var sides = ["top", "right", "bottom", "left"];
@@ -51,12 +163,12 @@ function getOppositeAxis(axis) {
 function getAxisLength(axis) {
   return axis === "y" ? "height" : "width";
 }
-function getSideAxis(placement) {
+function getSideAxis2(placement) {
   const firstChar = placement[0];
   return firstChar === "t" || firstChar === "b" ? "y" : "x";
 }
 function getAlignmentAxis(placement) {
-  return getOppositeAxis(getSideAxis(placement));
+  return getOppositeAxis(getSideAxis2(placement));
 }
 function getAlignmentSides(placement, rects, rtl) {
   if (rtl === void 0) {
@@ -152,7 +264,7 @@ function computeCoordsFromPlacement(_ref, placement, rtl) {
     reference,
     floating
   } = _ref;
-  const sideAxis = getSideAxis(placement);
+  const sideAxis = getSideAxis2(placement);
   const alignmentAxis = getAlignmentAxis(placement);
   const alignLength = getAxisLength(alignmentAxis);
   const side = getSide(placement);
@@ -438,7 +550,7 @@ var flip = function(options) {
         return {};
       }
       const side = getSide(placement);
-      const initialSideAxis = getSideAxis(initialPlacement);
+      const initialSideAxis = getSideAxis2(initialPlacement);
       const isBasePlacement = getSide(initialPlacement) === initialPlacement;
       const rtl = await (platform2.isRTL == null ? void 0 : platform2.isRTL(elements.floating));
       const fallbackPlacements = specifiedFallbackPlacements || (isBasePlacement || !flipAlignment ? [getOppositePlacement(initialPlacement)] : getExpandedPlacements(initialPlacement));
@@ -466,10 +578,10 @@ var flip = function(options) {
         const nextIndex = (((_middlewareData$flip2 = middlewareData.flip) == null ? void 0 : _middlewareData$flip2.index) || 0) + 1;
         const nextPlacement = placements2[nextIndex];
         if (nextPlacement) {
-          const ignoreCrossAxisOverflow = checkCrossAxis === "alignment" ? initialSideAxis !== getSideAxis(nextPlacement) : false;
+          const ignoreCrossAxisOverflow = checkCrossAxis === "alignment" ? initialSideAxis !== getSideAxis2(nextPlacement) : false;
           if (!ignoreCrossAxisOverflow || // We leave the current main axis only if every placement on that axis
           // overflows the main axis.
-          overflowsData.every((d) => getSideAxis(d.placement) === initialSideAxis ? d.overflows[0] > 0 : true)) {
+          overflowsData.every((d) => getSideAxis2(d.placement) === initialSideAxis ? d.overflows[0] > 0 : true)) {
             return {
               data: {
                 index: nextIndex,
@@ -488,7 +600,7 @@ var flip = function(options) {
               var _overflowsData$filter2;
               const placement2 = (_overflowsData$filter2 = overflowsData.filter((d) => {
                 if (hasFallbackAxisSideDirection) {
-                  const currentSideAxis = getSideAxis(d.placement);
+                  const currentSideAxis = getSideAxis2(d.placement);
                   return currentSideAxis === initialSideAxis || // Create a bias to the `y` side axis due to horizontal
                   // reading directions favoring greater width.
                   currentSideAxis === "y";
@@ -588,7 +700,7 @@ async function convertValueToCoords(state, options) {
   const rtl = await (platform2.isRTL == null ? void 0 : platform2.isRTL(elements.floating));
   const side = getSide(placement);
   const alignment = getAlignment(placement);
-  const isVertical = getSideAxis(placement) === "y";
+  const isVertical = getSideAxis2(placement) === "y";
   const mainAxisMulti = originSides.has(side) ? -1 : 1;
   const crossAxisMulti = rtl && isVertical ? -1 : 1;
   const rawValue = evaluate(options, state);
@@ -682,7 +794,7 @@ var shift = function(options) {
         y
       };
       const overflow = await platform2.detectOverflow(state, detectOverflowOptions);
-      const crossAxis = getSideAxis(getSide(placement));
+      const crossAxis = getSideAxis2(getSide(placement));
       const mainAxis = getOppositeAxis(crossAxis);
       let mainAxisCoord = coords[mainAxis];
       let crossAxisCoord = coords[crossAxis];
@@ -742,7 +854,7 @@ var limitShift = function(options) {
         x,
         y
       };
-      const crossAxis = getSideAxis(placement);
+      const crossAxis = getSideAxis2(placement);
       const mainAxis = getOppositeAxis(crossAxis);
       let mainAxisCoord = coords[mainAxis];
       let crossAxisCoord = coords[crossAxis];
@@ -807,7 +919,7 @@ var size = function(options) {
       const overflow = await platform2.detectOverflow(state, detectOverflowOptions);
       const side = getSide(placement);
       const alignment = getAlignment(placement);
-      const isYAxis = getSideAxis(placement) === "y";
+      const isYAxis = getSideAxis2(placement) === "y";
       const {
         width,
         height
@@ -911,7 +1023,7 @@ function isOverflowElement(element) {
     overflowX,
     overflowY,
     display
-  } = getComputedStyle3(element);
+  } = getComputedStyle2(element);
   return /auto|scroll|overlay|hidden|clip/.test(overflow + overflowY + overflowX) && display !== "inline" && display !== "contents";
 }
 function isTableElement(element) {
@@ -935,7 +1047,7 @@ var containRe = /paint|layout|strict|content/;
 var isNotNone = (value) => !!value && value !== "none";
 var isWebKitValue;
 function isContainingBlock(elementOrCss) {
-  const css = isElement(elementOrCss) ? getComputedStyle3(elementOrCss) : elementOrCss;
+  const css = isElement(elementOrCss) ? getComputedStyle2(elementOrCss) : elementOrCss;
   return isNotNone(css.transform) || isNotNone(css.translate) || isNotNone(css.scale) || isNotNone(css.rotate) || isNotNone(css.perspective) || !isWebKit() && (isNotNone(css.backdropFilter) || isNotNone(css.filter)) || willChangeRe.test(css.willChange || "") || containRe.test(css.contain || "");
 }
 function getContainingBlock(element) {
@@ -959,7 +1071,7 @@ function isWebKit() {
 function isLastTraversableNode(node) {
   return /^(html|body|#document)$/.test(getNodeName(node));
 }
-function getComputedStyle3(element) {
+function getComputedStyle2(element) {
   return getWindow2(element).getComputedStyle(element);
 }
 function getNodeScroll(element) {
@@ -1021,7 +1133,7 @@ function getFrameElement(win) {
 
 // ../node_modules/.pnpm/@floating-ui+dom@1.7.6/node_modules/@floating-ui/dom/dist/floating-ui.dom.mjs
 function getCssDimensions(element) {
-  const css = getComputedStyle3(element);
+  const css = getComputedStyle2(element);
   let width = parseFloat(css.width) || 0;
   let height = parseFloat(css.height) || 0;
   const hasOffset = isHTMLElement2(element);
@@ -1117,7 +1229,7 @@ function getBoundingClientRect(element, includeScale, isFixedStrategy, offsetPar
     while (currentIFrame && offsetParent && offsetWin !== currentWin) {
       const iframeScale = getScale(currentIFrame);
       const iframeRect = currentIFrame.getBoundingClientRect();
-      const css = getComputedStyle3(currentIFrame);
+      const css = getComputedStyle2(currentIFrame);
       const left = iframeRect.left + (currentIFrame.clientLeft + parseFloat(css.paddingLeft)) * iframeScale.x;
       const top = iframeRect.top + (currentIFrame.clientTop + parseFloat(css.paddingTop)) * iframeScale.y;
       x *= iframeScale.x;
@@ -1203,7 +1315,7 @@ function getDocumentRect(element) {
   const height = max(html.scrollHeight, html.clientHeight, body.scrollHeight, body.clientHeight);
   let x = -scroll.scrollLeft + getWindowScrollBarX(element);
   const y = -scroll.scrollTop;
-  if (getComputedStyle3(body).direction === "rtl") {
+  if (getComputedStyle2(body).direction === "rtl") {
     x += max(html.clientWidth, body.clientWidth) - width;
   }
   return {
@@ -1291,7 +1403,7 @@ function hasFixedPositionAncestor(element, stopNode) {
   if (parentNode === stopNode || !isElement(parentNode) || isLastTraversableNode(parentNode)) {
     return false;
   }
-  return getComputedStyle3(parentNode).position === "fixed" || hasFixedPositionAncestor(parentNode, stopNode);
+  return getComputedStyle2(parentNode).position === "fixed" || hasFixedPositionAncestor(parentNode, stopNode);
 }
 function getClippingElementAncestors(element, cache) {
   const cachedResult = cache.get(element);
@@ -1300,10 +1412,10 @@ function getClippingElementAncestors(element, cache) {
   }
   let result = getOverflowAncestors(element, [], false).filter((el) => isElement(el) && getNodeName(el) !== "body");
   let currentContainingBlockComputedStyle = null;
-  const elementIsFixed = getComputedStyle3(element).position === "fixed";
+  const elementIsFixed = getComputedStyle2(element).position === "fixed";
   let currentNode = elementIsFixed ? getParentNode(element) : element;
   while (isElement(currentNode) && !isLastTraversableNode(currentNode)) {
-    const computedStyle = getComputedStyle3(currentNode);
+    const computedStyle = getComputedStyle2(currentNode);
     const currentNodeIsContaining = isContainingBlock(currentNode);
     if (!currentNodeIsContaining && computedStyle.position === "fixed") {
       currentContainingBlockComputedStyle = null;
@@ -1396,10 +1508,10 @@ function getRectRelativeToOffsetParent(element, offsetParent, strategy) {
   };
 }
 function isStaticPositioned(element) {
-  return getComputedStyle3(element).position === "static";
+  return getComputedStyle2(element).position === "static";
 }
 function getTrueOffsetParent(element, polyfill) {
-  if (!isHTMLElement2(element) || getComputedStyle3(element).position === "fixed") {
+  if (!isHTMLElement2(element) || getComputedStyle2(element).position === "fixed") {
     return null;
   }
   if (polyfill) {
@@ -1450,7 +1562,7 @@ var getElementRects = async function(data) {
   };
 };
 function isRTL(element) {
-  return getComputedStyle3(element).direction === "rtl";
+  return getComputedStyle2(element).direction === "rtl";
 }
 var platform = {
   convertOffsetParentRelativeRectToViewportRelativeRect,
@@ -1634,118 +1746,7 @@ var computePosition2 = (reference, floating, options) => {
   });
 };
 
-// ../node_modules/.pnpm/@zag-js+popper@1.43.3/node_modules/@zag-js/popper/dist/get-anchor.mjs
-function createDOMRect(x = 0, y = 0, width = 0, height = 0) {
-  if (typeof DOMRect === "function") {
-    return new DOMRect(x, y, width, height);
-  }
-  const rect = {
-    x,
-    y,
-    width,
-    height,
-    top: y,
-    right: x + width,
-    bottom: y + height,
-    left: x
-  };
-  return { ...rect, toJSON: () => rect };
-}
-function getDOMRect(anchorRect) {
-  if (!anchorRect) return createDOMRect();
-  const { x, y, width, height } = anchorRect;
-  return createDOMRect(x, y, width, height);
-}
-function getAnchorElement(anchorElement, getAnchorRect) {
-  return {
-    contextElement: isHTMLElement(anchorElement) ? anchorElement : anchorElement?.contextElement,
-    getBoundingClientRect: () => {
-      const anchor = anchorElement;
-      const anchorRect = getAnchorRect?.(anchor);
-      if (anchorRect || !anchor) {
-        return getDOMRect(anchorRect);
-      }
-      return anchor.getBoundingClientRect();
-    }
-  };
-}
-
-// ../node_modules/.pnpm/@zag-js+popper@1.43.3/node_modules/@zag-js/popper/dist/middleware.mjs
-var toVar = (value) => ({ variable: value, reference: `var(${value})` });
-var cssVars = {
-  arrowSize: toVar("--arrow-size"),
-  arrowSizeHalf: toVar("--arrow-size-half"),
-  arrowBg: toVar("--arrow-background"),
-  transformOrigin: toVar("--transform-origin"),
-  arrowOffset: toVar("--arrow-offset")
-};
-var getSideAxis2 = (side) => side === "top" || side === "bottom" ? "y" : "x";
-function createTransformOriginMiddleware(opts, arrowEl) {
-  return {
-    name: "transformOrigin",
-    fn(state) {
-      const { elements, middlewareData, placement, rects, y } = state;
-      const side = placement.split("-")[0];
-      const axis = getSideAxis2(side);
-      const arrowX = middlewareData.arrow?.x || 0;
-      const arrowY = middlewareData.arrow?.y || 0;
-      const arrowWidth = arrowEl?.clientWidth || 0;
-      const arrowHeight = arrowEl?.clientHeight || 0;
-      const transformX = arrowX + arrowWidth / 2;
-      const transformY = arrowY + arrowHeight / 2;
-      const shiftY = Math.abs(middlewareData.shift?.y || 0);
-      const halfAnchorHeight = rects.reference.height / 2;
-      const arrowOffset = arrowHeight / 2;
-      const gutter = opts.offset?.mainAxis ?? opts.gutter;
-      const sideOffsetValue = typeof gutter === "number" ? gutter + arrowOffset : gutter ?? arrowOffset;
-      const isOverlappingAnchor = shiftY > sideOffsetValue;
-      const adjacentTransformOrigin = {
-        top: `${transformX}px calc(100% + ${sideOffsetValue}px)`,
-        bottom: `${transformX}px ${-sideOffsetValue}px`,
-        left: `calc(100% + ${sideOffsetValue}px) ${transformY}px`,
-        right: `${-sideOffsetValue}px ${transformY}px`
-      }[side];
-      const overlapTransformOrigin = `${transformX}px ${rects.reference.y + halfAnchorHeight - y}px`;
-      const useOverlap = Boolean(opts.overlap) && axis === "y" && isOverlappingAnchor;
-      elements.floating.style.setProperty(
-        cssVars.transformOrigin.variable,
-        useOverlap ? overlapTransformOrigin : adjacentTransformOrigin
-      );
-      return {
-        data: {
-          transformOrigin: useOverlap ? overlapTransformOrigin : adjacentTransformOrigin
-        }
-      };
-    }
-  };
-}
-var rectMiddleware = {
-  name: "rects",
-  fn({ rects }) {
-    return {
-      data: rects
-    };
-  }
-};
-var shiftArrowMiddleware = (arrowEl) => {
-  if (!arrowEl) return;
-  return {
-    name: "shiftArrow",
-    fn({ placement, middlewareData }) {
-      if (!middlewareData.arrow) return {};
-      const { x, y } = middlewareData.arrow;
-      const dir = placement.split("-")[0];
-      Object.assign(arrowEl.style, {
-        left: x != null ? `${x}px` : "",
-        top: y != null ? `${y}px` : "",
-        [dir]: `calc(100% + ${cssVars.arrowOffset.reference})`
-      });
-      return {};
-    }
-  };
-};
-
-// ../node_modules/.pnpm/@zag-js+popper@1.43.3/node_modules/@zag-js/popper/dist/get-placement.mjs
+// ../node_modules/.pnpm/@zag-js+popper@2.0.0-next.4/node_modules/@zag-js/popper/dist/get-placement.mjs
 var defaultOptions = {
   strategy: "absolute",
   placement: "bottom",
@@ -1775,7 +1776,10 @@ function resolveBoundaryOption(boundary) {
 }
 function getArrowMiddleware(arrowElement, doc, opts) {
   const element = arrowElement || doc.createElement("div");
-  return arrow2({ element, padding: opts.arrowPadding });
+  return arrow2({
+    element,
+    padding: opts.arrowPadding
+  });
 }
 function getOffsetMiddleware(arrowElement, opts) {
   if (isNull(opts.offset ?? opts.gutter)) return;
@@ -1784,8 +1788,8 @@ function getOffsetMiddleware(arrowElement, opts) {
     const gutter = opts.offset?.mainAxis ?? opts.gutter;
     const mainAxis = typeof gutter === "number" ? gutter + arrowOffset : gutter ?? arrowOffset;
     const { hasAlign } = getPlacementDetails(placement);
-    const shift22 = !hasAlign ? opts.shift : void 0;
-    const crossAxis = opts.offset?.crossAxis ?? shift22;
+    const shift3 = !hasAlign ? opts.shift : void 0;
+    const crossAxis = opts.offset?.crossAxis ?? shift3;
     return compact({
       crossAxis,
       mainAxis,
@@ -1863,9 +1867,12 @@ function hideWhenDetachedMiddleware(opts) {
 }
 function getAutoUpdateOptions(opts) {
   if (!opts) return {};
-  if (opts === true) {
-    return { ancestorResize: true, ancestorScroll: true, elementResize: true, layoutShift: true };
-  }
+  if (opts === true) return {
+    ancestorResize: true,
+    ancestorScroll: true,
+    elementResize: true,
+    layoutShift: true
+  };
   return opts;
 }
 var floatingStyleProps = [
@@ -1874,14 +1881,18 @@ var floatingStyleProps = [
   "pointer-events",
   "--x",
   "--y",
-  "--z-index",
   "--reference-width",
   "--reference-height",
   "--available-width",
   "--available-height",
   "--transform-origin"
 ];
-var arrowStyleProps = ["top", "right", "bottom", "left"];
+var arrowStyleProps = [
+  "top",
+  "right",
+  "bottom",
+  "left"
+];
 function createStyleCleanup(el, props) {
   if (!el) return noop;
   const prev = new Map(props.map((prop) => [prop, el.style.getPropertyValue(prop)]));
@@ -1890,23 +1901,18 @@ function createStyleCleanup(el, props) {
       if (value) el.style.setProperty(prop, value);
       else el.style.removeProperty(prop);
     });
-    if (el.style.length === 0) {
-      el.removeAttribute("style");
-    }
+    if (el.style.length === 0) el.removeAttribute("style");
   };
 }
 function anchorIdentity(anchor) {
   if (anchor == null) return null;
   if (isHTMLElement(anchor)) return anchor;
-  if (typeof anchor === "object" && anchor && "contextElement" in anchor && anchor.contextElement) {
-    return anchor.contextElement;
-  }
+  if (typeof anchor === "object" && anchor && "contextElement" in anchor && anchor.contextElement) return anchor.contextElement;
   return anchor;
 }
 function getPlacementImpl(referenceOrVirtual, floatingOrVirtual, opts = {}) {
   const resolveFloating = () => {
-    const raw = typeof floatingOrVirtual === "function" ? floatingOrVirtual() : floatingOrVirtual;
-    return raw ?? null;
+    return (typeof floatingOrVirtual === "function" ? floatingOrVirtual() : floatingOrVirtual) ?? null;
   };
   const resolveAnchor = () => {
     const raw = typeof referenceOrVirtual === "function" ? referenceOrVirtual() : referenceOrVirtual;
@@ -1920,25 +1926,28 @@ function getPlacementImpl(referenceOrVirtual, floatingOrVirtual, opts = {}) {
   const options = Object.assign({}, defaultOptions, opts);
   let middleware = [];
   let cachedMiddlewareFloating = null;
+  let cachedArrowEl = null;
   let restoreFloatingStyles;
   let restoreArrowStyles;
-  function rebuildMiddlewareForFloating(floating) {
+  function rebuildMiddlewareForFloating(floating, arrowEl) {
     restoreFloatingStyles?.();
     restoreArrowStyles?.();
     cachedMiddlewareFloating = floating;
+    cachedArrowEl = arrowEl;
     restoreFloatingStyles = options.restoreStyles ? createStyleCleanup(floating, floatingStyleProps) : void 0;
-    const arrowEl = floating.querySelector("[data-part=arrow]");
     restoreArrowStyles = options.restoreStyles ? createStyleCleanup(arrowEl, arrowStyleProps) : void 0;
     middleware = [
+      ...options.middleware ?? [],
       getOffsetMiddleware(arrowEl, options),
       getFlipMiddleware(options),
       getShiftMiddleware(options),
       getArrowMiddleware(arrowEl, floating.ownerDocument, options),
       shiftArrowMiddleware(arrowEl),
-      createTransformOriginMiddleware(
-        { gutter: options.gutter, offset: options.offset, overlap: options.overlap },
-        arrowEl
-      ),
+      createTransformOriginMiddleware({
+        gutter: options.gutter,
+        offset: options.offset,
+        overlap: options.overlap
+      }, arrowEl),
       getSizeMiddleware(options),
       hideWhenDetachedMiddleware(options),
       rectMiddleware
@@ -1947,7 +1956,6 @@ function getPlacementImpl(referenceOrVirtual, floatingOrVirtual, opts = {}) {
   const { placement, strategy, onComplete, onPositioned } = options;
   let lastX;
   let lastY;
-  let zIndexComputed = false;
   let lastAnchorForObserve = void 0;
   let lastFloatingForObserve = void 0;
   let cancelAutoUpdate = noop;
@@ -1958,9 +1966,7 @@ function getPlacementImpl(referenceOrVirtual, floatingOrVirtual, opts = {}) {
     const reference = resolveReference();
     const floating = resolveFloating();
     if (!reference || !floating) return;
-    const anchorChanged = anchorIdentity(anchor) !== anchorIdentity(lastAnchorForObserve);
-    const floatingChanged = floating !== lastFloatingForObserve;
-    if (anchorChanged || floatingChanged) {
+    if (anchorIdentity(anchor) !== anchorIdentity(lastAnchorForObserve) || floating !== lastFloatingForObserve) {
       cancelAutoUpdate();
       lastAnchorForObserve = anchor;
       lastFloatingForObserve = floating;
@@ -1971,10 +1977,8 @@ function getPlacementImpl(referenceOrVirtual, floatingOrVirtual, opts = {}) {
     syncAutoUpdateObservers();
     const floating = resolveFloating();
     if (!floating) return;
-    if (floating !== cachedMiddlewareFloating) {
-      rebuildMiddlewareForFloating(floating);
-      zIndexComputed = false;
-    }
+    const arrowEl = options.getArrowElement?.() ?? null;
+    if (floating !== cachedMiddlewareFloating || arrowEl !== cachedArrowEl) rebuildMiddlewareForFloating(floating, arrowEl);
     const reference = resolveReference();
     if (!reference) return;
     const pos = await computePosition2(reference, floating, {
@@ -1985,7 +1989,11 @@ function getPlacementImpl(referenceOrVirtual, floatingOrVirtual, opts = {}) {
     const win = getWindow(floating);
     const x = roundByDpr(win, pos.x);
     const y = roundByDpr(win, pos.y);
-    onComplete?.({ ...pos, x, y });
+    onComplete?.({
+      ...pos,
+      x,
+      y
+    });
     if (options.applyStyles === false) return;
     if (!isApproximatelyEqual(lastX, x)) {
       floating.style.setProperty("--x", `${x}px`);
@@ -1996,8 +2004,7 @@ function getPlacementImpl(referenceOrVirtual, floatingOrVirtual, opts = {}) {
       lastY = y;
     }
     if (options.hideWhenDetached) {
-      const isHidden = pos.middlewareData.hide?.referenceHidden;
-      if (isHidden) {
+      if (pos.middlewareData.hide?.referenceHidden) {
         floating.style.setProperty("visibility", "hidden");
         floating.style.setProperty("pointer-events", "none");
       } else {
@@ -2005,21 +2012,15 @@ function getPlacementImpl(referenceOrVirtual, floatingOrVirtual, opts = {}) {
         floating.style.removeProperty("pointer-events");
       }
     }
-    if (!zIndexComputed) {
-      const contentEl = floating.firstElementChild;
-      if (contentEl) {
-        floating.style.setProperty("--z-index", getComputedStyle2(contentEl).zIndex);
-        zIndexComputed = true;
-      }
-    }
   }
   async function runUpdate() {
     if (opts.updatePosition) {
-      await opts.updatePosition({ updatePosition, floatingElement: resolveFloating() });
+      await opts.updatePosition({
+        updatePosition,
+        floatingElement: resolveFloating()
+      });
       onPositioned?.({ placed: true });
-    } else {
-      await updatePosition();
-    }
+    } else await updatePosition();
   }
   runUpdate();
   return () => {
@@ -2033,17 +2034,15 @@ function getPlacement(referenceOrFn, floatingOrFn, opts = {}) {
   const { defer, ...options } = opts;
   const func = defer ? raf : (v) => v();
   const cleanups = [];
-  cleanups.push(
-    func(() => {
-      cleanups.push(getPlacementImpl(referenceOrFn, floatingOrFn, options));
-    })
-  );
+  cleanups.push(func(() => {
+    cleanups.push(getPlacementImpl(referenceOrFn, floatingOrFn, options));
+  }));
   return () => {
     cleanups.forEach((fn) => fn?.());
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+popper@1.43.3/node_modules/@zag-js/popper/dist/get-styles.mjs
+// ../node_modules/.pnpm/@zag-js+popper@2.0.0-next.4/node_modules/@zag-js/popper/dist/get-styles.mjs
 var ARROW_FLOATING_STYLE = {
   bottom: "rotate(45deg)",
   left: "rotate(135deg)",
@@ -2061,7 +2060,6 @@ function getPlacementStyles(options = {}) {
       [cssVars.arrowOffset.variable]: `calc(${cssVars.arrowSizeHalf.reference} * -1)`
     },
     arrowTip: {
-      // @ts-expect-error - Fix this
       transform: placement ? ARROW_FLOATING_STYLE[placement.split("-")[0]] : void 0,
       background: cssVars.arrowBg.reference,
       top: "0",
@@ -2081,9 +2079,7 @@ function getPlacementStyles(options = {}) {
       pointerEvents: !placement ? "none" : void 0,
       top: "0px",
       left: "0px",
-      // move off-screen if placement is not defined
-      transform: placement ? "translate3d(var(--x), var(--y), 0)" : "translate3d(0, -100vh, 0)",
-      zIndex: "var(--z-index)"
+      transform: "translate3d(var(--x, 0px), var(--y, -100vh), 0)"
     }
   };
 }

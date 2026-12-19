@@ -8,12 +8,12 @@ function nestedMenuFixture() {
   parentEl.setAttribute("phx-hook", "Menu");
 
   const content = document.createElement("div");
-  content.dataset.scope = "menu";
-  content.dataset.part = "content";
+  content.setAttribute("data-menu-content", "");
 
   const trigger = document.createElement("div");
-  trigger.dataset.scope = "menu";
-  trigger.dataset.part = "item";
+  trigger.setAttribute("data-scope", "menu");
+  trigger.setAttribute("data-nested-menu", "");
+  trigger.setAttribute("data-menu-item", "");
   trigger.dataset.value = "sub";
   trigger.dataset.nestedMenu = "child";
   content.appendChild(trigger);
@@ -88,7 +88,7 @@ describe("Menu", () => {
     el.id = "menu:disabled-trigger";
     document.body.appendChild(el);
 
-    const trigger = el.querySelector<HTMLElement>('[data-part="trigger"]')!;
+    const trigger = el.querySelector<HTMLElement>("[data-menu-trigger]")!;
     trigger.setAttribute("disabled", "");
 
     const menu = new Menu(el, { id: "disabled-trigger" });
@@ -106,7 +106,7 @@ describe("Menu", () => {
     el.id = "menu:disabled-toggle";
     document.body.appendChild(el);
 
-    const trigger = el.querySelector<HTMLElement>('[data-part="trigger"]')!;
+    const trigger = el.querySelector<HTMLElement>("[data-menu-trigger]")!;
     trigger.setAttribute("aria-disabled", "true");
     trigger.setAttribute("tabindex", "-1");
     trigger.setAttribute("disabled", "");
@@ -141,14 +141,12 @@ describe("Menu", () => {
     el.setAttribute("phx-hook", "Menu");
 
     const positioner = document.createElement("div");
-    positioner.dataset.scope = "menu";
-    positioner.dataset.part = "positioner";
+    positioner.setAttribute("data-menu-positioner", "");
     el.appendChild(positioner);
 
-    const content = el.querySelector<HTMLElement>('[data-part="content"]')!;
+    const content = el.querySelector<HTMLElement>("[data-menu-content]")!;
     const item = document.createElement("div");
-    item.dataset.scope = "menu";
-    item.dataset.part = "item";
+    item.setAttribute("data-menu-item", "");
     item.dataset.value = "a";
     item.setAttribute("disabled", "");
     content.appendChild(item);

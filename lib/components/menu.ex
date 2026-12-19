@@ -586,7 +586,7 @@ defmodule Corex.Menu do
           dir: @dir,
           orientation: @orientation
         })}>
-          <span data-scope="menu" data-part="item-text">
+          <span data-menu-item-text>
             {render_slot(@trigger)}
           </span>
           <span
@@ -612,16 +612,15 @@ defmodule Corex.Menu do
                 :for={{item, item_struct} <- group_items}
                 {Connect.mounted_item(item_struct)}
               >
-                <div :if={@item != []} data-scope="menu" data-part="item-text">
+                <div :if={@item != []} data-menu-item-text>
                   {render_slot(@item, item)}
                 </div>
-                <span :if={@item == []} data-scope="menu" data-part="item-text">
+                <span :if={@item == []} data-menu-item-text>
                   {item.label}
                 </span>
                 <span
                   :if={item.children != [] && item.children != nil && @nested_indicator != []}
-                  data-scope="menu"
-                  data-part="item-indicator"
+                  data-menu-item-indicator
                   dir={@dir}
                 >
                   {render_slot(@nested_indicator)}
@@ -653,16 +652,15 @@ defmodule Corex.Menu do
               :for={{:item, item, item_struct} <- @menu_item_entries}
               {Connect.mounted_item(item_struct)}
             >
-              <div :if={@item != []} data-scope="menu" data-part="item-text">
+              <div :if={@item != []} data-menu-item-text>
                 {render_slot(@item, item)}
               </div>
-              <span :if={@item == []} data-scope="menu" data-part="item-text">
+              <span :if={@item == []} data-menu-item-text>
                 {item.label}
               </span>
               <span
                 :if={item.children != [] && item.children != nil && @nested_indicator != []}
-                data-scope="menu"
-                data-part="item-indicator"
+                data-menu-item-indicator
                 dir={@dir}
               >
                 {render_slot(@nested_indicator)}
@@ -771,16 +769,15 @@ defmodule Corex.Menu do
                 :for={{nitem, item_struct} <- group_items}
                 {Connect.mounted_item(item_struct)}
               >
-                <div :if={@item_slot != []} data-scope="menu" data-part="item-text">
+                <div :if={@item_slot != []} data-menu-item-text>
                   {render_slot(@item_slot, nitem)}
                 </div>
-                <span :if={@item_slot == []} data-scope="menu" data-part="item-text">
+                <span :if={@item_slot == []} data-menu-item-text>
                   {nitem.label}
                 </span>
                 <span
                   :if={nitem.children != [] && nitem.children != nil && @nested_indicator != []}
-                  data-scope="menu"
-                  data-part="item-indicator"
+                  data-menu-item-indicator
                   dir={@dir}
                 >
                   {render_slot(@nested_indicator)}
@@ -812,16 +809,15 @@ defmodule Corex.Menu do
               :for={{:item, nitem, item_struct} <- @nested_item_entries}
               {Connect.mounted_item(item_struct)}
             >
-              <div :if={@item_slot != []} data-scope="menu" data-part="item-text">
+              <div :if={@item_slot != []} data-menu-item-text>
                 {render_slot(@item_slot, nitem)}
               </div>
-              <span :if={@item_slot == []} data-scope="menu" data-part="item-text">
+              <span :if={@item_slot == []} data-menu-item-text>
                 {nitem.label}
               </span>
               <span
                 :if={nitem.children != [] && nitem.children != nil && @nested_indicator != []}
-                data-scope="menu"
-                data-part="item-indicator"
+                data-menu-item-indicator
                 dir={@dir}
               >
                 {render_slot(@nested_indicator)}

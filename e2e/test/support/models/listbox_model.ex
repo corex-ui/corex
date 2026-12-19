@@ -74,11 +74,11 @@ defmodule E2eWeb.ListboxModel do
 
     text_sel =
       css(
-        ~s|##{listbox_dom_id} [data-scope="listbox"][data-part="item"][data-value="#{value}"] [data-part="item-text"]|
+        ~s|##{listbox_dom_id} [data-listbox-item][data-value="#{value}"] [data-part="item-text"]|
       )
 
     item_sel =
-      css(~s|##{listbox_dom_id} [data-scope="listbox"][data-part="item"][data-value="#{value}"]|)
+      css(~s|##{listbox_dom_id} [data-listbox-item][data-value="#{value}"]|)
 
     q = if has?(session, text_sel), do: text_sel, else: item_sel
     click(session, q)
@@ -88,7 +88,7 @@ defmodule E2eWeb.ListboxModel do
     wait_for_has(
       session,
       css(
-        ~s|##{listbox_dom_id} [data-scope="listbox"][data-part="item"][data-value="#{value}"][aria-selected="true"]|
+        ~s|##{listbox_dom_id} [data-listbox-item][data-value="#{value}"][aria-selected="true"]|
       ),
       opts
     )
@@ -98,7 +98,7 @@ defmodule E2eWeb.ListboxModel do
     has?(
       session,
       css(
-        ~s|##{listbox_dom_id} [data-scope="listbox"][data-part="item"][data-value="#{value}"][aria-selected="#{expected}"]|
+        ~s|##{listbox_dom_id} [data-listbox-item][data-value="#{value}"][aria-selected="#{expected}"]|
       )
     )
   end
@@ -125,11 +125,11 @@ defmodule E2eWeb.ListboxModel do
   end
 
   def events_server_log_has_row?(session) do
-    has?(session, css("#listbox-events-log-server tr[data-part='row']"))
+    has?(session, css("#listbox-events-log-server tr[data-data-table-row]"))
   end
 
   def events_client_log_has_row?(session) do
-    has?(session, css("#listbox-events-log-client tr[data-part='row']"))
+    has?(session, css("#listbox-events-log-client tr[data-data-table-row]"))
   end
 
   def controlled_state_text(session) do
@@ -171,7 +171,7 @@ defmodule E2eWeb.ListboxModel do
       """
       const root = document.getElementById('#{listbox_dom_id}');
       const item = root && root.querySelector(
-        '[data-scope="listbox"][data-part="item"][data-value="#{value}"]'
+        '[data-listbox-item][data-value="#{value}"]'
       );
       if (item) item.focus();
       return !!(item && document.activeElement === item);
@@ -191,7 +191,7 @@ defmodule E2eWeb.ListboxModel do
       const root = document.getElementById('#{listbox_dom_id}');
       if (!root) return false;
       const item = root.querySelector(
-        '[data-scope="listbox"][data-part="item"][data-value="#{value}"][data-highlighted]'
+        '[data-listbox-item][data-value="#{value}"][data-highlighted]'
       );
       return !!item;
       """,
@@ -208,7 +208,7 @@ defmodule E2eWeb.ListboxModel do
       find(
         session,
         css(
-          ~s|##{listbox_dom_id} [data-scope="listbox"][data-part="item"][data-value="#{value}"]|,
+          ~s|##{listbox_dom_id} [data-listbox-item][data-value="#{value}"]|,
           visible: :any
         )
       )
@@ -223,7 +223,7 @@ defmodule E2eWeb.ListboxModel do
       find(
         session,
         css(
-          ~s|##{listbox_dom_id} [data-scope="listbox"][data-part="root"]|,
+          ~s|##{listbox_dom_id} [data-listbox-root]|,
           visible: :any
         )
       )

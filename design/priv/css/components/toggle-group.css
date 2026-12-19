@@ -1,7 +1,7 @@
 @import "../main.css";
 
 @layer components {
-  .toggle-group[data-loading] [data-scope="toggle-group"][data-part="root"] {
+  .toggle-group[data-loading] [data-toggle-group-root] {
     @apply ui-loading;
   }
 
@@ -10,7 +10,7 @@
     max-width: var(--container-3xs);
   }
 
-  .toggle-group [data-scope="toggle-group"][data-part="root"] {
+  .toggle-group [data-toggle-group-root] {
     justify-content: center;
     flex-direction: row;
     width: 100%;
@@ -21,15 +21,15 @@
     overflow: hidden;
   }
 
-  .toggle-group [data-scope="toggle-group"][data-part="root"][data-orientation="vertical"] {
+  .toggle-group [data-toggle-group-root][data-orientation="vertical"] {
     flex-direction: column;
   }
 
-  .toggle-group [data-scope="toggle-group"][data-part="root"][data-orientation="horizontal"] {
+  .toggle-group [data-toggle-group-root][data-orientation="horizontal"] {
     flex-direction: row;
   }
 
-  .toggle-group [data-scope="toggle-group"][data-part="item"] {
+  .toggle-group [data-toggle-group-item] {
     flex: 1 1 auto;
     width: auto;
     min-width: 0;
@@ -41,24 +41,24 @@
   }
 
   .toggle-group
-    [data-scope="toggle-group"][data-part="root"][data-orientation="vertical"]
-    [data-scope="toggle-group"][data-part="item"] {
+    [data-toggle-group-root][data-orientation="vertical"]
+    [data-toggle-group-item] {
     width: 100%;
   }
 
-  .toggle-group [data-scope="toggle-group"][data-part="item"][data-state="on"] .icon.state-on {
+  .toggle-group [data-toggle-group-item][data-pressed] .icon.state-on {
     display: block !important;
   }
 
-  .toggle-group [data-scope="toggle-group"][data-part="item"][data-state="off"] .icon.state-on {
+  .toggle-group [data-toggle-group-item][data-state="off"] .icon.state-on {
     display: none !important;
   }
 
-  .toggle-group [data-scope="toggle-group"][data-part="item"][data-state="on"] .icon.state-off {
+  .toggle-group [data-toggle-group-item][data-pressed] .icon.state-off {
     display: none !important;
   }
 
-  .toggle-group [data-scope="toggle-group"][data-part="item"][data-state="off"] .icon.state-off {
+  .toggle-group [data-toggle-group-item][data-state="off"] .icon.state-off {
     display: block !important;
   }
 }

@@ -82,7 +82,7 @@ defmodule E2eWeb.SwitchTest do
       session
       |> Switch.click_control_in_section("switch-events-server")
       |> Switch.wait_for_has(
-        css("#switch-events-log-server tr[data-part='row']"),
+        css("#switch-events-log-server tr[data-data-table-row]"),
         timeout: 10_000
       )
     end
@@ -97,7 +97,7 @@ defmodule E2eWeb.SwitchTest do
       session
       |> Switch.click_control_in_section("switch-events-client")
       |> Switch.wait_for_has(
-        css("#switch-events-log-client tr[data-part='row']"),
+        css("#switch-events-log-client tr[data-data-table-row]"),
         timeout: 10_000
       )
     end

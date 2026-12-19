@@ -38,8 +38,7 @@ defmodule Corex.Toggle.Connect do
     state = if(assigns.pressed, do: "on", else: "off")
 
     %{
-      "data-scope" => "toggle",
-      "data-part" => "root",
+      "data-toggle-root" => assigns.id,
       "type" => "button",
       "id" => "toggle:#{assigns.id}",
       "data-state" => state,
@@ -59,8 +58,7 @@ defmodule Corex.Toggle.Connect do
     state = if(assigns.pressed, do: "on", else: "off")
 
     %{
-      "data-scope" => "toggle",
-      "data-part" => "indicator",
+      "data-toggle-indicator" => assigns.id,
       "id" => "toggle:#{assigns.id}:indicator",
       "data-state" => state,
       "data-disabled" => assigns.disabled

@@ -56,7 +56,7 @@ export function parseRootNode(el: HTMLElement): TreeNode {
   return safeParseJson<TreeNode>(raw, empty);
 }
 
-const BRANCH_CONTENT_SELECTOR = '[data-scope="tree-view"][data-part="branch-content"]';
+const BRANCH_CONTENT_SELECTOR = "[data-tree-view-node-group-content]";
 
 export function readTreeViewInteractionProps(el: HTMLElement) {
   return {
@@ -94,10 +94,11 @@ const TreeViewHook = createZagLiveHook<TreeViewHookState, TreeView>({
         const value = details.selectedValue?.length ? details.selectedValue[0] : undefined;
         const itemEl = value
           ? el.querySelector<HTMLElement>(
-              `[data-scope="tree-view"][data-part="item"][data-value="${CSS.escape(value)}"]`
+              `[data-tree-view-node][data-value="${CSS.escape(value)}"]`
             )
           : null;
-        const isItem = !!itemEl;
+        // Branch triggers share data-tree-view-node with leaves. Only leaves navigate.
+        const isItem = !!itemEl && !itemEl.parentElement?.matches("[data-tree-view-node-group]");
 
         if (redirectOn && isItem) {
           performRedirect(readDomItemRedirect(itemEl, value), { liveSocket: hook.liveSocket });

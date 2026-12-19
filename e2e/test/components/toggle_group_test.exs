@@ -101,7 +101,7 @@ defmodule E2eWeb.ToggleGroupTest do
       session
       |> ToggleGroup.click_item_by_value_in_host("toggle-group-events-server", "duis")
       |> ToggleGroup.wait_for_has(
-        css("#toggle-group-events-log-server tr[data-part='row']"),
+        css("#toggle-group-events-log-server tr[data-data-table-row]"),
         timeout: 10_000
       )
 
@@ -120,7 +120,7 @@ defmodule E2eWeb.ToggleGroupTest do
       session
       |> ToggleGroup.click_item_by_value_in_host("toggle-group-events-client", "duis")
       |> ToggleGroup.wait_for_has(
-        css("#toggle-group-events-log-client tr[data-part='row']"),
+        css("#toggle-group-events-log-client tr[data-data-table-row]"),
         timeout: 10_000
       )
 

@@ -56,7 +56,7 @@ defmodule E2eWeb.ColorPickerModel do
     click(
       session,
       css(
-        ~s|section##{section_dom_id} [data-scope="color-picker"][data-part="trigger"]|,
+        ~s|section##{section_dom_id} [data-color-picker-trigger]|,
         visible: :any
       )
     )
@@ -96,7 +96,7 @@ defmodule E2eWeb.ColorPickerModel do
   end
 
   def color_picker_events_server_value_log_has_row?(session) do
-    has?(session, css("#color-picker-events-sv-table tr[data-part='row']"))
+    has?(session, css("#color-picker-events-sv-table tr[data-data-table-row]"))
   end
 
   def goto_form(session, mode) do
@@ -126,7 +126,7 @@ defmodule E2eWeb.ColorPickerModel do
         session,
         """
         const host = document.getElementById(arguments[0]);
-        const input = host && host.querySelector('[data-scope="color-picker"][data-part="hidden-input"]');
+        const input = host && host.querySelector('[data-color-picker-hidden-input]');
         return input ? input.value : "";
         """,
         [host_dom_id],
@@ -175,7 +175,7 @@ defmodule E2eWeb.ColorPickerModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="color-picker"][data-part="content"][data-state="open"]|,
+        ~s|##{host_dom_id} [data-color-picker-content][data-state="open"]|,
         visible: :any
       ),
       timeout: timeout

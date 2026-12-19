@@ -240,14 +240,14 @@ defmodule Corex.Pagination do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`, or import `pagination.css` and stack modifiers on the host.
+  Target parts with `data-pagination-*`, or import `pagination.css` and stack modifiers on the host.
 
   ```css
-  [data-scope="pagination"][data-part="root"] {}
-  [data-scope="pagination"][data-part="item"] {}
-  [data-scope="pagination"][data-part="ellipsis"] {}
-  [data-scope="pagination"][data-part="prev-trigger"][data-disabled] {}
-  [data-scope="pagination"][data-part="next-trigger"][data-disabled] {}
+  [data-pagination-root] {}
+  [data-pagination-item] {}
+  [data-pagination-ellipsis] {}
+  [data-pagination-previous-trigger][data-disabled] {}
+  [data-pagination-next-trigger][data-disabled] {}
   ```
 
   ```css

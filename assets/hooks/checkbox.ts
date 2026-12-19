@@ -1,3 +1,4 @@
+import { corexPart, partSelector } from "../lib/core";
 import { Checkbox } from "../components/checkbox";
 import type { CheckedChangeDetails } from "@zag-js/checkbox";
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
@@ -51,7 +52,7 @@ const CheckboxHook = createZagLiveHook<CheckboxHookState, Checkbox>({
         });
 
         const input = el.querySelector<HTMLInputElement>(
-          '[data-scope="checkbox"][data-part="hidden-input"]'
+          partSelector(corexPart("checkbox", "hidden-input"))
         );
         if (input) {
           syncCheckedHiddenInput(input, details.checked === true, { markUsed: false });

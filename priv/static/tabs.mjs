@@ -1,88 +1,131 @@
 import {
-  toPx
-} from "./chunks/chunk-AJX2XHOK.mjs";
-import {
   readStringControlledZagProps,
   readStringControlledZagUpdate
-} from "./chunks/chunk-I5HWU3ET.mjs";
+} from "./chunks/chunk-ZGXHBDA3.mjs";
 import {
   idMatches,
   notifyChange,
   readPayloadId
 } from "./chunks/chunk-EAQ6WQNO.mjs";
 import {
+  AnimationFrame,
   Component,
   VanillaMachine,
+  addDomEvent,
   callAll,
   canPushEvent,
-  clickIfLink,
   contains,
   createAnatomy,
   createZagLiveHook,
   dataAttr,
   first,
-  getByOwnerId,
   getDir,
   getEventKey,
   getEventTarget,
   getFocusables,
+  getRelativeDirection,
   getString,
   isAnchorElement,
   isComposingEvent,
+  isDownloadingEvent,
   isEqual,
+  isModifierKey,
   isOpeningInNewTab,
   isSafari,
-  itemById,
   last,
   nextById,
+  observeChildren,
   prevById,
-  queryAll,
-  raf,
   resizeObserverBorderBox,
-  setup
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+  setup,
+  toPx
+} from "./chunks/chunk-ZEER4TUN.mjs";
 
-// ../node_modules/.pnpm/@zag-js+tabs@1.43.3/node_modules/@zag-js/tabs/dist/tabs.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+tabs@2.0.0-next.4/node_modules/@zag-js/tabs/dist/tabs.anatomy.mjs
 var anatomy = createAnatomy("tabs").parts("root", "list", "trigger", "content", "indicator");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+tabs@1.43.3/node_modules/@zag-js/tabs/dist/tabs.dom.mjs
-var getRootId = (ctx) => ctx.ids?.root ?? `tabs:${ctx.id}`;
-var getListId = (ctx) => ctx.ids?.list ?? `tabs:${ctx.id}:list`;
-var getContentId = (ctx, value) => ctx.ids?.content?.(value) ?? `tabs:${ctx.id}:content-${value}`;
-var getTriggerId = (ctx, value) => ctx.ids?.trigger?.(value) ?? `tabs:${ctx.id}:trigger-${value}`;
-var getIndicatorId = (ctx) => ctx.ids?.indicator ?? `tabs:${ctx.id}:indicator`;
-var getListEl = (ctx) => ctx.getById(getListId(ctx));
+// ../node_modules/.pnpm/@zag-js+tabs@2.0.0-next.4/node_modules/@zag-js/tabs/dist/tabs.dom.mjs
+var getContentId = (ctx, value) => ctx.ids?.content?.(value) ?? `${ctx.id}:content:${value}`;
+var getTriggerId = (ctx, value) => ctx.ids?.trigger?.(value) ?? `${ctx.id}:trigger:${value}`;
+var getListEl = (ctx) => ctx.query(ctx.selector(parts.list));
 var getContentEl = (ctx, value) => ctx.getById(getContentId(ctx, value));
-var getTriggerEl = (ctx, value) => value != null ? ctx.getById(getTriggerId(ctx, value)) : null;
-var getIndicatorEl = (ctx) => ctx.getById(getIndicatorId(ctx));
+var getTriggerEl = (ctx, value) => value != null ? ctx.query(`${ctx.selector(parts.trigger)}[data-value="${CSS.escape(value)}"]`) : null;
+var getIndicatorEl = (ctx) => ctx.query(ctx.selector(parts.indicator));
 var getElements = (ctx) => {
-  const selector = `[role=tab]${getByOwnerId(getListId(ctx))}:not([disabled])`;
-  return queryAll(getListEl(ctx), selector);
+  return ctx.queryAll(`${ctx.selector(parts.trigger)}:not([disabled])`);
 };
 var getFirstTriggerEl = (ctx) => first(getElements(ctx));
 var getLastTriggerEl = (ctx) => last(getElements(ctx));
 var getNextTriggerEl = (ctx, opts) => nextById(getElements(ctx), getTriggerId(ctx, opts.value), opts.loopFocus);
 var getPrevTriggerEl = (ctx, opts) => prevById(getElements(ctx), getTriggerId(ctx, opts.value), opts.loopFocus);
-var getOffsetRect = (el) => ({
-  x: el?.offsetLeft ?? 0,
-  y: el?.offsetTop ?? 0,
-  width: el?.offsetWidth ?? 0,
-  height: el?.offsetHeight ?? 0
-});
-var getRectByValue = (ctx, value) => {
-  const tab = itemById(getElements(ctx), getTriggerId(ctx, value));
-  return getOffsetRect(tab);
+var getSiblingTriggerEl = (ctx, value, step, loopFocus) => {
+  if (value == null) return step > 0 ? getFirstTriggerEl(ctx) : getLastTriggerEl(ctx);
+  return step > 0 ? getNextTriggerEl(ctx, {
+    value,
+    loopFocus
+  }) : getPrevTriggerEl(ctx, {
+    value,
+    loopFocus
+  });
+};
+var getTriggerRect = (ctx, triggerEl) => {
+  const container = getIndicatorEl(ctx)?.offsetParent ?? triggerEl.offsetParent;
+  let x = 0;
+  let y = 0;
+  let node = triggerEl;
+  while (node && node !== container) {
+    x += node.offsetLeft;
+    y += node.offsetTop;
+    const parent = node.offsetParent;
+    for (let el = node.parentElement; el && el !== parent; el = el.parentElement) {
+      x -= el.scrollLeft;
+      y -= el.scrollTop;
+    }
+    if (parent && parent !== container) {
+      x += parent.clientLeft - parent.scrollLeft;
+      y += parent.clientTop - parent.scrollTop;
+    }
+    node = parent;
+  }
+  return {
+    x,
+    y,
+    width: triggerEl.offsetWidth,
+    height: triggerEl.offsetHeight
+  };
+};
+var getActivationDirection = (ctx, prevValue, value, orientation) => {
+  if (prevValue === value) return "none";
+  return getRelativeDirection(getTriggerEl(ctx, prevValue), getTriggerEl(ctx, value), { orientation });
 };
 
-// ../node_modules/.pnpm/@zag-js+tabs@1.43.3/node_modules/@zag-js/tabs/dist/tabs.connect.mjs
+// ../node_modules/.pnpm/@zag-js+tabs@2.0.0-next.4/node_modules/@zag-js/tabs/dist/tabs.connect.mjs
 function connect(service, normalize) {
-  const { state, send, context, prop, scope } = service;
+  const { state, send, context, prop, scope, computed } = service;
   const translations = prop("translations");
   const focused = state.matches("focused");
   const isVertical = prop("orientation") === "vertical";
   const isHorizontal = prop("orientation") === "horizontal";
-  const composite = prop("composite");
+  const virtualFocus = prop("virtualFocus");
+  const tabStopValue = context.get("tabStopValue") ?? context.get("value");
+  const activationDirection = computed("activationDirection");
+  const indicatorRect = context.get("indicatorRect");
+  const indicatorPending = context.get("ssr") || indicatorRect != null && isRectEmpty(indicatorRect);
+  function moveFocus(to) {
+    send({
+      type: "FOCUS.MOVE",
+      to,
+      src: "keyboard"
+    });
+  }
+  function getRootState() {
+    return {
+      focused,
+      orientation: prop("orientation"),
+      activationDirection
+    };
+  }
   function getTriggerState(props) {
     return {
       selected: context.get("value") === props.value,
@@ -90,87 +133,122 @@ function connect(service, normalize) {
       disabled: !!props.disabled
     };
   }
+  function getContentState(props) {
+    return {
+      ...getRootState(),
+      selected: context.get("value") === props.value
+    };
+  }
+  function getIndicatorState() {
+    const rect = context.get("indicatorRect");
+    return {
+      ...getRootState(),
+      visible: !isRectEmpty(rect),
+      instant: context.get("indicatorInstant")
+    };
+  }
   return {
     value: context.get("value"),
     focusedValue: context.get("focusedValue"),
-    setValue(value) {
-      send({ type: "SET_VALUE", value });
+    activationDirection,
+    setValue(value, reason = "script") {
+      send({
+        type: "VALUE.SET",
+        value,
+        src: reason
+      });
     },
     clearValue() {
-      send({ type: "CLEAR_VALUE" });
+      send({
+        type: "VALUE.SET",
+        value: null,
+        src: "script"
+      });
     },
     setIndicatorRect(value) {
-      const id = getTriggerId(scope, value);
-      send({ type: "SET_INDICATOR_RECT", id });
+      send({
+        type: "INDICATOR.SET",
+        value
+      });
     },
     syncTabIndex() {
-      send({ type: "SYNC_TAB_INDEX" });
+      send({ type: "CONTENT.SYNC" });
     },
     selectNext(fromValue) {
-      send({ type: "TAB_FOCUS", value: fromValue, src: "selectNext" });
-      send({ type: "ARROW_NEXT", src: "selectNext" });
+      send({
+        type: "VALUE.STEP",
+        step: 1,
+        from: fromValue,
+        src: "script"
+      });
     },
-    selectPrev(fromValue) {
-      send({ type: "TAB_FOCUS", value: fromValue, src: "selectPrev" });
-      send({ type: "ARROW_PREV", src: "selectPrev" });
+    selectPrevious(fromValue) {
+      send({
+        type: "VALUE.STEP",
+        step: -1,
+        from: fromValue,
+        src: "script"
+      });
     },
     focus() {
       const value = context.get("value");
       if (!value) return;
       getTriggerEl(scope, value)?.focus();
     },
+    getRootState,
     getRootProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.root.attrs,
-        id: getRootId(scope),
-        "data-orientation": prop("orientation"),
-        "data-focus": dataAttr(focused),
+        ...parts.root.attrs(scope.id),
+        "data-orientation": rootState.orientation,
+        "data-focus": dataAttr(rootState.focused),
+        "data-activation-direction": rootState.activationDirection,
         dir: prop("dir")
       });
     },
     getListProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.list.attrs,
-        id: getListId(scope),
+        ...parts.list.attrs(scope.id),
         role: "tablist",
         dir: prop("dir"),
-        "data-focus": dataAttr(focused),
-        "aria-orientation": prop("orientation"),
-        "data-orientation": prop("orientation"),
+        "data-focus": dataAttr(rootState.focused),
+        "aria-orientation": rootState.orientation,
+        "data-orientation": rootState.orientation,
+        "data-activation-direction": rootState.activationDirection,
         "aria-label": translations?.listLabel,
         onKeyDown(event) {
           if (event.defaultPrevented) return;
           if (isComposingEvent(event)) return;
+          if (isModifierKey(event) || event.shiftKey) return;
           if (!contains(event.currentTarget, getEventTarget(event))) return;
-          const keyMap = {
+          const exec = {
             ArrowDown() {
               if (isHorizontal) return;
-              send({ type: "ARROW_NEXT", key: "ArrowDown" });
+              moveFocus("next");
             },
             ArrowUp() {
               if (isHorizontal) return;
-              send({ type: "ARROW_PREV", key: "ArrowUp" });
+              moveFocus("prev");
             },
             ArrowLeft() {
               if (isVertical) return;
-              send({ type: "ARROW_PREV", key: "ArrowLeft" });
+              moveFocus("prev");
             },
             ArrowRight() {
               if (isVertical) return;
-              send({ type: "ARROW_NEXT", key: "ArrowRight" });
+              moveFocus("next");
             },
             Home() {
-              send({ type: "HOME" });
+              moveFocus("first");
             },
             End() {
-              send({ type: "END" });
+              moveFocus("last");
             }
-          };
-          let key = getEventKey(event, {
+          }[getEventKey(event, {
             dir: prop("dir"),
             orientation: prop("orientation")
-          });
-          const exec = keyMap[key];
+          })];
           if (exec) {
             event.preventDefault();
             exec(event);
@@ -184,7 +262,7 @@ function connect(service, normalize) {
       const { value, disabled } = props;
       const triggerState = getTriggerState(props);
       return normalize.button({
-        ...parts.trigger.attrs,
+        ...parts.trigger.attrs(scope.id),
         role: "tab",
         type: "button",
         disabled,
@@ -197,70 +275,71 @@ function connect(service, normalize) {
         "data-selected": dataAttr(triggerState.selected),
         "data-focus": dataAttr(triggerState.focused),
         "aria-controls": triggerState.selected ? getContentId(scope, value) : void 0,
-        "data-ownedby": getListId(scope),
-        "data-ssr": dataAttr(context.get("ssr")),
+        "data-indicator-pending": dataAttr(indicatorPending),
+        "data-activation-direction": activationDirection,
         id: getTriggerId(scope, value),
-        tabIndex: triggerState.selected && composite ? 0 : -1,
+        tabIndex: !virtualFocus && tabStopValue === value ? 0 : -1,
         onFocus() {
-          send({ type: "TAB_FOCUS", value });
+          send({
+            type: "TRIGGER.FOCUS",
+            value
+          });
         },
         onBlur(event) {
-          const target = event.relatedTarget;
-          if (target?.getAttribute("role") !== "tab") {
-            send({ type: "TAB_BLUR" });
-          }
+          if (contains(getListEl(scope), event.relatedTarget)) return;
+          send({ type: "TRIGGER.BLUR" });
         },
         onClick(event) {
           if (event.defaultPrevented) return;
+          if (isDownloadingEvent(event)) return;
           if (isOpeningInNewTab(event)) return;
+          if (event.shiftKey && isAnchorElement(event.currentTarget)) return;
           if (disabled) return;
-          if (isSafari()) {
-            event.currentTarget.focus();
-          }
-          send({ type: "TAB_CLICK", value });
+          if (isSafari()) event.currentTarget.focus();
+          const node = event.currentTarget;
+          if (prop("navigate") != null && isAnchorElement(node)) event.preventDefault();
+          send({
+            type: "TRIGGER.CLICK",
+            value,
+            src: "trigger-click"
+          });
         }
       });
     },
+    getContentState,
     getContentProps(props) {
       const { value } = props;
-      const selected = context.get("value") === value;
+      const contentState = getContentState(props);
       return normalize.element({
-        ...parts.content.attrs,
+        ...parts.content.attrs(scope.id),
         dir: prop("dir"),
         id: getContentId(scope, value),
-        tabIndex: composite ? 0 : -1,
+        tabIndex: virtualFocus ? -1 : contentState.selected && context.get("hasFocusableContent") ? void 0 : 0,
         "aria-labelledby": getTriggerId(scope, value),
         role: "tabpanel",
-        "data-ownedby": getListId(scope),
-        "data-selected": dataAttr(selected),
-        "data-orientation": prop("orientation"),
-        hidden: !selected
+        "data-selected": dataAttr(contentState.selected),
+        "data-orientation": contentState.orientation,
+        "data-activation-direction": contentState.activationDirection,
+        hidden: !contentState.selected
       });
     },
+    getIndicatorState,
     getIndicatorProps() {
+      const indicatorState = getIndicatorState();
       const rect = context.get("indicatorRect");
-      const animateIndicator = context.get("animateIndicator");
       return normalize.element({
-        id: getIndicatorId(scope),
-        ...parts.indicator.attrs,
+        ...parts.indicator.attrs(scope.id),
         dir: prop("dir"),
-        "data-orientation": prop("orientation"),
-        hidden: isRectEmpty(rect),
-        onTransitionEnd(event) {
-          if (getEventTarget(event) !== event.currentTarget) return;
-          send({ type: "INDICATOR_TRANSITION_END" });
-        },
+        "data-orientation": indicatorState.orientation,
+        "data-instant": dataAttr(indicatorState.instant),
+        "data-activation-direction": indicatorState.activationDirection,
+        hidden: !indicatorState.visible,
         style: {
-          "--transition-property": "left, right, top, bottom, width, height",
           "--left": toPx(rect?.x),
           "--top": toPx(rect?.y),
           "--width": toPx(rect?.width),
           "--height": toPx(rect?.height),
           position: "absolute",
-          willChange: animateIndicator ? "var(--transition-property)" : "auto",
-          transitionProperty: animateIndicator ? "var(--transition-property)" : "none",
-          transitionDuration: animateIndicator ? "var(--transition-duration, 150ms)" : "0ms",
-          transitionTimingFunction: "var(--transition-timing-function)",
           [isHorizontal ? "left" : "top"]: isHorizontal ? "var(--left)" : "var(--top)"
         }
       });
@@ -269,7 +348,7 @@ function connect(service, normalize) {
 }
 var isRectEmpty = (rect) => rect == null || rect.width === 0 && rect.height === 0 && rect.x === 0 && rect.y === 0;
 
-// ../node_modules/.pnpm/@zag-js+tabs@1.43.3/node_modules/@zag-js/tabs/dist/tabs.machine.mjs
+// ../node_modules/.pnpm/@zag-js+tabs@2.0.0-next.4/node_modules/@zag-js/tabs/dist/tabs.machine.mjs
 var { createMachine } = setup();
 var machine = createMachine({
   props({ props }) {
@@ -278,10 +357,6 @@ var machine = createMachine({
       orientation: "horizontal",
       activationMode: "automatic",
       loopFocus: true,
-      composite: true,
-      navigate(details) {
-        clickIfLink(details.node);
-      },
       defaultValue: null,
       ...props
     };
@@ -289,13 +364,19 @@ var machine = createMachine({
   initialState() {
     return "idle";
   },
-  context({ prop, bindable }) {
+  context({ prop, bindable, scope, getEvent }) {
     return {
       value: bindable(() => ({
         defaultValue: prop("defaultValue"),
         value: prop("value"),
-        onChange(value) {
-          prop("onValueChange")?.({ value });
+        onChange(value, prevValue) {
+          const activationDirection = getActivationDirection(scope, prevValue ?? null, value, prop("orientation"));
+          const reason = getEvent().src;
+          prop("onValueChange")?.({
+            value,
+            activationDirection,
+            reason
+          });
         }
       })),
       focusedValue: bindable(() => ({
@@ -306,105 +387,88 @@ var machine = createMachine({
         }
       })),
       ssr: bindable(() => ({ defaultValue: true })),
-      indicatorRect: bindable(() => ({
-        defaultValue: null
-      })),
-      animateIndicator: bindable(() => ({
-        defaultValue: false
-      }))
+      indicatorRect: bindable(() => ({ defaultValue: null })),
+      indicatorInstant: bindable(() => ({ defaultValue: false })),
+      tabStopValue: bindable(() => ({ defaultValue: null })),
+      hasFocusableContent: bindable(() => ({ defaultValue: false })),
+      activationDirection: bindable(() => ({ defaultValue: "none" }))
     };
   },
-  refs() {
+  refs({ prop }) {
     return {
+      previousValue: prop("value") ?? prop("defaultValue") ?? null,
       indicatorCleanup: null,
-      prevValue: null
+      indicatorFrame: AnimationFrame.create(),
+      focusFrame: AnimationFrame.create(),
+      selectFrame: AnimationFrame.create(),
+      tabIndexFrame: AnimationFrame.create(),
+      directionFrame: AnimationFrame.create()
     };
   },
+  computed: { activationDirection({ context, refs, scope, prop }) {
+    const value = context.get("value");
+    const previousValue = refs.get("previousValue");
+    if (value === previousValue) return context.get("activationDirection");
+    return getActivationDirection(scope, previousValue, value, prop("orientation"));
+  } },
   watch({ context, prop, track, action }) {
     track([() => context.get("value")], () => {
-      action(["syncIndicatorAnimation", "syncIndicatorRect", "syncTabIndex", "navigateIfNeeded"]);
+      action([
+        "setActivationDirection",
+        "syncIndicatorRect",
+        "syncTabIndex",
+        "syncTabStopValue"
+      ]);
     });
     track([() => prop("dir"), () => prop("orientation")], () => {
-      action(["syncIndicatorRect"]);
+      action(["snapIndicator", "syncIndicatorRect"]);
     });
   },
   on: {
-    SET_VALUE: {
-      actions: ["setValue"]
+    "TRIGGER.FOCUS": {
+      target: "focused",
+      actions: ["setFocusedValue"]
     },
-    CLEAR_VALUE: {
-      actions: ["clearValue"]
+    "TRIGGER.CLICK": {
+      target: "focused",
+      actions: [
+        "setFocusedValue",
+        "toggleValue",
+        "requestNavigation"
+      ]
     },
-    SET_INDICATOR_RECT: {
-      actions: ["setIndicatorRect"]
-    },
-    SYNC_TAB_INDEX: {
-      actions: ["syncTabIndex"]
-    },
-    INDICATOR_TRANSITION_END: {
-      actions: ["clearIndicatorAnimation"]
-    }
+    "TRIGGERS.CHANGE": { actions: ["syncTabStopValue", "syncIndicatorRect"] },
+    "VALUE.SET": { actions: ["setValue"] },
+    "VALUE.STEP": [{
+      guard: "isVirtualFocus",
+      target: "focused",
+      actions: ["stepValue"]
+    }, { actions: ["stepValue"] }],
+    "INDICATOR.SET": { actions: ["setIndicatorRect"] },
+    "INDICATOR.RESIZE": [{
+      guard: "isIndicatorTransitioning",
+      actions: ["setResizedIndicatorRect"]
+    }, { actions: ["snapIndicator", "setResizedIndicatorRect"] }],
+    "CONTENT.SYNC": { actions: ["syncTabIndex"] }
   },
-  entry: ["syncPrevValue", "syncIndicatorRect", "syncTabIndex", "syncSsr"],
-  exit: ["cleanupObserver"],
+  effects: ["trackTriggers"],
+  entry: [
+    "syncIndicatorRect",
+    "syncTabIndex",
+    "syncTabStopValue",
+    "syncSsr"
+  ],
+  exit: ["cleanupObserver", "cancelFrames"],
   states: {
-    idle: {
-      on: {
-        TAB_FOCUS: {
-          target: "focused",
-          actions: ["setFocusedValue"]
-        },
-        TAB_CLICK: {
-          target: "focused",
-          actions: ["setFocusedValue", "setValue"]
-        }
-      }
-    },
+    idle: {},
     focused: {
+      exit: ["cancelFocusFrame"],
       on: {
-        TAB_CLICK: {
-          actions: ["setFocusedValue", "setValue"]
-        },
-        ARROW_PREV: [
-          {
-            guard: "selectOnFocus",
-            actions: ["focusPrevTab", "selectFocusedTab"]
-          },
-          {
-            actions: ["focusPrevTab"]
-          }
-        ],
-        ARROW_NEXT: [
-          {
-            guard: "selectOnFocus",
-            actions: ["focusNextTab", "selectFocusedTab"]
-          },
-          {
-            actions: ["focusNextTab"]
-          }
-        ],
-        HOME: [
-          {
-            guard: "selectOnFocus",
-            actions: ["focusFirstTab", "selectFocusedTab"]
-          },
-          {
-            actions: ["focusFirstTab"]
-          }
-        ],
-        END: [
-          {
-            guard: "selectOnFocus",
-            actions: ["focusLastTab", "selectFocusedTab"]
-          },
-          {
-            actions: ["focusLastTab"]
-          }
-        ],
-        TAB_FOCUS: {
-          actions: ["setFocusedValue"]
-        },
-        TAB_BLUR: {
+        "FOCUS.MOVE": [{
+          guard: "selectOnFocus",
+          actions: ["moveFocus", "selectFocusedTab"]
+        }, { actions: ["moveFocus"] }],
+        "TRIGGER.BLUR": {
           target: "idle",
           actions: ["clearFocusedValue"]
         }
@@ -413,16 +477,27 @@ var machine = createMachine({
   },
   implementations: {
     guards: {
-      selectOnFocus: ({ prop }) => prop("activationMode") === "automatic"
+      selectOnFocus: ({ prop }) => prop("activationMode") === "automatic",
+      isIndicatorTransitioning: ({ event }) => !!event.transitioning,
+      isVirtualFocus: ({ prop }) => !!prop("virtualFocus")
     },
     actions: {
-      selectFocusedTab({ context, prop }) {
-        raf(() => {
-          const focusedValue = context.get("focusedValue");
-          if (!focusedValue) return;
-          const nullable = prop("deselectable") && context.get("value") === focusedValue;
-          const value = nullable ? null : focusedValue;
-          context.set("value", value);
+      selectFocusedTab({ context, prop, event, scope, refs, send }) {
+        refs.get("selectFrame").request(() => {
+          const value = context.get("focusedValue");
+          if (!value || context.get("value") === value) return;
+          if (event.src === "keyboard") {
+            const triggerEl = getTriggerEl(scope, value);
+            if (isAnchorElement(triggerEl) && prop("navigate") !== null) {
+              triggerEl.click();
+              return;
+            }
+          }
+          send({
+            type: "VALUE.SET",
+            value,
+            src: "keyboard"
+          });
         });
       },
       setFocusedValue({ context, event, flush }) {
@@ -434,127 +509,140 @@ var machine = createMachine({
       clearFocusedValue({ context }) {
         context.set("focusedValue", null);
       },
-      setValue({ context, event, prop }) {
-        const nullable = prop("deselectable") && context.get("value") === context.get("focusedValue");
-        context.set("value", nullable ? null : event.value);
+      setValue({ context, event }) {
+        context.set("value", event.value);
       },
-      clearValue({ context }) {
-        context.set("value", null);
+      toggleValue({ context, event, prop }) {
+        const deselect = prop("deselectable") && context.get("value") === event.value;
+        context.set("value", deselect ? null : event.value);
       },
-      focusFirstTab({ scope }) {
-        raf(() => {
-          getFirstTriggerEl(scope)?.focus();
-        });
+      syncTabStopValue({ context, scope }) {
+        const selectedEl = getTriggerEl(scope, context.get("value"));
+        const reachable = selectedEl != null && !selectedEl.hasAttribute("disabled");
+        context.set("tabStopValue", reachable ? null : getFirstTriggerEl(scope)?.dataset.value ?? null);
       },
-      focusLastTab({ scope }) {
-        raf(() => {
-          getLastTriggerEl(scope)?.focus();
-        });
-      },
-      focusNextTab({ context, prop, scope, event }) {
-        const focusedValue = event.value ?? context.get("focusedValue");
-        if (!focusedValue) return;
-        const triggerEl = getNextTriggerEl(scope, {
-          value: focusedValue,
-          loopFocus: prop("loopFocus")
-        });
-        raf(() => {
-          if (prop("composite")) {
-            triggerEl?.focus();
-          } else if (triggerEl?.dataset.value != null) {
-            context.set("focusedValue", triggerEl.dataset.value);
-          }
+      moveFocus(params) {
+        const { context, prop, scope, event } = params;
+        const focusedValue = context.get("focusedValue");
+        focusTrigger(params, () => {
+          if (event.to === "first") return getFirstTriggerEl(scope);
+          if (event.to === "last") return getLastTriggerEl(scope);
+          if (!focusedValue) return null;
+          return getSiblingTriggerEl(scope, focusedValue, event.to === "next" ? 1 : -1, prop("loopFocus"));
         });
       },
-      focusPrevTab({ context, prop, scope, event }) {
-        const focusedValue = event.value ?? context.get("focusedValue");
-        if (!focusedValue) return;
-        const triggerEl = getPrevTriggerEl(scope, {
-          value: focusedValue,
-          loopFocus: prop("loopFocus")
-        });
-        raf(() => {
-          if (prop("composite")) {
-            triggerEl?.focus();
-          } else if (triggerEl?.dataset.value != null) {
-            context.set("focusedValue", triggerEl.dataset.value);
-          }
+      stepValue({ context, prop, scope, event }) {
+        const value = getSiblingTriggerEl(scope, event.from ?? context.get("value"), event.step, prop("loopFocus"))?.dataset.value;
+        if (value == null) return;
+        context.set("value", value);
+        if (prop("virtualFocus")) context.set("focusedValue", value);
+      },
+      setActivationDirection({ refs, computed, context, scope, prop }) {
+        const previousValue = refs.get("previousValue");
+        const value = context.get("value");
+        context.set("activationDirection", computed("activationDirection"));
+        refs.set("previousValue", value);
+        if (value == null || getTriggerEl(scope, value)) return;
+        refs.get("directionFrame").request(() => {
+          context.set("activationDirection", getActivationDirection(scope, previousValue, value, prop("orientation")));
         });
       },
-      syncTabIndex({ context, scope }) {
-        raf(() => {
-          const value = context.get("value");
-          if (!value) return;
-          const contentEl = getContentEl(scope, value);
-          if (!contentEl) return;
-          const focusables = getFocusables(contentEl);
-          if (focusables.length > 0) {
-            contentEl.removeAttribute("tabindex");
-          } else {
-            contentEl.setAttribute("tabindex", "0");
-          }
+      syncTabIndex({ context, scope, refs }) {
+        refs.get("tabIndexFrame").request(() => {
+          const contentEl = getContentEl(scope, context.get("value") ?? "");
+          context.set("hasFocusableContent", contentEl != null && getFocusables(contentEl).length > 0);
         });
+      },
+      cancelFocusFrame({ refs }) {
+        refs.get("focusFrame").cancel();
+      },
+      cancelFrames({ refs }) {
+        refs.get("focusFrame").cancel();
+        refs.get("indicatorFrame").cancel();
+        refs.get("selectFrame").cancel();
+        refs.get("tabIndexFrame").cancel();
+        refs.get("directionFrame").cancel();
       },
       cleanupObserver({ refs }) {
         const cleanup = refs.get("indicatorCleanup");
         if (cleanup) cleanup();
       },
       setIndicatorRect({ context, event, scope }) {
-        const value = event.id ?? context.get("value");
-        const indicatorEl = getIndicatorEl(scope);
-        if (!indicatorEl) return;
-        if (!value) return;
-        const triggerEl = getTriggerEl(scope, value);
+        if (!getIndicatorEl(scope)) return;
+        const triggerEl = getTriggerEl(scope, event.value ?? context.get("value"));
         if (!triggerEl) return;
-        context.set("indicatorRect", getRectByValue(scope, value));
+        context.set("indicatorRect", getTriggerRect(scope, triggerEl));
       },
       syncSsr({ context }) {
         context.set("ssr", false);
       },
-      syncPrevValue({ context, refs }) {
-        refs.set("prevValue", context.get("value"));
+      snapIndicator({ context, refs }) {
+        const frame = refs.get("indicatorFrame");
+        context.set("indicatorInstant", true);
+        frame.request(() => frame.request(() => context.set("indicatorInstant", false)));
       },
-      syncIndicatorAnimation({ context, refs }) {
-        const prevValue = refs.get("prevValue");
-        const nextValue = context.get("value");
-        const animate = prevValue != null && nextValue != null && prevValue !== nextValue;
-        context.set("animateIndicator", animate);
-        refs.set("prevValue", nextValue);
+      setResizedIndicatorRect({ context, event }) {
+        context.set("indicatorRect", event.rect);
       },
-      clearIndicatorAnimation({ context }) {
-        context.set("animateIndicator", false);
-      },
-      syncIndicatorRect({ context, refs, scope }) {
+      syncIndicatorRect({ context, refs, scope, send }) {
         const cleanup = refs.get("indicatorCleanup");
         if (cleanup) cleanup();
         const indicatorEl = getIndicatorEl(scope);
         if (!indicatorEl) return;
-        const exec = () => {
+        const getRect = () => {
           const triggerEl = getTriggerEl(scope, context.get("value"));
-          if (!triggerEl) return;
-          const rect = getOffsetRect(triggerEl);
-          context.set("indicatorRect", (prev) => isEqual(prev, rect) ? prev : rect);
+          return triggerEl ? getTriggerRect(scope, triggerEl) : null;
         };
-        exec();
+        const rect = getRect();
+        if (rect) context.set("indicatorRect", (prev) => isEqual(prev, rect) ? prev : rect);
+        const onResize = () => {
+          const rect2 = getRect();
+          if (!rect2 || isEqual(context.get("indicatorRect"), rect2)) return;
+          send({
+            type: "INDICATOR.RESIZE",
+            rect: rect2,
+            transitioning: indicatorEl.getAnimations?.().length > 0
+          });
+        };
         const triggerEls = getElements(scope);
         const listEl = getListEl(scope);
-        const indicatorCleanup = callAll(
-          ...triggerEls.map((el) => resizeObserverBorderBox.observe(el, exec)),
-          ...listEl ? [resizeObserverBorderBox.observe(listEl, exec)] : []
-        );
+        const indicatorCleanup = callAll(...triggerEls.map((el) => resizeObserverBorderBox.observe(el, onResize)), ...listEl ? [resizeObserverBorderBox.observe(listEl, onResize), addDomEvent(listEl, "scroll", onResize, { passive: true })] : []);
         refs.set("indicatorCleanup", indicatorCleanup);
       },
-      navigateIfNeeded({ context, prop, scope }) {
-        const value = context.get("value");
-        if (!value) return;
-        const triggerEl = getTriggerEl(scope, value);
-        if (isAnchorElement(triggerEl)) {
-          prop("navigate")?.({ value, node: triggerEl, href: triggerEl.href });
-        }
+      requestNavigation({ event, prop, scope }) {
+        const navigate = prop("navigate");
+        if (!navigate || event.value == null) return;
+        const node = getTriggerEl(scope, event.value);
+        if (!isAnchorElement(node)) return;
+        navigate({
+          value: event.value,
+          node,
+          href: node.href
+        });
       }
-    }
+    },
+    effects: { trackTriggers({ scope, send }) {
+      return observeChildren(() => getListEl(scope), {
+        attributes: true,
+        attributeFilter: ["disabled"],
+        callback() {
+          send({ type: "TRIGGERS.CHANGE" });
+        }
+      });
+    } }
   }
 });
+function focusTrigger(params, getTriggerEl2) {
+  const { context, prop, refs } = params;
+  refs.get("focusFrame").request(() => {
+    const triggerEl = getTriggerEl2();
+    if (!prop("virtualFocus")) {
+      triggerEl?.focus();
+      return;
+    }
+    if (triggerEl?.dataset.value != null) context.set("focusedValue", triggerEl.dataset.value);
+  });
+}
 
 // components/tabs.ts
 function tabsDomIds(rootId) {
@@ -566,6 +654,7 @@ function tabsDomIds(rootId) {
     trigger: (value) => `tabs-${rootId}-trigger-${value}`
   };
 }
+var parts2 = anatomy.build();
 var Tabs = class extends Component {
   withDomIds(props) {
     const id = props.id ?? this.el.id;
@@ -581,26 +670,20 @@ var Tabs = class extends Component {
     return this.zagConnect(connect);
   }
   render() {
-    const rootEl = this.el.querySelector('[data-scope="tabs"][data-part="root"]');
+    const rootEl = this.queryPart(parts2.root);
     if (!rootEl) return;
     this.spreadProps(rootEl, this.api.getRootProps());
-    const listEl = rootEl.querySelector(
-      ':scope > [data-scope="tabs"][data-part="list"]'
-    );
+    const listEl = this.queryPart(parts2.list, { root: rootEl, direct: true });
     if (!listEl) return;
     this.spreadProps(listEl, this.api.getListProps());
-    const triggers = listEl.querySelectorAll(
-      ':scope > [data-scope="tabs"][data-part="trigger"]'
-    );
+    const triggers = listEl.querySelectorAll(":scope > [data-tabs-trigger]");
     triggers.forEach((triggerEl) => {
       const value = triggerEl.dataset.value;
       const disabled = triggerEl.dataset.disabled === "";
       if (!value) return;
       this.spreadProps(triggerEl, this.api.getTriggerProps({ value, disabled }));
     });
-    const contents = rootEl.querySelectorAll(
-      ':scope > [data-scope="tabs"][data-part="content"]'
-    );
+    const contents = rootEl.querySelectorAll(":scope > [data-tabs-content]");
     contents.forEach((contentEl) => {
       const value = contentEl.dataset.value;
       if (!value) return;

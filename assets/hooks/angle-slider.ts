@@ -1,3 +1,4 @@
+import { corexPart, partSelector } from "../lib/core";
 import { AngleSlider } from "../components/angle-slider";
 import type { Props, ValueChangeDetails } from "@zag-js/angle-slider";
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
@@ -35,7 +36,7 @@ function formSubmitName(el: HTMLElement): string | undefined {
 
 function hiddenInput(el: HTMLElement): HTMLInputElement | null {
   return el.querySelector<HTMLInputElement>(
-    '[data-scope="angle-slider"][data-part="hidden-input"]'
+    partSelector(corexPart("angle-slider", "hidden-input"))
   );
 }
 

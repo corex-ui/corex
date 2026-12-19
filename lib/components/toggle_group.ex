@@ -160,11 +160,11 @@ defmodule Corex.ToggleGroup do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `toggle-group.css`, then set `class="toggle-group"` on `<.toggle_group>`.
+  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `toggle-group.css`, then set `class="toggle-group"` on `<.toggle_group>`.
 
   ```css
-  [data-scope="toggle-group"][data-part="root"] {}
-  [data-scope="toggle-group"][data-part="item"] {}
+  [data-toggle-group-root] {}
+  [data-toggle-group-item] {}
   ```
 
   ```css

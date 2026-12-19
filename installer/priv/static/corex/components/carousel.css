@@ -1,7 +1,7 @@
 @import "../main.css";
 
 @layer components {
- .carousel[data-loading] [data-scope="carousel"][data-part="root"] {
+ .carousel[data-loading] [data-carousel-root] {
  @apply ui-loading;
  }
 
@@ -11,7 +11,7 @@
  max-height: var(--container-md);
  }
 
- .carousel [data-scope="carousel"][data-part="root"] {
+ .carousel [data-carousel-root] {
  width: 100%;
  aspect-ratio: 4/3;
  overflow: hidden;
@@ -22,7 +22,7 @@
  border-radius: var(--radius-md);
  }
 
- .carousel [data-scope="carousel"][data-part="control"] {
+ .carousel [data-carousel-control] {
  display: flex;
  position: absolute;
  flex-direction: column;
@@ -44,7 +44,7 @@
  }
  }
 
- .carousel [data-scope="carousel"][data-part="prev-trigger"] {
+ .carousel [data-carousel-previous-trigger] {
  aspect-ratio: 1 / 1;
  padding: 0;
  justify-content: center;
@@ -61,7 +61,7 @@
  visibility: hidden;
  }
  }
- .carousel [data-scope="carousel"][data-part="next-trigger"] {
+ .carousel [data-carousel-next-trigger] {
  aspect-ratio: 1 / 1;
  padding: 0;
  justify-content: center;
@@ -79,7 +79,7 @@
  }
  }
 
- .carousel [data-scope="carousel"][data-part="autoplay-trigger"] {
+ .carousel [data-carousel-autoplay-trigger] {
  aspect-ratio: 1 / 1;
  padding: 0;
  justify-content: center;
@@ -97,7 +97,7 @@
  }
  }
 
- .carousel [data-scope="carousel"][data-part="item-group"] {
+ .carousel [data-carousel-item-group] {
  overflow: hidden;
  align-self: stretch;
  min-width: 0;
@@ -112,7 +112,7 @@
  }
  }
 
- .carousel [data-scope="carousel"][data-part="item"] {
+ .carousel [data-carousel-item] {
  display: flex;
  justify-content: center;
  align-items: center;
@@ -121,27 +121,27 @@
  align-self: stretch;
  }
 
- .carousel [data-scope="carousel"][data-part="item"] img {
+ .carousel [data-carousel-item] img {
  margin: 0;
  object-fit: cover;
  border-radius: var(--radius-md);
  }
 
  .carousel
- [data-scope="carousel"][data-part="item"][data-orientation="horizontal"]
+ [data-carousel-item][data-orientation="horizontal"]
  img {
  height: 100%;
  width: 100%;
  }
 
  .carousel
- [data-scope="carousel"][data-part="item"][data-orientation="vertical"]
+ [data-carousel-item][data-orientation="vertical"]
  img {
  height: 100%;
  width: 100%;
  }
 
- .carousel [data-scope="carousel"][data-part="indicator-group"] {
+ .carousel [data-carousel-indicator-group] {
  display: flex;
  flex-wrap: wrap;
  justify-content: center;
@@ -159,7 +159,7 @@
  }
  }
 
- .carousel [data-scope="carousel"][data-part="indicator"] {
+ .carousel [data-carousel-indicator] {
  aspect-ratio: 1 / 1;
  padding: 0;
  justify-content: center;
@@ -171,18 +171,18 @@
  padding: 0;
  }
 
- .carousel [data-scope="carousel"][data-part="indicator"][data-current] {
+ .carousel [data-carousel-indicator][data-current] {
  background-color: var(--color-ui-active);
  }
 
  .carousel
- [data-scope="carousel"][data-part="autoplay-trigger"][data-pressed]
+ [data-carousel-autoplay-trigger][data-pressed]
  [data-play] {
  display: none;
  }
 
  .carousel
- [data-scope="carousel"][data-part="autoplay-trigger"]:not([data-pressed])
+ [data-carousel-autoplay-trigger]:not([data-pressed])
  [data-pause] {
  display: none;
  }

@@ -1,9 +1,11 @@
-import { connect, machine, type Props, type Api } from "@zag-js/checkbox";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf } from "../lib/core";
+import { connect, machine, anatomy, type Props, type Api } from "@zag-js/checkbox";
+import { Component, corexPart, type SchemaOf } from "../lib/core";
 import { syncCheckableHiddenInput } from "../lib/checkable-form-sync";
 
 type Schema = SchemaOf<typeof machine>;
+
+const parts = anatomy.build();
 
 export class Checkbox extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
@@ -15,13 +17,14 @@ export class Checkbox extends Component<Props, Api, Schema> {
   }
 
   render(): void {
-    const rootEl = this.el.querySelector<HTMLElement>('[data-scope="checkbox"][data-part="root"]');
+    const rootEl = this.queryPart(parts.root);
     if (!rootEl) return;
     this.spreadProps(rootEl, this.api.getRootProps());
 
-    const inputEl = rootEl.querySelector<HTMLElement>(
-      ':scope > [data-scope="checkbox"][data-part="hidden-input"]'
-    );
+    const inputEl = this.queryPart<HTMLInputElement>(corexPart("checkbox", "hidden-input"), {
+      root: rootEl,
+      direct: true,
+    });
     if (inputEl instanceof HTMLInputElement) {
       syncCheckableHiddenInput(
         inputEl,
@@ -32,22 +35,16 @@ export class Checkbox extends Component<Props, Api, Schema> {
       );
     }
 
-    const labelEl = rootEl.querySelector<HTMLElement>(
-      ':scope > [data-scope="checkbox"][data-part="label"]'
-    );
+    const labelEl = this.queryPart(parts.label, { root: rootEl, direct: true });
     if (labelEl) {
       this.spreadProps(labelEl, this.api.getLabelProps());
     }
 
-    const controlEl = rootEl.querySelector<HTMLElement>(
-      ':scope > [data-scope="checkbox"][data-part="control"]'
-    );
+    const controlEl = this.queryPart(parts.control, { root: rootEl, direct: true });
     if (controlEl) {
       this.spreadProps(controlEl, this.api.getControlProps());
 
-      const indicatorEl = controlEl.querySelector<HTMLElement>(
-        ':scope > [data-scope="checkbox"][data-part="indicator"]'
-      );
+      const indicatorEl = this.queryPart(parts.indicator, { root: controlEl, direct: true });
       if (indicatorEl) {
         this.spreadProps(indicatorEl, this.api.getIndicatorProps());
       }

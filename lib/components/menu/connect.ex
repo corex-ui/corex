@@ -54,8 +54,7 @@ defmodule Corex.Menu.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "menu",
-      "data-part" => "root",
+      "data-menu-root" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "menu:#{assigns.id}:root"
@@ -71,8 +70,7 @@ defmodule Corex.Menu.Connect do
   @spec trigger(Trigger.t()) :: map()
   def trigger(assigns) do
     %{
-      "data-scope" => "menu",
-      "data-part" => "trigger",
+      "data-menu-trigger" => assigns.id,
       "type" => "button",
       "tabindex" => if(assigns.disabled, do: -1, else: 0),
       "aria-disabled" => if(assigns.disabled, do: "true", else: "false"),
@@ -92,8 +90,7 @@ defmodule Corex.Menu.Connect do
   @spec indicator(Indicator.t()) :: map()
   def indicator(assigns) do
     %{
-      "data-scope" => "menu",
-      "data-part" => "indicator",
+      "data-menu-indicator" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "menu:#{assigns.id}:indicator"
@@ -109,8 +106,7 @@ defmodule Corex.Menu.Connect do
   @spec positioner(Positioner.t()) :: map()
   def positioner(assigns) do
     %{
-      "data-scope" => "menu",
-      "data-part" => "positioner",
+      "data-menu-positioner" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "menu:#{assigns.id}:popper",
@@ -127,8 +123,7 @@ defmodule Corex.Menu.Connect do
   @spec content(Content.t()) :: map()
   def content(assigns) do
     %{
-      "data-scope" => "menu",
-      "data-part" => "content",
+      "data-menu-content" => assigns.id,
       "role" => "menu",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
@@ -146,8 +141,7 @@ defmodule Corex.Menu.Connect do
   @spec item(Item.t()) :: map()
   def item(assigns) do
     base = %{
-      "data-scope" => "menu",
-      "data-part" => "item",
+      "data-menu-item" => assigns.id,
       "data-value" => assigns.value,
       "data-disabled" => presence_attr(assigns.disabled),
       "disabled" => assigns.disabled,
@@ -171,8 +165,7 @@ defmodule Corex.Menu.Connect do
   @spec separator(Root.t()) :: map()
   def separator(assigns) do
     %{
-      "data-scope" => "menu",
-      "data-part" => "separator",
+      "data-menu-separator" => Map.get(assigns, :id, ""),
       "role" => "separator",
       "aria-orientation" => "horizontal",
       "dir" => Map.get(assigns, :dir),
@@ -183,8 +176,7 @@ defmodule Corex.Menu.Connect do
   @spec item_group_label(GroupLabel.t()) :: map()
   def item_group_label(assigns) do
     %{
-      "data-scope" => "menu",
-      "data-part" => "item-group-label",
+      "data-menu-item-group-label" => assigns.id,
       "id" => "menu:#{assigns.id}:group-label:#{assigns.group_id}",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
@@ -200,8 +192,7 @@ defmodule Corex.Menu.Connect do
   @spec item_group(Group.t()) :: map()
   def item_group(assigns) do
     %{
-      "data-scope" => "menu",
-      "data-part" => "item-group",
+      "data-menu-item-group" => assigns.id,
       "data-id" => assigns.group_id,
       "id" => "menu:#{assigns.id}:group:#{assigns.group_id}",
       "role" => "group",

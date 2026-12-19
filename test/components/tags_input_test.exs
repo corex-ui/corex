@@ -11,11 +11,11 @@ defmodule Corex.TagsInputTest do
   describe "tags_input/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_tags_input/1, [])
-      assert html =~ ~r/data-scope="tags-input"/
+      assert html =~ ~r/data-tags-input-/
       assert html =~ ~r/phx-hook="TagsInput"/
       assert html =~ ~r/data-templates="tags-input"/
       refute html =~ "data-tags-items-mount"
-      assert html =~ ~r/data-part="control"[^>]*>[\s\n]*<span[^>]*data-part="item"/
+      assert html =~ ~r/data-tags-input-control[^>]*>[\s\n]*<span[^>]*data-tags-input-item/
       assert html =~ "alpha"
       assert html =~ "beta"
     end
@@ -26,7 +26,7 @@ defmodule Corex.TagsInputTest do
       assert html =~ "deleteTagTriggerLabel"
       assert html =~ "tagEdited"
       refute html =~ "data-placeholder="
-      assert html =~ ~r/data-part="input"/
+      assert html =~ ~r/data-tags-input-input/
       assert html =~ "placeholder="
       assert html =~ "Add a tag"
       assert html =~ ~S(aria-label="Delete tag alpha")
@@ -96,10 +96,10 @@ defmodule Corex.TagsInputTest do
         """)
 
       assert html =~ ~r/data-submit-name="kw\[\]"/
-      assert html =~ ~r/data-part="array-inputs"/
+      assert html =~ ~r/data-tags-input-array-inputs/
       assert html =~ ~r/name="kw\[\]"[^>]*value="a"/
-      assert html =~ ~r/data-part="hidden-input"/
-      refute html =~ ~r/data-part="value-input"/
+      assert html =~ ~r/data-tags-input-hidden-input/
+      refute html =~ ~r/data-tags-input-value-input/
     end
   end
 
@@ -126,7 +126,7 @@ defmodule Corex.TagsInputTest do
         </.tags_input>
         """)
 
-      assert html =~ ~r/data-part="error"/
+      assert html =~ ~r/data-tags-input-error/
       assert html =~ "data-test=\"err\""
     end
 
@@ -178,9 +178,9 @@ defmodule Corex.TagsInputTest do
         )
 
       assert html =~ ~r/data-submit-name="post\[tags\]\[\]"/
-      assert html =~ ~r/data-part="array-inputs"/
+      assert html =~ ~r/data-tags-input-array-inputs/
       assert html =~ ~r/name="post\[tags\]\[\]"[^>]*value="alpha"/
-      refute html =~ ~r/data-part="value-input"/
+      refute html =~ ~r/data-tags-input-value-input/
     end
 
     test "form field renders empty array placeholder input when field is used" do
@@ -206,7 +206,7 @@ defmodule Corex.TagsInputTest do
           assigns
         )
 
-      assert html =~ ~r/data-part="array-input"[^>]*data-empty/
+      assert html =~ ~r/data-tags-input-array-input[^>]*data-empty/
       assert html =~ ~r/name="post\[tags\]\[\]"[^>]*value=""/
     end
 
@@ -233,7 +233,7 @@ defmodule Corex.TagsInputTest do
           assigns
         )
 
-      assert html =~ ~r/data-part="array-input"[^>]*data-empty/
+      assert html =~ ~r/data-tags-input-array-input[^>]*data-empty/
       refute html =~ ~r/name="post\[tags\]\[\]"[^>]*data-empty/
     end
 

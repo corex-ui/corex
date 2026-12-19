@@ -24,8 +24,7 @@ defmodule Corex.Clipboard.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "clipboard",
-      "data-part" => "root",
+      "data-clipboard-root" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
       "id" => "clipboard:#{assigns.id}"
@@ -41,8 +40,7 @@ defmodule Corex.Clipboard.Connect do
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
-      "data-scope" => "clipboard",
-      "data-part" => "label",
+      "data-clipboard-label" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
       "id" => "clipboard:#{assigns.id}:label"
@@ -58,8 +56,7 @@ defmodule Corex.Clipboard.Connect do
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
-      "data-scope" => "clipboard",
-      "data-part" => "control",
+      "data-clipboard-control" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
       "id" => "clipboard:#{assigns.id}:control"
@@ -75,8 +72,7 @@ defmodule Corex.Clipboard.Connect do
   @spec input(Input.t()) :: map()
   def input(assigns) do
     %{
-      "data-scope" => "clipboard",
-      "data-part" => "input",
+      "data-clipboard-input" => assigns.id,
       "type" => "text",
       "readonly" => "",
       "dir" => assigns.dir,
@@ -95,8 +91,7 @@ defmodule Corex.Clipboard.Connect do
   @spec trigger(Trigger.t()) :: map()
   def trigger(assigns) do
     %{
-      "data-scope" => "clipboard",
-      "data-part" => "trigger",
+      "data-clipboard-trigger" => assigns.id,
       "type" => "button",
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
@@ -113,8 +108,7 @@ defmodule Corex.Clipboard.Connect do
   @spec copy_part(Copy.t()) :: map()
   def copy_part(assigns) do
     %{
-      "data-scope" => "clipboard",
-      "data-part" => "copy",
+      "data-clipboard-copy" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
       "id" => "clipboard:#{assigns.id}:copy"
@@ -130,8 +124,7 @@ defmodule Corex.Clipboard.Connect do
   @spec copied_part(Copied.t()) :: map()
   def copied_part(assigns) do
     %{
-      "data-scope" => "clipboard",
-      "data-part" => "copied",
+      "data-clipboard-copied" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
       "id" => "clipboard:#{assigns.id}:copied"

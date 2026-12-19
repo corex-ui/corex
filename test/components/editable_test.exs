@@ -7,8 +7,8 @@ defmodule Corex.EditableTest do
   describe "editable/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_editable/1, [])
-      assert html =~ ~r/data-scope="editable"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-editable-/
+      assert html =~ ~r/data-editable-root/
     end
 
     test "uses default translation when not provided" do
@@ -30,7 +30,7 @@ defmodule Corex.EditableTest do
 
     test "renders error part when errors and error slot are set" do
       html = render_component(&CorexTest.ComponentHelpers.render_editable_with_errors/1, [])
-      assert html =~ ~r/data-part="error"/
+      assert html =~ ~r/data-editable-error/
       assert html =~ "blank"
     end
 
@@ -43,8 +43,8 @@ defmodule Corex.EditableTest do
 
       assert html =~ ~r/id="test-editable-value"/
       assert html =~ ~r/name="title"/
-      assert html =~ ~r/data-part="form-value"/
-      refute html =~ ~r/data-part="input"[^>]*name=/
+      assert html =~ ~r/data-editable-form-value/
+      refute html =~ ~r/data-editable-input[^>]*name=/
     end
 
     test "renders form-value hidden input for form field" do
@@ -85,8 +85,8 @@ defmodule Corex.EditableTest do
       assigns = %{id: "test-editable", dir: "ltr"}
       result = Connect.root(assigns)
       assert result["id"] == "editable:test-editable"
-      assert result["data-scope"] == "editable"
-      assert result["data-part"] == "root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-editable-root"] != nil
     end
   end
 
@@ -121,8 +121,8 @@ defmodule Corex.EditableTest do
       }
 
       result = Connect.area(assigns)
-      assert result["data-scope"] == "editable"
-      assert result["data-part"] == "area"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-editable-area"] != nil
     end
   end
 end

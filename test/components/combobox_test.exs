@@ -8,20 +8,20 @@ defmodule Corex.ComboboxTest do
   describe "combobox/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_combobox/1, [])
-      assert html =~ ~r/data-scope="combobox"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-combobox-/
+      assert html =~ ~r/data-combobox-root/
     end
 
     test "renders with collection and empty slot" do
       html = render_component(&CorexTest.ComponentHelpers.render_combobox_with_items/1, [])
-      assert html =~ ~r/data-part="empty"/
-      assert html =~ ~r/data-part="item".*data-value="a"/
+      assert html =~ ~r/data-combobox-empty/
+      assert html =~ ~r/data-combobox-item.*data-value="a"/
       assert html =~ ~r/A/
     end
 
     test "renders with custom item slot" do
       html = render_component(&CorexTest.ComponentHelpers.render_combobox_with_item_slot/1, [])
-      assert html =~ ~r/data-part="item-text"/
+      assert html =~ ~r/data-combobox-item-text/
       assert html =~ ~r/X!/
     end
 
@@ -32,20 +32,20 @@ defmodule Corex.ComboboxTest do
           []
         )
 
-      assert html =~ ~r/data-part="clear-trigger"/
+      assert html =~ ~r/data-combobox-clear-trigger/
       assert html =~ ~r/hidden/
-      assert html =~ ~r/data-part="item-indicator"/
+      assert html =~ ~r/data-combobox-item-indicator/
     end
 
     test "renders with grouped collection" do
       html = render_component(&CorexTest.ComponentHelpers.render_combobox_grouped/1, [])
-      assert html =~ ~r/data-part="item-group"/
+      assert html =~ ~r/data-combobox-item-group/
       assert html =~ ~r/item-group-label/
     end
 
     test "renders with filter false" do
       html = render_component(&CorexTest.ComponentHelpers.render_combobox_filter_false/1, [])
-      assert html =~ ~r/data-scope="combobox"/
+      assert html =~ ~r/data-combobox-/
       assert html =~ ~r/data-value="c"/
     end
 
@@ -59,7 +59,7 @@ defmodule Corex.ComboboxTest do
 
     test "renders with errors" do
       html = render_component(&CorexTest.ComponentHelpers.render_combobox_with_errors/1, [])
-      assert html =~ ~r/data-part="error"/
+      assert html =~ ~r/data-combobox-error/
       assert html =~ ~r/Required/
     end
 
@@ -156,9 +156,9 @@ defmodule Corex.ComboboxTest do
         )
 
       refute html =~ ~r/\bdata-default-value=/
-      assert html =~ ~r/data-part="hidden-input"[^>]*value=""/
-      assert html =~ ~r/data-part="clear-trigger"/
-      assert html =~ ~r/<button hidden[^>]*data-part="clear-trigger"/
+      assert html =~ ~r/data-combobox-hidden-input[^>]*value=""/
+      assert html =~ ~r/data-combobox-clear-trigger/
+      assert html =~ ~r/<button hidden[^>]*data-combobox-clear-trigger/
     end
 
     test "visible input renders selected label as value attribute to survive morphdom patches" do
@@ -187,7 +187,7 @@ defmodule Corex.ComboboxTest do
           assigns
         )
 
-      assert html =~ ~r/<input\b[^>]*\bvalue="France"[^>]*\bdata-part="input"/
+      assert html =~ ~r/<input\b[^>]*\bvalue="France"[^>]*\bdata-combobox-input/
     end
 
     test "visible input renders empty value attribute when no selection" do
@@ -203,7 +203,7 @@ defmodule Corex.ComboboxTest do
           %{}
         )
 
-      assert html =~ ~r/<input\b[^>]*\bvalue=""[^>]*\bdata-part="input"/
+      assert html =~ ~r/<input\b[^>]*\bvalue=""[^>]*\bdata-combobox-input/
     end
 
     test "hidden form input ignores LiveView patches to value (hook owns submitted value)" do
@@ -233,10 +233,10 @@ defmodule Corex.ComboboxTest do
         )
 
       assert html =~
-               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="user\[currency\]")(?=[^>]*\bvalue="eur")[^>]*\bdata-part="hidden-input"/
+               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="user\[currency\]")(?=[^>]*\bvalue="eur")[^>]*\bdata-combobox-hidden-input/
 
       assert html =~
-               ~r/<input\b(?=[^>]*\bdata-part="hidden-input")[^>]*\bphx-mounted="[^"]*ignore_attrs[^"]*value/
+               ~r/<input\b(?=[^>]*\bdata-combobox-hidden-input)[^>]*\bphx-mounted="[^"]*ignore_attrs[^"]*value/
 
       refute html =~ "data-name=\"user[currency]\""
       refute html =~ "data-form=\"user\""
@@ -323,7 +323,7 @@ defmodule Corex.ComboboxTest do
           assigns
         )
 
-      assert html =~ ~r/data-part="array-input"[^>]*data-empty/
+      assert html =~ ~r/data-combobox-array-input[^>]*data-empty/
       refute html =~ ~r/name="user\[country\]\[\]"[^>]*data-empty/
     end
 
@@ -361,8 +361,8 @@ defmodule Corex.ComboboxTest do
       assigns = %{id: "test-combobox", invalid: false, read_only: false}
       result = Connect.root(assigns)
       assert result["id"] == "combobox:test-combobox"
-      assert result["data-scope"] == "combobox"
-      assert result["data-part"] == "root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-combobox-root"] != nil
     end
   end
 
@@ -402,7 +402,7 @@ defmodule Corex.ComboboxTest do
       }
 
       result = Connect.input(assigns)
-      assert result["data-part"] == "input"
+      assert result["data-combobox-input"] != nil
     end
   end
 
@@ -426,7 +426,7 @@ defmodule Corex.ComboboxTest do
     test "returns positioner attributes with zag-aligned id" do
       assigns = %{id: "test-combobox", dir: "ltr"}
       result = Connect.positioner(assigns)
-      assert result["data-part"] == "positioner"
+      assert result["data-combobox-positioner"] != nil
       assert result["id"] == "combobox:test-combobox:popper"
     end
   end
@@ -471,7 +471,7 @@ defmodule Corex.ComboboxTest do
     test "returns content attributes" do
       assigns = %{id: "test-combobox", dir: "ltr"}
       result = Connect.content(assigns)
-      assert result["data-part"] == "content"
+      assert result["data-combobox-content"] != nil
     end
   end
 

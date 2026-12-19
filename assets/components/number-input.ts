@@ -1,11 +1,13 @@
-import { connect, machine, type Props, type Api } from "@zag-js/number-input";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf } from "../lib/core";
+import { connect, machine, anatomy, type Props, type Api } from "@zag-js/number-input";
+import { Component, corexPart, type SchemaOf } from "../lib/core";
 import { getNumber } from "../lib/util";
 import { resolveNumberInputSubmitValue } from "../lib/number-input-format";
 import { syncHiddenInputValue } from "../lib/value-form-sync";
 
 type Schema = SchemaOf<typeof machine>;
+
+const parts = anatomy.build();
 
 export class NumberInput extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
@@ -17,29 +19,19 @@ export class NumberInput extends Component<Props, Api, Schema> {
   }
 
   render(): void {
-    const rootEl =
-      this.el.querySelector<HTMLElement>('[data-scope="number-input"][data-part="root"]') ??
-      this.el;
+    const rootEl = this.queryPart(parts.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
 
-    const labelEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="number-input"][data-part="label"]'
-    );
+    const labelEl = this.queryPart(parts.label);
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
 
-    const controlEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="number-input"][data-part="control"]'
-    );
+    const controlEl = this.queryPart(parts.control);
     if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
 
-    const valueTextEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="number-input"][data-part="value-text"]'
-    );
+    const valueTextEl = this.queryPart(parts.valueText);
     if (valueTextEl) this.spreadProps(valueTextEl, this.api.getValueTextProps());
 
-    const inputEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="number-input"][data-part="input"]'
-    );
+    const inputEl = this.queryPart(parts.input);
     if (inputEl instanceof HTMLInputElement) {
       const visibleProps = { ...(this.api.getInputProps() as Record<string, unknown>) };
       delete visibleProps.name;
@@ -50,30 +42,24 @@ export class NumberInput extends Component<Props, Api, Schema> {
       if (ssrAriaLabel && !inputEl.getAttribute("aria-label")) {
         inputEl.setAttribute("aria-label", ssrAriaLabel);
       }
-      const formatted = this.api.value ?? "";
+      const formatted = this.api.formattedValue;
       if (inputEl.value !== formatted) {
         inputEl.value = formatted;
       }
     }
 
-    const decrementEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="number-input"][data-part="decrement-trigger"]'
-    );
+    const decrementEl = this.queryPart(parts.decrementTrigger);
     if (decrementEl) this.spreadProps(decrementEl, this.api.getDecrementTriggerProps());
 
-    const incrementEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="number-input"][data-part="increment-trigger"]'
-    );
+    const incrementEl = this.queryPart(parts.incrementTrigger);
     if (incrementEl) this.spreadProps(incrementEl, this.api.getIncrementTriggerProps());
 
-    const valueInputEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="number-input"][data-part="value-input"]'
-    );
+    const valueInputEl = this.queryPart<HTMLInputElement>(corexPart("number-input", "value-input"));
     if (valueInputEl instanceof HTMLInputElement) {
       const step = getNumber(this.el, "step") ?? 1;
       const submit = resolveNumberInputSubmitValue(
-        this.api.valueAsNumber,
-        this.api.value ?? "",
+        this.api.value ?? undefined,
+        this.api.formattedValue,
         step
       );
       syncHiddenInputValue(

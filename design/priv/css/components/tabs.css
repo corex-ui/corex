@@ -1,7 +1,7 @@
 @import "../main.css";
 
 @layer components {
- .tabs[data-loading] [data-scope="tabs"][data-part="root"] {
+ .tabs[data-loading] [data-tabs-root] {
  @apply ui-loading;
  }
 
@@ -10,21 +10,21 @@
  max-width: var(--container-md);
  }
 
- .tabs [data-scope="tabs"][data-part="root"] {
+ .tabs [data-tabs-root] {
  gap: 0;
  }
 
- .tabs [data-scope="tabs"][data-part="root"][data-orientation="vertical"] {
+ .tabs [data-tabs-root][data-orientation="vertical"] {
  flex-direction: row;
  align-items: stretch;
  width: 100%;
  }
 
- .tabs [data-scope="tabs"][data-part="root"][data-orientation="horizontal"] {
+ .tabs [data-tabs-root][data-orientation="horizontal"] {
  flex-direction: column;
  }
 
- .tabs [data-scope="tabs"][data-part="list"] {
+ .tabs [data-tabs-list] {
  position: relative;
  display: flex;
  flex-wrap: wrap;
@@ -37,7 +37,7 @@
  border-radius: var(--ctl-radius, var(--radius-md));
  }
 
- .tabs [data-scope="tabs"][data-part="list"][data-orientation="horizontal"] {
+ .tabs [data-tabs-list][data-orientation="horizontal"] {
  flex-direction: row;
  border-bottom: none;
  border-start-start-radius: var(--ctl-radius, var(--radius-md));
@@ -46,7 +46,7 @@
  border-end-end-radius: 0;
  }
 
- .tabs [data-scope="tabs"][data-part="list"][data-orientation="vertical"] {
+ .tabs [data-tabs-list][data-orientation="vertical"] {
  flex-direction: column;
  height: fit-content;
  flex-shrink: 0;
@@ -61,7 +61,7 @@
  border-end-end-radius: 0;
  }
 
- .tabs [data-scope="tabs"][data-part="content"] {
+ .tabs [data-tabs-content] {
  width: 100%;
  padding: var(--ctl-space, var(--spacing-space));
  border: 1px solid var(--color-border);
@@ -70,7 +70,7 @@
  box-shadow: var(--shadow-md);
  }
 
- .tabs [data-scope="tabs"][data-part="content"][data-orientation="horizontal"] {
+ .tabs [data-tabs-content][data-orientation="horizontal"] {
  min-height: var(--spacing-size-lg);
  border-start-start-radius: 0;
  border-start-end-radius: 0;
@@ -78,7 +78,7 @@
  border-end-end-radius: var(--radius-md);
  }
 
- .tabs [data-scope="tabs"][data-part="content"][data-orientation="vertical"] {
+ .tabs [data-tabs-content][data-orientation="vertical"] {
  flex: 1 1 0%;
  min-width: 0;
  width: auto;
@@ -90,7 +90,7 @@
  border-end-end-radius: var(--radius-md);
  }
 
- .tabs [data-scope="tabs"][data-part="content"] > p {
+ .tabs [data-tabs-content] > p {
  margin: 0;
  border: none;
  border-radius: 0;
@@ -99,19 +99,19 @@
  }
 
  /* Code already frames itself; drop its chrome when tabs content is the frame. */
- .tabs [data-scope="tabs"][data-part="content"] .code,
- .tabs [data-scope="tabs"][data-part="content"] pre.code {
+ .tabs [data-tabs-content] .code,
+ .tabs [data-tabs-content] pre.code {
  border: none;
  border-radius: 0;
  box-shadow: none;
  max-width: none;
  }
 
- .tabs [data-scope="tabs"][data-part="content"][data-orientation="vertical"] > p {
+ .tabs [data-tabs-content][data-orientation="vertical"] > p {
  flex: 1 1 auto;
  }
 
- .tabs [data-scope="tabs"][data-part="trigger"] {
+ .tabs [data-tabs-trigger] {
  width: fit-content;
  max-width: none;
  border-radius: 0;
@@ -119,18 +119,18 @@
  }
 
  .tabs
- [data-scope="tabs"][data-part="trigger"][data-focus]:not(:focus-visible) {
+ [data-tabs-trigger][data-focus]:not(:focus-visible) {
  box-shadow: none;
  }
 
- .tabs [data-scope="tabs"][data-part="trigger"][data-orientation="vertical"] {
+ .tabs [data-tabs-trigger][data-orientation="vertical"] {
  box-sizing: border-box;
  width: 100%;
  max-width: none;
  justify-content: flex-start;
  }
 
- .tabs [data-scope="tabs"][data-part="indicator"] { 
+ .tabs [data-tabs-indicator] { 
  --transition-duration: 0.2s;
  --transition-timing-function: ease-in-out;
  

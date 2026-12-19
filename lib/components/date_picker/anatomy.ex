@@ -213,6 +213,7 @@ defmodule Corex.DatePicker.Anatomy do
     @moduledoc false
 
     @ignored_attrs [
+      "data-date-picker-view-nav",
       "id",
       "dir",
       "type",
@@ -222,8 +223,6 @@ defmodule Corex.DatePicker.Anatomy do
       "aria-controls",
       "data-state",
       "hidden",
-      "data-scope",
-      "data-part",
       "data-view"
     ]
     def ignored_attrs, do: @ignored_attrs

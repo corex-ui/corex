@@ -56,14 +56,14 @@ defmodule Corex.Design.Emit.RecipesTest do
     test "scopes part selectors to the host and its data-scope" do
       css = Recipes.generate(["select"])
 
-      assert css =~ ~s|.select :where([data-scope="select"][data-part="trigger"])|
+      assert css =~ ~s|.select :where([data-select-trigger])|
     end
 
     test "does not style slider track control as a checkbox" do
       css = Recipes.generate(["slider", "checkbox"])
 
-      refute css =~ ~s|.slider :where([data-scope="slider"][data-part="control"])|
-      assert css =~ ~s|.checkbox :where([data-scope="checkbox"][data-part="control"])|
+      refute css =~ ~s|.slider :where([data-slider-control])|
+      assert css =~ ~s|.checkbox :where([data-checkbox-control])|
     end
 
     test "emits open-state chrome only for hosts that have a trigger" do

@@ -145,11 +145,11 @@ defmodule Corex.Toggle do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `toggle.css`, then set `class="toggle"` on `<.toggle>`.
+  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `toggle.css`, then set `class="toggle"` on `<.toggle>`.
 
   ```css
-  [data-scope="toggle"][data-part="root"] {}
-  [data-scope="toggle"][data-part="indicator"] {}
+  [data-toggle-root] {}
+  [data-toggle-indicator] {}
   ```
 
   ```css

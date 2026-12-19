@@ -8,8 +8,8 @@ defmodule Corex.SelectTest do
   describe "select/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_select/1, [])
-      assert html =~ ~r/data-scope="select"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-select-/
+      assert html =~ ~r/data-select-root/
     end
 
     test "controlled select has data-value" do
@@ -60,8 +60,8 @@ defmodule Corex.SelectTest do
       assigns = %{id: "test-select", invalid: false, read_only: false}
       result = Connect.root(assigns)
       assert result["id"] == "select:test-select"
-      assert result["data-scope"] == "select"
-      assert result["data-part"] == "root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-select-root"] != nil
     end
   end
 
@@ -78,7 +78,7 @@ defmodule Corex.SelectTest do
 
       result = Connect.label(assigns)
       assert result["id"] == "select:test-select:label"
-      assert result["data-part"] == "label"
+      assert result["data-select-label"] != nil
     end
   end
 
@@ -87,7 +87,7 @@ defmodule Corex.SelectTest do
       assigns = %{id: "test-select", dir: "ltr", disabled: false, invalid: false}
       result = Connect.control(assigns)
       assert result["id"] == "select:test-select:control"
-      assert result["data-scope"] == "select"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
     end
   end
 
@@ -95,7 +95,7 @@ defmodule Corex.SelectTest do
     test "returns positioner attributes" do
       assigns = %{id: "test-select", dir: "ltr"}
       result = Connect.positioner(assigns)
-      assert result["data-part"] == "positioner"
+      assert result["data-select-positioner"] != nil
     end
   end
 
@@ -103,7 +103,7 @@ defmodule Corex.SelectTest do
     test "returns content attributes" do
       assigns = %{id: "test-select", dir: "ltr"}
       result = Connect.content(assigns)
-      assert result["data-part"] == "content"
+      assert result["data-select-content"] != nil
     end
   end
 
@@ -368,13 +368,13 @@ defmodule Corex.SelectTest do
   describe "select/1 with options" do
     test "renders with controlled and multiple" do
       html = render_component(&CorexTest.ComponentHelpers.render_select_controlled_multiple/1, [])
-      assert html =~ ~r/data-scope="select"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-select-/
+      assert html =~ ~r/data-select-root/
     end
 
     test "renders with grouped collection" do
       html = render_component(&CorexTest.ComponentHelpers.render_select_grouped/1, [])
-      assert html =~ ~r/data-scope="select"/
+      assert html =~ ~r/data-select-/
     end
 
     test "hidden form input ignores LiveView patches to value and uses text type for used_input tracking" do
@@ -404,10 +404,10 @@ defmodule Corex.SelectTest do
         )
 
       assert html =~
-               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="user\[country\]")(?=[^>]*\bvalue="fra")[^>]*\bdata-part="value-input"/
+               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="user\[country\]")(?=[^>]*\bvalue="fra")[^>]*\bdata-select-value-input/
 
       assert html =~
-               ~r/<input\b(?=[^>]*\bdata-part="value-input")[^>]*\bphx-mounted="[^"]*ignore_attrs[^"]*value/
+               ~r/<input\b(?=[^>]*\bdata-select-value-input)[^>]*\bphx-mounted="[^"]*ignore_attrs[^"]*value/
     end
 
     test "multiple field form uses hidden select name[] and omits value-input name" do
@@ -442,8 +442,8 @@ defmodule Corex.SelectTest do
 
       assert html =~ ~r/name="post\[tags\]\[\]"/
       assert html =~ ~r/data-hidden-select-name="post\[tags\]\[\]"/
-      assert html =~ ~r/data-part="hidden-select"/
-      refute html =~ ~r/data-part="value-input"[^>]*name="post\[tags\]"/
+      assert html =~ ~r/data-select-hidden-select/
+      refute html =~ ~r/data-select-value-input[^>]*name="post\[tags\]"/
     end
   end
 end

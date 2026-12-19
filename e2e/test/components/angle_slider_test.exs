@@ -106,7 +106,7 @@ defmodule E2eWeb.AngleSliderTest do
         33.0
       )
       |> AngleSlider.wait_for_has(
-        css("#angle-slider-events-log-client tr[data-part='row']", count: 1),
+        css("#angle-slider-events-log-client tr[data-data-table-row]", count: 1),
         timeout: 10_000
       )
 

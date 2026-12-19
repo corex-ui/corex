@@ -7,8 +7,8 @@ describe("Checkbox", () => {
     const el = toggleInputTree("checkbox");
     const c = new Checkbox(el, { id: el.id, defaultChecked: true });
     c.init();
-    expect(el.querySelector('[data-part="control"]')).toBeTruthy();
-    expect(el.querySelector('[data-part="hidden-input"]')).toBeTruthy();
+    expect(el.querySelector("[data-checkbox-control]")).toBeTruthy();
+    expect(el.querySelector("[data-checkbox-hidden-input]")).toBeTruthy();
     c.destroy();
   });
 });

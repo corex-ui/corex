@@ -101,14 +101,14 @@ defmodule Corex.Slider do
   Use data attributes to target elements:
 
   ```css
-  [data-scope="slider"][data-part="root"] {}
-  [data-scope="slider"][data-part="control"] {}
-  [data-scope="slider"][data-part="track"] {}
-  [data-scope="slider"][data-part="range"] {}
-  [data-scope="slider"][data-part="thumb"] {}
-  [data-scope="slider"][data-part="value-text"] {}
-  [data-scope="slider"][data-part="marker-group"] {}
-  [data-scope="slider"][data-part="marker"] {}
+  [data-slider-root] {}
+  [data-slider-control] {}
+  [data-slider-track] {}
+  [data-slider-range] {}
+  [data-slider-thumb] {}
+  [data-slider-value-text] {}
+  [data-slider-marker-group] {}
+  [data-slider-marker] {}
   ```
 
   If you wish to use the default Corex styling, you can use the class `slider` on the component.
@@ -853,7 +853,7 @@ defmodule Corex.Slider do
 
   @doc type: :component
   @doc """
-  Renders a loading skeleton for the slider. No hook; static `data-part` markup for styling.
+  Renders a loading skeleton for the slider. No hook; static `data-slider-*` markup for styling.
   """
 
   attr(:rest, :global)
@@ -861,21 +861,21 @@ defmodule Corex.Slider do
   def slider_skeleton(assigns) do
     ~H"""
     <div {@rest}>
-      <div data-scope="slider" data-part="root" data-loading data-orientation="horizontal">
-        <div data-scope="slider" data-part="label" aria-hidden="true"></div>
-        <div data-scope="slider" data-part="control" data-orientation="horizontal">
-          <div data-scope="slider" data-part="track">
-            <div data-scope="slider" data-part="range"></div>
+      <div data-slider-root data-loading data-orientation="horizontal">
+        <div data-slider-label aria-hidden="true"></div>
+        <div data-slider-control data-orientation="horizontal">
+          <div data-slider-track>
+            <div data-slider-range></div>
           </div>
-          <div data-scope="slider" data-part="thumb" data-index="0"></div>
+          <div data-slider-thumb data-index="0"></div>
         </div>
-        <div data-scope="slider" data-part="marker-group">
-          <span data-scope="slider" data-part="marker" data-value="0"></span>
-          <span data-scope="slider" data-part="marker" data-value="50"></span>
-          <span data-scope="slider" data-part="marker" data-value="100"></span>
+        <div data-slider-marker-group>
+          <span data-slider-marker data-value="0"></span>
+          <span data-slider-marker data-value="50"></span>
+          <span data-slider-marker data-value="100"></span>
         </div>
-        <div data-scope="slider" data-part="value-text">
-          <span data-scope="slider" data-part="value"></span>
+        <div data-slider-value-text>
+          <span data-slider-value></span>
         </div>
       </div>
     </div>

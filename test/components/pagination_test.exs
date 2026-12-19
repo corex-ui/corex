@@ -13,10 +13,10 @@ defmodule Corex.PaginationTest do
           page_size: 10
         )
 
-      assert html =~ ~r/data-scope="pagination"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-pagination-/
+      assert html =~ ~r/data-pagination-root/
       assert html =~ ~r/phx-hook="Pagination"/
-      assert html =~ ~r/data-part="item"/
+      assert html =~ ~r/data-pagination-item/
       assert html =~ ~r/data-pagination-part="page"/
       assert html =~ "pagination:pagination-test:item:1"
       assert html =~ "pagination:pagination-test:item:5"
@@ -30,7 +30,7 @@ defmodule Corex.PaginationTest do
           page: 3
         )
 
-      assert html =~ ~r/data-part="item"[^>]*data-selected/
+      assert html =~ ~r/data-pagination-item[^>]*data-selected/
       assert html =~ ~r/aria-current="page"/
     end
 
@@ -38,7 +38,7 @@ defmodule Corex.PaginationTest do
       html =
         render_component(&CorexTest.ComponentHelpers.render_pagination/1, count: 5, page_size: 10)
 
-      refute html =~ ~r/data-scope="pagination"/
+      refute html =~ ~r/data-pagination-/
     end
 
     test "link mode with patch redirect emits phx-link on navigable anchors" do
@@ -50,9 +50,9 @@ defmodule Corex.PaginationTest do
 
       assert html =~ ~S(data-phx-link="patch")
       assert html =~ ~S(data-phx-link-state="push")
-      assert html =~ ~S(data-part="prev-trigger")
-      assert html =~ ~S(data-part="next-trigger")
-      assert html =~ ~S(data-part="item")
+      assert html =~ ~S(data-pagination-previous-trigger)
+      assert html =~ ~S(data-pagination-next-trigger)
+      assert html =~ ~S(data-pagination-item)
     end
   end
 
@@ -249,7 +249,7 @@ defmodule Corex.PaginationTest do
           page: 25
         )
 
-      assert html =~ ~S(data-part="ellipsis")
+      assert html =~ ~S(data-pagination-ellipsis)
       assert html =~ ~S(<a )
       assert html =~ ~S(data-pagination-part="page")
     end
@@ -261,7 +261,7 @@ defmodule Corex.PaginationTest do
           page_size: 10
         )
 
-      refute html =~ ~S(data-scope="pagination")
+      refute html =~ ~S(data-pagination-)
     end
   end
 

@@ -9,8 +9,8 @@ defmodule Corex.DatePickerTest do
   describe "date_picker/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_date_picker/1, [])
-      assert html =~ ~r/data-scope="date-picker"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-date-picker-/
+      assert html =~ ~r/data-date-picker-root/
       assert html =~ ~r//
       assert html =~ ~r/phx-mounted=/
     end
@@ -40,7 +40,7 @@ defmodule Corex.DatePickerTest do
         )
 
       assert html =~ "Invalid date"
-      assert html =~ ~S(data-part="positioner")
+      assert html =~ ~S(data-date-picker-positioner)
       assert html =~ "Prev"
     end
   end
@@ -102,12 +102,12 @@ defmodule Corex.DatePickerTest do
           %{form: form}
         )
 
-      assert html1 =~ "data-scope=\"date-picker\""
+      assert html1 =~ "data-date-picker-"
       assert html1 =~ "name=\"user[d1]\""
       assert html1 =~ ~S(value="2025-01-01")
 
       hidden =
-        hd(find_in_html(html1, "[data-scope=\"date-picker\"][data-part=\"value-input\"]"))
+        hd(find_in_html(html1, "[data-date-picker-value-input]"))
 
       assert Floki.attribute(hidden, "value") == ["2025-01-01"]
 
@@ -121,7 +121,7 @@ defmodule Corex.DatePickerTest do
           %{form: form}
         )
 
-      assert html2 =~ "data-scope=\"date-picker\""
+      assert html2 =~ "data-date-picker-"
     end
 
     test "multiple form field omits submit name on empty sentinel when unused" do
@@ -144,7 +144,7 @@ defmodule Corex.DatePickerTest do
           %{form: form}
         )
 
-      assert html =~ ~r/data-part="array-input"[^>]*data-empty/
+      assert html =~ ~r/data-date-picker-array-input[^>]*data-empty/
       refute html =~ ~r/name="user\[dates\]\[\]"[^>]*data-empty/
     end
 
@@ -240,43 +240,43 @@ defmodule Corex.DatePickerTest do
     test "root/1 returns root attributes" do
       result = Connect.root(%{id: "test-dp", dir: "ltr"})
       assert result["id"] == "datepicker:test-dp"
-      assert result["data-part"] == "root"
+      assert result["data-date-picker-root"] != nil
       assert result["data-state"] == "closed"
     end
 
     test "label/1 returns label attributes" do
       result = Connect.label(%{id: "test-dp", dir: "ltr"})
-      assert result["data-part"] == "label"
+      assert result["data-date-picker-label"] != nil
       assert result["htmlFor"] == "datepicker:test-dp:input:0"
     end
 
     test "control/1 returns control attributes" do
       result = Connect.control(%{id: "test-dp", dir: "ltr"})
-      assert result["data-part"] == "control"
+      assert result["data-date-picker-control"] != nil
       assert result["id"] == "datepicker:test-dp:control"
     end
 
     test "input/1 returns input attributes" do
       result = Connect.input(%{id: "test-dp", dir: "ltr"})
-      assert result["data-part"] == "input"
+      assert result["data-date-picker-input"] != nil
       assert result["id"] == "datepicker:test-dp:input:0"
     end
 
     test "trigger/1 returns trigger attributes" do
       result = Connect.trigger(%{id: "test-dp", dir: "ltr"})
-      assert result["data-part"] == "trigger"
+      assert result["data-date-picker-trigger"] != nil
     end
 
     test "positioner/1 returns positioner attributes" do
       result = Connect.positioner(%{id: "test-dp", dir: "ltr"})
-      assert result["data-part"] == "positioner"
+      assert result["data-date-picker-positioner"] != nil
       assert result["style"] =~ "translate3d(0, -100vh, 0)"
       assert result["style"] =~ "position: fixed"
     end
 
     test "content/1 returns content attributes" do
       result = Connect.content(%{id: "test-dp", dir: "ltr"})
-      assert result["data-part"] == "content"
+      assert result["data-date-picker-content"] != nil
       assert result["hidden"] == true
       assert result["data-state"] == "closed"
     end

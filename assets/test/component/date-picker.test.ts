@@ -10,21 +10,21 @@ function datePickerDayViewTree(): HTMLElement {
   const host = document.createElement("div");
   host.id = "dp-perf";
   host.innerHTML = `
-    <div data-scope="date-picker" data-part="root"></div>
-    <div data-scope="date-picker" data-part="control">
-      <input data-scope="date-picker" data-part="input" />
+    <div data-date-picker-root></div>
+    <div data-date-picker-control>
+      <input data-date-picker-input />
     </div>
-    <div data-scope="date-picker" data-part="positioner">
-      <div data-scope="date-picker" data-part="content">
-        <div data-part="day-view">
-          <div data-part="view-control"></div>
-          <div data-part="prev-trigger"></div>
-          <div data-part="view-trigger"></div>
-          <div data-part="next-trigger"></div>
+    <div data-date-picker-positioner>
+      <div data-date-picker-content>
+        <div data-date-picker-day-view>
+          <div data-date-picker-view-control></div>
+          <div data-date-picker-previous-trigger></div>
+          <div data-date-picker-view-trigger></div>
+          <div data-date-picker-next-trigger></div>
           <table><thead></thead><tbody></tbody></table>
         </div>
-        <div data-part="month-view" hidden><table><tbody></tbody></table></div>
-        <div data-part="year-view" hidden><table><tbody></tbody></table></div>
+        <div data-date-picker-month-view hidden><table><tbody></tbody></table></div>
+        <div data-date-picker-year-view hidden><table><tbody></tbody></table></div>
       </div>
     </div>
   `;
@@ -52,9 +52,9 @@ describe("buildZagDatePickerTranslations", () => {
       prevTriggerMonth: "Prev month",
       prevTriggerYear: "Prev year",
     });
-    expect(t.prevTrigger?.("day")).toBe("Prev day");
-    expect(t.prevTrigger?.("month")).toBe("Prev month");
-    expect(t.prevTrigger?.("year")).toBe("Prev year");
+    expect(t.previousTrigger?.("day")).toBe("Prev day");
+    expect(t.previousTrigger?.("month")).toBe("Prev month");
+    expect(t.previousTrigger?.("year")).toBe("Prev year");
   });
 
   it("builds placeholder object", () => {
@@ -80,7 +80,7 @@ describe("applyInputAriaIfNeeded", () => {
 
   it("skips when label part exists", () => {
     const root = document.createElement("div");
-    root.innerHTML = `<span data-scope="date-picker" data-part="label">Date</span>`;
+    root.innerHTML = `<span data-date-picker-label>Date</span>`;
     root.dataset.translation = JSON.stringify({ input: "Birth date" });
     const input = document.createElement("input");
     applyInputAriaIfNeeded(root, [input], "single");

@@ -42,7 +42,7 @@ defmodule E2eWeb.PinInputModel do
     Enum.reduce(Enum.with_index(String.graphemes(pin)), session, fn {char, idx}, s ->
       q =
         css(
-          ~s|section##{section_dom_id} ##{host_id} [data-scope="pin-input"][data-part="input"]|,
+          ~s|section##{section_dom_id} ##{host_id} [data-pin-input-input]|,
           at: idx,
           visible: :any
         )
@@ -59,7 +59,7 @@ defmodule E2eWeb.PinInputModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_id} [data-scope="pin-input"][data-part="input"][value="#{first}"]|,
+        ~s|##{host_id} [data-pin-input-input][value="#{first}"]|,
         visible: :any
       ),
       opts
@@ -85,18 +85,18 @@ defmodule E2eWeb.PinInputModel do
   end
 
   def pin_input_events_server_log_has_row?(session) do
-    has?(session, css("#pin-input-events-log-server tr[data-part='row']", visible: :any))
+    has?(session, css("#pin-input-events-log-server tr[data-data-table-row]", visible: :any))
   end
 
   def pin_input_events_client_log_has_row?(session) do
-    has?(session, css("#pin-input-events-log-client tr[data-part='row']", visible: :any))
+    has?(session, css("#pin-input-events-log-client tr[data-data-table-row]", visible: :any))
   end
 
   def wait_pin_cleared(session, host_id, opts \\ []) when is_binary(host_id) do
     wait_for_has(
       session,
       css(
-        ~s|##{host_id} [data-scope="pin-input"][data-part="input"][value=""]|,
+        ~s|##{host_id} [data-pin-input-input][value=""]|,
         at: 0,
         visible: :any
       ),
@@ -120,7 +120,7 @@ defmodule E2eWeb.PinInputModel do
     Enum.reduce(Enum.with_index(String.graphemes(pin)), session, fn {char, idx}, s ->
       q =
         css(
-          ~s|##{host_id} [data-scope="pin-input"][data-part="input"]|,
+          ~s|##{host_id} [data-pin-input-input]|,
           at: idx,
           visible: :any
         )

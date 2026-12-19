@@ -51,12 +51,11 @@ defmodule Corex.ColorPicker.Anatomy.Swatch do
         }
 
   @ignored_attrs [
+    "data-color-picker-swatch",
     "id",
     "style",
     "data-value",
     "data-state",
-    "data-scope",
-    "data-part",
     "data-checked"
   ]
   def ignored_attrs, do: @ignored_attrs
@@ -74,13 +73,13 @@ defmodule Corex.ColorPicker.Anatomy.SwatchTrigger do
         }
 
   @ignored_attrs [
+    "data-color-picker-swatch-trigger",
     "id",
     "type",
     "style",
     "data-value",
     "data-state",
     "aria-label",
-    "data-scope",
     "data-part"
   ]
   def ignored_attrs, do: @ignored_attrs
@@ -99,11 +98,11 @@ defmodule Corex.ColorPicker.Anatomy.PresetSwatch do
         }
 
   @ignored_attrs [
+    "data-color-picker-preset-swatch",
     "id",
     "style",
     "data-value",
     "data-state",
-    "data-scope",
     "data-part"
   ]
   def ignored_attrs, do: @ignored_attrs
@@ -122,6 +121,7 @@ defmodule Corex.ColorPicker.Anatomy.Label do
         }
 
   @ignored_attrs [
+    "data-color-picker-label",
     "id",
     "dir",
     "for",
@@ -129,7 +129,6 @@ defmodule Corex.ColorPicker.Anatomy.Label do
     "data-readonly",
     "data-invalid",
     "data-required",
-    "data-scope",
     "data-part"
   ]
   def ignored_attrs, do: @ignored_attrs
@@ -158,12 +157,12 @@ defmodule Corex.ColorPicker.Anatomy.Control do
         }
 
   @ignored_attrs [
+    "data-color-picker-control",
     "id",
     "data-disabled",
     "data-readonly",
     "data-invalid",
     "data-state",
-    "data-scope",
     "data-part"
   ]
   def ignored_attrs, do: @ignored_attrs
@@ -196,6 +195,7 @@ defmodule Corex.ColorPicker.Anatomy.Trigger do
         }
 
   @ignored_attrs [
+    "data-color-picker-trigger",
     "id",
     "dir",
     "type",
@@ -209,7 +209,6 @@ defmodule Corex.ColorPicker.Anatomy.Trigger do
     "data-readonly",
     "data-invalid",
     "data-state",
-    "data-scope",
     "data-part"
   ]
   def ignored_attrs, do: @ignored_attrs
@@ -232,6 +231,7 @@ defmodule Corex.ColorPicker.Anatomy.Content do
   @type t :: %__MODULE__{id: String.t(), open: boolean(), dir: String.t()}
 
   @ignored_attrs [
+    "data-color-picker-content",
     "id",
     "dir",
     "hidden",
@@ -239,7 +239,6 @@ defmodule Corex.ColorPicker.Anatomy.Content do
     "tabindex",
     "data-state",
     "style",
-    "data-scope",
     "data-part"
   ]
   def ignored_attrs, do: @ignored_attrs
@@ -252,10 +251,9 @@ defmodule Corex.ColorPicker.Anatomy.Area do
   @type t :: %__MODULE__{picker_id: String.t(), dir: String.t()}
 
   @ignored_attrs [
+    "data-color-picker-area",
     "id",
     "dir",
-    "data-scope",
-    "data-part",
     "style",
     "data-state",
     "data-focus",
@@ -301,6 +299,7 @@ defmodule Corex.ColorPicker.Anatomy.ChannelInput do
   @type t :: %__MODULE__{picker_id: String.t(), qualifier: String.t(), channel: String.t()}
 
   @ignored_attrs [
+    "data-color-picker-channel-input",
     "id",
     "value",
     "name",
@@ -313,8 +312,6 @@ defmodule Corex.ColorPicker.Anatomy.ChannelInput do
     "readonly",
     "disabled",
     "placeholder",
-    "data-scope",
-    "data-part",
     "data-state",
     "data-invalid",
     "data-readonly",
@@ -330,10 +327,9 @@ defmodule Corex.ColorPicker.Anatomy.ChannelSlider do
   @type t :: %__MODULE__{picker_id: String.t(), channel: String.t()}
 
   @ignored_attrs [
+    "data-color-picker-channel-slider",
     "id",
     "data-channel",
-    "data-scope",
-    "data-part",
     "style",
     "data-state",
     "data-focus",
@@ -361,10 +357,9 @@ defmodule Corex.ColorPicker.Anatomy.ChannelSliderThumb do
   @type t :: %__MODULE__{picker_id: String.t(), channel: String.t()}
 
   @ignored_attrs [
+    "data-color-picker-channel-slider-thumb",
     "id",
     "data-channel",
-    "data-scope",
-    "data-part",
     "style",
     "data-state",
     "data-focus",

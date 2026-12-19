@@ -58,7 +58,7 @@ defmodule E2eWeb.ToggleGroupModel do
     click(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="toggle-group"][data-part="item"][data-value="#{value}"]|,
+        ~s|##{host_dom_id} [data-toggle-group-item][data-value="#{value}"]|,
         visible: :any
       )
     )
@@ -70,7 +70,7 @@ defmodule E2eWeb.ToggleGroupModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="toggle-group"][data-part="item"][data-value="#{value}"][data-state="on"]|,
+        ~s|##{host_dom_id} [data-toggle-group-item][data-value="#{value}"][data-state="on"]|,
         visible: :any
       ),
       opts
@@ -83,7 +83,7 @@ defmodule E2eWeb.ToggleGroupModel do
     has?(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="toggle-group"][data-part="item"][data-value="#{value}"][data-state="on"]|,
+        ~s|##{host_dom_id} [data-toggle-group-item][data-value="#{value}"][data-state="on"]|,
         visible: :any
       )
     )
@@ -109,10 +109,10 @@ defmodule E2eWeb.ToggleGroupModel do
   end
 
   def toggle_group_events_server_log_has_row?(session) do
-    has?(session, css("#toggle-group-events-log-server tr[data-part='row']"))
+    has?(session, css("#toggle-group-events-log-server tr[data-data-table-row]"))
   end
 
   def toggle_group_events_client_log_has_row?(session) do
-    has?(session, css("#toggle-group-events-log-client tr[data-part='row']"))
+    has?(session, css("#toggle-group-events-log-client tr[data-data-table-row]"))
   end
 end

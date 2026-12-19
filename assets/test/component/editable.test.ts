@@ -7,8 +7,8 @@ describe("Editable", () => {
     const el = editableTree();
     const c = new Editable(el, { id: el.id, defaultValue: "Edit me" });
     c.render();
-    expect(el.querySelector('[data-part="preview"]')).toBeTruthy();
-    expect(el.querySelector('[data-part="input"]')).toBeTruthy();
+    expect(el.querySelector("[data-editable-preview]")).toBeTruthy();
+    expect(el.querySelector("[data-editable-input]")).toBeTruthy();
     c.destroy();
   });
 
@@ -17,8 +17,7 @@ describe("Editable", () => {
     const hidden = document.createElement("input");
     hidden.type = "hidden";
     hidden.id = `${el.id}-value`;
-    hidden.setAttribute("data-part", "form-value");
-    hidden.setAttribute("data-scope", "editable");
+    hidden.setAttribute("data-editable-form-value", "");
     el.appendChild(hidden);
     const c = new Editable(el, { id: el.id, defaultValue: "Saved" });
     c.init();

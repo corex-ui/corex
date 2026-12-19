@@ -1,6 +1,6 @@
 import {
   canPushEvent
-} from "./chunk-JPQZXVRQ.mjs";
+} from "./chunk-ZEER4TUN.mjs";
 
 // lib/redirect.ts
 var REDIRECT_MODES = ["href", "patch", "navigate"];

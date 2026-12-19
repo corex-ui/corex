@@ -268,7 +268,7 @@ defmodule Corex.TreeView.Anatomy do
   defmodule BranchIndentGuide do
     @moduledoc false
 
-    @ignored_attrs ["dir", "id", "data-value", "data-path", "data-depth"]
+    @ignored_attrs ["dir", "id", "data-value", "data-path", "data-depth", "role"]
     def ignored_attrs, do: @ignored_attrs
   end
 end

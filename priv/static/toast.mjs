@@ -1,19 +1,18 @@
 import {
-  setRafTimeout
-} from "./chunks/chunk-4Z6E5U4O.mjs";
-import {
   trackDismissableBranch
-} from "./chunks/chunk-CKZ5NOMG.mjs";
-import "./chunks/chunk-KNSNFBRP.mjs";
+} from "./chunks/chunk-QFEVWS4I.mjs";
+import "./chunks/chunk-JUMSO4NH.mjs";
 import {
   AnimationFrame,
+  AnimationFrameTimeout,
   Component,
-  MAX_Z_INDEX,
   VanillaMachine,
   addDomEvent,
+  callAll,
   cloneTemplateChildren,
   compact,
   contains,
+  corexPart,
   createAnatomy,
   createGuards,
   createMachine,
@@ -23,37 +22,60 @@ import {
   generateId,
   getBoolean,
   getDir,
+  getEventTarget,
   getNumber,
   getString,
+  getWindow,
+  hasProp,
   mergeWithDefault,
+  partSelector,
+  queryAll,
   raf,
+  resizeObserverBorderBox,
   runIfFn,
   setup,
+  toPx,
   uuid,
   warn
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+} from "./chunks/chunk-ZEER4TUN.mjs";
 
-// ../node_modules/.pnpm/@zag-js+toast@1.43.3/node_modules/@zag-js/toast/dist/toast.anatomy.mjs
-var anatomy = createAnatomy("toast").parts(
-  "group",
-  "root",
-  "title",
-  "description",
-  "actionTrigger",
-  "closeTrigger"
-);
+// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/toast.anatomy.mjs
+var anatomy = createAnatomy("toast").parts("group", "root", "content", "title", "description", "actionTrigger", "closeTrigger");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+toast@1.43.3/node_modules/@zag-js/toast/dist/toast.dom.mjs
-var getRegionId = (placement) => `toast-group:${placement}`;
-var getRegionEl = (ctx, placement) => ctx.getById(`toast-group:${placement}`);
-var getRootId = (ctx) => `toast:${ctx.id}`;
-var getRootEl = (ctx) => ctx.getById(getRootId(ctx));
-var getTitleId = (ctx) => `toast:${ctx.id}:title`;
-var getDescriptionId = (ctx) => `toast:${ctx.id}:description`;
-var getCloseTriggerId = (ctx) => `toast${ctx.id}:close`;
+// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/toast.dom.mjs
+var getRegionId = (placement) => `toast-group-${placement}`;
+var getTitleId = (ctx) => `${ctx.id}:title`;
+var getDescriptionId = (ctx) => `${ctx.id}:description`;
+var getRegionEl = (ctx, placement) => ctx.getById(`toast-group-${placement}`);
+var getToastEls = (ctx, placement) => queryAll(getRegionEl(ctx, placement), `[${parts.root.attr}]`);
+var getRootEl = (ctx) => ctx.query(ctx.selector(parts.root));
+var getContentEl = (ctx) => ctx.query(ctx.selector(parts.content));
+var getTitleEl = (ctx) => ctx.query(ctx.selector(parts.title));
+var getDescriptionEl = (ctx) => ctx.query(ctx.selector(parts.description));
+function observeContent(contentEl, options) {
+  const { onChange, onMutate } = options;
+  const win = getWindow(contentEl);
+  const frame = AnimationFrame.create();
+  const stopResizeObserver = resizeObserverBorderBox.observe(contentEl, () => frame.request(onChange));
+  const mutationObserver = new win.MutationObserver(() => {
+    frame.cancel();
+    onChange();
+    onMutate?.();
+  });
+  mutationObserver.observe(contentEl, {
+    childList: true,
+    subtree: true,
+    characterData: true
+  });
+  return () => {
+    mutationObserver.disconnect();
+    stopResizeObserver();
+    frame.cancel();
+  };
+}
 
-// ../node_modules/.pnpm/@zag-js+toast@1.43.3/node_modules/@zag-js/toast/dist/toast.utils.mjs
+// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/toast.utils.mjs
 var defaultTimeouts = {
   info: 5e3,
   error: 5e3,
@@ -65,7 +87,12 @@ var defaultTimeouts = {
 function getToastDuration(duration, type) {
   return duration ?? defaultTimeouts[type] ?? defaultTimeouts.DEFAULT;
 }
-var getOffsets = (offsets) => typeof offsets === "string" ? { left: offsets, right: offsets, bottom: offsets, top: offsets } : offsets;
+var getOffsets = (offsets) => typeof offsets === "string" ? {
+  left: offsets,
+  right: offsets,
+  bottom: offsets,
+  top: offsets
+} : offsets;
 function getGroupPlacementStyle(service, placement) {
   const { prop, computed, context } = service;
   const { offsets, gap } = prop("store").attrs;
@@ -80,34 +107,21 @@ function getGroupPlacementStyle(service, placement) {
     pointerEvents: computed("count") > 0 ? void 0 : "none",
     display: "flex",
     flexDirection: "column",
-    "--gap": `${gap}px`,
-    "--first-height": `${heights[0]?.height || 0}px`,
+    "--gap": toPx(gap),
+    "--first-height": toPx(heights[0]?.height || 0),
     "--viewport-offset-left": computedOffset.left,
     "--viewport-offset-right": computedOffset.right,
     "--viewport-offset-top": computedOffset.top,
-    "--viewport-offset-bottom": computedOffset.bottom,
-    zIndex: MAX_Z_INDEX
+    "--viewport-offset-bottom": computedOffset.bottom
   };
   let alignItems = "center";
   if (isRighty) alignItems = "flex-end";
   if (isLefty) alignItems = "flex-start";
   styles.alignItems = alignItems;
-  if (computedPlacement.includes("top")) {
-    const offset = computedOffset.top;
-    styles.top = `max(env(safe-area-inset-top, 0px), ${offset})`;
-  }
-  if (computedPlacement.includes("bottom")) {
-    const offset = computedOffset.bottom;
-    styles.bottom = `max(env(safe-area-inset-bottom, 0px), ${offset})`;
-  }
-  if (!computedPlacement.includes("left")) {
-    const offset = computedOffset.right;
-    styles.insetInlineEnd = `calc(env(safe-area-inset-right, 0px) + ${offset})`;
-  }
-  if (!computedPlacement.includes("right")) {
-    const offset = computedOffset.left;
-    styles.insetInlineStart = `calc(env(safe-area-inset-left, 0px) + ${offset})`;
-  }
+  if (computedPlacement.includes("top")) styles.top = `max(env(safe-area-inset-top, 0px), ${computedOffset.top})`;
+  if (computedPlacement.includes("bottom")) styles.bottom = `max(env(safe-area-inset-bottom, 0px), ${computedOffset.bottom})`;
+  if (!computedPlacement.includes("left")) styles.insetInlineEnd = `calc(env(safe-area-inset-right, 0px) + ${computedOffset.right})`;
+  if (!computedPlacement.includes("right")) styles.insetInlineStart = `calc(env(safe-area-inset-left, 0px) + ${computedOffset.left})`;
   return styles;
 }
 function getPlacementStyle(service, visible) {
@@ -117,63 +131,61 @@ function getPlacementStyle(service, visible) {
   const { gap } = parent.prop("store").attrs;
   const [side] = placement.split("-");
   const mounted = context.get("mounted");
-  const remainingTime = context.get("remainingTime");
   const height = computed("height");
   const frontmost = computed("frontmost");
   const sibling = !frontmost;
-  const overlap = !prop("stacked");
-  const stacked = prop("stacked");
+  const stacked = prop("parent").state.matches("stack");
+  const overlap = !stacked;
   const type = prop("type");
-  const duration = type === "loading" ? Number.MAX_SAFE_INTEGER : remainingTime;
+  const totalDuration = getToastDuration(prop("duration"), type);
+  const duration = type === "loading" || !Number.isFinite(totalDuration) ? Number.MAX_SAFE_INTEGER : totalDuration;
   const offset = computed("heightIndex") * gap + computed("heightBefore");
+  const swipeOffset = context.get("swipeOffset");
+  const swipedOut = !visible ? context.get("swipeDirection") : null;
+  const exiting = !visible && !swipedOut;
   const styles = {
     position: "absolute",
     pointerEvents: "auto",
     "--opacity": "0",
     "--remove-delay": `${prop("removeDelay")}ms`,
     "--duration": `${duration}ms`,
-    "--initial-height": `${height}px`,
-    "--offset": `${offset}px`,
+    "--initial-height": toPx(height),
+    "--offset": toPx(offset),
     "--index": prop("index"),
     "--z-index": computed("zIndex"),
     "--lift-amount": "calc(var(--lift) * var(--gap))",
     "--y": "100%",
-    "--x": "0"
+    "--x": "0px",
+    "--swipe-x": toPx(swipeOffset.x),
+    "--swipe-y": toPx(swipeOffset.y)
   };
   const assign = (overrides) => Object.assign(styles, overrides);
-  if (side === "top") {
-    assign({
-      top: "0",
-      "--sign": "-1",
-      "--y": "-100%",
-      "--lift": "1"
-    });
-  } else if (side === "bottom") {
-    assign({
-      bottom: "0",
-      "--sign": "1",
-      "--y": "100%",
-      "--lift": "-1"
-    });
-  }
+  if (side === "top") assign({
+    top: "0",
+    "--sign": "-1",
+    "--y": "-100%",
+    "--lift": "1"
+  });
+  else if (side === "bottom") assign({
+    bottom: "0",
+    "--sign": "1",
+    "--y": "100%",
+    "--lift": "-1"
+  });
   if (mounted) {
     assign({
       "--y": "0",
       "--opacity": "1"
     });
-    if (stacked) {
-      assign({
-        "--y": "calc(var(--lift) * var(--offset))",
-        "--height": "var(--initial-height)"
-      });
-    }
-  }
-  if (!visible) {
-    assign({
-      "--opacity": "0",
-      pointerEvents: "none"
+    if (stacked) assign({
+      "--y": "calc(var(--lift) * var(--offset))",
+      "--height": "var(--initial-height)"
     });
   }
+  if (!visible) assign({
+    "--opacity": "0",
+    pointerEvents: "none"
+  });
   if (sibling && overlap) {
     assign({
       "--base-scale": "var(--index) * 0.05 + 1",
@@ -181,24 +193,23 @@ function getPlacementStyle(service, visible) {
       "--scale": "calc(-1 * var(--base-scale))",
       "--height": "var(--first-height)"
     });
-    if (!visible) {
-      assign({
-        "--y": "calc(var(--sign) * 40%)"
-      });
-    }
+    if (exiting) assign({ "--y": "calc(var(--sign) * 40%)" });
   }
-  if (sibling && stacked && !visible) {
-    assign({
-      "--y": "calc(var(--lift) * var(--offset) + var(--lift) * -100%)"
-    });
-  }
-  if (frontmost && !visible) {
-    assign({
-      "--y": "calc(var(--lift) * -100%)"
-    });
-  }
+  if (sibling && stacked && exiting) assign({ "--y": "calc(var(--lift) * var(--offset) + var(--lift) * -100%)" });
+  if (frontmost && exiting) assign({ "--y": "calc(var(--lift) * -100%)" });
+  const [throwX, throwY] = swipedOut ? swipeThrow[swipedOut] : ["0px", "0px"];
+  assign({
+    "--x": `calc(${styles["--x"]} + var(--swipe-x) + ${throwX})`,
+    "--y": `calc(${styles["--y"]} + var(--swipe-y) + ${throwY})`
+  });
   return styles;
 }
+var swipeThrow = {
+  up: ["0px", "-100%"],
+  down: ["0px", "100%"],
+  left: ["-100%", "0px"],
+  right: ["100%", "0px"]
+};
 function getGhostBeforeStyle(service, visible) {
   const { computed } = service;
   const styles = {
@@ -208,11 +219,7 @@ function getGhostBeforeStyle(service, visible) {
     pointerEvents: visible ? "none" : "auto"
   };
   const assign = (overrides) => Object.assign(styles, overrides);
-  if (computed("frontmost") && !visible) {
-    assign({
-      height: "calc(var(--initial-height) + 80%)"
-    });
-  }
+  if (computed("frontmost") && !visible) assign({ height: "calc(var(--initial-height) + 80%)" });
   return styles;
 }
 function getGhostAfterStyle() {
@@ -224,10 +231,48 @@ function getGhostAfterStyle() {
     width: "100%"
   };
 }
+function setHeight(parent, item) {
+  const { id, height } = item;
+  parent.context.set("heights", (prev) => {
+    const existing = prev.find((i) => i.id === id);
+    if (existing) {
+      if (existing.height === height) return prev;
+      return prev.map((i) => i.id === id ? {
+        ...i,
+        height
+      } : i);
+    }
+    const toasts = parent.context.get("toasts");
+    const rank = (id2) => toasts.findIndex((t) => t.id === id2);
+    const index = rank(id);
+    let insertAt = prev.findIndex((i) => {
+      const r = rank(i.id);
+      return r === -1 || r > index;
+    });
+    if (insertAt === -1) insertAt = prev.length;
+    return [
+      ...prev.slice(0, insertAt),
+      {
+        id,
+        height
+      },
+      ...prev.slice(insertAt)
+    ];
+  });
+}
 
-// ../node_modules/.pnpm/@zag-js+toast@1.43.3/node_modules/@zag-js/toast/dist/toast-group.connect.mjs
+// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/toast-group.connect.mjs
 function groupConnect(service, normalize) {
-  const { context, prop, send, refs, computed } = service;
+  const { context, prop, send, refs, computed, scope } = service;
+  function getGroupState() {
+    const placement = computed("placement");
+    const [side, align = "center"] = placement.split("-");
+    return {
+      placement,
+      side,
+      align
+    };
+  }
   return {
     getCount() {
       return context.get("toasts").length;
@@ -235,14 +280,14 @@ function groupConnect(service, normalize) {
     getToasts() {
       return context.get("toasts");
     },
+    getGroupState,
     getGroupProps(options = {}) {
       const { label = "Notifications" } = options;
       const { hotkey } = prop("store").attrs;
       const hotkeyLabel = hotkey.join("+").replace(/Key/g, "").replace(/Digit/g, "");
-      const placement = computed("placement");
-      const [side, align = "center"] = placement.split("-");
+      const { placement, side, align } = getGroupState();
       return normalize.element({
-        ...parts.group.attrs,
+        ...parts.group.attrs(scope.id),
         dir: prop("dir"),
         tabIndex: -1,
         role: "region",
@@ -257,34 +302,43 @@ function groupConnect(service, normalize) {
         style: getGroupPlacementStyle(service, placement),
         onMouseEnter() {
           if (refs.get("ignoreMouseTimer").isActive()) return;
-          send({ type: "REGION.POINTER_ENTER", placement });
+          send({
+            type: "REGION.POINTER_ENTER",
+            placement
+          });
         },
         onMouseMove() {
           if (refs.get("ignoreMouseTimer").isActive()) return;
-          send({ type: "REGION.POINTER_ENTER", placement });
+          send({
+            type: "REGION.POINTER_ENTER",
+            placement
+          });
         },
         onMouseLeave() {
           if (refs.get("ignoreMouseTimer").isActive()) return;
-          send({ type: "REGION.POINTER_LEAVE", placement });
+          send({
+            type: "REGION.POINTER_LEAVE",
+            placement
+          });
         },
         onFocus(event) {
-          send({ type: "REGION.FOCUS", target: event.relatedTarget });
+          send({
+            type: "REGION.FOCUS",
+            target: event.relatedTarget
+          });
         },
         onBlur(event) {
-          if (refs.get("isFocusWithin") && !contains(event.currentTarget, event.relatedTarget)) {
-            queueMicrotask(() => send({ type: "REGION.BLUR" }));
-          }
+          if (refs.get("isFocusWithin") && !contains(event.currentTarget, event.relatedTarget)) queueMicrotask(() => send({ type: "REGION.BLUR" }));
         }
       });
     },
     subscribe(fn) {
-      const store = prop("store");
-      return store.subscribe(() => fn(context.get("toasts")));
+      return prop("store").subscribe(() => fn(context.get("toasts")));
     }
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+toast@1.43.3/node_modules/@zag-js/toast/dist/toast-group.machine.mjs
+// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/toast-group.machine.mjs
 var { guards, createMachine: createMachine2 } = setup();
 var { and } = guards;
 var groupMachine = createMachine2({
@@ -326,82 +380,77 @@ var groupMachine = createMachine2({
     overlap: ({ prop }) => prop("store").attrs.overlap,
     placement: ({ prop }) => prop("store").attrs.placement
   },
-  effects: ["subscribeToStore", "trackDocumentVisibility", "trackHotKeyPress"],
+  effects: [
+    "subscribeToStore",
+    "subscribeToLayout",
+    "trackDocumentVisibility",
+    "trackHotKeyPress"
+  ],
   watch({ track, context, action }) {
     track([() => context.hash("toasts")], () => {
       queueMicrotask(() => {
-        action(["collapsedIfEmpty", "setDismissableBranch"]);
+        action([
+          "collapsedIfEmpty",
+          "setDismissableBranch",
+          "resetInteractionIfEmpty"
+        ]);
       });
     });
   },
-  exit: ["clearDismissableBranch", "clearLastFocusedEl", "clearMouseEventTimer"],
+  exit: [
+    "clearDismissableBranch",
+    "clearLastFocusedEl",
+    "clearMouseEventTimer"
+  ],
   on: {
-    "DOC.HOTKEY": {
-      actions: ["focusRegionEl"]
-    },
+    PAUSE_ALL: { actions: ["pauseToasts"] },
+    RESUME_ALL: { actions: ["resumeToasts"] },
+    "DOC.HOTKEY": { actions: ["focusRegionEl"] },
     "REGION.BLUR": [
       {
         guard: and("isOverlapping", "isPointerOut"),
         target: "overlap",
-        actions: ["collapseToasts", "resumeToasts", "restoreFocusIfPointerOut"]
+        actions: ["resumeToasts", "restoreFocusIfPointerOut"]
       },
       {
         guard: "isPointerOut",
         target: "stack",
         actions: ["resumeToasts", "restoreFocusIfPointerOut"]
       },
-      {
-        actions: ["clearFocusWithin"]
-      }
+      { actions: ["clearFocusWithin"] }
     ],
-    "TOAST.REMOVE": {
-      actions: ["removeToast", "removeHeight", "ignoreMouseEventsTemporarily"]
-    },
-    "TOAST.PAUSE": {
-      actions: ["pauseToasts"]
-    }
+    "TOAST.DISMISS": { actions: ["moveFocusOnDismiss"] },
+    "TOAST.REMOVE": { actions: [
+      "removeToast",
+      "removeHeight",
+      "ignoreMouseEventsTemporarily"
+    ] },
+    "TOAST.PAUSE": { actions: ["pauseToasts"] },
+    "TOAST.SWIPE_END": { actions: ["resumeToasts"] }
   },
   states: {
-    stack: {
-      on: {
-        "REGION.POINTER_LEAVE": [
-          {
-            guard: "isOverlapping",
-            target: "overlap",
-            actions: ["clearPointerWithin", "resumeToasts", "collapseToasts"]
-          },
-          {
-            actions: ["clearPointerWithin", "resumeToasts"]
-          }
-        ],
-        "REGION.OVERLAP": {
-          target: "overlap",
-          actions: ["collapseToasts"]
-        },
-        "REGION.FOCUS": {
-          actions: ["setLastFocusedEl", "pauseToasts"]
-        },
-        "REGION.POINTER_ENTER": {
-          actions: ["setPointerWithin", "pauseToasts"]
-        }
+    stack: { on: {
+      "REGION.POINTER_LEAVE": [{
+        guard: "isOverlapping",
+        target: "overlap",
+        actions: ["clearPointerWithin", "resumeToasts"]
+      }, { actions: ["clearPointerWithin", "resumeToasts"] }],
+      "REGION.OVERLAP": { target: "overlap" },
+      "REGION.FOCUS": { actions: ["setLastFocusedEl", "pauseToasts"] },
+      "REGION.POINTER_ENTER": { actions: ["setPointerWithin", "pauseToasts"] }
+    } },
+    overlap: { on: {
+      "REGION.STACK": { target: "stack" },
+      "REGION.POINTER_ENTER": {
+        target: "stack",
+        actions: ["setPointerWithin", "pauseToasts"]
+      },
+      "REGION.POINTER_LEAVE": { actions: ["clearPointerWithin", "resumeToasts"] },
+      "REGION.FOCUS": {
+        target: "stack",
+        actions: ["setLastFocusedEl", "pauseToasts"]
       }
-    },
-    overlap: {
-      on: {
-        "REGION.STACK": {
-          target: "stack",
-          actions: ["expandToasts"]
-        },
-        "REGION.POINTER_ENTER": {
-          target: "stack",
-          actions: ["setPointerWithin", "pauseToasts", "expandToasts"]
-        },
-        "REGION.FOCUS": {
-          target: "stack",
-          actions: ["setLastFocusedEl", "pauseToasts", "expandToasts"]
-        }
-      }
-    }
+    } }
   },
   implementations: {
     guards: {
@@ -419,18 +468,27 @@ var groupMachine = createMachine2({
           }
           context.set("toasts", (prev) => {
             const index = prev.findIndex((t) => t.id === toast.id);
-            if (index !== -1) {
-              return [...prev.slice(0, index), { ...prev[index], ...toast }, ...prev.slice(index + 1)];
-            }
+            if (index !== -1) return [
+              ...prev.slice(0, index),
+              {
+                ...prev[index],
+                ...toast
+              },
+              ...prev.slice(index + 1)
+            ];
             return [toast, ...prev];
           });
+        });
+      },
+      subscribeToLayout({ prop, send }) {
+        return prop("store").subscribeLayout((stacked) => {
+          send({ type: stacked ? "REGION.STACK" : "REGION.OVERLAP" });
         });
       },
       trackHotKeyPress({ prop, send }) {
         const handleKeyDown = (event) => {
           const { hotkey } = prop("store").attrs;
-          const isHotkeyPressed = hotkey.every((key) => event[key] || event.code === key);
-          if (!isHotkeyPressed) return;
+          if (!hotkey.every((key) => event[key] || event.code === key)) return;
           send({ type: "DOC.HOTKEY" });
         };
         return addDomEvent(document, "keydown", handleKeyDown, { capture: true });
@@ -439,9 +497,9 @@ var groupMachine = createMachine2({
         const { pauseOnPageIdle } = prop("store").attrs;
         if (!pauseOnPageIdle) return;
         const doc = scope.getDoc();
+        if (doc.visibilityState === "hidden") send({ type: "PAUSE_ALL" });
         return addDomEvent(doc, "visibilitychange", () => {
-          const isHidden = doc.visibilityState === "hidden";
-          send({ type: isHidden ? "PAUSE_ALL" : "RESUME_ALL" });
+          send({ type: doc.visibilityState === "hidden" ? "PAUSE_ALL" : "RESUME_ALL" });
         });
       }
     },
@@ -452,17 +510,20 @@ var groupMachine = createMachine2({
         const hasToasts = toasts.length > 0;
         if (!hasToasts) {
           refs.get("dismissableCleanup")?.();
+          refs.set("dismissableCleanup", void 0);
           return;
         }
-        if (hasToasts && refs.get("dismissableCleanup")) {
-          return;
-        }
+        if (hasToasts && refs.get("dismissableCleanup")) return;
         const groupEl = () => getRegionEl(scope, placement);
-        const cleanup = trackDismissableBranch(groupEl, { defer: true });
+        const cleanup = trackDismissableBranch(groupEl, {
+          defer: true,
+          getRootNode: scope.getRootNode
+        });
         refs.set("dismissableCleanup", cleanup);
       },
       clearDismissableBranch({ refs }) {
         refs.get("dismissableCleanup")?.();
+        refs.set("dismissableCleanup", void 0);
       },
       focusRegionEl({ scope, computed }) {
         queueMicrotask(() => {
@@ -472,14 +533,10 @@ var groupMachine = createMachine2({
       pauseToasts({ prop }) {
         prop("store").pause();
       },
-      resumeToasts({ prop }) {
+      resumeToasts({ prop, refs, scope, event }) {
+        if (event.type === "REGION.BLUR") refs.set("isFocusWithin", false);
+        if (prop("store").attrs.pauseOnPageIdle && scope.getDoc().visibilityState === "hidden" || refs.get("isPointerWithin") || refs.get("isFocusWithin")) return;
         prop("store").resume();
-      },
-      expandToasts({ prop }) {
-        prop("store").expand();
-      },
-      collapseToasts({ prop }) {
-        prop("store").collapse();
       },
       removeToast({ prop, event }) {
         prop("store").remove(event.id);
@@ -495,9 +552,30 @@ var groupMachine = createMachine2({
         send({ type: "REGION.OVERLAP" });
       },
       setLastFocusedEl({ refs, event }) {
-        if (refs.get("isFocusWithin") || !event.target) return;
+        if (refs.get("isFocusWithin")) return;
         refs.set("isFocusWithin", true);
-        refs.set("lastFocusedEl", event.target);
+        refs.set("lastFocusedEl", event.target ?? null);
+      },
+      moveFocusOnDismiss({ refs, scope, computed, event }) {
+        if (event.focusVisible) {
+          const toastEls = getToastEls(scope, computed("placement"));
+          const index = toastEls.findIndex((el) => contains(el, scope.getActiveElement()));
+          const nextEl = findOpenToast(toastEls, index + 1, 1) ?? findOpenToast(toastEls, index - 1, -1);
+          if (nextEl) {
+            nextEl.focus({ preventScroll: true });
+            return;
+          }
+        }
+        const lastFocusedEl = refs.get("lastFocusedEl");
+        if (event.focusVisible && lastFocusedEl) lastFocusedEl.focus({ preventScroll: true });
+        else scope.getActiveElement()?.blur();
+      },
+      resetInteractionIfEmpty({ refs, prop, scope, computed }) {
+        if (computed("count") > 0) return;
+        refs.set("isFocusWithin", false);
+        refs.set("isPointerWithin", false);
+        refs.set("lastFocusedEl", null);
+        if (!(prop("store").attrs.pauseOnPageIdle && scope.getDoc().visibilityState === "hidden")) prop("store").resume();
       },
       restoreFocusIfPointerOut({ refs }) {
         if (!refs.get("lastFocusedEl") || refs.get("isPointerWithin")) return;
@@ -524,8 +602,18 @@ var groupMachine = createMachine2({
         refs.set("lastFocusedEl", null);
         refs.set("isFocusWithin", false);
       },
-      ignoreMouseEventsTemporarily({ refs }) {
-        refs.get("ignoreMouseTimer").request();
+      ignoreMouseEventsTemporarily({ refs, scope, computed, send }) {
+        refs.get("ignoreMouseTimer").request(() => {
+          return addDomEvent(scope.getDoc(), "pointermove", (event) => {
+            if (!refs.get("isPointerWithin")) return;
+            const regionEl = getRegionEl(scope, computed("placement"));
+            if (contains(regionEl, getEventTarget(event))) return;
+            send({
+              type: "REGION.POINTER_LEAVE",
+              placement: computed("placement")
+            });
+          }, { once: true });
+        });
       },
       clearMouseEventTimer({ refs }) {
         refs.get("ignoreMouseTimer").cancel();
@@ -533,25 +621,46 @@ var groupMachine = createMachine2({
     }
   }
 });
+function findOpenToast(toastEls, from, step) {
+  for (let i = from; i >= 0 && i < toastEls.length; i += step) if (toastEls[i].dataset.state === "open") return toastEls[i];
+  return null;
+}
 
-// ../node_modules/.pnpm/@zag-js+toast@1.43.3/node_modules/@zag-js/toast/dist/toast.connect.mjs
-var defaultTranslations = {
-  closeTriggerLabel: "Dismiss notification"
-};
+// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/toast.connect.mjs
+var defaultTranslations = { closeTriggerLabel: "Dismiss notification" };
+var SWIPE_IGNORE_SELECTOR = 'button,a,input,textarea,select,[role="button"],[data-swipe-ignore]';
 function connect(service, normalize) {
   const { state, send, prop, scope, context, computed } = service;
   const translations = mergeWithDefault(defaultTranslations, prop("translations"));
   const visible = state.hasTag("visible");
   const paused = state.hasTag("paused");
   const mounted = context.get("mounted");
+  const rendered = context.get("rendered");
   const frontmost = computed("frontmost");
   const placement = prop("parent").computed("placement");
   const type = prop("type");
-  const stacked = prop("stacked");
+  const stacked = prop("parent").state.matches("stack");
   const title = prop("title");
   const description = prop("description");
   const action = prop("action");
   const [side, align = "center"] = placement.split("-");
+  const swiping = state.matches("visible:swiping");
+  const swipeDirection = context.get("swipeDirection");
+  function getRootState() {
+    return {
+      visible,
+      paused,
+      mounted,
+      frontmost,
+      stacked: !!stacked,
+      type,
+      placement,
+      side,
+      align,
+      swiping,
+      swipeDirection
+    };
+  }
   return {
     type,
     title,
@@ -561,53 +670,83 @@ function connect(service, normalize) {
     paused,
     closable: !!prop("closable"),
     pause() {
-      send({ type: "PAUSE" });
+      prop("parent").prop("store").pause(prop("id"));
     },
     resume() {
-      send({ type: "RESUME" });
+      prop("parent").prop("store").resume(prop("id"));
     },
     dismiss() {
-      send({ type: "DISMISS", src: "programmatic" });
+      send({
+        type: "DISMISS",
+        src: "programmatic"
+      });
     },
+    getRootState,
     getRootProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.root.attrs,
+        ...parts.root.attrs(scope.id),
         dir: prop("dir"),
-        id: getRootId(scope),
-        "data-state": visible ? "open" : "closed",
-        "data-type": type,
-        "data-placement": placement,
-        "data-align": align,
-        "data-side": side,
-        "data-mounted": dataAttr(mounted),
-        "data-paused": dataAttr(paused),
-        "data-first": dataAttr(frontmost),
-        "data-sibling": dataAttr(!frontmost),
-        "data-stack": dataAttr(stacked),
-        "data-overlap": dataAttr(!stacked),
+        "data-state": rootState.visible ? "open" : "closed",
+        "data-type": rootState.type,
+        "data-placement": rootState.placement,
+        "data-align": rootState.align,
+        "data-side": rootState.side,
+        "data-mounted": dataAttr(rootState.mounted),
+        "data-paused": dataAttr(rootState.paused),
+        "data-first": dataAttr(rootState.frontmost),
+        "data-sibling": dataAttr(!rootState.frontmost),
+        "data-stack": dataAttr(rootState.stacked),
+        "data-overlap": dataAttr(!rootState.stacked),
+        "data-swiping": dataAttr(rootState.swiping),
+        "data-swipe-direction": rootState.swipeDirection ?? void 0,
         role: "status",
         "aria-atomic": "true",
-        "aria-describedby": description ? getDescriptionId(scope) : void 0,
-        "aria-labelledby": title ? getTitleId(scope) : void 0,
+        "aria-describedby": description && rendered.description ? getDescriptionId(scope) : void 0,
+        "aria-labelledby": title && rendered.title ? getTitleId(scope) : void 0,
         tabIndex: 0,
         style: getPlacementStyle(service, visible),
         onKeyDown(event) {
           if (event.defaultPrevented) return;
           if (event.key == "Escape") {
-            send({ type: "DISMISS", src: "keyboard" });
+            send({
+              type: "DISMISS",
+              src: "keyboard"
+            });
             event.preventDefault();
           }
+        },
+        onPointerDown(event) {
+          if (event.defaultPrevented || event.button !== 0) return;
+          if (getEventTarget(event)?.closest(SWIPE_IGNORE_SELECTOR)) return;
+          send({
+            type: "SWIPE.START",
+            point: {
+              x: event.clientX,
+              y: event.clientY
+            },
+            pointerId: event.pointerId
+          });
         }
       });
     },
-    /* Leave a ghost div to avoid setting hover to false when transitioning out */
+    getContentProps() {
+      const rootState = getRootState();
+      return normalize.element({
+        ...parts.content.attrs(scope.id),
+        "data-state": rootState.visible ? "open" : "closed",
+        "data-first": dataAttr(rootState.frontmost),
+        "data-sibling": dataAttr(!rootState.frontmost),
+        "data-stack": dataAttr(rootState.stacked),
+        "data-overlap": dataAttr(!rootState.stacked)
+      });
+    },
     getGhostBeforeProps() {
       return normalize.element({
         "data-ghost": "before",
         style: getGhostBeforeStyle(service, visible)
       });
     },
-    /* Needed to avoid setting hover to false when in between toasts */
     getGhostAfterProps() {
       return normalize.element({
         "data-ghost": "after",
@@ -616,47 +755,148 @@ function connect(service, normalize) {
     },
     getTitleProps() {
       return normalize.element({
-        ...parts.title.attrs,
+        ...parts.title.attrs(scope.id),
         id: getTitleId(scope)
       });
     },
     getDescriptionProps() {
       return normalize.element({
-        ...parts.description.attrs,
+        ...parts.description.attrs(scope.id),
         id: getDescriptionId(scope)
       });
     },
     getActionTriggerProps() {
       return normalize.button({
-        ...parts.actionTrigger.attrs,
+        ...parts.actionTrigger.attrs(scope.id),
         type: "button",
         onClick(event) {
           if (event.defaultPrevented) return;
           action?.onClick?.();
-          send({ type: "DISMISS", src: "user" });
+          send({
+            type: "DISMISS",
+            src: "user"
+          });
         }
       });
     },
     getCloseTriggerProps() {
       return normalize.button({
-        id: getCloseTriggerId(scope),
-        ...parts.closeTrigger.attrs,
+        ...parts.closeTrigger.attrs(scope.id),
         type: "button",
         "aria-label": translations?.closeTriggerLabel,
         onClick(event) {
           if (event.defaultPrevented) return;
-          send({ type: "DISMISS", src: "user" });
+          send({
+            type: "DISMISS",
+            src: "user"
+          });
         }
       });
     }
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+toast@1.43.3/node_modules/@zag-js/toast/dist/toast.machine.mjs
-var { not } = createGuards();
+// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/utils/swipe.mjs
+var REVERSE_CANCEL_THRESHOLD = 10;
+var DAMPING_EXPONENT = 0.5;
+var MIN_DRAG_DISTANCE = 1;
+function getDisplacement(direction, delta) {
+  switch (direction) {
+    case "up":
+      return -delta.y;
+    case "down":
+      return delta.y;
+    case "left":
+      return -delta.x;
+    case "right":
+      return delta.x;
+  }
+}
+function getDefaultSwipeDirections(placement, dir = "ltr") {
+  const [side, align] = placement.split("-");
+  const directions = [side === "top" ? "up" : "down"];
+  if (align) {
+    const towardEnd = align === "end";
+    directions.push(towardEnd !== (dir === "rtl") ? "right" : "left");
+  }
+  return directions;
+}
+var damp = (value) => Math.sign(value) * Math.abs(value) ** DAMPING_EXPONENT;
+function createSwipeTracker(directions, start) {
+  const allows = (direction) => directions.includes(direction);
+  const horizontal = allows("left") || allows("right");
+  const vertical = allows("up") || allows("down");
+  const bidirectional = (direction) => direction === "left" || direction === "right" ? allows("left") && allows("right") : allows("up") && allows("down");
+  let origin = start;
+  let firstMove = true;
+  let dragging = false;
+  let lockedAxis = null;
+  let intended = null;
+  let delta = {
+    x: 0,
+    y: 0
+  };
+  const furthest = {};
+  function getCandidate() {
+    if ((lockedAxis ?? (Math.abs(delta.x) >= Math.abs(delta.y) ? "x" : "y")) === "x") return delta.x > 0 ? "right" : "left";
+    return delta.y > 0 ? "down" : "up";
+  }
+  return {
+    move(point) {
+      if (firstMove) {
+        origin = point;
+        firstMove = false;
+      }
+      delta = {
+        x: point.x - origin.x,
+        y: point.y - origin.y
+      };
+      if (!dragging && Math.hypot(delta.x, delta.y) >= MIN_DRAG_DISTANCE) {
+        dragging = true;
+        if (horizontal && vertical) lockedAxis = Math.abs(delta.x) > Math.abs(delta.y) ? "x" : "y";
+      }
+      if (dragging && !intended) {
+        const candidate = getCandidate();
+        if (allows(candidate)) intended = candidate;
+      }
+      for (const direction of directions) furthest[direction] = Math.max(furthest[direction] ?? 0, getDisplacement(direction, delta));
+      const x = horizontal && lockedAxis !== "y" ? delta.x : 0;
+      const y = vertical && lockedAxis !== "x" ? delta.y : 0;
+      const dampX = x > 0 && !allows("right") || x < 0 && !allows("left");
+      const dampY = y > 0 && !allows("down") || y < 0 && !allows("up");
+      return {
+        offset: {
+          x: dampX ? damp(x) : x,
+          y: dampY ? damp(y) : y
+        },
+        direction: intended
+      };
+    },
+    end() {
+      if (!dragging) return null;
+      for (const direction of directions) {
+        if (lockedAxis === "x" && (direction === "up" || direction === "down")) continue;
+        if (lockedAxis === "y" && (direction === "left" || direction === "right")) continue;
+        const displacement = getDisplacement(direction, delta);
+        if (displacement <= 40) continue;
+        if ((furthest[direction] ?? 0) - displacement >= REVERSE_CANCEL_THRESHOLD && !bidirectional(direction)) continue;
+        return direction;
+      }
+      return null;
+    }
+  };
+}
+
+// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/toast.machine.mjs
+var { not, and: and2 } = createGuards();
 var machine = createMachine({
   props({ props }) {
-    ensureProps(props, ["id", "type", "parent", "removeDelay"], "toast");
+    ensureProps(props, [
+      "id",
+      "type",
+      "parent",
+      "removeDelay"
+    ], "toast");
     return {
       closable: true,
       ...props,
@@ -664,29 +904,32 @@ var machine = createMachine({
     };
   },
   initialState({ prop }) {
-    const persist = prop("type") === "loading" || prop("duration") === Infinity;
-    return persist ? "visible:persist" : "visible";
+    if (prop("message") === "DISMISS") return "dismissing";
+    return prop("type") === "loading" || prop("duration") === Infinity || prop("paused") ? "visible:persist" : "visible";
   },
   context({ prop, bindable }) {
     return {
-      remainingTime: bindable(() => ({
-        defaultValue: getToastDuration(prop("duration"), prop("type"))
-      })),
-      createdAt: bindable(() => ({
-        defaultValue: Date.now()
-      })),
-      mounted: bindable(() => ({
-        defaultValue: false
-      })),
-      initialHeight: bindable(() => ({
-        defaultValue: 0
-      }))
+      remainingTime: bindable(() => ({ defaultValue: getToastDuration(prop("duration"), prop("type")) })),
+      createdAt: bindable(() => ({ defaultValue: Date.now() })),
+      mounted: bindable(() => ({ defaultValue: false })),
+      initialHeight: bindable(() => ({ defaultValue: 0 })),
+      rendered: bindable(() => ({ defaultValue: {
+        title: true,
+        description: true
+      } })),
+      swipeOffset: bindable(() => ({ defaultValue: {
+        x: 0,
+        y: 0
+      } })),
+      swipeDirection: bindable(() => ({ defaultValue: null }))
     };
   },
   refs() {
     return {
       closeTimerStartTime: Date.now(),
-      lastCloseStartTimerStartTime: 0
+      lastCloseStartTimerStartTime: 0,
+      swipeStart: null,
+      mountFrame: AnimationFrame.create()
     };
   },
   computed: {
@@ -696,13 +939,10 @@ var machine = createMachine({
       return toasts.length - index;
     },
     height: ({ prop }) => {
-      const heights = prop("parent").context.get("heights");
-      const height = heights.find((height2) => height2.id === prop("id"));
-      return height?.height ?? 0;
+      return prop("parent").context.get("heights").find((height) => height.id === prop("id"))?.height ?? 0;
     },
     heightIndex: ({ prop }) => {
-      const heights = prop("parent").context.get("heights");
-      return heights.findIndex((height) => height.id === prop("id"));
+      return prop("parent").context.get("heights").findIndex((height) => height.id === prop("id"));
     },
     frontmost: ({ prop }) => prop("index") === 0,
     heightBefore: ({ prop }) => {
@@ -713,55 +953,66 @@ var machine = createMachine({
         return prev + curr.height;
       }, 0);
     },
-    shouldPersist: ({ prop }) => prop("type") === "loading" || prop("duration") === Infinity
+    shouldPersist: ({ prop }) => prop("type") === "loading" || prop("duration") === Infinity,
+    swipeDirections: ({ prop }) => prop("swipeDirections") ?? getDefaultSwipeDirections(prop("parent").computed("placement"), prop("dir"))
   },
   watch({ track, prop, send }) {
     track([() => prop("message")], () => {
       const message = prop("message");
-      if (message) send({ type: message, src: "programmatic" });
+      if (message) send({
+        type: message,
+        src: "programmatic"
+      });
+    });
+    track([() => prop("paused")], () => {
+      send({ type: prop("paused") ? "PAUSE" : "RESUME" });
     });
     track([() => prop("type"), () => prop("duration")], () => {
       send({ type: "UPDATE" });
     });
   },
   on: {
-    UPDATE: [
-      {
-        guard: "shouldPersist",
-        target: "visible:persist",
-        actions: ["resetCloseTimer"]
-      },
-      {
-        target: "visible:updating",
-        actions: ["resetCloseTimer"]
-      }
-    ],
-    MEASURE: {
-      actions: ["measureHeight"]
-    }
+    UPDATE: [{
+      guard: and2("isVisible", "shouldPause"),
+      target: "visible:persist",
+      actions: ["resetCloseTimer"]
+    }, {
+      guard: "isVisible",
+      target: "visible:updating",
+      actions: ["resetCloseTimer"]
+    }],
+    MEASURE: { actions: ["measureHeight"] }
   },
-  entry: ["setMounted", "measureHeight", "invokeOnVisible"],
-  effects: ["trackHeight"],
+  entry: [
+    "setMounted",
+    "measureHeight",
+    "invokeOnVisible"
+  ],
+  exit: ["cancelMountFrame"],
+  effects: ["trackContent"],
   states: {
     "visible:updating": {
       tags: ["visible", "updating"],
       effects: ["waitForNextTick"],
       on: {
-        SHOW: {
-          target: "visible"
-        }
+        DISMISS: { target: "dismissing" },
+        PAUSE: { target: "visible:persist" },
+        SHOW: { target: "visible" }
       }
     },
     "visible:persist": {
       tags: ["visible", "paused"],
       on: {
         RESUME: {
-          guard: not("isLoadingType"),
+          guard: not("shouldPause"),
           target: "visible",
           actions: ["setCloseTimer"]
         },
-        DISMISS: {
-          target: "dismissing"
+        DISMISS: { target: "dismissing" },
+        "SWIPE.START": {
+          guard: "canSwipe",
+          target: "visible:swiping",
+          actions: ["setSwipeStart"]
         }
       }
     },
@@ -769,78 +1020,204 @@ var machine = createMachine({
       tags: ["visible"],
       effects: ["waitForDuration"],
       on: {
-        DISMISS: {
-          target: "dismissing"
-        },
+        DISMISS: { target: "dismissing" },
         PAUSE: {
           target: "visible:persist",
           actions: ["syncRemainingTime"]
+        },
+        "SWIPE.START": {
+          guard: "canSwipe",
+          target: "visible:swiping",
+          actions: ["syncRemainingTime", "setSwipeStart"]
         }
+      }
+    },
+    "visible:swiping": {
+      tags: ["visible", "paused"],
+      entry: ["pauseGroup"],
+      exit: ["resumeGroup"],
+      effects: ["trackSwipe"],
+      on: {
+        "SWIPE.MOVE": { actions: ["setSwipeOffset"] },
+        "SWIPE.END": [
+          {
+            guard: "isSwipeDismiss",
+            target: "dismissing",
+            actions: ["setSwipeDirection"]
+          },
+          {
+            guard: "shouldPause",
+            target: "visible:persist",
+            actions: ["resetSwipe"]
+          },
+          {
+            target: "visible",
+            actions: ["resetSwipe", "setCloseTimer"]
+          }
+        ],
+        "SWIPE.CANCEL": [{
+          guard: "shouldPause",
+          target: "visible:persist",
+          actions: ["resetSwipe"]
+        }, {
+          target: "visible",
+          actions: ["resetSwipe", "setCloseTimer"]
+        }],
+        DISMISS: {
+          target: "dismissing",
+          actions: ["resetSwipe"]
+        },
+        UPDATE: { actions: ["resetCloseTimer"] }
       }
     },
     dismissing: {
-      entry: ["invokeOnDismiss"],
+      entry: ["notifyParentOfDismiss", "invokeOnDismiss"],
       effects: ["waitForRemoveDelay"],
-      on: {
-        REMOVE: {
-          target: "unmounted",
-          actions: ["notifyParentToRemove"]
-        }
-      }
+      on: { REMOVE: {
+        target: "unmounted",
+        actions: ["notifyParentToRemove"]
+      } }
     },
-    unmounted: {
-      entry: ["invokeOnUnmount"]
-    }
+    unmounted: { entry: ["invokeOnUnmount"] }
   },
   implementations: {
     effects: {
       waitForRemoveDelay({ prop, send }) {
-        return setRafTimeout(() => {
-          send({ type: "REMOVE", src: "timer" });
-        }, prop("removeDelay"));
+        const timeout = AnimationFrameTimeout.create();
+        timeout.start(prop("removeDelay"), () => send({
+          type: "REMOVE",
+          src: "timer"
+        }));
+        return timeout.cancel;
       },
       waitForDuration({ send, context, computed }) {
         if (computed("shouldPersist")) return;
-        return setRafTimeout(() => {
-          send({ type: "DISMISS", src: "timer" });
-        }, context.get("remainingTime"));
+        const timeout = AnimationFrameTimeout.create();
+        timeout.start(context.get("remainingTime"), () => send({
+          type: "DISMISS",
+          src: "timer"
+        }));
+        return timeout.cancel;
       },
       waitForNextTick({ send }) {
-        return setRafTimeout(() => {
-          send({ type: "SHOW", src: "timer" });
-        }, 0);
+        return raf(() => send({
+          type: "SHOW",
+          src: "timer"
+        }));
       },
-      trackHeight({ scope, prop }) {
-        let cleanup;
-        raf(() => {
+      trackContent({ scope, prop, context, state }) {
+        return raf(() => {
           const rootEl = getRootEl(scope);
           if (!rootEl) return;
           const syncHeight = () => {
+            if (!state.hasTag("visible") || !rootEl.isConnected) return;
             const height = measureLayoutHeight(rootEl);
-            const item = { id: prop("id"), height };
-            setHeight(prop("parent"), item);
+            setHeight(prop("parent"), {
+              id: prop("id"),
+              height
+            });
           };
-          const win = scope.getWin();
-          const observer = new win.MutationObserver(syncHeight);
-          observer.observe(rootEl, {
-            childList: true,
-            subtree: true,
-            characterData: true
+          const syncRenderedElements = () => {
+            context.set("rendered", {
+              title: !!getTitleEl(scope),
+              description: !!getDescriptionEl(scope)
+            });
+          };
+          syncRenderedElements();
+          const contentEl = getContentEl(scope);
+          if (!contentEl) {
+            warn("[zag-js/toast] Render the content part (`api.getContentProps()`) so the toast height follows its content.");
+            return;
+          }
+          return observeContent(contentEl, {
+            onChange: syncHeight,
+            onMutate: syncRenderedElements
           });
-          cleanup = () => observer.disconnect();
         });
-        return () => cleanup?.();
+      },
+      trackSwipe({ scope, refs, send, computed }) {
+        const rootEl = getRootEl(scope);
+        const start = refs.get("swipeStart");
+        if (!rootEl || !start) return;
+        const doc = scope.getDoc();
+        const tracker = createSwipeTracker(computed("swipeDirections"), start.point);
+        try {
+          rootEl.setPointerCapture(start.pointerId);
+        } catch {
+        }
+        const isActivePointer = (event) => event.pointerId === start.pointerId;
+        const onPointerMove = (event) => {
+          if (!isActivePointer(event)) return;
+          event.preventDefault();
+          const { offset, direction } = tracker.move({
+            x: event.clientX,
+            y: event.clientY
+          });
+          send({
+            type: "SWIPE.MOVE",
+            offset,
+            direction
+          });
+        };
+        const onPointerUp = (event) => {
+          if (!isActivePointer(event)) return;
+          send({
+            type: "SWIPE.END",
+            direction: tracker.end()
+          });
+        };
+        const onPointerCancel = (event) => {
+          if (!isActivePointer(event)) return;
+          send({ type: "SWIPE.CANCEL" });
+        };
+        const onVisibilityChange = () => {
+          if (doc.visibilityState === "hidden") send({ type: "SWIPE.CANCEL" });
+        };
+        const onTouchMove = (event) => event.preventDefault();
+        return callAll(addDomEvent(doc, "pointermove", onPointerMove), addDomEvent(doc, "pointerup", onPointerUp), addDomEvent(doc, "pointercancel", onPointerCancel), addDomEvent(doc, "visibilitychange", onVisibilityChange), addDomEvent(rootEl, "touchmove", onTouchMove, { passive: false }));
       }
     },
     guards: {
-      isLoadingType: ({ prop }) => prop("type") === "loading",
-      shouldPersist: ({ computed }) => computed("shouldPersist")
+      isVisible: ({ state }) => state.hasTag("visible"),
+      shouldPause: ({ computed, prop }) => computed("shouldPersist") || !!prop("paused"),
+      canSwipe: ({ computed }) => computed("swipeDirections").length > 0,
+      isSwipeDismiss: ({ event }) => event.direction != null
     },
     actions: {
-      setMounted({ context }) {
-        raf(() => {
+      setSwipeStart({ refs, event }) {
+        refs.set("swipeStart", {
+          point: event.point,
+          pointerId: event.pointerId
+        });
+      },
+      setSwipeOffset({ context, event }) {
+        context.set("swipeOffset", event.offset);
+        context.set("swipeDirection", event.direction);
+      },
+      setSwipeDirection({ context, event }) {
+        context.set("swipeDirection", event.direction);
+      },
+      resetSwipe({ context, refs }) {
+        context.set("swipeOffset", {
+          x: 0,
+          y: 0
+        });
+        context.set("swipeDirection", null);
+        refs.set("swipeStart", null);
+      },
+      pauseGroup({ prop }) {
+        prop("parent").send({ type: "TOAST.PAUSE" });
+      },
+      resumeGroup({ prop }) {
+        prop("parent").send({ type: "TOAST.SWIPE_END" });
+      },
+      setMounted({ context, refs }) {
+        refs.get("mountFrame").request(() => {
           context.set("mounted", true);
         });
+      },
+      cancelMountFrame({ refs }) {
+        refs.get("mountFrame").cancel();
       },
       measureHeight({ scope, prop, context }) {
         queueMicrotask(() => {
@@ -848,7 +1225,10 @@ var machine = createMachine({
           if (!rootEl) return;
           const height = measureLayoutHeight(rootEl);
           context.set("initialHeight", height);
-          const item = { id: prop("id"), height };
+          const item = {
+            id: prop("id"),
+            height
+          };
           setHeight(prop("parent"), item);
         });
       },
@@ -868,11 +1248,26 @@ var machine = createMachine({
         });
       },
       notifyParentToRemove({ prop }) {
-        const parent = prop("parent");
-        parent.send({ type: "TOAST.REMOVE", id: prop("id") });
+        prop("parent").send({
+          type: "TOAST.REMOVE",
+          id: prop("id")
+        });
+      },
+      notifyParentOfDismiss({ prop, scope }) {
+        const activeEl = scope.getActiveElement();
+        if (!contains(getRootEl(scope), activeEl)) return;
+        const focusVisible = !!activeEl?.matches(":focus-visible");
+        prop("parent").send({
+          type: "TOAST.DISMISS",
+          focusVisible
+        });
       },
       invokeOnDismiss({ prop, event }) {
-        prop("onStatusChange")?.({ status: "dismissing", src: event.src });
+        prop("parent").prop("store").dismiss(prop("id"));
+        prop("onStatusChange")?.({
+          status: "dismissing",
+          src: event.src
+        });
       },
       invokeOnUnmount({ prop }) {
         prop("onStatusChange")?.({ status: "unmounted" });
@@ -890,21 +1285,13 @@ function measureLayoutHeight(el) {
   el.style.height = prevHeight;
   return height;
 }
-function setHeight(parent, item) {
-  const { id, height } = item;
-  parent.context.set("heights", (prev) => {
-    const alreadyExists = prev.find((i) => i.id === id);
-    if (!alreadyExists) {
-      return [{ id, height }, ...prev];
-    } else {
-      return prev.map((i) => i.id === id ? { ...i, height } : i);
-    }
-  });
-}
 
-// ../node_modules/.pnpm/@zag-js+toast@1.43.3/node_modules/@zag-js/toast/dist/toast.store.mjs
+// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/toast.store.mjs
 var withDefaults = (options, defaults) => {
-  return { ...defaults, ...compact(options) };
+  return {
+    ...defaults,
+    ...compact(options)
+  };
 };
 var priorities = {
   error: [1, 2],
@@ -915,14 +1302,13 @@ var priorities = {
 };
 var DEFAULT_TYPE = "info";
 var getPriorityForType = (type, hasAction) => {
-  const [actionable, nonActionable] = priorities[type ?? DEFAULT_TYPE];
+  const key = type ?? DEFAULT_TYPE;
+  const [actionable, nonActionable] = hasProp(priorities, key) ? priorities[key] : priorities[DEFAULT_TYPE];
   return hasAction ? actionable : nonActionable;
 };
 var sortToastsByPriority = (toastArray) => {
   return toastArray.sort((a, b) => {
-    const priorityA = a.priority ?? getPriorityForType(a.type, !!a.action);
-    const priorityB = b.priority ?? getPriorityForType(b.type, !!b.action);
-    return priorityA - priorityB;
+    return (a.priority ?? getPriorityForType(a.type, !!a.action)) - (b.priority ?? getPriorityForType(b.type, !!b.action));
   });
 };
 function createToastStore(props = {}) {
@@ -940,15 +1326,35 @@ function createToastStore(props = {}) {
   let toasts = [];
   let dismissedToasts = /* @__PURE__ */ new Set();
   let toastQueue = [];
+  const closingToasts = /* @__PURE__ */ new Set();
+  const promiseTokens = /* @__PURE__ */ new Map();
+  let paused = false;
+  const layoutSubscribers = /* @__PURE__ */ new Set();
   const subscribe = (subscriber) => {
     subscribers.push(subscriber);
+    let active = true;
     return () => {
+      if (!active) return;
+      active = false;
       const index = subscribers.indexOf(subscriber);
-      subscribers.splice(index, 1);
+      if (index !== -1) subscribers.splice(index, 1);
     };
   };
-  const publish = (data) => {
-    subscribers.forEach((subscriber) => subscriber(data));
+  const notifications = [];
+  let publishing = false;
+  const publish = (...data) => {
+    notifications.push(...data);
+    if (publishing) return data;
+    publishing = true;
+    try {
+      while (notifications.length) {
+        const next = notifications.shift();
+        subscribers.slice().forEach((subscriber) => subscriber(next));
+      }
+    } finally {
+      publishing = false;
+      notifications.length = 0;
+    }
     return data;
   };
   const addToast = (data) => {
@@ -956,74 +1362,109 @@ function createToastStore(props = {}) {
       toastQueue.push(data);
       return;
     }
-    publish(data);
     toasts.unshift(data);
+    publish(data);
   };
   const processQueue = () => {
     toastQueue = sortToastsByPriority(toastQueue);
     while (toastQueue.length > 0 && toasts.length < attrs.max) {
       const nextToast = toastQueue.shift();
       if (nextToast) {
-        publish(nextToast);
-        toasts.unshift(nextToast);
+        const toast = {
+          ...nextToast,
+          paused: paused || nextToast.paused
+        };
+        toasts.unshift(toast);
+        publish(toast);
       }
     }
   };
   const create = (data) => {
     const id = data.id ?? `toast:${uuid()}`;
-    const exists = toasts.find((toast) => toast.id === id);
-    if (dismissedToasts.has(id)) dismissedToasts.delete(id);
+    const exists = toasts.find((toast) => toast.id === id) ?? toastQueue.find((toast) => toast.id === id);
+    if (closingToasts.has(id)) return id;
+    if (hasProp(data, "promise") && data.promise !== exists?.promise) promiseTokens.delete(id);
+    dismissedToasts.delete(id);
     if (exists) {
-      toasts = toasts.map((toast) => {
-        if (toast.id === id) {
-          return publish({ ...toast, ...data, id });
-        }
-        return toast;
-      });
+      const next = {
+        ...exists,
+        ...data,
+        id
+      };
+      if (toasts.some((toast) => toast.id === id)) {
+        toasts = toasts.map((toast) => toast.id === id ? next : toast);
+        publish(next);
+      } else toastQueue = toastQueue.map((toast) => toast.id === id ? next : toast);
     } else {
       const newToast = {
         id,
         duration: attrs.duration,
         removeDelay: attrs.removeDelay,
+        swipeDirections: attrs.swipeDirections,
         type: DEFAULT_TYPE,
         ...data,
-        stacked: !attrs.overlap,
-        gap: attrs.gap
+        gap: attrs.gap,
+        paused
       };
       const priority = newToast.priority ?? getPriorityForType(newToast.type, !!newToast.action);
-      addToast({ ...newToast, priority });
+      addToast({
+        ...newToast,
+        priority
+      });
     }
     return id;
   };
   const remove = (id) => {
-    dismissedToasts.add(id);
-    if (!id) {
-      toasts.forEach((toast) => {
-        subscribers.forEach((subscriber) => subscriber({ id: toast.id, dismiss: true }));
-      });
-      toasts = [];
-      toastQueue = [];
-    } else {
-      subscribers.forEach((subscriber) => subscriber({ id, dismiss: true }));
-      toasts = toasts.filter((toast) => toast.id !== id);
-      processQueue();
-    }
+    const removed = id == null ? [...toasts, ...toastQueue] : [...toasts, ...toastQueue].filter((toast) => toast.id === id);
+    const visible = id == null ? toasts : toasts.filter((toast) => toast.id === id);
+    removed.forEach((toast) => {
+      dismissedToasts.add(toast.id);
+      closingToasts.delete(toast.id);
+      promiseTokens.delete(toast.id);
+    });
+    if (id != null) dismissedToasts.add(id);
+    toasts = id == null ? [] : toasts.filter((toast) => toast.id !== id);
+    toastQueue = id == null ? [] : toastQueue.filter((toast) => toast.id !== id);
+    if (id != null && !visible.length) publish({
+      id,
+      dismiss: true
+    });
+    publish(...visible.map((toast) => ({
+      id: toast.id,
+      dismiss: true
+    })));
+    processQueue();
     return id;
   };
   const error = (data) => {
-    return create({ ...data, type: "error" });
+    return create({
+      ...data,
+      type: "error"
+    });
   };
   const success = (data) => {
-    return create({ ...data, type: "success" });
+    return create({
+      ...data,
+      type: "success"
+    });
   };
   const info = (data) => {
-    return create({ ...data, type: "info" });
+    return create({
+      ...data,
+      type: "info"
+    });
   };
   const warning = (data) => {
-    return create({ ...data, type: "warning" });
+    return create({
+      ...data,
+      type: "warning"
+    });
   };
   const loading = (data) => {
-    return create({ ...data, type: "loading" });
+    return create({
+      ...data,
+      type: "loading"
+    });
   };
   const getVisibleToasts = () => {
     return toasts.filter((toast) => !dismissedToasts.has(toast.id));
@@ -1042,6 +1483,9 @@ function createToastStore(props = {}) {
       promise: promise2,
       type: "loading"
     });
+    const token = Symbol();
+    if ((toasts.find((toast) => toast.id === id) ?? toastQueue.find((toast) => toast.id === id))?.promise === promise2 && !closingToasts.has(id)) promiseTokens.set(id, token);
+    const isCurrent = () => promiseTokens.get(id) === token && !closingToasts.has(id);
     let removable = true;
     let result;
     const prom = runIfFn(promise2).then(async (response) => {
@@ -1049,62 +1493,104 @@ function createToastStore(props = {}) {
       if (isHttpResponse(response) && !response.ok) {
         removable = false;
         const errorOptions = runIfFn(options.error, `HTTP Error! status: ${response.status}`);
-        create({ ...shared, ...errorOptions, id, type: "error" });
+        if (isCurrent()) create({
+          ...shared,
+          ...errorOptions,
+          id,
+          type: "error"
+        });
       } else if (options.success !== void 0) {
         removable = false;
         const successOptions = runIfFn(options.success, response);
-        create({ ...shared, ...successOptions, id, type: successOptions.type ?? "success" });
+        if (isCurrent()) create({
+          ...shared,
+          ...successOptions,
+          id,
+          type: successOptions.type ?? "success"
+        });
       }
     }).catch(async (error2) => {
       result = ["reject", error2];
       if (options.error !== void 0) {
         removable = false;
         const errorOptions = runIfFn(options.error, error2);
-        create({ ...shared, ...errorOptions, id, type: "error" });
+        if (isCurrent()) create({
+          ...shared,
+          ...errorOptions,
+          id,
+          type: "error"
+        });
       }
     }).finally(() => {
-      if (removable) {
-        remove(id);
-      }
+      if (removable && isCurrent()) remove(id);
+      if (promiseTokens.get(id) === token) promiseTokens.delete(id);
       options.finally?.();
     });
-    const unwrap = () => new Promise(
-      (resolve, reject) => prom.then(() => result[0] === "reject" ? reject(result[1]) : resolve(result[1])).catch(reject)
-    );
-    return { id, unwrap };
+    const unwrap = () => new Promise((resolve, reject) => prom.then(() => result[0] === "reject" ? reject(result[1]) : resolve(result[1])).catch(reject));
+    return {
+      id,
+      unwrap
+    };
   };
   const update = (id, data) => {
-    return create({ id, ...data });
+    if (closingToasts.has(id)) return id;
+    if (typeof data !== "function") return create({
+      ...data,
+      id
+    });
+    const current = toasts.find((toast) => toast.id === id) ?? toastQueue.find((toast) => toast.id === id);
+    if (!current) return id;
+    const next = {
+      ...data({ ...current }),
+      id
+    };
+    if (closingToasts.has(id)) return id;
+    if (toasts.some((toast) => toast.id === id)) return create(next);
+    if (!toastQueue.some((toast) => toast.id === id)) return id;
+    return create(next);
+  };
+  const changeToasts = (data, id) => {
+    const changed = [];
+    toasts = toasts.map((toast) => {
+      if (id != null && toast.id !== id || closingToasts.has(toast.id)) return toast;
+      const next = {
+        ...toast,
+        ...data
+      };
+      changed.push(next);
+      return next;
+    });
+    toastQueue = toastQueue.map((toast) => id == null || toast.id === id ? {
+      ...toast,
+      ...data
+    } : toast);
+    publish(...changed);
   };
   const pause = (id) => {
-    if (id != null) {
-      toasts = toasts.map((toast) => {
-        if (toast.id === id) return publish({ ...toast, message: "PAUSE" });
-        return toast;
-      });
-    } else {
-      toasts = toasts.map((toast) => publish({ ...toast, message: "PAUSE" }));
-    }
+    if (id == null) paused = true;
+    changeToasts({ paused: true }, id);
   };
   const resume = (id) => {
-    if (id != null) {
-      toasts = toasts.map((toast) => {
-        if (toast.id === id) return publish({ ...toast, message: "RESUME" });
-        return toast;
-      });
-    } else {
-      toasts = toasts.map((toast) => publish({ ...toast, message: "RESUME" }));
-    }
+    if (id == null) paused = false;
+    changeToasts({ paused: false }, id);
   };
   const dismiss = (id) => {
-    if (id != null) {
-      toasts = toasts.map((toast) => {
-        if (toast.id === id) return publish({ ...toast, message: "DISMISS" });
-        return toast;
-      });
-    } else {
-      toasts = toasts.map((toast) => publish({ ...toast, message: "DISMISS" }));
-    }
+    const queued = toastQueue.filter((toast) => id == null || toast.id === id);
+    toastQueue = toastQueue.filter((toast) => id != null && toast.id !== id);
+    queued.forEach((toast) => {
+      dismissedToasts.add(toast.id);
+      promiseTokens.delete(toast.id);
+    });
+    const changed = toasts.filter((toast) => (id == null || toast.id === id) && !closingToasts.has(toast.id));
+    changed.forEach((toast) => closingToasts.add(toast.id));
+    toasts = toasts.map((toast) => closingToasts.has(toast.id) ? {
+      ...toast,
+      message: "DISMISS"
+    } : toast);
+    publish(...changed.map((toast) => ({
+      ...toast,
+      message: "DISMISS"
+    })));
   };
   const isVisible = (id) => {
     return !dismissedToasts.has(id) && !!toasts.find((toast) => toast.id === id);
@@ -1112,12 +1598,14 @@ function createToastStore(props = {}) {
   const isDismissed = (id) => {
     return dismissedToasts.has(id);
   };
-  const expand = () => {
-    toasts = toasts.map((toast) => publish({ ...toast, stacked: true }));
+  const subscribeLayout = (subscriber) => {
+    layoutSubscribers.add(subscriber);
+    return () => {
+      layoutSubscribers.delete(subscriber);
+    };
   };
-  const collapse = () => {
-    toasts = toasts.map((toast) => publish({ ...toast, stacked: false }));
-  };
+  const expand = () => layoutSubscribers.forEach((subscriber) => subscriber(true));
+  const collapse = () => layoutSubscribers.forEach((subscriber) => subscriber(false));
   return {
     attrs,
     subscribe,
@@ -1138,20 +1626,22 @@ function createToastStore(props = {}) {
     isVisible,
     isDismissed,
     expand,
-    collapse
+    collapse,
+    subscribeLayout
   };
 }
 var isHttpResponse = (data) => {
   return data && typeof data === "object" && "ok" in data && typeof data.ok === "boolean" && "status" in data && typeof data.status === "number";
 };
 
-// ../node_modules/.pnpm/@zag-js+toast@1.43.3/node_modules/@zag-js/toast/dist/index.mjs
+// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/index.mjs
 var group = {
   connect: groupConnect,
   machine: groupMachine
 };
 
 // components/toast.ts
+var toastParts = anatomy.build();
 function actionClassTokens(action) {
   if (action == null || typeof action !== "object") return [];
   const cn = action.className;
@@ -1175,35 +1665,34 @@ var ToastItem = class extends Component {
     this.duration = props.duration;
     this.showLoading = props.meta?.loading === true;
     this.hadAction = Boolean(props.action?.label);
-    this.el.setAttribute("data-scope", "toast");
-    this.el.setAttribute("data-part", "root");
+    this.el.setAttribute(toastParts.root.attr, this.machine.scope.id ?? "");
     this.el.innerHTML = `
-      <span data-scope="toast" data-part="ghost-before"></span>
+      <span data-toast-ghost-before></span>
 
-      <div data-scope="toast" data-part="content">
-        <div data-scope="toast" data-part="progressbar"></div>
-        <div data-scope="toast" data-part="header">
-          <div data-scope="toast" data-part="loading-spinner" style="display: none;"></div>
-          <div data-scope="toast" data-part="title"></div>
-          <button type="button" data-scope="toast" data-part="close-trigger"></button>
+      <div data-toast-content>
+        <div data-toast-progressbar></div>
+        <div data-toast-header>
+          <div data-toast-loading-spinner style="display: none;"></div>
+          <div data-toast-title></div>
+          <button type="button" data-toast-close-trigger></button>
         </div>
-        <div data-scope="toast" data-part="description"></div>
-        <div data-scope="toast" data-part="actions">
-          <button type="button" data-scope="toast" data-part="action-trigger" hidden></button>
+        <div data-toast-description></div>
+        <div data-toast-actions>
+          <button type="button" data-toast-action-trigger hidden></button>
         </div>
       </div>
 
-      <span data-scope="toast" data-part="ghost-after"></span>
+      <span data-toast-ghost-after></span>
     `;
     this.parts = {
-      title: this.el.querySelector('[data-part="title"]'),
-      description: this.el.querySelector('[data-part="description"]'),
-      close: this.el.querySelector('[data-part="close-trigger"]'),
-      action: this.el.querySelector('[data-part="action-trigger"]'),
-      ghostBefore: this.el.querySelector('[data-part="ghost-before"]'),
-      ghostAfter: this.el.querySelector('[data-part="ghost-after"]'),
-      progressbar: this.el.querySelector('[data-part="progressbar"]'),
-      loadingSpinner: this.el.querySelector('[data-part="loading-spinner"]')
+      title: this.el.querySelector(partSelector(toastParts.title)),
+      description: this.el.querySelector(partSelector(toastParts.description)),
+      close: this.el.querySelector(partSelector(toastParts.closeTrigger)),
+      action: this.el.querySelector(partSelector(toastParts.actionTrigger)),
+      ghostBefore: this.el.querySelector(partSelector(corexPart("toast", "ghost-before"))),
+      ghostAfter: this.el.querySelector(partSelector(corexPart("toast", "ghost-after"))),
+      progressbar: this.el.querySelector(partSelector(corexPart("toast", "progressbar"))),
+      loadingSpinner: this.el.querySelector(partSelector(corexPart("toast", "loading-spinner")))
     };
   }
   updateProps(props) {
@@ -1245,8 +1734,7 @@ var ToastItem = class extends Component {
     if (this.hadAction && !hasAction) {
       const next = document.createElement("button");
       next.type = "button";
-      next.setAttribute("data-scope", "toast");
-      next.setAttribute("data-part", "action-trigger");
+      next.setAttribute(toastParts.actionTrigger.attr, this.machine.scope.id ?? "");
       next.hidden = true;
       this.parts.action.replaceWith(next);
       this.parts.action = next;
@@ -1311,10 +1799,9 @@ var ToastGroup = class extends Component {
   constructor(el, props) {
     super(el, props);
     this.store = props.store;
-    this.groupEl = el.querySelector('[data-part="group"]') ?? (() => {
+    this.groupEl = el.querySelector(partSelector(toastParts.group)) ?? (() => {
       const g = document.createElement("div");
-      g.setAttribute("data-scope", "toast");
-      g.setAttribute("data-part", "group");
+      g.setAttribute(toastParts.group.attr, this.machine.scope.id ?? "");
       el.appendChild(g);
       return g;
     })();
@@ -1333,8 +1820,7 @@ var ToastGroup = class extends Component {
       let item = this.toastComponents.get(toastData.id);
       if (!item) {
         const el = document.createElement("div");
-        el.setAttribute("data-scope", "toast");
-        el.setAttribute("data-part", "root");
+        el.setAttribute(toastParts.root.attr, "");
         this.groupEl.appendChild(el);
         item = new ToastItem(el, {
           ...toastData,

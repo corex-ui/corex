@@ -2,8 +2,8 @@ defmodule Corex.NativeInput do
   @moduledoc ~S'''
   Unified native input component based on  [Phoenix Core Components](https://hexdocs.pm/phoenix/components.html#corecomponents)
   Used for text, textarea, date, datetime-local, time, month, week, email, url, tel, search, color, number, password, checkbox, radio, and select.
-  Optional icon slot and shared styling via data-scope="native-input".
-  Uses same data-part structure as Corex components (root, label, control, input, error) for consistency.
+  Optional icon slot and shared styling via `data-native-input-*`.
+  Uses the same part attributes as Corex components (`data-native-input-root`, label, control, input, error).
 
   The icon slot is ignored for textarea, date/time types, color, number, checkbox, radio, and select.
 
@@ -94,15 +94,15 @@ defmodule Corex.NativeInput do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `native-input.css`, then set `class="native-input"` on `<.native_input>`.
+  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `native-input.css`, then set `class="native-input"` on `<.native_input>`.
 
   ```css
-  [data-scope="native-input"][data-part="root"] {}
-  [data-scope="native-input"][data-part="label"] {}
-  [data-scope="native-input"][data-part="control"] {}
-  [data-scope="native-input"][data-part="icon"] {}
-  [data-scope="native-input"][data-part="input"] {}
-  [data-scope="native-input"][data-part="error"] {}
+  [data-native-input-root] {}
+  [data-native-input-label] {}
+  [data-native-input-control] {}
+  [data-native-input-icon] {}
+  [data-native-input-input] {}
+  [data-native-input-error] {}
   ```
 
   The root has `data-no-icon` when no icon is shown (icon slot empty or type is textarea/date/time), so the input uses full-width padding. Use the class `native-input` for default Corex styling.
@@ -220,30 +220,29 @@ defmodule Corex.NativeInput do
       end)
 
     ~H"""
-    <div id={@id} class={@class} data-scope="native-input" data-part="root" data-invalid={@invalid && ""} data-readonly={@read_only && ""}>
-      <div data-scope="native-input" data-part="control">
+    <div id={@id} class={@class} data-native-input-root data-invalid={@invalid && ""} data-readonly={@read_only && ""}>
+      <div data-native-input-control>
         <input
           type="hidden"
           name={@name}
           value="false"
           disabled={@rest[:disabled]}
         />
-        <label data-scope="native-input" data-part="label" for={"#{@id}-input"}>
+        <label data-native-input-label for={"#{@id}-input"}>
           <input
             type="checkbox"
             id={"#{@id}-input"}
             name={@name}
             value="true"
             checked={@checked}
-            data-scope="native-input"
-            data-part="input"
+            data-native-input-input
             data-invalid={@invalid && ""}
             {@rest}
           />
           <span :for={label <- @label} >{render_slot(label)}</span>
         </label>
       </div>
-      <div :for={msg <- @errors} class={error_wrapper_class(@error)} data-scope="native-input" data-part="error">
+      <div :for={msg <- @errors} class={error_wrapper_class(@error)} data-native-input-error>
         <%= if @error != [] do %>
           {render_slot(@error, msg)}
         <% else %>
@@ -262,17 +261,16 @@ defmodule Corex.NativeInput do
       |> assign_new(:value, fn -> nil end)
 
     ~H"""
-    <div id={@id} class={@class} data-scope="native-input" data-part="root" data-invalid={@invalid && ""} data-readonly={@read_only && ""}>
-      <label :for={label <- @label} data-scope="native-input" data-part="label" for={"#{@id}-input"}>
+    <div id={@id} class={@class} data-native-input-root data-invalid={@invalid && ""} data-readonly={@read_only && ""}>
+      <label :for={label <- @label} data-native-input-label for={"#{@id}-input"}>
         {render_slot(label)}
       </label>
-      <div data-scope="native-input" data-part="control">
+      <div data-native-input-control>
         <select
           id={"#{@id}-input"}
           name={@name}
           multiple={@multiple}
-          data-scope="native-input"
-          data-part="input"
+          data-native-input-input
           data-invalid={@invalid && ""}
           {@rest}
         >
@@ -280,7 +278,7 @@ defmodule Corex.NativeInput do
           {Phoenix.HTML.Form.options_for_select(@options || [], @value)}
         </select>
       </div>
-      <div :for={msg <- @errors} class={error_wrapper_class(@error)} data-scope="native-input" data-part="error">
+      <div :for={msg <- @errors} class={error_wrapper_class(@error)} data-native-input-error>
         <%= if @error != [] do %>
           {render_slot(@error, msg)}
         <% else %>
@@ -300,27 +298,26 @@ defmodule Corex.NativeInput do
       |> assign(:options, assigns[:options] || [])
 
     ~H"""
-    <div id={@id} class={@class} data-scope="native-input" data-part="root" data-invalid={@invalid && ""} data-readonly={@read_only && ""}>
-    <label :for={label <- @label} data-scope="native-input" data-part="label">
+    <div id={@id} class={@class} data-native-input-root data-invalid={@invalid && ""} data-readonly={@read_only && ""}>
+    <label :for={label <- @label} data-native-input-label>
     {render_slot(label)}
       </label>
-      <div data-scope="native-input" data-part="control" data-has-items>
-        <div :for={{opt_label, opt_value} <- @options} data-scope="native-input" data-part="item">
+      <div data-native-input-control data-has-items>
+        <div :for={{opt_label, opt_value} <- @options} data-native-input-item>
           <input
             type="radio"
             id={"#{@id}-input-#{opt_value}"}
             name={@name}
             value={opt_value}
             checked={to_string(@value || "") == to_string(opt_value)}
-            data-scope="native-input"
-            data-part="input"
+            data-native-input-input
             data-invalid={@invalid && ""}
             {@rest}
           />
           <label for={"#{@id}-input-#{opt_value}"} data-invalid={@invalid && ""}>{opt_label}</label>
         </div>
       </div>
-      <div :for={msg <- @errors} class={error_wrapper_class(@error)} data-scope="native-input" data-part="error">
+      <div :for={msg <- @errors} class={error_wrapper_class(@error)} data-native-input-error>
         <%= if @error != [] do %>
           {render_slot(@error, msg)}
         <% else %>
@@ -341,20 +338,19 @@ defmodule Corex.NativeInput do
 
     ~H"""
     <div id={@id} class={@class} data-no-icon={if @show_icon, do: nil, else: ""} data-invalid={@invalid && ""}>
-      <div data-scope="native-input" data-part="root" data-readonly={@read_only && ""}>
-        <label :for={label <- @label} class={Map.get(label, :class, nil)} data-scope="native-input" data-part="label" for={"#{@id}-input"}>
+      <div data-native-input-root data-readonly={@read_only && ""}>
+        <label :for={label <- @label} class={Map.get(label, :class, nil)} data-native-input-label for={"#{@id}-input"}>
           {render_slot(label)}
         </label>
-        <div data-scope="native-input" data-part="control">
-          <span :if={@show_icon} :for={icon <- @icon} class={Map.get(icon, :class, nil)} data-scope="native-input" data-part="icon">
+        <div data-native-input-control>
+          <span :if={@show_icon} :for={icon <- @icon} class={Map.get(icon, :class, nil)} data-native-input-icon>
             {render_slot(icon)}
           </span>
           <textarea
             :if={@type == "textarea"}
             id={"#{@id}-input"}
             name={@name}
-            data-scope="native-input"
-            data-part="input"
+            data-native-input-input
             data-invalid={@invalid && ""}
             {@rest}
           >{Phoenix.HTML.Form.normalize_value("textarea", @value)}</textarea>
@@ -364,14 +360,13 @@ defmodule Corex.NativeInput do
             id={"#{@id}-input"}
             name={@name}
             value={Phoenix.HTML.Form.normalize_value(@type, @value)}
-            data-scope="native-input"
-            data-part="input"
+            data-native-input-input
             data-invalid={@invalid && ""}
             {@rest}
           />
         </div>
       </div>
-      <div :for={msg <- @errors} class={error_wrapper_class(@error)} data-scope="native-input" data-part="error">
+      <div :for={msg <- @errors} class={error_wrapper_class(@error)} data-native-input-error>
         <%= if @error != [] do %>
           {render_slot(@error, msg)}
         <% else %>

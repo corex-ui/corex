@@ -1,13 +1,11 @@
 import {
-  setRafTimeout
-} from "./chunks/chunk-4Z6E5U4O.mjs";
-import {
   idMatches,
   notifyChange,
   readPayloadId
 } from "./chunks/chunk-EAQ6WQNO.mjs";
 import {
   Component,
+  Timeout,
   VanillaMachine,
   canPushEvent,
   createAnatomy,
@@ -16,89 +14,62 @@ import {
   dataAttr,
   getNumber,
   getString,
-  getWindow,
   mergeWithDefault,
   setElementValue
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+} from "./chunks/chunk-ZEER4TUN.mjs";
 
-// ../node_modules/.pnpm/@zag-js+clipboard@1.43.3/node_modules/@zag-js/clipboard/dist/clipboard.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+clipboard@2.0.0-next.4/node_modules/@zag-js/clipboard/dist/clipboard.anatomy.mjs
 var anatomy = createAnatomy("clipboard").parts("root", "control", "trigger", "indicator", "input", "label");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+clipboard@1.43.3/node_modules/@zag-js/clipboard/dist/clipboard.dom.mjs
-var getRootId = (ctx) => ctx.ids?.root ?? `clip:${ctx.id}`;
-var getInputId = (ctx) => ctx.ids?.input ?? `clip:${ctx.id}:input`;
-var getLabelId = (ctx) => ctx.ids?.label ?? `clip:${ctx.id}:label`;
-var getInputEl = (ctx) => ctx.getById(getInputId(ctx));
-var writeToClipboard = (ctx, value) => copyText(ctx.getDoc(), value);
-function createNode(doc, text) {
-  const node = doc.createElement("pre");
-  Object.assign(node.style, {
-    width: "1px",
-    height: "1px",
-    position: "fixed",
-    top: "5px"
-  });
-  node.textContent = text;
-  return node;
-}
-function copyNode(node) {
-  const win = getWindow(node);
-  const selection = win.getSelection();
-  if (selection == null) {
-    return Promise.reject(new Error());
-  }
-  selection.removeAllRanges();
-  const doc = node.ownerDocument;
-  const range = doc.createRange();
-  range.selectNodeContents(node);
-  selection.addRange(range);
-  doc.execCommand("copy");
-  selection.removeAllRanges();
-  return Promise.resolve();
-}
-function copyText(doc, text) {
-  const win = doc.defaultView || window;
-  if (win.navigator.clipboard?.writeText !== void 0) {
-    return win.navigator.clipboard.writeText(text);
-  }
-  if (!doc.body) {
-    return Promise.reject(new Error());
-  }
-  const node = createNode(doc, text);
-  doc.body.appendChild(node);
-  copyNode(node);
-  doc.body.removeChild(node);
-  return Promise.resolve();
-}
-
-// ../node_modules/.pnpm/@zag-js+clipboard@1.43.3/node_modules/@zag-js/clipboard/dist/clipboard.connect.mjs
-var defaultTranslations = {
-  triggerLabel: (copied) => copied ? "Copied to clipboard" : "Copy to clipboard"
+// ../node_modules/.pnpm/@zag-js+clipboard@2.0.0-next.4/node_modules/@zag-js/clipboard/dist/clipboard.dom.mjs
+var getInputId = (ctx) => ctx.ids?.input ?? `${ctx.id}:input`;
+var getLabelId = (ctx) => ctx.ids?.label ?? `${ctx.id}:label`;
+var getInputEl = (ctx) => ctx.query(ctx.selector(parts.input));
+var writeToClipboard = (ctx, value) => {
+  const clipboard = ctx.getWin().navigator.clipboard;
+  if (!clipboard) return Promise.reject(/* @__PURE__ */ new Error("The Clipboard API is not available"));
+  return clipboard.writeText(value);
 };
+
+// ../node_modules/.pnpm/@zag-js+clipboard@2.0.0-next.4/node_modules/@zag-js/clipboard/dist/clipboard.connect.mjs
+var defaultTranslations = { triggerLabel: (copied) => copied ? "Copied to clipboard" : "Copy to clipboard" };
 function connect(service, normalize) {
   const { state, send, context, scope, prop } = service;
   const copied = state.matches("copied");
   const translations = mergeWithDefault(defaultTranslations, prop("translations"));
+  function getRootState() {
+    return { copied };
+  }
+  function getIndicatorState(props) {
+    return {
+      copied: props.copied,
+      visible: props.copied === copied
+    };
+  }
   return {
     copied,
     value: context.get("value"),
     setValue(value) {
-      send({ type: "VALUE.SET", value });
+      send({
+        type: "VALUE.SET",
+        value
+      });
     },
     copy() {
       send({ type: "COPY" });
     },
+    getRootState,
     getRootProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.root.attrs,
-        "data-copied": dataAttr(copied),
-        id: getRootId(scope)
+        ...parts.root.attrs(scope.id),
+        "data-copied": dataAttr(rootState.copied)
       });
     },
     getLabelProps() {
       return normalize.label({
-        ...parts.label.attrs,
+        ...parts.label.attrs(scope.id),
         htmlFor: getInputId(scope),
         "data-copied": dataAttr(copied),
         id: getLabelId(scope)
@@ -106,13 +77,13 @@ function connect(service, normalize) {
     },
     getControlProps() {
       return normalize.element({
-        ...parts.control.attrs,
+        ...parts.control.attrs(scope.id),
         "data-copied": dataAttr(copied)
       });
     },
     getInputProps() {
       return normalize.input({
-        ...parts.input.attrs,
+        ...parts.input.attrs(scope.id),
         defaultValue: context.get("value"),
         "data-copied": dataAttr(copied),
         readOnly: true,
@@ -128,7 +99,7 @@ function connect(service, normalize) {
     },
     getTriggerProps() {
       return normalize.button({
-        ...parts.trigger.attrs,
+        ...parts.trigger.attrs(scope.id),
         type: "button",
         "aria-label": translations.triggerLabel?.(copied),
         "data-copied": dataAttr(copied),
@@ -137,16 +108,18 @@ function connect(service, normalize) {
         }
       });
     },
+    getIndicatorState,
     getIndicatorProps(props) {
+      const indicatorState = getIndicatorState(props);
       return normalize.element({
-        ...parts.indicator.attrs,
-        hidden: props.copied !== copied
+        ...parts.indicator.attrs(scope.id),
+        hidden: !indicatorState.visible
       });
     }
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+clipboard@1.43.3/node_modules/@zag-js/clipboard/dist/clipboard.machine.mjs
+// ../node_modules/.pnpm/@zag-js+clipboard@2.0.0-next.4/node_modules/@zag-js/clipboard/dist/clipboard.machine.mjs
 var machine = createMachine({
   props({ props }) {
     return {
@@ -159,15 +132,13 @@ var machine = createMachine({
     return "idle";
   },
   context({ prop, bindable }) {
-    return {
-      value: bindable(() => ({
-        defaultValue: prop("defaultValue"),
-        value: prop("value"),
-        onChange(value) {
-          prop("onValueChange")?.({ value });
-        }
-      }))
-    };
+    return { value: bindable(() => ({
+      defaultValue: prop("defaultValue"),
+      value: prop("value"),
+      onChange(value) {
+        prop("onValueChange")?.({ value });
+      }
+    })) };
   },
   watch({ track, context, action }) {
     track([() => context.get("value")], () => {
@@ -175,56 +146,60 @@ var machine = createMachine({
     });
   },
   on: {
-    "VALUE.SET": {
-      actions: ["setValue"]
-    },
-    COPY: {
+    "VALUE.SET": { actions: ["setValue"] },
+    COPY: { actions: ["copyToClipboard"] },
+    "COPY.SUCCESS": {
       target: "copied",
-      actions: ["copyToClipboard", "invokeOnCopy"]
+      reenter: true,
+      actions: ["invokeOnCopy"]
+    },
+    "INPUT.COPY": {
+      target: "copied",
+      reenter: true,
+      actions: ["invokeOnCopy"]
+    },
+    "COPY.ERROR": {
+      target: "idle",
+      actions: ["invokeOnCopyError"]
     }
   },
   states: {
-    idle: {
-      on: {
-        "INPUT.COPY": {
-          target: "copied",
-          actions: ["invokeOnCopy"]
-        }
-      }
-    },
+    idle: {},
     copied: {
       effects: ["waitForTimeout"],
-      on: {
-        "COPY.DONE": {
-          target: "idle"
-        },
-        COPY: {
-          target: "copied",
-          actions: ["copyToClipboard", "invokeOnCopy"]
-        },
-        "INPUT.COPY": {
-          actions: ["invokeOnCopy"]
-        }
-      }
+      on: { "COPY.DONE": {
+        target: "idle",
+        actions: ["invokeOnCopyEnd"]
+      } }
     }
   },
   implementations: {
-    effects: {
-      waitForTimeout({ prop, send }) {
-        return setRafTimeout(() => {
-          send({ type: "COPY.DONE" });
-        }, prop("timeout"));
-      }
-    },
+    effects: { waitForTimeout({ prop, send }) {
+      const timeout = Timeout.create();
+      timeout.start(prop("timeout"), () => send({ type: "COPY.DONE" }));
+      return timeout.cancel;
+    } },
     actions: {
       setValue({ context, event }) {
         context.set("value", event.value);
       },
-      copyToClipboard({ context, scope }) {
-        writeToClipboard(scope, context.get("value"));
+      copyToClipboard({ context, scope, send }) {
+        writeToClipboard(scope, context.get("value")).then(() => send({ type: "COPY.SUCCESS" }), (error) => send({
+          type: "COPY.ERROR",
+          error
+        }));
       },
       invokeOnCopy({ prop }) {
         prop("onStatusChange")?.({ copied: true });
+      },
+      invokeOnCopyEnd({ prop }) {
+        prop("onStatusChange")?.({ copied: false });
+      },
+      invokeOnCopyError({ prop, event }) {
+        prop("onStatusChange")?.({
+          copied: false,
+          error: event.error
+        });
       },
       syncInputElement({ context, scope }) {
         const inputEl = getInputEl(scope);
@@ -236,6 +211,7 @@ var machine = createMachine({
 });
 
 // components/clipboard.ts
+var parts2 = anatomy.build();
 var Clipboard = class extends Component {
   initMachine(props) {
     return new VanillaMachine(machine, props);
@@ -244,23 +220,17 @@ var Clipboard = class extends Component {
     return this.zagConnect(connect);
   }
   render() {
-    const rootEl = this.el.querySelector('[data-scope="clipboard"][data-part="root"]');
+    const rootEl = this.queryPart(parts2.root);
     if (rootEl) {
       this.spreadProps(rootEl, this.api.getRootProps());
-      const labelEl = rootEl.querySelector(
-        '[data-scope="clipboard"][data-part="label"]'
-      );
+      const labelEl = this.queryPart(parts2.label, { root: rootEl });
       if (labelEl) {
         this.spreadProps(labelEl, this.api.getLabelProps());
       }
-      const controlEl = rootEl.querySelector(
-        '[data-scope="clipboard"][data-part="control"]'
-      );
+      const controlEl = this.queryPart(parts2.control, { root: rootEl });
       if (controlEl) {
         this.spreadProps(controlEl, this.api.getControlProps());
-        const inputEl = controlEl.querySelector(
-          '[data-scope="clipboard"][data-part="input"]'
-        );
+        const inputEl = this.queryPart(parts2.input, { root: controlEl });
         if (inputEl) {
           const inputProps = { ...this.api.getInputProps() };
           const inputAriaLabel = this.el.dataset.inputAriaLabel;
@@ -269,9 +239,7 @@ var Clipboard = class extends Component {
           }
           this.spreadProps(inputEl, inputProps);
         }
-        const triggerEl = controlEl.querySelector(
-          '[data-scope="clipboard"][data-part="trigger"]'
-        );
+        const triggerEl = this.queryPart(parts2.trigger, { root: controlEl });
         if (triggerEl) {
           const triggerProps = { ...this.api.getTriggerProps() };
           const ariaLabel = this.el.dataset.triggerAriaLabel;

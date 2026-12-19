@@ -178,15 +178,6 @@ export function syncInputFormAssociation(input: HTMLElement | null, hookEl: HTML
 /**
  * The Zag api getter for a part, e.g. `clear-trigger` to `getClearTriggerProps`.
  */
-export function partPropsMethod(part: string): string {
-  const camel = part
-    .split("-")
-    .map((segment) => segment.charAt(0).toUpperCase() + segment.slice(1))
-    .join("");
-
-  return `get${camel}Props`;
-}
-
 export function safeParseJson<T>(raw: string | null | undefined, fallback: T): T {
   if (raw == null || raw === "") return fallback;
   try {

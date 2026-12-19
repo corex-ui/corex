@@ -10,11 +10,11 @@ defmodule Corex.AccordionTest do
     test "renders with items" do
       items = Corex.Content.new([%{label: "T1", content: "C1"}])
       html = render_component(&Accordion.accordion/1, id: "test-accordion", items: items)
-      assert html =~ ~r/data-scope="accordion"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-accordion-/
+      assert html =~ ~r/data-accordion-root/
       assert html =~ ~r//
-      assert html =~ ~r/data-part="item-trigger"/
-      assert html =~ ~r/data-part="item-content"/
+      assert html =~ ~r/data-accordion-item-trigger/
+      assert html =~ ~r/data-accordion-item-content/
       assert html =~ ~r/T1/
       assert html =~ ~r/C1/
     end
@@ -25,37 +25,37 @@ defmodule Corex.AccordionTest do
           orientation: "horizontal"
         )
 
-      assert html =~ ~r/data-scope="accordion"/
+      assert html =~ ~r/data-accordion-/
       assert html =~ ~r/data-orientation="horizontal"/
     end
 
     test "renders with collapsible false" do
       html = render_component(&CorexTest.ComponentHelpers.render_accordion/1, collapsible: false)
-      assert html =~ ~r/data-scope="accordion"/
+      assert html =~ ~r/data-accordion-/
     end
 
     test "renders with multiple false" do
       html = render_component(&CorexTest.ComponentHelpers.render_accordion/1, multiple: false)
-      assert html =~ ~r/data-scope="accordion"/
+      assert html =~ ~r/data-accordion-/
     end
 
     test "renders with dir rtl" do
       html = render_component(&CorexTest.ComponentHelpers.render_accordion/1, dir: "rtl")
-      assert html =~ ~r/data-scope="accordion"/
+      assert html =~ ~r/data-accordion-/
       assert html =~ ~r/dir="rtl"/
     end
 
     test "renders with indicator slot" do
       html = render_component(&CorexTest.ComponentHelpers.render_accordion_with_indicator/1, [])
-      assert html =~ ~r/data-scope="accordion"/
-      assert html =~ ~r/data-part="item-indicator"/
+      assert html =~ ~r/data-accordion-/
+      assert html =~ ~r/data-accordion-item-indicator/
     end
 
     test "renders with custom trigger and content slots" do
       html =
         render_component(&CorexTest.ComponentHelpers.render_accordion_with_custom_slots/1, [])
 
-      assert html =~ ~r/data-scope="accordion"/
+      assert html =~ ~r/data-accordion-/
       assert html =~ ~r/data-trigger/
       assert html =~ ~r/data-content/
       assert html =~ ~r/Custom/
@@ -63,8 +63,8 @@ defmodule Corex.AccordionTest do
 
     test "renders accordion_skeleton" do
       html = render_component(&Accordion.accordion_skeleton/1, [])
-      assert html =~ ~r/data-scope="accordion"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-accordion-/
+      assert html =~ ~r/data-accordion-root/
     end
 
     test "renders with all attributes and custom slots and indicator" do

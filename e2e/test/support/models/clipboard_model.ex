@@ -62,7 +62,7 @@ defmodule E2eWeb.ClipboardModel do
 
     click(
       session,
-      css(~s|##{host_dom_id} [data-scope="clipboard"][data-part="trigger"]|, visible: :any)
+      css(~s|##{host_dom_id} [data-clipboard-trigger]|, visible: :any)
     )
 
     session
@@ -72,7 +72,7 @@ defmodule E2eWeb.ClipboardModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="clipboard"][data-part="trigger"][data-copied]|,
+        ~s|##{host_dom_id} [data-clipboard-trigger][data-copied]|,
         visible: :any
       ),
       opts
@@ -96,6 +96,6 @@ defmodule E2eWeb.ClipboardModel do
   end
 
   def clipboard_events_log_has_row?(session) do
-    has?(session, css("#clipboard-events-log tr[data-part='row']"))
+    has?(session, css("#clipboard-events-log tr[data-data-table-row]"))
   end
 end

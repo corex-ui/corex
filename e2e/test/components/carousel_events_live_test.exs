@@ -13,7 +13,7 @@ defmodule E2eWeb.CarouselEventsLiveTest do
         "pageSnapPoint" => 448
       })
 
-    assert html =~ ~S(data-part="row")
+    assert html =~ ~S(data-data-table-row)
     assert html =~ "448"
   end
 
@@ -27,7 +27,7 @@ defmodule E2eWeb.CarouselEventsLiveTest do
         "pageSnapPoint" => 896
       })
 
-    assert html =~ ~S(data-part="row")
+    assert html =~ ~S(data-data-table-row)
     assert html =~ "2"
     assert html =~ "896"
   end
