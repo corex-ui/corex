@@ -1,0 +1,130 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "number-input",
+  "package": "@zag-js/number-input",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-number-input-root": "props",
+        "data-readonly": "state",
+        "dir": "structure"
+      }
+    },
+    "label": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-number-input-label": "props",
+        "data-readonly": "state",
+        "data-required": "state",
+        "dir": "structure",
+        "for": "structure",
+        "id": "structure"
+      }
+    },
+    "input": {
+      "attrs": {
+        "aria-invalid": "state",
+        "aria-roledescription": "state",
+        "autocomplete": "structure",
+        "autocorrect": "structure",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-number-input-input": "props",
+        "data-readonly": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "inputmode": "structure",
+        "pattern": "structure",
+        "readonly": "structure",
+        "required": "structure",
+        "spellcheck": "structure",
+        "type": "structure",
+        "value": "structure"
+      }
+    },
+    "control": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-invalid": "state",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-number-input-control": "props",
+        "data-readonly": "state",
+        "dir": "structure",
+        "role": "structure"
+      }
+    },
+    "valueText": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-number-input-value-text": "props",
+        "dir": "structure"
+      }
+    },
+    "incrementTrigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-number-input-increment-trigger": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "style": "state",
+        "tabindex": "state",
+        "type": "structure"
+      }
+    },
+    "decrementTrigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-number-input-decrement-trigger": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "style": "state",
+        "tabindex": "state",
+        "type": "structure"
+      }
+    },
+    "scrubber": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-number-input-scrubber": "props",
+        "dir": "structure",
+        "role": "structure",
+        "style": "state"
+      }
+    },
+    "scrubberCursor": {
+      "attrs": {
+        "data-number-input-scrubber-cursor": "props",
+        "hidden": "state",
+        "style": "state"
+      }
+    },
+    "hiddenInput": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-number-input-hidden-input": "props",
+        "disabled": "structure",
+        "form": "structure",
+        "id": "structure",
+        "name": "structure",
+        "readonly": "structure",
+        "required": "structure",
+        "step": "structure",
+        "style": "state",
+        "tabindex": "state",
+        "type": "structure",
+        "value": "structure"
+      }
+    }
+  }
+}

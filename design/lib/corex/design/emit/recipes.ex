@@ -181,6 +181,7 @@ defmodule Corex.Design.Emit.Recipes do
   defp selection_states do
     [
       "[data-state=\"on\"]",
+      "[data-pressed]",
       "[data-state=\"checked\"]",
       "[data-selected]",
       "[data-in-range]",
@@ -507,23 +508,19 @@ defmodule Corex.Design.Emit.Recipes do
         }
       }
 
-      & [data-part="branch-indicator"],
-      & [data-part="item-indicator"] {
+      & [data-tree-view-node-indicator] {
         transition: transform var(--duration-slow) ease;
       }
 
-      & [data-part="branch-indicator"][data-state="open"],
-      & [data-part="item-indicator"][data-state="open"] {
+      & [data-tree-view-node-indicator][data-state="open"] {
         transform: rotate(90deg) !important;
       }
 
-      [dir="rtl"] & [data-part="branch-indicator"][data-state="open"],
-      [dir="rtl"] & [data-part="item-indicator"][data-state="open"] {
+      [dir="rtl"] & [data-tree-view-node-indicator][data-state="open"] {
         transform: rotate(-90deg) !important;
       }
 
-      & [data-part="item-text"],
-      & [data-part="branch-text"] {
+      & [data-tree-view-node-text] {
         display: flex;
         gap: var(--ctl-space, var(--spacing-space));
         width: 100%;
@@ -532,10 +529,8 @@ defmodule Corex.Design.Emit.Recipes do
         flex: 1;
       }
 
-      & [data-part="item-text"] > *,
-      & [data-part="branch-text"] > *,
-      & [data-part="item-indicator"] > *,
-      & [data-part="branch-indicator"] > * {
+      & [data-tree-view-node-text] > *,
+      & [data-tree-view-node-indicator] > * {
         color: inherit;
       }
     """

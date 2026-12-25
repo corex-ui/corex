@@ -12,11 +12,11 @@ describe("findAccordionContent matrix", () => {
   it.each(["a", "b", "missing"] as const)("%#", (value) => {
     const root = document.createElement("div");
     root.innerHTML = `
-      <div data-scope="accordion" data-part="item" data-value="a">
-        <div data-part="item-content">A</div>
+      <div data-accordion-item data-value="a">
+        <div data-accordion-item-content>A</div>
       </div>
-      <div data-scope="accordion" data-part="item" data-value="b">
-        <div data-part="item-content">B</div>
+      <div data-accordion-item data-value="b">
+        <div data-accordion-item-content>B</div>
       </div>
     `;
     const el = findAccordionContent(root, value);
@@ -29,8 +29,8 @@ describe("findTreeBranch matrix", () => {
   it.each(["node-1", "node-2", "none"] as const)("%#", (value) => {
     const root = document.createElement("div");
     root.innerHTML = `
-      <div data-scope="tree-view" data-part="branch-content" data-value="node-1">N1</div>
-      <div data-scope="tree-view" data-part="branch-content" data-value="node-2">N2</div>
+      <div data-tree-view-node-group-content data-value="node-1">N1</div>
+      <div data-tree-view-node-group-content data-value="node-2">N2</div>
     `;
     const el = findTreeBranch(root, value);
     if (value === "none") expect(el).toBeNull();
@@ -42,8 +42,8 @@ describe("findDialog parts matrix", () => {
   it("finds backdrop and content", () => {
     const root = document.createElement("div");
     root.innerHTML = `
-      <div data-scope="dialog" data-part="backdrop"></div>
-      <div data-scope="dialog" data-part="content">Body</div>
+      <div data-dialog-backdrop></div>
+      <div data-dialog-content>Body</div>
     `;
     expect(findDialogBackdrop(root)).not.toBeNull();
     expect(findDialogContent(root)?.textContent).toBe("Body");

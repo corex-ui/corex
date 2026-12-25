@@ -1,0 +1,126 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "tags-input",
+  "package": "@zag-js/tags-input",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-empty": "props",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-tags-input-root": "props",
+        "dir": "structure"
+      }
+    },
+    "label": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "data-tags-input-label": "props",
+        "dir": "structure",
+        "for": "structure"
+      }
+    },
+    "control": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-tags-input-control": "props",
+        "dir": "structure",
+        "tabindex": "state"
+      }
+    },
+    "input": {
+      "attrs": {
+        "aria-invalid": "state",
+        "autocapitalize": "structure",
+        "autocomplete": "structure",
+        "autocorrect": "structure",
+        "data-empty": "props",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-tags-input-input": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "enterkeyhint": "structure",
+        "id": "structure",
+        "value": "structure"
+      }
+    },
+    "clearTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-readonly": "state",
+        "data-tags-input-clear-trigger": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "hidden": "state",
+        "type": "structure"
+      }
+    },
+    "item": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-tags-input-item": "props",
+        "dir": "structure"
+      }
+    },
+    "itemPreview": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-tags-input-item-preview": "props",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure"
+      }
+    },
+    "itemInput": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-tags-input-item-input": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "tabindex": "state",
+        "value": "structure"
+      }
+    },
+    "itemText": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-tags-input-item-text": "props",
+        "dir": "structure"
+      }
+    },
+    "itemRemoveTrigger": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-tags-input-item-remove-trigger": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "tabindex": "state",
+        "type": "structure"
+      }
+    },
+    "hiddenInput": {
+      "attrs": {
+        "disabled": "structure",
+        "form": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "readonly": "structure",
+        "required": "structure",
+        "type": "structure",
+        "value": "structure"
+      }
+    }
+  }
+}

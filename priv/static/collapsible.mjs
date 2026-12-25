@@ -1,10 +1,7 @@
 import {
-  toPx
-} from "./chunks/chunk-AJX2XHOK.mjs";
-import {
   readBooleanControlledZagProps,
   readBooleanControlledZagUpdate
-} from "./chunks/chunk-I5HWU3ET.mjs";
+} from "./chunks/chunk-ZGXHBDA3.mjs";
 import {
   createValueEmitter,
   idMatches,
@@ -13,8 +10,11 @@ import {
   readPayloadId
 } from "./chunks/chunk-EAQ6WQNO.mjs";
 import {
+  AnimationFrame,
   Component,
+  Timeout,
   VanillaMachine,
+  addDomEvent,
   canPushEvent,
   createAnatomy,
   createMachine,
@@ -30,20 +30,20 @@ import {
   observeChildren,
   raf,
   setAttribute,
-  setStyle
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+  setStyle,
+  toPx
+} from "./chunks/chunk-ZEER4TUN.mjs";
 
-// ../node_modules/.pnpm/@zag-js+collapsible@1.43.3/node_modules/@zag-js/collapsible/dist/collapsible.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+collapsible@2.0.0-next.4/node_modules/@zag-js/collapsible/dist/collapsible.anatomy.mjs
 var anatomy = createAnatomy("collapsible").parts("root", "trigger", "content", "indicator");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+collapsible@1.43.3/node_modules/@zag-js/collapsible/dist/collapsible.dom.mjs
-var getRootId = (ctx) => ctx.ids?.root ?? `collapsible:${ctx.id}`;
-var getContentId = (ctx) => ctx.ids?.content ?? `collapsible:${ctx.id}:content`;
-var getTriggerId = (ctx) => ctx.ids?.trigger ?? `collapsible:${ctx.id}:trigger`;
-var getContentEl = (ctx) => ctx.getById(getContentId(ctx));
+// ../node_modules/.pnpm/@zag-js+collapsible@2.0.0-next.4/node_modules/@zag-js/collapsible/dist/collapsible.dom.mjs
+var getContentId = (ctx) => ctx.ids?.content ?? `${ctx.id}:content`;
+var getTriggerId = (ctx) => ctx.ids?.trigger ?? `${ctx.id}:trigger`;
+var getContentEl = (ctx) => ctx.query(ctx.selector(parts.content));
 
-// ../node_modules/.pnpm/@zag-js+collapsible@1.43.3/node_modules/@zag-js/collapsible/dist/collapsible.connect.mjs
+// ../node_modules/.pnpm/@zag-js+collapsible@2.0.0-next.4/node_modules/@zag-js/collapsible/dist/collapsible.connect.mjs
 function connect(service, normalize) {
   const { state, send, context, scope, prop } = service;
   const visible = state.matches("open") || state.matches("closing");
@@ -56,7 +56,21 @@ function connect(service, normalize) {
   const hasCollapsedHeight = collapsedHeight != null;
   const hasCollapsedWidth = collapsedWidth != null;
   const hasCollapsedSize = hasCollapsedHeight || hasCollapsedWidth;
-  const skip = !context.get("initial") && open;
+  const hiddenValue = prop("hiddenUntilFound") ? "until-found" : true;
+  function getRootState() {
+    return {
+      open,
+      visible,
+      disabled
+    };
+  }
+  function getContentState() {
+    return {
+      ...getRootState(),
+      hasCollapsedSize,
+      instant: !context.get("initial") && open
+    };
+  }
   return {
     disabled,
     visible,
@@ -64,28 +78,34 @@ function connect(service, normalize) {
     measureSize() {
       send({ type: "size.measure" });
     },
-    setOpen(nextOpen) {
-      const open2 = state.matches("open");
-      if (open2 === nextOpen) return;
-      send({ type: nextOpen ? "open" : "close" });
-    },
-    getRootProps() {
-      return normalize.element({
-        ...parts.root.attrs,
-        "data-state": open ? "open" : "closed",
-        dir: prop("dir"),
-        id: getRootId(scope)
+    setOpen(nextOpen, reason = "script") {
+      send({
+        type: nextOpen ? "open" : "close",
+        src: reason,
+        replaces: "open"
       });
     },
-    getContentProps() {
+    getRootState,
+    getRootProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.content.attrs,
+        ...parts.root.attrs(scope.id),
+        "data-state": rootState.open ? "open" : "closed",
+        "data-disabled": dataAttr(rootState.disabled),
+        dir: prop("dir")
+      });
+    },
+    getContentState,
+    getContentProps() {
+      const contentState = getContentState();
+      return normalize.element({
+        ...parts.content.attrs(scope.id),
         id: getContentId(scope),
         "data-collapsible": "",
-        "data-state": skip ? void 0 : open ? "open" : "closed",
-        "data-disabled": dataAttr(disabled),
-        "data-has-collapsed-size": dataAttr(hasCollapsedSize),
-        hidden: !visible && !hasCollapsedSize,
+        "data-state": contentState.instant ? void 0 : contentState.open ? "open" : "closed",
+        "data-disabled": dataAttr(contentState.disabled),
+        "data-has-collapsed-size": dataAttr(contentState.hasCollapsedSize),
+        hidden: !contentState.visible && !contentState.hasCollapsedSize ? hiddenValue : false,
         dir: prop("dir"),
         style: {
           "--height": toPx(height),
@@ -106,110 +126,114 @@ function connect(service, normalize) {
       });
     },
     getTriggerProps() {
-      return normalize.element({
-        ...parts.trigger.attrs,
+      const rootState = getRootState();
+      return normalize.button({
+        ...parts.trigger.attrs(scope.id),
         id: getTriggerId(scope),
         dir: prop("dir"),
         type: "button",
-        "data-state": open ? "open" : "closed",
-        "data-disabled": dataAttr(disabled),
+        "data-state": rootState.open ? "open" : "closed",
+        "data-disabled": dataAttr(rootState.disabled),
+        disabled: rootState.disabled,
         "aria-controls": getContentId(scope),
-        "aria-expanded": visible || false,
+        "aria-expanded": rootState.visible || false,
         onClick(event) {
           if (event.defaultPrevented) return;
-          if (disabled) return;
-          send({ type: open ? "close" : "open" });
+          if (rootState.disabled) return;
+          send({
+            type: rootState.open ? "close" : "open",
+            src: "trigger-click"
+          });
         }
       });
     },
     getIndicatorProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.indicator.attrs,
+        ...parts.indicator.attrs(scope.id),
         dir: prop("dir"),
-        "data-state": open ? "open" : "closed",
-        "data-disabled": dataAttr(disabled)
+        "data-state": rootState.open ? "open" : "closed",
+        "data-disabled": dataAttr(rootState.disabled)
       });
     }
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+collapsible@1.43.3/node_modules/@zag-js/collapsible/dist/collapsible.machine.mjs
+// ../node_modules/.pnpm/@zag-js+collapsible@2.0.0-next.4/node_modules/@zag-js/collapsible/dist/collapsible.machine.mjs
 var machine = createMachine({
   initialState({ prop }) {
-    const open = prop("open") || prop("defaultOpen");
-    return open ? "open" : "closed";
+    return prop("open") || prop("defaultOpen") ? "open" : "closed";
   },
   context({ bindable }) {
     return {
       size: bindable(() => ({
-        defaultValue: { height: 0, width: 0 },
+        defaultValue: {
+          height: 0,
+          width: 0
+        },
         sync: true
       })),
-      initial: bindable(() => ({
-        defaultValue: false
-      }))
+      initial: bindable(() => ({ defaultValue: false }))
     };
   },
   refs() {
     return {
       cleanup: void 0,
-      stylesRef: void 0
+      stylesRef: void 0,
+      revealedByFind: false
     };
   },
   watch({ track, prop, action }) {
     track([() => prop("open")], () => {
-      action(["setInitial", "computeSize", "toggleVisibility"]);
+      action([
+        "setInitial",
+        "computeSize",
+        "toggleVisibility"
+      ]);
     });
   },
   exit: ["cleanupNode"],
   states: {
     closed: {
-      effects: ["trackTabbableElements"],
+      effects: ["trackTabbableElements", "trackBeforeMatch"],
       on: {
-        "controlled.open": {
-          target: "open"
-        },
-        open: [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnOpen"]
-          },
-          {
-            target: "open",
-            actions: ["setInitial", "computeSize", "invokeOnOpen"]
-          }
-        ]
+        "controlled.open": { target: "open" },
+        open: [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnOpen"]
+        }, {
+          target: "open",
+          actions: [
+            "setInitial",
+            "computeSize",
+            "invokeOnOpen"
+          ]
+        }]
       }
     },
     closing: {
       effects: ["trackExitAnimation"],
       on: {
-        "controlled.close": {
-          target: "closed"
-        },
-        "controlled.open": {
-          target: "open"
-        },
-        open: [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnOpen"]
-          },
-          {
-            target: "open",
-            actions: ["setInitial", "invokeOnOpen"]
-          }
-        ],
-        close: [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnExitComplete"]
-          },
-          {
-            target: "closed",
-            actions: ["setInitial", "computeSize", "invokeOnExitComplete"]
-          }
-        ],
+        "controlled.close": { target: "closed" },
+        "controlled.open": { target: "open" },
+        open: [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnOpen"]
+        }, {
+          target: "open",
+          actions: ["setInitial", "invokeOnOpen"]
+        }],
+        close: [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnExitComplete"]
+        }, {
+          target: "closed",
+          actions: [
+            "setInitial",
+            "computeSize",
+            "invokeOnExitComplete"
+          ]
+        }],
         "animation.end": {
           target: "closed",
           actions: ["invokeOnExitComplete", "clearInitial"]
@@ -219,32 +243,25 @@ var machine = createMachine({
     open: {
       effects: ["trackEnterAnimation"],
       on: {
-        "controlled.close": {
-          target: "closing"
-        },
-        close: [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnClose"]
-          },
-          {
-            target: "closing",
-            actions: ["setInitial", "computeSize", "invokeOnClose"]
-          }
-        ],
-        "size.measure": {
-          actions: ["measureSize"]
-        },
-        "animation.end": {
-          actions: ["clearInitial"]
-        }
+        "controlled.close": { target: "closing" },
+        close: [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnClose"]
+        }, {
+          target: "closing",
+          actions: [
+            "setInitial",
+            "computeSize",
+            "invokeOnClose"
+          ]
+        }],
+        "size.measure": { actions: ["measureSize"] },
+        "animation.end": { actions: ["clearInitial"] }
       }
     }
   },
   implementations: {
-    guards: {
-      isOpenControlled: ({ prop }) => prop("open") != void 0
-    },
+    guards: { isOpenControlled: ({ prop }) => prop("open") != void 0 },
     effects: {
       trackEnterAnimation: ({ send, scope }) => {
         let cleanup;
@@ -252,16 +269,12 @@ var machine = createMachine({
           const contentEl = getContentEl(scope);
           if (!contentEl) return;
           const animationName = getComputedStyle(contentEl).animationName;
-          const hasNoAnimation = !animationName || animationName === "none";
-          if (hasNoAnimation) {
+          if (!animationName || animationName === "none") {
             send({ type: "animation.end" });
             return;
           }
           const onEnd = (event) => {
-            const target = getEventTarget(event);
-            if (target === contentEl) {
-              send({ type: "animation.end" });
-            }
+            if (getEventTarget(event) === contentEl) send({ type: "animation.end" });
           };
           contentEl.addEventListener("animationend", onEnd);
           cleanup = () => {
@@ -279,21 +292,15 @@ var machine = createMachine({
           const contentEl = getContentEl(scope);
           if (!contentEl) return;
           const animationName = getComputedStyle(contentEl).animationName;
-          const hasNoAnimation = !animationName || animationName === "none";
-          if (hasNoAnimation) {
+          if (!animationName || animationName === "none") {
             send({ type: "animation.end" });
             return;
           }
           const onEnd = (event) => {
-            const target = getEventTarget(event);
-            if (target === contentEl) {
-              send({ type: "animation.end" });
-            }
+            if (getEventTarget(event) === contentEl) send({ type: "animation.end" });
           };
           contentEl.addEventListener("animationend", onEnd);
-          const restoreStyles = setStyle(contentEl, {
-            animationFillMode: "forwards"
-          });
+          const restoreStyles = setStyle(contentEl, { animationFillMode: "forwards" });
           cleanup = () => {
             contentEl.removeEventListener("animationend", onEnd);
             nextTick(() => restoreStyles());
@@ -304,24 +311,53 @@ var machine = createMachine({
           cleanup?.();
         };
       },
+      trackBeforeMatch: ({ scope, prop, refs, send }) => {
+        if (!prop("hiddenUntilFound") || prop("disabled")) return;
+        let active = true;
+        const revertTimer = Timeout.create();
+        const revertFrame = AnimationFrame.create();
+        const frameCleanup = raf(() => {
+          const contentEl = getContentEl(scope);
+          if (!contentEl) return;
+          if (contentEl.hidden) contentEl.setAttribute("hidden", "until-found");
+          const onBeforeMatch = () => {
+            refs.set("revealedByFind", true);
+            send({
+              type: "open",
+              src: "find-in-page"
+            });
+            if (!active) return;
+            revertTimer.start(0, () => {
+              revertFrame.request(() => {
+                refs.set("revealedByFind", false);
+                contentEl.setAttribute("hidden", "until-found");
+              });
+            });
+          };
+          return addDomEvent(contentEl, "beforematch", onBeforeMatch);
+        });
+        return () => {
+          active = false;
+          frameCleanup();
+          revertTimer.cancel();
+          revertFrame.cancel();
+        };
+      },
       trackTabbableElements: ({ scope, prop }) => {
         if (!prop("collapsedHeight") && !prop("collapsedWidth")) return;
         const contentEl = getContentEl(scope);
         if (!contentEl) return;
         const applyInertToTabbables = () => {
-          const tabbables = getTabbables(contentEl);
-          const restoreAttrs = tabbables.map((tabbable) => setAttribute(tabbable, "inert", ""));
+          const restoreAttrs = getTabbables(contentEl).map((tabbable) => setAttribute(tabbable, "inert", ""));
           return () => {
             restoreAttrs.forEach((attr) => attr());
           };
         };
         let restoreInert = applyInertToTabbables();
-        const observerCleanup = observeChildren(contentEl, {
-          callback() {
-            restoreInert();
-            restoreInert = applyInertToTabbables();
-          }
-        });
+        const observerCleanup = observeChildren(contentEl, { callback() {
+          restoreInert();
+          restoreInert = applyInertToTabbables();
+        } });
         return () => {
           restoreInert();
           observerCleanup();
@@ -329,22 +365,28 @@ var machine = createMachine({
       }
     },
     actions: {
-      setInitial: ({ context, flush }) => {
+      setInitial: ({ context, flush, refs }) => {
+        const animate = !refs.get("revealedByFind");
+        refs.set("revealedByFind", false);
         flush(() => {
-          context.set("initial", true);
+          context.set("initial", animate);
         });
       },
       clearInitial: ({ context }) => {
         context.set("initial", false);
       },
       cleanupNode: ({ refs }) => {
+        refs.get("cleanup")?.();
         refs.set("stylesRef", null);
       },
       measureSize: ({ context, scope }) => {
         const contentEl = getContentEl(scope);
         if (!contentEl) return;
         const { height, width } = contentEl.getBoundingClientRect();
-        context.set("size", { height, width });
+        context.set("size", {
+          height,
+          width
+        });
       },
       computeSize: ({ refs, scope, context }) => {
         refs.get("cleanup")?.();
@@ -356,7 +398,10 @@ var machine = createMachine({
           contentEl.style.animationDuration = "0s";
           contentEl.hidden = false;
           const rect = contentEl.getBoundingClientRect();
-          context.set("size", { height: rect.height, width: rect.width });
+          context.set("size", {
+            height: rect.height,
+            width: rect.width
+          });
           if (context.get("initial")) {
             contentEl.style.animationName = "";
             contentEl.style.animationDuration = "";
@@ -365,11 +410,17 @@ var machine = createMachine({
         });
         refs.set("cleanup", rafCleanup);
       },
-      invokeOnOpen: ({ prop }) => {
-        prop("onOpenChange")?.({ open: true });
+      invokeOnOpen: ({ prop, event }) => {
+        prop("onOpenChange")?.({
+          open: true,
+          reason: getOpenChangeReason(event)
+        });
       },
-      invokeOnClose: ({ prop }) => {
-        prop("onOpenChange")?.({ open: false });
+      invokeOnClose: ({ prop, event }) => {
+        prop("onOpenChange")?.({
+          open: false,
+          reason: getOpenChangeReason(event)
+        });
       },
       invokeOnExitComplete: ({ prop }) => {
         prop("onExitComplete")?.();
@@ -380,8 +431,12 @@ var machine = createMachine({
     }
   }
 });
+function getOpenChangeReason(event) {
+  return "src" in event ? event.src : void 0;
+}
 
 // components/collapsible.ts
+var parts2 = anatomy.build();
 var Collapsible = class extends Component {
   initMachine(props) {
     return new VanillaMachine(machine, props);
@@ -391,22 +446,16 @@ var Collapsible = class extends Component {
   }
   render() {
     const orientation = this.el.dataset.orientation;
-    const rootEl = this.el.querySelector(
-      '[data-scope="collapsible"][data-part="root"]'
-    );
+    const rootEl = this.queryPart(parts2.root);
     if (rootEl) {
       this.spreadProps(rootEl, this.api.getRootProps());
       if (orientation) rootEl.dataset.orientation = orientation;
-      const triggerEl = rootEl.querySelector(
-        '[data-scope="collapsible"][data-part="trigger"]'
-      );
+      const triggerEl = this.queryPart(parts2.trigger, { root: rootEl });
       if (triggerEl) {
         this.spreadProps(triggerEl, this.api.getTriggerProps());
         if (orientation) triggerEl.dataset.orientation = orientation;
       }
-      const contentEl = rootEl.querySelector(
-        '[data-scope="collapsible"][data-part="content"]'
-      );
+      const contentEl = this.queryPart(parts2.content, { root: rootEl });
       if (contentEl) {
         this.spreadProps(contentEl, this.api.getContentProps());
         if (orientation) contentEl.dataset.orientation = orientation;

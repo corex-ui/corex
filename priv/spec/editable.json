@@ -1,0 +1,30 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "editable",
+  "package": "@zag-js/editable",
+  "generated": true,
+  "parts": {
+    "preview": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-editable-preview": "props",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure",
+        "tabindex": "state"
+      }
+    },
+    "input": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-editable-input": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "value": "structure"
+      }
+    }
+  }
+}

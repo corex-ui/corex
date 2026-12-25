@@ -1,6 +1,6 @@
 import {
   getBooleanValue
-} from "./chunk-JPQZXVRQ.mjs";
+} from "./chunk-ZEER4TUN.mjs";
 
 // lib/animation.ts
 function prefersReducedMotion() {
@@ -110,7 +110,7 @@ function endRootPointerBlock(root) {
   }
 }
 function applyScaleClosedStyles(el, opts, features) {
-  const isBackdrop = el.dataset.part === "backdrop";
+  const isBackdrop = el.hasAttribute("data-dialog-backdrop");
   const sc = features?.scale !== false && !isBackdrop && (opts.scaleStart !== opts.scaleEnd || opts.scaleStart !== 1 || opts.scaleEnd !== 1);
   el.style.opacity = String(opts.opacityStart);
   if (sc) {
@@ -269,7 +269,7 @@ function runScaleAnimation(targetEl, isOpening, opts, blockRoot) {
     }
     return targetEl.animate([], { duration: 0 });
   }
-  const isBackdrop = targetEl.dataset.part === "backdrop";
+  const isBackdrop = targetEl.hasAttribute("data-dialog-backdrop");
   const useScale = !isBackdrop && (opts.scaleStart !== opts.scaleEnd || opts.scaleStart !== 1 || opts.scaleEnd !== 1);
   const fromOp = isOpening ? opts.opacityStart : opts.opacityEnd;
   const toOp = isOpening ? opts.opacityEnd : opts.opacityStart;

@@ -1,10 +1,12 @@
-import { connect, machine, type Props, type Api } from "@zag-js/signature-pad";
+import { connect, machine, type Props, type Api, anatomy } from "@zag-js/signature-pad";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf } from "../lib/core";
+import { Component, type SchemaOf, corexPart } from "../lib/core";
 import { stripZagSubmitNames } from "../lib/form-field-array-submit";
 import { getDir, getString } from "../lib/util";
 
 type Schema = SchemaOf<typeof machine>;
+
+const parts = anatomy.build();
 
 export class SignaturePad extends Component<Props, Api, Schema> {
   imageURL: string = "";
@@ -35,9 +37,7 @@ export class SignaturePad extends Component<Props, Api, Schema> {
   };
 
   syncPaths = () => {
-    const segment = this.el.querySelector<SVGSVGElement>(
-      '[data-scope="signature-pad"][data-part="segment"]'
-    );
+    const segment = this.queryPart(parts.segment);
     if (!segment) return;
 
     const totalPaths = this.api.paths.length + (this.api.currentPath ? 1 : 0);
@@ -46,8 +46,8 @@ export class SignaturePad extends Component<Props, Api, Schema> {
       segment.innerHTML = "";
       this.imageURL = "";
       this.paths = [];
-      const hiddenInput = this.el.querySelector<HTMLInputElement>(
-        '[data-scope="signature-pad"][data-part="hidden-input"]'
+      const hiddenInput = this.queryPart<HTMLInputElement>(
+        corexPart("signature-pad", "hidden-input")
       );
       if (hiddenInput && hiddenInput.value !== "") {
         hiddenInput.value = "";
@@ -59,71 +59,61 @@ export class SignaturePad extends Component<Props, Api, Schema> {
 
     this.api.paths.forEach((pathData) => {
       const pathEl = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      pathEl.setAttribute("data-scope", "signature-pad");
-      pathEl.setAttribute("data-part", "path");
+      pathEl.setAttribute(parts.segmentPath.attr, this.machine.scope.id ?? "");
       this.spreadProps(pathEl, this.api.getSegmentPathProps({ path: pathData }));
       segment.appendChild(pathEl);
     });
 
     if (this.api.currentPath) {
       const currentPathEl = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      currentPathEl.setAttribute("data-scope", "signature-pad");
-      currentPathEl.setAttribute("data-part", "current-path");
+      currentPathEl.setAttribute(
+        corexPart("signature-pad", "current-path").attr,
+        this.machine.scope.id ?? ""
+      );
       this.spreadProps(currentPathEl, this.api.getSegmentPathProps({ path: this.api.currentPath }));
       segment.appendChild(currentPathEl);
     }
   };
 
   render() {
-    const rootEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="signature-pad"][data-part="root"]'
-    );
+    const rootEl = this.queryPart(parts.root);
     if (!rootEl) return;
     this.spreadProps(rootEl, this.api.getRootProps());
     this.applyPartDir(rootEl);
 
-    const label = rootEl.querySelector<HTMLElement>(
-      '[data-scope="signature-pad"][data-part="label"]'
-    );
+    const label = this.queryPart(parts.label, { root: rootEl });
     if (label) {
       this.spreadProps(label, this.api.getLabelProps());
       this.applyPartDir(label);
     }
 
-    const control = rootEl.querySelector<HTMLElement>(
-      '[data-scope="signature-pad"][data-part="control"]'
-    );
+    const control = this.queryPart(parts.control, { root: rootEl });
     if (control) {
       this.spreadProps(control, this.api.getControlProps());
       this.applyPartDir(control);
     }
 
-    const segment = rootEl.querySelector<SVGSVGElement>(
-      '[data-scope="signature-pad"][data-part="segment"]'
-    );
+    const segment = this.queryPart(parts.segment, { root: rootEl });
     if (segment) {
       this.spreadProps(segment, this.api.getSegmentProps());
       this.applyPartDir(segment);
     }
 
-    const guide = rootEl.querySelector<SVGRectElement | HTMLElement>(
-      '[data-scope="signature-pad"][data-part="guide"]'
-    );
+    const guide = rootEl.querySelector<SVGRectElement | HTMLElement>("[data-signature-pad-guide]");
     if (guide) {
       this.spreadProps(guide, this.api.getGuideProps());
       this.applyPartDir(guide);
     }
 
-    const clearBtn = rootEl.querySelector<HTMLElement>(
-      '[data-scope="signature-pad"][data-part="clear-trigger"]'
-    );
+    const clearBtn = this.queryPart(parts.clearTrigger, { root: rootEl });
     if (clearBtn) {
       this.spreadProps(clearBtn, this.api.getClearTriggerProps());
       this.applyPartDir(clearBtn);
     }
 
-    const hiddenInput = rootEl.querySelector<HTMLInputElement>(
-      '[data-scope="signature-pad"][data-part="hidden-input"]'
+    const hiddenInput = this.queryPart<HTMLInputElement>(
+      corexPart("signature-pad", "hidden-input"),
+      { root: rootEl }
     );
     if (hiddenInput) {
       this.spreadProps(

@@ -1,0 +1,94 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "angle-slider",
+  "package": "@zag-js/angle-slider",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-angle-slider-root": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "dir": "structure",
+        "style": "state"
+      }
+    },
+    "label": {
+      "attrs": {
+        "data-angle-slider-label": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "dir": "structure",
+        "for": "structure",
+        "id": "structure"
+      }
+    },
+    "thumb": {
+      "attrs": {
+        "aria-label": "structure",
+        "aria-labelledby": "structure",
+        "aria-valuemax": "state",
+        "aria-valuemin": "state",
+        "aria-valuenow": "state",
+        "data-angle-slider-thumb": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      }
+    },
+    "valueText": {
+      "attrs": {
+        "data-angle-slider-value-text": "props",
+        "dir": "structure"
+      }
+    },
+    "control": {
+      "attrs": {
+        "data-angle-slider-control": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "dir": "structure",
+        "role": "structure",
+        "style": "state"
+      }
+    },
+    "track": {
+      "attrs": {},
+      "note": "no getTrackProps"
+    },
+    "markerGroup": {
+      "attrs": {
+        "data-angle-slider-marker-group": "props",
+        "dir": "structure"
+      }
+    },
+    "marker": {
+      "attrs": {
+        "data-angle-slider-marker": "props",
+        "data-disabled": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "style": "state"
+      }
+    },
+    "hiddenInput": {
+      "attrs": {
+        "data-angle-slider-hidden-input": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "name": "structure",
+        "type": "structure",
+        "value": "structure"
+      }
+    }
+  }
+}

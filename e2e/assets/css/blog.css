@@ -441,20 +441,20 @@
     box-sizing: border-box;
   }
 
-  .blog__article-shell.typo.prose.markdown code.code[data-scope="code"][data-part="root"] {
+  .blog__article-shell.typo.prose.markdown code.code[data-code-root] {
     font-size: 0.9em;
     line-height: inherit;
     vertical-align: baseline;
   }
 
-  .blog__article-shell.typo.prose.markdown pre.code code[data-part="content"] {
+  .blog__article-shell.typo.prose.markdown pre.code code[data-code-content] {
     display: block;
     padding-inline-end: var(--spacing-space-xl);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
 
-  .blog__article-shell.typo.prose.markdown pre.code code[data-part="content"] br {
+  .blog__article-shell.typo.prose.markdown pre.code code[data-code-content] br {
     display: block;
   }
 

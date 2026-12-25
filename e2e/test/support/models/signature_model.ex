@@ -15,7 +15,7 @@ defmodule E2eWeb.SignatureModel do
 
   host.scrollIntoView({ block: "center", inline: "center" });
 
-  const control = host.querySelector('[data-scope="signature-pad"][data-part="control"]');
+  const control = host.querySelector('[data-signature-pad-control]');
   if (!control) return false;
 
   const rect = control.getBoundingClientRect();
@@ -43,7 +43,7 @@ defmodule E2eWeb.SignatureModel do
     });
 
   const hasPath = () =>
-    !!host.querySelector('[data-scope="signature-pad"][data-part="segment"] path[d]');
+    !!host.querySelector('[data-signature-pad-segment] path[d]');
 
   const findSignaturePad = () => {
     const socket = window.liveSocket;
@@ -164,7 +164,7 @@ defmodule E2eWeb.SignatureModel do
   defp draw_stroke_via_mouse(session, host_dom_id) do
     control_q =
       css(
-        ~s|##{host_dom_id} [data-scope="signature-pad"][data-part="control"]|,
+        ~s|##{host_dom_id} [data-signature-pad-control]|,
         visible: :any
       )
 
@@ -193,7 +193,7 @@ defmodule E2eWeb.SignatureModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="signature-pad"][data-part="segment"] path[d]|,
+        ~s|##{host_dom_id} [data-signature-pad-segment] path[d]|,
         minimum: 1,
         visible: :any
       ),
@@ -207,7 +207,7 @@ defmodule E2eWeb.SignatureModel do
     click(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="signature-pad"][data-part="clear-trigger"]|,
+        ~s|##{host_dom_id} [data-signature-pad-clear-trigger]|,
         visible: :any
       )
     )
@@ -219,7 +219,7 @@ defmodule E2eWeb.SignatureModel do
     wait_for_refute_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="signature-pad"][data-part="segment"] path[d]|,
+        ~s|##{host_dom_id} [data-signature-pad-segment] path[d]|,
         visible: :any
       ),
       Keyword.put_new(opts, :timeout, 8_000)
@@ -243,11 +243,11 @@ defmodule E2eWeb.SignatureModel do
   end
 
   def signature_events_server_log_has_row?(session) do
-    has?(session, css("#signature-events-log-server tr[data-part='row']"))
+    has?(session, css("#signature-events-log-server tr[data-data-table-row]"))
   end
 
   def signature_events_client_log_has_row?(session) do
-    has?(session, css("#signature-events-log-client tr[data-part='row']"))
+    has?(session, css("#signature-events-log-client tr[data-data-table-row]"))
   end
 
   def goto_form(session, mode) do
@@ -285,7 +285,7 @@ defmodule E2eWeb.SignatureModel do
         :static -> "#signature-form-ecto"
       end
 
-    error_sel = ~s|#{scope} [data-scope="signature-pad"][data-part="error"]|
+    error_sel = ~s|#{scope} [data-signature-pad-error]|
 
     wait_for_has(session, css(error_sel, visible: :any), opts)
     assert_has(session, css(error_sel, text: "can't be blank"))

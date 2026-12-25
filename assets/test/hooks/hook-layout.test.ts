@@ -70,7 +70,7 @@ describe("readTreeViewInteractionProps", () => {
 describe("readPlaceholderFromMainInput", () => {
   it("reads placeholder attribute", () => {
     const root = document.createElement("div");
-    root.innerHTML = `<input data-scope="tags-input" data-part="input" placeholder="Add tag" />`;
+    root.innerHTML = `<input data-tags-input-input placeholder="Add tag" />`;
     expect(readPlaceholderFromMainInput(root)).toBe("Add tag");
   });
 });

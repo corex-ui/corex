@@ -213,6 +213,7 @@ defmodule Corex.DatePicker.Anatomy do
     @moduledoc false
 
     @ignored_attrs [
+      "data-date-picker-view-nav",
       "id",
       "dir",
       "type",
@@ -222,8 +223,6 @@ defmodule Corex.DatePicker.Anatomy do
       "aria-controls",
       "data-state",
       "hidden",
-      "data-scope",
-      "data-part",
       "data-view"
     ]
     def ignored_attrs, do: @ignored_attrs
@@ -235,7 +234,7 @@ defmodule Corex.DatePicker.Anatomy do
 
     @type t :: %__MODULE__{id: String.t(), dir: String.t()}
 
-    @ignored_attrs ["id", "dir", "data-scope", "data-part"]
+    @ignored_attrs ["id", "dir"]
     def ignored_attrs, do: @ignored_attrs
   end
 
@@ -245,7 +244,7 @@ defmodule Corex.DatePicker.Anatomy do
 
     @type t :: %__MODULE__{id: String.t(), index: non_neg_integer()}
 
-    @ignored_attrs ["id", "dir", "data-scope", "data-part", "role", "aria-live", "hidden"]
+    @ignored_attrs ["id", "dir", "role", "aria-live", "hidden"]
     def ignored_attrs, do: @ignored_attrs
   end
 end

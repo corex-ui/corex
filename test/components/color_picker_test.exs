@@ -10,8 +10,8 @@ defmodule Corex.ColorPickerTest do
   describe "color_picker/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_color_picker/1, [])
-      assert html =~ ~r/data-scope="color-picker"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-color-picker-/
+      assert html =~ ~r/data-color-picker-root/
       assert html =~ ~r//
       assert html =~ ~r/phx-mounted=/
     end
@@ -34,7 +34,7 @@ defmodule Corex.ColorPickerTest do
           %{form: form}
         )
 
-      assert html =~ ~S(data-scope="color-picker")
+      assert html =~ ~S(data-color-picker-)
     end
 
     test "renders controlled value with errors" do
@@ -59,7 +59,7 @@ defmodule Corex.ColorPickerTest do
 
       assert html =~ "Invalid color"
       assert html =~ "data-invalid"
-      assert html =~ ~S(data-part="positioner")
+      assert html =~ ~S(data-color-picker-positioner)
     end
 
     test "does not set invalid when only errors are present" do
@@ -96,8 +96,8 @@ defmodule Corex.ColorPickerTest do
           %{}
         )
 
-      assert html =~ ~S(data-part="swatch-trigger")
-      assert html =~ ~S(data-part="swatch-group")
+      assert html =~ ~S(data-color-picker-swatch-trigger)
+      assert html =~ ~S(data-color-picker-swatch-group)
       assert html =~ "Hex"
     end
 
@@ -114,7 +114,7 @@ defmodule Corex.ColorPickerTest do
           %{form: form}
         )
 
-      assert empty_html =~ ~S(data-scope="color-picker")
+      assert empty_html =~ ~S(data-color-picker-)
 
       form2 = Phoenix.Component.to_form(%{"color" => 16_777_215}, as: :user)
 

@@ -51,8 +51,7 @@ defmodule Corex.Tooltip.Connect do
     dom_id = trigger_id(assigns.id, value)
 
     base = %{
-      "data-scope" => "tooltip",
-      "data-part" => "trigger",
+      "data-tooltip-trigger" => assigns.id,
       "tabindex" => trigger_tabindex(assigns),
       "data-disabled" => assigns.disabled,
       "dir" => Map.get(assigns, :dir),
@@ -83,8 +82,7 @@ defmodule Corex.Tooltip.Connect do
   @spec positioner(Positioner.t()) :: map()
   def positioner(assigns) do
     %{
-      "data-scope" => "tooltip",
-      "data-part" => "positioner",
+      "data-tooltip-positioner" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "tooltip:#{assigns.id}:popper"
@@ -102,8 +100,7 @@ defmodule Corex.Tooltip.Connect do
     closed? = assigns.open != true
 
     %{
-      "data-scope" => "tooltip",
-      "data-part" => "content",
+      "data-tooltip-content" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "data-state" => data_state(assigns.open, "open", "closed"),
@@ -123,8 +120,7 @@ defmodule Corex.Tooltip.Connect do
   @spec arrow(Arrow.t()) :: map()
   def arrow(assigns) do
     %{
-      "data-scope" => "tooltip",
-      "data-part" => "arrow",
+      "data-tooltip-arrow" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "tooltip:#{assigns.id}:arrow"
@@ -140,8 +136,7 @@ defmodule Corex.Tooltip.Connect do
   @spec arrow_tip(ArrowTip.t()) :: map()
   def arrow_tip(assigns) do
     %{
-      "data-scope" => "tooltip",
-      "data-part" => "arrow-tip",
+      "data-tooltip-arrow-tip" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "tooltip:#{assigns.id}:arrow-tip"

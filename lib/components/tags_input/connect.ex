@@ -48,8 +48,7 @@ defmodule Corex.TagsInput.Connect do
   @spec ssr_item(SsrItem.t()) :: map()
   def ssr_item(%SsrItem{} = a) do
     %{
-      "data-scope" => "tags-input",
-      "data-part" => "item",
+      "data-tags-input-item" => a.root_id,
       "data-value" => a.value,
       "id" => ssr_item_row_id(a.root_id, a.index)
     }
@@ -66,8 +65,7 @@ defmodule Corex.TagsInput.Connect do
   @spec ssr_item_preview(SsrItemPreview.t()) :: map()
   def ssr_item_preview(%SsrItemPreview{} = a) do
     %{
-      "data-scope" => "tags-input",
-      "data-part" => "item-preview",
+      "data-tags-input-item-preview" => a.root_id,
       "id" => tag_item_dom_id(a.root_id, a.value, a.index),
       "data-value" => a.value
     }
@@ -84,8 +82,7 @@ defmodule Corex.TagsInput.Connect do
   @spec ssr_item_text(SsrItemText.t()) :: map()
   def ssr_item_text(%SsrItemText{} = a) do
     %{
-      "data-scope" => "tags-input",
-      "data-part" => "item-text",
+      "data-tags-input-item-text" => a.root_id,
       "id" => tag_text_dom_id(a.root_id, a.index)
     }
   end
@@ -100,8 +97,7 @@ defmodule Corex.TagsInput.Connect do
   def ssr_item_delete_trigger(%SsrItemDeleteTrigger{} = a) do
     base =
       %{
-        "data-scope" => "tags-input",
-        "data-part" => "item-delete-trigger",
+        "data-tags-input-item-delete-trigger" => a.root_id,
         "type" => "button",
         "id" => tag_delete_dom_id(a.root_id, a.value, a.index),
         "tabindex" => "-1",
@@ -124,8 +120,7 @@ defmodule Corex.TagsInput.Connect do
   def ssr_item_input(%SsrItemInput{} = a) do
     base =
       %{
-        "data-scope" => "tags-input",
-        "data-part" => "item-input",
+        "data-tags-input-item-input" => a.root_id,
         "type" => "text",
         "id" => tag_input_dom_id(a.root_id, a.value, a.index),
         "tabindex" => "-1",
@@ -232,8 +227,7 @@ defmodule Corex.TagsInput.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "tags-input",
-      "data-part" => "root",
+      "data-tags-input-root" => assigns.id,
       "id" => "tags-input:#{assigns.id}",
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
     }
@@ -249,8 +243,7 @@ defmodule Corex.TagsInput.Connect do
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
-      "data-scope" => "tags-input",
-      "data-part" => "label",
+      "data-tags-input-label" => assigns.id,
       "id" => "tags-input:#{assigns.id}:label"
     }
     |> put_dir_attr_from_assigns(assigns)
@@ -265,8 +258,7 @@ defmodule Corex.TagsInput.Connect do
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
-      "data-scope" => "tags-input",
-      "data-part" => "control",
+      "data-tags-input-control" => assigns.id,
       "id" => "tags-input:#{assigns.id}:control"
     }
     |> put_dir_attr_from_assigns(assigns)
@@ -282,8 +274,7 @@ defmodule Corex.TagsInput.Connect do
   def main_input(assigns) do
     base =
       %{
-        "data-scope" => "tags-input",
-        "data-part" => "input",
+        "data-tags-input-input" => assigns.id,
         "id" => "tags-input:#{assigns.id}:input"
       }
       |> put_dir_attr_from_assigns(assigns)
@@ -305,8 +296,7 @@ defmodule Corex.TagsInput.Connect do
   @spec hidden_input(HiddenInput.t()) :: map()
   def hidden_input(assigns) do
     %{
-      "data-scope" => "tags-input",
-      "data-part" => "hidden-input",
+      "data-tags-input-hidden-input" => assigns.id,
       "type" => "text",
       "hidden" => true,
       "id" => "tags-input:#{assigns.id}:hidden-input"
@@ -322,8 +312,7 @@ defmodule Corex.TagsInput.Connect do
   @spec value_input(ValueInput.t()) :: map()
   def value_input(assigns) do
     %{
-      "data-scope" => "tags-input",
-      "data-part" => "value-input",
+      "data-tags-input-value-input" => assigns.id,
       "type" => "text",
       "hidden" => "true",
       "aria-hidden" => "true",

@@ -1,32 +1,37 @@
 import {
-  createStore
-} from "./chunks/chunk-QSONVEW6.mjs";
-import {
-  __publicField,
-  addPoints,
+  applyMove,
+  applyResize,
+  centerInRect,
+  clampPoint,
+  clampSize,
+  constrainRect,
   createRect,
+  getDirectionDelta,
+  getElementRect,
+  getWindowRect,
+  isPointEqual,
+  isSizeEqual,
   subtractPoints
-} from "./chunks/chunk-UZJUBX5G.mjs";
-import {
-  clampValue,
-  toPx
-} from "./chunks/chunk-AJX2XHOK.mjs";
+} from "./chunks/chunk-F3XRXUJH.mjs";
 import {
   readPositioningOptions
-} from "./chunks/chunk-4JF6I36R.mjs";
+} from "./chunks/chunk-G5VWPLJK.mjs";
 import {
   idMatches,
   notifyChange,
   readPayloadId
 } from "./chunks/chunk-EAQ6WQNO.mjs";
 import {
+  AnimationFrame,
   Component,
   VanillaMachine,
   addDomEvent,
   canPushEvent,
+  clampValue,
   createAnatomy,
   createGuards,
   createMachine,
+  createStore,
   createZagLiveHook,
   dataAttr,
   ensureProps,
@@ -35,8 +40,8 @@ import {
   getEventKey,
   getEventStep,
   getEventTarget,
+  getOverflowAncestors,
   getString,
-  invariant,
   isHTMLElement,
   isLeftClick,
   match,
@@ -44,423 +49,52 @@ import {
   pick,
   raf,
   resizeObserverBorderBox,
+  toPx,
   trackPointerMove
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+} from "./chunks/chunk-ZEER4TUN.mjs";
 
-// ../node_modules/.pnpm/@zag-js+floating-panel@1.43.3/node_modules/@zag-js/floating-panel/dist/floating-panel.anatomy.mjs
-var anatomy = createAnatomy("floating-panel").parts(
-  "trigger",
-  "positioner",
-  "content",
-  "header",
-  "body",
-  "title",
-  "resizeTrigger",
-  "dragTrigger",
-  "stageTrigger",
-  "closeTrigger",
-  "control"
-);
+// ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.4/node_modules/@zag-js/floating-panel/dist/floating-panel.anatomy.mjs
+var anatomy = createAnatomy("floating-panel").parts("trigger", "positioner", "content", "header", "body", "title", "resizeTrigger", "dragTrigger", "stageTrigger", "closeTrigger", "control");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+rect-utils@1.43.3/node_modules/@zag-js/rect-utils/dist/affine-transform.mjs
-var AffineTransform = class _AffineTransform {
-  constructor([m00, m01, m02, m10, m11, m12] = [0, 0, 0, 0, 0, 0]) {
-    __publicField(this, "m00");
-    __publicField(this, "m01");
-    __publicField(this, "m02");
-    __publicField(this, "m10");
-    __publicField(this, "m11");
-    __publicField(this, "m12");
-    __publicField(this, "rotate", (...args) => {
-      return this.prepend(_AffineTransform.rotate(...args));
-    });
-    __publicField(this, "scale", (...args) => {
-      return this.prepend(_AffineTransform.scale(...args));
-    });
-    __publicField(this, "translate", (...args) => {
-      return this.prepend(_AffineTransform.translate(...args));
-    });
-    this.m00 = m00;
-    this.m01 = m01;
-    this.m02 = m02;
-    this.m10 = m10;
-    this.m11 = m11;
-    this.m12 = m12;
-  }
-  applyTo(point) {
-    const { x, y } = point;
-    const { m00, m01, m02, m10, m11, m12 } = this;
-    return {
-      x: m00 * x + m01 * y + m02,
-      y: m10 * x + m11 * y + m12
-    };
-  }
-  prepend(other) {
-    return new _AffineTransform([
-      this.m00 * other.m00 + this.m01 * other.m10,
-      // m00
-      this.m00 * other.m01 + this.m01 * other.m11,
-      // m01
-      this.m00 * other.m02 + this.m01 * other.m12 + this.m02,
-      // m02
-      this.m10 * other.m00 + this.m11 * other.m10,
-      // m10
-      this.m10 * other.m01 + this.m11 * other.m11,
-      // m11
-      this.m10 * other.m02 + this.m11 * other.m12 + this.m12
-      // m12
-    ]);
-  }
-  append(other) {
-    return new _AffineTransform([
-      other.m00 * this.m00 + other.m01 * this.m10,
-      // m00
-      other.m00 * this.m01 + other.m01 * this.m11,
-      // m01
-      other.m00 * this.m02 + other.m01 * this.m12 + other.m02,
-      // m02
-      other.m10 * this.m00 + other.m11 * this.m10,
-      // m10
-      other.m10 * this.m01 + other.m11 * this.m11,
-      // m11
-      other.m10 * this.m02 + other.m11 * this.m12 + other.m12
-      // m12
-    ]);
-  }
-  get determinant() {
-    return this.m00 * this.m11 - this.m01 * this.m10;
-  }
-  get isInvertible() {
-    const det = this.determinant;
-    return isFinite(det) && isFinite(this.m02) && isFinite(this.m12) && det !== 0;
-  }
-  invert() {
-    const det = this.determinant;
-    return new _AffineTransform([
-      this.m11 / det,
-      // m00
-      -this.m01 / det,
-      // m01
-      (this.m01 * this.m12 - this.m11 * this.m02) / det,
-      // m02
-      -this.m10 / det,
-      // m10
-      this.m00 / det,
-      // m11
-      (this.m10 * this.m02 - this.m00 * this.m12) / det
-      // m12
-    ]);
-  }
-  get array() {
-    return [this.m00, this.m01, this.m02, this.m10, this.m11, this.m12, 0, 0, 1];
-  }
-  get float32Array() {
-    return new Float32Array(this.array);
-  }
-  // Static
-  static get identity() {
-    return new _AffineTransform([1, 0, 0, 0, 1, 0]);
-  }
-  static rotate(theta, origin) {
-    const rotation = new _AffineTransform([Math.cos(theta), -Math.sin(theta), 0, Math.sin(theta), Math.cos(theta), 0]);
-    if (origin && (origin.x !== 0 || origin.y !== 0)) {
-      return _AffineTransform.multiply(
-        _AffineTransform.translate(origin.x, origin.y),
-        rotation,
-        _AffineTransform.translate(-origin.x, -origin.y)
-      );
-    }
-    return rotation;
-  }
-  static scale(sx, sy = sx, origin = { x: 0, y: 0 }) {
-    const scale = new _AffineTransform([sx, 0, 0, 0, sy, 0]);
-    if (origin.x !== 0 || origin.y !== 0) {
-      return _AffineTransform.multiply(
-        _AffineTransform.translate(origin.x, origin.y),
-        scale,
-        _AffineTransform.translate(-origin.x, -origin.y)
-      );
-    }
-    return scale;
-  }
-  static translate(tx, ty) {
-    return new _AffineTransform([1, 0, tx, 0, 1, ty]);
-  }
-  static multiply(...[first, ...rest]) {
-    if (!first) return _AffineTransform.identity;
-    return rest.reduce((result, item) => result.prepend(item), first);
-  }
-  get a() {
-    return this.m00;
-  }
-  get b() {
-    return this.m10;
-  }
-  get c() {
-    return this.m01;
-  }
-  get d() {
-    return this.m11;
-  }
-  get tx() {
-    return this.m02;
-  }
-  get ty() {
-    return this.m12;
-  }
-  get scaleComponents() {
-    return { x: this.a, y: this.d };
-  }
-  get translationComponents() {
-    return { x: this.tx, y: this.ty };
-  }
-  get skewComponents() {
-    return { x: this.c, y: this.b };
-  }
-  toString() {
-    return `matrix(${this.a}, ${this.b}, ${this.c}, ${this.d}, ${this.tx}, ${this.ty})`;
-  }
+// ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.4/node_modules/@zag-js/floating-panel/dist/floating-panel.dom.mjs
+var getContentId = (ctx) => ctx.ids?.content ?? `${ctx.id}:content`;
+var getTitleId = (ctx) => ctx.ids?.title ?? `${ctx.id}:title`;
+var getTriggerEl = (ctx) => ctx.query(ctx.selector(parts.trigger));
+var getPositionerEl = (ctx) => ctx.query(ctx.selector(parts.positioner));
+var getContentEl = (ctx) => ctx.query(ctx.selector(parts.content));
+var getHeaderEl = (ctx) => ctx.query(ctx.selector(parts.header));
+var NO_OFFSET = {
+  x: 0,
+  y: 0
 };
-
-// ../node_modules/.pnpm/@zag-js+rect-utils@1.43.3/node_modules/@zag-js/rect-utils/dist/clamp.mjs
-var clamp = (value, min2, max) => Math.min(Math.max(value, min2), max);
-var clampPoint = (position, size, boundaryRect) => {
-  const x = clamp(position.x, boundaryRect.x, boundaryRect.x + boundaryRect.width - size.width);
-  const y = clamp(position.y, boundaryRect.y, boundaryRect.y + boundaryRect.height - size.height);
-  return { x, y };
+var getOffsetOrigin = (ctx, strategy) => {
+  if (strategy !== "absolute") return NO_OFFSET;
+  const offsetParent = getPositionerEl(ctx)?.offsetParent;
+  if (!isHTMLElement(offsetParent)) return NO_OFFSET;
+  return pick(getElementRect(offsetParent, { excludeBorders: true }), ["x", "y"]);
 };
-var defaultMinSize = {
-  width: 0,
-  height: 0
-};
-var defaultMaxSize = {
-  width: Infinity,
-  height: Infinity
-};
-var clampSize = (size, minSize = defaultMinSize, maxSize = defaultMaxSize) => {
-  return {
-    width: Math.min(Math.max(size.width, minSize.width), maxSize.width),
-    height: Math.min(Math.max(size.height, minSize.height), maxSize.height)
-  };
-};
-
-// ../node_modules/.pnpm/@zag-js+rect-utils@1.43.3/node_modules/@zag-js/rect-utils/dist/constrain.mjs
-var constrainRect = (rect, boundary) => {
-  const left = Math.max(boundary.x, Math.min(rect.x, boundary.x + boundary.width - rect.width));
-  const top = Math.max(boundary.y, Math.min(rect.y, boundary.y + boundary.height - rect.height));
-  return {
-    x: left,
-    y: top,
-    width: Math.min(rect.width, boundary.width),
-    height: Math.min(rect.height, boundary.height)
-  };
-};
-
-// ../node_modules/.pnpm/@zag-js+rect-utils@1.43.3/node_modules/@zag-js/rect-utils/dist/equality.mjs
-var isSizeEqual = (a, b) => {
-  return a.width === b?.width && a.height === b?.height;
-};
-var isPointEqual = (a, b) => {
-  return a.x === b?.x && a.y === b?.y;
-};
-
-// ../node_modules/.pnpm/@zag-js+rect-utils@1.43.3/node_modules/@zag-js/rect-utils/dist/from-element.mjs
-var styleCache = /* @__PURE__ */ new WeakMap();
-function getCacheComputedStyle(el) {
-  if (!styleCache.has(el)) {
-    const win = el.ownerDocument.defaultView || window;
-    styleCache.set(el, win.getComputedStyle(el));
-  }
-  return styleCache.get(el);
-}
-function getElementRect(el, opts = {}) {
-  return createRect(getClientRect(el, opts));
-}
-function getClientRect(el, opts = {}) {
-  const { excludeScrollbar = false, excludeBorders = false } = opts;
-  const { x, y, width, height } = el.getBoundingClientRect();
-  const r = { x, y, width, height };
-  const style = getCacheComputedStyle(el);
-  const { borderLeftWidth, borderTopWidth, borderRightWidth, borderBottomWidth } = style;
-  const borderXWidth = sum(borderLeftWidth, borderRightWidth);
-  const borderYWidth = sum(borderTopWidth, borderBottomWidth);
-  if (excludeBorders) {
-    r.width -= borderXWidth;
-    r.height -= borderYWidth;
-    r.x += px(borderLeftWidth);
-    r.y += px(borderTopWidth);
-  }
-  if (excludeScrollbar) {
-    const scrollbarWidth = el.offsetWidth - el.clientWidth - borderXWidth;
-    const scrollbarHeight = el.offsetHeight - el.clientHeight - borderYWidth;
-    r.width -= scrollbarWidth;
-    r.height -= scrollbarHeight;
-  }
-  return r;
-}
-var px = (v) => parseFloat(v.replace("px", ""));
-var sum = (...vals) => vals.reduce((sum2, v) => sum2 + (v ? px(v) : 0), 0);
-
-// ../node_modules/.pnpm/@zag-js+rect-utils@1.43.3/node_modules/@zag-js/rect-utils/dist/from-window.mjs
-function getWindowRect(win, opts = {}) {
-  return createRect(getViewportRect(win, opts));
-}
-function getViewportRect(win, opts) {
-  const { excludeScrollbar = false } = opts;
-  const { innerWidth, innerHeight, document: doc, visualViewport } = win;
-  const width = visualViewport?.width || innerWidth;
-  const height = visualViewport?.height || innerHeight;
-  const rect = { x: 0, y: 0, width, height };
-  if (excludeScrollbar) {
-    const scrollbarWidth = innerWidth - doc.documentElement.clientWidth;
-    const scrollbarHeight = innerHeight - doc.documentElement.clientHeight;
-    rect.width -= scrollbarWidth;
-    rect.height -= scrollbarHeight;
-  }
-  return rect;
-}
-
-// ../node_modules/.pnpm/@zag-js+rect-utils@1.43.3/node_modules/@zag-js/rect-utils/dist/compass.mjs
-var compassDirectionMap = {
-  n: { x: 0.5, y: 0 },
-  ne: { x: 1, y: 0 },
-  e: { x: 1, y: 0.5 },
-  se: { x: 1, y: 1 },
-  s: { x: 0.5, y: 1 },
-  sw: { x: 0, y: 1 },
-  w: { x: 0, y: 0.5 },
-  nw: { x: 0, y: 0 }
-};
-var oppositeDirectionMap = {
-  n: "s",
-  ne: "sw",
-  e: "w",
-  se: "nw",
-  s: "n",
-  sw: "ne",
-  w: "e",
-  nw: "se"
-};
-
-// ../node_modules/.pnpm/@zag-js+rect-utils@1.43.3/node_modules/@zag-js/rect-utils/dist/resize.mjs
-var { sign, abs, min } = Math;
-function getRectExtentPoint(rect, direction) {
-  const { minX, minY, maxX, maxY, midX, midY } = rect;
-  const x = direction.includes("w") ? minX : direction.includes("e") ? maxX : midX;
-  const y = direction.includes("n") ? minY : direction.includes("s") ? maxY : midY;
-  return { x, y };
-}
-function getOppositeDirection(direction) {
-  return oppositeDirectionMap[direction];
-}
-function resizeRect(rect, offset, direction, opts) {
-  const { scalingOriginMode, lockAspectRatio } = opts;
-  const extent = getRectExtentPoint(rect, direction);
-  const oppositeDirection = getOppositeDirection(direction);
-  const oppositeExtent = getRectExtentPoint(rect, oppositeDirection);
-  if (scalingOriginMode === "center") {
-    offset = { x: offset.x * 2, y: offset.y * 2 };
-  }
-  const newExtent = {
-    x: extent.x + offset.x,
-    y: extent.y + offset.y
-  };
-  const multiplier = {
-    x: compassDirectionMap[direction].x * 2 - 1,
-    y: compassDirectionMap[direction].y * 2 - 1
-  };
-  const newSize = {
-    width: newExtent.x - oppositeExtent.x,
-    height: newExtent.y - oppositeExtent.y
-  };
-  const scaleX = multiplier.x * newSize.width / rect.width;
-  const scaleY = multiplier.y * newSize.height / rect.height;
-  const largestMagnitude = abs(scaleX) > abs(scaleY) ? scaleX : scaleY;
-  const scale = lockAspectRatio ? { x: largestMagnitude, y: largestMagnitude } : {
-    x: extent.x === oppositeExtent.x ? 1 : scaleX,
-    y: extent.y === oppositeExtent.y ? 1 : scaleY
-  };
-  if (extent.y === oppositeExtent.y) {
-    scale.y = abs(scale.y);
-  } else if (sign(scale.y) !== sign(scaleY)) {
-    scale.y *= -1;
-  }
-  if (extent.x === oppositeExtent.x) {
-    scale.x = abs(scale.x);
-  } else if (sign(scale.x) !== sign(scaleX)) {
-    scale.x *= -1;
-  }
-  switch (scalingOriginMode) {
-    case "extent":
-      return transformRect(rect, AffineTransform.scale(scale.x, scale.y, oppositeExtent), false);
-    case "center":
-      return transformRect(
-        rect,
-        AffineTransform.scale(scale.x, scale.y, {
-          x: rect.midX,
-          y: rect.midY
-        }),
-        false
-      );
-  }
-}
-function createRectFromPoints(initialPoint, finalPoint, normalized = true) {
-  if (normalized) {
-    return {
-      x: min(finalPoint.x, initialPoint.x),
-      y: min(finalPoint.y, initialPoint.y),
-      width: abs(finalPoint.x - initialPoint.x),
-      height: abs(finalPoint.y - initialPoint.y)
-    };
-  }
-  return {
-    x: initialPoint.x,
-    y: initialPoint.y,
-    width: finalPoint.x - initialPoint.x,
-    height: finalPoint.y - initialPoint.y
-  };
-}
-function transformRect(rect, transform, normalized = true) {
-  const p1 = transform.applyTo({ x: rect.minX, y: rect.minY });
-  const p2 = transform.applyTo({ x: rect.maxX, y: rect.maxY });
-  return createRectFromPoints(p1, p2, normalized);
-}
-
-// ../node_modules/.pnpm/@zag-js+floating-panel@1.43.3/node_modules/@zag-js/floating-panel/dist/floating-panel.dom.mjs
-var getTriggerId = (ctx) => ctx.ids?.trigger ?? `float:${ctx.id}:trigger`;
-var getPositionerId = (ctx) => ctx.ids?.positioner ?? `float:${ctx.id}:positioner`;
-var getContentId = (ctx) => ctx.ids?.content ?? `float:${ctx.id}:content`;
-var getTitleId = (ctx) => ctx.ids?.title ?? `float:${ctx.id}:title`;
-var getHeaderId = (ctx) => ctx.ids?.header ?? `float:${ctx.id}:header`;
-var getTriggerEl = (ctx) => ctx.getById(getTriggerId(ctx));
-var getPositionerEl = (ctx) => ctx.getById(getPositionerId(ctx));
-var getContentEl = (ctx) => ctx.getById(getContentId(ctx));
-var getHeaderEl = (ctx) => ctx.getById(getHeaderId(ctx));
 var getBoundaryRect = (ctx, boundaryEl, allowOverflow) => {
   let boundaryRect;
-  if (isHTMLElement(boundaryEl)) {
-    boundaryRect = getElementRect(boundaryEl);
-  } else {
-    boundaryRect = getWindowRect(ctx.getWin());
-  }
-  if (allowOverflow) {
-    boundaryRect = createRect({
-      x: -boundaryRect.width,
-      // empty(left)
-      y: boundaryRect.minY,
-      width: boundaryRect.width * 3,
-      // empty(left) + win + empty(right)
-      height: boundaryRect.height * 2
-      // win + empty(bottom)
-    });
-  }
-  return pick(boundaryRect, ["x", "y", "width", "height"]);
+  if (isHTMLElement(boundaryEl)) boundaryRect = getElementRect(boundaryEl);
+  else boundaryRect = getWindowRect(ctx.getWin());
+  if (allowOverflow) boundaryRect = createRect({
+    x: -boundaryRect.width,
+    y: boundaryRect.minY,
+    width: boundaryRect.width * 3,
+    height: boundaryRect.height * 2
+  });
+  return pick(boundaryRect, [
+    "x",
+    "y",
+    "width",
+    "height"
+  ]);
 };
 
-// ../node_modules/.pnpm/@zag-js+floating-panel@1.43.3/node_modules/@zag-js/floating-panel/dist/get-resize-axis-style.mjs
-function getResizeAxisStyle(axis) {
-  switch (axis) {
+// ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.4/node_modules/@zag-js/floating-panel/dist/get-resize-placement-style.mjs
+function getResizePlacementStyle(placement) {
+  switch (placement) {
     case "n":
       return {
         cursor: "n-resize",
@@ -518,17 +152,21 @@ function getResizeAxisStyle(axis) {
         left: 0
       };
     default:
-      throw new Error(`Invalid axis: ${axis}`);
+      throw new Error(`Invalid placement: ${placement}`);
   }
 }
 
-// ../node_modules/.pnpm/@zag-js+floating-panel@1.43.3/node_modules/@zag-js/floating-panel/dist/floating-panel.connect.mjs
+// ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.4/node_modules/@zag-js/floating-panel/dist/floating-panel.connect.mjs
 var defaultTranslations = {
   minimize: "Minimize window",
   maximize: "Maximize window",
   restore: "Restore window"
 };
-var validStages = /* @__PURE__ */ new Set(["minimized", "maximized", "default"]);
+var validStages = /* @__PURE__ */ new Set([
+  "minimized",
+  "maximized",
+  "default"
+]);
 function connect(service, normalize) {
   const { state, send, scope, prop, computed, context } = service;
   const translations = mergeWithDefault(defaultTranslations, prop("translations"));
@@ -539,29 +177,80 @@ function connect(service, normalize) {
   const stackIndex = context.get("stackIndex");
   const size = context.get("size");
   const position = context.get("position");
+  const offsetOrigin = context.get("offsetOrigin");
+  const renderX = position.x - offsetOrigin.x;
+  const renderY = position.y - offsetOrigin.y;
   const isMaximized = computed("isMaximized");
   const isMinimized = computed("isMinimized");
   const isStaged = computed("isStaged");
   const canResize = computed("canResize");
   const canDrag = computed("canDrag");
+  function getTriggerState() {
+    return {
+      open,
+      dragging,
+      disabled: !!prop("disabled")
+    };
+  }
+  function getContentState() {
+    return {
+      open,
+      dragging,
+      topmost: !!isTopmost,
+      minimized: isMinimized,
+      maximized: isMaximized,
+      staged: isStaged
+    };
+  }
+  function getControlState() {
+    return {
+      disabled: !!prop("disabled"),
+      stage: context.get("stage"),
+      minimized: isMinimized,
+      maximized: isMaximized,
+      staged: isStaged
+    };
+  }
+  function getResizeTriggerState(props) {
+    return {
+      placement: props.placement,
+      disabled: !canResize
+    };
+  }
+  function getStageTriggerState(props) {
+    if (!validStages.has(props.stage)) throw new Error(`[zag-js] Invalid stage: ${props.stage}. Must be one of: ${Array.from(validStages).join(", ")}`);
+    const hidden = props.stage === "default" ? !isStaged : isStaged;
+    return {
+      stage: props.stage,
+      hidden
+    };
+  }
   return {
     open,
     resizable: prop("resizable"),
     draggable: prop("draggable"),
-    setOpen(nextOpen) {
-      const open2 = state.hasTag("open");
-      if (open2 === nextOpen) return;
-      send({ type: nextOpen ? "OPEN" : "CLOSE" });
+    setOpen(nextOpen, reason = "script") {
+      send({
+        type: nextOpen ? "OPEN" : "CLOSE",
+        src: reason,
+        replaces: "open"
+      });
     },
     dragging,
     resizing,
     position,
     size,
     setPosition(position2) {
-      send({ type: "SET_POSITION", position: position2 });
+      send({
+        type: "SET_POSITION",
+        position: position2
+      });
     },
     setSize(size2) {
-      send({ type: "SET_SIZE", size: size2 });
+      send({
+        type: "SET_SIZE",
+        size: size2
+      });
     },
     minimize() {
       send({ type: "MINIMIZE" });
@@ -572,63 +261,67 @@ function connect(service, normalize) {
     restore() {
       send({ type: "RESTORE" });
     },
+    getTriggerState,
     getTriggerProps() {
+      const triggerState = getTriggerState();
       return normalize.button({
-        ...parts.trigger.attrs,
+        ...parts.trigger.attrs(scope.id),
         dir: prop("dir"),
         type: "button",
-        disabled: prop("disabled"),
-        id: getTriggerId(scope),
-        "data-state": open ? "open" : "closed",
-        "data-dragging": dataAttr(dragging),
+        disabled: triggerState.disabled,
+        "data-state": triggerState.open ? "open" : "closed",
+        "data-dragging": dataAttr(triggerState.dragging),
         "aria-controls": getContentId(scope),
         onClick(event) {
           if (event.defaultPrevented) return;
           if (prop("disabled")) return;
           const open2 = state.hasTag("open");
-          send({ type: open2 ? "CLOSE" : "OPEN", src: "trigger" });
+          send({
+            type: open2 ? "CLOSE" : "OPEN",
+            src: "trigger-click"
+          });
         }
       });
     },
     getPositionerProps() {
       return normalize.element({
-        ...parts.positioner.attrs,
+        ...parts.positioner.attrs(scope.id),
         dir: prop("dir"),
-        id: getPositionerId(scope),
         style: {
           "--width": toPx(size?.width),
           "--height": toPx(size?.height),
-          "--x": toPx(position?.x),
-          "--y": toPx(position?.y),
-          "--z-index": stackIndex > -1 ? stackIndex + 1 : void 0,
+          "--x": toPx(renderX),
+          "--y": toPx(renderY),
+          "--layer-index": stackIndex > -1 ? stackIndex : void 0,
           position: prop("strategy"),
           isolation: "isolate",
           top: "var(--y)",
-          left: "var(--x)",
-          zIndex: "var(--z-index)"
+          left: "var(--x)"
         }
       });
     },
+    getContentState,
     getContentProps() {
+      const contentState = getContentState();
       return normalize.element({
-        ...parts.content.attrs,
+        ...parts.content.attrs(scope.id),
         dir: prop("dir"),
         role: "dialog",
         tabIndex: 0,
-        hidden: !open,
+        hidden: !contentState.open,
         id: getContentId(scope),
         "aria-labelledby": getTitleId(scope),
-        "data-state": open ? "open" : "closed",
-        "data-dragging": dataAttr(dragging),
-        "data-topmost": dataAttr(isTopmost),
-        "data-behind": dataAttr(!isTopmost),
-        "data-minimized": dataAttr(isMinimized),
-        "data-maximized": dataAttr(isMaximized),
-        "data-staged": dataAttr(isStaged),
+        "data-state": contentState.open ? "open" : "closed",
+        "data-dragging": dataAttr(contentState.dragging),
+        "data-topmost": dataAttr(contentState.topmost),
+        "data-behind": dataAttr(!contentState.topmost),
+        "data-minimized": dataAttr(contentState.minimized),
+        "data-maximized": dataAttr(contentState.maximized),
+        "data-staged": dataAttr(contentState.staged),
         style: {
           width: "var(--width)",
           height: "var(--height)",
-          overflow: isMinimized ? "hidden" : void 0
+          overflow: contentState.minimized ? "hidden" : void 0
         },
         onFocus() {
           send({ type: "CONTENT_FOCUS" });
@@ -641,21 +334,36 @@ function connect(service, normalize) {
           }
           if (event.currentTarget !== getEventTarget(event)) return;
           const step = getEventStep(event) * prop("gridSize");
-          const keyMap = {
+          const handler = {
             ArrowLeft() {
-              send({ type: "MOVE", direction: "left", step });
+              send({
+                type: "MOVE",
+                direction: "left",
+                step
+              });
             },
             ArrowRight() {
-              send({ type: "MOVE", direction: "right", step });
+              send({
+                type: "MOVE",
+                direction: "right",
+                step
+              });
             },
             ArrowUp() {
-              send({ type: "MOVE", direction: "up", step });
+              send({
+                type: "MOVE",
+                direction: "up",
+                step
+              });
             },
             ArrowDown() {
-              send({ type: "MOVE", direction: "down", step });
+              send({
+                type: "MOVE",
+                direction: "down",
+                step
+              });
             }
-          };
-          const handler = keyMap[getEventKey(event, { dir: prop("dir") })];
+          }[getEventKey(event, { dir: prop("dir") })];
           if (handler) {
             event.preventDefault();
             handler(event);
@@ -665,41 +373,35 @@ function connect(service, normalize) {
     },
     getCloseTriggerProps() {
       return normalize.button({
-        ...parts.closeTrigger.attrs,
+        ...parts.closeTrigger.attrs(scope.id),
         dir: prop("dir"),
         disabled: prop("disabled"),
         "aria-label": "Close Window",
         type: "button",
         onClick(event) {
           if (event.defaultPrevented) return;
-          send({ type: "CLOSE" });
+          send({
+            type: "CLOSE",
+            src: "close-trigger"
+          });
         }
       });
     },
+    getStageTriggerState,
     getStageTriggerProps(props) {
-      if (!validStages.has(props.stage)) {
-        throw new Error(`[zag-js] Invalid stage: ${props.stage}. Must be one of: ${Array.from(validStages).join(", ")}`);
-      }
-      const actionProps = match(props.stage, {
-        minimized: () => ({
-          "aria-label": translations.minimize,
-          hidden: isStaged
-        }),
-        maximized: () => ({
-          "aria-label": translations.maximize,
-          hidden: isStaged
-        }),
-        default: () => ({
-          "aria-label": translations.restore,
-          hidden: !isStaged
-        })
+      const stageTriggerState = getStageTriggerState(props);
+      const ariaLabel = match(props.stage, {
+        minimized: () => translations.minimize,
+        maximized: () => translations.maximize,
+        default: () => translations.restore
       });
       return normalize.button({
-        ...parts.stageTrigger.attrs,
+        ...parts.stageTrigger.attrs(scope.id),
         dir: prop("dir"),
         disabled: prop("disabled"),
-        "data-stage": props.stage,
-        ...actionProps,
+        "data-stage": stageTriggerState.stage,
+        "aria-label": ariaLabel,
+        hidden: stageTriggerState.hidden,
         type: "button",
         onClick(event) {
           if (event.defaultPrevented) return;
@@ -713,12 +415,14 @@ function connect(service, normalize) {
         }
       });
     },
+    getResizeTriggerState,
     getResizeTriggerProps(props) {
+      const resizeTriggerState = getResizeTriggerState(props);
       return normalize.element({
-        ...parts.resizeTrigger.attrs,
+        ...parts.resizeTrigger.attrs(scope.id),
         dir: prop("dir"),
-        "data-disabled": dataAttr(!canResize),
-        "data-axis": props.axis,
+        "data-disabled": dataAttr(resizeTriggerState.disabled),
+        "data-placement": resizeTriggerState.placement,
         onPointerDown(event) {
           if (!canResize) return;
           if (!isLeftClick(event)) return;
@@ -726,50 +430,50 @@ function connect(service, normalize) {
           event.stopPropagation();
           send({
             type: "RESIZE_START",
-            axis: props.axis,
-            position: { x: event.clientX, y: event.clientY }
+            placement: props.placement,
+            position: {
+              x: event.clientX,
+              y: event.clientY
+            }
           });
         },
         onPointerUp(event) {
           if (!canResize) return;
           const node = event.currentTarget;
-          if (node.hasPointerCapture(event.pointerId)) {
-            node.releasePointerCapture(event.pointerId);
-          }
+          if (node.hasPointerCapture(event.pointerId)) node.releasePointerCapture(event.pointerId);
         },
         style: {
           position: "absolute",
           touchAction: "none",
-          ...getResizeAxisStyle(props.axis)
+          ...getResizePlacementStyle(props.placement)
         }
       });
     },
     getDragTriggerProps() {
       return normalize.element({
-        ...parts.dragTrigger.attrs,
+        ...parts.dragTrigger.attrs(scope.id),
         dir: prop("dir"),
         "data-disabled": dataAttr(!canDrag),
         onPointerDown(event) {
           if (!canDrag) return;
           if (!isLeftClick(event)) return;
           const target = getEventTarget(event);
-          if (target?.closest("button") || target?.closest("[data-no-drag]")) {
-            return;
-          }
+          if (target?.closest("button") || target?.closest("[data-no-drag]")) return;
           event.currentTarget.setPointerCapture(event.pointerId);
           event.stopPropagation();
           send({
             type: "DRAG_START",
             pointerId: event.pointerId,
-            position: { x: event.clientX, y: event.clientY }
+            position: {
+              x: event.clientX,
+              y: event.clientY
+            }
           });
         },
         onPointerUp(event) {
           if (!canDrag) return;
           const node = event.currentTarget;
-          if (node.hasPointerCapture(event.pointerId)) {
-            node.releasePointerCapture(event.pointerId);
-          }
+          if (node.hasPointerCapture(event.pointerId)) node.releasePointerCapture(event.pointerId);
         },
         onDoubleClick(event) {
           if (event.defaultPrevented) return;
@@ -784,29 +488,30 @@ function connect(service, normalize) {
         }
       });
     },
+    getControlState,
     getControlProps() {
+      const controlState = getControlState();
       return normalize.element({
-        ...parts.control.attrs,
+        ...parts.control.attrs(scope.id),
         dir: prop("dir"),
-        "data-disabled": dataAttr(prop("disabled")),
-        "data-stage": context.get("stage"),
-        "data-minimized": dataAttr(isMinimized),
-        "data-maximized": dataAttr(isMaximized),
-        "data-staged": dataAttr(isStaged)
+        "data-disabled": dataAttr(controlState.disabled),
+        "data-stage": controlState.stage,
+        "data-minimized": dataAttr(controlState.minimized),
+        "data-maximized": dataAttr(controlState.maximized),
+        "data-staged": dataAttr(controlState.staged)
       });
     },
     getTitleProps() {
       return normalize.element({
-        ...parts.title.attrs,
+        ...parts.title.attrs(scope.id),
         dir: prop("dir"),
         id: getTitleId(scope)
       });
     },
     getHeaderProps() {
       return normalize.element({
-        ...parts.header.attrs,
+        ...parts.header.attrs(scope.id),
         dir: prop("dir"),
-        id: getHeaderId(scope),
         "data-dragging": dataAttr(dragging),
         "data-topmost": dataAttr(isTopmost),
         "data-behind": dataAttr(!isTopmost),
@@ -817,7 +522,7 @@ function connect(service, normalize) {
     },
     getBodyProps() {
       return normalize.element({
-        ...parts.body.attrs,
+        ...parts.body.attrs(scope.id),
         dir: prop("dir"),
         "data-dragging": dataAttr(dragging),
         "data-minimized": dataAttr(isMinimized),
@@ -829,7 +534,7 @@ function connect(service, normalize) {
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+floating-panel@1.43.3/node_modules/@zag-js/floating-panel/dist/floating-panel.store.mjs
+// ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.4/node_modules/@zag-js/floating-panel/dist/floating-panel.store.mjs
 var store = createStore({ stack: [] });
 var panelStack = {
   subscribe: store.subscribe,
@@ -844,10 +549,7 @@ var panelStack = {
   remove(panelId) {
     const stack = store.get("stack");
     if (!stack.includes(panelId)) return;
-    store.set(
-      "stack",
-      stack.filter((id) => id !== panelId)
-    );
+    store.set("stack", stack.filter((id) => id !== panelId));
   },
   bringToFront(panelId) {
     const stack = store.get("stack");
@@ -863,10 +565,16 @@ var panelStack = {
   }
 };
 
-// ../node_modules/.pnpm/@zag-js+floating-panel@1.43.3/node_modules/@zag-js/floating-panel/dist/floating-panel.machine.mjs
+// ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.4/node_modules/@zag-js/floating-panel/dist/floating-panel.machine.mjs
 var { not, and } = createGuards();
-var FALLBACK_SIZE = Object.freeze({ width: 320, height: 240 });
-var FALLBACK_POSITION = Object.freeze({ x: 300, y: 100 });
+var FALLBACK_SIZE = Object.freeze({
+  width: 320,
+  height: 240
+});
+var FALLBACK_POSITION = Object.freeze({
+  x: 300,
+  y: 100
+});
 var machine = createMachine({
   props({ props }) {
     ensureProps(props, ["id"], "floating-panel");
@@ -880,8 +588,7 @@ var machine = createMachine({
     };
   },
   initialState({ prop }) {
-    const open = prop("open") ?? prop("defaultOpen");
-    return open ? "open" : "closed";
+    return prop("open") ?? prop("defaultOpen") ? "open" : "closed";
   },
   context({ prop, bindable }) {
     return {
@@ -913,21 +620,24 @@ var machine = createMachine({
           prop("onStageChange")?.({ stage: value });
         }
       })),
-      lastEventPosition: bindable(() => ({
-        defaultValue: null
+      offsetOrigin: bindable(() => ({
+        defaultValue: {
+          x: 0,
+          y: 0
+        },
+        isEqual: isPointEqual
       })),
-      prevPosition: bindable(() => ({
-        defaultValue: null
-      })),
-      prevSize: bindable(() => ({
-        defaultValue: null
-      })),
-      isTopmost: bindable(() => ({
-        defaultValue: void 0
-      })),
-      stackIndex: bindable(() => ({
-        defaultValue: -1
-      }))
+      lastEventPosition: bindable(() => ({ defaultValue: null })),
+      prevPosition: bindable(() => ({ defaultValue: null })),
+      prevSize: bindable(() => ({ defaultValue: null })),
+      isTopmost: bindable(() => ({ defaultValue: void 0 })),
+      stackIndex: bindable(() => ({ defaultValue: -1 }))
+    };
+  },
+  refs() {
+    return {
+      offsetOriginFrame: AnimationFrame.create(),
+      focusFrame: AnimationFrame.create()
     };
   },
   computed: {
@@ -939,27 +649,25 @@ var machine = createMachine({
     canDrag: ({ prop, computed }) => prop("draggable") && !prop("disabled") && !computed("isMaximized")
   },
   watch({ track, context, action, prop }) {
-    track([() => context.hash("position")], () => {
+    track([() => context.hash("position"), () => context.hash("offsetOrigin")], () => {
       action(["setPositionStyle"]);
     });
     track([() => context.hash("size")], () => {
       action(["setSizeStyle"]);
+    });
+    track([() => prop("strategy")], () => {
+      action(["setOffsetOrigin"]);
     });
     track([() => prop("open")], () => {
       action(["toggleVisibility"]);
     });
   },
   effects: ["trackPanelStack"],
+  exit: ["cancelFrames"],
   on: {
-    CONTENT_FOCUS: {
-      actions: ["bringToFrontOfPanelStack"]
-    },
-    SET_POSITION: {
-      actions: ["setPosition"]
-    },
-    SET_SIZE: {
-      actions: ["setSize"]
-    }
+    CONTENT_FOCUS: { actions: ["bringToFrontOfPanelStack"] },
+    SET_POSITION: { actions: ["setPosition"] },
+    SET_SIZE: { actions: ["setSize"] }
   },
   states: {
     closed: {
@@ -967,18 +675,28 @@ var machine = createMachine({
       on: {
         "CONTROLLED.OPEN": {
           target: "open",
-          actions: ["setAnchorPosition", "setPositionStyle", "setSizeStyle", "setInitialFocus"]
+          actions: [
+            "setOffsetOrigin",
+            "setAnchorPosition",
+            "setPositionStyle",
+            "setSizeStyle",
+            "setInitialFocus"
+          ]
         },
-        OPEN: [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnOpen"]
-          },
-          {
-            target: "open",
-            actions: ["invokeOnOpen", "setAnchorPosition", "setPositionStyle", "setSizeStyle", "setInitialFocus"]
-          }
-        ]
+        OPEN: [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnOpen"]
+        }, {
+          target: "open",
+          actions: [
+            "invokeOnOpen",
+            "setOffsetOrigin",
+            "setAnchorPosition",
+            "setPositionStyle",
+            "setSizeStyle",
+            "setInitialFocus"
+          ]
+        }]
       }
     },
     open: {
@@ -991,17 +709,18 @@ var machine = createMachine({
           target: "closed",
           actions: ["resetRect", "setFinalFocus"]
         },
-        CLOSE: [
-          {
-            guard: "isOpenControlled",
-            target: "closed",
-            actions: ["invokeOnClose", "setFinalFocus"]
-          },
-          {
-            target: "closed",
-            actions: ["invokeOnClose", "resetRect", "setFinalFocus"]
-          }
-        ]
+        CLOSE: [{
+          guard: "isOpenControlled",
+          target: "closed",
+          actions: ["invokeOnClose", "setFinalFocus"]
+        }, {
+          target: "closed",
+          actions: [
+            "invokeOnClose",
+            "resetRect",
+            "setFinalFocus"
+          ]
+        }]
       },
       states: {
         idle: {
@@ -1017,37 +736,28 @@ var machine = createMachine({
               target: "resizing",
               actions: ["setPrevSize"]
             },
-            ESCAPE: [
-              {
-                guard: and("isOpenControlled", "closeOnEsc"),
-                actions: ["invokeOnClose"]
-              },
-              {
-                guard: "closeOnEsc",
-                target: "closed",
-                actions: ["invokeOnClose", "resetRect", "setFinalFocus"]
-              }
-            ],
-            MINIMIZE: {
-              actions: ["setMinimized"]
-            },
-            MAXIMIZE: {
-              actions: ["setMaximized"]
-            },
-            RESTORE: {
-              actions: ["setRestored"]
-            },
-            MOVE: {
-              actions: ["setPositionFromKeyboard"]
-            }
+            ESCAPE: [{
+              guard: and("isOpenControlled", "closeOnEsc"),
+              actions: ["invokeOnClose"]
+            }, {
+              guard: "closeOnEsc",
+              target: "closed",
+              actions: [
+                "invokeOnClose",
+                "resetRect",
+                "setFinalFocus"
+              ]
+            }],
+            MINIMIZE: { actions: ["setMinimized"] },
+            MAXIMIZE: { actions: ["setMaximized"] },
+            RESTORE: { actions: ["setRestored"] },
+            MOVE: { actions: ["setPositionFromKeyboard"] }
           }
         },
         dragging: {
           effects: ["trackPointerMove"],
           on: {
-            DRAG: {
-              actions: ["setPositionFromDrag"]
-            },
+            DRAG: { actions: ["setPositionFromDrag"] },
             DRAG_END: {
               target: "idle",
               actions: ["invokeOnDragEnd", "clearPrevPosition"]
@@ -1061,9 +771,7 @@ var machine = createMachine({
         resizing: {
           effects: ["trackPointerMove"],
           on: {
-            DRAG: {
-              actions: ["setSizeFromDrag"]
-            },
+            DRAG: { actions: ["setSizeFromDrag"] },
             DRAG_END: {
               target: "idle",
               actions: ["invokeOnResizeEnd", "clearPrevSize"]
@@ -1092,9 +800,16 @@ var machine = createMachine({
         return trackPointerMove(doc, {
           onPointerMove({ point, event }) {
             const { altKey, shiftKey } = event;
-            let x = clampValue(point.x, boundaryRect.x, boundaryRect.x + boundaryRect.width);
-            let y = clampValue(point.y, boundaryRect.y, boundaryRect.y + boundaryRect.height);
-            send({ type: "DRAG", position: { x, y }, axis: evt.axis, altKey, shiftKey });
+            send({
+              type: "DRAG",
+              position: {
+                x: clampValue(point.x, boundaryRect.x, boundaryRect.x + boundaryRect.width),
+                y: clampValue(point.y, boundaryRect.y, boundaryRect.y + boundaryRect.height)
+              },
+              placement: evt.placement,
+              altKey,
+              shiftKey
+            });
           },
           onPointerUp() {
             send({ type: "DRAG_END" });
@@ -1103,26 +818,45 @@ var machine = createMachine({
       },
       trackBoundaryRect({ context, scope, prop, computed }) {
         const win = scope.getWin();
-        let skip = true;
-        const exec = () => {
-          if (skip) {
-            skip = false;
-            return;
-          }
-          const boundaryEl2 = prop("getBoundaryEl")?.();
-          let boundaryRect = getBoundaryRect(scope, boundaryEl2, false);
-          if (!computed("isMaximized")) {
-            const rect = { ...context.get("position"), ...context.get("size") };
-            boundaryRect = constrainRect(rect, boundaryRect);
-          }
-          context.set("size", pick(boundaryRect, ["width", "height"]));
-          context.set("position", pick(boundaryRect, ["x", "y"]));
+        const readRect = () => getBoundaryRect(scope, prop("getBoundaryEl")?.(), false);
+        let prevRect = readRect();
+        const syncPosition = (rect) => {
+          const dx = rect.x - prevRect.x;
+          const dy = rect.y - prevRect.y;
+          if (dx === 0 && dy === 0) return;
+          const position = context.get("position");
+          context.set("position", {
+            x: position.x + dx,
+            y: position.y + dy
+          });
+        };
+        const syncSize = (rect) => {
+          if (rect.width === prevRect.width && rect.height === prevRect.height) return;
+          const panelRect = {
+            ...context.get("position"),
+            ...context.get("size")
+          };
+          const nextRect = computed("isMaximized") ? rect : constrainRect(panelRect, rect);
+          context.set("size", pick(nextRect, ["width", "height"]));
+          context.set("position", pick(nextRect, ["x", "y"]));
+        };
+        const syncOffsetOrigin = () => {
+          context.set("offsetOrigin", getOffsetOrigin(scope, prop("strategy")));
+        };
+        const sync = () => {
+          const rect = readRect();
+          syncOffsetOrigin();
+          syncPosition(rect);
+          syncSize(rect);
+          prevRect = rect;
         };
         const boundaryEl = prop("getBoundaryEl")?.();
+        const cleanups = [raf(syncOffsetOrigin)];
         if (isHTMLElement(boundaryEl)) {
-          return resizeObserverBorderBox.observe(boundaryEl, exec);
-        }
-        return addDomEvent(win, "resize", exec);
+          cleanups.push(resizeObserverBorderBox.observe(boundaryEl, sync));
+          for (const ancestor of getOverflowAncestors(boundaryEl)) cleanups.push(addDomEvent(ancestor, "scroll", sync));
+        } else cleanups.push(addDomEvent(win, "resize", sync));
+        return () => cleanups.forEach((fn) => fn?.());
       },
       trackPanelStack({ context, scope }) {
         const unsub = panelStack.subscribe(() => {
@@ -1162,13 +896,7 @@ var machine = createMachine({
           triggerRect: triggerRect ? DOMRect.fromRect(getElementRect(triggerRect)) : null,
           boundaryRect: DOMRect.fromRect(boundaryRect)
         });
-        if (!anchorPosition) {
-          const size = context.get("size");
-          anchorPosition = {
-            x: boundaryRect.x + (boundaryRect.width - size.width) / 2,
-            y: boundaryRect.y + (boundaryRect.height - size.height) / 2
-          };
-        }
+        if (!anchorPosition) anchorPosition = centerInRect(context.get("size"), boundaryRect);
         if (!anchorPosition) return;
         context.set("position", anchorPosition);
       },
@@ -1185,22 +913,37 @@ var machine = createMachine({
         if (prevPosition) context.set("position", prevPosition);
       },
       setPositionFromDrag({ context, event, prop, scope }) {
-        let diff = subtractPoints(event.position, context.get("lastEventPosition"));
-        diff.x = Math.round(diff.x / prop("gridSize")) * prop("gridSize");
-        diff.y = Math.round(diff.y / prop("gridSize")) * prop("gridSize");
         const prevPosition = context.get("prevPosition");
         if (!prevPosition) return;
-        let position = addPoints(prevPosition, diff);
+        const delta = subtractPoints(event.position, context.get("lastEventPosition"));
         const boundaryEl = prop("getBoundaryEl")?.();
         const boundaryRect = getBoundaryRect(scope, boundaryEl, prop("allowOverflow"));
-        position = clampPoint(position, context.get("size"), boundaryRect);
-        context.set("position", position);
+        const size = context.get("size");
+        const result = applyMove({
+          ...prevPosition,
+          ...size
+        }, delta, {
+          boundary: boundaryRect,
+          gridSize: prop("gridSize")
+        });
+        context.set("position", pick(result, ["x", "y"]));
+      },
+      setOffsetOrigin({ scope, context, prop, refs }) {
+        const apply = () => context.set("offsetOrigin", getOffsetOrigin(scope, prop("strategy")));
+        const unresolved = prop("strategy") === "absolute" && !getPositionerEl(scope)?.offsetParent;
+        const frame = refs.get("offsetOriginFrame");
+        if (unresolved) frame.request(apply);
+        else {
+          frame.cancel();
+          apply();
+        }
       },
       setPositionStyle({ scope, context }) {
         const el = getPositionerEl(scope);
         const position = context.get("position");
-        el?.style.setProperty("--x", `${position.x}px`);
-        el?.style.setProperty("--y", `${position.y}px`);
+        const origin = context.get("offsetOrigin");
+        el?.style.setProperty("--x", `${position.x - origin.x}px`);
+        el?.style.setProperty("--y", `${position.y - origin.y}px`);
       },
       resetRect({ context, prop }) {
         context.set("stage", "default");
@@ -1230,23 +973,22 @@ var machine = createMachine({
         const prevPosition = context.get("prevPosition");
         const lastEventPosition = context.get("lastEventPosition");
         if (!prevSize || !prevPosition || !lastEventPosition) return;
-        const prevRect = createRect({ ...prevPosition, ...prevSize });
-        const offset = subtractPoints(event.position, lastEventPosition);
-        const nextRect = resizeRect(prevRect, offset, event.axis, {
-          scalingOriginMode: event.altKey ? "center" : "extent",
-          lockAspectRatio: !!prop("lockAspectRatio") || event.shiftKey
-        });
-        let nextSize = pick(nextRect, ["width", "height"]);
-        let nextPosition = pick(nextRect, ["x", "y"]);
+        const delta = subtractPoints(event.position, lastEventPosition);
         const boundaryEl = prop("getBoundaryEl")?.();
         const boundaryRect = getBoundaryRect(scope, boundaryEl, false);
-        nextSize = clampSize(nextSize, prop("minSize"), prop("maxSize"));
-        nextSize = clampSize(nextSize, prop("minSize"), boundaryRect);
-        context.set("size", nextSize);
-        if (nextPosition) {
-          const point = clampPoint(nextPosition, nextSize, boundaryRect);
-          context.set("position", point);
-        }
+        const aspectRatio = !!prop("lockAspectRatio") || event.shiftKey ? prevSize.width / prevSize.height : void 0;
+        const result = applyResize({
+          ...prevPosition,
+          ...prevSize
+        }, delta, event.placement, {
+          boundary: boundaryRect,
+          minSize: prop("minSize"),
+          maxSize: prop("maxSize"),
+          aspectRatio,
+          origin: event.altKey ? "center" : "extent"
+        });
+        context.set("size", pick(result, ["width", "height"]));
+        context.set("position", pick(result, ["x", "y"]));
       },
       setSizeStyle({ scope, context }) {
         queueMicrotask(() => {
@@ -1302,28 +1044,23 @@ var machine = createMachine({
         }
         let restoredPosition = context.get("position");
         const prevPosition = context.get("prevPosition");
-        if (prevPosition) {
-          restoredPosition = clampPoint(prevPosition, restoredSize, boundaryRect);
-        }
+        if (prevPosition) restoredPosition = clampPoint(prevPosition, restoredSize, boundaryRect);
         context.set("size", restoredSize);
         context.set("position", restoredPosition);
         context.set("prevSize", null);
         context.set("prevPosition", null);
       },
       setPositionFromKeyboard({ context, event, prop, scope }) {
-        invariant(event.step == null, "step is required");
+        const size = context.get("size");
         const position = context.get("position");
-        const step = event.step;
-        let nextPosition = match(event.direction, {
-          left: { x: position.x - step, y: position.y },
-          right: { x: position.x + step, y: position.y },
-          up: { x: position.x, y: position.y - step },
-          down: { x: position.x, y: position.y + step }
-        });
         const boundaryEl = prop("getBoundaryEl")?.();
         const boundaryRect = getBoundaryRect(scope, boundaryEl, false);
-        nextPosition = clampPoint(nextPosition, context.get("size"), boundaryRect);
-        context.set("position", nextPosition);
+        const delta = getDirectionDelta(event.direction, event.step);
+        const result = applyMove({
+          ...position,
+          ...size
+        }, delta, { boundary: boundaryRect });
+        context.set("position", pick(result, ["x", "y"]));
       },
       bringToFrontOfPanelStack({ prop }) {
         panelStack.bringToFront(prop("id"));
@@ -1331,11 +1068,17 @@ var machine = createMachine({
       removeFromPanelStack({ prop }) {
         panelStack.remove(prop("id"));
       },
-      invokeOnOpen({ prop }) {
-        prop("onOpenChange")?.({ open: true });
+      invokeOnOpen({ prop, event }) {
+        prop("onOpenChange")?.({
+          open: true,
+          reason: getOpenChangeReason(event)
+        });
       },
-      invokeOnClose({ prop }) {
-        prop("onOpenChange")?.({ open: false });
+      invokeOnClose({ prop, event }) {
+        prop("onOpenChange")?.({
+          open: false,
+          reason: getOpenChangeReason(event)
+        });
       },
       invokeOnDragEnd({ context, prop }) {
         prop("onPositionChangeEnd")?.({ position: context.get("position") });
@@ -1343,27 +1086,39 @@ var machine = createMachine({
       invokeOnResizeEnd({ context, prop }) {
         prop("onSizeChangeEnd")?.({ size: context.get("size") });
       },
-      setFinalFocus({ scope, prop }) {
+      setFinalFocus({ scope, prop, refs }) {
         if (prop("restoreFocus") === false) return;
-        raf(() => {
-          const element = prop("finalFocusEl")?.() ?? getTriggerEl(scope);
-          element?.focus({ preventScroll: true });
+        refs.get("focusFrame").request(() => {
+          (prop("finalFocusEl")?.() ?? getTriggerEl(scope))?.focus({ preventScroll: true });
         });
       },
-      setInitialFocus({ scope, prop }) {
-        raf(() => {
-          const element = prop("initialFocusEl")?.() ?? getContentEl(scope);
-          element?.focus({ preventScroll: true });
+      setInitialFocus({ scope, prop, refs }) {
+        refs.get("focusFrame").request(() => {
+          const initialEl = prop("initialFocusEl")?.();
+          if (initialEl === false) return;
+          (initialEl ?? getContentEl(scope))?.focus({ preventScroll: true });
         });
+      },
+      cancelFrames({ refs }) {
+        refs.get("offsetOriginFrame").cancel();
+        refs.get("focusFrame").cancel();
       },
       toggleVisibility({ send, prop, event }) {
-        send({ type: prop("open") ? "CONTROLLED.OPEN" : "CONTROLLED.CLOSE", previousEvent: event });
+        send({
+          type: prop("open") ? "CONTROLLED.OPEN" : "CONTROLLED.CLOSE",
+          previousEvent: event
+        });
       }
     }
   }
 });
+function getOpenChangeReason(event) {
+  if (event.type === "ESCAPE") return "escape-key";
+  return event.src;
+}
 
 // components/floating-panel.ts
+var parts2 = anatomy.build();
 var FloatingPanel = class extends Component {
   initMachine(props) {
     return new VanillaMachine(machine, props);
@@ -1372,54 +1127,35 @@ var FloatingPanel = class extends Component {
     return this.zagConnect(connect);
   }
   render() {
-    const triggerEl = this.el.querySelector(
-      '[data-scope="floating-panel"][data-part="trigger"]'
-    );
+    const triggerEl = this.queryPart(parts2.trigger);
     if (triggerEl) this.spreadProps(triggerEl, this.api.getTriggerProps());
-    const positionerEl = this.el.querySelector(
-      '[data-scope="floating-panel"][data-part="positioner"]'
-    );
+    const positionerEl = this.queryPart(parts2.positioner);
     if (positionerEl) this.spreadProps(positionerEl, this.api.getPositionerProps());
-    const contentEl = this.el.querySelector(
-      '[data-scope="floating-panel"][data-part="content"]'
-    );
+    const contentEl = this.queryPart(parts2.content);
     if (contentEl) this.spreadProps(contentEl, this.api.getContentProps());
-    const titleEl = this.el.querySelector(
-      '[data-scope="floating-panel"][data-part="title"]'
-    );
+    const titleEl = this.queryPart(parts2.title);
     if (titleEl) this.spreadProps(titleEl, this.api.getTitleProps());
-    const headerEl = this.el.querySelector(
-      '[data-scope="floating-panel"][data-part="header"]'
-    );
+    const headerEl = this.queryPart(parts2.header);
     if (headerEl) this.spreadProps(headerEl, this.api.getHeaderProps());
-    const bodyEl = this.el.querySelector(
-      '[data-scope="floating-panel"][data-part="body"]'
-    );
+    const bodyEl = this.queryPart(parts2.body);
     if (bodyEl) this.spreadProps(bodyEl, this.api.getBodyProps());
-    const dragTriggerEl = this.el.querySelector(
-      '[data-scope="floating-panel"][data-part="drag-trigger"]'
-    );
+    const dragTriggerEl = this.queryPart(parts2.dragTrigger);
     if (dragTriggerEl) this.spreadProps(dragTriggerEl, this.api.getDragTriggerProps());
     const resizeAxes = ["s", "w", "e", "n", "sw", "nw", "se", "ne"];
     resizeAxes.forEach((axis) => {
       const resizeEl = this.el.querySelector(
-        `[data-scope="floating-panel"][data-part="resize-trigger"][data-axis="${axis}"]`
+        `[${parts2.resizeTrigger.attr}][data-placement="${axis}"]`
       );
-      if (resizeEl)
-        this.spreadProps(resizeEl, this.api.getResizeTriggerProps({ axis }));
+      if (resizeEl) this.spreadProps(resizeEl, this.api.getResizeTriggerProps({ placement: axis }));
     });
-    const closeTriggerEl = this.el.querySelector(
-      '[data-scope="floating-panel"][data-part="close-trigger"]'
-    );
+    const closeTriggerEl = this.queryPart(parts2.closeTrigger);
     if (closeTriggerEl) this.spreadProps(closeTriggerEl, this.api.getCloseTriggerProps());
-    const controlEl = this.el.querySelector(
-      '[data-scope="floating-panel"][data-part="control"]'
-    );
+    const controlEl = this.queryPart(parts2.control);
     if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
     const stages = ["minimized", "maximized", "default"];
     stages.forEach((stage) => {
       const stageTriggerEl = this.el.querySelector(
-        `[data-scope="floating-panel"][data-part="stage-trigger"][data-stage="${stage}"]`
+        `[data-floating-panel-stage-trigger][data-stage="${stage}"]`
       );
       if (stageTriggerEl)
         this.spreadProps(
@@ -1448,9 +1184,9 @@ function anchorPointFromPositioning(positioning, details, panelSize, dir) {
   const yInnerTop = b.y + gutter;
   const yInnerBottom = b.y + b.height - ph - gutter;
   const yCenter = b.y + (b.height - ph) / 2;
-  const parts2 = placement.split("-");
-  const side = parts2[0];
-  const align = parts2[1];
+  const parts3 = placement.split("-");
+  const side = parts3[0];
+  const align = parts3[1];
   const xForBottomTop = () => {
     if (align === "start") return isRtl ? xInnerRight : xInnerLeft;
     if (align === "end") return isRtl ? xInnerLeft : xInnerRight;

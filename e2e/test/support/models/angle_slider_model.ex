@@ -110,7 +110,7 @@ defmodule E2eWeb.AngleSliderModel do
   end
 
   defp section_root_style(session, section_id) do
-    selector = "##{section_id} [data-scope='angle-slider'][data-part='root']"
+    selector = "##{section_id} [data-angle-slider-root]"
 
     if has?(session, css(selector, visible: :any)) do
       el = find(session, css(selector, visible: :any))
@@ -182,7 +182,7 @@ defmodule E2eWeb.AngleSliderModel do
   end
 
   def root_style_in_section(session, section_dom_id) do
-    el = find(session, css("##{section_dom_id} [data-scope='angle-slider'][data-part='root']"))
+    el = find(session, css("##{section_dom_id} [data-angle-slider-root]"))
     Wallaby.Element.attr(el, "style")
   end
 
@@ -223,7 +223,7 @@ defmodule E2eWeb.AngleSliderModel do
     el =
       find(
         session,
-        css("#angle-slider-api-set-value-binding [data-scope='angle-slider'][data-part='root']")
+        css("#angle-slider-api-set-value-binding [data-angle-slider-root]")
       )
 
     Wallaby.Element.attr(el, "style")
@@ -255,11 +255,11 @@ defmodule E2eWeb.AngleSliderModel do
   end
 
   def angle_events_server_log_has_row?(session) do
-    has?(session, css("#angle-slider-events-log-server tr[data-part='row']"))
+    has?(session, css("#angle-slider-events-log-server tr[data-data-table-row]"))
   end
 
   def angle_events_client_log_has_row?(session) do
-    has?(session, css("#angle-slider-events-log-client tr[data-part='row']"))
+    has?(session, css("#angle-slider-events-log-client tr[data-data-table-row]"))
   end
 
   def wait_playground_angle_slider_ready(session) do
@@ -280,7 +280,7 @@ defmodule E2eWeb.AngleSliderModel do
     el =
       find(
         session,
-        css("#angle-slider-api-set-value-js [data-scope='angle-slider'][data-part='root']",
+        css("#angle-slider-api-set-value-js [data-angle-slider-root]",
           visible: :any
         )
       )
@@ -292,7 +292,7 @@ defmodule E2eWeb.AngleSliderModel do
     el =
       find(
         session,
-        css("#angle-slider-api-set-value-server [data-scope='angle-slider'][data-part='root']",
+        css("#angle-slider-api-set-value-server [data-angle-slider-root]",
           visible: :any
         )
       )

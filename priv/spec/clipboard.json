@@ -1,0 +1,47 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "clipboard",
+  "package": "@zag-js/clipboard",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-clipboard-root": "props"
+      }
+    },
+    "control": {
+      "attrs": {
+        "data-clipboard-control": "props"
+      }
+    },
+    "trigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-clipboard-trigger": "props",
+        "type": "structure"
+      }
+    },
+    "indicator": {
+      "attrs": {
+        "data-clipboard-indicator": "props",
+        "hidden": "state"
+      }
+    },
+    "input": {
+      "attrs": {
+        "data-clipboard-input": "props",
+        "data-readonly": "state",
+        "id": "structure",
+        "readonly": "structure",
+        "value": "structure"
+      }
+    },
+    "label": {
+      "attrs": {
+        "data-clipboard-label": "props",
+        "for": "structure",
+        "id": "structure"
+      }
+    }
+  }
+}

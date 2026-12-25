@@ -110,13 +110,13 @@ defmodule Corex.FileUpload do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `file-upload.css`, then set `class="file-upload"` on `<.file_upload>`.
+  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `file-upload.css`, then set `class="file-upload"` on `<.file_upload>`.
 
   ```css
-  [data-scope="file-upload"][data-part="root"] {}
-  [data-scope="file-upload"][data-part="trigger"] {}
-  [data-scope="file-upload"][data-part="dropzone"] {}
-  [data-scope="file-upload"][data-part="item-delete-trigger"] {}
+  [data-file-upload-root] {}
+  [data-file-upload-trigger] {}
+  [data-file-upload-dropzone] {}
+  [data-file-upload-item-delete-trigger] {}
   ```
 
   ```css
@@ -382,7 +382,7 @@ defmodule Corex.FileUpload do
         <label :if={@label != []} {Connect.mounted_label(%Label{id: @id, dir: @dir})}>
           {render_slot(@label)}
         </label>
-        <div data-scope="file-upload" data-part="region">
+        <div data-file-upload-region>
           <input
             :if={@name}
             phx-mounted={

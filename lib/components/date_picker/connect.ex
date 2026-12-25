@@ -160,8 +160,7 @@ defmodule Corex.DatePicker.Connect do
   @spec root(Root.t()) :: map()
   def root(assigns) do
     %{
-      "data-scope" => "date-picker",
-      "data-part" => "root",
+      "data-date-picker-root" => assigns.id,
       "dir" => assigns.dir,
       "id" => zag_root_id(assigns.id),
       "data-state" => "closed",
@@ -178,8 +177,7 @@ defmodule Corex.DatePicker.Connect do
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
-      "data-scope" => "date-picker",
-      "data-part" => "label",
+      "data-date-picker-label" => assigns.id,
       "dir" => assigns.dir,
       "id" => zag_label_id(assigns.id),
       "htmlFor" => zag_input_id(assigns.id, 0),
@@ -196,8 +194,7 @@ defmodule Corex.DatePicker.Connect do
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
-      "data-scope" => "date-picker",
-      "data-part" => "control",
+      "data-date-picker-control" => assigns.id,
       "dir" => assigns.dir,
       "id" => zag_control_id(assigns.id)
     }
@@ -214,8 +211,7 @@ defmodule Corex.DatePicker.Connect do
     i = input_index(assigns)
 
     %{
-      "data-scope" => "date-picker",
-      "data-part" => "input",
+      "data-date-picker-input" => assigns.id,
       "dir" => assigns.dir,
       "id" => zag_input_id(assigns.id, i)
     }
@@ -241,8 +237,7 @@ defmodule Corex.DatePicker.Connect do
   @spec trigger(Trigger.t()) :: map()
   def trigger(assigns) do
     %{
-      "data-scope" => "date-picker",
-      "data-part" => "trigger",
+      "data-date-picker-trigger" => assigns.id,
       "dir" => assigns.dir,
       "id" => zag_trigger_id(assigns.id)
     }
@@ -259,8 +254,7 @@ defmodule Corex.DatePicker.Connect do
     positioning = positioner_positioning(assigns)
 
     %{
-      "data-scope" => "date-picker",
-      "data-part" => "positioner",
+      "data-date-picker-positioner" => assigns.id,
       "dir" => assigns.dir,
       "id" => zag_positioner_id(assigns.id),
       "style" => positioner_initial_floating_style(positioning)
@@ -309,8 +303,7 @@ defmodule Corex.DatePicker.Connect do
   @spec content(Content.t()) :: map()
   def content(assigns) do
     %{
-      "data-scope" => "date-picker",
-      "data-part" => "content",
+      "data-date-picker-content" => assigns.id,
       "dir" => assigns.dir,
       "id" => zag_content_id(assigns.id),
       "hidden" => true,
@@ -327,8 +320,7 @@ defmodule Corex.DatePicker.Connect do
   @spec view_prev(%{id: String.t(), view: String.t(), dir: String.t()}) :: map()
   def view_prev(%{id: id, view: view, dir: dir}) do
     %{
-      "data-scope" => "date-picker",
-      "data-part" => "prev-trigger",
+      "data-date-picker-previous-trigger" => id,
       "type" => "button",
       "dir" => dir,
       "id" => zag_prev_id(id, view)
@@ -344,8 +336,7 @@ defmodule Corex.DatePicker.Connect do
   @spec view_next(%{id: String.t(), view: String.t(), dir: String.t()}) :: map()
   def view_next(%{id: id, view: view, dir: dir}) do
     %{
-      "data-scope" => "date-picker",
-      "data-part" => "next-trigger",
+      "data-date-picker-next-trigger" => id,
       "type" => "button",
       "dir" => dir,
       "id" => zag_next_id(id, view)
@@ -361,8 +352,7 @@ defmodule Corex.DatePicker.Connect do
   @spec view_trigger(%{id: String.t(), view: String.t(), dir: String.t()}) :: map()
   def view_trigger(%{id: id, view: view, dir: dir}) do
     %{
-      "data-scope" => "date-picker",
-      "data-part" => "view-trigger",
+      "data-date-picker-view-trigger" => id,
       "type" => "button",
       "dir" => dir,
       "id" => zag_view_trigger_id(id, view)
@@ -378,8 +368,7 @@ defmodule Corex.DatePicker.Connect do
   @spec decade(Decade.t()) :: map()
   def decade(assigns) do
     %{
-      "data-scope" => "date-picker",
-      "data-part" => "decade",
+      "data-date-picker-decade" => assigns.id,
       "dir" => assigns.dir,
       "id" => "datepicker:#{assigns.id}:decade"
     }
@@ -396,8 +385,7 @@ defmodule Corex.DatePicker.Connect do
   @spec error(Error.t()) :: map()
   def error(assigns) do
     %{
-      "data-scope" => "date-picker",
-      "data-part" => "error",
+      "data-date-picker-error" => assigns.id,
       "id" => error_dom_id(assigns.id, assigns.index)
     }
   end

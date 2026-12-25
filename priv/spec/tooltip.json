@@ -1,0 +1,65 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "tooltip",
+  "package": "@zag-js/tooltip",
+  "generated": true,
+  "parts": {
+    "trigger": {
+      "attrs": {
+        "aria-describedby": "structure",
+        "data-expanded": "state",
+        "data-state": "state",
+        "data-tooltip-trigger": "props",
+        "dir": "structure",
+        "id": "structure"
+      }
+    },
+    "arrow": {
+      "attrs": {
+        "data-state": "state",
+        "data-tooltip-arrow": "props",
+        "dir": "structure",
+        "style": "state"
+      }
+    },
+    "arrowTip": {
+      "attrs": {
+        "data-tooltip-arrow-tip": "props",
+        "dir": "structure",
+        "style": "state"
+      }
+    },
+    "positioner": {
+      "attrs": {
+        "data-tooltip-positioner": "props",
+        "dir": "structure",
+        "style": "state"
+      }
+    },
+    "viewport": {
+      "attrs": {
+        "data-align": "props",
+        "data-side": "props",
+        "data-state": "state",
+        "data-tooltip-viewport": "props",
+        "dir": "structure",
+        "hidden": "state",
+        "style": "state"
+      }
+    },
+    "content": {
+      "attrs": {
+        "data-align": "props",
+        "data-placement": "state",
+        "data-side": "props",
+        "data-state": "state",
+        "data-tooltip-content": "props",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure",
+        "style": "state"
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { corexPart, partSelector } from "../lib/core";
 import { ColorPicker, parse } from "../components/color-picker";
 import type {
   Props,
@@ -45,7 +46,7 @@ function syncColorHiddenAndNotify(el: HTMLElement, valueAsString: string | undef
     return;
   }
   const hidden = el.querySelector<HTMLInputElement>(
-    '[data-scope="color-picker"][data-part="hidden-input"]'
+    partSelector(corexPart("color-picker", "hidden-input"))
   );
   if (hidden) {
     notifyPhoenixFormChange(hidden, valueAsString, { force: true });

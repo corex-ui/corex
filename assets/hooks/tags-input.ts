@@ -1,3 +1,4 @@
+import { partSelector } from "../lib/core";
 import { TagsInput, resolveZagTagsInputTranslations } from "../components/tags-input";
 import type {
   Props,
@@ -6,6 +7,7 @@ import type {
   HighlightChangeDetails,
   ValidityChangeDetails,
 } from "@zag-js/tags-input";
+import { anatomy } from "@zag-js/tags-input";
 import {
   getString,
   getBoolean,
@@ -27,6 +29,8 @@ import { syncTagsInputFormForPhoenix } from "../lib/tags-input-form";
 import { datasetKeyChanged, type DatasetSnapshot } from "../lib/controlled-attr-snapshot";
 import { isZagValueControlled, mountTagsBinding } from "../lib/read-props";
 import { createZagLiveHook } from "../lib/zag-live-hook";
+
+const parts = anatomy.build();
 
 type TagsInputHookState = {
   tagsInput?: TagsInput;
@@ -69,9 +73,7 @@ export function maxProp(el: HTMLElement): number | undefined {
 }
 
 export function readPlaceholderFromMainInput(hookEl: HTMLElement): string | undefined {
-  const input = hookEl.querySelector<HTMLInputElement>(
-    '[data-scope="tags-input"][data-part="input"]'
-  );
+  const input = hookEl.querySelector<HTMLElement>(partSelector(parts.input));
   const v = input?.getAttribute("placeholder");
   return typeof v === "string" && v !== "" ? v : undefined;
 }

@@ -1,3 +1,4 @@
+import { corexPart, partSelector } from "../lib/core";
 import { NumberInput } from "../components/number-input";
 import type { Api, Props, ValueChangeDetails } from "@zag-js/number-input";
 import {
@@ -38,8 +39,8 @@ export function machineState(api: Api): NumberInputMachineState {
     focused: api.focused,
     invalid: api.invalid,
     empty: api.empty,
-    value: api.value,
-    valueAsNumber: api.valueAsNumber,
+    value: api.formattedValue,
+    valueAsNumber: api.value ?? Number.NaN,
   };
 }
 
@@ -62,7 +63,7 @@ export function syncNumberInputValueInput(
   valueAsNumber?: number
 ): void {
   const valueInput = el.querySelector<HTMLInputElement>(
-    '[data-scope="number-input"][data-part="value-input"]'
+    partSelector(corexPart("number-input", "value-input"))
   );
   if (!valueInput) return;
   const step = getNumber(el, "step") ?? 1;
@@ -111,7 +112,7 @@ function bindFormSubmitFlush(el: HTMLElement, zag: NumberInput): () => void {
   if (!form) return () => {};
 
   const onSubmit = () => {
-    syncNumberInputValueInput(el, zag.api.value ?? "", false, zag.api.valueAsNumber);
+    syncNumberInputValueInput(el, zag.api.formattedValue, false, zag.api.value ?? undefined);
   };
 
   form.addEventListener("submit", onSubmit, true);
@@ -140,23 +141,21 @@ export function buildMachineProps(
     allowMouseWheel: getBoolean(el, "allowMouseWheel"),
     dir: getDir(el),
     onValueChange: (details: ValueChangeDetails) => {
-      const next = details.value ?? "";
+      const next = details.formattedValue;
       const isMountEcho = hook.fieldTouched !== true && next === (hook.initialValue ?? "");
       if (!isMountEcho) {
         hook.fieldTouched = true;
       }
 
-      if (details.value !== undefined) {
-        syncNumberInputValueInput(el, next, !isMountEcho, details.valueAsNumber);
-      }
+      syncNumberInputValueInput(el, next, !isMountEcho, details.value ?? undefined);
       notifyChange({
         el,
         canPushServer: canPush(),
         pushEvent,
         payload: {
           id: el.id,
-          value: details.value,
-          valueAsNumber: details.valueAsNumber,
+          value: details.formattedValue,
+          valueAsNumber: details.value,
         },
         serverEventName: getString(el, "onValueChange"),
         clientEventName: getString(el, "onValueChangeClient"),
@@ -291,11 +290,15 @@ const NumberInputHook = createZagLiveHook<NumberInputHookState, NumberInput>({
 
   afterInit(hook, zag) {
     const el = hook.el;
-    const initialSubmit = submitValueForHost(el, zag.api.valueAsNumber, zag.api.value ?? "");
-    syncNumberInputValueInput(el, zag.api.value ?? "", false, zag.api.valueAsNumber);
+    const initialSubmit = submitValueForHost(
+      el,
+      zag.api.value ?? Number.NaN,
+      zag.api.formattedValue
+    );
+    syncNumberInputValueInput(el, zag.api.formattedValue, false, zag.api.value ?? undefined);
 
     const valueInput = el.querySelector<HTMLInputElement>(
-      '[data-scope="number-input"][data-part="value-input"]'
+      partSelector(corexPart("number-input", "value-input"))
     );
     if (valueInput) {
       syncFormInput(valueInput, () => initialSubmit);
@@ -325,7 +328,7 @@ const NumberInputHook = createZagLiveHook<NumberInputHookState, NumberInput>({
       } as Partial<Props>);
     }
 
-    syncNumberInputValueInput(el, zag.api.value ?? "", false, zag.api.valueAsNumber);
+    syncNumberInputValueInput(el, zag.api.formattedValue, false, zag.api.value ?? undefined);
 
     zag.render();
   },

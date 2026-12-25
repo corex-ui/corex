@@ -19,15 +19,15 @@ defmodule Corex.ColorPicker do
   Target elements via data attributes:
 
   ```css
-  [data-scope="color-picker"][data-part="root"] {}
-  [data-scope="color-picker"][data-part="label"] {}
-  [data-scope="color-picker"][data-part="control"] {}
-  [data-scope="color-picker"][data-part="trigger"] {}
-  [data-scope="color-picker"][data-part="content"] {}
-  [data-scope="color-picker"][data-part="area"] {}
-  [data-scope="color-picker"][data-part="channel-slider"] {}
-  [data-scope="color-picker"][data-part="swatch-trigger"] {}
-  [data-scope="color-picker"][data-part="error"] {}
+  [data-color-picker-root] {}
+  [data-color-picker-label] {}
+  [data-color-picker-control] {}
+  [data-color-picker-trigger] {}
+  [data-color-picker-content] {}
+  [data-color-picker-area] {}
+  [data-color-picker-channel-slider] {}
+  [data-color-picker-swatch-trigger] {}
+  [data-color-picker-error] {}
   ```
 
   Import the Corex design:
@@ -562,8 +562,8 @@ defmodule Corex.ColorPicker do
               <div {Connect.mounted_area_background(%AreaBackground{picker_id: @id})}></div>
               <div {Connect.mounted_area_thumb(%AreaThumb{picker_id: @id})}></div>
             </div>
-            <div data-scope="color-picker" data-part="pickers">
-              <div data-scope="color-picker" data-part="sliders">
+            <div data-color-picker-pickers>
+              <div data-color-picker-sliders>
                 <div {Connect.mounted_channel_slider(%ChannelSlider{picker_id: @id, channel: "hue"})}>
                   <div {Connect.mounted_channel_slider_track(%ChannelSliderTrack{picker_id: @id, channel: "hue"})}></div>
                   <div {Connect.mounted_channel_slider_thumb(%ChannelSliderThumb{picker_id: @id, channel: "hue"})}></div>
@@ -575,8 +575,8 @@ defmodule Corex.ColorPicker do
                 </div>
               </div>
             </div>
-            <div data-scope="color-picker" data-part="input-groups">
-              <div data-scope="color-picker" data-part="input-group">
+            <div data-color-picker-input-groups>
+              <div data-color-picker-input-group>
                 <span>R</span>
                 <input
                   phx-mounted={Connect.ignore_channel_input(%ChannelInput{picker_id: @id, channel: "red", qualifier: "panel-red"})}
@@ -586,7 +586,7 @@ defmodule Corex.ColorPicker do
                   })}
                 />
               </div>
-              <div data-scope="color-picker" data-part="input-group">
+              <div data-color-picker-input-group>
                 <span>G</span>
                 <input
                   phx-mounted={Connect.ignore_channel_input(%ChannelInput{picker_id: @id, channel: "green", qualifier: "panel-green"})}
@@ -596,7 +596,7 @@ defmodule Corex.ColorPicker do
                   })}
                 />
               </div>
-              <div data-scope="color-picker" data-part="input-group">
+              <div data-color-picker-input-group>
                 <span>B</span>
                 <input
                   phx-mounted={Connect.ignore_channel_input(%ChannelInput{picker_id: @id, channel: "blue", qualifier: "panel-blue"})}
@@ -606,7 +606,7 @@ defmodule Corex.ColorPicker do
                   })}
                 />
               </div>
-              <div data-scope="color-picker" data-part="input-group">
+              <div data-color-picker-input-group>
                 <span>A</span>
                 <input
                   phx-mounted={Connect.ignore_channel_input(%ChannelInput{picker_id: @id, channel: "alpha", qualifier: "panel-alpha"})}

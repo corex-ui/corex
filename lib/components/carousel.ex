@@ -170,17 +170,17 @@ defmodule Corex.Carousel do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `carousel.css`, then set `class="carousel"` on `<.carousel>`.
+  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `carousel.css`, then set `class="carousel"` on `<.carousel>`.
 
   ```css
-  [data-scope="carousel"][data-part="root"] {}
-  [data-scope="carousel"][data-part="control"] {}
-  [data-scope="carousel"][data-part="item-group"] {}
-  [data-scope="carousel"][data-part="item"] {}
-  [data-scope="carousel"][data-part="prev-trigger"] {}
-  [data-scope="carousel"][data-part="next-trigger"] {}
-  [data-scope="carousel"][data-part="indicator-group"] {}
-  [data-scope="carousel"][data-part="indicator"] {}
+  [data-carousel-root] {}
+  [data-carousel-control] {}
+  [data-carousel-item-group] {}
+  [data-carousel-item] {}
+  [data-carousel-previous-trigger] {}
+  [data-carousel-next-trigger] {}
+  [data-carousel-indicator-group] {}
+  [data-carousel-indicator] {}
   ```
 
   ```css

@@ -1,0 +1,23 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "pin-input",
+  "package": "@zag-js/pin-input",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {}
+    },
+    "label": {
+      "attrs": {}
+    },
+    "input": {
+      "attrs": {}
+    },
+    "control": {
+      "attrs": {}
+    },
+    "hiddenInput": {
+      "attrs": {}
+    }
+  }
+}

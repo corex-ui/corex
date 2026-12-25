@@ -1,0 +1,29 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "toast",
+  "package": "@zag-js/toast",
+  "generated": true,
+  "parts": {
+    "group": {
+      "attrs": {}
+    },
+    "root": {
+      "attrs": {}
+    },
+    "content": {
+      "attrs": {}
+    },
+    "title": {
+      "attrs": {}
+    },
+    "description": {
+      "attrs": {}
+    },
+    "actionTrigger": {
+      "attrs": {}
+    },
+    "closeTrigger": {
+      "attrs": {}
+    }
+  }
+}

@@ -8,8 +8,8 @@ defmodule Corex.CarouselTest do
   describe "carousel/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_carousel/1, [])
-      assert html =~ ~r/data-scope="carousel"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-carousel-/
+      assert html =~ ~r/data-carousel-root/
       assert html =~ ~r/src=/
       assert html =~ ~r/phx-mounted=/
     end
@@ -41,7 +41,7 @@ defmodule Corex.CarouselTest do
         )
 
       assert html =~ ~S(data-orientation="vertical")
-      assert html =~ ~S(data-part="indicator-group")
+      assert html =~ ~S(data-carousel-indicator-group)
     end
   end
 
@@ -57,8 +57,8 @@ defmodule Corex.CarouselTest do
 
       result = Connect.root(assigns)
       assert result["id"] == "carousel:test-carousel"
-      assert result["data-scope"] == "carousel"
-      assert result["data-part"] == "root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-carousel-root"] != nil
       assert result["data-orientation"] == "horizontal"
     end
 
@@ -110,8 +110,8 @@ defmodule Corex.CarouselTest do
       assigns = %{id: "test-carousel", orientation: "horizontal"}
       result = Connect.control(assigns)
       assert result["id"] == "carousel:test-carousel:control"
-      assert result["data-scope"] == "carousel"
-      assert result["data-part"] == "control"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-carousel-control"] != nil
     end
   end
 
@@ -120,7 +120,7 @@ defmodule Corex.CarouselTest do
       assigns = %{id: "test-carousel", orientation: "horizontal", dir: "ltr"}
       result = Connect.item_group(assigns)
       assert result["id"] == "carousel:test-carousel:item-group"
-      assert result["data-scope"] == "carousel"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
     end
   end
 

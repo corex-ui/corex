@@ -58,8 +58,7 @@ defmodule Corex.Dialog.Connect do
   @spec trigger(Trigger.t()) :: map()
   def trigger(assigns) do
     %{
-      "data-scope" => "dialog",
-      "data-part" => "trigger",
+      "data-dialog-trigger" => assigns.id,
       "data-state" => data_state(assigns.open, "open", "closed"),
       "type" => "button",
       "dir" => Map.get(assigns, :dir),
@@ -79,8 +78,7 @@ defmodule Corex.Dialog.Connect do
   @spec backdrop(Backdrop.t(), String.t()) :: map()
   def backdrop(assigns, animation \\ "instant") do
     base = %{
-      "data-scope" => "dialog",
-      "data-part" => "backdrop",
+      "data-dialog-backdrop" => assigns.id,
       "data-state" => data_state(assigns.open, "open", "closed"),
       "dir" => Map.get(assigns, :dir),
       "id" => "dialog:#{assigns.id}:backdrop"
@@ -102,8 +100,7 @@ defmodule Corex.Dialog.Connect do
   @spec positioner(Positioner.t()) :: map()
   def positioner(assigns) do
     %{
-      "data-scope" => "dialog",
-      "data-part" => "positioner",
+      "data-dialog-positioner" => assigns.id,
       "data-state" => data_state(Map.get(assigns, :open, false), "open", "closed"),
       "dir" => Map.get(assigns, :dir),
       "id" => "dialog:#{assigns.id}:positioner"
@@ -119,8 +116,7 @@ defmodule Corex.Dialog.Connect do
   @spec content(Content.t(), String.t()) :: map()
   def content(assigns, animation \\ "instant") do
     base = %{
-      "data-scope" => "dialog",
-      "data-part" => "content",
+      "data-dialog-content" => assigns.id,
       "data-state" => data_state(assigns.open, "open", "closed"),
       "role" => Map.get(assigns, :role, "dialog"),
       "dir" => Map.get(assigns, :dir),
@@ -157,8 +153,7 @@ defmodule Corex.Dialog.Connect do
   @spec title(Title.t()) :: map()
   def title(assigns) do
     %{
-      "data-scope" => "dialog",
-      "data-part" => "title",
+      "data-dialog-title" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "id" => "dialog:#{assigns.id}:title"
     }
@@ -173,8 +168,7 @@ defmodule Corex.Dialog.Connect do
   @spec description(Description.t()) :: map()
   def description(assigns) do
     %{
-      "data-scope" => "dialog",
-      "data-part" => "description",
+      "data-dialog-description" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "id" => "dialog:#{assigns.id}:description"
     }
@@ -189,8 +183,7 @@ defmodule Corex.Dialog.Connect do
   @spec close_trigger(CloseTrigger.t()) :: map()
   def close_trigger(assigns) do
     %{
-      "data-scope" => "dialog",
-      "data-part" => "close-trigger",
+      "data-dialog-close-trigger" => assigns.id,
       "type" => "button",
       "dir" => Map.get(assigns, :dir),
       "id" => "dialog:#{assigns.id}:close-trigger",

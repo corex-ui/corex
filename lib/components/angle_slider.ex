@@ -84,12 +84,12 @@ defmodule Corex.AngleSlider do
   Use data attributes to target elements:
 
   ```css
-  [data-scope="angle-slider"][data-part="root"] {}
-  [data-scope="angle-slider"][data-part="control"] {}
-  [data-scope="angle-slider"][data-part="thumb"] {}
-  [data-scope="angle-slider"][data-part="value-text"] {}
-  [data-scope="angle-slider"][data-part="marker-group"] {}
-  [data-scope="angle-slider"][data-part="marker"] {}
+  [data-angle-slider-root] {}
+  [data-angle-slider-control] {}
+  [data-angle-slider-thumb] {}
+  [data-angle-slider-value-text] {}
+  [data-angle-slider-marker-group] {}
+  [data-angle-slider-marker] {}
   ```
 
   If you wish to use the default Corex styling, you can use the class `angle-slider` on the component.
@@ -638,7 +638,7 @@ defmodule Corex.AngleSlider do
 
   @doc type: :component
   @doc """
-  Renders a loading skeleton for the angle slider. No hook; static `data-part` markup for styling.
+  Renders a loading skeleton for the angle slider. No hook; static `data-angle-slider-*` markup for styling.
   """
 
   attr(:rest, :global)
@@ -646,20 +646,20 @@ defmodule Corex.AngleSlider do
   def angle_slider_skeleton(assigns) do
     ~H"""
     <div {@rest}>
-      <div data-scope="angle-slider" data-part="root" data-loading>
-        <div data-scope="angle-slider" data-part="label" aria-hidden="true"></div>
-        <div data-scope="angle-slider" data-part="control">
-          <div data-scope="angle-slider" data-part="thumb"></div>
-          <div data-scope="angle-slider" data-part="marker-group">
-            <span data-scope="angle-slider" data-part="marker" data-value="0"></span>
-            <span data-scope="angle-slider" data-part="marker" data-value="90"></span>
-            <span data-scope="angle-slider" data-part="marker" data-value="180"></span>
-            <span data-scope="angle-slider" data-part="marker" data-value="270"></span>
+      <div data-angle-slider-root data-loading>
+        <div data-angle-slider-label aria-hidden="true"></div>
+        <div data-angle-slider-control>
+          <div data-angle-slider-thumb></div>
+          <div data-angle-slider-marker-group>
+            <span data-angle-slider-marker data-value="0"></span>
+            <span data-angle-slider-marker data-value="90"></span>
+            <span data-angle-slider-marker data-value="180"></span>
+            <span data-angle-slider-marker data-value="270"></span>
           </div>
         </div>
-        <div data-scope="angle-slider" data-part="value-text">
-          <span data-scope="angle-slider" data-part="value"></span>
-          <span data-scope="angle-slider" data-part="text"></span>
+        <div data-angle-slider-value-text>
+          <span data-angle-slider-value></span>
+          <span data-angle-slider-text></span>
         </div>
       </div>
     </div>

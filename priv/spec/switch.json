@@ -1,0 +1,73 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "switch",
+  "package": "@zag-js/switch",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "data-state": "state",
+        "data-switch-root": "props",
+        "dir": "structure",
+        "for": "structure"
+      }
+    },
+    "label": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "data-state": "state",
+        "data-switch-label": "props",
+        "dir": "structure",
+        "id": "structure"
+      }
+    },
+    "control": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "data-state": "state",
+        "data-switch-control": "props",
+        "dir": "structure"
+      }
+    },
+    "thumb": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "data-state": "state",
+        "data-switch-thumb": "props",
+        "dir": "structure"
+      }
+    },
+    "hiddenInput": {
+      "attrs": {
+        "aria-invalid": "state",
+        "aria-labelledby": "structure",
+        "checked": "structure",
+        "data-switch-hidden-input": "props",
+        "disabled": "structure",
+        "form": "structure",
+        "id": "structure",
+        "name": "structure",
+        "required": "structure",
+        "role": "structure",
+        "style": "state",
+        "type": "structure",
+        "value": "structure"
+      }
+    }
+  }
+}

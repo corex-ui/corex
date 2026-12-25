@@ -1,0 +1,236 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "color-picker",
+  "package": "@zag-js/color-picker",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-color-picker-root": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "dir": "structure",
+        "style": "state"
+      }
+    },
+    "label": {
+      "attrs": {
+        "data-color-picker-label": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "dir": "structure",
+        "for": "structure",
+        "id": "structure"
+      }
+    },
+    "control": {
+      "attrs": {
+        "data-color-picker-control": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-state": "state",
+        "dir": "structure"
+      }
+    },
+    "trigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-expanded": "state",
+        "aria-haspopup": "structure",
+        "aria-label": "structure",
+        "aria-labelledby": "structure",
+        "data-align": "props",
+        "data-color-picker-trigger": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-placement": "state",
+        "data-readonly": "state",
+        "data-side": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "style": "state",
+        "type": "structure"
+      }
+    },
+    "positioner": {
+      "attrs": {
+        "data-color-picker-positioner": "props",
+        "dir": "structure",
+        "style": "state"
+      }
+    },
+    "content": {
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-align": "props",
+        "data-color-picker-content": "props",
+        "data-placement": "state",
+        "data-side": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      }
+    },
+    "area": {
+      "attrs": {
+        "data-color-picker-area": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "role": "structure",
+        "style": "state"
+      }
+    },
+    "areaThumb": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-invalid": "state",
+        "aria-label": "structure",
+        "aria-roledescription": "state",
+        "aria-valuemax": "state",
+        "aria-valuemin": "state",
+        "aria-valuenow": "state",
+        "aria-valuetext": "state",
+        "data-color-picker-area-thumb": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      }
+    },
+    "gamutOverlay": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-color-picker-gamut-overlay": "props",
+        "data-state": "state",
+        "preserveAspectRatio": "structure",
+        "style": "state",
+        "viewBox": "structure",
+        "xmlns": "structure"
+      }
+    },
+    "valueText": {
+      "attrs": {
+        "data-color-picker-value-text": "props",
+        "data-disabled": "state",
+        "dir": "structure"
+      }
+    },
+    "areaBackground": {
+      "attrs": {
+        "data-color-picker-area-background": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "style": "state"
+      }
+    },
+    "channelSlider": {
+      "attrs": {
+        "data-color-picker-channel-slider": "props",
+        "data-orientation": "props",
+        "role": "structure",
+        "style": "state"
+      }
+    },
+    "channelSliderLabel": {
+      "attrs": {
+        "data-color-picker-channel-slider-label": "props",
+        "style": "state"
+      }
+    },
+    "channelSliderTrack": {
+      "attrs": {}
+    },
+    "channelSliderThumb": {
+      "attrs": {}
+    },
+    "channelSliderValueText": {
+      "attrs": {
+        "data-color-picker-channel-slider-value-text": "props"
+      }
+    },
+    "channelInput": {
+      "attrs": {}
+    },
+    "transparencyGrid": {
+      "attrs": {
+        "data-color-picker-transparency-grid": "props",
+        "style": "state"
+      }
+    },
+    "swatchGroup": {
+      "attrs": {
+        "data-color-picker-swatch-group": "props",
+        "role": "structure"
+      }
+    },
+    "swatchTrigger": {
+      "attrs": {}
+    },
+    "swatchIndicator": {
+      "attrs": {}
+    },
+    "swatch": {
+      "attrs": {}
+    },
+    "eyeDropperTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-color-picker-eye-dropper-trigger": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-unsupported": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "type": "structure"
+      }
+    },
+    "formatTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-color-picker-format-trigger": "props",
+        "dir": "structure",
+        "type": "structure"
+      }
+    },
+    "formatSelect": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-color-picker-format-select": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "value": "structure"
+      }
+    },
+    "hiddenInput": {
+      "attrs": {
+        "data-color-picker-hidden-input": "props",
+        "disabled": "structure",
+        "id": "structure",
+        "name": "structure",
+        "readonly": "structure",
+        "required": "structure",
+        "style": "state",
+        "tabindex": "state",
+        "type": "structure",
+        "value": "structure"
+      }
+    }
+  }
+}

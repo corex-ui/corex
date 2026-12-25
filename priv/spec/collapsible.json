@@ -1,0 +1,49 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "collapsible",
+  "package": "@zag-js/collapsible",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-collapsible-root": "props",
+        "data-disabled": "state",
+        "data-state": "state",
+        "dir": "structure"
+      }
+    },
+    "trigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-expanded": "state",
+        "data-collapsible-trigger": "props",
+        "data-disabled": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "type": "structure"
+      }
+    },
+    "content": {
+      "attrs": {
+        "data-collapsible": "props",
+        "data-collapsible-content": "props",
+        "data-disabled": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "style": "state"
+      }
+    },
+    "indicator": {
+      "attrs": {
+        "data-collapsible-indicator": "props",
+        "data-disabled": "state",
+        "data-state": "state",
+        "dir": "structure"
+      }
+    }
+  }
+}

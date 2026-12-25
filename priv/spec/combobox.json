@@ -1,0 +1,68 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "combobox",
+  "package": "@zag-js/combobox",
+  "generated": true,
+  "parts": {
+    "empty": {
+      "attrs": {}
+    },
+    "root": {
+      "attrs": {}
+    },
+    "clearTrigger": {
+      "attrs": {}
+    },
+    "content": {
+      "attrs": {}
+    },
+    "control": {
+      "attrs": {}
+    },
+    "input": {
+      "attrs": {}
+    },
+    "item": {
+      "attrs": {}
+    },
+    "itemGroup": {
+      "attrs": {}
+    },
+    "itemGroupLabel": {
+      "attrs": {}
+    },
+    "itemIndicator": {
+      "attrs": {}
+    },
+    "itemText": {
+      "attrs": {}
+    },
+    "label": {
+      "attrs": {}
+    },
+    "list": {
+      "attrs": {}
+    },
+    "positioner": {
+      "attrs": {}
+    },
+    "separator": {
+      "attrs": {}
+    },
+    "trigger": {
+      "attrs": {}
+    },
+    "chipGroup": {
+      "attrs": {}
+    },
+    "chip": {
+      "attrs": {}
+    },
+    "chipRemoveTrigger": {
+      "attrs": {}
+    },
+    "hiddenInput": {
+      "attrs": {}
+    }
+  }
+}

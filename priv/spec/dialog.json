@@ -1,0 +1,73 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "dialog",
+  "package": "@zag-js/dialog",
+  "generated": true,
+  "parts": {
+    "trigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-expanded": "state",
+        "aria-haspopup": "structure",
+        "data-dialog-trigger": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "id": "structure",
+        "type": "structure"
+      }
+    },
+    "backdrop": {
+      "attrs": {
+        "data-dialog-backdrop": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state",
+        "style": "state"
+      }
+    },
+    "positioner": {
+      "attrs": {
+        "data-dialog-positioner": "props",
+        "dir": "structure",
+        "style": "state"
+      }
+    },
+    "content": {
+      "attrs": {
+        "aria-describedby": "structure",
+        "aria-label": "structure",
+        "aria-labelledby": "structure",
+        "aria-modal": "state",
+        "data-dialog-content": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      }
+    },
+    "title": {
+      "attrs": {
+        "data-dialog-title": "props",
+        "dir": "structure",
+        "id": "structure"
+      }
+    },
+    "description": {
+      "attrs": {
+        "data-dialog-description": "props",
+        "dir": "structure",
+        "id": "structure"
+      }
+    },
+    "closeTrigger": {
+      "attrs": {
+        "data-dialog-close-trigger": "props",
+        "dir": "structure",
+        "type": "structure"
+      }
+    }
+  }
+}

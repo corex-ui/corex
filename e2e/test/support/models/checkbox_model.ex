@@ -33,7 +33,7 @@ defmodule E2eWeb.CheckboxModel do
     )
     |> click(
       css(
-        "#checkbox-playground [data-scope='checkbox'][data-part='control']",
+        "#checkbox-playground [data-checkbox-control]",
         visible: :any
       )
     )
@@ -67,7 +67,7 @@ defmodule E2eWeb.CheckboxModel do
         var host = document.querySelector('[id="' + arguments[0] + '"][phx-hook="Checkbox"]') ||
           document.getElementById(arguments[0]);
         var input = host && host.querySelector(
-          '[data-scope="checkbox"][data-part="hidden-input"], input[type="checkbox"]'
+          '[data-checkbox-hidden-input], input[type="checkbox"]'
         );
         if (!input) return false;
         input.style.cssText =
@@ -106,9 +106,9 @@ defmodule E2eWeb.CheckboxModel do
         '[id="#{checkbox_dom_id}"][phx-hook="Checkbox"]'
       ) || document.getElementById('#{checkbox_dom_id}');
       if (!host) return null;
-      const root = host.querySelector('[data-scope="checkbox"][data-part="root"]');
+      const root = host.querySelector('[data-checkbox-root]');
       const input = host.querySelector(
-        '[data-scope="checkbox"][data-part="hidden-input"], input[type="checkbox"]'
+        '[data-checkbox-hidden-input], input[type="checkbox"]'
       );
       const fromAria =
         (root && root.getAttribute('aria-checked')) ||
@@ -141,7 +141,7 @@ defmodule E2eWeb.CheckboxModel do
         '[id="#{checkbox_dom_id}"][phx-hook="Checkbox"]'
       ) || document.getElementById('#{checkbox_dom_id}');
       const input = host && host.querySelector(
-        '[data-scope="checkbox"][data-part="hidden-input"], input[type="checkbox"]'
+        '[data-checkbox-hidden-input], input[type="checkbox"]'
       );
       return !!(input && document.activeElement === input);
       """,
@@ -199,22 +199,20 @@ defmodule E2eWeb.CheckboxModel do
 
     click(
       session,
-      css(
-        "#checkbox-events-client #checkbox-on-checked-change-client [data-scope='checkbox'][data-part='control']"
-      )
+      css("#checkbox-events-client #checkbox-on-checked-change-client [data-checkbox-control]")
     )
 
     session
   end
 
   def checkbox_events_client_log_has_row?(session) do
-    has?(session, css("#checkbox-events-log-client tr[data-part='row']"))
+    has?(session, css("#checkbox-events-log-client tr[data-data-table-row]"))
   end
 
   def click_control_in_section(session, section_dom_id) do
     session
     |> assert_has(css("##{section_dom_id} [phx-hook='Checkbox']:not([data-loading])"))
-    |> click(css("##{section_dom_id} [data-scope='checkbox'][data-part='control']"))
+    |> click(css("##{section_dom_id} [data-checkbox-control]"))
   end
 
   def click_api_set_unchecked(session) do
@@ -243,7 +241,7 @@ defmodule E2eWeb.CheckboxModel do
   end
 
   def checkbox_events_server_log_has_row?(session) do
-    has?(session, css("#checkbox-events-log-server tr[data-part='row']"))
+    has?(session, css("#checkbox-events-log-server tr[data-data-table-row]"))
   end
 
   def goto_form(session, mode) do

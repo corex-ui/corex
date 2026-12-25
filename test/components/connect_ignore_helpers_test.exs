@@ -60,8 +60,8 @@ defmodule Corex.ConnectIgnoreHelpersTest do
                })
 
       assert ColorConnect.channel_slider(%CP.ChannelSlider{picker_id: id, channel: "hue"})[
-               "data-part"
-             ] == "channel-slider"
+               "data-color-picker-channel-slider"
+             ] == id
     end
   end
 
@@ -167,8 +167,9 @@ defmodule Corex.ConnectIgnoreHelpersTest do
 
       assert props["data-countdown"] == ""
 
-      assert TimerConnect.separator(%Separator{id: "timer:#{id}:s", hidden: false})["data-part"] ==
-               "separator"
+      assert TimerConnect.separator(%Separator{id: "timer:#{id}:s", hidden: false})[
+               "data-timer-separator"
+             ] == "timer:#{id}:s"
     end
   end
 

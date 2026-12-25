@@ -1,0 +1,62 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "tree-view",
+  "package": "@zag-js/tree-view",
+  "generated": true,
+  "parts": {
+    "cell": {
+      "attrs": {},
+      "note": "no getCellProps"
+    },
+    "indentGuide": {
+      "attrs": {}
+    },
+    "label": {
+      "attrs": {
+        "data-tree-view-label": "props",
+        "dir": "structure",
+        "id": "structure"
+      }
+    },
+    "node": {
+      "attrs": {}
+    },
+    "nodeCheckbox": {
+      "attrs": {}
+    },
+    "nodeExpandTrigger": {
+      "attrs": {}
+    },
+    "nodeGroup": {
+      "attrs": {}
+    },
+    "nodeGroupContent": {
+      "attrs": {}
+    },
+    "nodeIndicator": {
+      "attrs": {}
+    },
+    "nodeRenameInput": {
+      "attrs": {}
+    },
+    "nodeText": {
+      "attrs": {}
+    },
+    "root": {
+      "attrs": {
+        "data-tree-view-root": "props",
+        "dir": "structure"
+      }
+    },
+    "tree": {
+      "attrs": {
+        "aria-label": "structure",
+        "aria-labelledby": "structure",
+        "data-tree-view-tree": "props",
+        "dir": "structure",
+        "role": "structure",
+        "tabindex": "state"
+      }
+    }
+  }
+}

@@ -12,7 +12,7 @@ defmodule E2eWeb.SliderEventsLiveTest do
         "value" => [45.0]
       })
 
-    assert html =~ ~S(data-part="row")
+    assert html =~ ~S(data-data-table-row)
   end
 
   test "slider_changed range inserts a log row", %{conn: conn} do
@@ -24,6 +24,6 @@ defmodule E2eWeb.SliderEventsLiveTest do
         "value" => [30.0, 70.0]
       })
 
-    assert html =~ ~S(data-part="row")
+    assert html =~ ~S(data-data-table-row)
   end
 end

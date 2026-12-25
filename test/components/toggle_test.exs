@@ -9,7 +9,7 @@ defmodule Corex.ToggleTest do
   describe "toggle/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_toggle/1, [])
-      assert html =~ ~r/data-scope="toggle"/
+      assert html =~ ~r/data-toggle-/
       assert html =~ ~r/phx-hook="Toggle"/
     end
 
@@ -118,8 +118,8 @@ defmodule Corex.ToggleTest do
   describe "Connect.root/1" do
     test "returns root attrs" do
       r = Connect.root(%{id: "x", dir: "ltr", pressed: true, disabled: false})
-      assert r["data-scope"] == "toggle"
-      assert r["data-part"] == "root"
+      assert Enum.any?(Map.keys(r), &String.starts_with?(&1, "data-"))
+      assert r["data-toggle-root"] != nil
       assert r["data-state"] == "on"
     end
 
@@ -133,7 +133,7 @@ defmodule Corex.ToggleTest do
   describe "Connect.indicator/1" do
     test "returns indicator attrs for on and off" do
       on = Connect.indicator(%{id: "x", dir: "ltr", pressed: true, disabled: false})
-      assert on["data-part"] == "indicator"
+      assert on["data-toggle-indicator"] != nil
       assert on["data-state"] == "on"
 
       off = Connect.indicator(%{id: "x", dir: "ltr", pressed: false, disabled: false})

@@ -8,18 +8,18 @@
  box-sizing: border-box;
  }
 
- .number-input[data-loading] [data-scope="number-input"][data-part="root"] {
+ .number-input[data-loading] [data-number-input-root] {
  @apply ui-loading;
  }
 
- .number-input [data-scope="number-input"][data-part="root"] {
+ .number-input [data-number-input-root] {
  width: 100%;
  min-width: 0;
  gap: var(--spacing-space);
  position: relative;
  }
 
- .number-input [data-scope="number-input"][data-part="control"] {
+ .number-input [data-number-input-control] {
  display: flex;
  flex-flow: row nowrap;
  align-items: stretch;
@@ -27,12 +27,12 @@
  width: 100%;
  }
 
- .number-input [data-scope="number-input"][data-part="control"][data-readonly] {
+ .number-input [data-number-input-control][data-readonly] {
  @apply ui-readonly;
  padding-inline-end: var(--spacing-space);
  }
 
- .number-input [data-scope="number-input"][data-part="input"] {
+ .number-input [data-number-input-input] {
  flex: 1;
  min-width: 0;
  min-height: var(--ctl-size, var(--spacing-size));
@@ -42,22 +42,22 @@
  }
 
  .number-input
- [data-scope="number-input"][data-part="control"]:has(
-   [data-scope="number-input"][data-part="trigger-group"]
+ [data-number-input-control]:has(
+   [data-number-input-trigger-group]
  )
- > [data-scope="number-input"][data-part="input"] {
+ > [data-number-input-input] {
  border-inline-end: 0;
  border-end-end-radius: 0;
  border-start-end-radius: 0;
  }
 
- .number-input [data-scope="number-input"][data-part="input"][data-invalid],
- .number-input [data-scope="number-input"][data-part="control"][data-invalid]
- > [data-scope="number-input"][data-part="input"] {
+ .number-input [data-number-input-input][data-invalid],
+ .number-input [data-number-input-control][data-invalid]
+ > [data-number-input-input] {
  box-shadow: inset 0 0 0 var(--ring-width) var(--color-alert);
  }
 
- .number-input [data-part="trigger-group"] {
+ .number-input [data-number-input-trigger-group] {
  display: flex;
  flex-direction: column;
  flex-shrink: 0;
@@ -69,7 +69,7 @@
  box-sizing: border-box;
  }
 
- .number-input [data-scope="number-input"][data-part="increment-trigger"] {
+ .number-input [data-number-input-increment-trigger] {
  aspect-ratio: 1 / 1;
  padding: 0;
  justify-content: center;
@@ -87,7 +87,7 @@
  width: fit-content;
  padding-inline: var(--spacing-space);
  }
- .number-input [data-scope="number-input"][data-part="decrement-trigger"] {
+ .number-input [data-number-input-decrement-trigger] {
  aspect-ratio: 1 / 1;
  padding: 0;
  justify-content: center;

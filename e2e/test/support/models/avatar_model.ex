@@ -89,7 +89,7 @@ defmodule E2eWeb.AvatarModel do
     has?(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="avatar"][data-part="image"][src]:not([src=""])|,
+        ~s|##{host_dom_id} [data-avatar-image][src]:not([src=""])|,
         visible: :any
       )
     )
@@ -98,12 +98,12 @@ defmodule E2eWeb.AvatarModel do
   def avatar_fallback_visible?(session, host_dom_id) do
     has?(
       session,
-      css(~s|##{host_dom_id} [data-scope="avatar"][data-part="fallback"]|, visible: :any)
+      css(~s|##{host_dom_id} [data-avatar-fallback]|, visible: :any)
     )
   end
 
   def avatar_events_log_has_row?(session) do
-    has?(session, css("#avatar-events-log tr[data-part='row']", visible: :any))
+    has?(session, css("#avatar-events-log tr[data-data-table-row]", visible: :any))
   end
 
   def set_events_src(session, url) when is_binary(url) do
@@ -131,7 +131,7 @@ defmodule E2eWeb.AvatarModel do
     wait_for_has(
       session,
       css(
-        ~s|#avatar-events [data-scope="avatar"][data-part="image"][src*="#{url}"]|,
+        ~s|#avatar-events [data-avatar-image][src*="#{url}"]|,
         visible: :any
       ),
       opts

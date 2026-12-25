@@ -184,7 +184,7 @@ function applyScaleClosedStyles(
   opts: CorexScaleAnimationOptions,
   features?: ScaleClosedStyleFeatures
 ): void {
-  const isBackdrop = el.dataset.part === "backdrop";
+  const isBackdrop = el.hasAttribute("data-dialog-backdrop");
   const sc =
     features?.scale !== false &&
     !isBackdrop &&
@@ -425,7 +425,7 @@ export function runScaleAnimation(
     return targetEl.animate([], { duration: 0 });
   }
 
-  const isBackdrop = targetEl.dataset.part === "backdrop";
+  const isBackdrop = targetEl.hasAttribute("data-dialog-backdrop");
   const useScale =
     !isBackdrop &&
     (opts.scaleStart !== opts.scaleEnd || opts.scaleStart !== 1 || opts.scaleEnd !== 1);

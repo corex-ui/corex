@@ -63,7 +63,7 @@ defmodule E2eWeb.ToastModel do
         session,
         """
         var group = document.querySelector(
-          '#layout-toast [data-scope="toast"][data-part="group"]'
+          '#layout-toast [data-toast-group]'
         );
         if (!group) return false;
         group.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
@@ -81,7 +81,7 @@ defmodule E2eWeb.ToastModel do
     wait_for_has(
       session,
       css(
-        ~S|#layout-toast [data-scope="toast"][data-part="root"][data-state="open"] [data-part="close-trigger"]|,
+        ~S|#layout-toast [data-toast-root][data-state="open"] [data-part="close-trigger"]|,
         minimum: 1,
         visible: :any
       ),
@@ -95,7 +95,7 @@ defmodule E2eWeb.ToastModel do
         var host = document.getElementById('layout-toast');
         if (!host) return false;
         var root = host.querySelector(
-          '[data-scope="toast"][data-part="root"][data-state="open"]'
+          '[data-toast-root][data-state="open"]'
         );
         var btn = root && root.querySelector('[data-part="close-trigger"]');
         if (!btn) return false;
@@ -116,7 +116,7 @@ defmodule E2eWeb.ToastModel do
         """
         var host = document.getElementById('layout-toast');
         if (!host) return 0;
-        return host.querySelectorAll('[data-scope="toast"][data-part="root"]').length;
+        return host.querySelectorAll('[data-toast-root]').length;
         """,
         [],
         fn value -> Process.put(key, value) end

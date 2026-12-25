@@ -1,0 +1,32 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "toggle-group",
+  "package": "@zag-js/toggle-group",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-orientation": "props",
+        "data-toggle-group-root": "props",
+        "dir": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      }
+    },
+    "item": {
+      "attrs": {
+        "aria-pressed": "state",
+        "data-disabled": "state",
+        "data-orientation": "props",
+        "data-toggle-group-item": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "tabindex": "state",
+        "type": "structure"
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "accordion",
+  "package": "@zag-js/accordion",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-accordion-root": "props",
+        "data-orientation": "props",
+        "dir": "structure"
+      }
+    },
+    "item": {
+      "attrs": {
+        "data-accordion-item": "props",
+        "data-disabled": "state",
+        "data-orientation": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "id": "structure"
+      }
+    },
+    "itemHeader": {
+      "attrs": {
+        "data-accordion-item-header": "props",
+        "data-disabled": "state",
+        "data-orientation": "props",
+        "data-state": "state",
+        "dir": "structure"
+      }
+    },
+    "itemTrigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-expanded": "state",
+        "data-accordion-item-trigger": "props",
+        "data-controls": "props",
+        "data-orientation": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "type": "structure"
+      }
+    },
+    "itemContent": {
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-accordion-item-content": "props",
+        "data-disabled": "state",
+        "data-orientation": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure"
+      }
+    },
+    "itemIndicator": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-accordion-item-indicator": "props",
+        "data-disabled": "state",
+        "data-orientation": "props",
+        "data-state": "state",
+        "dir": "structure"
+      }
+    }
+  }
+}

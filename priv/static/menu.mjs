@@ -1,39 +1,42 @@
 import {
-  createRect,
-  getRectCorners
-} from "./chunks/chunk-UZJUBX5G.mjs";
+  getElementPolygon,
+  isPointInPolygon
+} from "./chunks/chunk-F3XRXUJH.mjs";
 import {
   getPlacement,
   getPlacementSide,
   getPlacementStyles
-} from "./chunks/chunk-YKCP6S4O.mjs";
+} from "./chunks/chunk-V4CLCILR.mjs";
 import {
+  getDismissReason,
+  getDismissableLayerAttrs,
+  getDismissableLayerStyle,
   trackDismissableElement
-} from "./chunks/chunk-CKZ5NOMG.mjs";
-import "./chunks/chunk-KNSNFBRP.mjs";
+} from "./chunks/chunk-QFEVWS4I.mjs";
+import "./chunks/chunk-JUMSO4NH.mjs";
 import {
   readPositioningOptions
-} from "./chunks/chunk-4JF6I36R.mjs";
+} from "./chunks/chunk-G5VWPLJK.mjs";
 import {
   redirectCollectionItem
-} from "./chunks/chunk-CDLVLVGW.mjs";
-import "./chunks/chunk-R3ADGBXU.mjs";
-import "./chunks/chunk-5CUB6Y47.mjs";
+} from "./chunks/chunk-WOQDD4AZ.mjs";
+import "./chunks/chunk-JJJQJQQR.mjs";
+import "./chunks/chunk-2CIZCHZB.mjs";
 import {
   getInteractionModality,
   setInteractionModality,
   trackFocusVisible
-} from "./chunks/chunk-CPYFNSV2.mjs";
+} from "./chunks/chunk-KM66DJG6.mjs";
 import {
   notifyChange,
   readPayloadId
 } from "./chunks/chunk-EAQ6WQNO.mjs";
 import {
+  AnimationFrame,
   Component,
   VanillaMachine,
   addDomEvent,
   ariaAttr,
-  callAll,
   canPushEvent,
   cast,
   clickIfLink,
@@ -43,19 +46,21 @@ import {
   createMachine,
   createZagLiveHook,
   dataAttr,
-  first,
+  getAdjacentTabbable,
   getBoolean,
-  getByOwnerId,
   getByTypeahead,
   getDir,
   getEventKey,
   getEventPoint,
   getEventTarget,
   getInitialFocus,
+  getModifierKeys,
+  getPopupActivationDirection,
   getString,
   getWindow,
   hasProp,
   isAnchorElement,
+  isComposingEvent,
   isContextMenuEvent,
   isDownloadingEvent,
   isEditableElement,
@@ -65,152 +70,88 @@ import {
   isModifierKey,
   isOpeningInNewTab,
   isPrintableKey,
-  isString,
   isValidTabEvent,
-  last,
-  next,
+  isWebKit,
+  mergeProps,
   observeAttributes,
-  prev,
-  queryAll,
+  partSelector,
   raf,
-  scrollIntoView
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+  resizeObserverBorderBox,
+  scrollToNearest,
+  waitForAnimationEnd
+} from "./chunks/chunk-ZEER4TUN.mjs";
 
-// ../node_modules/.pnpm/@zag-js+menu@1.43.3/node_modules/@zag-js/menu/dist/menu.anatomy.mjs
-var anatomy = createAnatomy("menu").parts(
-  "arrow",
-  "arrowTip",
-  "content",
-  "contextTrigger",
-  "indicator",
-  "item",
-  "itemGroup",
-  "itemGroupLabel",
-  "itemIndicator",
-  "itemText",
-  "positioner",
-  "separator",
-  "trigger",
-  "triggerItem"
-);
+// ../node_modules/.pnpm/@zag-js+menu@2.0.0-next.4/node_modules/@zag-js/menu/dist/menu.anatomy.mjs
+var anatomy = createAnatomy("menu").parts("arrow", "arrowTip", "content", "contextTrigger", "empty", "indicator", "input", "item", "itemGroup", "itemGroupLabel", "itemIndicator", "itemText", "list", "positioner", "separator", "trigger", "triggerItem", "viewport");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+core@1.43.3/node_modules/@zag-js/core/dist/merge-props.mjs
-var clsx = (...args) => args.map((str) => str?.trim?.()).filter(Boolean).join(" ");
-var ownedBy = (...args) => Array.from(
-  new Set(
-    clsx(...args).split(/\s+/).filter(Boolean)
-  )
-).join(" ");
-var CSS_REGEX = /((?:--)?(?:\w+-?)+)\s*:\s*([^;]*)/g;
-var serialize = (style) => {
-  const res = {};
-  let match;
-  while (match = CSS_REGEX.exec(style)) {
-    res[match[1]] = match[2];
-  }
-  return res;
-};
-var css = (a, b) => {
-  if (isString(a)) {
-    if (isString(b)) return `${a};${b}`;
-    a = serialize(a);
-  } else if (isString(b)) {
-    b = serialize(b);
-  }
-  return Object.assign({}, a ?? {}, b ?? {});
-};
-function mergeProps(...args) {
-  let result = {};
-  for (let props of args) {
-    if (!props) continue;
-    for (let key in result) {
-      if (key.startsWith("on") && typeof result[key] === "function" && typeof props[key] === "function") {
-        result[key] = callAll(props[key], result[key]);
-        continue;
-      }
-      if (key === "className" || key === "class") {
-        result[key] = clsx(result[key], props[key]);
-        continue;
-      }
-      if (key === "style") {
-        result[key] = css(result[key], props[key]);
-        continue;
-      }
-      if (key === "data-ownedby") {
-        result[key] = ownedBy(result[key], props[key]);
-        continue;
-      }
-      result[key] = props[key] !== void 0 ? props[key] : result[key];
-    }
-    for (let key in props) {
-      if (result[key] === void 0) {
-        result[key] = props[key];
-      }
-    }
-    const symbols = Object.getOwnPropertySymbols(props);
-    for (let symbol of symbols) {
-      result[symbol] = props[symbol];
-    }
-  }
-  return result;
-}
-
-// ../node_modules/.pnpm/@zag-js+menu@1.43.3/node_modules/@zag-js/menu/dist/menu.dom.mjs
+// ../node_modules/.pnpm/@zag-js+menu@2.0.0-next.4/node_modules/@zag-js/menu/dist/menu.dom.mjs
 var getTriggerId = (ctx, value) => {
   const customId = ctx.ids?.trigger;
   if (customId != null) return isFunction(customId) ? customId(value) : customId;
-  return value ? `menu:${ctx.id}:trigger:${value}` : `menu:${ctx.id}:trigger`;
+  return value ? `${ctx.id}:trigger:${value}` : `${ctx.id}:trigger`;
 };
 var getContextTriggerId = (ctx, value) => {
   const customId = ctx.ids?.contextTrigger;
   if (customId != null) return isFunction(customId) ? customId(value) : customId;
-  return value ? `menu:${ctx.id}:ctx-trigger:${value}` : `menu:${ctx.id}:ctx-trigger`;
+  return value ? `${ctx.id}:ctx-trigger:${value}` : `${ctx.id}:ctx-trigger`;
 };
-var getContentId = (ctx) => ctx.ids?.content ?? `menu:${ctx.id}:content`;
-var getArrowId = (ctx) => ctx.ids?.arrow ?? `menu:${ctx.id}:arrow`;
-var getPositionerId = (ctx) => ctx.ids?.positioner ?? `menu:${ctx.id}:popper`;
-var getGroupId = (ctx, id) => ctx.ids?.group?.(id) ?? `menu:${ctx.id}:group:${id}`;
-var getItemId = (ctx, id) => `${ctx.id}/${id}`;
+var getContentId = (ctx, value) => {
+  const id = ctx.ids?.content ?? `${ctx.id}:content`;
+  return value != null ? `${id}:${value}` : id;
+};
+var getInputId = (ctx) => ctx.ids?.input ?? `${ctx.id}:input`;
+var getListId = (ctx) => ctx.ids?.list ?? `${ctx.id}:list`;
+var getGroupId = (ctx, id) => ctx.ids?.group?.(id) ?? `${ctx.id}:group:${id}`;
+var getItemId = (ctx, id) => `${ctx.id}:${id}`;
 var getItemValue = (el) => el?.dataset.value ?? null;
-var getGroupLabelId = (ctx, id) => ctx.ids?.groupLabel?.(id) ?? `menu:${ctx.id}:group-label:${id}`;
-var getContentEl = (ctx) => ctx.getById(getContentId(ctx));
-var getPositionerEl = (ctx) => ctx.getById(getPositionerId(ctx));
-var getTriggerEl = (ctx) => ctx.getById(getTriggerId(ctx));
-var getItemEl = (ctx, value) => value ? ctx.getById(getItemId(ctx, value)) : null;
-var getContextTriggerEl = (ctx) => ctx.getById(getContextTriggerId(ctx));
-var getTriggerEls = (ctx) => queryAll(ctx.getRootNode(), `[data-scope="menu"][data-part="trigger"]${getByOwnerId(ctx.id)}`);
-var getContextTriggerEls = (ctx) => queryAll(ctx.getRootNode(), `[data-scope="menu"][data-part="context-trigger"]${getByOwnerId(ctx.id)}`);
+var getGroupLabelId = (ctx, id) => ctx.ids?.groupLabel?.(id) ?? `${ctx.id}:group-label:${id}`;
+var getContentEl = (ctx, value) => {
+  const selector = ctx.selector(parts.content);
+  if (value == null) return ctx.query(selector);
+  return ctx.query(`${selector}[data-value="${value}"]`) ?? ctx.query(`${selector}:not([data-value])`);
+};
+var getViewportEl = (ctx) => ctx.query(ctx.selector(parts.viewport));
+var getLayerEl = (ctx, value) => getViewportEl(ctx) ?? getContentEl(ctx, value);
+var getPositionerEl = (ctx) => ctx.query(ctx.selector(parts.positioner));
+var getTriggerEl = (ctx) => ctx.query(ctx.selector(parts.trigger));
+var getInputEl = (ctx) => ctx.query(ctx.selector(parts.input));
+var getMenubarEl = (ctx, rootId) => rootId ? ctx.getById(rootId) : null;
+var dispatchMenubarEvent = (menubarEl, type, detail) => {
+  const win = getWindow(menubarEl);
+  menubarEl.dispatchEvent(new win.CustomEvent(type, { detail }));
+};
+var getItemEl = (ctx, value, triggerValue) => {
+  if (!value) return null;
+  const selector = `${ctx.selector(parts.item)}[data-value="${value}"]`;
+  return getContentEl(ctx, triggerValue)?.querySelector(selector) ?? ctx.query(selector);
+};
+var getArrowEl = (ctx) => ctx.query(ctx.selector(parts.arrow));
+var getContextTriggerEl = (ctx) => ctx.query(ctx.selector(parts.contextTrigger));
+var getTriggerEls = (ctx) => ctx.queryAll(ctx.selector(parts.trigger));
+var getContextTriggerEls = (ctx) => ctx.queryAll(ctx.selector(parts.contextTrigger));
+var getTriggerItemEl = (ctx) => ctx.query(ctx.selector(parts.triggerItem));
 var getActiveTriggerEl = (ctx, value) => {
-  if (value == null) {
-    return getTriggerEl(ctx) ?? getTriggerEls(ctx)[0];
-  }
-  return ctx.getById(getTriggerId(ctx, value));
+  if (value == null) return getTriggerEl(ctx) ?? getTriggerItemEl(ctx) ?? getTriggerEls(ctx)[0];
+  return ctx.query(`${ctx.selector(parts.trigger)}[data-value="${value}"]`) ?? ctx.query(`${ctx.selector(parts.triggerItem)}[data-value="${value}"]`);
 };
-var getElements = (ctx) => {
-  const selector = `[role^="menuitem"]${getByOwnerId(getContentId(ctx))}:not([data-disabled])`;
-  return queryAll(getContentEl(ctx), selector);
+var getElements = (ctx, triggerValue) => {
+  const selector = `[data-menu-item="${CSS.escape(ctx.id)}"]:not([data-disabled])`;
+  const contentEl = getContentEl(ctx, triggerValue);
+  return contentEl ? Array.from(contentEl.querySelectorAll(selector)) : [];
 };
-var getFirstEl = (ctx) => first(getElements(ctx));
-var getLastEl = (ctx) => last(getElements(ctx));
 var isMatch = (el, value) => {
   if (!value) return false;
   return el.id === value || el.dataset.value === value;
 };
-var getNextEl = (ctx, opts) => {
-  const items = getElements(ctx);
-  const index = items.findIndex((el) => isMatch(el, opts.value));
-  return next(items, index, { loop: opts.loop ?? opts.loopFocus });
-};
-var getPrevEl = (ctx, opts) => {
-  const items = getElements(ctx);
-  const index = items.findIndex((el) => isMatch(el, opts.value));
-  return prev(items, index, { loop: opts.loop ?? opts.loopFocus });
-};
 var getElemByKey = (ctx, opts) => {
-  const items = getElements(ctx);
+  const items = getElements(ctx, opts.triggerValue);
   const item = items.find((el) => isMatch(el, opts.value));
-  return getByTypeahead(items, { state: opts.typeaheadState, key: opts.key, activeId: item?.id ?? null });
+  return getByTypeahead(items, {
+    state: opts.typeaheadState,
+    key: opts.key,
+    activeId: item?.id ?? null
+  });
 };
 var isTargetDisabled = (v) => {
   return isHTMLElement(v) && (v.dataset.disabled === "" || v.hasAttribute("disabled"));
@@ -221,60 +162,73 @@ var isTriggerItem = (el) => {
 var itemSelectEvent = "menu:select";
 function dispatchSelectionEvent(el, value) {
   if (!el) return;
-  const win = getWindow(el);
-  const event = new win.CustomEvent(itemSelectEvent, { detail: { value } });
+  const event = new (getWindow(el)).CustomEvent(itemSelectEvent, { detail: { value } });
   el.dispatchEvent(event);
 }
-function getPortaledContentEl(scope) {
-  const contentId = getContentId(scope);
-  return getContentEl(scope) ?? scope.getDoc().getElementById(contentId);
+function getPortaledContentEl(service) {
+  const { scope, context } = service;
+  const triggerValue = context.get("triggerValue");
+  return getLayerEl(scope, triggerValue) ?? scope.getDoc().getElementById(getContentId(scope, triggerValue));
 }
 function isTargetWithinMenuTree(target, children) {
   if (!isHTMLElement(target)) return false;
   for (const id in children) {
     const child = children[id];
-    const childContent = getPortaledContentEl(child.scope);
+    const childContent = getPortaledContentEl(child);
     if (childContent && contains(childContent, target)) return true;
     const nested = child.refs.get("children");
     if (Object.keys(nested).length > 0 && isTargetWithinMenuTree(target, nested)) return true;
   }
   return false;
 }
-
-// ../node_modules/.pnpm/@zag-js+rect-utils@1.43.3/node_modules/@zag-js/rect-utils/dist/polygon.mjs
-function getElementPolygon(rectValue, placement) {
-  const rect = createRect(rectValue);
-  const { top, right, left, bottom } = getRectCorners(rect);
-  const [base] = placement.split("-");
-  return {
-    top: [left, top, right, bottom],
-    right: [top, right, bottom, left],
-    bottom: [top, left, bottom, right],
-    left: [right, top, left, bottom]
-  }[base];
-}
-function isPointInPolygon(polygon, point) {
-  const { x, y } = point;
-  let c = false;
-  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
-    const xi = polygon[i].x;
-    const yi = polygon[i].y;
-    const xj = polygon[j].x;
-    const yj = polygon[j].y;
-    if (yi > y !== yj > y && x < (xj - xi) * (y - yi) / (yj - yi) + xi) {
-      c = !c;
-    }
+function isFocusHeldBySubmenuOf(target, children) {
+  if (!isHTMLElement(target)) return false;
+  for (const id in children) {
+    const child = children[id];
+    if (target.id !== getTriggerId(child.scope)) continue;
+    if (!child.state.hasTag("open")) return false;
+    return isTargetWithinMenuTree(child.scope.getActiveElement(), { [id]: child });
   }
-  return c;
+  return false;
 }
+function dispatchClickWithModifiers(el, event) {
+  const win = getWindow(el);
+  const { ctrlKey, metaKey, shiftKey, altKey } = event;
+  el.dispatchEvent(new win.MouseEvent("click", {
+    bubbles: true,
+    cancelable: true,
+    ctrlKey,
+    metaKey,
+    shiftKey,
+    altKey
+  }));
+}
+var getItemCloseOnSelect = (el) => {
+  const value = el.dataset.closeOnSelect;
+  return value == null ? void 0 : value === "true";
+};
 
-// ../node_modules/.pnpm/@zag-js+menu@1.43.3/node_modules/@zag-js/menu/dist/menu.utils.mjs
+// ../node_modules/.pnpm/@zag-js+menu@2.0.0-next.4/node_modules/@zag-js/menu/dist/menu.utils.mjs
 function closeRootMenu(ctx) {
   let parent = ctx.parent;
-  while (parent && parent.context.get("isSubmenu")) {
-    parent = parent.refs.get("parent");
+  while (parent && parent.context.get("isSubmenu")) parent = parent.refs.get("parent");
+  parent?.send({
+    type: "CLOSE",
+    src: ctx.src
+  });
+}
+function getTreeMenubar(service) {
+  let root = service;
+  while (root.context.get("isSubmenu")) {
+    const parent = root.refs.get("parent");
+    if (!parent) break;
+    root = parent;
   }
-  parent?.send({ type: "CLOSE" });
+  const menubar = root.prop("menubar");
+  return {
+    rootEl: getMenubarEl(root.scope, menubar?.rootId),
+    orientation: menubar?.orientation ?? "horizontal"
+  };
 }
 function isWithinPolygon(polygon, point) {
   if (!polygon) return false;
@@ -283,15 +237,11 @@ function isWithinPolygon(polygon, point) {
 function resolveItemId(children, value, scope) {
   const hasChildren = Object.keys(children).length > 0;
   if (!value) return null;
-  if (!hasChildren) {
-    return getItemId(scope, value);
-  }
+  if (!hasChildren) return getItemId(scope, value);
   for (const id in children) {
     const childMenu = children[id];
     const childTriggerId = getTriggerId(childMenu.scope);
-    if (childTriggerId === value) {
-      return childTriggerId;
-    }
+    if (childTriggerId === value) return childTriggerId;
   }
   return getItemId(scope, value);
 }
@@ -319,23 +269,75 @@ function unlockParentAfterChildClose(parent, childIsSubmenu) {
 }
 function unlockParentOnSubmenuClose(parent) {
   if (!parent) return;
-  if (!isHighlightedItemSubmenuOpen(parent)) {
-    setParentRoutingLock(parent, false);
+  if (!isHighlightedItemSubmenuOpen(parent)) setParentRoutingLock(parent, false);
+}
+function getEdgeValue(scope, triggerValue, collection, edge) {
+  if (collection) return edge === "first" ? collection.firstValue : collection.lastValue;
+  const items = getElements(scope, triggerValue);
+  return getItemValue(edge === "first" ? items[0] : items[items.length - 1]);
+}
+function getAdjacentValue(scope, triggerValue, collection, value, step) {
+  const edge = step > 0 ? "first" : "last";
+  if (collection) {
+    if (!collection.has(value)) return getEdgeValue(scope, triggerValue, collection, edge);
+    return step > 0 ? collection.getNextValue(value) : collection.getPreviousValue(value);
   }
+  const items = getElements(scope, triggerValue);
+  const index = items.findIndex((el) => getItemValue(el) === value);
+  if (index === -1) return getEdgeValue(scope, triggerValue, collection, edge);
+  return getItemValue(items[index + step]);
+}
+function hasItemValue(scope, triggerValue, collection, value) {
+  if (value == null) return false;
+  if (collection) return collection.has(value);
+  return getElements(scope, triggerValue).some((el) => getItemValue(el) === value);
 }
 
-// ../node_modules/.pnpm/@zag-js+menu@1.43.3/node_modules/@zag-js/menu/dist/menu.connect.mjs
+// ../node_modules/.pnpm/@zag-js+menu@2.0.0-next.4/node_modules/@zag-js/menu/dist/menu.style.mjs
+function getViewportSizeStyle(size) {
+  if (!size) return {};
+  return {
+    "--viewport-width": `${size.width}px`,
+    "--viewport-height": `${size.height}px`,
+    width: "var(--viewport-width)",
+    height: "var(--viewport-height)"
+  };
+}
+function getViewportStyle(side) {
+  return {
+    position: "absolute",
+    width: "var(--viewport-width)",
+    height: "var(--viewport-height)",
+    top: side === "top" ? void 0 : "0px",
+    bottom: side === "top" ? "0px" : void 0,
+    left: side === "left" ? void 0 : "0px",
+    right: side === "left" ? "0px" : void 0
+  };
+}
+
+// ../node_modules/.pnpm/@zag-js+menu@2.0.0-next.4/node_modules/@zag-js/menu/dist/menu.connect.mjs
 function connect(service, normalize) {
-  const { context, send, state, computed, prop, scope } = service;
+  const { context, send, state, computed, prop, scope, refs } = service;
+  const layer = context.get("layer");
   const open = state.hasTag("open");
   const isSubmenu = context.get("isSubmenu");
+  const isInMenubar = computed("isInMenubar");
+  const instant = context.get("instant");
+  const menubarDisabled = computed("menubarDisabled");
+  const menubarActiveId = prop("menubar")?.activeId;
+  const menubarRootId = prop("menubar")?.rootId;
+  const isVerticalMenubar = isInMenubar && prop("menubar")?.orientation === "vertical";
   const isTypingAhead = computed("isTypingAhead");
-  const composite = prop("composite");
+  const isDialog = prop("popupType") === "dialog";
   const currentPlacement = context.get("currentPlacement");
   const currentPlacementSide = currentPlacement ? getPlacementSide(currentPlacement) : void 0;
   const anchorPoint = context.get("anchorPoint");
   const highlightedValue = context.get("highlightedValue");
   const triggerValue = context.get("triggerValue");
+  const activationDirection = context.get("activationDirection");
+  const transitioning = context.get("transitioning");
+  const viewportRendered = context.get("viewportRendered");
+  const labelledBy = anchorPoint ? getContextTriggerId(scope, triggerValue ?? void 0) : getTriggerId(scope, triggerValue ?? void 0);
   const popperStyles = getPlacementStyles({
     ...prop("positioning"),
     placement: currentPlacement
@@ -347,14 +349,56 @@ function connect(service, normalize) {
       highlighted: highlightedValue === props.value
     };
   }
+  function getTriggerState(props = {}) {
+    const { value } = props;
+    const current = value == null ? false : triggerValue === value;
+    return {
+      value,
+      current,
+      open: value == null ? open : open && current,
+      disabled: !!menubarDisabled
+    };
+  }
+  function getPositionerState() {
+    return {
+      nested: !!layer?.nested,
+      hasNested: !!layer?.hasNested,
+      transitioning,
+      instant
+    };
+  }
+  function getContentState(props = {}) {
+    const { value } = props;
+    return {
+      open: value == null ? open : triggerValue === value,
+      nested: !!layer?.nested,
+      hasNested: !!layer?.hasNested,
+      placement: currentPlacement,
+      side: currentPlacementSide,
+      instant,
+      activationDirection
+    };
+  }
+  function getViewportState() {
+    return {
+      open,
+      instant,
+      side: currentPlacementSide,
+      activationDirection,
+      transitioning
+    };
+  }
   function getOptionItemProps(props) {
     const valueText = props.valueText ?? props.value;
-    return { ...props, id: props.value, valueText };
+    return {
+      ...props,
+      id: props.value,
+      valueText
+    };
   }
   function getOptionItemState(props) {
-    const itemState = getItemState(getOptionItemProps(props));
     return {
-      ...itemState,
+      ...getItemState(getOptionItemProps(props)),
       checked: !!props.checked
     };
   }
@@ -363,18 +407,18 @@ function connect(service, normalize) {
     const itemState = getItemState(props);
     const id = getItemId(scope, value);
     return normalize.element({
-      ...parts.item.attrs,
+      ...parts.item.attrs(scope.id),
       id,
       role: "menuitem",
       "aria-disabled": ariaAttr(itemState.disabled),
       "data-disabled": dataAttr(itemState.disabled),
-      "data-ownedby": getContentId(scope),
       "data-highlighted": dataAttr(itemState.highlighted),
+      "aria-selected": isDialog && itemState.highlighted && context.get("isWebKit") ? true : void 0,
       "data-value": value,
       "data-valuetext": valueText,
+      "data-close-on-select": closeOnSelect == null ? void 0 : String(closeOnSelect),
       onDragStart(event) {
-        const isLink = event.currentTarget.matches("a[href]");
-        if (isLink) event.preventDefault();
+        if (event.currentTarget.matches("a[href]")) event.preventDefault();
       },
       onPointerMove(event) {
         if (itemState.disabled) return;
@@ -383,52 +427,104 @@ function connect(service, normalize) {
         const target = event.currentTarget;
         if (itemState.highlighted) return;
         const point = getEventPoint(event);
-        send({ type: "ITEM_POINTERMOVE", id, target, closeOnSelect, point });
+        send({
+          type: "ITEM_POINTERMOVE",
+          id,
+          target,
+          closeOnSelect,
+          point
+        });
       },
       onPointerLeave(event) {
         if (itemState.disabled) return;
         if (event.pointerType !== "mouse") return;
         if (getInteractionModality() !== "pointer") return;
         const target = event.currentTarget;
-        send({ type: "ITEM_POINTERLEAVE", id, target, closeOnSelect });
+        send({
+          type: "ITEM_POINTERLEAVE",
+          id,
+          target,
+          closeOnSelect
+        });
       },
       onPointerDown(event) {
         if (itemState.disabled) return;
         const target = event.currentTarget;
-        send({ type: "ITEM_POINTERDOWN", target, id, closeOnSelect });
+        send({
+          type: "ITEM_POINTERDOWN",
+          target,
+          id,
+          closeOnSelect
+        });
       },
       onClick(event) {
         if (isDownloadingEvent(event)) return;
         if (isOpeningInNewTab(event)) return;
         if (itemState.disabled) return;
         const target = event.currentTarget;
-        send({ type: "ITEM_CLICK", target, id, closeOnSelect });
+        send({
+          type: "ITEM_CLICK",
+          target,
+          id,
+          value,
+          closeOnSelect,
+          modifiers: getModifierKeys(event),
+          src: "item-select"
+        });
       }
     });
   }
   return {
     highlightedValue,
     open,
-    setOpen(nextOpen) {
-      const open2 = state.hasTag("open");
-      if (open2 === nextOpen) return;
-      send({ type: nextOpen ? "OPEN" : "CLOSE" });
+    setOpen(nextOpen, reason = "script") {
+      send({
+        type: nextOpen ? "OPEN" : "CLOSE",
+        src: reason,
+        replaces: "open",
+        ...reason === "trigger-hover" && (nextOpen ? { focus: false } : { restoreFocus: false })
+      });
     },
     triggerValue,
+    activationDirection,
+    getContentValues() {
+      const previousValue = context.get("previousTriggerValue");
+      const values = [];
+      if (previousValue != null && previousValue !== triggerValue) values.push(previousValue);
+      if (triggerValue != null) values.push(triggerValue);
+      return values;
+    },
     setTriggerValue(value) {
-      send({ type: "TRIGGER_VALUE.SET", value });
+      send({
+        type: "TRIGGER_VALUE.SET",
+        value
+      });
     },
     setHighlightedValue(value) {
-      send({ type: "HIGHLIGHTED.SET", value });
+      send({
+        type: "HIGHLIGHTED.SET",
+        value
+      });
     },
     setParent(parent) {
-      send({ type: "PARENT.SET", value: parent, id: parent.prop("id") });
+      send({
+        type: "PARENT.SET",
+        value: parent,
+        id: parent.prop("id")
+      });
     },
     setChild(child) {
-      send({ type: "CHILD.SET", value: child, id: child.prop("id") });
+      send({
+        type: "CHILD.SET",
+        value: child,
+        id: child.prop("id")
+      });
     },
     reposition(options = {}) {
-      send({ type: "POSITIONING.SET", options });
+      send({
+        type: "POSITIONING.SET",
+        options
+      });
     },
     addItemListener(props) {
       const node = scope.getById(props.id);
@@ -442,37 +538,50 @@ function connect(service, normalize) {
       const current = value == null ? false : triggerValue === value;
       const contextTriggerId = getContextTriggerId(scope, value);
       return normalize.element({
-        ...parts.contextTrigger.attrs,
+        ...parts.contextTrigger.attrs(scope.id),
         dir: prop("dir"),
         id: contextTriggerId,
-        "data-ownedby": scope.id,
         "data-value": value,
         "data-current": dataAttr(current),
         "data-state": open ? "open" : "closed",
         onPointerDown(event) {
           if (event.pointerType === "mouse") return;
           const point = getEventPoint(event);
-          send({ type: "CONTEXT_MENU_START", point, value });
+          send({
+            type: "CONTEXT_MENU_START",
+            point,
+            value,
+            src: "context-menu"
+          });
         },
         onPointerCancel(event) {
           if (event.pointerType === "mouse") return;
-          send({ type: "CONTEXT_MENU_CANCEL" });
+          send({
+            type: "CONTEXT_MENU_CANCEL",
+            src: "context-menu"
+          });
         },
         onPointerMove(event) {
           if (event.pointerType === "mouse") return;
-          send({ type: "CONTEXT_MENU_CANCEL" });
+          send({
+            type: "CONTEXT_MENU_CANCEL",
+            src: "context-menu"
+          });
         },
         onPointerUp(event) {
           if (event.pointerType === "mouse") return;
-          send({ type: "CONTEXT_MENU_CANCEL" });
+          send({
+            type: "CONTEXT_MENU_CANCEL",
+            src: "context-menu"
+          });
         },
         onContextMenu(event) {
           const point = getEventPoint(event);
-          const shouldSwitch = open && value != null && !current;
           send({
-            type: shouldSwitch ? "TRIGGER_VALUE.SET" : "CONTEXT_MENU",
+            type: open && value != null && !current ? "TRIGGER_VALUE.SET" : "CONTEXT_MENU",
             point,
-            value
+            value,
+            src: "context-menu"
           });
           event.preventDefault();
         },
@@ -487,35 +596,42 @@ function connect(service, normalize) {
       const triggerProps = childApi.getTriggerProps();
       return mergeProps(getItemProps({ value: triggerProps.id }), triggerProps);
     },
+    getTriggerState,
     getTriggerProps(props = {}) {
       const { value } = props;
-      const current = value == null ? false : triggerValue === value;
+      const triggerState = getTriggerState(props);
+      const { current } = triggerState;
       const triggerId = getTriggerId(scope, value);
       return normalize.button({
-        ...isSubmenu ? parts.triggerItem.attrs : parts.trigger.attrs,
+        ...isSubmenu ? parts.triggerItem.attrs(scope.id) : parts.trigger.attrs(scope.id),
+        role: isInMenubar ? "menuitem" : void 0,
+        tabIndex: isInMenubar ? menubarActiveId === triggerId ? 0 : -1 : void 0,
+        disabled: triggerState.disabled || void 0,
+        "aria-disabled": triggerState.disabled || void 0,
+        "data-disabled": triggerState.disabled ? "" : void 0,
         "data-placement": currentPlacement,
         "data-side": currentPlacementSide,
         type: "button",
         dir: prop("dir"),
         id: triggerId,
-        // Multi-trigger attributes - only included when value is provided
         ...value != null && {
-          "data-ownedby": scope.id,
           "data-value": value,
           "data-current": dataAttr(current)
         },
-        "data-uid": prop("id"),
-        "aria-haspopup": composite ? "menu" : "dialog",
-        "aria-controls": getContentId(scope),
-        "data-controls": getContentId(scope),
-        "aria-expanded": value == null ? open : open && current,
+        "aria-haspopup": isDialog ? "dialog" : "menu",
+        "aria-controls": getContentId(scope, viewportRendered ? value : null),
+        "data-controls": getContentId(scope, viewportRendered ? value : null),
+        "aria-expanded": triggerState.open,
         "data-state": open ? "open" : "closed",
         onPointerMove(event) {
           if (event.pointerType !== "mouse") return;
-          const disabled = isTargetDisabled(event.currentTarget);
-          if (disabled || !isSubmenu) return;
+          if (isTargetDisabled(event.currentTarget) || !isSubmenu) return;
           const point = getEventPoint(event);
-          send({ type: "TRIGGER_POINTERMOVE", target: event.currentTarget, point });
+          send({
+            type: "TRIGGER_POINTERMOVE",
+            target: event.currentTarget,
+            point
+          });
         },
         onPointerLeave(event) {
           if (isTargetDisabled(event.currentTarget)) return;
@@ -526,10 +642,12 @@ function connect(service, normalize) {
           send({
             type: "TRIGGER_POINTERLEAVE",
             target: event.currentTarget,
-            point
+            point,
+            src: "trigger-hover"
           });
         },
         onPointerDown(event) {
+          refs.set("pointerType", event.pointerType);
           if (isTargetDisabled(event.currentTarget)) return;
           if (isContextMenuEvent(event)) return;
           event.preventDefault();
@@ -537,11 +655,22 @@ function connect(service, normalize) {
         onClick(event) {
           if (event.defaultPrevented) return;
           if (isTargetDisabled(event.currentTarget)) return;
-          const shouldSwitch = open && value != null && !current;
           send({
-            type: shouldSwitch ? "TRIGGER_VALUE.SET" : "TRIGGER_CLICK",
+            type: open && value != null && !current ? "TRIGGER_VALUE.SET" : "TRIGGER_CLICK",
             target: event.currentTarget,
-            value
+            value,
+            pointerType: getPointerType(event),
+            src: "trigger-click"
+          });
+        },
+        onPointerEnter(event) {
+          if (event.pointerType !== "mouse") return;
+          if (!isInMenubar || open) return;
+          if (isTargetDisabled(event.currentTarget)) return;
+          if (getMenubarEl(scope, menubarRootId)?.dataset.hasOpenMenu === "true") send({
+            type: "OPEN",
+            instant: true,
+            src: "trigger-hover"
           });
         },
         onBlur() {
@@ -552,25 +681,47 @@ function connect(service, normalize) {
         },
         onKeyDown(event) {
           if (event.defaultPrevented) return;
+          if (open && !isSubmenu && isPrintableKey(event) && event.key !== " " && !isModifierKey(event)) {
+            getInputEl(scope)?.focus({ preventScroll: true });
+            return;
+          }
           const keyMap = {
-            ArrowDown() {
-              send({ type: "ARROW_DOWN", value });
-            },
-            ArrowUp() {
-              send({ type: "ARROW_UP", value });
-            },
             Enter() {
-              send({ type: "ARROW_DOWN", src: "enter", value });
+              send({
+                type: "ARROW_DOWN",
+                src: "trigger-click",
+                value
+              });
             },
             Space() {
-              send({ type: "ARROW_DOWN", src: "space", value });
+              send({
+                type: "ARROW_DOWN",
+                src: "trigger-click",
+                value
+              });
             }
           };
-          const key = getEventKey(event, {
-            orientation: "vertical",
-            dir: prop("dir")
+          if (isVerticalMenubar) keyMap.ArrowRight = () => send({
+            type: "ARROW_DOWN",
+            value,
+            src: "arrow-key"
           });
-          const exec = keyMap[key];
+          else {
+            keyMap.ArrowDown = () => send({
+              type: "ARROW_DOWN",
+              value,
+              src: "arrow-key"
+            });
+            keyMap.ArrowUp = () => send({
+              type: "ARROW_UP",
+              value,
+              src: "arrow-key"
+            });
+          }
+          const exec = keyMap[getEventKey(event, {
+            orientation: isVerticalMenubar ? "horizontal" : "vertical",
+            dir: prop("dir")
+          })];
           if (exec) {
             event.preventDefault();
             exec(event);
@@ -580,64 +731,123 @@ function connect(service, normalize) {
     },
     getIndicatorProps() {
       return normalize.element({
-        ...parts.indicator.attrs,
+        ...parts.indicator.attrs(scope.id),
         dir: prop("dir"),
         "data-state": open ? "open" : "closed"
       });
     },
+    getPositionerState,
     getPositionerProps() {
+      const positionerState = getPositionerState();
       return normalize.element({
-        ...parts.positioner.attrs,
+        ...parts.positioner.attrs(scope.id),
         dir: prop("dir"),
-        id: getPositionerId(scope),
-        style: popperStyles.floating
+        "data-instant": dataAttr(positionerState.instant),
+        "data-transitioning": dataAttr(positionerState.transitioning),
+        ...getDismissableLayerAttrs(layer),
+        style: {
+          ...popperStyles.floating,
+          ...getDismissableLayerStyle(layer),
+          ...getViewportSizeStyle(viewportRendered ? context.get("viewportSize") : null)
+        }
       });
     },
     getArrowProps() {
       return normalize.element({
-        id: getArrowId(scope),
-        ...parts.arrow.attrs,
+        ...parts.arrow.attrs(scope.id),
         dir: prop("dir"),
+        hidden: viewportRendered ? !open : void 0,
+        "data-state": open ? "open" : "closed",
         style: popperStyles.arrow
+      });
+    },
+    getViewportState,
+    getViewportProps() {
+      const viewportState = getViewportState();
+      const viewportLayer = viewportRendered ? layer : null;
+      return normalize.element({
+        ...parts.viewport.attrs(scope.id),
+        dir: prop("dir"),
+        hidden: !viewportState.open,
+        "data-state": viewportState.open ? "open" : "closed",
+        "data-instant": dataAttr(viewportState.instant),
+        "data-side": viewportState.side,
+        "data-activation-direction": viewportState.activationDirection ?? void 0,
+        "data-transitioning": dataAttr(viewportState.transitioning),
+        ...getDismissableLayerAttrs(viewportLayer),
+        style: {
+          ...getDismissableLayerStyle(viewportLayer, { pointerEvents: true }),
+          ...getViewportStyle(viewportState.side)
+        }
       });
     },
     getArrowTipProps() {
       return normalize.element({
-        ...parts.arrowTip.attrs,
+        ...parts.arrowTip.attrs(scope.id),
         dir: prop("dir"),
         style: popperStyles.arrowTip
       });
     },
-    getContentProps() {
+    getContentState,
+    getContentProps(props = {}) {
+      const { value } = props;
+      const contentState = getContentState(props);
+      const contentLayer = viewportRendered ? null : layer;
       return normalize.element({
-        ...parts.content.attrs,
-        id: getContentId(scope),
+        ...parts.content.attrs(scope.id),
+        id: getContentId(scope, value),
         "aria-label": prop("aria-label"),
-        hidden: !open,
-        "data-state": open ? "open" : "closed",
-        role: composite ? "menu" : "dialog",
-        tabIndex: 0,
+        hidden: !contentState.open,
+        "data-value": value,
+        "data-state": contentState.open ? "open" : "closed",
+        "data-instant": dataAttr(contentState.instant),
+        role: isDialog ? "dialog" : "menu",
+        tabIndex: isDialog ? -1 : 0,
         dir: prop("dir"),
-        "aria-activedescendant": computed("highlightedId") || void 0,
-        "aria-labelledby": anchorPoint ? getContextTriggerId(scope, triggerValue ?? void 0) : getTriggerId(scope, triggerValue ?? void 0),
-        "data-placement": currentPlacement,
-        "data-side": currentPlacementSide,
+        "aria-activedescendant": !isDialog && contentState.open && computed("highlightedId") || void 0,
+        "aria-labelledby": prop("aria-label") ? void 0 : labelledBy,
+        "data-placement": contentState.placement,
+        "data-side": contentState.side,
+        "data-activation-direction": contentState.activationDirection ?? void 0,
+        ...getDismissableLayerAttrs(contentLayer),
+        style: { ...getDismissableLayerStyle(contentLayer, { pointerEvents: true }) },
         onPointerEnter(event) {
           if (event.pointerType !== "mouse") return;
           send({ type: "MENU_POINTERENTER" });
+        },
+        onPointerDown(event) {
+          refs.set("pointerType", event.pointerType);
+        },
+        onMouseDown(event) {
+          const inputEl = getInputEl(scope);
+          const target = getEventTarget(event);
+          if (!inputEl || target === inputEl || scope.getActiveElement() !== inputEl) return;
+          if (!contains(event.currentTarget, target)) return;
+          event.preventDefault();
+        },
+        onFocus(event) {
+          const inputEl = getInputEl(scope);
+          const target = getEventTarget(event);
+          if (!inputEl || target === inputEl || !open) return;
+          if (!contains(event.currentTarget, target)) return;
+          const pointerType = refs.get("pointerType");
+          if (pointerType === "touch" || pointerType === "pen") return;
+          inputEl.focus({ preventScroll: true });
         },
         onKeyDown(event) {
           if (event.defaultPrevented) return;
           if (!contains(event.currentTarget, getEventTarget(event))) return;
           const target = getEventTarget(event);
-          const sameMenu = target?.closest("[role=menu]") === event.currentTarget || target === event.currentTarget;
-          if (!sameMenu) return;
+          if (!(target?.closest("[role=menu]") === event.currentTarget || target === event.currentTarget)) return;
           if (event.key === "Tab") {
-            const valid = isValidTabEvent(event);
-            if (!valid) {
-              event.preventDefault();
-              return;
-            }
+            if (isValidTabEvent(event)) return;
+            event.preventDefault();
+            send({
+              type: "TAB",
+              shiftKey: event.shiftKey,
+              src: "tab-key"
+            });
+            return;
           }
           const keyMap = {
             ArrowDown() {
@@ -647,20 +857,57 @@ function connect(service, normalize) {
               send({ type: "ARROW_UP" });
             },
             ArrowLeft() {
-              send({ type: "ARROW_LEFT" });
+              const menubar = getTreeMenubar(service);
+              if (menubar.orientation === "vertical") {
+                send({
+                  type: isSubmenu ? "ARROW_LEFT" : "CLOSE",
+                  src: "arrow-key"
+                });
+                return;
+              }
+              if (isInMenubar && menubar.rootEl) {
+                service.refs.set("menubarCloseReason", "sibling-open");
+                dispatchMenubarEvent(menubar.rootEl, "menu:focus-prev");
+                return;
+              }
+              send({
+                type: "ARROW_LEFT",
+                src: "arrow-key"
+              });
             },
             ArrowRight() {
-              send({ type: "ARROW_RIGHT" });
+              const hv = context.get("highlightedValue");
+              if ((hv != null ? getItemEl(scope, hv, triggerValue) : null)?.getAttribute("aria-haspopup") === "menu") {
+                send({
+                  type: "ARROW_RIGHT",
+                  src: "arrow-key"
+                });
+                return;
+              }
+              const menubar = getTreeMenubar(service);
+              if (menubar.orientation === "horizontal" && menubar.rootEl) {
+                service.refs.set("menubarCloseReason", "sibling-open");
+                dispatchMenubarEvent(menubar.rootEl, "menu:focus-next");
+                return;
+              }
+              send({
+                type: "ARROW_RIGHT",
+                src: "arrow-key"
+              });
             },
-            Enter() {
-              send({ type: "ENTER" });
+            Enter(event2) {
+              send({
+                type: "ENTER",
+                modifiers: getModifierKeys(event2),
+                src: "trigger-click"
+              });
             },
             Space(event2) {
-              if (isTypingAhead) {
-                send({ type: "TYPEAHEAD", key: event2.key });
-              } else {
-                keyMap.Enter?.(event2);
-              }
+              if (isTypingAhead) send({
+                type: "TYPEAHEAD",
+                key: event2.key
+              });
+              else keyMap.Enter?.(event2);
             },
             Home() {
               send({ type: "HOME" });
@@ -669,8 +916,7 @@ function connect(service, normalize) {
               send({ type: "END" });
             }
           };
-          const key = getEventKey(event, { dir: prop("dir") });
-          const exec = keyMap[key];
+          const exec = keyMap[getEventKey(event, { dir: prop("dir") })];
           if (exec) {
             exec(event);
             event.stopPropagation();
@@ -681,14 +927,138 @@ function connect(service, normalize) {
           if (!isPrintableKey(event)) return;
           if (isModifierKey(event)) return;
           if (isEditableElement(target)) return;
-          send({ type: "TYPEAHEAD", key: event.key });
+          send({
+            type: "TYPEAHEAD",
+            key: event.key
+          });
           event.preventDefault();
         }
       });
     },
+    getInputProps() {
+      const highlightedId = computed("highlightedId");
+      return normalize.input({
+        ...parts.input.attrs(scope.id),
+        id: getInputId(scope),
+        type: "text",
+        role: "searchbox",
+        autoComplete: "off",
+        autoCorrect: "off",
+        spellCheck: "false",
+        dir: prop("dir"),
+        "aria-autocomplete": "list",
+        "aria-controls": getListId(scope),
+        "aria-activedescendant": highlightedId || void 0,
+        "data-highlighted": dataAttr(!highlightedId),
+        onChange() {
+          send({ type: "INPUT.CHANGE" });
+        },
+        onKeyDown(event) {
+          if (event.defaultPrevented || isComposingEvent(event)) return;
+          if (event.key === "Escape") return;
+          event.stopPropagation();
+          const hasValue = event.currentTarget.value !== "";
+          const highlightedEl = highlightedId ? scope.getById(highlightedId) : null;
+          const opensSubmenu = !!highlightedEl?.hasAttribute("aria-haspopup");
+          const modified = event.shiftKey || event.ctrlKey || event.altKey || event.metaKey;
+          const exec = {
+            ArrowDown() {
+              if (modified) return false;
+              send({
+                type: "INPUT.NAVIGATE",
+                key: "next"
+              });
+              return true;
+            },
+            ArrowUp() {
+              if (modified) return false;
+              send({
+                type: "INPUT.NAVIGATE",
+                key: "prev"
+              });
+              return true;
+            },
+            Home() {
+              if (modified || !highlightedEl || hasValue) return false;
+              send({
+                type: "INPUT.NAVIGATE",
+                key: "first"
+              });
+              return true;
+            },
+            End() {
+              if (modified || !highlightedEl || hasValue) return false;
+              send({
+                type: "INPUT.NAVIGATE",
+                key: "last"
+              });
+              return true;
+            },
+            ArrowRight() {
+              if (modified || !opensSubmenu) return false;
+              send({
+                type: "ARROW_RIGHT",
+                src: "arrow-key"
+              });
+              return true;
+            },
+            ArrowLeft() {
+              if (modified || !isSubmenu || hasValue) return false;
+              send({
+                type: "ARROW_LEFT",
+                src: "arrow-key"
+              });
+              return true;
+            },
+            Enter() {
+              if (!highlightedEl) return true;
+              if (opensSubmenu || !modified) {
+                send({
+                  type: "ENTER",
+                  src: "trigger-click"
+                });
+                return true;
+              }
+              dispatchClickWithModifiers(highlightedEl, event);
+              return true;
+            },
+            Tab() {
+              if (event.shiftKey) send({
+                type: isSubmenu ? "ARROW_LEFT" : "CLOSE",
+                src: "tab-key"
+              });
+              else send({
+                type: "TAB",
+                src: "tab-key"
+              });
+              return true;
+            }
+          }[getEventKey(event, { dir: prop("dir") })];
+          if (exec?.()) event.preventDefault();
+        }
+      });
+    },
+    getListProps() {
+      return normalize.element({
+        ...parts.list.attrs(scope.id),
+        id: getListId(scope),
+        dir: prop("dir"),
+        role: isDialog ? "menu" : "presentation",
+        "aria-labelledby": isDialog ? labelledBy : void 0
+      });
+    },
+    getEmptyProps() {
+      return normalize.element({
+        ...parts.empty.attrs(scope.id),
+        dir: prop("dir"),
+        role: "status",
+        "aria-live": "polite",
+        "aria-atomic": true
+      });
+    },
     getSeparatorProps() {
       return normalize.element({
-        ...parts.separator.attrs,
+        ...parts.separator.attrs(scope.id),
         role: "separator",
         dir: prop("dir"),
         "aria-orientation": "horizontal"
@@ -705,7 +1075,7 @@ function connect(service, normalize) {
         ...getItemProps(option),
         ...normalize.element({
           "data-type": type,
-          ...parts.item.attrs,
+          ...parts.item.attrs(scope.id),
           dir: prop("dir"),
           "data-value": option.value,
           role: `menuitem${type}`,
@@ -716,7 +1086,15 @@ function connect(service, normalize) {
             if (isDownloadingEvent(event)) return;
             if (isOpeningInNewTab(event)) return;
             const target = event.currentTarget;
-            send({ type: "ITEM_CLICK", target, option, closeOnSelect });
+            send({
+              type: "ITEM_CLICK",
+              target,
+              option,
+              value: option.value,
+              closeOnSelect,
+              modifiers: getModifierKeys(event),
+              src: "item-select"
+            });
           }
         })
       };
@@ -725,7 +1103,7 @@ function connect(service, normalize) {
       const itemState = getOptionItemState(cast(props));
       const dataState = itemState.checked ? "checked" : "unchecked";
       return normalize.element({
-        ...parts.itemIndicator.attrs,
+        ...parts.itemIndicator.attrs(scope.id),
         dir: prop("dir"),
         "data-disabled": dataAttr(itemState.disabled),
         "data-highlighted": dataAttr(itemState.highlighted),
@@ -737,7 +1115,7 @@ function connect(service, normalize) {
       const itemState = getOptionItemState(cast(props));
       const dataState = itemState.checked ? "checked" : "unchecked";
       return normalize.element({
-        ...parts.itemText.attrs,
+        ...parts.itemText.attrs(scope.id),
         dir: prop("dir"),
         "data-disabled": dataAttr(itemState.disabled),
         "data-highlighted": dataAttr(itemState.highlighted),
@@ -746,7 +1124,7 @@ function connect(service, normalize) {
     },
     getItemGroupLabelProps(props) {
       return normalize.element({
-        ...parts.itemGroupLabel.attrs,
+        ...parts.itemGroupLabel.attrs(scope.id),
         id: getGroupLabelId(scope, props.htmlFor),
         dir: prop("dir")
       });
@@ -754,7 +1132,7 @@ function connect(service, normalize) {
     getItemGroupProps(props) {
       return normalize.element({
         id: getGroupId(scope, props.id),
-        ...parts.itemGroup.attrs,
+        ...parts.itemGroup.attrs(scope.id),
         dir: prop("dir"),
         "aria-labelledby": getGroupLabelId(scope, props.id),
         role: "group"
@@ -762,18 +1140,81 @@ function connect(service, normalize) {
     }
   };
 }
+var getPointerType = (event) => {
+  const nativeEvent = "nativeEvent" in event && event.nativeEvent ? event.nativeEvent : event;
+  return "pointerType" in nativeEvent ? nativeEvent.pointerType : void 0;
+};
 
-// ../node_modules/.pnpm/@zag-js+menu@1.43.3/node_modules/@zag-js/menu/dist/menu.machine.mjs
+// ../node_modules/.pnpm/@zag-js+menu@2.0.0-next.4/node_modules/@zag-js/menu/dist/menu.machine.mjs
 var { not, and, or } = createGuards();
+var keyboardEvents = /* @__PURE__ */ new Set([
+  "ARROW_UP",
+  "ARROW_DOWN",
+  "ARROW_LEFT",
+  "ARROW_RIGHT",
+  "HOME",
+  "END",
+  "TYPEAHEAD",
+  "ENTER",
+  "INPUT.NAVIGATE"
+]);
+var pointerEvents = /* @__PURE__ */ new Set([
+  "ITEM_POINTERMOVE",
+  "ITEM_POINTERLEAVE",
+  "ITEM_POINTERDOWN",
+  "ITEM_CLICK"
+]);
+function getOpenChangeReason(event) {
+  return event.src;
+}
+function getHighlightReason(event) {
+  const type = event?.type === "CONTROLLED.OPEN" ? event.previousEvent?.type : event?.type;
+  if (keyboardEvents.has(type)) return "keyboard";
+  if (pointerEvents.has(type)) return "pointer";
+  return "script";
+}
+function getFocusSource(event) {
+  const evt = event.type === "CONTROLLED.OPEN" && event.previousEvent ? event.previousEvent : event;
+  if (evt.type === "DELAY.OPEN") return "hover";
+  if (evt.pointerType === "touch" || evt.pointerType === "pen") return "touch";
+  if (evt.type === "ITEM_POINTERMOVE") return "pointer";
+  return "other";
+}
+var openTransitions = [{
+  guard: "isOpenControlled",
+  actions: ["setTriggerValue", "invokeOnOpen"]
+}, {
+  target: "open",
+  actions: ["setTriggerValue", "invokeOnOpen"]
+}];
+var closeTransitions = [{
+  guard: "isOpenControlled",
+  actions: ["invokeOnClose", "releaseParentRoutingLock"]
+}, {
+  target: "closed",
+  actions: [
+    "invokeOnClose",
+    "releaseParentRoutingLock",
+    "focusTrigger"
+  ]
+}];
+var cancelOpenTransition = {
+  target: "closed",
+  actions: [
+    "invokeOnClose",
+    "releaseParentRoutingLock",
+    "focusTrigger"
+  ]
+};
 var machine = createMachine({
   props({ props }) {
     return {
       closeOnSelect: true,
       typeahead: true,
-      composite: true,
+      popupType: "menu",
       loopFocus: false,
       navigate(details) {
-        clickIfLink(details.node);
+        clickIfLink(details.node, details.modifiers);
       },
       ...props,
       positioning: {
@@ -784,49 +1225,51 @@ var machine = createMachine({
     };
   },
   initialState({ prop }) {
-    const open = prop("open") || prop("defaultOpen");
-    return open ? "open" : "idle";
+    return prop("open") || prop("defaultOpen") ? "open" : "idle";
   },
-  context({ bindable, prop, scope }) {
+  context({ bindable, prop, scope, getEvent }) {
     return {
+      layer: bindable(() => ({ defaultValue: null })),
       highlightedValue: bindable(() => ({
         defaultValue: prop("defaultHighlightedValue") || null,
         value: prop("highlightedValue"),
         onChange(value) {
-          prop("onHighlightChange")?.({ highlightedValue: value });
+          prop("onHighlightChange")?.({
+            highlightedValue: value,
+            reason: getHighlightReason(getEvent())
+          });
         }
       })),
-      lastHighlightedValue: bindable(() => ({
-        defaultValue: null
-      })),
-      currentPlacement: bindable(() => ({
-        defaultValue: void 0
-      })),
-      intentPolygon: bindable(() => ({
-        defaultValue: null
-      })),
+      lastHighlightedValue: bindable(() => ({ defaultValue: null })),
+      isWebKit: bindable(() => ({ defaultValue: false })),
+      currentPlacement: bindable(() => ({ defaultValue: void 0 })),
+      intentPolygon: bindable(() => ({ defaultValue: null })),
       anchorPoint: bindable(() => ({
         defaultValue: null,
         hash(value) {
           return `x: ${value?.x}, y: ${value?.y}`;
         }
       })),
-      isSubmenu: bindable(() => ({
-        defaultValue: false
-      })),
+      isSubmenu: bindable(() => ({ defaultValue: false })),
       triggerValue: bindable(() => ({
         defaultValue: prop("defaultTriggerValue") ?? null,
         value: prop("triggerValue"),
         onChange(value) {
           const onTriggerValueChange = prop("onTriggerValueChange");
           if (!onTriggerValueChange) return;
-          const triggerElement = getActiveTriggerEl(scope, value);
-          onTriggerValueChange({ value, triggerElement });
+          onTriggerValueChange({
+            value,
+            triggerElement: getActiveTriggerEl(scope, value)
+          });
         }
       })),
-      pointerRoutingMode: bindable(() => ({
-        defaultValue: "interactive"
-      }))
+      pointerRoutingMode: bindable(() => ({ defaultValue: "interactive" })),
+      instant: bindable(() => ({ defaultValue: false })),
+      activationDirection: bindable(() => ({ defaultValue: null })),
+      previousTriggerValue: bindable(() => ({ defaultValue: null })),
+      transitioning: bindable(() => ({ defaultValue: false })),
+      viewportRendered: bindable(() => ({ defaultValue: false })),
+      viewportSize: bindable(() => ({ defaultValue: null }))
     };
   },
   refs() {
@@ -835,14 +1278,34 @@ var machine = createMachine({
       children: {},
       pointerRoutingLocked: false,
       typeaheadState: { ...getByTypeahead.defaultOptions },
-      positioningOverride: {}
+      positioningOverride: {},
+      menubarCloseReason: null,
+      pointerType: null,
+      focusMenuFrame: AnimationFrame.create(),
+      returnFocusFrame: AnimationFrame.create(),
+      returnFocusEl: null,
+      autoHighlightFrame: AnimationFrame.create(),
+      syncHighlightFrame: AnimationFrame.create(),
+      cancelTriggerSwitch: null,
+      awaitingViewportSize: false
     };
   },
   computed: {
     isRtl: ({ prop }) => prop("dir") === "rtl",
     isTypingAhead: ({ refs }) => refs.get("typeaheadState").keysSoFar !== "",
-    highlightedId: ({ context, scope, refs }) => resolveItemId(refs.get("children"), context.get("highlightedValue"), scope)
+    highlightedId: ({ context, scope, refs }) => resolveItemId(refs.get("children"), context.get("highlightedValue"), scope),
+    isInMenubar: ({ prop }) => prop("menubar") != null,
+    menubarDisabled: ({ prop }) => prop("menubar")?.disabled ?? false
   },
+  entry: ["setIsWebKit"],
+  exit: [
+    "cancelFocusMenu",
+    "cancelHighlightFrames",
+    "cancelReturnFocus",
+    "focusParentIfOrphaned",
+    "endTriggerSwitch"
+  ],
+  effects: ["trackMenubarOpenRequest"],
   watch({ track, action, context, prop }) {
     track([() => context.get("isSubmenu")], () => {
       action(["setSubmenuPlacement"]);
@@ -856,90 +1319,68 @@ var machine = createMachine({
     });
   },
   on: {
-    "TRIGGER_VALUE.SET": {
-      actions: ["setTriggerValue", "setAnchorPoint", "reposition", "focusMenu"]
-    },
-    "PARENT.SET": {
-      actions: ["setParentMenu"]
-    },
-    "CHILD.SET": {
-      actions: ["setChildMenu"]
-    },
-    OPEN: [
-      {
-        guard: "isOpenControlled",
-        actions: ["setTriggerValue", "invokeOnOpen"]
-      },
-      {
-        target: "open",
-        actions: ["setTriggerValue", "invokeOnOpen"]
-      }
-    ],
-    OPEN_AUTOFOCUS: [
-      {
-        guard: "isOpenControlled",
-        actions: ["setTriggerValue", "invokeOnOpen"]
-      },
-      {
-        // internal: true,
-        target: "open",
-        actions: ["setTriggerValue", "highlightFirstItem", "invokeOnOpen"]
-      }
-    ],
-    CLOSE: [
-      {
-        guard: "isOpenControlled",
-        actions: ["invokeOnClose", "releaseParentRoutingLock"]
-      },
-      {
-        target: "closed",
-        actions: ["invokeOnClose", "releaseParentRoutingLock", "focusTrigger"]
-      }
-    ],
-    "HIGHLIGHTED.RESTORE": {
-      actions: ["restoreHighlightedItem"]
-    },
-    "HIGHLIGHTED.SET": {
-      actions: ["setHighlightedItem"]
-    },
-    "HIGHLIGHTED.SUGGEST": {
-      actions: ["suggestHighlightedItem"]
-    }
+    "TRIGGER_VALUE.SET": { actions: [
+      "setTriggerValue",
+      "setAnchorPoint",
+      "reposition",
+      "focusMenu"
+    ] },
+    "PARENT.SET": { actions: ["setParentMenu"] },
+    "CHILD.SET": { actions: ["setChildMenu"] },
+    OPEN_AUTOFOCUS: [{
+      guard: "isOpenControlled",
+      actions: ["setTriggerValue", "invokeOnOpen"]
+    }, {
+      target: "open",
+      actions: [
+        "setTriggerValue",
+        "highlightFirstItem",
+        "invokeOnOpen"
+      ]
+    }],
+    "HIGHLIGHTED.RESTORE": { actions: ["restoreHighlightedItem"] },
+    "HIGHLIGHTED.SET": { actions: ["setHighlightedItem"] },
+    "HIGHLIGHTED.SUGGEST": { actions: ["suggestHighlightedItem"] }
   },
   states: {
     idle: {
       tags: ["closed"],
       on: {
-        "CONTROLLED.OPEN": {
-          target: "open"
-        },
-        "CONTROLLED.CLOSE": {
-          target: "closed"
-        },
+        "CONTROLLED.OPEN": { target: "open" },
+        "CONTROLLED.CLOSE": { target: "closed" },
+        OPEN: openTransitions,
         CONTEXT_MENU_START: {
           target: "opening:contextmenu",
-          actions: ["setAnchorPoint", "setTriggerValue"]
+          actions: [
+            "setAnchorPoint",
+            "setReturnFocusEl",
+            "setTriggerValue"
+          ]
         },
-        CONTEXT_MENU: [
-          {
-            guard: "isOpenControlled",
-            actions: ["setAnchorPoint", "setTriggerValue", "invokeOnOpen"]
-          },
-          {
-            target: "open",
-            actions: ["setAnchorPoint", "setTriggerValue", "invokeOnOpen"]
-          }
-        ],
-        TRIGGER_CLICK: [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnOpen", "setTriggerValue"]
-          },
-          {
-            target: "open",
-            actions: ["invokeOnOpen", "setTriggerValue"]
-          }
-        ],
+        CONTEXT_MENU: [{
+          guard: "isOpenControlled",
+          actions: [
+            "setAnchorPoint",
+            "setReturnFocusEl",
+            "setTriggerValue",
+            "invokeOnOpen"
+          ]
+        }, {
+          target: "open",
+          actions: [
+            "setAnchorPoint",
+            "setReturnFocusEl",
+            "setTriggerValue",
+            "invokeOnOpen"
+          ]
+        }],
+        TRIGGER_CLICK: [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnOpen", "setTriggerValue"]
+        }, {
+          target: "open",
+          actions: ["invokeOnOpen", "setTriggerValue"]
+        }],
         TRIGGER_FOCUS: {
           guard: not("isSubmenu"),
           target: "closed"
@@ -954,115 +1395,128 @@ var machine = createMachine({
       tags: ["closed"],
       effects: ["waitForLongPress"],
       on: {
-        "CONTROLLED.OPEN": { target: "open", actions: ["reposition"] },
-        "CONTROLLED.CLOSE": { target: "closed", actions: ["focusTrigger"] },
-        CONTEXT_MENU_CANCEL: [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnClose", "releaseParentRoutingLock"]
-          },
-          {
-            target: "closed",
-            actions: ["invokeOnClose", "releaseParentRoutingLock", "focusTrigger"]
-          }
-        ],
-        "LONG_PRESS.OPEN": [
-          {
-            guard: "isOpenControlled",
-            actions: ["setTriggerValue", "invokeOnOpen"]
-          },
-          {
-            target: "open",
-            actions: ["setTriggerValue", "invokeOnOpen", "reposition"]
-          }
-        ]
+        OPEN: openTransitions,
+        CLOSE: cancelOpenTransition,
+        "CONTROLLED.OPEN": {
+          target: "open",
+          actions: ["reposition"]
+        },
+        "CONTROLLED.CLOSE": {
+          target: "closed",
+          actions: ["focusTrigger"]
+        },
+        CONTEXT_MENU_CANCEL: cancelOpenTransition,
+        "LONG_PRESS.OPEN": [{
+          guard: "isOpenControlled",
+          target: "opening:requested",
+          actions: ["setTriggerValue", "invokeOnOpen"]
+        }, {
+          target: "open",
+          actions: [
+            "setTriggerValue",
+            "invokeOnOpen",
+            "reposition"
+          ]
+        }]
       }
     },
     opening: {
       tags: ["closed"],
       effects: ["waitForOpenDelay"],
       on: {
-        "CONTROLLED.OPEN": {
-          target: "open"
-        },
+        OPEN: openTransitions,
+        CLOSE: cancelOpenTransition,
+        "CONTROLLED.OPEN": { target: "open" },
         "CONTROLLED.CLOSE": {
           target: "closed",
           actions: ["focusTrigger"]
         },
-        BLUR: [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnClose", "releaseParentRoutingLock"]
-          },
-          {
-            target: "closed",
-            actions: ["invokeOnClose", "releaseParentRoutingLock", "focusTrigger"]
-          }
-        ],
-        TRIGGER_POINTERLEAVE: [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnClose", "releaseParentRoutingLock"]
-          },
-          {
-            target: "closed",
-            actions: ["invokeOnClose", "releaseParentRoutingLock", "focusTrigger"]
-          }
-        ],
-        "DELAY.OPEN": [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnOpen"]
-          },
-          {
-            target: "open",
-            actions: ["invokeOnOpen"]
-          }
-        ]
+        BLUR: cancelOpenTransition,
+        TRIGGER_POINTERLEAVE: cancelOpenTransition,
+        "DELAY.OPEN": [{
+          guard: "isOpenControlled",
+          target: "opening:requested",
+          actions: ["invokeOnOpen"]
+        }, {
+          target: "open",
+          actions: ["invokeOnOpen"]
+        }]
+      }
+    },
+    "opening:requested": {
+      tags: ["closed"],
+      on: {
+        CLOSE: cancelOpenTransition,
+        "CONTROLLED.OPEN": {
+          target: "open",
+          actions: ["reposition"]
+        },
+        "CONTROLLED.CLOSE": {
+          target: "closed",
+          actions: ["focusTrigger"]
+        }
       }
     },
     closing: {
       tags: ["open"],
-      effects: ["trackPointerMove", "trackInteractOutside", "waitForCloseDelay"],
+      effects: [
+        "trackPointerMove",
+        "trackInteractOutside",
+        "waitForCloseDelay"
+      ],
       on: {
-        "CONTROLLED.OPEN": {
-          target: "open"
-        },
+        OPEN: openTransitions,
+        CLOSE: closeTransitions,
+        "CONTROLLED.OPEN": { target: "open" },
         "CONTROLLED.CLOSE": {
           target: "closed",
           actions: ["focusParentMenu", "restoreParentHighlightedItem"]
         },
-        // don't invoke on open here since the menu is still open (we're only keeping it open)
         MENU_POINTERENTER: {
           target: "open",
           actions: ["clearIntentPolygon"]
         },
-        POINTER_MOVED_AWAY_FROM_SUBMENU: [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnClose", "releaseParentRoutingLock"]
-          },
-          {
-            target: "closed",
-            actions: ["focusParentMenu", "restoreParentHighlightedItem"]
-          }
-        ],
-        "DELAY.CLOSE": [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnClose", "releaseParentRoutingLock"]
-          },
-          {
-            target: "closed",
-            actions: ["focusParentMenu", "restoreParentHighlightedItem", "invokeOnClose", "releaseParentRoutingLock"]
-          }
-        ]
+        POINTER_MOVED_AWAY_FROM_SUBMENU: [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnClose", "releaseParentRoutingLock"]
+        }, {
+          target: "closed",
+          actions: [
+            "focusParentMenu",
+            "restoreParentHighlightedItem",
+            "invokeOnClose",
+            "releaseParentRoutingLock"
+          ]
+        }],
+        "DELAY.CLOSE": [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnClose", "releaseParentRoutingLock"]
+        }, {
+          target: "closed",
+          actions: [
+            "focusParentMenu",
+            "restoreParentHighlightedItem",
+            "invokeOnClose",
+            "releaseParentRoutingLock"
+          ]
+        }]
       }
     },
     closed: {
       tags: ["closed"],
-      entry: ["clearHighlightedItem", "unlockParentOnClose", "clearAnchorPoint"],
+      entry: [
+        "setInstant",
+        "clearHighlightedItem",
+        "unlockParentOnClose",
+        "clearAnchorPoint",
+        "clearReturnFocusEl",
+        "dispatchMenubarClose",
+        "endTriggerSwitch",
+        "clearActivationDirection"
+      ],
+      exit: ["cancelReturnFocus"],
       on: {
+        OPEN: openTransitions,
         "CONTROLLED.OPEN": [
           {
             guard: or("isOpenAutoFocusEvent", "isArrowDownEvent"),
@@ -1074,150 +1528,166 @@ var machine = createMachine({
             target: "open",
             actions: ["highlightLastItem"]
           },
-          {
-            target: "open"
-          }
+          { target: "open" }
         ],
         CONTEXT_MENU_START: {
           target: "opening:contextmenu",
-          actions: ["setAnchorPoint", "setTriggerValue"]
+          actions: [
+            "setAnchorPoint",
+            "setReturnFocusEl",
+            "setTriggerValue"
+          ]
         },
-        CONTEXT_MENU: [
-          {
-            guard: "isOpenControlled",
-            actions: ["setAnchorPoint", "setTriggerValue", "invokeOnOpen"]
-          },
-          {
-            target: "open",
-            actions: ["setAnchorPoint", "setTriggerValue", "invokeOnOpen"]
-          }
-        ],
-        TRIGGER_CLICK: [
-          {
-            guard: "isOpenControlled",
-            actions: ["invokeOnOpen", "setTriggerValue"]
-          },
-          {
-            target: "open",
-            actions: ["invokeOnOpen", "setTriggerValue"]
-          }
-        ],
+        CONTEXT_MENU: [{
+          guard: "isOpenControlled",
+          actions: [
+            "setAnchorPoint",
+            "setReturnFocusEl",
+            "setTriggerValue",
+            "invokeOnOpen"
+          ]
+        }, {
+          target: "open",
+          actions: [
+            "setAnchorPoint",
+            "setReturnFocusEl",
+            "setTriggerValue",
+            "invokeOnOpen"
+          ]
+        }],
+        TRIGGER_CLICK: [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnOpen", "setTriggerValue"]
+        }, {
+          target: "open",
+          actions: ["invokeOnOpen", "setTriggerValue"]
+        }],
         TRIGGER_POINTERMOVE: {
           guard: "isTriggerItem",
           target: "opening"
         },
         TRIGGER_BLUR: { target: "idle" },
-        ARROW_DOWN: [
-          {
-            guard: "isOpenControlled",
-            actions: ["setTriggerValue", "invokeOnOpen"]
-          },
-          {
-            target: "open",
-            actions: ["setTriggerValue", "highlightFirstItem", "invokeOnOpen"]
-          }
-        ],
-        ARROW_UP: [
-          {
-            guard: "isOpenControlled",
-            actions: ["setTriggerValue", "invokeOnOpen"]
-          },
-          {
-            target: "open",
-            actions: ["setTriggerValue", "highlightLastItem", "invokeOnOpen"]
-          }
-        ]
+        ARROW_DOWN: [{
+          guard: "isOpenControlled",
+          actions: ["setTriggerValue", "invokeOnOpen"]
+        }, {
+          target: "open",
+          actions: [
+            "setTriggerValue",
+            "highlightFirstItem",
+            "invokeOnOpen"
+          ]
+        }],
+        ARROW_UP: [{
+          guard: "isOpenControlled",
+          actions: ["setTriggerValue", "invokeOnOpen"]
+        }, {
+          target: "open",
+          actions: [
+            "setTriggerValue",
+            "highlightLastItem",
+            "invokeOnOpen"
+          ]
+        }]
       }
     },
     open: {
       tags: ["open"],
-      effects: ["trackInteractOutside", "trackFocusVisible", "trackPositioning", "scrollToHighlightedItem"],
-      entry: ["focusMenu", "unlockParentOnOpen"],
+      effects: [
+        "trackInteractOutside",
+        "trackFocusVisible",
+        "trackPositioning",
+        "trackViewportSize",
+        "scrollToHighlightedItem",
+        "trackMenubarSiblings",
+        "trackItemsChange"
+      ],
+      entry: [
+        "setInstant",
+        "focusMenu",
+        "unlockParentOnOpen",
+        "dispatchMenubarOpen",
+        "highlightFirstIfAlways",
+        "warnIfFilterInputNotDialog"
+      ],
+      exit: ["cancelFocusMenu", "cancelHighlightFrames"],
       on: {
-        "CONTROLLED.CLOSE": [
-          {
-            target: "closed",
-            guard: "isArrowLeftEvent",
-            actions: ["focusParentMenu"]
-          },
-          {
-            target: "closed",
-            actions: ["focusTrigger"]
-          }
-        ],
-        TRIGGER_CLICK: [
-          {
-            guard: and(not("isTriggerItem"), "isOpenControlled"),
-            actions: ["invokeOnClose", "releaseParentRoutingLock"]
-          },
-          {
-            guard: not("isTriggerItem"),
-            target: "closed",
-            actions: ["invokeOnClose", "releaseParentRoutingLock", "focusTrigger"]
-          }
-        ],
-        CONTEXT_MENU: {
-          actions: ["setAnchorPoint", "setTriggerValue", "focusMenu"]
-        },
-        ARROW_UP: {
-          actions: ["highlightPrevItem", "focusMenu"]
-        },
-        ARROW_DOWN: {
-          actions: ["highlightNextItem", "focusMenu"]
-        },
-        ARROW_LEFT: [
-          {
-            guard: and("isSubmenu", "isOpenControlled"),
-            actions: ["invokeOnClose", "releaseParentRoutingLock"]
-          },
-          {
-            guard: "isSubmenu",
-            target: "closed",
-            actions: ["focusParentMenu", "invokeOnClose", "releaseParentRoutingLock"]
-          }
-        ],
-        HOME: {
-          actions: ["highlightFirstItem", "focusMenu"]
-        },
-        END: {
-          actions: ["highlightLastItem", "focusMenu"]
-        },
+        CLOSE: closeTransitions,
+        "CONTROLLED.CLOSE": [{
+          target: "closed",
+          guard: "isArrowLeftEvent",
+          actions: ["focusParentMenu"]
+        }, {
+          target: "closed",
+          actions: ["focusTrigger"]
+        }],
+        TRIGGER_CLICK: [{
+          guard: and(not("isTriggerItem"), "isOpenControlled"),
+          actions: ["invokeOnClose", "releaseParentRoutingLock"]
+        }, {
+          guard: not("isTriggerItem"),
+          target: "closed",
+          actions: [
+            "invokeOnClose",
+            "releaseParentRoutingLock",
+            "focusTrigger"
+          ]
+        }],
+        CONTEXT_MENU: { actions: [
+          "setAnchorPoint",
+          "setTriggerValue",
+          "focusMenu"
+        ] },
+        ARROW_UP: { actions: ["highlightPrevItem", "focusMenu"] },
+        ARROW_DOWN: { actions: ["highlightNextItem", "focusMenu"] },
+        ARROW_LEFT: [{
+          guard: and("isSubmenu", "isOpenControlled"),
+          actions: ["invokeOnClose", "releaseParentRoutingLock"]
+        }, {
+          guard: "isSubmenu",
+          target: "closed",
+          actions: [
+            "focusParentMenu",
+            "invokeOnClose",
+            "releaseParentRoutingLock"
+          ]
+        }],
+        HOME: { actions: ["highlightFirstItem", "focusMenu"] },
+        END: { actions: ["highlightLastItem", "focusMenu"] },
         ARROW_RIGHT: {
           guard: "isTriggerItemHighlighted",
           actions: ["openSubmenu"]
         },
-        ENTER: [
-          {
-            guard: "isTriggerItemHighlighted",
-            actions: ["openSubmenu"]
-          },
-          {
-            actions: ["clickHighlightedItem"]
-          }
-        ],
-        ITEM_POINTERMOVE: [
-          {
-            guard: not("isPointerRoutingLocked"),
-            actions: ["setHighlightedItem", "focusMenu", "closeSiblingMenus"]
-          },
-          {
-            actions: ["setLastHighlightedItem", "closeSiblingMenus"]
-          }
-        ],
+        ENTER: [{
+          guard: "isTriggerItemHighlighted",
+          actions: ["openSubmenu"]
+        }, { actions: ["clickHighlightedItem"] }],
+        ITEM_POINTERMOVE: [{
+          guard: not("isPointerRoutingLocked"),
+          actions: [
+            "setHighlightedItem",
+            "focusMenu",
+            "closeSiblingMenus"
+          ]
+        }, { actions: ["setLastHighlightedItem", "closeSiblingMenus"] }],
         ITEM_POINTERLEAVE: {
-          guard: and(not("isPointerRoutingLocked"), not("isTriggerItem")),
+          guard: and(not("isPointerRoutingLocked"), not("isTriggerItem"), not("isAutoHighlightAlways")),
           actions: ["clearHighlightedItem"]
         },
+        "INPUT.NAVIGATE": { actions: ["navigateFromInput"] },
+        "INPUT.CHANGE": { actions: ["syncInputHighlight"] },
+        "ITEMS.CHANGE": { actions: ["syncInputHighlight"] },
+        TAB: { actions: ["closeTreeAndTab"] },
         ITEM_CLICK: [
-          // == grouped ==
           {
-            guard: and(
-              not("isTriggerItemHighlighted"),
-              not("isHighlightedItemEditable"),
-              "closeOnSelect",
-              "isOpenControlled"
-            ),
-            actions: ["invokeOnSelect", "setOptionState", "closeRootMenu", "invokeOnClose", "releaseParentRoutingLock"]
+            guard: and(not("isTriggerItemHighlighted"), not("isHighlightedItemEditable"), "closeOnSelect", "isOpenControlled"),
+            actions: [
+              "invokeOnSelect",
+              "setOptionState",
+              "closeRootMenu",
+              "invokeOnClose",
+              "releaseParentRoutingLock"
+            ]
           },
           {
             guard: and(not("isTriggerItemHighlighted"), not("isHighlightedItemEditable"), "closeOnSelect"),
@@ -1231,7 +1701,6 @@ var machine = createMachine({
               "focusTrigger"
             ]
           },
-          //
           {
             guard: and(not("isTriggerItemHighlighted"), not("isHighlightedItemEditable")),
             actions: ["invokeOnSelect", "setOptionState"]
@@ -1246,35 +1715,39 @@ var machine = createMachine({
           target: "closing",
           actions: ["setIntentPolygon"]
         },
-        ITEM_POINTERDOWN: {
-          actions: ["setHighlightedItem"]
+        ITEM_POINTERDOWN: { actions: ["setHighlightedItem"] },
+        TYPEAHEAD: { actions: ["highlightMatchedItem"] },
+        FOCUS_MENU: { actions: ["focusMenu"] },
+        "POSITIONING.SET": { actions: ["reposition"] },
+        "TRIGGER_VALUE.SET": {
+          guard: "isNewTriggerValue",
+          actions: [
+            "setActivationDirection",
+            "setPreviousTriggerValue",
+            "setTriggerValue",
+            "clearHighlightForNewContent",
+            "startTriggerSwitch",
+            "setAnchorPoint",
+            "reposition",
+            "focusMenu"
+          ]
         },
-        TYPEAHEAD: {
-          actions: ["highlightMatchedItem"]
-        },
-        FOCUS_MENU: {
-          actions: ["focusMenu"]
-        },
-        "POSITIONING.SET": {
-          actions: ["reposition"]
-        }
+        "TRIGGER_SWITCH.END": { actions: ["endTriggerSwitch"] }
       }
     }
   },
   implementations: {
     guards: {
+      isNewTriggerValue: ({ context, event }) => event.value != null && event.value !== context.get("triggerValue"),
       closeOnSelect: ({ prop, event }) => !!(event?.closeOnSelect ?? prop("closeOnSelect")),
-      // whether the trigger is also a menu item
-      isTriggerItem: ({ event }) => isTriggerItem(event.target),
-      // whether the trigger item is the active item
+      isTriggerItem: ({ event, computed }) => !computed("isInMenubar") && isTriggerItem(event.target),
       isTriggerItemHighlighted: ({ event, scope, computed }) => {
-        const target = event.target ?? scope.getById(computed("highlightedId"));
-        return !!target?.hasAttribute("data-controls");
+        return !!(event.target ?? scope.getById(computed("highlightedId")))?.hasAttribute("data-controls");
       },
       isSubmenu: ({ context }) => context.get("isSubmenu"),
+      isAutoHighlightAlways: ({ prop }) => prop("autoHighlight") === "always",
       isPointerRoutingLocked: ({ refs }) => refs.get("pointerRoutingLocked"),
       isHighlightedItemEditable: ({ scope, computed }) => isEditableElement(scope.getById(computed("highlightedId"))),
-      // guard assertions (for controlled mode)
       isOpenControlled: ({ prop }) => prop("open") !== void 0,
       isArrowLeftEvent: ({ event }) => event.previousEvent?.type === "ARROW_LEFT",
       isArrowUpEvent: ({ event }) => event.previousEvent?.type === "ARROW_UP",
@@ -1282,21 +1755,72 @@ var machine = createMachine({
       isOpenAutoFocusEvent: ({ event }) => event.previousEvent?.type === "OPEN_AUTOFOCUS"
     },
     effects: {
+      trackMenubarOpenRequest({ scope, prop, send }) {
+        const menubarEl = getMenubarEl(scope, prop("menubar")?.rootId);
+        if (!menubarEl) return;
+        const triggerId = getTriggerId(scope);
+        return addDomEvent(menubarEl, "menubar:open-request", (event) => {
+          if (event.detail?.triggerId === triggerId) send({
+            type: "OPEN",
+            instant: true,
+            src: "arrow-key"
+          });
+        });
+      },
+      trackItemsChange({ scope, send, context }) {
+        let observer;
+        const frame = raf(() => {
+          const contentEl = getContentEl(scope, context.get("triggerValue"));
+          if (!contentEl || !getInputEl(scope)) return;
+          observer = new (scope.getWin()).MutationObserver(() => send({ type: "ITEMS.CHANGE" }));
+          observer.observe(contentEl, {
+            childList: true,
+            subtree: true
+          });
+        });
+        return () => {
+          frame();
+          observer?.disconnect();
+        };
+      },
+      trackMenubarSiblings({ scope, prop, send, refs }) {
+        const menubarEl = getMenubarEl(scope, prop("menubar")?.rootId);
+        if (!menubarEl) return;
+        return addDomEvent(menubarEl, "menu:open", (event) => {
+          if (event.detail?.menuId === scope.id) return;
+          refs.set("menubarCloseReason", "sibling-open");
+          send({
+            type: "CLOSE",
+            src: "sibling-open",
+            restoreFocus: false,
+            instant: true
+          });
+        });
+      },
       waitForOpenDelay({ send }) {
         const timer = setTimeout(() => {
-          send({ type: "DELAY.OPEN" });
+          send({
+            type: "DELAY.OPEN",
+            src: "trigger-hover"
+          });
         }, 200);
         return () => clearTimeout(timer);
       },
       waitForCloseDelay({ send }) {
         const timer = setTimeout(() => {
-          send({ type: "DELAY.CLOSE" });
+          send({
+            type: "DELAY.CLOSE",
+            src: "trigger-hover"
+          });
         }, 100);
         return () => clearTimeout(timer);
       },
       waitForLongPress({ send }) {
         const timer = setTimeout(() => {
-          send({ type: "LONG_PRESS.OPEN" });
+          send({
+            type: "LONG_PRESS.OPEN",
+            src: "context-menu"
+          });
         }, 700);
         return () => clearTimeout(timer);
       },
@@ -1304,32 +1828,64 @@ var machine = createMachine({
         return trackFocusVisible({ root: scope.getRootNode?.() });
       },
       trackPositioning({ context, prop, scope, refs }) {
-        const hasContextTrigger = getContextTriggerEl(scope) || getContextTriggerEls(scope).length > 0;
-        if (hasContextTrigger) return;
+        if (getContextTriggerEl(scope) || getContextTriggerEls(scope).length > 0) return;
         const positioning = {
           ...prop("positioning"),
           ...refs.get("positioningOverride")
         };
         context.set("currentPlacement", positioning.placement);
-        const getPositionerEl2 = () => getPositionerEl(scope);
+        const getPositionerEl$2 = () => getPositionerEl(scope);
         const getTriggerEl2 = () => getActiveTriggerEl(scope, context.get("triggerValue"));
-        return getPlacement(getTriggerEl2, getPositionerEl2, {
+        return getPlacement(getTriggerEl2, getPositionerEl$2, {
+          getArrowElement: () => getArrowEl(scope),
           ...positioning,
+          updatePosition(data) {
+            if (refs.get("awaitingViewportSize")) return;
+            return positioning.updatePosition ? positioning.updatePosition(data) : data.updatePosition();
+          },
           defer: true,
           onComplete(data) {
             context.set("currentPlacement", data.placement);
           }
         });
       },
+      trackViewportSize(params) {
+        const { context, scope, watchEffect } = params;
+        return watchEffect([() => context.get("triggerValue")], () => {
+          const frame = AnimationFrame.create();
+          const stopObserving = raf(() => {
+            const contentEl = getContentEl(scope, context.get("triggerValue"));
+            const viewportRendered = !!getViewportEl(scope);
+            context.set("viewportRendered", viewportRendered);
+            if (!viewportRendered || !contentEl) return;
+            return resizeObserverBorderBox.observe(contentEl, (entry) => {
+              const [{ inlineSize, blockSize }] = entry.borderBoxSize;
+              frame.request(() => setViewportSize(params, {
+                width: inlineSize,
+                height: blockSize
+              }));
+            });
+          });
+          return () => {
+            stopObserving();
+            frame.cancel();
+          };
+        });
+      },
       trackInteractOutside({ refs, scope, prop, context, send }) {
-        const getContentEl2 = () => getContentEl(scope);
+        const getLayerEl$1 = () => getLayerEl(scope, context.get("triggerValue"));
         let restoreFocus = true;
         const isWithinAnyContextTrigger = (target) => {
           return getContextTriggerEls(scope).some((el) => contains(el, target));
         };
-        return trackDismissableElement(getContentEl2, {
+        return trackDismissableElement(getLayerEl$1, {
           type: "menu",
+          group: prop("menubar")?.rootId,
+          onLayerChange(layer) {
+            context.set("layer", layer);
+          },
           defer: true,
+          getRootNode: scope.getRootNode,
           exclude: [getTriggerEl(scope), ...getTriggerEls(scope)].filter(Boolean),
           onInteractOutside: prop("onInteractOutside"),
           onRequestDismiss: prop("onRequestDismiss"),
@@ -1347,8 +1903,20 @@ var machine = createMachine({
           },
           onEscapeKeyDown(event) {
             prop("onEscapeKeyDown")?.(event);
-            if (context.get("isSubmenu")) event.preventDefault();
-            closeRootMenu({ parent: refs.get("parent") });
+            if (context.get("isSubmenu")) {
+              event.preventDefault();
+              if (isEditableElement(getEventTarget(event))) {
+                send({
+                  type: "ARROW_LEFT",
+                  src: "escape-key"
+                });
+                return;
+              }
+            }
+            closeRootMenu({
+              parent: refs.get("parent"),
+              src: "escape-key"
+            });
           },
           onPointerDownOutside(event) {
             prop("onPointerDownOutside")?.(event);
@@ -1359,8 +1927,12 @@ var machine = createMachine({
             }
             restoreFocus = !event.detail.focusable;
           },
-          onDismiss() {
-            send({ type: "CLOSE", src: "interact-outside", restoreFocus });
+          onDismiss(event) {
+            send({
+              type: "CLOSE",
+              src: getDismissReason(event),
+              restoreFocus
+            });
           }
         });
       },
@@ -1370,56 +1942,105 @@ var machine = createMachine({
         setParentRoutingLock(parent, true);
         const doc = scope.getDoc();
         return addDomEvent(doc, "pointermove", (e) => {
-          const isMovingToSubmenu = isWithinPolygon(context.get("intentPolygon"), {
+          if (!isWithinPolygon(context.get("intentPolygon"), {
             x: e.clientX,
             y: e.clientY
-          });
-          if (!isMovingToSubmenu) {
-            send({ type: "POINTER_MOVED_AWAY_FROM_SUBMENU" });
+          })) {
+            send({
+              type: "POINTER_MOVED_AWAY_FROM_SUBMENU",
+              src: "trigger-hover"
+            });
             setParentRoutingLock(parent, false);
           }
         });
       },
-      scrollToHighlightedItem({ scope, computed }) {
+      scrollToHighlightedItem({ scope, computed, prop, context }) {
         const exec = () => {
-          const modality = getInteractionModality();
-          if (modality === "pointer") return;
+          if (getInteractionModality() === "pointer") return;
+          const collection = prop("collection");
+          const scrollToIndexFn = prop("scrollToIndexFn");
+          if (collection && scrollToIndexFn) {
+            const value = context.get("highlightedValue");
+            scrollToIndexFn({
+              index: collection.indexOf(value),
+              getElement: () => getItemEl(scope, value, context.get("triggerValue"))
+            });
+            return;
+          }
           const itemEl = scope.getById(computed("highlightedId"));
-          const contentEl2 = getContentEl(scope);
-          scrollIntoView(itemEl, { rootEl: contentEl2, block: "nearest" });
+          const contentEl2 = getContentEl(scope, context.get("triggerValue"));
+          scrollToNearest(itemEl, { rootEl: contentEl2 });
         };
-        raf(() => {
+        const rafCleanup = raf(() => {
           setInteractionModality("virtual");
           exec();
         });
-        const contentEl = () => getContentEl(scope);
-        return observeAttributes(contentEl, {
+        const contentEl = () => getContentEl(scope, context.get("triggerValue"));
+        const observerCleanup = observeAttributes(contentEl, {
           defer: true,
           attributes: ["aria-activedescendant"],
           callback: exec
         });
+        return () => {
+          rafCleanup();
+          observerCleanup();
+        };
       }
     },
     actions: {
+      dispatchMenubarOpen({ scope, prop }) {
+        const menubarEl = getMenubarEl(scope, prop("menubar")?.rootId);
+        if (!menubarEl) return;
+        const detail = {
+          menuId: scope.id,
+          triggerId: getTriggerEl(scope)?.id
+        };
+        dispatchMenubarEvent(menubarEl, "menu:open", detail);
+      },
+      dispatchMenubarClose({ scope, prop, refs, event }) {
+        const menubarEl = getMenubarEl(scope, prop("menubar")?.rootId);
+        if (!menubarEl) return;
+        const reason = refs.get("menubarCloseReason") ?? getOpenChangeReason(event) ?? "script";
+        refs.set("menubarCloseReason", null);
+        dispatchMenubarEvent(menubarEl, "menu:close", {
+          menuId: scope.id,
+          reason
+        });
+      },
       setAnchorPoint({ context, event }) {
-        context.set("anchorPoint", (prev2) => isEqual(prev2, event.point) ? prev2 : event.point);
+        context.set("anchorPoint", (prev) => isEqual(prev, event.point) ? prev : event.point);
+      },
+      setReturnFocusEl({ scope, refs }) {
+        refs.set("returnFocusEl", scope.getActiveElement());
+      },
+      clearReturnFocusEl({ refs }) {
+        refs.set("returnFocusEl", null);
       },
       setSubmenuPlacement({ context, computed, refs }) {
         if (!context.get("isSubmenu")) return;
         const placement = computed("isRtl") ? "left-start" : "right-start";
-        refs.set("positioningOverride", { placement, gutter: 0 });
+        refs.set("positioningOverride", {
+          placement,
+          gutter: 0
+        });
       },
       reposition({ context, scope, prop, event, refs }) {
-        const getPositionerEl2 = () => getPositionerEl(scope);
+        if (refs.get("awaitingViewportSize")) return;
+        const getPositionerEl$1 = () => getPositionerEl(scope);
         const anchorPoint = event.point ?? context.get("anchorPoint");
-        const getAnchorRect = anchorPoint ? () => ({ width: 0, height: 0, ...anchorPoint }) : void 0;
+        const getAnchorRect = anchorPoint ? () => ({
+          width: 0,
+          height: 0,
+          ...anchorPoint
+        }) : void 0;
         const positioning = {
           ...prop("positioning"),
           ...refs.get("positioningOverride")
         };
         const triggerValue = event.value ?? context.get("triggerValue");
         const getTriggerEl2 = () => getActiveTriggerEl(scope, triggerValue);
-        getPlacement(getTriggerEl2, getPositionerEl2, {
+        getPlacement(getTriggerEl2, getPositionerEl$1, {
+          getArrowElement: () => getArrowEl(scope),
           ...positioning,
           defer: true,
           getAnchorRect,
@@ -1433,32 +2054,59 @@ var machine = createMachine({
       setOptionState({ event }) {
         if (!event.option) return;
         const { checked, onCheckedChange, type } = event.option;
-        if (type === "radio") {
-          onCheckedChange?.(true);
-        } else if (type === "checkbox") {
-          onCheckedChange?.(!checked);
-        }
+        if (type === "radio") onCheckedChange?.(true);
+        else if (type === "checkbox") onCheckedChange?.(!checked);
       },
-      clickHighlightedItem({ scope, computed, prop, context }) {
+      clickHighlightedItem({ scope, computed, prop, context, event, send }) {
         const itemEl = scope.getById(computed("highlightedId"));
         if (!itemEl || itemEl.dataset.disabled) return;
         const highlightedValue = context.get("highlightedValue");
         if (isAnchorElement(itemEl)) {
-          prop("navigate")?.({ value: highlightedValue, node: itemEl, href: itemEl.href });
+          const modifiers = getModifierKeys(event.modifiers);
+          prop("navigate")?.({
+            value: highlightedValue,
+            node: itemEl,
+            href: itemEl.href,
+            modifiers
+          });
+          const linkEvent = {
+            currentTarget: itemEl,
+            button: 0,
+            ...modifiers
+          };
+          if (isOpeningInNewTab(linkEvent) || isDownloadingEvent(linkEvent)) return;
+          send({
+            type: "ITEM_CLICK",
+            target: itemEl,
+            id: itemEl.id,
+            value: highlightedValue,
+            closeOnSelect: getItemCloseOnSelect(itemEl),
+            modifiers,
+            src: "item-select"
+          });
         } else {
-          queueMicrotask(() => itemEl.click());
+          const win = getWindow(itemEl);
+          const init = {
+            bubbles: true,
+            cancelable: true,
+            composed: true,
+            ...getModifierKeys(event.modifiers)
+          };
+          queueMicrotask(() => itemEl.dispatchEvent(new win.MouseEvent("click", init)));
         }
       },
       setIntentPolygon({ context, scope, event }) {
-        const menu = getContentEl(scope);
+        const menu = getContentEl(scope, context.get("triggerValue"));
         const placement = context.get("currentPlacement");
         if (!menu || !placement) return;
         const rect = menu.getBoundingClientRect();
         const polygon = getElementPolygon(rect, placement);
         if (!polygon) return;
-        const rightSide = getPlacementSide(placement) === "right";
-        const bleed = rightSide ? -5 : 5;
-        context.set("intentPolygon", [{ ...event.point, x: event.point.x + bleed }, ...polygon]);
+        const bleed = getPlacementSide(placement) === "right" ? -5 : 5;
+        context.set("intentPolygon", [{
+          ...event.point,
+          x: event.point.x + bleed
+        }, ...polygon]);
       },
       clearIntentPolygon({ context }) {
         context.set("intentPolygon", null);
@@ -1470,7 +2118,10 @@ var machine = createMachine({
         const parent = refs.get("parent");
         if (context.get("isSubmenu")) {
           const value = getTriggerId(scope);
-          parent?.send({ type: "HIGHLIGHTED.SUGGEST", value });
+          parent?.send({
+            type: "HIGHLIGHTED.SUGGEST",
+            value
+          });
         }
         setParentRoutingLock(parent, false);
       },
@@ -1484,70 +2135,226 @@ var machine = createMachine({
       clearHighlightedItem({ context }) {
         context.set("highlightedValue", null);
       },
-      focusMenu({ scope }) {
+      clearHighlightForNewContent({ context, scope, refs }) {
+        if (!getViewportEl(scope)) return;
+        context.set("highlightedValue", null);
+        refs.set("typeaheadState", { ...getByTypeahead.defaultOptions });
+      },
+      setActivationDirection({ context, event, scope }) {
+        const fromEl = getActiveTriggerEl(scope, context.get("triggerValue"));
+        const toEl = getActiveTriggerEl(scope, event.value);
+        context.set("activationDirection", getPopupActivationDirection(fromEl, toEl));
+      },
+      clearActivationDirection({ context }) {
+        context.set("activationDirection", null);
+      },
+      setPreviousTriggerValue({ context }) {
+        context.set("previousTriggerValue", context.get("triggerValue"));
+      },
+      startTriggerSwitch({ context, refs, scope, send }) {
+        refs.get("cancelTriggerSwitch")?.();
+        context.set("transitioning", true);
+        const positionerEl = getPositionerEl(scope);
+        if (!positionerEl) return;
+        positionerEl.setAttribute("data-transitioning", "");
+        refs.set("awaitingViewportSize", !!getViewportEl(scope));
+        const cancel = waitForAnimationEnd(positionerEl, () => send({ type: "TRIGGER_SWITCH.END" }));
+        refs.set("cancelTriggerSwitch", cancel);
+      },
+      endTriggerSwitch({ context, refs }) {
+        context.set("previousTriggerValue", null);
+        refs.get("cancelTriggerSwitch")?.();
+        refs.set("cancelTriggerSwitch", null);
+        refs.set("awaitingViewportSize", false);
+        context.set("transitioning", false);
+      },
+      setIsWebKit({ context }) {
+        context.set("isWebKit", isWebKit());
+      },
+      highlightFirstIfAlways({ prop, scope, context, refs }) {
+        if (prop("autoHighlight") !== "always") return;
+        refs.get("autoHighlightFrame").request(() => {
+          if (!getInputEl(scope) || context.get("highlightedValue") != null) return;
+          const first = getEdgeValue(scope, context.get("triggerValue"), prop("collection"), "first");
+          if (first != null) context.set("highlightedValue", first);
+        });
+      },
+      warnIfFilterInputNotDialog({ prop, scope }) {
+        if (prop("popupType") === "dialog") return;
         raf(() => {
-          const contentEl = getContentEl(scope);
+          if (!getInputEl(scope)) return;
+          console.warn("[@zag-js/menu] A menu with a filter input needs `popupType` set to `dialog`.");
+        });
+      },
+      focusParentIfOrphaned({ refs, scope }) {
+        const parent = refs.get("parent");
+        if (!parent) return;
+        queueMicrotask(() => {
+          const activeEl = scope.getActiveElement();
+          if (activeEl && activeEl !== scope.getDoc().body) return;
+          parent.send({ type: "FOCUS_MENU" });
+        });
+      },
+      navigateFromInput({ context, scope, event, prop }) {
+        const collection = prop("collection");
+        const current = context.get("highlightedValue");
+        const wrap = !!prop("autoHighlight");
+        let value = null;
+        if (event.key === "first" || event.key === "last") value = getEdgeValue(scope, context.get("triggerValue"), collection, event.key);
+        else if (event.key === "next") value = getAdjacentValue(scope, context.get("triggerValue"), collection, current, 1) ?? (wrap ? getEdgeValue(scope, context.get("triggerValue"), collection, "first") : null);
+        else if (event.key === "prev") value = getAdjacentValue(scope, context.get("triggerValue"), collection, current, -1) ?? (wrap ? getEdgeValue(scope, context.get("triggerValue"), collection, "last") : null);
+        context.set("highlightedValue", value);
+      },
+      syncInputHighlight({ context, scope, event, prop, refs }) {
+        const queryChanged = event.type === "INPUT.CHANGE";
+        refs.get("syncHighlightFrame").request(() => {
+          const inputEl = getInputEl(scope);
+          if (!inputEl) return;
+          const collection = prop("collection");
+          const autoHighlight = prop("autoHighlight");
+          const hasQuery = inputEl.value.trim() !== "";
+          const current = context.get("highlightedValue");
+          const isRendered = hasItemValue(scope, context.get("triggerValue"), collection, current);
+          if (autoHighlight === "always" || autoHighlight && hasQuery) {
+            if (queryChanged || !isRendered) context.set("highlightedValue", getEdgeValue(scope, context.get("triggerValue"), collection, "first"));
+            return;
+          }
+          if (autoHighlight && queryChanged) {
+            context.set("highlightedValue", null);
+            return;
+          }
+          if (current != null && !isRendered) context.set("highlightedValue", null);
+        });
+      },
+      closeTreeAndTab({ refs, send, scope, context, event }) {
+        const positioners = [getPositionerEl(scope)];
+        let root = refs.get("parent");
+        while (root) {
+          positioners.push(getPositionerEl(root.scope));
+          const parent = root.refs.get("parent");
+          if (!parent) break;
+          root = parent;
+        }
+        const rootScope = root?.scope ?? scope;
+        const triggerValue = (root?.context ?? context).get("triggerValue");
+        const triggerEl = getActiveTriggerEl(rootScope, triggerValue);
+        const nextEl = getAdjacentTabbable(triggerEl, {
+          exclude: positioners,
+          backward: event.shiftKey
+        });
+        const closeEvent = {
+          type: "CLOSE",
+          src: "tab-key",
+          restoreFocus: nextEl ? false : void 0
+        };
+        if (root) root.send(closeEvent);
+        else send(closeEvent);
+        nextEl?.focus({ preventScroll: true });
+      },
+      focusMenu({ scope, event, refs, context, prop }) {
+        if ((event.type === "CONTROLLED.OPEN" && event.previousEvent ? event.previousEvent : event).focus === false) return;
+        const source = getFocusSource(event);
+        const target = event.target;
+        refs.get("focusMenuFrame").request(() => {
+          const contentEl = getContentEl(scope, context.get("triggerValue"));
           const initialFocusEl = getInitialFocus({
             root: contentEl,
+            getInitialEl: prop("initialFocusEl"),
             enabled: !contains(contentEl, scope.getActiveElement()),
             filter(node) {
               return !node.role?.startsWith("menuitem");
             }
           });
-          initialFocusEl?.focus({ preventScroll: true });
+          if (!initialFocusEl) return;
+          if (isEditableElement(initialFocusEl)) {
+            if (source === "hover") return;
+            if (source === "touch") {
+              contentEl?.focus({ preventScroll: true });
+              return;
+            }
+            if (source === "pointer" && isFocusHeldBySubmenuOf(target, refs.get("children"))) return;
+          }
+          initialFocusEl.focus({ preventScroll: true });
         });
       },
-      highlightFirstItem({ context, scope }) {
-        const fn = getContentEl(scope) ? queueMicrotask : raf;
-        fn(() => {
-          const first2 = getFirstEl(scope);
-          if (!first2) return;
-          context.set("highlightedValue", getItemValue(first2));
+      cancelFocusMenu({ refs }) {
+        refs.get("focusMenuFrame").cancel();
+      },
+      cancelHighlightFrames({ refs }) {
+        refs.get("autoHighlightFrame").cancel();
+        refs.get("syncHighlightFrame").cancel();
+      },
+      highlightFirstItem({ context, scope, prop }) {
+        (getContentEl(scope, context.get("triggerValue")) ? queueMicrotask : raf)(() => {
+          const first = getEdgeValue(scope, context.get("triggerValue"), prop("collection"), "first");
+          if (first == null) return;
+          context.set("highlightedValue", first);
         });
       },
-      highlightLastItem({ context, scope }) {
-        const fn = getContentEl(scope) ? queueMicrotask : raf;
-        fn(() => {
-          const last2 = getLastEl(scope);
-          if (!last2) return;
-          context.set("highlightedValue", getItemValue(last2));
+      highlightLastItem({ context, scope, prop }) {
+        (getContentEl(scope, context.get("triggerValue")) ? queueMicrotask : raf)(() => {
+          const last = getEdgeValue(scope, context.get("triggerValue"), prop("collection"), "last");
+          if (last == null) return;
+          context.set("highlightedValue", last);
         });
       },
       highlightNextItem({ context, scope, event, prop }) {
-        const next2 = getNextEl(scope, {
-          loop: event.loop,
-          value: context.get("highlightedValue"),
-          loopFocus: prop("loopFocus")
-        });
-        context.set("highlightedValue", getItemValue(next2));
+        const collection = prop("collection");
+        const current = context.get("highlightedValue");
+        const loop = event.loop ?? prop("loopFocus");
+        const next = getAdjacentValue(scope, context.get("triggerValue"), collection, current, 1) ?? (loop ? getEdgeValue(scope, context.get("triggerValue"), collection, "first") : current);
+        context.set("highlightedValue", next);
       },
       highlightPrevItem({ context, scope, event, prop }) {
-        const prev2 = getPrevEl(scope, {
-          loop: event.loop,
-          value: context.get("highlightedValue"),
-          loopFocus: prop("loopFocus")
-        });
-        context.set("highlightedValue", getItemValue(prev2));
+        const collection = prop("collection");
+        const current = context.get("highlightedValue");
+        const loop = event.loop ?? prop("loopFocus");
+        const prev = getAdjacentValue(scope, context.get("triggerValue"), collection, current, -1) ?? (loop ? getEdgeValue(scope, context.get("triggerValue"), collection, "last") : current);
+        context.set("highlightedValue", prev);
       },
-      invokeOnSelect({ context, prop, scope }) {
-        const value = context.get("highlightedValue");
+      invokeOnSelect({ context, prop, scope, event }) {
+        const value = event.value || getItemValue(event.target) || context.get("highlightedValue");
         if (value == null) return;
-        const node = getItemEl(scope, value);
+        const node = getItemEl(scope, value, context.get("triggerValue"));
         dispatchSelectionEvent(node, value);
-        prop("onSelect")?.({ value });
-      },
-      focusTrigger({ scope, context, event }) {
-        if (context.get("isSubmenu") || context.get("anchorPoint") || event.restoreFocus === false) return;
-        queueMicrotask(() => {
-          const triggerEl = getActiveTriggerEl(scope, context.get("triggerValue"));
-          triggerEl?.focus({ preventScroll: true });
+        prop("onSelect")?.({
+          value,
+          modifiers: getModifierKeys(event.modifiers)
         });
       },
-      highlightMatchedItem({ scope, context, event, refs }) {
+      focusTrigger({ scope, context, event, refs, prop }) {
+        const restoreFocus = event.restoreFocus ?? event.previousEvent?.restoreFocus;
+        if (context.get("isSubmenu") || restoreFocus === false) return;
+        const getFinalFocusEl = () => prop("finalFocusEl")?.();
+        if (context.get("anchorPoint")) {
+          const returnFocusEl = refs.get("returnFocusEl");
+          refs.get("returnFocusFrame").request(() => {
+            (getFinalFocusEl() || returnFocusEl)?.focus({ preventScroll: true });
+          });
+          return;
+        }
+        queueMicrotask(() => {
+          (getFinalFocusEl() || getActiveTriggerEl(scope, context.get("triggerValue")))?.focus({ preventScroll: true });
+        });
+      },
+      cancelReturnFocus({ refs }) {
+        refs.get("returnFocusFrame").cancel();
+      },
+      highlightMatchedItem({ scope, context, event, refs, prop }) {
+        const collection = prop("collection");
+        if (collection) {
+          const value = collection.search(event.key, {
+            state: refs.get("typeaheadState"),
+            currentValue: context.get("highlightedValue")
+          });
+          if (value != null) context.set("highlightedValue", value);
+          return;
+        }
         const node = getElemByKey(scope, {
           key: event.key,
           value: context.get("highlightedValue"),
-          typeaheadState: refs.get("typeaheadState")
+          typeaheadState: refs.get("typeaheadState"),
+          triggerValue: context.get("triggerValue")
         });
         if (!node) return;
         context.set("highlightedValue", getItemValue(node));
@@ -1561,31 +2368,36 @@ var machine = createMachine({
         children[event.id] = event.value;
         refs.set("children", children);
       },
-      closeSiblingMenus({ refs, event, scope }) {
+      closeSiblingMenus({ refs, event, scope, context }) {
         const target = event.target;
         if (!isTriggerItem(target)) return;
-        const hoveredChildId = target?.getAttribute("data-uid");
+        const hoveredChildId = target?.getAttribute(parts.triggerItem.attr);
         const children = refs.get("children");
         for (const id in children) {
           if (id === hoveredChildId) continue;
           const child = children[id];
           const intentPolygon = child.context.get("intentPolygon");
-          if (intentPolygon && event.point && isPointInPolygon(intentPolygon, event.point)) {
-            continue;
-          }
-          getContentEl(scope)?.focus({ preventScroll: true });
-          child.send({ type: "CLOSE" });
+          if (intentPolygon && event.point && isPointInPolygon(intentPolygon, event.point)) continue;
+          getContentEl(scope, context.get("triggerValue"))?.focus({ preventScroll: true });
+          child.send({
+            type: "CLOSE",
+            src: "trigger-hover"
+          });
         }
       },
       closeRootMenu({ refs }) {
-        closeRootMenu({ parent: refs.get("parent") });
+        closeRootMenu({
+          parent: refs.get("parent"),
+          src: "item-select"
+        });
       },
-      openSubmenu({ refs, scope, computed }) {
-        const item = scope.getById(computed("highlightedId"));
-        const id = item?.getAttribute("data-uid");
+      openSubmenu({ refs, scope, computed, event }) {
+        const id = scope.getById(computed("highlightedId"))?.getAttribute(parts.triggerItem.attr);
         const children = refs.get("children");
-        const child = id ? children[id] : null;
-        child?.send({ type: "OPEN_AUTOFOCUS" });
+        (id ? children[id] : null)?.send({
+          type: "OPEN_AUTOFOCUS",
+          src: event.src
+        });
       },
       focusParentMenu({ refs }) {
         refs.get("parent")?.send({ type: "FOCUS_MENU" });
@@ -1603,19 +2415,25 @@ var machine = createMachine({
         context.set("highlightedValue", value);
       },
       restoreHighlightedItem({ context }) {
-        const last2 = context.get("lastHighlightedValue");
+        const last = context.get("lastHighlightedValue");
         context.set("lastHighlightedValue", null);
-        if (!last2) return;
-        context.set("highlightedValue", last2);
+        if (!last) return;
+        context.set("highlightedValue", last);
       },
       restoreParentHighlightedItem({ refs }) {
         refs.get("parent")?.send({ type: "HIGHLIGHTED.RESTORE" });
       },
-      invokeOnOpen({ prop }) {
-        prop("onOpenChange")?.({ open: true });
+      invokeOnOpen({ prop, event }) {
+        prop("onOpenChange")?.({
+          open: true,
+          reason: getOpenChangeReason(event)
+        });
       },
-      invokeOnClose({ prop }) {
-        prop("onOpenChange")?.({ open: false });
+      invokeOnClose({ prop, event }) {
+        prop("onOpenChange")?.({
+          open: false,
+          reason: getOpenChangeReason(event)
+        });
       },
       releaseParentRoutingLock({ refs, context }) {
         if (!context.get("isSubmenu")) return;
@@ -1630,10 +2448,22 @@ var machine = createMachine({
       setTriggerValue({ context, event }) {
         if (event.value === void 0) return;
         context.set("triggerValue", event.value);
+      },
+      setInstant({ context, event }) {
+        context.set("instant", !!event.instant);
       }
     }
   }
 });
+function setViewportSize(params, size) {
+  const { context, scope, refs, send } = params;
+  context.set("viewportSize", size);
+  const positionerEl = getPositionerEl(scope);
+  for (const [key, value] of Object.entries(getViewportSizeStyle(size))) positionerEl?.style.setProperty(key, value);
+  if (!refs.get("awaitingViewportSize")) return;
+  refs.set("awaitingViewportSize", false);
+  send({ type: "POSITIONING.SET" });
+}
 
 // components/menu.ts
 function triggerDisabledAttrs(disabled) {
@@ -1643,15 +2473,16 @@ function triggerDisabledAttrs(disabled) {
     tabindex: disabled ? -1 : 0
   };
 }
+var parts2 = anatomy.build();
 var Menu = class extends Component {
-  children = [];
-  submenuTriggerUnsubs = [];
   initMachine(props) {
     return new VanillaMachine(machine, props);
   }
   initApi() {
     return this.zagConnect(connect);
   }
+  children = [];
+  submenuTriggerUnsubs = [];
   setChild(child) {
     this.api.setChild(child.machine.service);
     if (!this.children.includes(child)) {
@@ -1673,9 +2504,7 @@ var Menu = class extends Component {
   }
   renderSubmenuTriggers() {
     this.clearSubmenuTriggerSubscriptions();
-    const contentEl = this.el.querySelector(
-      '[data-scope="menu"][data-part="content"]'
-    );
+    const contentEl = this.queryPart(parts2.content);
     if (!contentEl) return;
     const triggerItems = contentEl.querySelectorAll(
       '[data-scope="menu"][data-nested-menu]'
@@ -1707,9 +2536,7 @@ var Menu = class extends Component {
     this.machine.stop();
   };
   render() {
-    const triggerEl = this.el.querySelector(
-      '[data-scope="menu"][data-part="trigger"]'
-    );
+    const triggerEl = this.queryPart(parts2.trigger);
     if (triggerEl) {
       const disabled = triggerEl.hasAttribute("disabled");
       this.spreadProps(triggerEl, {
@@ -1718,25 +2545,17 @@ var Menu = class extends Component {
       });
       if (disabled && this.api.open) this.api.setOpen(false);
     }
-    const positionerEl = this.el.querySelector(
-      '[data-scope="menu"][data-part="positioner"]'
-    );
-    const contentEl = this.el.querySelector(
-      '[data-scope="menu"][data-part="content"]'
-    );
+    const positionerEl = this.queryPart(parts2.positioner);
+    const contentEl = this.queryPart(parts2.content);
     if (positionerEl && contentEl) {
       this.spreadProps(positionerEl, this.api.getPositionerProps());
       this.spreadProps(contentEl, this.api.getContentProps());
       contentEl.style.pointerEvents = "auto";
       positionerEl.hidden = !this.api.open;
-      const isNested = !this.el.querySelector(
-        '[data-scope="menu"][data-part="trigger"]'
-      );
+      const isNested = !this.queryPart(parts2.trigger);
       const shouldApplyItems = this.api.open || isNested;
       if (shouldApplyItems) {
-        const items = contentEl.querySelectorAll(
-          '[data-scope="menu"][data-part="item"]'
-        );
+        const items = contentEl.querySelectorAll(partSelector(parts2.item));
         items.forEach((itemEl) => {
           if (!this.isOwnElement(itemEl)) return;
           const value = itemEl.dataset.value;
@@ -1748,33 +2567,25 @@ var Menu = class extends Component {
             );
           }
         });
-        const itemGroups = contentEl.querySelectorAll(
-          '[data-scope="menu"][data-part="item-group"]'
-        );
+        const itemGroups = contentEl.querySelectorAll(partSelector(parts2.itemGroup));
         itemGroups.forEach((groupEl) => {
           if (!this.isOwnElement(groupEl)) return;
           const groupId = groupEl.dataset.id ?? "";
           if (!groupId) return;
           this.spreadProps(groupEl, this.api.getItemGroupProps({ id: groupId }));
-          const labelEl = groupEl.querySelector(
-            '[data-scope="menu"][data-part="item-group-label"]'
-          );
+          const labelEl = this.queryPart(parts2.itemGroupLabel, { root: groupEl });
           if (labelEl) {
             this.spreadProps(labelEl, this.api.getItemGroupLabelProps({ htmlFor: groupId }));
           }
         });
-        const separators = contentEl.querySelectorAll(
-          '[data-scope="menu"][data-part="separator"]'
-        );
+        const separators = contentEl.querySelectorAll(partSelector(parts2.separator));
         separators.forEach((separatorEl) => {
           if (!this.isOwnElement(separatorEl)) return;
           this.spreadProps(separatorEl, this.api.getSeparatorProps());
         });
       }
     }
-    const indicatorEl = this.el.querySelector(
-      '[data-scope="menu"][data-part="indicator"]'
-    );
+    const indicatorEl = this.queryPart(parts2.indicator);
     if (indicatorEl) {
       this.spreadProps(indicatorEl, this.api.getIndicatorProps());
     }
@@ -1805,7 +2616,7 @@ function syncMenuPropsFromDom(menu) {
     closeOnSelect: getBoolean(hookEl, "closeOnSelect"),
     loopFocus: getBoolean(hookEl, "loopFocus"),
     typeahead: getBoolean(hookEl, "typeahead"),
-    composite: getBoolean(hookEl, "composite"),
+    popupType: getBoolean(hookEl, "composite") ? "menu" : "dialog",
     defaultHighlightedValue: getString(hookEl, "defaultHighlightedValue"),
     dir: getDir(hookEl),
     positioning: readPositioningOptions(hookEl)
@@ -1861,7 +2672,7 @@ var MenuHook = createZagLiveHook({
       closeOnSelect: getBoolean(el, "closeOnSelect"),
       loopFocus: getBoolean(el, "loopFocus"),
       typeahead: getBoolean(el, "typeahead"),
-      composite: getBoolean(el, "composite"),
+      popupType: getBoolean(el, "composite") ? "menu" : "dialog",
       defaultHighlightedValue: getString(el, "defaultHighlightedValue"),
       dir: getDir(el),
       positioning: readPositioningOptions(el),
@@ -1894,7 +2705,7 @@ var MenuHook = createZagLiveHook({
         closeOnSelect: getBoolean(nestedEl, "closeOnSelect"),
         loopFocus: getBoolean(nestedEl, "loopFocus"),
         typeahead: getBoolean(nestedEl, "typeahead"),
-        composite: getBoolean(nestedEl, "composite"),
+        popupType: getBoolean(nestedEl, "composite") ? "menu" : "dialog",
         positioning: readPositioningOptions(nestedEl),
         onSelect: buildOnSelect()
       });

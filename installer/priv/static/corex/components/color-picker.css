@@ -7,18 +7,18 @@
  max-width: fit-content;
  }
 
- .color-picker[data-loading] [data-scope="color-picker"][data-part="root"] {
+ .color-picker[data-loading] [data-color-picker-root] {
  @apply ui-loading;
  }
 
- .color-picker [data-scope="color-picker"][data-part="root"] {
+ .color-picker [data-color-picker-root] {
  width: fit-content;
  max-width: fit-content;
  gap: var(--spacing-space);
  position: relative;
  }
 
- .color-picker [data-scope="color-picker"][data-part="control"] {
+ .color-picker [data-color-picker-control] {
  display: flex;
  flex-flow: row nowrap;
  align-items: center;
@@ -32,12 +32,12 @@
  position: relative;
  }
 
- .color-picker [data-scope="color-picker"][data-part="control"][data-readonly] {
+ .color-picker [data-color-picker-control][data-readonly] {
  @apply ui-readonly;
  padding-inline-end: var(--spacing-space);
  }
 
- .color-picker [data-scope="color-picker"][data-part="trigger"] {
+ .color-picker [data-color-picker-trigger] {
  min-width: var(--ctl-size, var(--spacing-size));
  padding: 0;
  aspect-ratio: 1 / 1;
@@ -50,14 +50,14 @@
  border-end-start-radius: var(--ctl-radius, var(--radius-md));
  background-color: transparent;
 
- & [data-scope="color-picker"][data-part="swatch"] {
+ & [data-color-picker-swatch] {
  width: 100%;
  height: 100%;
  display: block;
  border-radius: inherit;
  }
 
- & [data-scope="color-picker"][data-part="transparency-grid"] {
+ & [data-color-picker-transparency-grid] {
  width: 100%;
  height: 100%;
  min-height: 0;
@@ -65,7 +65,7 @@
  }
  }
 
- .color-picker [data-scope="color-picker"][data-part="channel-input"] {
+ .color-picker [data-color-picker-channel-input] {
  text-align: center;
  justify-content: center;
 
@@ -82,8 +82,8 @@
  }
 
  .color-picker
- [data-scope="color-picker"][data-part="control"]
- [data-scope="color-picker"][data-part="channel-input"][data-channel="hex"] {
+ [data-color-picker-control]
+ [data-color-picker-channel-input][data-channel="hex"] {
  width: calc(var(--spacing-size) * 2.5);
  flex: 0 0 auto;
  border-radius: 0;
@@ -91,8 +91,8 @@
  }
 
  .color-picker
- [data-scope="color-picker"][data-part="control"]
- [data-scope="color-picker"][data-part="channel-input"][data-channel="alpha"] {
+ [data-color-picker-control]
+ [data-color-picker-channel-input][data-channel="alpha"] {
  width: calc(var(--spacing-size) * 1.35);
  flex: 0 0 auto;
  padding: 0;
@@ -105,22 +105,22 @@
  }
 
  .color-picker
- [data-part="input-groups"]
- [data-scope="color-picker"][data-part="channel-input"][data-channel="alpha"],
+ [data-color-picker-input-groups]
+ [data-color-picker-channel-input][data-channel="alpha"],
  .color-picker
- [data-scope="color-picker"][data-part="channel-input"][data-channel="red"],
+ [data-color-picker-channel-input][data-channel="red"],
  .color-picker
- [data-scope="color-picker"][data-part="channel-input"][data-channel="blue"],
+ [data-color-picker-channel-input][data-channel="blue"],
  .color-picker
- [data-scope="color-picker"][data-part="channel-input"][data-channel="green"],
+ [data-color-picker-channel-input][data-channel="green"],
  .color-picker
- [data-scope="color-picker"][data-part="channel-input"][data-channel="hue"],
+ [data-color-picker-channel-input][data-channel="hue"],
  .color-picker
- [data-scope="color-picker"][data-part="channel-input"][data-channel="saturation"],
+ [data-color-picker-channel-input][data-channel="saturation"],
  .color-picker
- [data-scope="color-picker"][data-part="channel-input"][data-channel="lightness"],
+ [data-color-picker-channel-input][data-channel="lightness"],
  .color-picker
- [data-scope="color-picker"][data-part="channel-input"][data-channel="brightness"] {
+ [data-color-picker-channel-input][data-channel="brightness"] {
  width: calc(var(--spacing-size)* 1.2);
  min-height: calc(var(--spacing-size) * 0.55);
  padding: 0;
@@ -130,8 +130,8 @@
  }
 
  .color-picker
- [data-part="input-group"]
- [data-scope="color-picker"][data-part="channel-input"][data-channel] {
+ [data-color-picker-input-group]
+ [data-color-picker-channel-input][data-channel] {
  width: 100%;
  min-width: 0;
  min-height: calc(var(--spacing-size) * 0.55);
@@ -144,30 +144,30 @@
  box-sizing: border-box;
  }
 
- .color-picker [data-part="input-group"]:last-child {
+ .color-picker [data-color-picker-input-group]:last-child {
  flex: 0 0 calc(var(--spacing-size) * 0.85);
  min-width: calc(var(--spacing-size) * 0.85);
  max-width: calc(var(--spacing-size) * 0.85);
  }
 
  .color-picker
- [data-part="input-group"]:last-child
- [data-scope="color-picker"][data-part="channel-input"][data-channel="alpha"] {
+ [data-color-picker-input-group]:last-child
+ [data-color-picker-channel-input][data-channel="alpha"] {
  padding-inline: calc(var(--spacing-space-sm) * 0.35);
  }
 
- .color-picker [data-part="positioner"] {
+ .color-picker [data-color-picker-positioner] {
  display: none;
  width: max-content;
  max-width: max-content;
  }
 
  .color-picker
- [data-part="positioner"]:has([data-part="content"][data-state="open"]) {
+ [data-color-picker-positioner]:has([data-color-picker-content][data-state="open"]) {
  display: block;
  }
 
- .color-picker [data-scope="color-picker"][data-part="content"] {
+ .color-picker [data-color-picker-content] {
  @apply scrollbar scrollbar--sm;
 
  flex-direction: column;
@@ -182,7 +182,7 @@
  overflow-y: auto;
  }
 
- .color-picker [data-scope="color-picker"][data-part="area"] {
+ .color-picker [data-color-picker-area] {
  position: relative;
  padding: 0;
  min-height: 0;
@@ -193,15 +193,15 @@
  align-self: center;
  }
 
- .color-picker [data-scope="color-picker"][data-part="area-background"] {
+ .color-picker [data-color-picker-area-background] {
  position: absolute !important;
  inset: 0;
  width: 100%;
  height: 100%;
  }
 
- .color-picker [data-scope="color-picker"][data-part="area-thumb"],
- .color-picker [data-scope="color-picker"][data-part="channel-slider-thumb"] {
+ .color-picker [data-color-picker-area-thumb],
+ .color-picker [data-color-picker-channel-slider-thumb] {
  border: calc(var(--spacing-space) / 8) solid var(--color-ink);
  border-radius: var(--radius-full);
  box-sizing: border-box;
@@ -213,7 +213,7 @@
  z-index: 2;
  }
 
- .color-picker [data-scope="color-picker"][data-part="channel-slider"] {
+ .color-picker [data-color-picker-channel-slider] {
  position: relative;
  height: calc(var(--spacing-size) * 0.375);
  width: 100%;
@@ -222,7 +222,7 @@
  box-sizing: border-box;
  }
 
- .color-picker [data-scope="color-picker"][data-part="channel-slider-track"] {
+ .color-picker [data-color-picker-channel-slider-track] {
  position: absolute !important;
  inset: 0;
  height: 100%;
@@ -232,21 +232,21 @@
  }
 
  .color-picker
- [data-scope="color-picker"][data-part="channel-slider"]
- [data-scope="color-picker"][data-part="transparency-grid"] {
+ [data-color-picker-channel-slider]
+ [data-color-picker-transparency-grid] {
  min-height: 0;
  width: 100%;
  height: 100%;
  z-index: 0;
  }
 
- .color-picker [data-scope="color-picker"][data-part="swatch-group"] [data-part="transparency-grid"] {
+ .color-picker [data-color-picker-swatch-group] [data-color-picker-transparency-grid] {
  min-height: 0;
  width: 100%;
  height: 100%;
  }
 
- .color-picker [data-scope="color-picker"][data-part="eye-dropper-trigger"] {
+ .color-picker [data-color-picker-eye-dropper-trigger] {
  aspect-ratio: 1 / 1;
  padding: 0;
  justify-content: center;
@@ -256,12 +256,12 @@
  }
 
  @media (pointer: coarse) {
- .color-picker [data-part="eye-dropper-trigger"] {
+ .color-picker [data-color-picker-eye-dropper-trigger] {
  display: none;
  }
  }
 
- .color-picker [data-part="pickers"] {
+ .color-picker [data-color-picker-pickers] {
  display: flex;
  flex-direction: row;
  width: 100%;
@@ -273,7 +273,7 @@
  box-sizing: border-box;
  }
 
- .color-picker [data-part="sliders"] {
+ .color-picker [data-color-picker-sliders] {
  display: flex;
  flex-direction: column;
  flex: 1 1 0;
@@ -283,7 +283,7 @@
  padding-inline: calc(var(--spacing-space-sm) * 0.75);
  }
 
- .color-picker [data-part="input-groups"] {
+ .color-picker [data-color-picker-input-groups] {
  @apply scrollbar scrollbar--sm;
 
  display: flex;
@@ -300,7 +300,7 @@
  overflow-y: hidden;
  }
 
- .color-picker [data-part="input-group"] {
+ .color-picker [data-color-picker-input-group] {
  display: flex;
  flex-direction: column;
  flex: 1 1 0;
@@ -312,14 +312,14 @@
  line-height: var(--text-xs--line-height);
  }
 
- .color-picker [data-part="input-group"] > input {
+ .color-picker [data-color-picker-input-group] > input {
  width: 100%;
  min-width: 0;
  box-sizing: border-box;
  text-align: center;
  }
 
- .color-picker [data-part="swatch-group"] {
+ .color-picker [data-color-picker-swatch-group] {
  display: flex;
  flex-flow: row wrap;
  width: 100%;
@@ -329,7 +329,7 @@
  align-items: center;
  }
 
- .color-picker [data-scope="color-picker"][data-part="swatch-trigger"] {
+ .color-picker [data-color-picker-swatch-trigger] {
  min-height: calc(var(--spacing-size) * 0.4);
  padding: 0;
  aspect-ratio: 1 / 1;
@@ -339,14 +339,14 @@
  border-radius: var(--radius-md);
  background-color: transparent;
 
- & [data-scope="color-picker"][data-part="swatch"] {
+ & [data-color-picker-swatch] {
  min-height: calc(var(--spacing-size) * 0.4);
  width: auto;
  aspect-ratio: 1 / 1;
  border-radius: inherit;
  }
 
- & [data-scope="color-picker"][data-part="transparency-grid"] {
+ & [data-color-picker-transparency-grid] {
  min-height: 0;
  width: 100%;
  height: 100%;
@@ -354,15 +354,15 @@
  }
  }
 
- .color-picker.ui-rounded-full [data-scope="color-picker"][data-part="content"] {
+ .color-picker.ui-rounded-full [data-color-picker-content] {
  border-radius: var(--radius-xl);
  }
 
- .color-picker.ui-rounded-full [data-scope="color-picker"][data-part="area"] {
+ .color-picker.ui-rounded-full [data-color-picker-area] {
  border-radius: var(--radius-lg);
  }
 
- .color-picker [data-scope="color-picker"][data-part="error"].absolute {
+ .color-picker [data-color-picker-error].absolute {
  padding-block: 0;
  display: block;
  }

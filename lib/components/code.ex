@@ -75,8 +75,8 @@ defmodule Corex.Code do
   Use data attributes to target elements:
 
   ```css
-  [data-scope="code"][data-part="root"] {}
-  [data-scope="code"][data-part="content"] {}
+  [data-code-root] {}
+  [data-code-content] {}
   ```
 
   With Corex Design, syntax highlighting styles are included in
@@ -133,15 +133,14 @@ defmodule Corex.Code do
     ~H"""
       <pre
         :if={!@inline}
-        data-scope="code"
-        data-part="root"
+        data-code-root
         tabindex="0"
         {@rest}
       >
-        <code data-scope="code" data-part="content">{@highlighted_html}</code>
+        <code data-code-content>{@highlighted_html}</code>
       </pre>
-      <code :if={@inline} data-scope="code" data-part="root" {@rest}>
-        <span data-scope="code" data-part="content">{@highlighted_html}</span>
+      <code :if={@inline} data-code-root {@rest}>
+        <span data-code-content>{@highlighted_html}</span>
       </code>
     """
   end

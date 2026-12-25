@@ -67,7 +67,7 @@ defmodule E2eWeb.FileUploadModel do
     click(
       session,
       css(
-        ~s|section##{section_dom_id} [data-scope="file-upload"][data-part="trigger"]|,
+        ~s|section##{section_dom_id} [data-file-upload-trigger]|,
         visible: :any
       )
     )
@@ -80,7 +80,7 @@ defmodule E2eWeb.FileUploadModel do
 
     click(
       session,
-      css(~s|##{host_dom_id} [data-scope="file-upload"][data-part="trigger"]|, visible: :any)
+      css(~s|##{host_dom_id} [data-file-upload-trigger]|, visible: :any)
     )
   end
 
@@ -100,7 +100,7 @@ defmodule E2eWeb.FileUploadModel do
       """
       var host = document.getElementById(arguments[0]);
       if (!host) return;
-      var input = host.querySelector('[data-scope="file-upload"][data-part="hidden-input"]') ||
+      var input = host.querySelector('[data-file-upload-hidden-input]') ||
                   host.querySelector('input[type="file"]');
       if (input) { input.removeAttribute('hidden'); input.style.display = 'block'; }
       """,
@@ -134,7 +134,7 @@ defmodule E2eWeb.FileUploadModel do
         """
         var host = document.getElementById(arguments[0]);
         if (!host) return false;
-        var names = host.querySelectorAll('[data-scope="file-upload"][data-part="item-name"]');
+        var names = host.querySelectorAll('[data-file-upload-item-name]');
         for (var i = 0; i < names.length; i++) {
           if ((names[i].textContent || '').trim() === arguments[1]) return true;
         }
@@ -164,7 +164,7 @@ defmodule E2eWeb.FileUploadModel do
 
     q =
       css(
-        ~s|##{host_dom_id} [data-scope="file-upload"][data-part="item-name"]|,
+        ~s|##{host_dom_id} [data-file-upload-item-name]|,
         text: name,
         visible: :any
       )
@@ -180,7 +180,7 @@ defmodule E2eWeb.FileUploadModel do
 
     q =
       css(
-        ~s|##{host_dom_id} [data-scope="file-upload"][data-part="item"]|,
+        ~s|##{host_dom_id} [data-file-upload-item]|,
         count: count,
         visible: :any
       )
@@ -199,7 +199,7 @@ defmodule E2eWeb.FileUploadModel do
       """
       var host = document.getElementById(arguments[0]);
       if (!host) return;
-      var items = host.querySelectorAll('[data-scope="file-upload"][data-part="item"]');
+      var items = host.querySelectorAll('[data-file-upload-item]');
       for (var i = 0; i < items.length; i++) {
         var nameEl = items[i].querySelector('[data-part="item-name"]');
         if (nameEl && nameEl.textContent.trim() === arguments[1]) {
@@ -230,6 +230,6 @@ defmodule E2eWeb.FileUploadModel do
   end
 
   def events_server_log_has_row?(session) do
-    has?(session, css("#file-upload-events-log-server tr[data-part='row']"))
+    has?(session, css("#file-upload-events-log-server tr[data-data-table-row]"))
   end
 end

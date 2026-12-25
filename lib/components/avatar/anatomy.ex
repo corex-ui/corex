@@ -27,7 +27,7 @@ defmodule Corex.Avatar.Anatomy do
     @type t :: %__MODULE__{id: String.t(), dir: String.t() | nil}
 
     def ignored_attrs do
-      ["id", "dir", "data-state", "data-scope", "data-part", "data-focus", "style"]
+      ["id", "dir", "data-state", "data-focus", "style"]
     end
   end
 

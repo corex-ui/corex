@@ -1,0 +1,168 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "menu",
+  "package": "@zag-js/menu",
+  "generated": true,
+  "parts": {
+    "arrow": {
+      "attrs": {
+        "data-menu-arrow": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "style": "state"
+      }
+    },
+    "arrowTip": {
+      "attrs": {
+        "data-menu-arrow-tip": "props",
+        "dir": "structure",
+        "style": "state"
+      }
+    },
+    "content": {
+      "attrs": {
+        "aria-label": "structure",
+        "aria-labelledby": "structure",
+        "data-align": "props",
+        "data-menu-content": "props",
+        "data-placement": "state",
+        "data-side": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      }
+    },
+    "contextTrigger": {
+      "attrs": {
+        "data-menu-context-trigger": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "id": "structure",
+        "style": "state"
+      }
+    },
+    "empty": {
+      "attrs": {
+        "aria-atomic": "state",
+        "aria-live": "state",
+        "data-menu-empty": "props",
+        "dir": "structure",
+        "role": "structure"
+      }
+    },
+    "indicator": {
+      "attrs": {
+        "data-menu-indicator": "props",
+        "data-state": "state",
+        "dir": "structure"
+      }
+    },
+    "input": {
+      "attrs": {
+        "aria-autocomplete": "state",
+        "aria-controls": "structure",
+        "autocomplete": "structure",
+        "autocorrect": "structure",
+        "data-highlighted": "state",
+        "data-menu-input": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "spellcheck": "structure",
+        "type": "structure"
+      }
+    },
+    "item": {
+      "attrs": {
+        "data-menu-item": "props",
+        "id": "structure",
+        "role": "structure"
+      }
+    },
+    "itemGroup": {
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-menu-item-group": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure"
+      }
+    },
+    "itemGroupLabel": {
+      "attrs": {
+        "data-menu-item-group-label": "props",
+        "dir": "structure",
+        "id": "structure"
+      }
+    },
+    "itemIndicator": {
+      "attrs": {
+        "data-menu-item-indicator": "props",
+        "dir": "structure"
+      }
+    },
+    "itemText": {
+      "attrs": {
+        "data-menu-item-text": "props",
+        "dir": "structure"
+      }
+    },
+    "list": {
+      "attrs": {
+        "data-menu-list": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure"
+      }
+    },
+    "positioner": {
+      "attrs": {
+        "data-menu-positioner": "props",
+        "dir": "structure",
+        "style": "state"
+      }
+    },
+    "separator": {
+      "attrs": {
+        "aria-orientation": "structure",
+        "data-menu-separator": "props",
+        "dir": "structure",
+        "role": "structure"
+      }
+    },
+    "trigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-expanded": "state",
+        "aria-haspopup": "structure",
+        "data-align": "props",
+        "data-controls": "props",
+        "data-menu-trigger": "props",
+        "data-placement": "state",
+        "data-side": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "id": "structure",
+        "type": "structure"
+      }
+    },
+    "triggerItem": {
+      "attrs": {}
+    },
+    "viewport": {
+      "attrs": {
+        "data-align": "props",
+        "data-menu-viewport": "props",
+        "data-side": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state",
+        "style": "state"
+      }
+    }
+  }
+}

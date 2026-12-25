@@ -159,7 +159,10 @@ defmodule E2eWeb.Model do
       end
 
       def log_row_count(session, log_dom_id) when is_binary(log_dom_id) do
-        case find(session, css("##{log_dom_id} tr[data-part='row']", count: :any, visible: :any)) do
+        case find(
+               session,
+               css("##{log_dom_id} tr[data-data-table-row]", count: :any, visible: :any)
+             ) do
           elements when is_list(elements) -> length(elements)
           _ -> 0
         end
@@ -172,7 +175,7 @@ defmodule E2eWeb.Model do
         wait_for_has(
           session,
           css(
-            "##{log_dom_id} tr[data-part='row']",
+            "##{log_dom_id} tr[data-data-table-row]",
             minimum: before_count + 1,
             visible: :any
           ),

@@ -1,0 +1,123 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "file-upload",
+  "package": "@zag-js/file-upload",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-file-upload-root": "props",
+        "data-readonly": "state",
+        "dir": "structure"
+      }
+    },
+    "dropzone": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-file-upload-dropzone": "props",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "dir": "structure",
+        "role": "structure",
+        "tabindex": "state"
+      }
+    },
+    "item": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-file-upload-item": "props",
+        "data-type": "props",
+        "dir": "structure"
+      }
+    },
+    "itemRemoveTrigger": {
+      "attrs": {}
+    },
+    "itemGroup": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-file-upload-item-group": "props",
+        "data-type": "props",
+        "dir": "structure"
+      }
+    },
+    "itemName": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-file-upload-item-name": "props",
+        "data-type": "props",
+        "dir": "structure"
+      }
+    },
+    "itemPreview": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-file-upload-item-preview": "props",
+        "data-type": "props",
+        "dir": "structure"
+      }
+    },
+    "itemPreviewImage": {
+      "attrs": {}
+    },
+    "itemSizeText": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-file-upload-item-size-text": "props",
+        "data-type": "props",
+        "dir": "structure"
+      }
+    },
+    "label": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-file-upload-label": "props",
+        "data-invalid": "state",
+        "data-required": "state",
+        "dir": "structure",
+        "for": "structure",
+        "id": "structure"
+      }
+    },
+    "trigger": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-file-upload-trigger": "props",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "type": "structure"
+      }
+    },
+    "clearTrigger": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-file-upload-clear-trigger": "props",
+        "data-readonly": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "hidden": "state",
+        "type": "structure"
+      }
+    },
+    "hiddenInput": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-file-upload-hidden-input": "props",
+        "disabled": "structure",
+        "form": "structure",
+        "id": "structure",
+        "multiple": "structure",
+        "name": "structure",
+        "required": "structure",
+        "style": "state",
+        "tabindex": "state",
+        "type": "structure"
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "select",
+  "package": "@zag-js/select",
+  "generated": true,
+  "parts": {
+    "label": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "data-select-label": "props",
+        "dir": "structure",
+        "for": "structure",
+        "id": "structure"
+      }
+    },
+    "positioner": {
+      "attrs": {
+        "data-select-positioner": "props",
+        "dir": "structure",
+        "style": "state"
+      }
+    },
+    "trigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-expanded": "state",
+        "aria-haspopup": "structure",
+        "aria-invalid": "state",
+        "aria-labelledby": "structure",
+        "aria-required": "state",
+        "data-align": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-placeholder-shown": "props",
+        "data-placement": "state",
+        "data-readonly": "state",
+        "data-select-trigger": "props",
+        "data-side": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "role": "structure",
+        "type": "structure"
+      }
+    },
+    "indicator": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-select-indicator": "props",
+        "data-state": "state",
+        "dir": "structure"
+      }
+    },
+    "clearTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-invalid": "state",
+        "data-select-clear-trigger": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "hidden": "state",
+        "type": "structure"
+      }
+    },
+    "input": {
+      "attrs": {
+        "aria-autocomplete": "state",
+        "aria-controls": "structure",
+        "autocomplete": "structure",
+        "autocorrect": "structure",
+        "data-select-input": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "role": "structure",
+        "spellcheck": "structure",
+        "type": "structure"
+      }
+    },
+    "empty": {
+      "attrs": {
+        "aria-atomic": "state",
+        "aria-live": "state",
+        "data-select-empty": "props",
+        "dir": "structure",
+        "role": "structure"
+      }
+    },
+    "item": {
+      "attrs": {}
+    },
+    "itemText": {
+      "attrs": {}
+    },
+    "itemIndicator": {
+      "attrs": {}
+    },
+    "itemGroup": {
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-disabled": "state",
+        "data-select-item-group": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure"
+      }
+    },
+    "itemGroupLabel": {
+      "attrs": {
+        "data-select-item-group-label": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure"
+      }
+    },
+    "list": {
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-select-list": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "tabindex": "state"
+      }
+    },
+    "content": {
+      "attrs": {
+        "data-align": "props",
+        "data-placement": "state",
+        "data-select-content": "props",
+        "data-side": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure",
+        "style": "state"
+      }
+    },
+    "root": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-select-root": "props",
+        "data-state": "state",
+        "dir": "structure"
+      }
+    },
+    "control": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-select-control": "props",
+        "data-state": "state",
+        "dir": "structure"
+      }
+    },
+    "valueText": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-select-value-text": "props",
+        "dir": "structure"
+      }
+    },
+    "scrollArrow": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-select-scroll-arrow": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state"
+      }
+    }
+  }
+}

@@ -1,16 +1,16 @@
 import {
   stripZagSubmitNames
-} from "./chunks/chunk-56433QZX.mjs";
+} from "./chunks/chunk-CMKVPYCU.mjs";
 import {
   bindArrayFieldSubmitIntent,
   isFormFieldUsed,
   setArrayValues,
   syncFormInput
-} from "./chunks/chunk-F6YUZM6O.mjs";
+} from "./chunks/chunk-422EUDLN.mjs";
 import {
   getJsonStringList,
   readFormFieldServerPaths
-} from "./chunks/chunk-I5HWU3ET.mjs";
+} from "./chunks/chunk-ZGXHBDA3.mjs";
 import {
   idMatches,
   readPayloadId
@@ -19,6 +19,7 @@ import {
   Component,
   VanillaMachine,
   canPushEvent,
+  corexPart,
   createAnatomy,
   createMachine,
   createZagLiveHook,
@@ -33,34 +34,23 @@ import {
   isLeftClick,
   isModifierKey,
   mergeWithDefault,
-  query,
+  partSelector,
   trackPointerMove
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+} from "./chunks/chunk-ZEER4TUN.mjs";
 
-// ../node_modules/.pnpm/@zag-js+signature-pad@1.43.3/node_modules/@zag-js/signature-pad/dist/signature-pad.anatomy.mjs
-var anatomy = createAnatomy("signature-pad").parts(
-  "root",
-  "control",
-  "segment",
-  "segmentPath",
-  "guide",
-  "clearTrigger",
-  "label"
-);
+// ../node_modules/.pnpm/@zag-js+signature-pad@2.0.0-next.4/node_modules/@zag-js/signature-pad/dist/signature-pad.anatomy.mjs
+var anatomy = createAnatomy("signature-pad").parts("root", "control", "segment", "segmentPath", "guide", "clearTrigger", "label");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+signature-pad@1.43.3/node_modules/@zag-js/signature-pad/dist/signature-pad.dom.mjs
-var getRootId = (ctx) => ctx.ids?.root ?? `signature-${ctx.id}`;
-var getControlId = (ctx) => ctx.ids?.control ?? `signature-control-${ctx.id}`;
-var getLabelId = (ctx) => ctx.ids?.label ?? `signature-label-${ctx.id}`;
-var getHiddenInputId = (ctx) => ctx.ids?.hiddenInput ?? `signature-input-${ctx.id}`;
-var getControlEl = (ctx) => ctx.getById(getControlId(ctx));
-var getSegmentEl = (ctx) => query(getControlEl(ctx), "[data-part=segment]");
+// ../node_modules/.pnpm/@zag-js+signature-pad@2.0.0-next.4/node_modules/@zag-js/signature-pad/dist/signature-pad.dom.mjs
+var getHiddenInputId = (ctx) => ctx.ids?.hiddenInput ?? `${ctx.id}:input`;
+var getControlEl = (ctx) => ctx.query(ctx.selector(parts.control));
+var getSegmentEl = (ctx) => ctx.query(ctx.selector(parts.segment));
 var getDataUrl2 = (ctx, options) => {
   return getDataUrl(getSegmentEl(ctx), options);
 };
 
-// ../node_modules/.pnpm/@zag-js+signature-pad@1.43.3/node_modules/@zag-js/signature-pad/dist/signature-pad.connect.mjs
+// ../node_modules/.pnpm/@zag-js+signature-pad@2.0.0-next.4/node_modules/@zag-js/signature-pad/dist/signature-pad.connect.mjs
 var defaultTranslations = {
   control: "signature pad",
   clearTrigger: "clear signature"
@@ -73,6 +63,14 @@ function connect(service, normalize) {
   const disabled = !!prop("disabled");
   const required = !!prop("required");
   const translations = mergeWithDefault(defaultTranslations, prop("translations"));
+  function getRootState() {
+    return {
+      disabled,
+      required,
+      drawing,
+      empty
+    };
+  }
   return {
     empty,
     drawing,
@@ -83,61 +81,68 @@ function connect(service, normalize) {
     },
     getDataUrl(type, quality) {
       if (computed("isEmpty")) return Promise.resolve("");
-      return getDataUrl2(scope, { type, quality });
+      return getDataUrl2(scope, {
+        type,
+        quality
+      });
     },
+    getRootState,
     getLabelProps() {
+      const rootState = getRootState();
       return normalize.label({
-        ...parts.label.attrs,
+        ...parts.label.attrs(scope.id),
         dir: prop("dir"),
-        id: getLabelId(scope),
-        "data-disabled": dataAttr(disabled),
-        "data-required": dataAttr(required),
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-required": dataAttr(rootState.required),
         htmlFor: getHiddenInputId(scope),
         onClick(event) {
           if (!interactive) return;
           if (event.defaultPrevented) return;
-          const controlEl = getControlEl(scope);
-          controlEl?.focus({ preventScroll: true });
+          getControlEl(scope)?.focus({ preventScroll: true });
         }
       });
     },
     getRootProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.root.attrs,
+        ...parts.root.attrs(scope.id),
         dir: prop("dir"),
-        "data-disabled": dataAttr(disabled),
-        id: getRootId(scope)
+        "data-disabled": dataAttr(rootState.disabled)
       });
     },
     getControlProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.control.attrs,
+        ...parts.control.attrs(scope.id),
         dir: prop("dir"),
-        tabIndex: disabled ? void 0 : 0,
-        id: getControlId(scope),
+        tabIndex: rootState.disabled ? void 0 : 0,
         role: "application",
         "aria-roledescription": "signature pad",
         "aria-label": translations.control,
-        "aria-disabled": disabled,
-        "data-disabled": dataAttr(disabled),
+        "aria-disabled": rootState.disabled,
+        "data-disabled": dataAttr(rootState.disabled),
         onPointerDown(event) {
           if (!isLeftClick(event)) return;
           if (isModifierKey(event)) return;
           if (!interactive) return;
-          const target = getEventTarget(event);
-          if (target?.closest("[data-part=clear-trigger]")) return;
+          if (getEventTarget(event)?.closest("[data-signature-pad-clear-trigger]")) return;
           event.currentTarget.setPointerCapture(event.pointerId);
-          const point = { x: event.clientX, y: event.clientY };
+          const point = {
+            x: event.clientX,
+            y: event.clientY
+          };
           const controlEl = getControlEl(scope);
           if (!controlEl) return;
           const { offset } = getRelativePoint(point, controlEl);
-          send({ type: "POINTER_DOWN", point: offset, pressure: event.pressure });
+          send({
+            type: "POINTER_DOWN",
+            point: offset,
+            pressure: event.pressure
+          });
         },
         onPointerUp(event) {
           if (!interactive) return;
-          if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-            event.currentTarget.releasePointerCapture(event.pointerId);
-          }
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
         },
         style: {
           position: "relative",
@@ -149,7 +154,7 @@ function connect(service, normalize) {
     },
     getSegmentProps() {
       return normalize.svg({
-        ...parts.segment.attrs,
+        ...parts.segment.attrs(scope.id),
         style: {
           position: "absolute",
           top: 0,
@@ -163,43 +168,64 @@ function connect(service, normalize) {
     },
     getSegmentPathProps(props) {
       return normalize.path({
-        ...parts.segmentPath.attrs,
+        ...parts.segmentPath.attrs(scope.id),
         d: props.path
       });
     },
     getGuideProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.guide.attrs,
+        ...parts.guide.attrs(scope.id),
         dir: prop("dir"),
-        "data-disabled": dataAttr(disabled)
+        "data-disabled": dataAttr(rootState.disabled)
       });
     },
     getClearTriggerProps() {
+      const rootState = getRootState();
       return normalize.button({
-        ...parts.clearTrigger.attrs,
+        ...parts.clearTrigger.attrs(scope.id),
         dir: prop("dir"),
         type: "button",
         "aria-label": translations.clearTrigger,
-        hidden: !context.get("paths").length || drawing,
-        disabled,
+        hidden: !context.get("paths").length || rootState.drawing,
+        disabled: rootState.disabled,
         onClick() {
           send({ type: "CLEAR" });
         }
       });
     },
     getHiddenInputProps(props) {
+      const rootState = getRootState();
       return normalize.input({
         id: getHiddenInputId(scope),
         type: "text",
         hidden: true,
-        disabled,
-        required: prop("required"),
+        disabled: rootState.disabled,
+        required: rootState.required,
         readOnly: true,
         name: prop("name"),
         value: props.value
       });
     }
   };
+}
+
+// ../node_modules/.pnpm/@zag-js+signature-pad@2.0.0-next.4/node_modules/@zag-js/signature-pad/dist/get-svg-path.mjs
+var average = (a2, b2) => (a2 + b2) / 2;
+function getSvgPathFromStroke(points, closed = true) {
+  const len = points.length;
+  if (len < 4) return "";
+  let a2 = points[0];
+  let b2 = points[1];
+  const c2 = points[2];
+  let result = `M${a2[0].toFixed(2)},${a2[1].toFixed(2)} Q${b2[0].toFixed(2)},${b2[1].toFixed(2)} ${average(b2[0], c2[0]).toFixed(2)},${average(b2[1], c2[1]).toFixed(2)} T`;
+  for (let i2 = 2, max = len - 1; i2 < max; i2++) {
+    a2 = points[i2];
+    b2 = points[i2 + 1];
+    result += `${average(a2[0], b2[0]).toFixed(2)},${average(a2[1], b2[1]).toFixed(2)} `;
+  }
+  if (closed) result += "Z";
+  return result;
 }
 
 // ../node_modules/.pnpm/perfect-freehand@1.2.3/node_modules/perfect-freehand/dist/esm/index.mjs
@@ -382,32 +408,7 @@ function R(e2, t2 = {}) {
 }
 var z = R;
 
-// ../node_modules/.pnpm/@zag-js+signature-pad@1.43.3/node_modules/@zag-js/signature-pad/dist/get-svg-path.mjs
-var average = (a2, b2) => (a2 + b2) / 2;
-function getSvgPathFromStroke(points, closed = true) {
-  const len = points.length;
-  if (len < 4) {
-    return "";
-  }
-  let a2 = points[0];
-  let b2 = points[1];
-  const c2 = points[2];
-  let result = `M${a2[0].toFixed(2)},${a2[1].toFixed(2)} Q${b2[0].toFixed(2)},${b2[1].toFixed(2)} ${average(b2[0], c2[0]).toFixed(2)},${average(
-    b2[1],
-    c2[1]
-  ).toFixed(2)} T`;
-  for (let i2 = 2, max = len - 1; i2 < max; i2++) {
-    a2 = points[i2];
-    b2 = points[i2 + 1];
-    result += `${average(a2[0], b2[0]).toFixed(2)},${average(a2[1], b2[1]).toFixed(2)} `;
-  }
-  if (closed) {
-    result += "Z";
-  }
-  return result;
-}
-
-// ../node_modules/.pnpm/@zag-js+signature-pad@1.43.3/node_modules/@zag-js/signature-pad/dist/signature-pad.machine.mjs
+// ../node_modules/.pnpm/@zag-js+signature-pad@2.0.0-next.4/node_modules/@zag-js/signature-pad/dist/signature-pad.machine.mjs
 var machine = createMachine({
   props({ props }) {
     return {
@@ -433,41 +434,34 @@ var machine = createMachine({
         value: prop("paths"),
         sync: true,
         onChange(value) {
-          prop("onDraw")?.({ paths: value, currentPath: null });
+          prop("onDraw")?.({
+            paths: value,
+            currentPath: null
+          });
         }
       })),
-      currentPoints: bindable(() => ({
-        defaultValue: []
-      })),
-      currentPath: bindable(() => ({
-        defaultValue: null
-      }))
+      currentPoints: bindable(() => ({ defaultValue: [] })),
+      currentPath: bindable(() => ({ defaultValue: null }))
     };
   },
   computed: {
     isInteractive: ({ prop }) => !(prop("disabled") || prop("readOnly")),
     isEmpty: ({ context }) => context.get("paths").length === 0
   },
-  on: {
-    CLEAR: {
-      actions: ["clearPoints", "invokeOnDrawEnd", "focusCanvasEl"]
-    }
-  },
+  on: { CLEAR: { actions: [
+    "clearPoints",
+    "invokeOnDrawEnd",
+    "focusCanvasEl"
+  ] } },
   states: {
-    idle: {
-      on: {
-        POINTER_DOWN: {
-          target: "drawing",
-          actions: ["addPoint"]
-        }
-      }
-    },
+    idle: { on: { POINTER_DOWN: {
+      target: "drawing",
+      actions: ["addPoint"]
+    } } },
     drawing: {
       effects: ["trackPointerMove"],
       on: {
-        POINTER_MOVE: {
-          actions: ["addPoint", "invokeOnDraw"]
-        },
+        POINTER_MOVE: { actions: ["addPoint", "invokeOnDraw"] },
         POINTER_UP: {
           target: "idle",
           actions: ["endStroke", "invokeOnDrawEnd"]
@@ -476,22 +470,24 @@ var machine = createMachine({
     }
   },
   implementations: {
-    effects: {
-      trackPointerMove({ scope, send }) {
-        const doc = scope.getDoc();
-        return trackPointerMove(doc, {
-          onPointerMove({ event, point }) {
-            const controlEl = getControlEl(scope);
-            if (!controlEl) return;
-            const { offset } = getRelativePoint(point, controlEl);
-            send({ type: "POINTER_MOVE", point: offset, pressure: event.pressure });
-          },
-          onPointerUp() {
-            send({ type: "POINTER_UP" });
-          }
-        });
-      }
-    },
+    effects: { trackPointerMove({ scope, send }) {
+      const doc = scope.getDoc();
+      return trackPointerMove(doc, {
+        onPointerMove({ event, point }) {
+          const controlEl = getControlEl(scope);
+          if (!controlEl) return;
+          const { offset } = getRelativePoint(point, controlEl);
+          send({
+            type: "POINTER_MOVE",
+            point: offset,
+            pressure: event.pressure
+          });
+        },
+        onPointerUp() {
+          send({ type: "POINTER_UP" });
+        }
+      });
+    } },
     actions: {
       addPoint({ context, event, prop }) {
         const nextPoints = [...context.get("currentPoints"), event.point];
@@ -526,7 +522,10 @@ var machine = createMachine({
           paths: [...context.get("paths")],
           getDataUrl(type, quality = 0.92) {
             if (computed("isEmpty")) return Promise.resolve("");
-            return getDataUrl2(scope, { type, quality });
+            return getDataUrl2(scope, {
+              type,
+              quality
+            });
           }
         });
       }
@@ -535,6 +534,7 @@ var machine = createMachine({
 });
 
 // components/signature-pad.ts
+var parts2 = anatomy.build();
 var SignaturePad = class extends Component {
   imageURL = "";
   paths = [];
@@ -558,17 +558,15 @@ var SignaturePad = class extends Component {
     }
   };
   syncPaths = () => {
-    const segment = this.el.querySelector(
-      '[data-scope="signature-pad"][data-part="segment"]'
-    );
+    const segment = this.queryPart(parts2.segment);
     if (!segment) return;
     const totalPaths = this.api.paths.length + (this.api.currentPath ? 1 : 0);
     if (totalPaths === 0) {
       segment.innerHTML = "";
       this.imageURL = "";
       this.paths = [];
-      const hiddenInput = this.el.querySelector(
-        '[data-scope="signature-pad"][data-part="hidden-input"]'
+      const hiddenInput = this.queryPart(
+        corexPart("signature-pad", "hidden-input")
       );
       if (hiddenInput && hiddenInput.value !== "") {
         hiddenInput.value = "";
@@ -578,63 +576,53 @@ var SignaturePad = class extends Component {
     segment.innerHTML = "";
     this.api.paths.forEach((pathData) => {
       const pathEl = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      pathEl.setAttribute("data-scope", "signature-pad");
-      pathEl.setAttribute("data-part", "path");
+      pathEl.setAttribute(parts2.segmentPath.attr, this.machine.scope.id ?? "");
       this.spreadProps(pathEl, this.api.getSegmentPathProps({ path: pathData }));
       segment.appendChild(pathEl);
     });
     if (this.api.currentPath) {
       const currentPathEl = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      currentPathEl.setAttribute("data-scope", "signature-pad");
-      currentPathEl.setAttribute("data-part", "current-path");
+      currentPathEl.setAttribute(
+        corexPart("signature-pad", "current-path").attr,
+        this.machine.scope.id ?? ""
+      );
       this.spreadProps(currentPathEl, this.api.getSegmentPathProps({ path: this.api.currentPath }));
       segment.appendChild(currentPathEl);
     }
   };
   render() {
-    const rootEl = this.el.querySelector(
-      '[data-scope="signature-pad"][data-part="root"]'
-    );
+    const rootEl = this.queryPart(parts2.root);
     if (!rootEl) return;
     this.spreadProps(rootEl, this.api.getRootProps());
     this.applyPartDir(rootEl);
-    const label = rootEl.querySelector(
-      '[data-scope="signature-pad"][data-part="label"]'
-    );
+    const label = this.queryPart(parts2.label, { root: rootEl });
     if (label) {
       this.spreadProps(label, this.api.getLabelProps());
       this.applyPartDir(label);
     }
-    const control = rootEl.querySelector(
-      '[data-scope="signature-pad"][data-part="control"]'
-    );
+    const control = this.queryPart(parts2.control, { root: rootEl });
     if (control) {
       this.spreadProps(control, this.api.getControlProps());
       this.applyPartDir(control);
     }
-    const segment = rootEl.querySelector(
-      '[data-scope="signature-pad"][data-part="segment"]'
-    );
+    const segment = this.queryPart(parts2.segment, { root: rootEl });
     if (segment) {
       this.spreadProps(segment, this.api.getSegmentProps());
       this.applyPartDir(segment);
     }
-    const guide = rootEl.querySelector(
-      '[data-scope="signature-pad"][data-part="guide"]'
-    );
+    const guide = rootEl.querySelector("[data-signature-pad-guide]");
     if (guide) {
       this.spreadProps(guide, this.api.getGuideProps());
       this.applyPartDir(guide);
     }
-    const clearBtn = rootEl.querySelector(
-      '[data-scope="signature-pad"][data-part="clear-trigger"]'
-    );
+    const clearBtn = this.queryPart(parts2.clearTrigger, { root: rootEl });
     if (clearBtn) {
       this.spreadProps(clearBtn, this.api.getClearTriggerProps());
       this.applyPartDir(clearBtn);
     }
-    const hiddenInput = rootEl.querySelector(
-      '[data-scope="signature-pad"][data-part="hidden-input"]'
+    const hiddenInput = this.queryPart(
+      corexPart("signature-pad", "hidden-input"),
+      { root: rootEl }
     );
     if (hiddenInput) {
       this.spreadProps(
@@ -693,7 +681,7 @@ function syncSignatureFormForPhoenix(el, paths, opts) {
     return;
   }
   const input = el.querySelector(
-    '[data-scope="signature-pad"][data-part="hidden-input"]'
+    partSelector(corexPart("signature-pad", "hidden-input"))
   );
   if (!input) return;
   if (opts.notifyLiveView === false) {

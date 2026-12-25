@@ -176,7 +176,7 @@ defmodule E2eWeb.SelectTest do
       |> Select.wait_root_select_ready("patterns-dynamic")
       |> assert_has(
         css(
-          ~S|#patterns-dynamic [data-scope="select"][data-part="item"][data-value="item-1"]|,
+          ~S|#patterns-dynamic [data-select-item][data-value="item-1"]|,
           count: 0,
           visible: :any
         )
@@ -228,7 +228,7 @@ defmodule E2eWeb.SelectTest do
       Select.wait_for_has(
         session,
         css(
-          ~s|section##{section} [data-scope="select"][data-part="content"][data-state="open"]|,
+          ~s|section##{section} [data-select-content][data-state="open"]|,
           visible: :any
         ),
         timeout: 5_000
@@ -271,7 +271,7 @@ defmodule E2eWeb.SelectTest do
       Select.wait_for_has(
         session,
         css(
-          ~s|section##{section} [data-scope="select"][data-part="content"][data-state="open"]|,
+          ~s|section##{section} [data-select-content][data-state="open"]|,
           visible: :any
         ),
         timeout: 5_000
@@ -318,7 +318,7 @@ defmodule E2eWeb.SelectTest do
       Select.wait_for_has(
         session,
         css(
-          ~s|section##{section} [data-scope="select"][data-part="content"][data-state="open"]|,
+          ~s|section##{section} [data-select-content][data-state="open"]|,
           visible: :any
         ),
         timeout: 5_000

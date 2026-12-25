@@ -1,0 +1,93 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "floating-panel",
+  "package": "@zag-js/floating-panel",
+  "generated": true,
+  "parts": {
+    "trigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "data-floating-panel-trigger": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "type": "structure"
+      }
+    },
+    "positioner": {
+      "attrs": {
+        "data-floating-panel-positioner": "props",
+        "dir": "structure",
+        "style": "state"
+      }
+    },
+    "content": {
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-behind": "props",
+        "data-floating-panel-content": "props",
+        "data-state": "state",
+        "data-topmost": "props",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      }
+    },
+    "header": {
+      "attrs": {
+        "data-behind": "props",
+        "data-floating-panel-header": "props",
+        "data-topmost": "props",
+        "dir": "structure"
+      }
+    },
+    "body": {
+      "attrs": {
+        "data-floating-panel-body": "props",
+        "dir": "structure",
+        "hidden": "state"
+      }
+    },
+    "title": {
+      "attrs": {
+        "data-floating-panel-title": "props",
+        "dir": "structure",
+        "id": "structure"
+      }
+    },
+    "resizeTrigger": {
+      "attrs": {}
+    },
+    "dragTrigger": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-floating-panel-drag-trigger": "props",
+        "dir": "structure",
+        "style": "state"
+      }
+    },
+    "stageTrigger": {
+      "attrs": {}
+    },
+    "closeTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-floating-panel-close-trigger": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "type": "structure"
+      }
+    },
+    "control": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-floating-panel-control": "props",
+        "data-stage": "props",
+        "dir": "structure"
+      }
+    }
+  }
+}

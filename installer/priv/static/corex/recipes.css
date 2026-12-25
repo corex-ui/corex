@@ -97,34 +97,34 @@ pre.code,
   --ctl-ink-muted: var(--color-ink-muted);
 }
 
-.accordion :where([data-scope="accordion"][data-part="root"]),
-.angle-slider :where([data-scope="angle-slider"][data-part="root"]),
-.carousel :where([data-scope="carousel"][data-part="root"]),
-.checkbox :where([data-scope="checkbox"][data-part="root"]),
-.clipboard :where([data-scope="clipboard"][data-part="root"]),
-.collapsible :where([data-scope="collapsible"][data-part="root"]),
-.color-picker :where([data-scope="color-picker"][data-part="root"]),
-.combobox :where([data-scope="combobox"][data-part="root"]),
-.data-list :where([data-scope="data-list"][data-part="root"]),
-.date-picker :where([data-scope="date-picker"][data-part="root"]),
-.editable :where([data-scope="editable"][data-part="root"]),
-.file-upload :where([data-scope="file-upload"][data-part="root"]),
-.listbox :where([data-scope="listbox"][data-part="root"]),
-.native-input :where([data-scope="native-input"][data-part="root"]),
-.number-input :where([data-scope="number-input"][data-part="root"]),
-.pagination :where([data-scope="pagination"][data-part="root"]),
-.password-input :where([data-scope="password-input"][data-part="root"]),
-.pin-input :where([data-scope="pin-input"][data-part="root"]),
-.radio-group :where([data-scope="radio-group"][data-part="root"]),
-.select :where([data-scope="select"][data-part="root"]),
-.signature-pad :where([data-scope="signature-pad"][data-part="root"]),
-.slider :where([data-scope="slider"][data-part="root"]),
-.tabs :where([data-scope="tabs"][data-part="root"]),
-.tags-input :where([data-scope="tags-input"][data-part="root"]),
-.timer :where([data-scope="timer"][data-part="root"]),
-.toast :where([data-scope="toast"][data-part="group"]),
-.toggle-group :where([data-scope="toggle-group"][data-part="root"]),
-.tree-view :where([data-scope="tree-view"][data-part="root"]) {
+.accordion :where([data-accordion-root]),
+.angle-slider :where([data-angle-slider-root]),
+.carousel :where([data-carousel-root]),
+.checkbox :where([data-checkbox-root]),
+.clipboard :where([data-clipboard-root]),
+.collapsible :where([data-collapsible-root]),
+.color-picker :where([data-color-picker-root]),
+.combobox :where([data-combobox-root]),
+.data-list :where([data-data-list-root]),
+.date-picker :where([data-date-picker-root]),
+.editable :where([data-editable-root]),
+.file-upload :where([data-file-upload-root]),
+.listbox :where([data-listbox-root]),
+.native-input :where([data-native-input-root]),
+.number-input :where([data-number-input-root]),
+.pagination :where([data-pagination-root]),
+.password-input :where([data-password-input-root]),
+.pin-input :where([data-pin-input-root]),
+.radio-group :where([data-radio-group-root]),
+.select :where([data-select-root]),
+.signature-pad :where([data-signature-pad-root]),
+.slider :where([data-slider-root]),
+.tabs :where([data-tabs-root]),
+.tags-input :where([data-tags-input-root]),
+.timer :where([data-timer-root]),
+.toast :where([data-toast-group]),
+.toggle-group :where([data-toggle-group-root]),
+.tree-view :where([data-tree-view-root]) {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -224,24 +224,24 @@ pre.code,
     opacity: 1;
   }
 
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]) {
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]) {
     background-color: var(--ctl-fill);
     color: var(--ctl-fill-ink);
     border-color: transparent;
   }
 
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):hover,
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted] {
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):hover,
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted] {
     background-color: var(--ctl-fill-hover);
   }
 
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):active,
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted]:active {
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):active,
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted]:active {
     background-color: var(--ctl-fill-active);
   }
 
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):focus-visible,
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted]:not(:hover) {
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):focus-visible,
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted]:not(:hover) {
     outline: none;
     box-shadow: inset 0 0 0 var(--ring-width) var(--ctl-fill-ink);
     background-color: var(--ctl-fill-hover);
@@ -249,50 +249,50 @@ pre.code,
 
 }
 
-.accordion :where([data-scope="accordion"][data-part="item-trigger"]),
-.carousel :where([data-scope="carousel"][data-part="prev-trigger"]),
-.carousel :where([data-scope="carousel"][data-part="next-trigger"]),
-.carousel :where([data-scope="carousel"][data-part="autoplay-trigger"]),
-.carousel :where([data-scope="carousel"][data-part="indicator"]),
-.clipboard :where([data-scope="clipboard"][data-part="trigger"]),
-.collapsible :where([data-scope="collapsible"][data-part="trigger"]),
-.color-picker :where([data-scope="color-picker"][data-part="trigger"]),
-.color-picker :where([data-scope="color-picker"][data-part="eye-dropper-trigger"]),
-.color-picker :where([data-scope="color-picker"][data-part="swatch-trigger"]),
-.combobox :where([data-scope="combobox"][data-part="trigger"]),
-.combobox :where([data-scope="combobox"][data-part="clear-trigger"]),
-.data-table :where([data-scope="data-table"][data-part="actions"]),
-.date-picker :where([data-scope="date-picker"][data-part="trigger"]),
-.date-picker :where([data-scope="date-picker"][data-part="prev-trigger"]),
-.date-picker :where([data-scope="date-picker"][data-part="next-trigger"]),
-.date-picker :where([data-scope="date-picker"][data-part="view-trigger"]),
-.dialog :where([data-scope="dialog"][data-part="trigger"]),
-.dialog :where([data-scope="dialog"][data-part="close-trigger"]),
-.editable :where([data-scope="editable"][data-part="edit-trigger"]),
-.editable :where([data-scope="editable"][data-part="submit-trigger"]),
-.editable :where([data-scope="editable"][data-part="cancel-trigger"]),
-.file-upload :where([data-scope="file-upload"][data-part="trigger"]),
-.file-upload :where([data-scope="file-upload"][data-part="item-delete-trigger"]),
-.floating-panel :where([data-scope="floating-panel"][data-part="trigger"]),
-.floating-panel :where([data-scope="floating-panel"][data-part="minimize-trigger"]),
-.floating-panel :where([data-scope="floating-panel"][data-part="maximize-trigger"]),
-.floating-panel :where([data-scope="floating-panel"][data-part="stage-trigger"]),
-.floating-panel :where([data-scope="floating-panel"][data-part="close-trigger"]),
-.menu :where([data-scope="menu"][data-part="trigger"]),
-.number-input :where([data-scope="number-input"][data-part="increment-trigger"]),
-.number-input :where([data-scope="number-input"][data-part="decrement-trigger"]),
-.pagination :where([data-scope="pagination"][data-part="prev-trigger"]),
-.pagination :where([data-scope="pagination"][data-part="next-trigger"]),
-.password-input :where([data-scope="password-input"][data-part="visibility-trigger"]),
-.select :where([data-scope="select"][data-part="trigger"]),
-.signature-pad :where([data-scope="signature-pad"][data-part="clear-trigger"]),
-.tags-input :where([data-scope="tags-input"][data-part="item-delete-trigger"]),
-.tags-input :where([data-scope="tags-input"][data-part="clear-trigger"]),
-.timer :where([data-scope="timer"][data-part="action-trigger"]),
-.toast :where([data-scope="toast"][data-part="action-trigger"]),
-.toast :where([data-scope="toast"][data-part="close-trigger"]),
-.toggle :where([data-scope="toggle"][data-part="root"]),
-.toggle-group :where([data-scope="toggle-group"][data-part="item"]) {
+.accordion :where([data-accordion-item-trigger]),
+.carousel :where([data-carousel-previous-trigger]),
+.carousel :where([data-carousel-next-trigger]),
+.carousel :where([data-carousel-autoplay-trigger]),
+.carousel :where([data-carousel-indicator]),
+.clipboard :where([data-clipboard-trigger]),
+.collapsible :where([data-collapsible-trigger]),
+.color-picker :where([data-color-picker-trigger]),
+.color-picker :where([data-color-picker-eye-dropper-trigger]),
+.color-picker :where([data-color-picker-swatch-trigger]),
+.combobox :where([data-combobox-trigger]),
+.combobox :where([data-combobox-clear-trigger]),
+.data-table :where([data-data-table-actions]),
+.date-picker :where([data-date-picker-trigger]),
+.date-picker :where([data-date-picker-previous-trigger]),
+.date-picker :where([data-date-picker-next-trigger]),
+.date-picker :where([data-date-picker-view-trigger]),
+.dialog :where([data-dialog-trigger]),
+.dialog :where([data-dialog-close-trigger]),
+.editable :where([data-editable-edit-trigger]),
+.editable :where([data-editable-submit-trigger]),
+.editable :where([data-editable-cancel-trigger]),
+.file-upload :where([data-file-upload-trigger]),
+.file-upload :where([data-file-upload-item-delete-trigger]),
+.floating-panel :where([data-floating-panel-trigger]),
+.floating-panel :where([data-floating-panel-minimize-trigger]),
+.floating-panel :where([data-floating-panel-maximize-trigger]),
+.floating-panel :where([data-floating-panel-stage-trigger]),
+.floating-panel :where([data-floating-panel-close-trigger]),
+.menu :where([data-menu-trigger]),
+.number-input :where([data-number-input-increment-trigger]),
+.number-input :where([data-number-input-decrement-trigger]),
+.pagination :where([data-pagination-previous-trigger]),
+.pagination :where([data-pagination-next-trigger]),
+.password-input :where([data-password-input-visibility-trigger]),
+.select :where([data-select-trigger]),
+.signature-pad :where([data-signature-pad-clear-trigger]),
+.tags-input :where([data-tags-input-item-delete-trigger]),
+.tags-input :where([data-tags-input-clear-trigger]),
+.timer :where([data-timer-action-trigger]),
+.toast :where([data-toast-action-trigger]),
+.toast :where([data-toast-close-trigger]),
+.toggle :where([data-toggle-root]),
+.toggle-group :where([data-toggle-group-item]) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -377,24 +377,24 @@ pre.code,
     opacity: 1;
   }
 
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]) {
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]) {
     background-color: var(--ctl-fill);
     color: var(--ctl-fill-ink);
     border-color: transparent;
   }
 
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):hover,
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted] {
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):hover,
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted] {
     background-color: var(--ctl-fill-hover);
   }
 
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):active,
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted]:active {
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):active,
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted]:active {
     background-color: var(--ctl-fill-active);
   }
 
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):focus-visible,
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted]:not(:hover) {
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):focus-visible,
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted]:not(:hover) {
     outline: none;
     box-shadow: inset 0 0 0 var(--ring-width) var(--ctl-fill-ink);
     background-color: var(--ctl-fill-hover);
@@ -402,8 +402,8 @@ pre.code,
 
 }
 
-.checkbox :where([data-scope="checkbox"][data-part="control"]),
-.radio-group :where([data-scope="radio-group"][data-part="item-control"]) {
+.checkbox :where([data-checkbox-control]),
+.radio-group :where([data-radio-group-item-control]) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -460,24 +460,24 @@ pre.code,
   [dir="rtl"] & [class^="hero-"] {
     transform: scaleX(-1);
   }
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]) {
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]) {
     background-color: var(--ctl-fill);
     color: var(--ctl-fill-ink);
     border-color: transparent;
   }
 
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):hover,
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted] {
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):hover,
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted] {
     background-color: var(--ctl-fill-hover);
   }
 
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):active,
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted]:active {
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):active,
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted]:active {
     background-color: var(--ctl-fill-active);
   }
 
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):focus-visible,
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted]:not(:hover) {
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):focus-visible,
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted]:not(:hover) {
     outline: none;
     box-shadow: inset 0 0 0 var(--ring-width) var(--ctl-fill-ink);
     background-color: var(--ctl-fill-hover);
@@ -485,16 +485,15 @@ pre.code,
 
 }
 
-.combobox :where([data-scope="combobox"][data-part="item"]),
-.date-picker :where([data-scope="date-picker"][data-part="table-cell-trigger"]),
-.listbox :where([data-scope="listbox"][data-part="item"]),
-.menu :where([data-scope="menu"][data-part="trigger-item"]),
-.menu :where([data-scope="menu"][data-part="item"]),
-.pagination :where([data-scope="pagination"][data-part="item"]),
-.select :where([data-scope="select"][data-part="item"]),
-.tabs :where([data-scope="tabs"][data-part="trigger"]),
-.tree-view :where([data-scope="tree-view"][data-part="item"]),
-.tree-view :where([data-scope="tree-view"][data-part="branch-control"]) {
+.combobox :where([data-combobox-item]),
+.date-picker :where([data-date-picker-table-cell-trigger]),
+.listbox :where([data-listbox-item]),
+.menu :where([data-menu-trigger-item]),
+.menu :where([data-menu-item]),
+.pagination :where([data-pagination-item]),
+.select :where([data-select-item]),
+.tabs :where([data-tabs-trigger]),
+.tree-view :where([data-tree-view-node]) {
   width: 100%;
   display: inline-flex;
   align-items: center;
@@ -554,23 +553,19 @@ pre.code,
     }
   }
 
-  & [data-part="branch-indicator"],
-  & [data-part="item-indicator"] {
+  & [data-tree-view-node-indicator] {
     transition: transform var(--duration-slow) ease;
   }
 
-  & [data-part="branch-indicator"][data-state="open"],
-  & [data-part="item-indicator"][data-state="open"] {
+  & [data-tree-view-node-indicator][data-state="open"] {
     transform: rotate(90deg) !important;
   }
 
-  [dir="rtl"] & [data-part="branch-indicator"][data-state="open"],
-  [dir="rtl"] & [data-part="item-indicator"][data-state="open"] {
+  [dir="rtl"] & [data-tree-view-node-indicator][data-state="open"] {
     transform: rotate(-90deg) !important;
   }
 
-  & [data-part="item-text"],
-  & [data-part="branch-text"] {
+  & [data-tree-view-node-text] {
     display: flex;
     gap: var(--ctl-space, var(--spacing-space));
     width: 100%;
@@ -579,10 +574,8 @@ pre.code,
     flex: 1;
   }
 
-  & [data-part="item-text"] > *,
-  & [data-part="branch-text"] > *,
-  & [data-part="item-indicator"] > *,
-  & [data-part="branch-indicator"] > * {
+  & [data-tree-view-node-text] > *,
+  & [data-tree-view-node-indicator] > * {
     color: inherit;
   }
   & .icon,
@@ -602,24 +595,24 @@ pre.code,
   [dir="rtl"] & [class^="hero-"] {
     transform: scaleX(-1);
   }
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]) {
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]) {
     background-color: var(--ctl-fill);
     color: var(--ctl-fill-ink);
     border-color: transparent;
   }
 
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):hover,
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted] {
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):hover,
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted] {
     background-color: var(--ctl-fill-hover);
   }
 
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):active,
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted]:active {
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):active,
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted]:active {
     background-color: var(--ctl-fill-active);
   }
 
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):focus-visible,
-  &:is([data-state="on"], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted]:not(:hover) {
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate]):focus-visible,
+  &:is([data-state="on"], [data-pressed], [data-state="checked"], [data-selected], [data-in-range], [data-checked], [data-indeterminate])[data-highlighted]:not(:hover) {
     outline: none;
     box-shadow: inset 0 0 0 var(--ring-width) var(--ctl-fill-ink);
     background-color: var(--ctl-fill-hover);
@@ -627,15 +620,15 @@ pre.code,
 
 }
 
-.clipboard :where([data-scope="clipboard"][data-part="input"]),
-.color-picker :where([data-scope="color-picker"][data-part="channel-input"]),
-.combobox :where([data-scope="combobox"][data-part="input"]),
-.date-picker :where([data-scope="date-picker"][data-part="input"]),
-.editable :where([data-scope="editable"][data-part="input"]),
-.native-input :where([data-scope="native-input"][data-part="input"]),
-.number-input :where([data-scope="number-input"][data-part="input"]),
-.password-input :where([data-scope="password-input"][data-part="input"]),
-.pin-input :where([data-scope="pin-input"][data-part="input"]) {
+.clipboard :where([data-clipboard-input]),
+.color-picker :where([data-color-picker-channel-input]),
+.combobox :where([data-combobox-input]),
+.date-picker :where([data-date-picker-input]),
+.editable :where([data-editable-input]),
+.native-input :where([data-native-input-input]),
+.number-input :where([data-number-input-input]),
+.password-input :where([data-password-input-input]),
+.pin-input :where([data-pin-input-input]) {
   display: flex;
   align-items: center;
   justify-content: start;
@@ -708,36 +701,36 @@ pre.code,
   }
 }
 
-.angle-slider :where([data-scope="angle-slider"][data-part="label"]),
-.checkbox :where([data-scope="checkbox"][data-part="label"]),
-.clipboard :where([data-scope="clipboard"][data-part="label"]),
-.color-picker :where([data-scope="color-picker"][data-part="label"]),
-.combobox :where([data-scope="combobox"][data-part="label"]),
-.data-list :where([data-scope="data-list"][data-part="item-label"]),
-.date-picker :where([data-scope="date-picker"][data-part="label"]),
-.date-picker :where([data-scope="date-picker"][data-part="control"]),
-.editable :where([data-scope="editable"][data-part="label"]),
-.file-upload :where([data-scope="file-upload"][data-part="label"]),
-.file-upload :where([data-scope="file-upload"][data-part="item-name"]),
-.file-upload :where([data-scope="file-upload"][data-part="item-size-text"]),
-.floating-panel :where([data-scope="floating-panel"][data-part="title"]),
-.layout-heading :where([data-scope="layout-heading"][data-part="title"]),
-.layout-heading :where([data-scope="layout-heading"][data-part="subtitle"]),
-.listbox :where([data-scope="listbox"][data-part="label"]),
-.native-input :where([data-scope="native-input"][data-part="label"]),
-.number-input :where([data-scope="number-input"][data-part="label"]),
-.password-input :where([data-scope="password-input"][data-part="label"]),
-.pin-input :where([data-scope="pin-input"][data-part="label"]),
-.radio-group :where([data-scope="radio-group"][data-part="label"]),
-.select :where([data-scope="select"][data-part="label"]),
-.select :where([data-scope="select"][data-part="item-group-label"]),
-.signature-pad :where([data-scope="signature-pad"][data-part="label"]),
-.slider :where([data-scope="slider"][data-part="label"]),
-.switch :where([data-scope="switch"][data-part="label"]),
-.tags-input :where([data-scope="tags-input"][data-part="label"]),
-.toast :where([data-scope="toast"][data-part="title"]),
-.tree-view :where([data-scope="tree-view"][data-part="label"]),
-.tree-view :where([data-scope="tree-view"][data-part="branch-text"]) {
+.angle-slider :where([data-angle-slider-label]),
+.checkbox :where([data-checkbox-label]),
+.clipboard :where([data-clipboard-label]),
+.color-picker :where([data-color-picker-label]),
+.combobox :where([data-combobox-label]),
+.data-list :where([data-data-list-item-label]),
+.date-picker :where([data-date-picker-label]),
+.date-picker :where([data-date-picker-control]),
+.editable :where([data-editable-label]),
+.file-upload :where([data-file-upload-label]),
+.file-upload :where([data-file-upload-item-name]),
+.file-upload :where([data-file-upload-item-size-text]),
+.floating-panel :where([data-floating-panel-title]),
+.layout-heading :where([data-layout-heading-title]),
+.layout-heading :where([data-layout-heading-subtitle]),
+.listbox :where([data-listbox-label]),
+.native-input :where([data-native-input-label]),
+.number-input :where([data-number-input-label]),
+.password-input :where([data-password-input-label]),
+.pin-input :where([data-pin-input-label]),
+.radio-group :where([data-radio-group-label]),
+.select :where([data-select-label]),
+.select :where([data-select-item-group-label]),
+.signature-pad :where([data-signature-pad-label]),
+.slider :where([data-slider-label]),
+.switch :where([data-switch-label]),
+.tags-input :where([data-tags-input-label]),
+.toast :where([data-toast-title]),
+.tree-view :where([data-tree-view-label]),
+.tree-view :where([data-tree-view-node-text]) {
   display: flex;
   align-items: center;
   justify-content: start;
@@ -749,14 +742,14 @@ pre.code,
   color: var(--color-ink);
 }
 
-.color-picker :where([data-scope="color-picker"][data-part="content"]),
-.combobox :where([data-scope="combobox"][data-part="content"]),
-.dialog :where([data-scope="dialog"][data-part="content"]),
-.menu :where([data-scope="menu"][data-part="content"]),
-.select :where([data-scope="select"][data-part="content"]),
-.tabs :where([data-scope="tabs"][data-part="content"]),
-.toast :where([data-scope="toast"][data-part="root"]),
-.tooltip :where([data-scope="tooltip"][data-part="content"]) {
+.color-picker :where([data-color-picker-content]),
+.combobox :where([data-combobox-content]),
+.dialog :where([data-dialog-content]),
+.menu :where([data-menu-content]),
+.select :where([data-select-content]),
+.tabs :where([data-tabs-content]),
+.toast :where([data-toast-root]),
+.tooltip :where([data-tooltip-content]) {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -870,23 +863,23 @@ pre.code,
   }
 }
 
-.angle-slider :where([data-scope="angle-slider"][data-part="error"]),
-.checkbox :where([data-scope="checkbox"][data-part="error"]),
-.color-picker :where([data-scope="color-picker"][data-part="error"]),
-.combobox :where([data-scope="combobox"][data-part="error"]),
-.date-picker :where([data-scope="date-picker"][data-part="error"]),
-.editable :where([data-scope="editable"][data-part="error"]),
-.file-upload :where([data-scope="file-upload"][data-part="error"]),
-.native-input :where([data-scope="native-input"][data-part="error"]),
-.number-input :where([data-scope="number-input"][data-part="error"]),
-.password-input :where([data-scope="password-input"][data-part="error"]),
-.pin-input :where([data-scope="pin-input"][data-part="error"]),
-.radio-group :where([data-scope="radio-group"][data-part="error"]),
-.select :where([data-scope="select"][data-part="error"]),
-.signature-pad :where([data-scope="signature-pad"][data-part="error"]),
-.slider :where([data-scope="slider"][data-part="error"]),
-.switch :where([data-scope="switch"][data-part="error"]),
-.tags-input :where([data-scope="tags-input"][data-part="error"]) {
+.angle-slider :where([data-angle-slider-error]),
+.checkbox :where([data-checkbox-error]),
+.color-picker :where([data-color-picker-error]),
+.combobox :where([data-combobox-error]),
+.date-picker :where([data-date-picker-error]),
+.editable :where([data-editable-error]),
+.file-upload :where([data-file-upload-error]),
+.native-input :where([data-native-input-error]),
+.number-input :where([data-number-input-error]),
+.password-input :where([data-password-input-error]),
+.pin-input :where([data-pin-input-error]),
+.radio-group :where([data-radio-group-error]),
+.select :where([data-select-error]),
+.signature-pad :where([data-signature-pad-error]),
+.slider :where([data-slider-error]),
+.switch :where([data-switch-error]),
+.tags-input :where([data-tags-input-error]) {
   display: inline-flex;
   align-items: center;
   justify-content: start;

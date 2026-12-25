@@ -10,8 +10,8 @@ defmodule Corex.DialogTest do
   describe "dialog/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_dialog/1, [])
-      assert html =~ ~r/data-scope="dialog"/
-      assert html =~ ~r/data-part="content"/
+      assert html =~ ~r/data-dialog-/
+      assert html =~ ~r/data-dialog-content/
       assert html =~ ~r/Open/
       assert html =~ ~r/Dialog content/
       assert html =~ ~r/data-animation="js"/
@@ -21,7 +21,7 @@ defmodule Corex.DialogTest do
     test "merges content slot class onto content part" do
       html = render_component(&CorexTest.ComponentHelpers.render_dialog_content_class/1, [])
 
-      assert html =~ ~r/data-part="content"[^>]*class="p-0!"|class="p-0!"[^>]*data-part="content"/
+      assert html =~ ~r/data-dialog-content[^>]*class="p-0!"|class="p-0!"[^>]*data-dialog-content/
     end
   end
 
@@ -50,8 +50,8 @@ defmodule Corex.DialogTest do
       assigns = %{id: "test-dialog", dir: "ltr", open: false}
       result = Connect.trigger(assigns)
       assert result["id"] == "dialog:test-dialog:trigger"
-      assert result["data-scope"] == "dialog"
-      assert result["data-part"] == "trigger"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-dialog-trigger"] != nil
       assert result["aria-expanded"] == "false"
       assert result["data-state"] == "closed"
       assert result["aria-controls"] == "dialog:test-dialog:content"
@@ -71,7 +71,7 @@ defmodule Corex.DialogTest do
       assigns = %{id: "test-dialog", dir: "ltr", open: true}
       result = Connect.backdrop(assigns, "instant")
       assert result["id"] == "dialog:test-dialog:backdrop"
-      assert result["data-part"] == "backdrop"
+      assert result["data-dialog-backdrop"] != nil
       refute Map.has_key?(result, "hidden")
     end
 
@@ -109,7 +109,7 @@ defmodule Corex.DialogTest do
       assigns = %{id: "test-dialog", dir: "ltr", open: false}
       result = Connect.positioner(assigns)
       assert result["id"] == "dialog:test-dialog:positioner"
-      assert result["data-part"] == "positioner"
+      assert result["data-dialog-positioner"] != nil
       assert result["data-state"] == "closed"
       refute Map.has_key?(result, "style")
       refute Map.has_key?(result, "hidden")
@@ -273,7 +273,7 @@ defmodule Corex.DialogTest do
       assigns = %{id: "test-dialog", dir: "ltr"}
       result = Connect.title(assigns)
       assert result["id"] == "dialog:test-dialog:title"
-      assert result["data-part"] == "title"
+      assert result["data-dialog-title"] != nil
     end
   end
 
@@ -282,7 +282,7 @@ defmodule Corex.DialogTest do
       assigns = %{id: "test-dialog", dir: "ltr"}
       result = Connect.description(assigns)
       assert result["id"] == "dialog:test-dialog:description"
-      assert result["data-part"] == "description"
+      assert result["data-dialog-description"] != nil
     end
   end
 
@@ -291,7 +291,7 @@ defmodule Corex.DialogTest do
       assigns = %CloseTrigger{id: "test-dialog", dir: "ltr", open: false, aria_label: "Close"}
       result = Connect.close_trigger(assigns)
       assert result["id"] == "dialog:test-dialog:close-trigger"
-      assert result["data-part"] == "close-trigger"
+      assert result["data-dialog-close-trigger"] != nil
       assert result["aria-label"] == "Close"
     end
   end
@@ -306,7 +306,7 @@ defmodule Corex.DialogTest do
 
     test "renders with controlled and title/description slots" do
       html = render_component(&CorexTest.ComponentHelpers.render_dialog_controlled/1, [])
-      assert html =~ ~r/data-scope="dialog"/
+      assert html =~ ~r/data-dialog-/
       assert html =~ ~r/Title/
       assert html =~ ~r/Description/
       assert html =~ ~r/Content/

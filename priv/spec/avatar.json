@@ -1,0 +1,31 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "avatar",
+  "package": "@zag-js/avatar",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-avatar-root": "props",
+        "data-status": "props",
+        "dir": "structure"
+      }
+    },
+    "image": {
+      "attrs": {
+        "data-avatar-image": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state"
+      }
+    },
+    "fallback": {
+      "attrs": {
+        "data-avatar-fallback": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state"
+      }
+    }
+  }
+}

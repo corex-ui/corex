@@ -111,7 +111,7 @@ describe("component render smoke", () => {
   });
 
   smoke("Carousel", () => {
-    const c = new Carousel(carouselTree(2), { id: smokeId, slideCount: 2, defaultPage: 0 });
+    const c = new Carousel(carouselTree(2), { id: smokeId, count: 2, defaultPage: 0 });
     return { render: () => c.render(), destroy: () => c.destroy() };
   });
 
@@ -314,7 +314,7 @@ describe("component init smoke", () => {
   });
 
   smokeInit("Carousel", () => {
-    const c = new Carousel(carouselTree(2), { id: smokeId, slideCount: 2, defaultPage: 0 });
+    const c = new Carousel(carouselTree(2), { id: smokeId, count: 2, defaultPage: 0 });
     return { init: () => c.init(), destroy: () => c.destroy() };
   });
 });

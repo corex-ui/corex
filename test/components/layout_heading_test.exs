@@ -20,7 +20,7 @@ defmodule Corex.Layout.HeadingTest do
           %{}
         )
 
-      assert html =~ ~S(data-scope="layout-heading")
+      assert html =~ ~S(data-layout-heading-)
       assert html =~ "Settings"
       assert html =~ "Manage"
       assert html =~ ~S(data-test="act")

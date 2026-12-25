@@ -1,5 +1,15 @@
 import { Avatar } from "../components/avatar";
-import type { Props, StatusChangeDetails } from "@zag-js/avatar";
+import { anatomy, type Props, type StatusChangeDetails } from "@zag-js/avatar";
+import { partSelector } from "../lib/core";
+
+const avatarParts = anatomy.build();
+
+function setAvatarSrc(root: HTMLElement, src: string): void {
+  const image = root.querySelector<HTMLImageElement>(partSelector(avatarParts.image));
+  if (!image) return;
+  if (src === "") image.removeAttribute("src");
+  else image.src = src;
+}
 import { getString, canPushEvent } from "../lib/util";
 import type { Direction } from "@zag-js/types";
 import { createZagLiveHook } from "../lib/zag-live-hook";
@@ -60,7 +70,7 @@ const AvatarHook = createZagLiveHook<AvatarHookState, Avatar>({
     dom.add<CustomEvent<{ src: string }>>("corex:avatar:set-src", (event) => {
       const next = event.detail?.src;
       if (typeof next !== "string") return;
-      zag.api.setSrc(next);
+      setAvatarSrc(el, next);
       hook.lastSrc = next;
       el.dataset.src = next;
     });
@@ -71,7 +81,7 @@ const AvatarHook = createZagLiveHook<AvatarHookState, Avatar>({
 
     server.add("avatar_set_src", (payload: { id?: string; src: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
-      zag.api.setSrc(payload.src);
+      setAvatarSrc(el, payload.src);
       hook.lastSrc = payload.src;
       el.dataset.src = payload.src;
     });
@@ -92,11 +102,11 @@ const AvatarHook = createZagLiveHook<AvatarHookState, Avatar>({
     } as Partial<Props>);
 
     if (src !== undefined && src !== hook.lastSrc) {
-      zag.api.setSrc(src);
+      setAvatarSrc(hook.el, src);
       hook.lastSrc = src;
     }
     if (src === undefined && hook.lastSrc !== undefined) {
-      zag.api.setSrc("");
+      setAvatarSrc(hook.el, "");
       hook.lastSrc = undefined;
     }
   },

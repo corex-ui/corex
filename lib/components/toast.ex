@@ -85,15 +85,15 @@ defmodule Corex.Toast do
 
   ## Style
 
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `toast.css`, then set `class="toast"` on `<.toast_group>`.
+  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `toast.css`, then set `class="toast"` on `<.toast_group>`.
 
   ```css
-  [data-scope="toast"][data-part="group"] {}
-  [data-scope="toast"][data-part="root"] {}
-  [data-scope="toast"][data-part="title"] {}
-  [data-scope="toast"][data-part="description"] {}
-  [data-scope="toast"][data-part="close-trigger"] {}
-  [data-scope="toast"][data-part="action-trigger"] {}
+  [data-toast-group] {}
+  [data-toast-root] {}
+  [data-toast-title] {}
+  [data-toast-description] {}
+  [data-toast-close-trigger] {}
+  [data-toast-action-trigger] {}
   ```
 
   ```css

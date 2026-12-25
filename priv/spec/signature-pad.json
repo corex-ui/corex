@@ -1,0 +1,84 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "signature-pad",
+  "package": "@zag-js/signature-pad",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-signature-pad-root": "props",
+        "dir": "structure"
+      }
+    },
+    "control": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-invalid": "state",
+        "aria-label": "structure",
+        "aria-roledescription": "state",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-signature-pad-control": "props",
+        "dir": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      }
+    },
+    "segment": {
+      "attrs": {
+        "data-signature-pad-segment": "props",
+        "style": "state"
+      }
+    },
+    "segmentPath": {
+      "attrs": {
+        "data-signature-pad-segment-path": "props"
+      }
+    },
+    "guide": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-signature-pad-guide": "props",
+        "dir": "structure"
+      }
+    },
+    "clearTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-readonly": "state",
+        "data-signature-pad-clear-trigger": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "hidden": "state",
+        "type": "structure"
+      }
+    },
+    "label": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-required": "state",
+        "data-signature-pad-label": "props",
+        "dir": "structure",
+        "for": "structure"
+      }
+    },
+    "hiddenInput": {
+      "attrs": {
+        "data-signature-pad-hidden-input": "props",
+        "disabled": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "name": "structure",
+        "readonly": "structure",
+        "required": "structure",
+        "type": "structure"
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { corexPart, partSelector } from "../lib/core";
 import type { HookInterface } from "phoenix_live_view/assets/js/types/view_hook";
 import {
   Combobox,
@@ -12,6 +13,7 @@ import type {
   HighlightChangeDetails,
   SelectionDetails,
 } from "@zag-js/combobox";
+import { anatomy } from "@zag-js/combobox";
 import {
   getString,
   getBoolean,
@@ -33,6 +35,8 @@ import {
   refreshItemsIfChanged,
 } from "../lib/collection-hook";
 import { createZagLiveHook } from "../lib/zag-live-hook";
+
+const parts = anatomy.build();
 
 type ComboboxHookState = {
   combobox?: Combobox;
@@ -62,7 +66,7 @@ export function syncComboboxHiddenInputForPhoenix(
   }
 
   const hidden = el.querySelector<HTMLInputElement>(
-    '[data-scope="combobox"][data-part="hidden-input"]'
+    partSelector(corexPart("combobox", "hidden-input"))
   );
   if (!hidden) return;
   syncFormInput(hidden, () => formatComboboxHiddenValue(el, values), onTouched);
@@ -70,7 +74,7 @@ export function syncComboboxHiddenInputForPhoenix(
 
 function reapplyComboboxHiddenInputUsage(el: HTMLElement): void {
   const hidden = el.querySelector<HTMLInputElement>(
-    '[data-scope="combobox"][data-part="hidden-input"]'
+    partSelector(corexPart("combobox", "hidden-input"))
   );
   if (hidden) markUsed(hidden);
 }
@@ -84,14 +88,14 @@ export function selectedItemLabel(items: ReadonlyArray<unknown>): string {
 }
 
 export function syncVisibleInputAttribute(el: HTMLElement, value: string): void {
-  const visible = el.querySelector<HTMLInputElement>('[data-scope="combobox"][data-part="input"]');
+  const visible = el.querySelector<HTMLElement>(partSelector(parts.input));
   if (visible) visible.setAttribute("value", value);
 }
 
 function zagName(el: HTMLElement): string | undefined {
   if (getString(el, "submitName")) return undefined;
   const hidden = el.querySelector<HTMLInputElement>(
-    '[data-scope="combobox"][data-part="hidden-input"]'
+    partSelector(corexPart("combobox", "hidden-input"))
   );
   if (hidden?.name) return undefined;
   return getString(el, "name");

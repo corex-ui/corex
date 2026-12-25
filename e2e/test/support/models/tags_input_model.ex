@@ -121,7 +121,7 @@ defmodule E2eWeb.TagsInputModel do
         """
         const s = document.querySelector(arguments[0]);
         if (!s) return;
-        const inp = s.querySelector('[data-scope="tags-input"][data-part="input"]');
+        const inp = s.querySelector('[data-tags-input-input]');
         if (inp) inp.focus();
         """,
         [sel]
@@ -148,7 +148,7 @@ defmodule E2eWeb.TagsInputModel do
     click(
       session,
       css(
-        ~s|##{section_dom_id} [data-scope="tags-input"][data-part="item"]:not([data-template]) [data-part="item-delete-trigger"]|,
+        ~s|##{section_dom_id} [data-tags-input-item]:not([data-template]) [data-part="item-delete-trigger"]|,
         at: 0,
         visible: :any
       )
@@ -172,7 +172,7 @@ defmodule E2eWeb.TagsInputModel do
     click(
       session,
       xpath(
-        "//section[@id='#{section_dom_id}']//*[@data-scope='tags-input' and @data-part='item' and not(@data-template)]//*[@data-part='item-text' and normalize-space(.)='#{item_text}']/ancestor::*[@data-part='item'][1]//*[@data-part='item-delete-trigger']"
+        "//section[@id='#{section_dom_id}']//*[@data-tags-input-item and not(@data-template)]//*[@data-part='item-text' and normalize-space(.)='#{item_text}']/ancestor::*[@data-part='item'][1]//*[@data-part='item-delete-trigger']"
       )
     )
 
@@ -221,11 +221,11 @@ defmodule E2eWeb.TagsInputModel do
   end
 
   def tags_input_events_server_log_has_row?(session) do
-    has?(session, css("#tags-input-events-log-server tr[data-part='row']"))
+    has?(session, css("#tags-input-events-log-server tr[data-data-table-row]"))
   end
 
   def tags_input_events_client_log_has_row?(session) do
-    has?(session, css("#tags-input-events-log-client tr[data-part='row']"))
+    has?(session, css("#tags-input-events-log-client tr[data-data-table-row]"))
   end
 
   def goto_form(session, mode) do
@@ -271,7 +271,7 @@ defmodule E2eWeb.TagsInputModel do
         """
         const f = document.getElementById(arguments[0]);
         if (!f) return;
-        const inp = f.querySelector('[data-scope="tags-input"][data-part="input"]');
+        const inp = f.querySelector('[data-tags-input-input]');
         if (inp) inp.focus();
         """,
         [form_id]

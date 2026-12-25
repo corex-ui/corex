@@ -1,0 +1,75 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "pagination",
+  "package": "@zag-js/pagination",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-pagination-root": "props",
+        "dir": "structure"
+      }
+    },
+    "item": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-pagination-item": "props",
+        "dir": "structure",
+        "id": "structure",
+        "type": "structure"
+      }
+    },
+    "ellipsis": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-index": "props",
+        "data-pagination-ellipsis": "props",
+        "dir": "structure"
+      }
+    },
+    "firstTrigger": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-pagination-first-trigger": "props",
+        "dir": "structure",
+        "type": "structure"
+      }
+    },
+    "previousTrigger": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-pagination-previous-trigger": "props",
+        "dir": "structure",
+        "type": "structure"
+      }
+    },
+    "nextTrigger": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-pagination-next-trigger": "props",
+        "dir": "structure",
+        "type": "structure"
+      }
+    },
+    "lastTrigger": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-pagination-last-trigger": "props",
+        "dir": "structure",
+        "type": "structure"
+      }
+    }
+  }
+}

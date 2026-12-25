@@ -1,0 +1,103 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "carousel",
+  "package": "@zag-js/carousel",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "aria-roledescription": "state",
+        "data-carousel-root": "props",
+        "data-orientation": "props",
+        "dir": "structure",
+        "role": "structure",
+        "style": "state"
+      }
+    },
+    "viewport": {
+      "attrs": {
+        "aria-live": "state",
+        "data-carousel-viewport": "props",
+        "data-orientation": "props",
+        "dir": "structure",
+        "id": "structure",
+        "style": "state"
+      }
+    },
+    "item": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "aria-label": "structure",
+        "aria-roledescription": "state",
+        "data-carousel-item": "props",
+        "data-index": "props",
+        "data-orientation": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "style": "state"
+      }
+    },
+    "control": {
+      "attrs": {
+        "data-carousel-control": "props",
+        "data-orientation": "props"
+      }
+    },
+    "nextTrigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-label": "structure",
+        "data-carousel-next-trigger": "props",
+        "data-orientation": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "type": "structure"
+      }
+    },
+    "previousTrigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-label": "structure",
+        "data-carousel-previous-trigger": "props",
+        "data-orientation": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "type": "structure"
+      }
+    },
+    "indicatorGroup": {
+      "attrs": {
+        "data-carousel-indicator-group": "props",
+        "data-orientation": "props",
+        "dir": "structure"
+      }
+    },
+    "indicator": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-carousel-indicator": "props",
+        "data-current": "state",
+        "data-index": "props",
+        "data-orientation": "props",
+        "dir": "structure",
+        "type": "structure"
+      }
+    },
+    "autoplayTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-carousel-autoplay-trigger": "props",
+        "data-orientation": "props",
+        "type": "structure"
+      }
+    },
+    "progressText": {
+      "attrs": {
+        "data-carousel-progress-text": "props"
+      }
+    }
+  }
+}

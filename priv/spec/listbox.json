@@ -1,0 +1,44 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "listbox",
+  "package": "@zag-js/listbox",
+  "generated": true,
+  "parts": {
+    "empty": {
+      "attrs": {}
+    },
+    "label": {
+      "attrs": {}
+    },
+    "input": {
+      "attrs": {}
+    },
+    "item": {
+      "attrs": {}
+    },
+    "itemText": {
+      "attrs": {}
+    },
+    "itemIndicator": {
+      "attrs": {}
+    },
+    "itemGroup": {
+      "attrs": {}
+    },
+    "itemGroupLabel": {
+      "attrs": {}
+    },
+    "content": {
+      "attrs": {}
+    },
+    "list": {
+      "attrs": {}
+    },
+    "root": {
+      "attrs": {}
+    },
+    "valueText": {
+      "attrs": {}
+    }
+  }
+}

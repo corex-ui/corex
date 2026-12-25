@@ -78,7 +78,7 @@ defmodule E2eWeb.TimerModel do
 
   def action_trigger_query(host_dom_id, action) do
     css(
-      ~s|##{host_dom_id} [data-scope="timer"][data-part="action-trigger"][data-action="#{action}"]|,
+      ~s|##{host_dom_id} [data-timer-action-trigger][data-action="#{action}"]|,
       visible: :any
     )
   end
@@ -86,7 +86,7 @@ defmodule E2eWeb.TimerModel do
   def timer_area_visible_in_host?(session, host_dom_id) do
     has?(
       session,
-      css(~s|##{host_dom_id} [data-scope="timer"][data-part="area"]|, visible: :any)
+      css(~s|##{host_dom_id} [data-timer-area]|, visible: :any)
     )
   end
 
@@ -105,11 +105,11 @@ defmodule E2eWeb.TimerModel do
   end
 
   def timer_events_server_log_has_row?(session) do
-    has?(session, css("#timer-events-log-server tr[data-part='row']", visible: :any))
+    has?(session, css("#timer-events-log-server tr[data-data-table-row]", visible: :any))
   end
 
   def timer_events_client_log_has_row?(session) do
-    has?(session, css("#timer-events-log-client tr[data-part='row']", visible: :any))
+    has?(session, css("#timer-events-log-client tr[data-data-table-row]", visible: :any))
   end
 
   def wait_remounted_api_timer_ready(session, opts \\ []) do

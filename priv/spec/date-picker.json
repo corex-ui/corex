@@ -1,0 +1,243 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "date-picker",
+  "package": "@zag-js/date-picker",
+  "generated": true,
+  "parts": {
+    "clearTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-date-picker-clear-trigger": "props",
+        "dir": "structure",
+        "hidden": "state",
+        "type": "structure"
+      }
+    },
+    "content": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-align": "props",
+        "data-date-picker-content": "props",
+        "data-placement": "state",
+        "data-side": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      }
+    },
+    "control": {
+      "attrs": {
+        "data-date-picker-control": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-placeholder-shown": "props",
+        "dir": "structure"
+      }
+    },
+    "input": {
+      "attrs": {
+        "aria-invalid": "state",
+        "autocomplete": "structure",
+        "autocorrect": "structure",
+        "data-date-picker-input": "props",
+        "data-index": "props",
+        "data-invalid": "state",
+        "data-placeholder-shown": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "name": "structure",
+        "placeholder": "structure",
+        "readonly": "structure",
+        "required": "structure",
+        "spellcheck": "structure",
+        "value": "structure"
+      }
+    },
+    "label": {
+      "attrs": {
+        "data-date-picker-label": "props",
+        "data-disabled": "state",
+        "data-index": "props",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "for": "structure",
+        "id": "structure"
+      }
+    },
+    "monthSelect": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-date-picker-month-select": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "value": "structure"
+      }
+    },
+    "nextTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-date-picker-next-trigger": "props",
+        "data-disabled": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "type": "structure"
+      }
+    },
+    "positioner": {
+      "attrs": {
+        "data-date-picker-positioner": "props",
+        "dir": "structure",
+        "style": "state"
+      }
+    },
+    "presetTrigger": {
+      "attrs": {}
+    },
+    "previousTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-date-picker-previous-trigger": "props",
+        "data-disabled": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "type": "structure"
+      }
+    },
+    "rangeText": {
+      "attrs": {
+        "data-date-picker-range-text": "props",
+        "dir": "structure"
+      }
+    },
+    "root": {
+      "attrs": {
+        "data-date-picker-root": "props",
+        "data-disabled": "state",
+        "data-empty": "props",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-state": "state",
+        "dir": "structure"
+      }
+    },
+    "table": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-label": "structure",
+        "aria-readonly": "state",
+        "data-columns": "props",
+        "data-date-picker-table": "props",
+        "data-view": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "tabindex": "state"
+      }
+    },
+    "tableBody": {
+      "attrs": {
+        "data-date-picker-table-body": "props",
+        "data-disabled": "state",
+        "data-view": "props"
+      }
+    },
+    "tableCell": {
+      "attrs": {},
+      "note": "no getTableCellProps"
+    },
+    "tableCellTrigger": {
+      "attrs": {},
+      "note": "no getTableCellTriggerProps"
+    },
+    "tableHead": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-date-picker-table-head": "props",
+        "data-disabled": "state",
+        "data-view": "props",
+        "dir": "structure"
+      }
+    },
+    "tableHeader": {
+      "attrs": {
+        "data-date-picker-table-header": "props",
+        "data-disabled": "state",
+        "data-view": "props",
+        "dir": "structure"
+      }
+    },
+    "tableRow": {
+      "attrs": {
+        "aria-disabled": "state",
+        "data-date-picker-table-row": "props",
+        "data-disabled": "state",
+        "data-view": "props"
+      }
+    },
+    "trigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-expanded": "state",
+        "aria-haspopup": "structure",
+        "aria-label": "structure",
+        "data-align": "props",
+        "data-date-picker-trigger": "props",
+        "data-placeholder-shown": "props",
+        "data-placement": "state",
+        "data-side": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "type": "structure"
+      }
+    },
+    "view": {
+      "attrs": {
+        "data-date-picker-view": "props",
+        "data-view": "props",
+        "hidden": "state"
+      }
+    },
+    "viewControl": {
+      "attrs": {
+        "data-date-picker-view-control": "props",
+        "data-view": "props",
+        "dir": "structure"
+      }
+    },
+    "viewTrigger": {
+      "attrs": {
+        "aria-description": "state",
+        "data-date-picker-view-trigger": "props",
+        "data-disabled": "state",
+        "data-view": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "type": "structure"
+      }
+    },
+    "yearSelect": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-date-picker-year-select": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "value": "structure"
+      }
+    }
+  }
+}

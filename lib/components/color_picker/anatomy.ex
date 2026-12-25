@@ -34,7 +34,7 @@ defmodule Corex.ColorPicker.Anatomy.TransparencyGrid do
 
   @type t :: %__MODULE__{id: String.t(), size: String.t(), variant: String.t()}
 
-  @ignored_attrs ["id", "data-size", "style", "data-scope", "data-part"]
+  @ignored_attrs ["id", "data-size", "style"]
   def ignored_attrs, do: @ignored_attrs
 end
 
@@ -51,12 +51,11 @@ defmodule Corex.ColorPicker.Anatomy.Swatch do
         }
 
   @ignored_attrs [
+    "data-color-picker-swatch",
     "id",
     "style",
     "data-value",
     "data-state",
-    "data-scope",
-    "data-part",
     "data-checked"
   ]
   def ignored_attrs, do: @ignored_attrs
@@ -74,14 +73,13 @@ defmodule Corex.ColorPicker.Anatomy.SwatchTrigger do
         }
 
   @ignored_attrs [
+    "data-color-picker-swatch-trigger",
     "id",
     "type",
     "style",
     "data-value",
     "data-state",
-    "aria-label",
-    "data-scope",
-    "data-part"
+    "aria-label"
   ]
   def ignored_attrs, do: @ignored_attrs
 end
@@ -99,12 +97,11 @@ defmodule Corex.ColorPicker.Anatomy.PresetSwatch do
         }
 
   @ignored_attrs [
+    "data-color-picker-preset-swatch",
     "id",
     "style",
     "data-value",
-    "data-state",
-    "data-scope",
-    "data-part"
+    "data-state"
   ]
   def ignored_attrs, do: @ignored_attrs
 end
@@ -122,15 +119,14 @@ defmodule Corex.ColorPicker.Anatomy.Label do
         }
 
   @ignored_attrs [
+    "data-color-picker-label",
     "id",
     "dir",
     "for",
     "data-disabled",
     "data-readonly",
     "data-invalid",
-    "data-required",
-    "data-scope",
-    "data-part"
+    "data-required"
   ]
   def ignored_attrs, do: @ignored_attrs
 end
@@ -141,7 +137,7 @@ defmodule Corex.ColorPicker.Anatomy.HiddenInput do
 
   @type t :: %__MODULE__{id: String.t(), name: String.t() | nil}
 
-  @ignored_attrs ["id", "name", "value", "type", "style", "data-scope", "data-part"]
+  @ignored_attrs ["id", "name", "value", "type", "style"]
   def ignored_attrs, do: @ignored_attrs
 end
 
@@ -158,13 +154,12 @@ defmodule Corex.ColorPicker.Anatomy.Control do
         }
 
   @ignored_attrs [
+    "data-color-picker-control",
     "id",
     "data-disabled",
     "data-readonly",
     "data-invalid",
-    "data-state",
-    "data-scope",
-    "data-part"
+    "data-state"
   ]
   def ignored_attrs, do: @ignored_attrs
 end
@@ -196,6 +191,7 @@ defmodule Corex.ColorPicker.Anatomy.Trigger do
         }
 
   @ignored_attrs [
+    "data-color-picker-trigger",
     "id",
     "dir",
     "type",
@@ -208,9 +204,7 @@ defmodule Corex.ColorPicker.Anatomy.Trigger do
     "data-disabled",
     "data-readonly",
     "data-invalid",
-    "data-state",
-    "data-scope",
-    "data-part"
+    "data-state"
   ]
   def ignored_attrs, do: @ignored_attrs
 end
@@ -221,7 +215,7 @@ defmodule Corex.ColorPicker.Anatomy.Positioner do
 
   @type t :: %__MODULE__{id: String.t(), dir: String.t()}
 
-  @ignored_attrs ["id", "dir", "style", "data-state", "hidden", "data-scope", "data-part"]
+  @ignored_attrs ["id", "dir", "style", "data-state", "hidden"]
   def ignored_attrs, do: @ignored_attrs
 end
 
@@ -232,15 +226,14 @@ defmodule Corex.ColorPicker.Anatomy.Content do
   @type t :: %__MODULE__{id: String.t(), open: boolean(), dir: String.t()}
 
   @ignored_attrs [
+    "data-color-picker-content",
     "id",
     "dir",
     "hidden",
     "role",
     "tabindex",
     "data-state",
-    "style",
-    "data-scope",
-    "data-part"
+    "style"
   ]
   def ignored_attrs, do: @ignored_attrs
 end
@@ -252,10 +245,9 @@ defmodule Corex.ColorPicker.Anatomy.Area do
   @type t :: %__MODULE__{picker_id: String.t(), dir: String.t()}
 
   @ignored_attrs [
+    "data-color-picker-area",
     "id",
     "dir",
-    "data-scope",
-    "data-part",
     "style",
     "data-state",
     "data-focus",
@@ -270,7 +262,7 @@ defmodule Corex.ColorPicker.Anatomy.AreaBackground do
 
   @type t :: %__MODULE__{picker_id: String.t()}
 
-  @ignored_attrs ["id", "data-scope", "data-part", "style", "data-state"]
+  @ignored_attrs ["id", "style", "data-state"]
   def ignored_attrs, do: @ignored_attrs
 end
 
@@ -280,7 +272,7 @@ defmodule Corex.ColorPicker.Anatomy.AreaThumb do
 
   @type t :: %__MODULE__{picker_id: String.t()}
 
-  @ignored_attrs ["id", "data-scope", "data-part", "style", "data-state", "data-focus", "role"]
+  @ignored_attrs ["id", "style", "data-state", "data-focus", "role"]
   def ignored_attrs, do: @ignored_attrs
 end
 
@@ -290,7 +282,7 @@ defmodule Corex.ColorPicker.Anatomy.SwatchGroup do
 
   @type t :: %__MODULE__{picker_id: String.t()}
 
-  @ignored_attrs ["id", "data-scope", "data-part", "dir", "style", "data-state", "role"]
+  @ignored_attrs ["id", "dir", "style", "data-state", "role"]
   def ignored_attrs, do: @ignored_attrs
 end
 
@@ -301,6 +293,7 @@ defmodule Corex.ColorPicker.Anatomy.ChannelInput do
   @type t :: %__MODULE__{picker_id: String.t(), qualifier: String.t(), channel: String.t()}
 
   @ignored_attrs [
+    "data-color-picker-channel-input",
     "id",
     "value",
     "name",
@@ -313,8 +306,6 @@ defmodule Corex.ColorPicker.Anatomy.ChannelInput do
     "readonly",
     "disabled",
     "placeholder",
-    "data-scope",
-    "data-part",
     "data-state",
     "data-invalid",
     "data-readonly",
@@ -330,10 +321,9 @@ defmodule Corex.ColorPicker.Anatomy.ChannelSlider do
   @type t :: %__MODULE__{picker_id: String.t(), channel: String.t()}
 
   @ignored_attrs [
+    "data-color-picker-channel-slider",
     "id",
     "data-channel",
-    "data-scope",
-    "data-part",
     "style",
     "data-state",
     "data-focus",
@@ -350,7 +340,7 @@ defmodule Corex.ColorPicker.Anatomy.ChannelSliderTrack do
 
   @type t :: %__MODULE__{picker_id: String.t(), channel: String.t()}
 
-  @ignored_attrs ["id", "data-channel", "data-scope", "data-part", "style", "data-state"]
+  @ignored_attrs ["id", "data-channel", "style", "data-state"]
   def ignored_attrs, do: @ignored_attrs
 end
 
@@ -361,10 +351,9 @@ defmodule Corex.ColorPicker.Anatomy.ChannelSliderThumb do
   @type t :: %__MODULE__{picker_id: String.t(), channel: String.t()}
 
   @ignored_attrs [
+    "data-color-picker-channel-slider-thumb",
     "id",
     "data-channel",
-    "data-scope",
-    "data-part",
     "style",
     "data-state",
     "data-focus",

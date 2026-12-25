@@ -115,7 +115,7 @@ defmodule Corex.SignaturePad.Anatomy do
 
     @type t :: %__MODULE__{id: String.t(), index: non_neg_integer()}
 
-    @ignored_attrs ["id", "d", "data-scope", "data-part", "style", "stroke", "fill", "opacity"]
+    @ignored_attrs ["id", "d", "style", "stroke", "fill", "opacity"]
     def ignored_attrs, do: @ignored_attrs
   end
 
@@ -181,7 +181,7 @@ defmodule Corex.SignaturePad.Anatomy do
 
     @type t :: %__MODULE__{id: String.t(), index: non_neg_integer()}
 
-    @ignored_attrs ["id", "data-scope", "data-part", "role", "aria-live"]
+    @ignored_attrs ["id", "role", "aria-live"]
     def ignored_attrs, do: @ignored_attrs
   end
 end

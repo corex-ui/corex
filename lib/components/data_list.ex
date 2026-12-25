@@ -115,11 +115,11 @@ defmodule Corex.DataList do
   ## Style
 
   ```css
-  [data-scope="data-list"][data-part="root"] {}
-  [data-scope="data-list"][data-part="item"] {}
-  [data-scope="data-list"][data-part="label"] {}
-  [data-scope="data-list"][data-part="content"] {}
-  [data-scope="data-list"][data-part="empty"] {}
+  [data-data-list-root] {}
+  [data-data-list-item] {}
+  [data-data-list-label] {}
+  [data-data-list-content] {}
+  [data-data-list-empty] {}
   ```
 
   Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Size** (`ui-size-sm` … `ui-size-xl`), **Radius** (`ui-rounded-*`). No variant axis. See the [modifier guide](modifiers.html).
@@ -225,15 +225,13 @@ defmodule Corex.DataList do
     <div {@rest}>
       <div
         :if={@empty != []}
-        data-scope="data-list"
-        data-part="empty"
+        data-data-list-empty
       >
         {render_slot(@empty)}
       </div>
       <dl
         :if={@data_list_has_items}
-        data-scope="data-list"
-        data-part="root"
+        data-data-list-root
         data-orientation={@orientation}
         dir={@dir}
         tabindex="0"
@@ -242,13 +240,12 @@ defmodule Corex.DataList do
           :if={@data_list_manual_mode}
           :for={panel <- @data_list_manual_panels}
           class={panel_label_class(panel)}
-          data-scope="data-list"
-          data-part="item"
+          data-data-list-item
         >
-          <dt data-scope="data-list" data-part="label">
+          <dt data-data-list-label>
             {render_slot(panel.label)}
           </dt>
-          <dd data-scope="data-list" data-part="content">
+          <dd data-data-list-content>
             {render_slot(panel.content)}
           </dd>
         </div>
@@ -256,13 +253,12 @@ defmodule Corex.DataList do
         <div
           :if={!@data_list_manual_mode}
           :for={entry <- @items}
-          data-scope="data-list"
-          data-part="item"
+          data-data-list-item
         >
-          <dt data-scope="data-list" data-part="label">
+          <dt data-data-list-label>
             {if @label != [], do: render_slot(@label, entry), else: entry.label}
           </dt>
-          <dd data-scope="data-list" data-part="content">
+          <dd data-data-list-content>
             {if @content != [], do: render_slot(@content, entry), else: entry.content}
           </dd>
         </div>

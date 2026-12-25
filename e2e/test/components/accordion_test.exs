@@ -94,7 +94,7 @@ defmodule E2eWeb.AccordionTest do
       assert has?(
                session,
                css(
-                 ~s|##{section} [data-scope="accordion"][data-part="item-content"]|,
+                 ~s|##{section} [data-accordion-item-content]|,
                  text: "Consectetur adipiscing elit. Sed sodales ullamcorper tristique."
                )
              )
@@ -112,7 +112,7 @@ defmodule E2eWeb.AccordionTest do
       assert has?(
                session,
                css(
-                 ~s|##{section} [data-scope="accordion"][data-part="item-content"]|,
+                 ~s|##{section} [data-accordion-item-content]|,
                  text: "Nullam eget vestibulum ligula, at interdum tellus."
                )
              )
@@ -349,7 +349,7 @@ defmodule E2eWeb.AccordionTest do
 
       session =
         session
-        |> click(css(~S|#dir [data-scope="toggle-group"][data-part="item"][data-value="rtl"]|))
+        |> click(css(~S|#dir [data-toggle-group-item][data-value="rtl"]|))
         |> Accordion.wait_root_no_loading("#my-accordion")
 
       assert Accordion.my_accordion_attribute(session, "data-dir") == "rtl"

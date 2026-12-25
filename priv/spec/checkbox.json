@@ -1,0 +1,72 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "checkbox",
+  "package": "@zag-js/checkbox",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-checkbox-root": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "for": "structure"
+      }
+    },
+    "label": {
+      "attrs": {
+        "data-checkbox-label": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "id": "structure"
+      }
+    },
+    "control": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-checkbox-control": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "data-state": "state",
+        "dir": "structure"
+      }
+    },
+    "indicator": {
+      "attrs": {
+        "data-checkbox-indicator": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state"
+      }
+    },
+    "hiddenInput": {
+      "attrs": {
+        "aria-invalid": "state",
+        "aria-labelledby": "structure",
+        "checked": "structure",
+        "data-checkbox-hidden-input": "props",
+        "disabled": "structure",
+        "form": "structure",
+        "id": "structure",
+        "name": "structure",
+        "required": "structure",
+        "style": "state",
+        "type": "structure",
+        "value": "structure"
+      }
+    }
+  }
+}

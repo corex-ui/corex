@@ -33,7 +33,7 @@ defmodule E2eWeb.PaginationWallabyTest do
       Enum.each(Pagination.style_section_ids(), fn section_id ->
         assert_has(
           session,
-          css("##{section_id} [data-scope='pagination'][data-part='item']", minimum: 1)
+          css("##{section_id} [data-pagination-item]", minimum: 1)
         )
       end)
     end
@@ -78,7 +78,7 @@ defmodule E2eWeb.PaginationWallabyTest do
       session
       |> Pagination.click_page_in_section(section, 2)
       |> Pagination.wait_for_has(
-        css("#pagination-events-log-server tr[data-part='row']"),
+        css("#pagination-events-log-server tr[data-data-table-row]"),
         timeout: 10_000
       )
     end

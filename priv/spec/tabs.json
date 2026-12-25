@@ -1,0 +1,62 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "tabs",
+  "package": "@zag-js/tabs",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-activation-direction": "props",
+        "data-orientation": "props",
+        "data-tabs-root": "props",
+        "dir": "structure"
+      }
+    },
+    "list": {
+      "attrs": {
+        "aria-orientation": "structure",
+        "data-activation-direction": "props",
+        "data-orientation": "props",
+        "data-tabs-list": "props",
+        "dir": "structure",
+        "role": "structure"
+      }
+    },
+    "trigger": {
+      "attrs": {
+        "aria-selected": "state",
+        "data-activation-direction": "props",
+        "data-orientation": "props",
+        "data-tabs-trigger": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "tabindex": "state",
+        "type": "structure"
+      }
+    },
+    "content": {
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-activation-direction": "props",
+        "data-orientation": "props",
+        "data-tabs-content": "props",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure",
+        "tabindex": "state"
+      }
+    },
+    "indicator": {
+      "attrs": {
+        "data-activation-direction": "props",
+        "data-orientation": "props",
+        "data-tabs-indicator": "props",
+        "dir": "structure",
+        "hidden": "state",
+        "style": "state"
+      }
+    }
+  }
+}

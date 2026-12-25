@@ -37,7 +37,7 @@ defmodule Corex.FloatingPanel do
 
   Set **`class`** on **`:trigger`** to style the outer trigger button (e.g. `button ui-size-sm`).
 
-  Use **`data-open`** and **`data-closed`** on elements inside `:trigger` to swap label when the panel is open vs closed (see default rules in `floating-panel.css`). You can also target **`[data-part="trigger"][data-state="open"]`** / **`closed`** with your own selectors.
+  Use **`data-open`** and **`data-closed`** on elements inside `:trigger` to swap label when the panel is open vs closed (see default rules in `floating-panel.css`). You can also target **`[data-floating-panel-trigger][data-state="open"]`** / **`closed`** with your own selectors.
 
   Optional slots: `:minimize_trigger`, `:maximize_trigger`, `:default_trigger`. Omit them to hide the minimize, maximize, and restore controls.
 
@@ -83,18 +83,18 @@ defmodule Corex.FloatingPanel do
   Use data attributes to target elements:
 
   ```css
-  [data-scope="floating-panel"][data-part="root"] {}
-  [data-scope="floating-panel"][data-part="trigger"] {}
-  [data-scope="floating-panel"][data-part="positioner"] {}
-  [data-scope="floating-panel"][data-part="content"] {}
-  [data-scope="floating-panel"][data-part="title"] {}
-  [data-scope="floating-panel"][data-part="header"] {}
-  [data-scope="floating-panel"][data-part="body"] {}
-  [data-scope="floating-panel"][data-part="drag-trigger"] {}
-  [data-scope="floating-panel"][data-part="resize-trigger"] {}
-  [data-scope="floating-panel"][data-part="close-trigger"] {}
-  [data-scope="floating-panel"][data-part="control"] {}
-  [data-scope="floating-panel"][data-part="stage-trigger"] {}
+  [data-floating-panel-root] {}
+  [data-floating-panel-trigger] {}
+  [data-floating-panel-positioner] {}
+  [data-floating-panel-content] {}
+  [data-floating-panel-title] {}
+  [data-floating-panel-header] {}
+  [data-floating-panel-body] {}
+  [data-floating-panel-drag-trigger] {}
+  [data-floating-panel-resize-trigger] {}
+  [data-floating-panel-close-trigger] {}
+  [data-floating-panel-control] {}
+  [data-floating-panel-stage-trigger] {}
   ```
 
   If you wish to use the default Corex styling, you can use the class `floating-panel` on the component.

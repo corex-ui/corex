@@ -1,0 +1,56 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "marquee",
+  "package": "@zag-js/marquee",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "aria-label": "structure",
+        "aria-live": "state",
+        "aria-roledescription": "state",
+        "data-marquee-root": "props",
+        "data-orientation": "props",
+        "data-playing": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "role": "structure",
+        "style": "state"
+      }
+    },
+    "viewport": {
+      "attrs": {
+        "data-marquee-viewport": "props",
+        "data-orientation": "props",
+        "data-side": "props",
+        "style": "state"
+      }
+    },
+    "content": {
+      "attrs": {
+        "data-index": "props",
+        "data-marquee-content": "props",
+        "data-orientation": "props",
+        "data-side": "props",
+        "dir": "structure",
+        "id": "structure",
+        "style": "state"
+      }
+    },
+    "edge": {
+      "attrs": {
+        "data-marquee-edge": "props",
+        "data-orientation": "props",
+        "dir": "structure",
+        "style": "state"
+      }
+    },
+    "item": {
+      "attrs": {
+        "data-marquee-item": "props",
+        "dir": "structure",
+        "style": "state"
+      }
+    }
+  }
+}

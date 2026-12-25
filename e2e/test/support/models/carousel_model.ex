@@ -65,7 +65,7 @@ defmodule E2eWeb.CarouselModel do
     click(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="carousel"][data-part="next-trigger"]|,
+        ~s|##{host_dom_id} [data-carousel-next-trigger]|,
         visible: :any
       )
     )
@@ -78,7 +78,7 @@ defmodule E2eWeb.CarouselModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="carousel"][data-part="indicator"][data-index="#{index}"][data-current]|,
+        ~s|##{host_dom_id} [data-carousel-indicator][data-index="#{index}"][data-current]|,
         visible: :any
       ),
       opts
@@ -102,10 +102,10 @@ defmodule E2eWeb.CarouselModel do
   end
 
   def carousel_events_server_log_has_row?(session) do
-    has?(session, css("#carousel-events-log-server tr[data-part='row']"))
+    has?(session, css("#carousel-events-log-server tr[data-data-table-row]"))
   end
 
   def carousel_events_client_log_has_row?(session) do
-    has?(session, css("#carousel-events-log-client tr[data-part='row']"))
+    has?(session, css("#carousel-events-log-client tr[data-data-table-row]"))
   end
 end

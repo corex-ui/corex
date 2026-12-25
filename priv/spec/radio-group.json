@@ -1,0 +1,76 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "radio-group",
+  "package": "@zag-js/radio-group",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-labelledby": "structure",
+        "aria-orientation": "structure",
+        "aria-readonly": "state",
+        "aria-required": "state",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-orientation": "props",
+        "data-radio-group-root": "props",
+        "data-required": "state",
+        "dir": "structure",
+        "role": "structure"
+      }
+    },
+    "label": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-orientation": "props",
+        "data-radio-group-label": "props",
+        "data-required": "state",
+        "dir": "structure",
+        "id": "structure"
+      }
+    },
+    "item": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-orientation": "props",
+        "data-radio-group-item": "props",
+        "data-readonly": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "for": "structure",
+        "id": "structure"
+      }
+    },
+    "itemText": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-orientation": "props",
+        "data-radio-group-item-text": "props",
+        "data-readonly": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "id": "structure"
+      }
+    },
+    "itemControl": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-orientation": "props",
+        "data-radio-group-item-control": "props",
+        "data-readonly": "state",
+        "data-state": "state",
+        "dir": "structure"
+      }
+    },
+    "hiddenInput": {
+      "attrs": {},
+      "note": "no getHiddenInputProps"
+    }
+  }
+}

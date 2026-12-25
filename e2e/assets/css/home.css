@@ -1,5 +1,5 @@
 /* Keep tip popovers above Code / sticky stacks on the installer */
-#home-installer .tooltip [data-scope="tooltip"][data-part="positioner"] {
+#home-installer .tooltip [data-tooltip-positioner] {
   z-index: 40;
 }
 
@@ -63,16 +63,16 @@
   width: 100%;
 }
 
-#hero-events-table [data-scope="data-table"][data-part="tbody"] > tr[data-part="row"] > td {
+#hero-events-table [data-data-table-tbody] > tr[data-data-table-row] > td {
   border-bottom: 1px solid var(--color-border);
 }
 
-#hero-events-table [data-scope="data-table"][data-part="empty"] {
+#hero-events-table [data-data-table-empty] {
   padding: var(--spacing-space);
 }
 
 /* Highlights marquee: soft edges against the page root */
-.home-highlights-marquee .marquee [data-scope="marquee"][data-part="edge"] {
+.home-highlights-marquee .marquee [data-marquee-edge] {
   --edge-background: var(--color-root);
 }
 

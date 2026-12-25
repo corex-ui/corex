@@ -7,8 +7,8 @@ defmodule Corex.SwitchTest do
   describe "switch/1" do
     test "renders" do
       html = render_component(&Switch.switch/1, id: "test-switch", checked: false, name: "sw")
-      assert html =~ ~r/data-scope="switch"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-switch-/
+      assert html =~ ~r/data-switch-root/
       assert html =~ ~r//
     end
 
@@ -92,8 +92,8 @@ defmodule Corex.SwitchTest do
       assigns = %{id: "test-switch", dir: "ltr", checked: false}
       result = Connect.root(assigns)
       assert result["id"] == "switch:test-switch"
-      assert result["data-scope"] == "switch"
-      assert result["data-part"] == "root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-switch-root"] != nil
       assert result["data-state"] == "unchecked"
       assert result["htmlFor"] == "switch:test-switch:input"
     end
@@ -170,8 +170,8 @@ defmodule Corex.SwitchTest do
       assigns = %{id: "test-switch", dir: "ltr", checked: false}
       result = Connect.control(assigns)
       assert result["id"] == "switch:test-switch:control"
-      assert result["data-scope"] == "switch"
-      assert result["data-part"] == "control"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-switch-control"] != nil
       assert result["data-state"] == "unchecked"
     end
 
@@ -187,7 +187,7 @@ defmodule Corex.SwitchTest do
       assigns = %{id: "test-switch", dir: "ltr", checked: false}
       result = Connect.thumb(assigns)
       assert result["id"] == "switch:test-switch:thumb"
-      assert result["data-part"] == "thumb"
+      assert result["data-switch-thumb"] != nil
     end
   end
 
@@ -196,7 +196,7 @@ defmodule Corex.SwitchTest do
       assigns = %{id: "test-switch", dir: "ltr", checked: false}
       result = Connect.label(assigns)
       assert result["id"] == "switch:test-switch:label"
-      assert result["data-part"] == "label"
+      assert result["data-switch-label"] != nil
     end
   end
 end
