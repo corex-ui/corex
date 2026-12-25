@@ -6,7 +6,7 @@ carousel:carousel,carousel_control,carousel_indicator,carousel_indicator_group,c
 checkbox:checkbox,checkbox_skeleton
 clipboard:clipboard
 code:code
-collapsible:collapsible,collapsible_skeleton
+collapsible:collapsible,collapsible_content,collapsible_root,collapsible_skeleton,collapsible_trigger
 color_picker:color_picker
 combobox:combobox
 data_list:data_list

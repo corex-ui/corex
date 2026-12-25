@@ -47,7 +47,15 @@ defmodule Corex do
     checkbox: {Corex.Checkbox, [checkbox: 1, checkbox_skeleton: 1]},
     clipboard: {Corex.Clipboard, [clipboard: 1]},
     code: {Corex.Code, [code: 1]},
-    collapsible: {Corex.Collapsible, [collapsible: 1, collapsible_skeleton: 1]},
+    collapsible:
+      {Corex.Collapsible,
+       [
+         collapsible: 1,
+         collapsible_root: 1,
+         collapsible_trigger: 1,
+         collapsible_content: 1,
+         collapsible_skeleton: 1
+       ]},
     combobox: {Corex.Combobox, [combobox: 1]},
     color_picker: {Corex.ColorPicker, [color_picker: 1]},
     data_table: {Corex.DataTable, [data_table: 1]},

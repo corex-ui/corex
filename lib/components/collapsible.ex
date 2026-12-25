@@ -329,6 +329,11 @@ defmodule Corex.Collapsible do
 
   attr(:rest, :global)
 
+  slot(:inner_block,
+    required: false,
+    doc: "Compound content. Use with `compound` and :let={ctx}."
+  )
+
   slot :trigger,
     required: true,
     doc: "Trigger button content. Use :let={collapsible} to access open and disabled state." do
@@ -355,11 +360,25 @@ defmodule Corex.Collapsible do
     attr(:class, :string, required: false)
   end
 
+  attr(:compound, :boolean,
+    default: false,
+    doc:
+      "Enable compound mode. Use with :let={ctx} and collapsible_root / collapsible_trigger / collapsible_content."
+  )
+
   def collapsible(assigns) do
     assigns =
       assigns
       |> Corex.FormField.assign_stable_id("collapsible")
       |> assign(:slot_assigns, %{open: assigns.open, disabled: assigns.disabled})
+
+    ctx = %{
+      id: assigns.id,
+      dir: assigns.dir,
+      open: assigns.open,
+      disabled: assigns.disabled,
+      orientation: assigns.orientation
+    }
 
     closed_part = %Closed{
       id: assigns.id,
@@ -377,6 +396,7 @@ defmodule Corex.Collapsible do
 
     assigns =
       assigns
+      |> assign(:ctx, ctx)
       |> assign(:closed_part, closed_part)
       |> assign(:opened_part, opened_part)
 
@@ -397,7 +417,11 @@ defmodule Corex.Collapsible do
         on_open_change_client: @on_open_change_client
       })}
     >
-      <div {Connect.mounted_root(%Root{id: @id, dir: @dir, open: @open, orientation: @orientation})}>
+      {if @compound, do: render_slot(@inner_block, @ctx)}
+      <div
+        :if={not @compound}
+        {Connect.mounted_root(%Root{id: @id, dir: @dir, open: @open, orientation: @orientation})}
+      >
         <button {Connect.mounted_trigger(%Trigger{id: @id, dir: @dir, open: @open, disabled: @disabled, orientation: @orientation})}>
           {render_slot(@trigger, @slot_assigns)}
           <span
@@ -419,6 +443,74 @@ defmodule Corex.Collapsible do
           {render_slot(@content, @slot_assigns)}
         </div>
       </div>
+    </div>
+    """
+  end
+
+  @doc type: :compound
+  @doc "Renders the collapsible root in compound mode."
+  attr(:ctx, :map, required: true, doc: "The context map yielded by the parent collapsible.")
+  attr(:rest, :global)
+  slot(:inner_block, required: true)
+
+  def collapsible_root(assigns) do
+    ~H"""
+    <div
+      {Connect.mounted_root(%Root{
+        id: @ctx.id,
+        dir: @ctx.dir,
+        open: @ctx.open,
+        orientation: @ctx.orientation
+      })}
+      {@rest}
+    >
+      {render_slot(@inner_block)}
+    </div>
+    """
+  end
+
+  @doc type: :compound
+  @doc "Renders the collapsible trigger in compound mode."
+  attr(:ctx, :map, required: true, doc: "The context map yielded by the parent collapsible.")
+  attr(:rest, :global)
+  slot(:inner_block, required: true)
+
+  def collapsible_trigger(assigns) do
+    ~H"""
+    <button
+      {Connect.mounted_trigger(%Trigger{
+        id: @ctx.id,
+        dir: @ctx.dir,
+        open: @ctx.open,
+        disabled: @ctx.disabled,
+        orientation: @ctx.orientation
+      })}
+      {@rest}
+    >
+      {render_slot(@inner_block)}
+    </button>
+    """
+  end
+
+  @doc type: :compound
+  @doc "Renders the collapsible content in compound mode."
+  attr(:ctx, :map, required: true, doc: "The context map yielded by the parent collapsible.")
+  attr(:rest, :global)
+  slot(:inner_block, required: true)
+
+  def collapsible_content(assigns) do
+    ~H"""
+    <div
+      {Connect.mounted_content(%Content{
+        id: @ctx.id,
+        dir: @ctx.dir,
+        open: @ctx.open,
+        disabled: @ctx.disabled,
+        orientation: @ctx.orientation
+      })}
+      {@rest}
+    >
+      {render_slot(@inner_block)}
     </div>
     """
   end
