@@ -4,7 +4,7 @@ import {
   isIos,
   nextTick,
   raf
-} from "./chunk-BTA5ZNMK.mjs";
+} from "./chunk-5XOOQWGS.mjs";
 
 // ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/drag/text-selection.mjs
 var shared = globalStore("text-selection@1", () => ({

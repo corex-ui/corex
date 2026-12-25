@@ -178,7 +178,7 @@ defmodule E2eWeb.Home.Anatomy do
       <div class="relative flex min-h-0 flex-col p-space-lg">
         <.tabs
           id={"#{@id}-code-tabs"}
-          class="tabs w-full max-w-none [&>[data-scope=tabs][data-part=root]>[data-scope=tabs][data-part=list]]:place-self-end"
+          class="tabs w-full max-w-none [&>[data-tabs-root]>[data-tabs-list]]:place-self-end"
           value={hd(@code_tabs).value}
         >
           <:trigger :for={tab <- @code_tabs} value={tab.value} class="ui-size-sm">

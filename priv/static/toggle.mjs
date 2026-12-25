@@ -1,6 +1,8 @@
 import {
-  readPressedControlledZagUpdate
-} from "./chunks/chunk-JWFD6LO2.mjs";
+  bindProps,
+  readUpdatedProps
+} from "./chunks/chunk-7I36NYBS.mjs";
+import "./chunks/chunk-SI5TSDRV.mjs";
 import {
   idMatches,
   notifyChange,
@@ -16,10 +18,9 @@ import {
   createZagLiveHook,
   dataAttr,
   getBoolean,
-  getBooleanValue,
   getDir,
   getString
-} from "./chunks/chunk-BTA5ZNMK.mjs";
+} from "./chunks/chunk-5XOOQWGS.mjs";
 
 // ../node_modules/.pnpm/@zag-js+toggle@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toggle/dist/toggle.anatomy.mjs
 var anatomy = createAnatomy("toggle", ["root", "indicator"]);
@@ -129,6 +130,9 @@ var Toggle = class extends Component {
 };
 
 // hooks/toggle.ts
+var BINDINGS = {
+  bindings: [{ prop: "pressed", attr: "pressed", defaultAttr: "defaultPressed", kind: "boolean" }]
+};
 function pressedChangePayload(el, pressed) {
   return {
     id: el.id,
@@ -142,12 +146,9 @@ var ToggleHook = createZagLiveHook({
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
-    const controlled = getBoolean(el, "controlled");
-    const pressedFromDataset = getBooleanValue(el, "pressed");
-    const defaultPressedFromDataset = getBooleanValue(el, "defaultPressed");
     const toggle = new Toggle(el, {
       id: el.id,
-      ...controlled ? { pressed: pressedFromDataset === true } : { defaultPressed: defaultPressedFromDataset === true },
+      ...bindProps(el, BINDINGS),
       disabled: getBoolean(el, "disabled"),
       dir: getDir(el),
       onPressedChange: (pressed) => {
@@ -188,7 +189,7 @@ var ToggleHook = createZagLiveHook({
     return toggle;
   },
   update(hook, toggle) {
-    const pressedPatch = readPressedControlledZagUpdate(hook.el, hook.beforeAttrs);
+    const pressedPatch = readUpdatedProps(hook.el, BINDINGS, hook.beforeAttrs);
     toggle.updateProps({
       id: hook.el.id,
       ...pressedPatch,

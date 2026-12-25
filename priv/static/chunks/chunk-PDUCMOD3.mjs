@@ -1,4 +1,7 @@
 import {
+  formatDisplayValue
+} from "./chunk-SI5TSDRV.mjs";
+import {
   anyDatasetKeyChanged,
   datasetKeyChanged,
   getBoolean,
@@ -6,59 +9,7 @@ import {
   getNumber,
   getString,
   getStringList
-} from "./chunk-BTA5ZNMK.mjs";
-
-// lib/number-input-format.ts
-var MAX_FRACTION_DIGITS = 10;
-function fractionDigitsForStep(step) {
-  if (!Number.isFinite(step) || step === Math.trunc(step)) {
-    return null;
-  }
-  const frac = step.toString().split(".")[1]?.replace(/0+$/, "");
-  if (!frac) return null;
-  return Math.min(frac.length, MAX_FRACTION_DIGITS);
-}
-function formatOptionsFromStep(step) {
-  const digits = fractionDigitsForStep(step);
-  if (digits === null) {
-    return { useGrouping: true };
-  }
-  return {
-    maximumFractionDigits: digits,
-    minimumFractionDigits: 0,
-    useGrouping: true
-  };
-}
-function mergeFormatOptions(step) {
-  return formatOptionsFromStep(step);
-}
-function formatSubmitOptions(step) {
-  return { ...formatOptionsFromStep(step), useGrouping: false };
-}
-function formatSubmitValue(value, step) {
-  if (value === void 0 || value === null) return "";
-  const trimmed = String(value).trim();
-  if (trimmed === "") return "";
-  const n = typeof value === "number" ? value : Number(trimmed.replace(/,/g, ""));
-  if (Number.isNaN(n)) return trimmed.replace(/,/g, "");
-  return new Intl.NumberFormat("en-US", formatSubmitOptions(step)).format(n);
-}
-function resolveNumberInputSubmitValue(valueAsNumber, displayValue, step) {
-  if (valueAsNumber !== void 0 && Number.isFinite(valueAsNumber) && !Number.isNaN(valueAsNumber)) {
-    return formatSubmitValue(valueAsNumber, step);
-  }
-  const stripped = (displayValue ?? "").replace(/,/g, "").trim();
-  if (stripped === "") return "";
-  return formatSubmitValue(stripped, step);
-}
-function formatDisplayValue(value, step) {
-  if (value === void 0 || value === null) return "";
-  const trimmed = String(value).trim();
-  if (trimmed === "") return "";
-  const n = typeof value === "number" ? value : Number(trimmed.replace(/,/g, ""));
-  if (Number.isNaN(n)) return trimmed;
-  return new Intl.NumberFormat("en-US", mergeFormatOptions(step)).format(n);
-}
+} from "./chunk-5XOOQWGS.mjs";
 
 // lib/read-props.ts
 var z = (s) => s === void 0 ? null : s;
@@ -108,15 +59,6 @@ function readFormFieldServerPaths(el, datasetKey = "defaultPaths") {
   const raw = el.dataset[datasetKey];
   if (!raw) return [];
   return raw.split("\n").map((line) => line.trim()).filter(Boolean);
-}
-function readBooleanControlledZagUpdate(el, openKey, _defaultOpenKey, before) {
-  if (!getBoolean(el, "controlled")) {
-    return {};
-  }
-  if (!datasetKeyChanged(before, el, openKey)) {
-    return {};
-  }
-  return { open: getBoolean(el, openKey) };
 }
 function isZagValueControlled(el) {
   return getBoolean(el, "controlled");
@@ -213,48 +155,6 @@ function readUpdatedServerNumber(el, before) {
     value: formatDisplayValue(raw, step)
   };
 }
-function parseDatasetNumberList(raw) {
-  if (raw === void 0) return [];
-  const trimmed = raw.trim();
-  if (trimmed === "") return [];
-  if (trimmed.startsWith("[")) {
-    try {
-      const parsed = JSON.parse(trimmed);
-      if (!Array.isArray(parsed)) return [];
-      const nums = parsed.map((item) => Number(item)).filter((n2) => Number.isFinite(n2));
-      return nums;
-    } catch {
-      return [];
-    }
-  }
-  const n = Number(trimmed);
-  return Number.isFinite(n) ? [n] : [];
-}
-function numberListOrDefault(values) {
-  return values.length > 0 ? values : [0];
-}
-function mountNumberListBinding(el) {
-  if (getBoolean(el, "controlled")) {
-    return { value: numberListOrDefault(parseDatasetNumberList(el.dataset.value)) };
-  }
-  return {
-    defaultValue: numberListOrDefault(parseDatasetNumberList(el.dataset.defaultValue))
-  };
-}
-function readUpdatedServerNumberList(el, before) {
-  const sync = getBoolean(el, "controlled") || getBoolean(el, "formField");
-  if (!sync) {
-    return {};
-  }
-  if (!anyDatasetKeyChanged(before, el, ["value", "defaultValue"])) {
-    return {};
-  }
-  const raw = getString(el, "value") ?? (getBoolean(el, "formField") ? getString(el, "defaultValue") : void 0);
-  if (raw === void 0) {
-    return {};
-  }
-  return { value: numberListOrDefault(parseDatasetNumberList(raw)) };
-}
 function mountNumberBinding(el) {
   const step = numberInputStep(el);
   if (getBoolean(el, "controlled")) {
@@ -269,21 +169,6 @@ function mountNumberBinding(el) {
 function readStringListControlledZagUpdate(el, _valueKey, _defaultValueKey, before) {
   return readUpdatedServerStringList(el, before);
 }
-function readPressedControlledZagUpdate(el, before) {
-  if (!getBoolean(el, "controlled")) {
-    return {};
-  }
-  if (!datasetKeyChanged(before, el, "pressed")) {
-    return {};
-  }
-  return { pressed: getBoolean(el, "pressed") };
-}
-function readBooleanControlledZagProps(el, openKey, defaultOpenKey) {
-  return getBoolean(el, "controlled") ? { open: getBoolean(el, openKey) } : { defaultOpen: getBoolean(el, defaultOpenKey) };
-}
-function readControlledOrDefaultBoolean(el, openKey, defaultOpenKey) {
-  return getBoolean(el, "controlled") ? getBoolean(el, openKey) : getBoolean(el, defaultOpenKey);
-}
 function readStringListControlledZagProps(el, _valueKey, _defaultValueKey) {
   return mountStringListBinding(el);
 }
@@ -292,15 +177,11 @@ function readControlledOrDefaultStringList(el, valueKey, defaultValueKey) {
 }
 
 export {
-  mergeFormatOptions,
-  resolveNumberInputSubmitValue,
-  formatDisplayValue,
   readStringControlledZagProps,
   readStringControlledZagUpdate,
   parseDatasetValueList,
   getJsonStringList,
   readFormFieldServerPaths,
-  readBooleanControlledZagUpdate,
   isZagValueControlled,
   readDatasetStringList,
   readUpdatedServerStringList,
@@ -311,13 +192,8 @@ export {
   mountCheckedBinding,
   mountTagsBinding,
   readUpdatedServerNumber,
-  mountNumberListBinding,
-  readUpdatedServerNumberList,
   mountNumberBinding,
   readStringListControlledZagUpdate,
-  readPressedControlledZagUpdate,
-  readBooleanControlledZagProps,
-  readControlledOrDefaultBoolean,
   readStringListControlledZagProps,
   readControlledOrDefaultStringList
 };

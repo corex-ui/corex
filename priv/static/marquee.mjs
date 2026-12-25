@@ -1,6 +1,6 @@
 import {
   resizeObserverContentBox
-} from "./chunks/chunk-GFZUNJEL.mjs";
+} from "./chunks/chunk-PQOQYG4U.mjs";
 import {
   idMatches,
   readPayloadId
@@ -22,7 +22,7 @@ import {
   getString,
   mergeWithDefault,
   partSelector
-} from "./chunks/chunk-BTA5ZNMK.mjs";
+} from "./chunks/chunk-5XOOQWGS.mjs";
 
 // ../node_modules/.pnpm/@zag-js+marquee@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/marquee/dist/marquee.anatomy.mjs
 var anatomy = createAnatomy("marquee").parts("root", "viewport", "content", "edge", "item");

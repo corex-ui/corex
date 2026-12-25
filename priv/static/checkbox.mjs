@@ -1,28 +1,29 @@
 import {
   trackPress
-} from "./chunks/chunk-3NLKE25K.mjs";
-import "./chunks/chunk-XU6KMDRB.mjs";
+} from "./chunks/chunk-MMEKNY5T.mjs";
+import "./chunks/chunk-OVJO4I7W.mjs";
+import {
+  bindProps,
+  readUpdatedProps
+} from "./chunks/chunk-7I36NYBS.mjs";
 import {
   isFocusVisible,
   trackFocusVisible
-} from "./chunks/chunk-3N7GYGVR.mjs";
+} from "./chunks/chunk-TQP7BMWF.mjs";
 import {
   syncCheckableHiddenInput,
   syncCheckedHiddenInput
-} from "./chunks/chunk-NLISW7U2.mjs";
+} from "./chunks/chunk-Z7OL3SC3.mjs";
 import {
   dispatchInputCheckedEvent,
   isInternalChangeEvent,
   setElementChecked,
   trackFormControl
-} from "./chunks/chunk-26SH5X2E.mjs";
-import {
-  mountCheckedBinding,
-  readUpdatedServerChecked
-} from "./chunks/chunk-JWFD6LO2.mjs";
+} from "./chunks/chunk-GH2BSGY6.mjs";
+import "./chunks/chunk-SI5TSDRV.mjs";
 import {
   trackRenderedParts
-} from "./chunks/chunk-GFZUNJEL.mjs";
+} from "./chunks/chunk-PQOQYG4U.mjs";
 import {
   checkedChangePayload,
   emitResponse,
@@ -49,7 +50,7 @@ import {
   getString,
   partSelector,
   visuallyHiddenStyle
-} from "./chunks/chunk-BTA5ZNMK.mjs";
+} from "./chunks/chunk-5XOOQWGS.mjs";
 
 // ../node_modules/.pnpm/@zag-js+checkbox@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/checkbox/dist/checkbox.anatomy.mjs
 var anatomy = createAnatomy("checkbox").parts("root", "label", "control", "indicator", "hiddenInput");
@@ -429,6 +430,17 @@ var Checkbox = class extends Component {
 };
 
 // hooks/checkbox.ts
+var BINDINGS = {
+  bindings: [
+    {
+      prop: "checked",
+      attr: "checked",
+      defaultAttr: "defaultChecked",
+      kind: "checked",
+      formFieldSync: true
+    }
+  ]
+};
 var CheckboxHook = createZagLiveHook({
   key: "checkbox",
   controlledKeys: ["checked"],
@@ -438,7 +450,7 @@ var CheckboxHook = createZagLiveHook({
     const canPush = () => canPushEvent(hook.liveSocket);
     const zagCheckbox = new Checkbox(el, {
       id: el.id,
-      ...mountCheckedBinding(el),
+      ...bindProps(el, BINDINGS),
       disabled: getBoolean(el, "disabled"),
       name: getString(el, "name"),
       form: getString(el, "form"),
@@ -530,7 +542,7 @@ var CheckboxHook = createZagLiveHook({
     return zagCheckbox;
   },
   update(hook, zagCheckbox) {
-    const checkedPatch = readUpdatedServerChecked(hook.el, hook.beforeAttrs);
+    const checkedPatch = readUpdatedProps(hook.el, BINDINGS, hook.beforeAttrs);
     zagCheckbox.updateProps({
       id: hook.el.id,
       ..."checked" in checkedPatch ? { checked: checkedPatch.checked } : {},

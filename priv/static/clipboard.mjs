@@ -1,6 +1,6 @@
 import {
   setElementValue
-} from "./chunks/chunk-26SH5X2E.mjs";
+} from "./chunks/chunk-GH2BSGY6.mjs";
 import {
   idMatches,
   notifyChange,
@@ -18,7 +18,7 @@ import {
   getNumber,
   getString,
   mergeWithDefault
-} from "./chunks/chunk-BTA5ZNMK.mjs";
+} from "./chunks/chunk-5XOOQWGS.mjs";
 
 // ../node_modules/.pnpm/@zag-js+clipboard@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/clipboard/dist/clipboard.anatomy.mjs
 var anatomy = createAnatomy("clipboard").parts("root", "control", "trigger", "indicator", "input", "label");

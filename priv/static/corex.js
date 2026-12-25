@@ -87,7 +87,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-BTA5ZNMK.mjs
+  // ../priv/static/chunks/chunk-5XOOQWGS.mjs
   function warn(...a) {
     const m = a.length === 1 ? a[0] : a[1];
     if ((a.length === 2 ? a[0] : true) && true) console.warn(m);
@@ -1578,6 +1578,19 @@ var Corex = (() => {
       }
     };
   }
+  function datasetDigest(el) {
+    const keys = Object.keys(el.dataset).sort();
+    let out = "";
+    for (const key2 of keys) {
+      const value = el.dataset[key2];
+      if (value === void 0) continue;
+      out += key2;
+      out += "=";
+      out += value;
+      out += ";";
+    }
+    return out;
+  }
   function createZagLiveHook(config) {
     const componentOf = (hook) => hook[config.key];
     const withComponent = (hook, fn) => {
@@ -1604,6 +1617,7 @@ var Corex = (() => {
         if (config.controlledKeys) {
           this.beforeAttrs = snapshotDataset(this.el, config.controlledKeys);
         }
+        this.propsDigest = datasetDigest(this.el);
         (_a4 = config.beforeUpdate) == null ? void 0 : _a4.call(config, this);
       },
       updated() {
@@ -1644,8 +1658,8 @@ var Corex = (() => {
     };
   }
   var isDev, isArray, isBoolean, isObjectLike, isObject, isNumber, isString, isFunction, isNull, isPromiseLike, hasProp, baseGetTag, fnToString, objectCtorString, isPlainObject, isReactElement, isVueElement, isFrameworkElement, runIfFn, cast, identity, noop, callAll, uuid, tryCatch, clsx, ownedBy, CSS_REGEX, serialize, css, hasOwn, isEqual, createCache, STATE_DELIMITER, ABSOLUTE_PREFIX, EMPTY_CHAIN, stateIndexCache, stateIdIndexCache, chainCache, tagCache, MachineStatus, INIT_STATE, ELEMENT_NODE, DOCUMENT_NODE, DOCUMENT_FRAGMENT_NODE, TEXT_NODE, isElement, isHTMLElement, isDocument, isWindow, getNodeName, ROOT_NODE_NAMES, isNode, isShadowRoot, isInputElement, isFileInputElement, isAnchorElement, isElementVisible, TEXTAREA_SELECT_REGEX, WHITESPACE_RE, isHiddenText, AnimationFrame, SELECTOR_STRING_RE, targets, childListObserver, addDomEvent, registry, nativeListeners, getKey, isDom, pt, ua, vn, IPHONE_REGEX, IPAD_REGEX, MAC_REGEX, APPLE_VENDOR_REGEX, FIREFOX_REGEX, CHROME_REGEX, WEBKIT_REGEX, ANDROID_REGEX, isTouchDevice, isIPhone, isIPad, isIos, isApple, isMac, isSafari, isFirefox, isChrome, isWebKit, isAndroid, isModifierKey, keyMap, rtlKeyMap, pageKeys, arrowKeys, floor, round, min, max, isNaN2, nan, mod, wrap, isValueWithinRange, clampValue, clampPercent, LOG_SCALE, scaleFns, getValuePercent, getPercentValue, decimalsOf, toFixedNumber, roundTo, trimFloat, snapToGrid, roundToStepPrecision, roundToDpr, snapValueToStep, snapValueToStepDirection, setValueAtIndex, getValueRanges, decimalOp, incrementValue, decrementValue, toPx, isLeftClick, isContextMenuEvent, isTouchEvent, POPUP_DIRECTION_TOLERANCE, isSizeEqual, isPointEqual, ZERO_POINT, createPoint, subtractPoints, MAX_Z_INDEX, styleCache, visuallyHiddenStyle, px, sum, Timeout, AnimationFrameTimeout, AnimationFrameInterval, Microtask, REDUCED_MOTION_QUERY, dataAttr, ariaAttr, getByOwnerId, isOwnedBy, $watchEffect, key, propMap, caseSensitiveSvgAttrs, normalizeProps, spreads, assignableProps, isEvent, getAttributeName, toCssProperty, applyStyle, applyAttr, diff, addOrRemove, bindable, defineProperty, getOwnPropertyDescriptor, getOwnPropertyDescriptors, defer, getterCache, VanillaMachine, HEAVY_PROP_KEYS, objectRefIds, nextObjectRefId, Component, DIR_VALUES, getString, getStringList, getNumber, getBoolean, getBooleanValue, generateId, REGISTRIES, createAnatomy, toKebabCase, isEmpty;
-  var init_chunk_BTA5ZNMK = __esm({
-    "../priv/static/chunks/chunk-BTA5ZNMK.mjs"() {
+  var init_chunk_5XOOQWGS = __esm({
+    "../priv/static/chunks/chunk-5XOOQWGS.mjs"() {
       "use strict";
       isDev = () => true;
       isArray = (v) => Array.isArray(v);
@@ -2694,7 +2708,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-5WRMTCYZ.mjs
+  // ../priv/static/chunks/chunk-3TTWBTSH.mjs
   function prefersReducedMotion2() {
     return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
@@ -3016,15 +3030,15 @@ var Corex = (() => {
     return anim;
   }
   var rootPointerBlockCount;
-  var init_chunk_5WRMTCYZ = __esm({
-    "../priv/static/chunks/chunk-5WRMTCYZ.mjs"() {
+  var init_chunk_3TTWBTSH = __esm({
+    "../priv/static/chunks/chunk-3TTWBTSH.mjs"() {
       "use strict";
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       rootPointerBlockCount = /* @__PURE__ */ new WeakMap();
     }
   });
 
-  // ../priv/static/chunks/chunk-JWFD6LO2.mjs
+  // ../priv/static/chunks/chunk-SI5TSDRV.mjs
   function fractionDigitsForStep(step) {
     var _a4;
     if (!Number.isFinite(step) || step === Math.trunc(step)) {
@@ -3075,6 +3089,15 @@ var Corex = (() => {
     if (Number.isNaN(n)) return trimmed;
     return new Intl.NumberFormat("en-US", mergeFormatOptions(step)).format(n);
   }
+  var MAX_FRACTION_DIGITS;
+  var init_chunk_SI5TSDRV = __esm({
+    "../priv/static/chunks/chunk-SI5TSDRV.mjs"() {
+      "use strict";
+      MAX_FRACTION_DIGITS = 10;
+    }
+  });
+
+  // ../priv/static/chunks/chunk-PDUCMOD3.mjs
   function readStringControlledZagProps(el, valueKey, defaultKey) {
     return mountStringBinding(el, valueKey, defaultKey);
   }
@@ -3121,15 +3144,6 @@ var Corex = (() => {
     const raw = el.dataset[datasetKey];
     if (!raw) return [];
     return raw.split("\n").map((line) => line.trim()).filter(Boolean);
-  }
-  function readBooleanControlledZagUpdate(el, openKey, _defaultOpenKey, before) {
-    if (!getBoolean(el, "controlled")) {
-      return {};
-    }
-    if (!datasetKeyChanged(before, el, openKey)) {
-      return {};
-    }
-    return { open: getBoolean(el, openKey) };
   }
   function isZagValueControlled(el) {
     return getBoolean(el, "controlled");
@@ -3227,49 +3241,6 @@ var Corex = (() => {
       value: formatDisplayValue(raw, step)
     });
   }
-  function parseDatasetNumberList(raw) {
-    if (raw === void 0) return [];
-    const trimmed = raw.trim();
-    if (trimmed === "") return [];
-    if (trimmed.startsWith("[")) {
-      try {
-        const parsed = JSON.parse(trimmed);
-        if (!Array.isArray(parsed)) return [];
-        const nums = parsed.map((item) => Number(item)).filter((n2) => Number.isFinite(n2));
-        return nums;
-      } catch (e) {
-        return [];
-      }
-    }
-    const n = Number(trimmed);
-    return Number.isFinite(n) ? [n] : [];
-  }
-  function numberListOrDefault(values) {
-    return values.length > 0 ? values : [0];
-  }
-  function mountNumberListBinding(el) {
-    if (getBoolean(el, "controlled")) {
-      return { value: numberListOrDefault(parseDatasetNumberList(el.dataset.value)) };
-    }
-    return {
-      defaultValue: numberListOrDefault(parseDatasetNumberList(el.dataset.defaultValue))
-    };
-  }
-  function readUpdatedServerNumberList(el, before) {
-    var _a4;
-    const sync = getBoolean(el, "controlled") || getBoolean(el, "formField");
-    if (!sync) {
-      return {};
-    }
-    if (!anyDatasetKeyChanged(before, el, ["value", "defaultValue"])) {
-      return {};
-    }
-    const raw = (_a4 = getString(el, "value")) != null ? _a4 : getBoolean(el, "formField") ? getString(el, "defaultValue") : void 0;
-    if (raw === void 0) {
-      return {};
-    }
-    return { value: numberListOrDefault(parseDatasetNumberList(raw)) };
-  }
   function mountNumberBinding(el) {
     const step = numberInputStep(el);
     if (getBoolean(el, "controlled")) {
@@ -3284,21 +3255,6 @@ var Corex = (() => {
   function readStringListControlledZagUpdate(el, _valueKey, _defaultValueKey, before) {
     return readUpdatedServerStringList(el, before);
   }
-  function readPressedControlledZagUpdate(el, before) {
-    if (!getBoolean(el, "controlled")) {
-      return {};
-    }
-    if (!datasetKeyChanged(before, el, "pressed")) {
-      return {};
-    }
-    return { pressed: getBoolean(el, "pressed") };
-  }
-  function readBooleanControlledZagProps(el, openKey, defaultOpenKey) {
-    return getBoolean(el, "controlled") ? { open: getBoolean(el, openKey) } : { defaultOpen: getBoolean(el, defaultOpenKey) };
-  }
-  function readControlledOrDefaultBoolean(el, openKey, defaultOpenKey) {
-    return getBoolean(el, "controlled") ? getBoolean(el, openKey) : getBoolean(el, defaultOpenKey);
-  }
   function readStringListControlledZagProps(el, _valueKey, _defaultValueKey) {
     return mountStringListBinding(el);
   }
@@ -3306,12 +3262,12 @@ var Corex = (() => {
     var _a4;
     return (_a4 = getBoolean(el, "controlled") ? getStringList(el, valueKey) : getStringList(el, defaultValueKey)) != null ? _a4 : [];
   }
-  var MAX_FRACTION_DIGITS, z;
-  var init_chunk_JWFD6LO2 = __esm({
-    "../priv/static/chunks/chunk-JWFD6LO2.mjs"() {
+  var z;
+  var init_chunk_PDUCMOD3 = __esm({
+    "../priv/static/chunks/chunk-PDUCMOD3.mjs"() {
       "use strict";
-      init_chunk_BTA5ZNMK();
-      MAX_FRACTION_DIGITS = 10;
+      init_chunk_SI5TSDRV();
+      init_chunk_5XOOQWGS();
       z = (s) => s === void 0 ? null : s;
     }
   });
@@ -3596,10 +3552,11 @@ var Corex = (() => {
     "../priv/static/accordion.mjs"() {
       "use strict";
       init_chunk_JDGMEOQK();
-      init_chunk_5WRMTCYZ();
-      init_chunk_JWFD6LO2();
+      init_chunk_3TTWBTSH();
+      init_chunk_PDUCMOD3();
+      init_chunk_SI5TSDRV();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy = createAnatomy("accordion").parts("root", "item", "itemHeader", "itemTrigger", "itemContent", "itemIndicator");
       parts = anatomy.build();
       getItemId = (ctx, value) => {
@@ -3988,7 +3945,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-6FAYS764.mjs
+  // ../priv/static/chunks/chunk-RNN5POQZ.mjs
   function requestPointerLock(doc, fn) {
     const body = doc.body;
     const supported = "pointerLockElement" in doc || "mozPointerLockElement" in doc;
@@ -4012,14 +3969,14 @@ var Corex = (() => {
       doc.exitPointerLock();
     };
   }
-  var init_chunk_6FAYS764 = __esm({
-    "../priv/static/chunks/chunk-6FAYS764.mjs"() {
+  var init_chunk_RNN5POQZ = __esm({
+    "../priv/static/chunks/chunk-RNN5POQZ.mjs"() {
       "use strict";
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
     }
   });
 
-  // ../priv/static/chunks/chunk-G37B2RO6.mjs
+  // ../priv/static/chunks/chunk-XWSQJ2K6.mjs
   function disableTextSelectionImpl(options = {}) {
     const { target, doc } = options;
     const docNode = doc != null ? doc : document;
@@ -4088,10 +4045,10 @@ var Corex = (() => {
     }
   }
   var shared;
-  var init_chunk_G37B2RO6 = __esm({
-    "../priv/static/chunks/chunk-G37B2RO6.mjs"() {
+  var init_chunk_XWSQJ2K6 = __esm({
+    "../priv/static/chunks/chunk-XWSQJ2K6.mjs"() {
       "use strict";
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       shared = globalStore("text-selection@1", () => ({
         state: "default",
         userSelect: "",
@@ -4100,7 +4057,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-XU6KMDRB.mjs
+  // ../priv/static/chunks/chunk-OVJO4I7W.mjs
   function suppressNextClick(doc, options = {}) {
     const { untilRelease, pointerId } = options;
     const timeout = Timeout.create();
@@ -4123,15 +4080,15 @@ var Corex = (() => {
     return cleanup;
   }
   var CLICK_AFTER_RELEASE;
-  var init_chunk_XU6KMDRB = __esm({
-    "../priv/static/chunks/chunk-XU6KMDRB.mjs"() {
+  var init_chunk_OVJO4I7W = __esm({
+    "../priv/static/chunks/chunk-OVJO4I7W.mjs"() {
       "use strict";
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       CLICK_AFTER_RELEASE = 100;
     }
   });
 
-  // ../priv/static/chunks/chunk-5PMDW55Y.mjs
+  // ../priv/static/chunks/chunk-IIFX4CRV.mjs
   function createVelocity() {
     let samples = [];
     return {
@@ -4425,12 +4382,12 @@ var Corex = (() => {
     }
   }
   var WINDOW, STALE, DRAG_DISTANCE, identity2;
-  var init_chunk_5PMDW55Y = __esm({
-    "../priv/static/chunks/chunk-5PMDW55Y.mjs"() {
+  var init_chunk_IIFX4CRV = __esm({
+    "../priv/static/chunks/chunk-IIFX4CRV.mjs"() {
       "use strict";
-      init_chunk_G37B2RO6();
-      init_chunk_XU6KMDRB();
-      init_chunk_BTA5ZNMK();
+      init_chunk_XWSQJ2K6();
+      init_chunk_OVJO4I7W();
+      init_chunk_5XOOQWGS();
       WINDOW = 100;
       STALE = 50;
       DRAG_DISTANCE = 3;
@@ -4438,7 +4395,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-NLISW7U2.mjs
+  // ../priv/static/chunks/chunk-Z7OL3SC3.mjs
   function reapplyLiveViewValueInputUsage(input) {
     const p = input;
     if (!p.phxPrivate) p.phxPrivate = {};
@@ -4640,15 +4597,15 @@ var Corex = (() => {
     syncLiveViewFormInput(input, getValue, onTouched);
   }
   var PHX_HAS_FOCUSED;
-  var init_chunk_NLISW7U2 = __esm({
-    "../priv/static/chunks/chunk-NLISW7U2.mjs"() {
+  var init_chunk_Z7OL3SC3 = __esm({
+    "../priv/static/chunks/chunk-Z7OL3SC3.mjs"() {
       "use strict";
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       PHX_HAS_FOCUSED = "phx-has-focused";
     }
   });
 
-  // ../priv/static/chunks/chunk-26SH5X2E.mjs
+  // ../priv/static/chunks/chunk-GH2BSGY6.mjs
   function isInternalChangeEvent(e) {
     return Object.prototype.hasOwnProperty.call(e, INTERNAL_CHANGE_EVENT);
   }
@@ -4742,10 +4699,10 @@ var Corex = (() => {
     return () => cleanups.forEach((cleanup) => cleanup == null ? void 0 : cleanup());
   }
   var INTERNAL_CHANGE_EVENT, fieldsetDisabledObserver;
-  var init_chunk_26SH5X2E = __esm({
-    "../priv/static/chunks/chunk-26SH5X2E.mjs"() {
+  var init_chunk_GH2BSGY6 = __esm({
+    "../priv/static/chunks/chunk-GH2BSGY6.mjs"() {
       "use strict";
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       INTERNAL_CHANGE_EVENT = Symbol.for("zag.changeEvent");
       fieldsetDisabledObserver = /* @__PURE__ */ createSharedMutationObserver({ attributeFilter: ["disabled"] });
     }
@@ -5028,15 +4985,16 @@ var Corex = (() => {
   var init_angle_slider = __esm({
     "../priv/static/angle-slider.mjs"() {
       "use strict";
-      init_chunk_6FAYS764();
-      init_chunk_5PMDW55Y();
-      init_chunk_G37B2RO6();
-      init_chunk_XU6KMDRB();
-      init_chunk_NLISW7U2();
-      init_chunk_26SH5X2E();
-      init_chunk_JWFD6LO2();
+      init_chunk_RNN5POQZ();
+      init_chunk_IIFX4CRV();
+      init_chunk_XWSQJ2K6();
+      init_chunk_OVJO4I7W();
+      init_chunk_PDUCMOD3();
+      init_chunk_Z7OL3SC3();
+      init_chunk_GH2BSGY6();
+      init_chunk_SI5TSDRV();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy2 = createAnatomy("angle-slider").parts("root", "label", "thumb", "valueText", "control", "track", "markerGroup", "marker", "hiddenInput");
       parts3 = anatomy2.build();
       getThumbId = (ctx) => {
@@ -5408,7 +5366,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-GFZUNJEL.mjs
+  // ../priv/static/chunks/chunk-PQOQYG4U.mjs
   function createSharedIntersectionObserver(options = {}) {
     const key2 = getKey2(options);
     return { observe(target, listener) {
@@ -5521,10 +5479,10 @@ var Corex = (() => {
     };
   }
   var observers, getKey2, childListObserver2, resizeObserverContentBox, resizeObserverBorderBox;
-  var init_chunk_GFZUNJEL = __esm({
-    "../priv/static/chunks/chunk-GFZUNJEL.mjs"() {
+  var init_chunk_PQOQYG4U = __esm({
+    "../priv/static/chunks/chunk-PQOQYG4U.mjs"() {
       "use strict";
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       observers = /* @__PURE__ */ new WeakMap();
       getKey2 = ({ rootMargin = "0px", threshold = 0 }) => `${rootMargin}|${Array.isArray(threshold) ? threshold.join(",") : threshold}`;
       childListObserver2 = /* @__PURE__ */ createSharedMutationObserver({
@@ -5622,9 +5580,9 @@ var Corex = (() => {
   var init_avatar = __esm({
     "../priv/static/avatar.mjs"() {
       "use strict";
-      init_chunk_GFZUNJEL();
+      init_chunk_PQOQYG4U();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy3 = createAnatomy("avatar").parts("root", "image", "fallback");
       parts4 = anatomy3.build();
       getRootEl2 = (ctx) => ctx.query(ctx.selector(parts4.root));
@@ -5805,7 +5763,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-233FFHZ6.mjs
+  // ../priv/static/chunks/chunk-WRY7JOVA.mjs
   function parseTabIndex(el) {
     const attr = el.getAttribute("tabindex");
     if (!attr) return NaN;
@@ -5941,10 +5899,10 @@ var Corex = (() => {
     return node.tabIndex;
   }
   var isFrame, NATURALLY_TABBABLE_REGEX, hasTabIndex, hasNegativeTabIndex, focusableSelector, getFocusables;
-  var init_chunk_233FFHZ6 = __esm({
-    "../priv/static/chunks/chunk-233FFHZ6.mjs"() {
+  var init_chunk_WRY7JOVA = __esm({
+    "../priv/static/chunks/chunk-WRY7JOVA.mjs"() {
       "use strict";
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       isFrame = (el) => isHTMLElement(el) && el.tagName === "IFRAME";
       NATURALLY_TABBABLE_REGEX = /^(audio|video|details)$/;
       hasTabIndex = (el) => !Number.isNaN(parseTabIndex(el));
@@ -5971,7 +5929,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-3TTPDPDA.mjs
+  // ../priv/static/chunks/chunk-CGXNHQNC.mjs
   function getInitialFocus(options) {
     const { root, getInitialEl, filter: filter2, enabled = true } = options;
     if (!enabled) return false;
@@ -5990,15 +5948,15 @@ var Corex = (() => {
     if (!firstTabbable && !lastTabbable) return false;
     return true;
   }
-  var init_chunk_3TTPDPDA = __esm({
-    "../priv/static/chunks/chunk-3TTPDPDA.mjs"() {
+  var init_chunk_CGXNHQNC = __esm({
+    "../priv/static/chunks/chunk-CGXNHQNC.mjs"() {
       "use strict";
-      init_chunk_233FFHZ6();
-      init_chunk_BTA5ZNMK();
+      init_chunk_WRY7JOVA();
+      init_chunk_5XOOQWGS();
     }
   });
 
-  // ../priv/static/chunks/chunk-NB5GAKZS.mjs
+  // ../priv/static/chunks/chunk-IAMLXHUD.mjs
   function getNearestOverflowAncestor(el) {
     const parentNode = getParentNode(el);
     if (isRootElement(parentNode)) return getDocument(parentNode).body;
@@ -6028,10 +5986,10 @@ var Corex = (() => {
     return USER_SCROLL_RE.test(axis === "x" ? style.overflowX : style.overflowY);
   }
   var OVERFLOW_RE, nonOverflowValues, SCROLL_RE, USER_SCROLL_RE;
-  var init_chunk_NB5GAKZS = __esm({
-    "../priv/static/chunks/chunk-NB5GAKZS.mjs"() {
+  var init_chunk_IAMLXHUD = __esm({
+    "../priv/static/chunks/chunk-IAMLXHUD.mjs"() {
       "use strict";
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       OVERFLOW_RE = /auto|scroll|overlay|hidden|clip/;
       nonOverflowValues = /* @__PURE__ */ new Set(["inline", "contents"]);
       SCROLL_RE = /auto|scroll|overlay|hidden/;
@@ -6039,7 +5997,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-CW5WYETD.mjs
+  // ../priv/static/chunks/chunk-HPKGPDNM.mjs
   function scrollIntoView(el, options) {
     const { rootEl, block = "start", behavior } = options || {};
     if (!el || !rootEl || !contains(rootEl, el)) return;
@@ -6213,11 +6171,11 @@ var Corex = (() => {
     };
   }
   var getBehavior, getNumericStyle, getLength;
-  var init_chunk_CW5WYETD = __esm({
-    "../priv/static/chunks/chunk-CW5WYETD.mjs"() {
+  var init_chunk_HPKGPDNM = __esm({
+    "../priv/static/chunks/chunk-HPKGPDNM.mjs"() {
       "use strict";
-      init_chunk_NB5GAKZS();
-      init_chunk_BTA5ZNMK();
+      init_chunk_IAMLXHUD();
+      init_chunk_5XOOQWGS();
       getBehavior = (el, behavior) => behavior === "smooth" && prefersReducedMotion(getWindow(el)) ? "instant" : behavior;
       getNumericStyle = (value) => {
         const numericValue = Number.parseFloat(value);
@@ -6230,7 +6188,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-6EUVTNTU.mjs
+  // ../priv/static/chunks/chunk-LGQNYI4H.mjs
   function canScrollOn(el, vertical) {
     if (!canScrollAxis(el, vertical ? "y" : "x")) return false;
     return vertical ? el.scrollHeight > el.clientHeight + 1 : el.scrollWidth > el.clientWidth + 1;
@@ -6250,11 +6208,11 @@ var Corex = (() => {
     return room > SCROLL_SLACK;
   }
   var SCROLL_SLACK;
-  var init_chunk_6EUVTNTU = __esm({
-    "../priv/static/chunks/chunk-6EUVTNTU.mjs"() {
+  var init_chunk_LGQNYI4H = __esm({
+    "../priv/static/chunks/chunk-LGQNYI4H.mjs"() {
       "use strict";
-      init_chunk_NB5GAKZS();
-      init_chunk_BTA5ZNMK();
+      init_chunk_IAMLXHUD();
+      init_chunk_5XOOQWGS();
       SCROLL_SLACK = 0.5;
     }
   });
@@ -6858,18 +6816,18 @@ var Corex = (() => {
   var init_carousel = __esm({
     "../priv/static/carousel.mjs"() {
       "use strict";
-      init_chunk_6FAYS764();
-      init_chunk_5PMDW55Y();
-      init_chunk_G37B2RO6();
-      init_chunk_XU6KMDRB();
-      init_chunk_3TTPDPDA();
-      init_chunk_CW5WYETD();
-      init_chunk_6EUVTNTU();
-      init_chunk_NB5GAKZS();
-      init_chunk_233FFHZ6();
-      init_chunk_GFZUNJEL();
+      init_chunk_RNN5POQZ();
+      init_chunk_IIFX4CRV();
+      init_chunk_XWSQJ2K6();
+      init_chunk_OVJO4I7W();
+      init_chunk_CGXNHQNC();
+      init_chunk_HPKGPDNM();
+      init_chunk_LGQNYI4H();
+      init_chunk_IAMLXHUD();
+      init_chunk_WRY7JOVA();
+      init_chunk_PQOQYG4U();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy4 = createAnatomy("carousel").parts("root", "viewport", "item", "control", "nextTrigger", "previousTrigger", "indicatorGroup", "indicator", "autoplayTrigger", "progressText");
       parts5 = anatomy4.build();
       getItemId2 = (ctx, index) => {
@@ -7868,7 +7826,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-3NLKE25K.mjs
+  // ../priv/static/chunks/chunk-MMEKNY5T.mjs
   function trackLongPress(doc, options) {
     const { startPoint, pointerId, target, delay = 500, interval, tolerance = 10, onHold } = options;
     const win = getWindow(doc);
@@ -8099,11 +8057,11 @@ var Corex = (() => {
     };
   }
   var LONG_PRESS_STYLE;
-  var init_chunk_3NLKE25K = __esm({
-    "../priv/static/chunks/chunk-3NLKE25K.mjs"() {
+  var init_chunk_MMEKNY5T = __esm({
+    "../priv/static/chunks/chunk-MMEKNY5T.mjs"() {
       "use strict";
-      init_chunk_XU6KMDRB();
-      init_chunk_BTA5ZNMK();
+      init_chunk_OVJO4I7W();
+      init_chunk_5XOOQWGS();
       LONG_PRESS_STYLE = {
         WebkitTouchCallout: "none",
         WebkitUserSelect: "none",
@@ -8112,7 +8070,97 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-3N7GYGVR.mjs
+  // ../priv/static/chunks/chunk-7I36NYBS.mjs
+  function isControlled(el, binding) {
+    if (getBoolean(el, "controlled")) return true;
+    return binding.formFieldSync === true && getBoolean(el, "formField");
+  }
+  function readKind(el, attr, kind) {
+    var _a4;
+    switch (kind) {
+      case "string":
+        return z2(getString(el, attr));
+      case "stringList":
+        return (_a4 = getStringList(el, attr)) != null ? _a4 : [];
+      case "number": {
+        const raw = getString(el, attr);
+        return raw === void 0 ? void 0 : Number(raw);
+      }
+      case "numberList": {
+        const raw = el.dataset[attr];
+        if (raw === void 0 || raw.trim() === "") return [];
+        try {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.map(Number).filter((n) => Number.isFinite(n));
+        } catch (e) {
+          const n = Number(raw);
+          return Number.isFinite(n) ? [n] : [];
+        }
+      }
+      case "boolean":
+        return getBoolean(el, attr);
+      case "checked":
+        return getCheckedState(el, attr);
+    }
+  }
+  function bindProps(el, spec2, options = {}) {
+    var _a4, _b;
+    const out = {};
+    for (const binding of spec2.bindings) {
+      const controlled = isControlled(el, binding);
+      const attr = controlled ? binding.attr : (_a4 = binding.defaultAttr) != null ? _a4 : binding.attr;
+      let value = readKind(el, attr, binding.kind);
+      const format = (_b = options.format) == null ? void 0 : _b[binding.prop];
+      if (format && typeof value === "string") value = format(value);
+      if (controlled) {
+        out[binding.prop] = value;
+      } else {
+        const name = binding.prop;
+        out[`default${name.charAt(0).toUpperCase()}${name.slice(1)}`] = value;
+      }
+    }
+    return out;
+  }
+  function readUpdatedProps(el, spec2, before, options = {}) {
+    var _a4;
+    const out = {};
+    for (const binding of spec2.bindings) {
+      if (!isControlled(el, binding)) continue;
+      const keys = [binding.attr, binding.defaultAttr].filter((k) => Boolean(k));
+      if (!anyDatasetKeyChanged(before, el, keys)) continue;
+      let value = readKind(el, binding.attr, binding.kind);
+      const format = (_a4 = options.format) == null ? void 0 : _a4[binding.prop];
+      if (format && typeof value === "string") value = format(value);
+      out[binding.prop] = value;
+    }
+    return out;
+  }
+  function bindOpen(el) {
+    return getBoolean(el, "controlled") ? { value: getBoolean(el, "open") } : { defaultValue: getBoolean(el, "defaultOpen") };
+  }
+  function readUpdatedOpen(el, before) {
+    if (!getBoolean(el, "controlled")) return {};
+    if (!datasetKeyChanged(before, el, "open")) return {};
+    return { open: getBoolean(el, "open") };
+  }
+  function readOpenOrDefault(el) {
+    return getBoolean(el, "controlled") ? getBoolean(el, "open") : getBoolean(el, "defaultOpen");
+  }
+  function numberFormat(step) {
+    return (raw) => formatDisplayValue(raw, step);
+  }
+  var z2;
+  var init_chunk_7I36NYBS = __esm({
+    "../priv/static/chunks/chunk-7I36NYBS.mjs"() {
+      "use strict";
+      init_chunk_SI5TSDRV();
+      init_chunk_5XOOQWGS();
+      z2 = (s) => s === void 0 ? null : s;
+    }
+  });
+
+  // ../priv/static/chunks/chunk-TQP7BMWF.mjs
   function isValidKey(e) {
     return !(e.metaKey || !isMac() && e.altKey || e.ctrlKey || e.key === "Control" || e.key === "Shift" || e.key === "Meta");
   }
@@ -8278,10 +8326,10 @@ var Corex = (() => {
     };
   }
   var nonTextInputTypes, interactiveContentSelector, state, listenerMap, FOCUS_VISIBLE_INPUT_KEYS, tearDownWindowFocusTracking;
-  var init_chunk_3N7GYGVR = __esm({
-    "../priv/static/chunks/chunk-3N7GYGVR.mjs"() {
+  var init_chunk_TQP7BMWF = __esm({
+    "../priv/static/chunks/chunk-TQP7BMWF.mjs"() {
       "use strict";
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       nonTextInputTypes = /* @__PURE__ */ new Set([
         "checkbox",
         "radio",
@@ -8509,19 +8557,20 @@ var Corex = (() => {
   function isChecked(checked) {
     return isIndeterminate(checked) ? false : !!checked;
   }
-  var anatomy5, parts6, getLabelId2, getHiddenInputId2, getRootEl3, getHiddenInputEl2, getLabelEl, syncHiddenInput, not2, machine5, parts25, Checkbox, CheckboxHook;
+  var anatomy5, parts6, getLabelId2, getHiddenInputId2, getRootEl3, getHiddenInputEl2, getLabelEl, syncHiddenInput, not2, machine5, parts25, Checkbox, BINDINGS, CheckboxHook;
   var init_checkbox = __esm({
     "../priv/static/checkbox.mjs"() {
       "use strict";
-      init_chunk_3NLKE25K();
-      init_chunk_XU6KMDRB();
-      init_chunk_3N7GYGVR();
-      init_chunk_NLISW7U2();
-      init_chunk_26SH5X2E();
-      init_chunk_JWFD6LO2();
-      init_chunk_GFZUNJEL();
+      init_chunk_MMEKNY5T();
+      init_chunk_OVJO4I7W();
+      init_chunk_7I36NYBS();
+      init_chunk_TQP7BMWF();
+      init_chunk_Z7OL3SC3();
+      init_chunk_GH2BSGY6();
+      init_chunk_SI5TSDRV();
+      init_chunk_PQOQYG4U();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy5 = createAnatomy("checkbox").parts("root", "label", "control", "indicator", "hiddenInput");
       parts6 = anatomy5.build();
       getLabelId2 = (ctx) => {
@@ -8728,6 +8777,17 @@ var Corex = (() => {
           }
         }
       };
+      BINDINGS = {
+        bindings: [
+          {
+            prop: "checked",
+            attr: "checked",
+            defaultAttr: "defaultChecked",
+            kind: "checked",
+            formFieldSync: true
+          }
+        ]
+      };
       CheckboxHook = createZagLiveHook({
         key: "checkbox",
         controlledKeys: ["checked"],
@@ -8737,7 +8797,7 @@ var Corex = (() => {
           const canPush = () => canPushEvent(hook.liveSocket);
           const zagCheckbox = new Checkbox(el, __spreadProps(__spreadValues({
             id: el.id
-          }, mountCheckedBinding(el)), {
+          }, bindProps(el, BINDINGS)), {
             disabled: getBoolean(el, "disabled"),
             name: getString(el, "name"),
             form: getString(el, "form"),
@@ -8829,7 +8889,7 @@ var Corex = (() => {
           return zagCheckbox;
         },
         update(hook, zagCheckbox) {
-          const checkedPatch = readUpdatedServerChecked(hook.el, hook.beforeAttrs);
+          const checkedPatch = readUpdatedProps(hook.el, BINDINGS, hook.beforeAttrs);
           zagCheckbox.updateProps(__spreadProps(__spreadValues({
             id: hook.el.id
           }, "checked" in checkedPatch ? { checked: checkedPatch.checked } : {}), {
@@ -8939,9 +8999,9 @@ var Corex = (() => {
   var init_clipboard = __esm({
     "../priv/static/clipboard.mjs"() {
       "use strict";
-      init_chunk_26SH5X2E();
+      init_chunk_GH2BSGY6();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy6 = createAnatomy("clipboard").parts("root", "control", "trigger", "indicator", "input", "label");
       parts7 = anatomy6.build();
       getInputId = (ctx) => {
@@ -9283,12 +9343,13 @@ var Corex = (() => {
   var init_collapsible = __esm({
     "../priv/static/collapsible.mjs"() {
       "use strict";
-      init_chunk_3TTPDPDA();
-      init_chunk_233FFHZ6();
-      init_chunk_JWFD6LO2();
-      init_chunk_GFZUNJEL();
+      init_chunk_CGXNHQNC();
+      init_chunk_7I36NYBS();
+      init_chunk_WRY7JOVA();
+      init_chunk_SI5TSDRV();
+      init_chunk_PQOQYG4U();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy7 = createAnatomy("collapsible").parts("root", "trigger", "content", "indicator");
       parts8 = anatomy7.build();
       getContentId = (ctx) => {
@@ -9617,7 +9678,7 @@ var Corex = (() => {
           const canPush = () => canPushEvent(hook.liveSocket);
           const collapsible = new Collapsible(el, __spreadProps(__spreadValues({
             id: el.id
-          }, readBooleanControlledZagProps(el, "open", "defaultOpen")), {
+          }, bindOpen(el)), {
             disabled: getBoolean(el, "disabled"),
             dir: getDir(el),
             onOpenChange: (details) => {
@@ -9660,12 +9721,7 @@ var Corex = (() => {
           return collapsible;
         },
         update(hook, collapsible) {
-          const openPatch = readBooleanControlledZagUpdate(
-            hook.el,
-            "open",
-            "defaultOpen",
-            hook.beforeAttrs
-          );
+          const openPatch = readUpdatedOpen(hook.el, hook.beforeAttrs);
           collapsible.updateProps(__spreadProps(__spreadValues({
             id: hook.el.id
           }, openPatch), {
@@ -9677,7 +9733,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-KIHLPUJS.mjs
+  // ../priv/static/chunks/chunk-VGUWRO4T.mjs
   function hasArraySubmitName(el) {
     return getString(el, "submitName") !== void 0;
   }
@@ -9690,14 +9746,14 @@ var Corex = (() => {
       });
     }
   }
-  var init_chunk_KIHLPUJS = __esm({
-    "../priv/static/chunks/chunk-KIHLPUJS.mjs"() {
+  var init_chunk_VGUWRO4T = __esm({
+    "../priv/static/chunks/chunk-VGUWRO4T.mjs"() {
       "use strict";
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
     }
   });
 
-  // ../priv/static/chunks/chunk-C4BQNVXY.mjs
+  // ../priv/static/chunks/chunk-YC7JDNXY.mjs
   function getPlacementDetails(placement) {
     if (!placement) return {
       side: void 0,
@@ -11101,10 +11157,10 @@ var Corex = (() => {
     };
   }
   var sides, min2, max2, round2, floor2, createCoords, oppositeSideMap, lrPlacement, rlPlacement, tbPlacement, btPlacement, MAX_RESET_COUNT, computePosition, arrow, flip, hide, originSides, offset, shift, limitShift, size, willChangeRe, containRe, isNotNone, isWebKitValue, noOffsets, SCROLLBAR_MAX, getElementRects, platform, offset2, shift2, flip2, size2, hide2, arrow2, limitShift2, computePosition2, toVar, cssVars, clamp22, getSideAxis2, rectMiddleware, shiftArrowMiddleware, defaultOptions, floatingStyleProps, arrowStyleProps, ARROW_FLOATING_STYLE;
-  var init_chunk_C4BQNVXY = __esm({
-    "../priv/static/chunks/chunk-C4BQNVXY.mjs"() {
+  var init_chunk_YC7JDNXY = __esm({
+    "../priv/static/chunks/chunk-YC7JDNXY.mjs"() {
       "use strict";
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       sides = ["top", "right", "bottom", "left"];
       min2 = Math.min;
       max2 = Math.max;
@@ -11824,7 +11880,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-6CKTKDN6.mjs
+  // ../priv/static/chunks/chunk-QW53NIRO.mjs
   function getElementById(node, id) {
     var _a4, _b, _c;
     const root = node.getRootNode();
@@ -12146,12 +12202,12 @@ var Corex = (() => {
     };
   }
   var INTERACTIVE_CONTAINER_ROLE, isInteractiveContainerRole, getAriaControls, isPointerEvent;
-  var init_chunk_6CKTKDN6 = __esm({
-    "../priv/static/chunks/chunk-6CKTKDN6.mjs"() {
+  var init_chunk_QW53NIRO = __esm({
+    "../priv/static/chunks/chunk-QW53NIRO.mjs"() {
       "use strict";
-      init_chunk_NB5GAKZS();
-      init_chunk_233FFHZ6();
-      init_chunk_BTA5ZNMK();
+      init_chunk_IAMLXHUD();
+      init_chunk_WRY7JOVA();
+      init_chunk_5XOOQWGS();
       INTERACTIVE_CONTAINER_ROLE = /* @__PURE__ */ new Set([
         "menu",
         "listbox",
@@ -12170,7 +12226,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-VRGM4NDC.mjs
+  // ../priv/static/chunks/chunk-MS556G77.mjs
   function isDismissable(dismissable, details) {
     if (typeof dismissable === "function") return dismissable(details);
     if (details.reason === "parent-close") return true;
@@ -12392,11 +12448,11 @@ var Corex = (() => {
     return style;
   }
   var shared2, layerStack, childListObserver3, restoreBody, unblocked, scheduled;
-  var init_chunk_VRGM4NDC = __esm({
-    "../priv/static/chunks/chunk-VRGM4NDC.mjs"() {
+  var init_chunk_MS556G77 = __esm({
+    "../priv/static/chunks/chunk-MS556G77.mjs"() {
       "use strict";
-      init_chunk_6CKTKDN6();
-      init_chunk_BTA5ZNMK();
+      init_chunk_QW53NIRO();
+      init_chunk_5XOOQWGS();
       shared2 = globalStore("layer-stack@2", () => ({
         layers: [],
         persistentLayers: [],
@@ -12661,7 +12717,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-CTIW43LU.mjs
+  // ../priv/static/chunks/chunk-744JC3ZM.mjs
   function isCaretAtStart(input) {
     if (!input) return false;
     try {
@@ -12748,14 +12804,14 @@ var Corex = (() => {
     }
     return newValue.length;
   }
-  var init_chunk_CTIW43LU = __esm({
-    "../priv/static/chunks/chunk-CTIW43LU.mjs"() {
+  var init_chunk_744JC3ZM = __esm({
+    "../priv/static/chunks/chunk-744JC3ZM.mjs"() {
       "use strict";
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
     }
   });
 
-  // ../priv/static/chunks/chunk-FYEQT2O2.mjs
+  // ../priv/static/chunks/chunk-AHOFB7YW.mjs
   function readFlipAttr(el) {
     const raw = el.dataset.positionFlip;
     if (raw == null) return void 0;
@@ -12800,14 +12856,14 @@ var Corex = (() => {
     if (hideWhenDetached !== void 0) options.hideWhenDetached = hideWhenDetached;
     return Object.keys(options).length > 0 ? options : void 0;
   }
-  var init_chunk_FYEQT2O2 = __esm({
-    "../priv/static/chunks/chunk-FYEQT2O2.mjs"() {
+  var init_chunk_AHOFB7YW = __esm({
+    "../priv/static/chunks/chunk-AHOFB7YW.mjs"() {
       "use strict";
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
     }
   });
 
-  // ../priv/static/chunks/chunk-3OL2GCQZ.mjs
+  // ../priv/static/chunks/chunk-LOSW7PLQ.mjs
   function getUsers(doc) {
     let map = users.get(doc);
     if (!map) users.set(doc, map = /* @__PURE__ */ new Map());
@@ -12920,10 +12976,10 @@ var Corex = (() => {
     };
   }
   var getId, DEBUG_ID, DEBUG_STYLES, CLEAR_DELAY, MIN_DELAY, INITIAL_DELAY, HIDDEN_STYLES, readyAt, users, writers;
-  var init_chunk_3OL2GCQZ = __esm({
-    "../priv/static/chunks/chunk-3OL2GCQZ.mjs"() {
+  var init_chunk_LOSW7PLQ = __esm({
+    "../priv/static/chunks/chunk-LOSW7PLQ.mjs"() {
       "use strict";
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       getId = (level) => `__live-region-${level}__`;
       DEBUG_ID = "__live-region-debug__";
       DEBUG_STYLES = "position:fixed;inset-inline:0;bottom:0;z-index:2147483647;padding:12px 16px;background:black;color:white;font-size:14px;line-height:20px;text-align:center;pointer-events:none;";
@@ -12987,7 +13043,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-7HCTGHC3.mjs
+  // ../priv/static/chunks/chunk-A2K7H5C6.mjs
   function createFilter(options) {
     const _a4 = options || {}, { locale = "en-US" } = _a4, rest = __objRest(_a4, ["locale"]);
     const collator = createCollator(locale, __spreadValues({
@@ -13774,11 +13830,11 @@ var Corex = (() => {
     return [...checked];
   }
   var PUNCTUATION, MAX, filter, isTypeaheadKey, _Symbol$iterator, own, has, valueOf, labelOf, disabledOf, MAP_SCAN_PASSES, ListCollection, GridCollection, Selection, getNextTreeSibling, getPreviousTreeSibling, treeIndex, IndexedTree, valueOf2, childrenOf, countOf, disabledOf2, stringOf;
-  var init_chunk_7HCTGHC3 = __esm({
-    "../priv/static/chunks/chunk-7HCTGHC3.mjs"() {
+  var init_chunk_A2K7H5C6 = __esm({
+    "../priv/static/chunks/chunk-A2K7H5C6.mjs"() {
       "use strict";
       init_chunk_4YBCP5B3();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       PUNCTUATION = new RegExp("\\p{P}", "gu");
       MAX = "\uFFFF";
       isTypeaheadKey = (event) => event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey;
@@ -14496,7 +14552,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-UBLSDSA4.mjs
+  // ../priv/static/chunks/chunk-C6S26R7F.mjs
   function stripLeadingC0AndSpace(destination) {
     let i = 0;
     while (i < destination.length && destination.charCodeAt(i) <= 32) {
@@ -14560,16 +14616,16 @@ var Corex = (() => {
     return true;
   }
   var REDIRECT_MODES, SCHEME_PREFIX;
-  var init_chunk_UBLSDSA4 = __esm({
-    "../priv/static/chunks/chunk-UBLSDSA4.mjs"() {
+  var init_chunk_C6S26R7F = __esm({
+    "../priv/static/chunks/chunk-C6S26R7F.mjs"() {
       "use strict";
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       REDIRECT_MODES = ["href", "patch", "navigate"];
       SCHEME_PREFIX = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
     }
   });
 
-  // ../priv/static/chunks/chunk-UQZUIC4I.mjs
+  // ../priv/static/chunks/chunk-M3AV7ZSA.mjs
   function connect8(service, normalize2) {
     const { context, prop, scope, computed, send, refs } = service;
     const disabled = prop("disabled");
@@ -15236,14 +15292,14 @@ var Corex = (() => {
     return result;
   }
   var anatomy8, parts9, collection, gridCollection, SELECT_ALL_VALUE, getContentId2, getListId, getLabelId4, getItemId3, getItemGroupId, getItemGroupLabelId, getListEl, getInputEl2, getSelectAllEl, getItemEl2, isShown, activeDescendantObserver, createMachine2, machine8, diff2;
-  var init_chunk_UQZUIC4I = __esm({
-    "../priv/static/chunks/chunk-UQZUIC4I.mjs"() {
+  var init_chunk_M3AV7ZSA = __esm({
+    "../priv/static/chunks/chunk-M3AV7ZSA.mjs"() {
       "use strict";
-      init_chunk_7HCTGHC3();
-      init_chunk_UBLSDSA4();
-      init_chunk_CW5WYETD();
-      init_chunk_3N7GYGVR();
-      init_chunk_BTA5ZNMK();
+      init_chunk_A2K7H5C6();
+      init_chunk_C6S26R7F();
+      init_chunk_HPKGPDNM();
+      init_chunk_TQP7BMWF();
+      init_chunk_5XOOQWGS();
       anatomy8 = createAnatomy("listbox").parts("empty", "label", "input", "item", "itemText", "itemIndicator", "itemGroup", "itemGroupLabel", "content", "list", "root", "valueText");
       parts9 = anatomy8.build();
       collection = (options) => {
@@ -16850,29 +16906,30 @@ var Corex = (() => {
   var init_combobox = __esm({
     "../priv/static/combobox.mjs"() {
       "use strict";
-      init_chunk_KIHLPUJS();
-      init_chunk_C4BQNVXY();
-      init_chunk_VRGM4NDC();
-      init_chunk_CTIW43LU();
-      init_chunk_6CKTKDN6();
-      init_chunk_FYEQT2O2();
-      init_chunk_3OL2GCQZ();
-      init_chunk_UQZUIC4I();
-      init_chunk_7HCTGHC3();
-      init_chunk_UBLSDSA4();
+      init_chunk_VGUWRO4T();
+      init_chunk_YC7JDNXY();
+      init_chunk_MS556G77();
+      init_chunk_744JC3ZM();
+      init_chunk_QW53NIRO();
+      init_chunk_AHOFB7YW();
+      init_chunk_LOSW7PLQ();
+      init_chunk_M3AV7ZSA();
+      init_chunk_A2K7H5C6();
+      init_chunk_C6S26R7F();
       init_chunk_4YBCP5B3();
       init_chunk_WE5UQLGX();
-      init_chunk_CW5WYETD();
-      init_chunk_6EUVTNTU();
-      init_chunk_NB5GAKZS();
-      init_chunk_3N7GYGVR();
-      init_chunk_NLISW7U2();
-      init_chunk_26SH5X2E();
-      init_chunk_233FFHZ6();
-      init_chunk_JWFD6LO2();
-      init_chunk_GFZUNJEL();
+      init_chunk_PDUCMOD3();
+      init_chunk_HPKGPDNM();
+      init_chunk_LGQNYI4H();
+      init_chunk_IAMLXHUD();
+      init_chunk_TQP7BMWF();
+      init_chunk_Z7OL3SC3();
+      init_chunk_GH2BSGY6();
+      init_chunk_WRY7JOVA();
+      init_chunk_SI5TSDRV();
+      init_chunk_PQOQYG4U();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy9 = createAnatomy("combobox").parts("empty", "root", "clearTrigger", "content", "control", "input", "item", "itemGroup", "itemGroupLabel", "itemIndicator", "itemText", "label", "list", "positioner", "separator", "trigger", "chipGroup", "chip", "chipRemoveTrigger", "hiddenInput");
       parts10 = anatomy9.build();
       collection2 = (options) => {
@@ -18756,7 +18813,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-RJ7O6UZB.mjs
+  // ../priv/static/chunks/chunk-OTWAXN65.mjs
   function getClickInteraction(event, pointerType) {
     if (event.detail === 0) return "keyboard";
     if (pointerType) return pointerType;
@@ -19402,17 +19459,17 @@ var Corex = (() => {
     return items.filter((item) => item != null);
   }
   var containerObserver, activeFocusTraps, sharedTrapStack, FocusTrap, isKeyboardEvent, isTabEvent, isKeyForward, isKeyBackward, isEscapeEvent, isSelectableInput, shared3, expandedObserver, getHost, correctTargets, getShadowScopes, KEEP_SELECTOR, isIgnoredNode, applyAttributeToOthers, walkTreeOutside, supportsInert, LOCK_ATTR, LOCKED_OVERFLOW, lockMap, attributeObserver, pendingReturnFocus, restarts;
-  var init_chunk_RJ7O6UZB = __esm({
-    "../priv/static/chunks/chunk-RJ7O6UZB.mjs"() {
+  var init_chunk_OTWAXN65 = __esm({
+    "../priv/static/chunks/chunk-OTWAXN65.mjs"() {
       "use strict";
-      init_chunk_G37B2RO6();
-      init_chunk_3TTPDPDA();
-      init_chunk_VRGM4NDC();
-      init_chunk_6CKTKDN6();
-      init_chunk_NB5GAKZS();
-      init_chunk_3N7GYGVR();
-      init_chunk_233FFHZ6();
-      init_chunk_BTA5ZNMK();
+      init_chunk_XWSQJ2K6();
+      init_chunk_CGXNHQNC();
+      init_chunk_MS556G77();
+      init_chunk_QW53NIRO();
+      init_chunk_IAMLXHUD();
+      init_chunk_TQP7BMWF();
+      init_chunk_WRY7JOVA();
+      init_chunk_5XOOQWGS();
       containerObserver = /* @__PURE__ */ createSharedMutationObserver({
         subtree: true,
         childList: true,
@@ -20276,9 +20333,9 @@ var Corex = (() => {
       xChannel,
       yChannel
     });
-    const z2 = color.getChannelValue(zChannel);
+    const z3 = color.getChannelValue(zChannel);
     const { minValue, maxValue } = color.getChannelRange(zChannel);
-    const alpha = (z2 - minValue) / (maxValue - minValue);
+    const alpha = (z3 - minValue) / (maxValue - minValue);
     const sides2 = ["top", dirProp === "rtl" ? "left" : "right"];
     const format = color.getFormat();
     const at = (flip3) => [sides2[Number(flip3)], sides2[Number(!flip3)]];
@@ -20298,7 +20355,7 @@ var Corex = (() => {
         const [a, b] = at(xChannel === (zChannel === "red" ? "green" : "red"));
         const rgb = (x, y) => {
           const v = [x, y];
-          v.splice(index, 0, z2);
+          v.splice(index, 0, z3);
           return `rgb(${v.join(",")})`;
         };
         return {
@@ -20310,10 +20367,10 @@ var Corex = (() => {
         const [a, b] = at(xChannel !== "saturation");
         const background = format === "hsla" ? [`linear-gradient(to ${a}, hsla(0,0%,0%,1) 0%, hsla(0,0%,0%,0) 50%, hsla(0,0%,100%,0) 50%, hsla(0,0%,100%,1) 100%)`, `linear-gradient(to ${b},hsl(0,0%,50%),hsla(0,0%,50%,0))`] : [`linear-gradient(to ${a},hsl(0,0%,0%),hsla(0,0%,0%,0))`, `linear-gradient(to ${b},hsl(0,0%,100%),hsla(0,0%,100%,0))`];
         const base = displayP3 && format === "hsba" ? getDisplayP3HsbCss(new ColorValue("hsba", [
-          z2,
+          z3,
           100,
           100
-        ], 1)) : `hsl(${z2}, 100%, 50%)`;
+        ], 1)) : `hsl(${z3}, 100%, 50%)`;
         return {
           areaStyles: {},
           areaGradientStyles: { background: [...background, base].join(",") }
@@ -20348,7 +20405,7 @@ var Corex = (() => {
       case "lightness": {
         if (format === "oklab") {
           const [a2, b2] = at(xChannel === "b");
-          const l = z2 === 0 ? "none" : `${(z2 * 100).toFixed(2)}%`;
+          const l = z3 === 0 ? "none" : `${(z3 * 100).toFixed(2)}%`;
           const mask = `linear-gradient(to ${b2}, black, transparent)`;
           const plane = (y) => `linear-gradient(to ${a2} in oklab, oklab(${l} -100% ${y}), oklab(${l} 100% ${y}))`;
           return {
@@ -20363,7 +20420,7 @@ var Corex = (() => {
         const [a, b] = at(xChannel === "hue");
         return {
           areaStyles: {},
-          areaGradientStyles: { backgroundImage: [`linear-gradient(to ${b},hsl(0,0%,${z2}%),hsla(0,0%,${z2}%,0))`, `linear-gradient(to ${a},${hueStops((h) => `hsl(${h},100%,${z2}%)`, 360)})`].join(",") }
+          areaGradientStyles: { backgroundImage: [`linear-gradient(to ${b},hsl(0,0%,${z3}%),hsla(0,0%,${z3}%,0))`, `linear-gradient(to ${a},${hueStops((h) => `hsl(${h},100%,${z3}%)`, 360)})`].join(",") }
         };
       }
     }
@@ -20589,12 +20646,12 @@ var Corex = (() => {
     if (!space || tokens.length !== 3) return;
     const v = tokens.map((t) => t.toLowerCase() === "none" ? 0 : cssValue(t));
     if (v.some((n) => n === void 0)) return;
-    const [x, y, z2] = v;
+    const [x, y, z3] = v;
     const pct = (i, of, n) => tokens[i].endsWith("%") ? n * of : n;
     switch (space) {
       case "hwb": {
         const w = tokens[1].endsWith("%") ? y : y / 100;
-        const b = tokens[2].endsWith("%") ? z2 : z2 / 100;
+        const b = tokens[2].endsWith("%") ? z3 : z3 / 100;
         const total = w + b;
         const brightness = total >= 1 ? w / total : 1 - b;
         const saturation = total >= 1 || brightness === 0 ? 0 : 1 - w / brightness;
@@ -20608,19 +20665,19 @@ var Corex = (() => {
         return new ColorValue("rgba", [
           x,
           y,
-          z2
+          z3
         ].map((n) => clampValue(n * 255, 0, 255)), alpha);
       case "lab":
         return okFromLinear(labToLinearRgb([
           pct(0, 100, x),
           pct(1, 125, y),
-          pct(2, 125, z2)
+          pct(2, 125, z3)
         ]), alpha);
       case "lch": {
         const lab = fromPolar([
           pct(0, 100, x),
           pct(1, 150, y),
-          z2
+          z3
         ]);
         return okFromLinear(labToLinearRgb(lab), alpha).toFormat("oklch");
       }
@@ -20629,7 +20686,7 @@ var Corex = (() => {
     return toLinear2 && okFromLinear(toLinear2([
       x,
       y,
-      z2
+      z3
     ]), alpha);
   }
   function isValidHex(value) {
@@ -21593,27 +21650,28 @@ var Corex = (() => {
   var init_color_picker = __esm({
     "../priv/static/color-picker.mjs"() {
       "use strict";
-      init_chunk_RJ7O6UZB();
+      init_chunk_OTWAXN65();
       init_chunk_FJFJYKXU();
-      init_chunk_6FAYS764();
-      init_chunk_5PMDW55Y();
-      init_chunk_G37B2RO6();
-      init_chunk_XU6KMDRB();
-      init_chunk_3TTPDPDA();
-      init_chunk_C4BQNVXY();
-      init_chunk_VRGM4NDC();
-      init_chunk_6CKTKDN6();
-      init_chunk_FYEQT2O2();
+      init_chunk_RNN5POQZ();
+      init_chunk_IIFX4CRV();
+      init_chunk_XWSQJ2K6();
+      init_chunk_OVJO4I7W();
+      init_chunk_CGXNHQNC();
+      init_chunk_YC7JDNXY();
+      init_chunk_MS556G77();
+      init_chunk_QW53NIRO();
+      init_chunk_AHOFB7YW();
       init_chunk_WE5UQLGX();
-      init_chunk_NB5GAKZS();
-      init_chunk_3N7GYGVR();
-      init_chunk_NLISW7U2();
-      init_chunk_26SH5X2E();
-      init_chunk_233FFHZ6();
-      init_chunk_JWFD6LO2();
-      init_chunk_GFZUNJEL();
+      init_chunk_PDUCMOD3();
+      init_chunk_IAMLXHUD();
+      init_chunk_TQP7BMWF();
+      init_chunk_Z7OL3SC3();
+      init_chunk_GH2BSGY6();
+      init_chunk_WRY7JOVA();
+      init_chunk_SI5TSDRV();
+      init_chunk_PQOQYG4U();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy10 = createAnatomy("color-picker", [
         "root",
         "label",
@@ -21646,10 +21704,10 @@ var Corex = (() => {
       clamp01 = (x) => x < 0 ? 0 : x > 1 ? 1 : x;
       toLinear = (c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
       fromLinear = (c) => c <= 31308e-7 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
-      mul = (m, [x, y, z2]) => [
-        m[0] * x + m[1] * y + m[2] * z2,
-        m[3] * x + m[4] * y + m[5] * z2,
-        m[6] * x + m[7] * y + m[8] * z2
+      mul = (m, [x, y, z3]) => [
+        m[0] * x + m[1] * y + m[2] * z3,
+        m[3] * x + m[4] * y + m[5] * z3,
+        m[6] * x + m[7] * y + m[8] * z3
       ];
       RGB_LMS = [
         0.4122214708,
@@ -21753,12 +21811,12 @@ var Corex = (() => {
       labToLinearRgb = ([L, a, b]) => {
         const y = (L + 16) / 116;
         const x = a / 500 + y;
-        const z2 = y - b / 200;
+        const z3 = y - b / 200;
         const f = (t) => t ** 3 > EPSILON2 ? t ** 3 : (116 * t - 16) / KAPPA;
         return xyzD50ToLinearRgb([
           f(x) * D50_WHITE[0],
           (L > KAPPA * EPSILON2 ? y ** 3 : L / KAPPA) * D50_WHITE[1],
-          f(z2) * D50_WHITE[2]
+          f(z3) * D50_WHITE[2]
         ]);
       };
       fromPolar = ([L, C, H]) => {
@@ -22060,11 +22118,11 @@ var Corex = (() => {
         }
         toJSON() {
           const [a, b, c, alpha] = SPACES[this.f].json;
-          const [x, y, z2] = this.v.map(read);
+          const [x, y, z3] = this.v.map(read);
           return {
             [a]: x,
             [b]: y,
-            [c]: z2,
+            [c]: z3,
             [alpha]: this.alpha
           };
         }
@@ -25798,25 +25856,26 @@ var Corex = (() => {
   var init_date_picker = __esm({
     "../priv/static/date-picker.mjs"() {
       "use strict";
-      init_chunk_RJ7O6UZB();
-      init_chunk_6FAYS764();
-      init_chunk_5PMDW55Y();
-      init_chunk_G37B2RO6();
-      init_chunk_XU6KMDRB();
-      init_chunk_3TTPDPDA();
-      init_chunk_C4BQNVXY();
-      init_chunk_VRGM4NDC();
-      init_chunk_6CKTKDN6();
-      init_chunk_FYEQT2O2();
-      init_chunk_3OL2GCQZ();
-      init_chunk_NB5GAKZS();
-      init_chunk_3N7GYGVR();
-      init_chunk_NLISW7U2();
-      init_chunk_26SH5X2E();
-      init_chunk_233FFHZ6();
-      init_chunk_JWFD6LO2();
+      init_chunk_OTWAXN65();
+      init_chunk_RNN5POQZ();
+      init_chunk_IIFX4CRV();
+      init_chunk_XWSQJ2K6();
+      init_chunk_OVJO4I7W();
+      init_chunk_CGXNHQNC();
+      init_chunk_YC7JDNXY();
+      init_chunk_MS556G77();
+      init_chunk_QW53NIRO();
+      init_chunk_AHOFB7YW();
+      init_chunk_LOSW7PLQ();
+      init_chunk_PDUCMOD3();
+      init_chunk_IAMLXHUD();
+      init_chunk_TQP7BMWF();
+      init_chunk_Z7OL3SC3();
+      init_chunk_GH2BSGY6();
+      init_chunk_WRY7JOVA();
+      init_chunk_SI5TSDRV();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy11 = createAnatomy("date-picker").parts("clearTrigger", "content", "control", "input", "label", "monthSelect", "nextTrigger", "positioner", "presetTrigger", "previousTrigger", "rangeText", "root", "table", "tableBody", "tableCell", "tableCellTrigger", "tableHead", "tableHeader", "tableRow", "trigger", "view", "viewControl", "viewTrigger", "yearSelect");
       parts12 = anatomy11.build();
       $93635573935797de$var$EPOCH = 1721426;
@@ -27986,7 +28045,9 @@ var Corex = (() => {
             const viewControl = dayView.querySelector(partSelector(parts29.viewControl));
             if (viewControl)
               this.spreadProps(viewControl, this.api.getViewControlProps({ view: "year" }));
-            const previousTrigger = dayView.querySelector(partSelector(parts29.previousTrigger));
+            const previousTrigger = dayView.querySelector(
+              partSelector(parts29.previousTrigger)
+            );
             if (previousTrigger) this.spreadProps(previousTrigger, this.api.getPreviousTriggerProps());
             const viewTrigger = dayView.querySelector(partSelector(parts29.viewTrigger));
             if (viewTrigger) {
@@ -28005,7 +28066,9 @@ var Corex = (() => {
             const viewControl = monthView.querySelector(partSelector(parts29.viewControl));
             if (viewControl)
               this.spreadProps(viewControl, this.api.getViewControlProps({ view: "month" }));
-            const previousTrigger = monthView.querySelector(partSelector(parts29.previousTrigger));
+            const previousTrigger = monthView.querySelector(
+              partSelector(parts29.previousTrigger)
+            );
             if (previousTrigger)
               this.spreadProps(previousTrigger, this.api.getPreviousTriggerProps({ view: "month" }));
             const viewTrigger = monthView.querySelector(partSelector(parts29.viewTrigger));
@@ -28023,7 +28086,9 @@ var Corex = (() => {
             const viewControl = yearView.querySelector(partSelector(parts29.viewControl));
             if (viewControl)
               this.spreadProps(viewControl, this.api.getViewControlProps({ view: "year" }));
-            const previousTrigger = yearView.querySelector(partSelector(parts29.previousTrigger));
+            const previousTrigger = yearView.querySelector(
+              partSelector(parts29.previousTrigger)
+            );
             if (previousTrigger)
               this.spreadProps(previousTrigger, this.api.getPreviousTriggerProps({ view: "year" }));
             const decadeText = yearView.querySelector("[data-date-picker-decade]");
@@ -28528,18 +28593,19 @@ var Corex = (() => {
   var init_dialog = __esm({
     "../priv/static/dialog.mjs"() {
       "use strict";
-      init_chunk_RJ7O6UZB();
-      init_chunk_5WRMTCYZ();
-      init_chunk_G37B2RO6();
-      init_chunk_3TTPDPDA();
-      init_chunk_VRGM4NDC();
-      init_chunk_6CKTKDN6();
-      init_chunk_NB5GAKZS();
-      init_chunk_3N7GYGVR();
-      init_chunk_233FFHZ6();
-      init_chunk_JWFD6LO2();
+      init_chunk_OTWAXN65();
+      init_chunk_3TTWBTSH();
+      init_chunk_XWSQJ2K6();
+      init_chunk_CGXNHQNC();
+      init_chunk_7I36NYBS();
+      init_chunk_MS556G77();
+      init_chunk_QW53NIRO();
+      init_chunk_IAMLXHUD();
+      init_chunk_TQP7BMWF();
+      init_chunk_WRY7JOVA();
+      init_chunk_SI5TSDRV();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy12 = createAnatomy("dialog").parts("trigger", "backdrop", "positioner", "content", "title", "description", "closeTrigger");
       parts13 = anatomy12.build();
       getContentId6 = (ctx) => {
@@ -28801,13 +28867,13 @@ var Corex = (() => {
           const self = hook;
           const pushEvent = hook.pushEvent.bind(hook);
           const canPush = () => canPushEvent(hook.liveSocket);
-          self.lastOpen = readControlledOrDefaultBoolean(el, "open", "defaultOpen");
-          const dialog = new Dialog(el, __spreadProps(__spreadValues(__spreadValues({}, readDialogLayoutProps(el)), readBooleanControlledZagProps(el, "open", "defaultOpen")), {
+          self.lastOpen = readOpenOrDefault(el);
+          const dialog = new Dialog(el, __spreadProps(__spreadValues(__spreadValues({}, readDialogLayoutProps(el)), bindOpen(el)), {
             "aria-label": dialogInitialAriaLabel(el),
             onOpenChange: (details) => {
               var _a4;
               const controlled = getBoolean(el, "controlled");
-              const previousOpen = controlled ? readControlledOrDefaultBoolean(el, "open", "defaultOpen") : (_a4 = self.lastOpen) != null ? _a4 : false;
+              const previousOpen = controlled ? readOpenOrDefault(el) : (_a4 = self.lastOpen) != null ? _a4 : false;
               if (!controlled) {
                 self.lastOpen = details.open;
               }
@@ -29105,13 +29171,13 @@ var Corex = (() => {
   var init_editable = __esm({
     "../priv/static/editable.mjs"() {
       "use strict";
-      init_chunk_CTIW43LU();
-      init_chunk_6CKTKDN6();
-      init_chunk_NB5GAKZS();
-      init_chunk_NLISW7U2();
-      init_chunk_233FFHZ6();
+      init_chunk_744JC3ZM();
+      init_chunk_QW53NIRO();
+      init_chunk_IAMLXHUD();
+      init_chunk_Z7OL3SC3();
+      init_chunk_WRY7JOVA();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy13 = createAnatomy("editable").parts("preview", "input");
       parts14 = anatomy13.build();
       getPreviewId = (ctx) => {
@@ -29453,10 +29519,7 @@ var Corex = (() => {
           if (inputEl) this.spreadProps(inputEl, this.api.getInputProps());
           const previewEl = this.queryPart(parts211.preview);
           if (previewEl) {
-            this.spreadProps(
-              previewEl,
-              this.api.getPreviewProps({ value: (_c = this.api.editingValue) != null ? _c : "" })
-            );
+            this.spreadProps(previewEl, this.api.getPreviewProps({ value: (_c = this.api.editingValue) != null ? _c : "" }));
           }
           const canEdit = !disabled && !readOnly;
           const editTriggerEl = this.queryPart(corex.editTrigger);
@@ -29525,14 +29588,7 @@ var Corex = (() => {
             },
             onCancel: () => {
               var _a5;
-              notifyEditableValueChange(
-                el,
-                pushEvent,
-                canPush,
-                (_a5 = hook.committed) != null ? _a5 : "",
-                hook,
-                initialValue
-              );
+              notifyEditableValueChange(el, pushEvent, canPush, (_a5 = hook.committed) != null ? _a5 : "", hook, initialValue);
             }
           }));
           hook.editable = zag;
@@ -30765,13 +30821,13 @@ var Corex = (() => {
       "use strict";
       init_chunk_QJYK6FGA();
       init_chunk_FJFJYKXU();
-      init_chunk_3OL2GCQZ();
+      init_chunk_LOSW7PLQ();
       init_chunk_4YBCP5B3();
       init_chunk_WE5UQLGX();
-      init_chunk_NLISW7U2();
-      init_chunk_26SH5X2E();
+      init_chunk_Z7OL3SC3();
+      init_chunk_GH2BSGY6();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy14 = createAnatomy("file-upload").parts("root", "dropzone", "item", "itemRemoveTrigger", "itemGroup", "itemName", "itemPreview", "itemPreviewImage", "itemSizeText", "label", "trigger", "clearTrigger", "hiddenInput");
       parts15 = anatomy14.build();
       getItemEntry = (item) => typeof item.getAsEntry === "function" ? item.getAsEntry() : typeof item.webkitGetAsEntry === "function" ? item.webkitGetAsEntry() : null;
@@ -32597,18 +32653,18 @@ var Corex = (() => {
     "../priv/static/floating-panel.mjs"() {
       "use strict";
       init_chunk_BFSVUAUG();
-      init_chunk_6FAYS764();
-      init_chunk_5PMDW55Y();
-      init_chunk_G37B2RO6();
-      init_chunk_XU6KMDRB();
-      init_chunk_FYEQT2O2();
-      init_chunk_3OL2GCQZ();
-      init_chunk_CW5WYETD();
-      init_chunk_6EUVTNTU();
-      init_chunk_NB5GAKZS();
-      init_chunk_GFZUNJEL();
+      init_chunk_RNN5POQZ();
+      init_chunk_IIFX4CRV();
+      init_chunk_XWSQJ2K6();
+      init_chunk_OVJO4I7W();
+      init_chunk_AHOFB7YW();
+      init_chunk_LOSW7PLQ();
+      init_chunk_HPKGPDNM();
+      init_chunk_LGQNYI4H();
+      init_chunk_IAMLXHUD();
+      init_chunk_PQOQYG4U();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy15 = createAnatomy("floating-panel").parts("trigger", "positioner", "content", "header", "body", "title", "resizeTrigger", "dragTrigger", "stageTrigger", "closeTrigger", "control");
       parts16 = anatomy15.build();
       getContentId7 = (ctx) => {
@@ -33582,19 +33638,20 @@ var Corex = (() => {
   var init_listbox = __esm({
     "../priv/static/listbox.mjs"() {
       "use strict";
-      init_chunk_UQZUIC4I();
-      init_chunk_7HCTGHC3();
-      init_chunk_UBLSDSA4();
+      init_chunk_M3AV7ZSA();
+      init_chunk_A2K7H5C6();
+      init_chunk_C6S26R7F();
       init_chunk_4YBCP5B3();
       init_chunk_WE5UQLGX();
-      init_chunk_CW5WYETD();
-      init_chunk_6EUVTNTU();
-      init_chunk_NB5GAKZS();
-      init_chunk_3N7GYGVR();
-      init_chunk_JWFD6LO2();
-      init_chunk_GFZUNJEL();
+      init_chunk_PDUCMOD3();
+      init_chunk_HPKGPDNM();
+      init_chunk_LGQNYI4H();
+      init_chunk_IAMLXHUD();
+      init_chunk_TQP7BMWF();
+      init_chunk_SI5TSDRV();
+      init_chunk_PQOQYG4U();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       parts17 = anatomy8.build();
       Listbox = class extends Component {
         constructor(el, props) {
@@ -33933,9 +33990,9 @@ var Corex = (() => {
   var init_marquee = __esm({
     "../priv/static/marquee.mjs"() {
       "use strict";
-      init_chunk_GFZUNJEL();
+      init_chunk_PQOQYG4U();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy16 = createAnatomy("marquee").parts("root", "viewport", "content", "edge", "item");
       parts18 = anatomy16.build();
       dom = {
@@ -35551,28 +35608,28 @@ var Corex = (() => {
   var init_menu = __esm({
     "../priv/static/menu.mjs"() {
       "use strict";
-      init_chunk_RJ7O6UZB();
-      init_chunk_G37B2RO6();
-      init_chunk_3NLKE25K();
-      init_chunk_XU6KMDRB();
-      init_chunk_3TTPDPDA();
-      init_chunk_C4BQNVXY();
-      init_chunk_VRGM4NDC();
-      init_chunk_6CKTKDN6();
-      init_chunk_FYEQT2O2();
-      init_chunk_UQZUIC4I();
-      init_chunk_7HCTGHC3();
-      init_chunk_UBLSDSA4();
+      init_chunk_OTWAXN65();
+      init_chunk_XWSQJ2K6();
+      init_chunk_MMEKNY5T();
+      init_chunk_OVJO4I7W();
+      init_chunk_CGXNHQNC();
+      init_chunk_YC7JDNXY();
+      init_chunk_MS556G77();
+      init_chunk_QW53NIRO();
+      init_chunk_AHOFB7YW();
+      init_chunk_M3AV7ZSA();
+      init_chunk_A2K7H5C6();
+      init_chunk_C6S26R7F();
       init_chunk_4YBCP5B3();
       init_chunk_WE5UQLGX();
-      init_chunk_CW5WYETD();
-      init_chunk_6EUVTNTU();
-      init_chunk_NB5GAKZS();
-      init_chunk_3N7GYGVR();
-      init_chunk_233FFHZ6();
-      init_chunk_GFZUNJEL();
+      init_chunk_HPKGPDNM();
+      init_chunk_LGQNYI4H();
+      init_chunk_IAMLXHUD();
+      init_chunk_TQP7BMWF();
+      init_chunk_WRY7JOVA();
+      init_chunk_PQOQYG4U();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy17 = createAnatomy("menu").parts("arrow", "arrowTip", "content", "contextTrigger", "empty", "indicator", "input", "item", "itemGroup", "itemGroupLabel", "itemIndicator", "itemText", "list", "positioner", "separator", "trigger", "triggerItem", "viewport");
       parts19 = anatomy17.build();
       getTriggerId6 = (ctx, value) => {
@@ -37799,11 +37856,28 @@ var Corex = (() => {
     }
     zag.machine.service.send({ type: "VALUE.SET", value: trimmed });
   }
+  function numberBindings() {
+    return {
+      bindings: [
+        {
+          prop: "value",
+          attr: "value",
+          defaultAttr: "defaultValue",
+          kind: "string",
+          formFieldSync: true
+        }
+      ]
+    };
+  }
+  function numberFormatters(el) {
+    var _a4;
+    return { value: numberFormat((_a4 = getNumber(el, "step")) != null ? _a4 : 1) };
+  }
   function initialDisplayValue(el) {
     var _a4, _b;
-    const binding = mountNumberBinding(el);
-    if ("value" in binding) return (_a4 = binding.value) != null ? _a4 : "";
-    return (_b = binding.defaultValue) != null ? _b : "";
+    const step = (_a4 = getNumber(el, "step")) != null ? _a4 : 1;
+    const raw = (_b = getBoolean(el, "controlled") || getBoolean(el, "formField") ? getString(el, "value") : getString(el, "defaultValue")) != null ? _b : "";
+    return raw === "" ? "" : numberFormat(step)(raw);
   }
   function bindFormSubmitFlush(el, zag) {
     const form = el.closest("form");
@@ -37821,7 +37895,7 @@ var Corex = (() => {
     const step = (_a4 = getNumber(el, "step")) != null ? _a4 : 1;
     return __spreadProps(__spreadValues({
       id: el.id
-    }, mountNumberBinding(el)), {
+    }, bindProps(el, numberBindings(), { format: numberFormatters(el) })), {
       min: getNumber(el, "min"),
       max: getNumber(el, "max"),
       step,
@@ -37878,20 +37952,21 @@ var Corex = (() => {
       "use strict";
       init_chunk_QJYK6FGA();
       init_chunk_FJFJYKXU();
-      init_chunk_6FAYS764();
-      init_chunk_5PMDW55Y();
-      init_chunk_G37B2RO6();
-      init_chunk_3NLKE25K();
-      init_chunk_XU6KMDRB();
-      init_chunk_CTIW43LU();
+      init_chunk_RNN5POQZ();
+      init_chunk_IIFX4CRV();
+      init_chunk_XWSQJ2K6();
+      init_chunk_MMEKNY5T();
+      init_chunk_OVJO4I7W();
+      init_chunk_7I36NYBS();
+      init_chunk_744JC3ZM();
       init_chunk_4YBCP5B3();
       init_chunk_WE5UQLGX();
-      init_chunk_NLISW7U2();
-      init_chunk_26SH5X2E();
-      init_chunk_JWFD6LO2();
-      init_chunk_GFZUNJEL();
+      init_chunk_Z7OL3SC3();
+      init_chunk_GH2BSGY6();
+      init_chunk_SI5TSDRV();
+      init_chunk_PQOQYG4U();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy18 = createAnatomy("numberInput").parts("root", "label", "input", "control", "valueText", "incrementTrigger", "decrementTrigger", "scrubber", "scrubberCursor", "hiddenInput");
       parts20 = anatomy18.build();
       getInputId6 = (ctx) => {
@@ -38808,7 +38883,9 @@ var Corex = (() => {
           if (getBoolean(el, "fieldUsed")) {
             hook.fieldTouched = true;
           }
-          const valuePatch = readUpdatedServerNumber(el, hook.beforeAttrs);
+          const valuePatch = readUpdatedProps(el, numberBindings(), hook.beforeAttrs, {
+            format: numberFormatters(el)
+          });
           if (valuePatch.value === "") {
             zag.api.clearValue();
             zag.updateProps(__spreadValues(__spreadValues({}, numberInputPropsForUpdate(el)), valuePatch.step !== void 0 ? { step: valuePatch.step } : {}));
@@ -39201,9 +39278,9 @@ var Corex = (() => {
   var init_pagination = __esm({
     "../priv/static/pagination.mjs"() {
       "use strict";
-      init_chunk_UBLSDSA4();
+      init_chunk_C6S26R7F();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy19 = createAnatomy("pagination").parts("root", "item", "ellipsis", "firstTrigger", "previousTrigger", "nextTrigger", "lastTrigger");
       parts21 = anatomy19.build();
       getItemId6 = (ctx, page) => {
@@ -39714,7 +39791,7 @@ var Corex = (() => {
     "../priv/static/password-input.mjs"() {
       "use strict";
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy20 = createAnatomy("password-input").parts("root", "input", "label", "control", "indicator", "visibilityTrigger");
       parts30 = anatomy20.build();
       getInputId7 = (ctx) => {
@@ -40441,13 +40518,14 @@ var Corex = (() => {
   var init_pin_input = __esm({
     "../priv/static/pin-input.mjs"() {
       "use strict";
-      init_chunk_KIHLPUJS();
-      init_chunk_CTIW43LU();
-      init_chunk_NLISW7U2();
-      init_chunk_26SH5X2E();
-      init_chunk_JWFD6LO2();
+      init_chunk_VGUWRO4T();
+      init_chunk_744JC3ZM();
+      init_chunk_PDUCMOD3();
+      init_chunk_Z7OL3SC3();
+      init_chunk_GH2BSGY6();
+      init_chunk_SI5TSDRV();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy21 = createAnatomy("pinInput").parts("root", "label", "input", "control", "hiddenInput");
       parts31 = anatomy21.build();
       getRootId = (ctx) => {
@@ -41213,13 +41291,14 @@ var Corex = (() => {
   var init_radio_group = __esm({
     "../priv/static/radio-group.mjs"() {
       "use strict";
-      init_chunk_3N7GYGVR();
-      init_chunk_NLISW7U2();
-      init_chunk_26SH5X2E();
-      init_chunk_JWFD6LO2();
-      init_chunk_GFZUNJEL();
+      init_chunk_PDUCMOD3();
+      init_chunk_TQP7BMWF();
+      init_chunk_Z7OL3SC3();
+      init_chunk_GH2BSGY6();
+      init_chunk_SI5TSDRV();
+      init_chunk_PQOQYG4U();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy22 = createAnatomy("radio-group").parts("root", "label", "item", "itemText", "itemControl", "hiddenInput");
       parts34 = anatomy22.build();
       getLabelId11 = (ctx) => {
@@ -42869,28 +42948,29 @@ var Corex = (() => {
   var init_select = __esm({
     "../priv/static/select.mjs"() {
       "use strict";
-      init_chunk_3TTPDPDA();
-      init_chunk_C4BQNVXY();
-      init_chunk_VRGM4NDC();
-      init_chunk_6CKTKDN6();
-      init_chunk_FYEQT2O2();
-      init_chunk_3OL2GCQZ();
-      init_chunk_UQZUIC4I();
-      init_chunk_7HCTGHC3();
-      init_chunk_UBLSDSA4();
+      init_chunk_CGXNHQNC();
+      init_chunk_YC7JDNXY();
+      init_chunk_MS556G77();
+      init_chunk_QW53NIRO();
+      init_chunk_AHOFB7YW();
+      init_chunk_LOSW7PLQ();
+      init_chunk_M3AV7ZSA();
+      init_chunk_A2K7H5C6();
+      init_chunk_C6S26R7F();
       init_chunk_4YBCP5B3();
       init_chunk_WE5UQLGX();
-      init_chunk_CW5WYETD();
-      init_chunk_6EUVTNTU();
-      init_chunk_NB5GAKZS();
-      init_chunk_3N7GYGVR();
-      init_chunk_NLISW7U2();
-      init_chunk_26SH5X2E();
-      init_chunk_233FFHZ6();
-      init_chunk_JWFD6LO2();
-      init_chunk_GFZUNJEL();
+      init_chunk_PDUCMOD3();
+      init_chunk_HPKGPDNM();
+      init_chunk_LGQNYI4H();
+      init_chunk_IAMLXHUD();
+      init_chunk_TQP7BMWF();
+      init_chunk_Z7OL3SC3();
+      init_chunk_GH2BSGY6();
+      init_chunk_WRY7JOVA();
+      init_chunk_SI5TSDRV();
+      init_chunk_PQOQYG4U();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy23 = createAnatomy("select").parts("label", "positioner", "trigger", "indicator", "clearTrigger", "input", "empty", "item", "itemText", "itemIndicator", "itemGroup", "itemGroupLabel", "list", "content", "root", "control", "valueText", "scrollArrow");
       parts35 = anatomy23.build();
       collection3 = (options) => {
@@ -44687,15 +44767,16 @@ var Corex = (() => {
   var init_signature_pad = __esm({
     "../priv/static/signature-pad.mjs"() {
       "use strict";
-      init_chunk_6FAYS764();
-      init_chunk_5PMDW55Y();
-      init_chunk_G37B2RO6();
-      init_chunk_XU6KMDRB();
-      init_chunk_KIHLPUJS();
-      init_chunk_NLISW7U2();
-      init_chunk_JWFD6LO2();
+      init_chunk_RNN5POQZ();
+      init_chunk_IIFX4CRV();
+      init_chunk_XWSQJ2K6();
+      init_chunk_OVJO4I7W();
+      init_chunk_VGUWRO4T();
+      init_chunk_PDUCMOD3();
+      init_chunk_Z7OL3SC3();
+      init_chunk_SI5TSDRV();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy24 = createAnatomy("signature-pad").parts("root", "control", "segment", "segmentPath", "guide", "clearTrigger", "label", "hiddenInput");
       parts37 = anatomy24.build();
       LOCAL_URL = /^(data|blob):/;
@@ -45861,20 +45942,21 @@ var Corex = (() => {
       form: shouldGateHiddenName2(el) ? void 0 : getString(el, "form")
     });
   }
-  var anatomy25, parts38, NO_DISABLED, toThumbSize, getHiddenInputId9, getLabelId13, getRootEl9, getThumbEl2, getThumbEls, isThumbDisabled, getFirstEnabledThumbEl, getDisabledThumbIndices, getHiddenInputEl8, getControlEl6, getPointValue, dispatchChangeEvent, normalize, machine25, parts223, Slider, SliderHook;
+  var anatomy25, parts38, NO_DISABLED, toThumbSize, getHiddenInputId9, getLabelId13, getRootEl9, getThumbEl2, getThumbEls, isThumbDisabled, getFirstEnabledThumbEl, getDisabledThumbIndices, getHiddenInputEl8, getControlEl6, getPointValue, dispatchChangeEvent, normalize, machine25, parts223, Slider, SLIDER_BINDINGS, SliderHook;
   var init_slider = __esm({
     "../priv/static/slider.mjs"() {
       "use strict";
-      init_chunk_6FAYS764();
-      init_chunk_5PMDW55Y();
-      init_chunk_G37B2RO6();
-      init_chunk_XU6KMDRB();
-      init_chunk_NLISW7U2();
-      init_chunk_26SH5X2E();
-      init_chunk_JWFD6LO2();
-      init_chunk_GFZUNJEL();
+      init_chunk_RNN5POQZ();
+      init_chunk_IIFX4CRV();
+      init_chunk_XWSQJ2K6();
+      init_chunk_OVJO4I7W();
+      init_chunk_7I36NYBS();
+      init_chunk_Z7OL3SC3();
+      init_chunk_GH2BSGY6();
+      init_chunk_SI5TSDRV();
+      init_chunk_PQOQYG4U();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy25 = createAnatomy("slider").parts("root", "label", "thumb", "valueText", "track", "range", "control", "markerGroup", "marker", "draggingIndicator", "hiddenInput");
       parts38 = anatomy25.build();
       NO_DISABLED = /* @__PURE__ */ new Set();
@@ -46402,6 +46484,17 @@ var Corex = (() => {
           });
         }
       };
+      SLIDER_BINDINGS = {
+        bindings: [
+          {
+            prop: "value",
+            attr: "value",
+            defaultAttr: "defaultValue",
+            kind: "numberList",
+            formFieldSync: true
+          }
+        ]
+      };
       SliderHook = createZagLiveHook({
         key: "slider",
         controlledKeys: ["value", "defaultValue"],
@@ -46412,7 +46505,7 @@ var Corex = (() => {
           hook.fieldTouched = getBoolean(el, "fieldUsed") === true;
           const zag = new Slider(el, __spreadProps(__spreadValues(__spreadValues({
             id: el.id
-          }, mountNumberListBinding(el)), sliderStaticProps(el)), {
+          }, bindProps(el, SLIDER_BINDINGS)), sliderStaticProps(el)), {
             onValueChange: (details) => {
               hook.fieldTouched = true;
               notifyChange({
@@ -46524,7 +46617,7 @@ var Corex = (() => {
         },
         update(hook, zag) {
           const el = hook.el;
-          const valuePatch = readUpdatedServerNumberList(el, hook.beforeAttrs);
+          const valuePatch = readUpdatedProps(el, SLIDER_BINDINGS, hook.beforeAttrs);
           if (getBoolean(el, "fieldUsed")) {
             hook.fieldTouched = true;
           }
@@ -46707,15 +46800,16 @@ var Corex = (() => {
   var init_switch = __esm({
     "../priv/static/switch.mjs"() {
       "use strict";
-      init_chunk_3NLKE25K();
-      init_chunk_XU6KMDRB();
-      init_chunk_3N7GYGVR();
-      init_chunk_NLISW7U2();
-      init_chunk_26SH5X2E();
-      init_chunk_JWFD6LO2();
-      init_chunk_GFZUNJEL();
+      init_chunk_MMEKNY5T();
+      init_chunk_OVJO4I7W();
+      init_chunk_PDUCMOD3();
+      init_chunk_TQP7BMWF();
+      init_chunk_Z7OL3SC3();
+      init_chunk_GH2BSGY6();
+      init_chunk_SI5TSDRV();
+      init_chunk_PQOQYG4U();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy26 = createAnatomy("switch").parts("root", "label", "control", "thumb", "hiddenInput");
       parts39 = anatomy26.build();
       getLabelId14 = (ctx) => {
@@ -47611,16 +47705,17 @@ var Corex = (() => {
   var init_tags_input = __esm({
     "../priv/static/tags-input.mjs"() {
       "use strict";
-      init_chunk_CTIW43LU();
-      init_chunk_6CKTKDN6();
-      init_chunk_3OL2GCQZ();
-      init_chunk_NB5GAKZS();
-      init_chunk_NLISW7U2();
-      init_chunk_26SH5X2E();
-      init_chunk_233FFHZ6();
-      init_chunk_JWFD6LO2();
+      init_chunk_744JC3ZM();
+      init_chunk_QW53NIRO();
+      init_chunk_LOSW7PLQ();
+      init_chunk_PDUCMOD3();
+      init_chunk_IAMLXHUD();
+      init_chunk_Z7OL3SC3();
+      init_chunk_GH2BSGY6();
+      init_chunk_WRY7JOVA();
+      init_chunk_SI5TSDRV();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy27 = createAnatomy("tagsInput").parts("root", "label", "control", "input", "clearTrigger", "item", "itemPreview", "itemInput", "itemText", "itemRemoveTrigger", "hiddenInput");
       parts40 = anatomy27.build();
       getInputId10 = (ctx) => {
@@ -49080,12 +49175,13 @@ var Corex = (() => {
   var init_tabs = __esm({
     "../priv/static/tabs.mjs"() {
       "use strict";
-      init_chunk_3TTPDPDA();
-      init_chunk_233FFHZ6();
-      init_chunk_JWFD6LO2();
-      init_chunk_GFZUNJEL();
+      init_chunk_CGXNHQNC();
+      init_chunk_PDUCMOD3();
+      init_chunk_WRY7JOVA();
+      init_chunk_SI5TSDRV();
+      init_chunk_PQOQYG4U();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy28 = createAnatomy("tabs").parts("root", "list", "trigger", "content", "indicator");
       parts41 = anatomy28.build();
       getContentId10 = (ctx, value) => {
@@ -49925,7 +50021,7 @@ var Corex = (() => {
     "../priv/static/timer.mjs"() {
       "use strict";
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy29 = createAnatomy("timer").parts("root", "area", "control", "item", "itemValue", "itemLabel", "actionTrigger", "separator");
       parts42 = anatomy29.build();
       getAreaId = (ctx) => {
@@ -51273,17 +51369,17 @@ var Corex = (() => {
   var init_toast = __esm({
     "../priv/static/toast.mjs"() {
       "use strict";
-      init_chunk_5PMDW55Y();
-      init_chunk_G37B2RO6();
-      init_chunk_XU6KMDRB();
-      init_chunk_VRGM4NDC();
-      init_chunk_6CKTKDN6();
-      init_chunk_3OL2GCQZ();
-      init_chunk_6EUVTNTU();
-      init_chunk_NB5GAKZS();
-      init_chunk_233FFHZ6();
-      init_chunk_GFZUNJEL();
-      init_chunk_BTA5ZNMK();
+      init_chunk_IIFX4CRV();
+      init_chunk_XWSQJ2K6();
+      init_chunk_OVJO4I7W();
+      init_chunk_MS556G77();
+      init_chunk_QW53NIRO();
+      init_chunk_LOSW7PLQ();
+      init_chunk_LGQNYI4H();
+      init_chunk_IAMLXHUD();
+      init_chunk_WRY7JOVA();
+      init_chunk_PQOQYG4U();
+      init_chunk_5XOOQWGS();
       anatomy30 = createAnatomy("toast").parts("group", "root", "content", "title", "description", "actionTrigger", "closeTrigger");
       parts43 = anatomy30.build();
       contentObserver2 = /* @__PURE__ */ createSharedMutationObserver({
@@ -53024,15 +53120,15 @@ var Corex = (() => {
     "../priv/static/tooltip.mjs"() {
       "use strict";
       init_chunk_BFSVUAUG();
-      init_chunk_C4BQNVXY();
-      init_chunk_FYEQT2O2();
-      init_chunk_CW5WYETD();
-      init_chunk_6EUVTNTU();
-      init_chunk_NB5GAKZS();
-      init_chunk_3N7GYGVR();
-      init_chunk_GFZUNJEL();
+      init_chunk_YC7JDNXY();
+      init_chunk_AHOFB7YW();
+      init_chunk_HPKGPDNM();
+      init_chunk_LGQNYI4H();
+      init_chunk_IAMLXHUD();
+      init_chunk_TQP7BMWF();
+      init_chunk_PQOQYG4U();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy31 = createAnatomy("tooltip").parts("trigger", "arrow", "arrowTip", "positioner", "viewport", "content");
       parts44 = anatomy31.build();
       getTriggerId9 = (scope, value) => {
@@ -53770,13 +53866,14 @@ var Corex = (() => {
       pressed
     };
   }
-  var anatomy32, parts45, machine32, parts229, Toggle, ToggleHook;
+  var anatomy32, parts45, machine32, parts229, Toggle, BINDINGS2, ToggleHook;
   var init_toggle = __esm({
     "../priv/static/toggle.mjs"() {
       "use strict";
-      init_chunk_JWFD6LO2();
+      init_chunk_7I36NYBS();
+      init_chunk_SI5TSDRV();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy32 = createAnatomy("toggle", ["root", "indicator"]);
       parts45 = anatomy32.build();
       machine32 = createMachine({
@@ -53830,6 +53927,9 @@ var Corex = (() => {
           }
         }
       };
+      BINDINGS2 = {
+        bindings: [{ prop: "pressed", attr: "pressed", defaultAttr: "defaultPressed", kind: "boolean" }]
+      };
       ToggleHook = createZagLiveHook({
         key: "toggle",
         controlledKeys: ["pressed"],
@@ -53837,12 +53937,9 @@ var Corex = (() => {
           const el = hook.el;
           const pushEvent = hook.pushEvent.bind(hook);
           const canPush = () => canPushEvent(hook.liveSocket);
-          const controlled = getBoolean(el, "controlled");
-          const pressedFromDataset = getBooleanValue(el, "pressed");
-          const defaultPressedFromDataset = getBooleanValue(el, "defaultPressed");
           const toggle = new Toggle(el, __spreadProps(__spreadValues({
             id: el.id
-          }, controlled ? { pressed: pressedFromDataset === true } : { defaultPressed: defaultPressedFromDataset === true }), {
+          }, bindProps(el, BINDINGS2)), {
             disabled: getBoolean(el, "disabled"),
             dir: getDir(el),
             onPressedChange: (pressed) => {
@@ -53884,7 +53981,7 @@ var Corex = (() => {
           return toggle;
         },
         update(hook, toggle) {
-          const pressedPatch = readPressedControlledZagUpdate(hook.el, hook.beforeAttrs);
+          const pressedPatch = readUpdatedProps(hook.el, BINDINGS2, hook.beforeAttrs);
           toggle.updateProps(__spreadProps(__spreadValues({
             id: hook.el.id
           }, pressedPatch), {
@@ -54068,15 +54165,16 @@ var Corex = (() => {
   var init_toggle_group = __esm({
     "../priv/static/toggle-group.mjs"() {
       "use strict";
-      init_chunk_3TTPDPDA();
-      init_chunk_CW5WYETD();
-      init_chunk_6EUVTNTU();
-      init_chunk_NB5GAKZS();
-      init_chunk_233FFHZ6();
-      init_chunk_JWFD6LO2();
-      init_chunk_GFZUNJEL();
+      init_chunk_CGXNHQNC();
+      init_chunk_PDUCMOD3();
+      init_chunk_HPKGPDNM();
+      init_chunk_LGQNYI4H();
+      init_chunk_IAMLXHUD();
+      init_chunk_WRY7JOVA();
+      init_chunk_SI5TSDRV();
+      init_chunk_PQOQYG4U();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy33 = createAnatomy("toggle-group").parts("root", "item");
       parts46 = anatomy33.build();
       getItemId10 = (ctx, value) => {
@@ -55235,16 +55333,16 @@ var Corex = (() => {
     "../priv/static/tree-view.mjs"() {
       "use strict";
       init_chunk_JDGMEOQK();
-      init_chunk_5WRMTCYZ();
-      init_chunk_3TTPDPDA();
-      init_chunk_7HCTGHC3();
-      init_chunk_UBLSDSA4();
+      init_chunk_3TTWBTSH();
+      init_chunk_CGXNHQNC();
+      init_chunk_A2K7H5C6();
+      init_chunk_C6S26R7F();
       init_chunk_4YBCP5B3();
       init_chunk_WE5UQLGX();
-      init_chunk_26SH5X2E();
-      init_chunk_233FFHZ6();
+      init_chunk_GH2BSGY6();
+      init_chunk_WRY7JOVA();
       init_chunk_EAQ6WQNO();
-      init_chunk_BTA5ZNMK();
+      init_chunk_5XOOQWGS();
       anatomy34 = createAnatomy("tree-view").parts("cell", "indentGuide", "label", "node", "nodeCheckbox", "nodeExpandTrigger", "nodeGroup", "nodeGroupContent", "nodeIndicator", "nodeRenameInput", "nodeText", "root", "tree");
       parts47 = anatomy34.build();
       collection4 = (options) => {

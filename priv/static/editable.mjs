@@ -1,15 +1,15 @@
 import {
   recordCursor,
   restoreCursor
-} from "./chunks/chunk-CTIW43LU.mjs";
+} from "./chunks/chunk-744JC3ZM.mjs";
 import {
   trackInteractOutside
-} from "./chunks/chunk-6CKTKDN6.mjs";
-import "./chunks/chunk-NB5GAKZS.mjs";
+} from "./chunks/chunk-QW53NIRO.mjs";
+import "./chunks/chunk-IAMLXHUD.mjs";
 import {
   setScalarValue
-} from "./chunks/chunk-NLISW7U2.mjs";
-import "./chunks/chunk-233FFHZ6.mjs";
+} from "./chunks/chunk-Z7OL3SC3.mjs";
+import "./chunks/chunk-WRY7JOVA.mjs";
 import {
   idMatches,
   notifyChange,
@@ -36,7 +36,7 @@ import {
   isApple,
   isComposingEvent,
   syncInputFormAssociation
-} from "./chunks/chunk-BTA5ZNMK.mjs";
+} from "./chunks/chunk-5XOOQWGS.mjs";
 
 // ../node_modules/.pnpm/@zag-js+editable@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/editable/dist/editable.anatomy.mjs
 var anatomy = createAnatomy("editable").parts("preview", "input");
@@ -524,10 +524,7 @@ var Editable = class extends Component {
     if (inputEl) this.spreadProps(inputEl, this.api.getInputProps());
     const previewEl = this.queryPart(parts2.preview);
     if (previewEl) {
-      this.spreadProps(
-        previewEl,
-        this.api.getPreviewProps({ value: this.api.editingValue ?? "" })
-      );
+      this.spreadProps(previewEl, this.api.getPreviewProps({ value: this.api.editingValue ?? "" }));
     }
     const canEdit = !disabled && !readOnly;
     const editTriggerEl = this.queryPart(corex.editTrigger);
@@ -645,14 +642,7 @@ var EditableHook = createZagLiveHook({
         notifyEditableValueChange(el, pushEvent, canPush, details.text, hook, initialValue);
       },
       onCancel: () => {
-        notifyEditableValueChange(
-          el,
-          pushEvent,
-          canPush,
-          hook.committed ?? "",
-          hook,
-          initialValue
-        );
+        notifyEditableValueChange(el, pushEvent, canPush, hook.committed ?? "", hook, initialValue);
       }
     });
     hook.editable = zag;

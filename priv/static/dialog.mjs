@@ -1,29 +1,30 @@
 import {
   getClickInteraction,
   trackPopup
-} from "./chunks/chunk-RJ7O6UZB.mjs";
+} from "./chunks/chunk-OTWAXN65.mjs";
 import {
   isJsAnimation,
   prepareJsScaleInitialState,
   readScaleAnimationOptions,
   runScaleAnimation,
   stripHiddenFromProps
-} from "./chunks/chunk-5WRMTCYZ.mjs";
-import "./chunks/chunk-G37B2RO6.mjs";
-import "./chunks/chunk-3TTPDPDA.mjs";
+} from "./chunks/chunk-3TTWBTSH.mjs";
+import "./chunks/chunk-XWSQJ2K6.mjs";
+import "./chunks/chunk-CGXNHQNC.mjs";
+import {
+  bindOpen,
+  readOpenOrDefault
+} from "./chunks/chunk-7I36NYBS.mjs";
 import {
   getDismissableLayerAttrs,
   getDismissableLayerStyle,
   isDismissedFromInside
-} from "./chunks/chunk-VRGM4NDC.mjs";
-import "./chunks/chunk-6CKTKDN6.mjs";
-import "./chunks/chunk-NB5GAKZS.mjs";
-import "./chunks/chunk-3N7GYGVR.mjs";
-import "./chunks/chunk-233FFHZ6.mjs";
-import {
-  readBooleanControlledZagProps,
-  readControlledOrDefaultBoolean
-} from "./chunks/chunk-JWFD6LO2.mjs";
+} from "./chunks/chunk-MS556G77.mjs";
+import "./chunks/chunk-QW53NIRO.mjs";
+import "./chunks/chunk-IAMLXHUD.mjs";
+import "./chunks/chunk-TQP7BMWF.mjs";
+import "./chunks/chunk-WRY7JOVA.mjs";
+import "./chunks/chunk-SI5TSDRV.mjs";
 import {
   idMatches,
   notifyChange,
@@ -44,7 +45,7 @@ import {
   getString,
   isFunction,
   partSelector
-} from "./chunks/chunk-BTA5ZNMK.mjs";
+} from "./chunks/chunk-5XOOQWGS.mjs";
 
 // ../node_modules/.pnpm/@zag-js+dialog@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dialog/dist/dialog.anatomy.mjs
 var anatomy = createAnatomy("dialog").parts("trigger", "backdrop", "positioner", "content", "title", "description", "closeTrigger");
@@ -527,14 +528,14 @@ var DialogHook = createZagLiveHook({
     const self = hook;
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
-    self.lastOpen = readControlledOrDefaultBoolean(el, "open", "defaultOpen");
+    self.lastOpen = readOpenOrDefault(el);
     const dialog = new Dialog(el, {
       ...readDialogLayoutProps(el),
-      ...readBooleanControlledZagProps(el, "open", "defaultOpen"),
+      ...bindOpen(el),
       "aria-label": dialogInitialAriaLabel(el),
       onOpenChange: (details) => {
         const controlled = getBoolean(el, "controlled");
-        const previousOpen = controlled ? readControlledOrDefaultBoolean(el, "open", "defaultOpen") : self.lastOpen ?? false;
+        const previousOpen = controlled ? readOpenOrDefault(el) : self.lastOpen ?? false;
         if (!controlled) {
           self.lastOpen = details.open;
         }

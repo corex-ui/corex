@@ -1,27 +1,27 @@
 import {
   createStore
 } from "./chunks/chunk-BFSVUAUG.mjs";
-import "./chunks/chunk-6FAYS764.mjs";
+import "./chunks/chunk-RNN5POQZ.mjs";
 import {
   DRAG_DISTANCE,
   trackDrag
-} from "./chunks/chunk-5PMDW55Y.mjs";
-import "./chunks/chunk-G37B2RO6.mjs";
-import "./chunks/chunk-XU6KMDRB.mjs";
+} from "./chunks/chunk-IIFX4CRV.mjs";
+import "./chunks/chunk-XWSQJ2K6.mjs";
+import "./chunks/chunk-OVJO4I7W.mjs";
 import {
   readPositioningOptions
-} from "./chunks/chunk-FYEQT2O2.mjs";
+} from "./chunks/chunk-AHOFB7YW.mjs";
 import {
   createLiveRegion
-} from "./chunks/chunk-3OL2GCQZ.mjs";
-import "./chunks/chunk-CW5WYETD.mjs";
-import "./chunks/chunk-6EUVTNTU.mjs";
+} from "./chunks/chunk-LOSW7PLQ.mjs";
+import "./chunks/chunk-HPKGPDNM.mjs";
+import "./chunks/chunk-LGQNYI4H.mjs";
 import {
   getOverflowAncestors
-} from "./chunks/chunk-NB5GAKZS.mjs";
+} from "./chunks/chunk-IAMLXHUD.mjs";
 import {
   resizeObserverBorderBox
-} from "./chunks/chunk-GFZUNJEL.mjs";
+} from "./chunks/chunk-PQOQYG4U.mjs";
 import {
   idMatches,
   notifyChange,
@@ -60,7 +60,7 @@ import {
   raf,
   subtractPoints,
   toPx
-} from "./chunks/chunk-BTA5ZNMK.mjs";
+} from "./chunks/chunk-5XOOQWGS.mjs";
 
 // ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/floating-panel/dist/floating-panel.anatomy.mjs
 var anatomy = createAnatomy("floating-panel").parts("trigger", "positioner", "content", "header", "body", "title", "resizeTrigger", "dragTrigger", "stageTrigger", "closeTrigger", "control");

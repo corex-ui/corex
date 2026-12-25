@@ -391,7 +391,7 @@ defmodule E2eWeb.DemoPage do
 
   attr(:tabs_class, :string,
     default:
-      "tabs w-full max-w-none [&>[data-scope=tabs][data-part=root]>[data-scope=tabs][data-part=list]]:place-self-end"
+      "tabs w-full max-w-none [&>[data-tabs-root]>[data-tabs-list]]:place-self-end"
   )
 
   attr(:tabs_shell_class, :string, default: "w-full")

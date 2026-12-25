@@ -1,4 +1,4 @@
-import "./chunks/chunk-GFZUNJEL.mjs";
+import "./chunks/chunk-PQOQYG4U.mjs";
 import {
   createValueEmitter,
   idMatches,
@@ -17,7 +17,7 @@ import {
   createZagLiveHook,
   getString,
   partSelector
-} from "./chunks/chunk-BTA5ZNMK.mjs";
+} from "./chunks/chunk-5XOOQWGS.mjs";
 
 // ../node_modules/.pnpm/@zag-js+avatar@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/avatar/dist/avatar.anatomy.mjs
 var anatomy = createAnatomy("avatar").parts("root", "image", "fallback");

@@ -4,19 +4,24 @@ import {
 import "./chunks/chunk-FJFJYKXU.mjs";
 import {
   requestPointerLock
-} from "./chunks/chunk-6FAYS764.mjs";
-import "./chunks/chunk-5PMDW55Y.mjs";
-import "./chunks/chunk-G37B2RO6.mjs";
+} from "./chunks/chunk-RNN5POQZ.mjs";
+import "./chunks/chunk-IIFX4CRV.mjs";
+import "./chunks/chunk-XWSQJ2K6.mjs";
 import {
   LONG_PRESS_STYLE,
   trackLongPress
-} from "./chunks/chunk-3NLKE25K.mjs";
-import "./chunks/chunk-XU6KMDRB.mjs";
+} from "./chunks/chunk-MMEKNY5T.mjs";
+import "./chunks/chunk-OVJO4I7W.mjs";
+import {
+  bindProps,
+  numberFormat,
+  readUpdatedProps
+} from "./chunks/chunk-7I36NYBS.mjs";
 import {
   recordCursor,
   restoreCursor,
   setCaretToEnd
-} from "./chunks/chunk-CTIW43LU.mjs";
+} from "./chunks/chunk-744JC3ZM.mjs";
 import "./chunks/chunk-4YBCP5B3.mjs";
 import "./chunks/chunk-WE5UQLGX.mjs";
 import {
@@ -24,21 +29,19 @@ import {
   markUsed,
   syncFormInput,
   syncHiddenInputValue
-} from "./chunks/chunk-NLISW7U2.mjs";
+} from "./chunks/chunk-Z7OL3SC3.mjs";
 import {
   dispatchInputValueEvent,
   isInternalChangeEvent,
   setElementValue,
   trackFormControl
-} from "./chunks/chunk-26SH5X2E.mjs";
+} from "./chunks/chunk-GH2BSGY6.mjs";
 import {
   formatDisplayValue,
   mergeFormatOptions,
-  mountNumberBinding,
-  readUpdatedServerNumber,
   resolveNumberInputSubmitValue
-} from "./chunks/chunk-JWFD6LO2.mjs";
-import "./chunks/chunk-GFZUNJEL.mjs";
+} from "./chunks/chunk-SI5TSDRV.mjs";
+import "./chunks/chunk-PQOQYG4U.mjs";
 import {
   emitResponse,
   idMatches,
@@ -92,7 +95,7 @@ import {
   toPx,
   visuallyHiddenStyle,
   wrap
-} from "./chunks/chunk-BTA5ZNMK.mjs";
+} from "./chunks/chunk-5XOOQWGS.mjs";
 
 // ../node_modules/.pnpm/@zag-js+number-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/number-input/dist/number-input.anatomy.mjs
 var anatomy = createAnatomy("numberInput").parts("root", "label", "input", "control", "valueText", "incrementTrigger", "decrementTrigger", "scrubber", "scrubberCursor", "hiddenInput");
@@ -1342,10 +1345,26 @@ function setZagValue(zag, value) {
   }
   zag.machine.service.send({ type: "VALUE.SET", value: trimmed });
 }
+function numberBindings() {
+  return {
+    bindings: [
+      {
+        prop: "value",
+        attr: "value",
+        defaultAttr: "defaultValue",
+        kind: "string",
+        formFieldSync: true
+      }
+    ]
+  };
+}
+function numberFormatters(el) {
+  return { value: numberFormat(getNumber(el, "step") ?? 1) };
+}
 function initialDisplayValue(el) {
-  const binding = mountNumberBinding(el);
-  if ("value" in binding) return binding.value ?? "";
-  return binding.defaultValue ?? "";
+  const step = getNumber(el, "step") ?? 1;
+  const raw = (getBoolean(el, "controlled") || getBoolean(el, "formField") ? getString(el, "value") : getString(el, "defaultValue")) ?? "";
+  return raw === "" ? "" : numberFormat(step)(raw);
 }
 function bindFormSubmitFlush(el, zag) {
   const form = el.closest("form");
@@ -1361,7 +1380,7 @@ function buildMachineProps(el, pushEvent, canPush, hook) {
   const step = getNumber(el, "step") ?? 1;
   return {
     id: el.id,
-    ...mountNumberBinding(el),
+    ...bindProps(el, numberBindings(), { format: numberFormatters(el) }),
     min: getNumber(el, "min"),
     max: getNumber(el, "max"),
     step,
@@ -1516,7 +1535,9 @@ var NumberInputHook = createZagLiveHook({
     if (getBoolean(el, "fieldUsed")) {
       hook.fieldTouched = true;
     }
-    const valuePatch = readUpdatedServerNumber(el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, numberBindings(), hook.beforeAttrs, {
+      format: numberFormatters(el)
+    });
     if (valuePatch.value === "") {
       zag.api.clearValue();
       zag.updateProps({

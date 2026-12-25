@@ -1,25 +1,26 @@
-import "./chunks/chunk-6FAYS764.mjs";
+import "./chunks/chunk-RNN5POQZ.mjs";
 import {
   trackDrag
-} from "./chunks/chunk-5PMDW55Y.mjs";
-import "./chunks/chunk-G37B2RO6.mjs";
-import "./chunks/chunk-XU6KMDRB.mjs";
+} from "./chunks/chunk-IIFX4CRV.mjs";
+import "./chunks/chunk-XWSQJ2K6.mjs";
+import "./chunks/chunk-OVJO4I7W.mjs";
+import {
+  bindProps,
+  readUpdatedProps
+} from "./chunks/chunk-7I36NYBS.mjs";
 import {
   notifyPhoenixFormChange,
   syncHiddenInputValue
-} from "./chunks/chunk-NLISW7U2.mjs";
+} from "./chunks/chunk-Z7OL3SC3.mjs";
 import {
   dispatchInputValueEvent,
   setElementValue,
   trackFormControl
-} from "./chunks/chunk-26SH5X2E.mjs";
-import {
-  mountNumberListBinding,
-  readUpdatedServerNumberList
-} from "./chunks/chunk-JWFD6LO2.mjs";
+} from "./chunks/chunk-GH2BSGY6.mjs";
+import "./chunks/chunk-SI5TSDRV.mjs";
 import {
   resizeObserverBorderBox
-} from "./chunks/chunk-GFZUNJEL.mjs";
+} from "./chunks/chunk-PQOQYG4U.mjs";
 import {
   emitResponse,
   idMatches,
@@ -59,7 +60,7 @@ import {
   setValueAtIndex,
   snapValueToStep,
   toPx
-} from "./chunks/chunk-BTA5ZNMK.mjs";
+} from "./chunks/chunk-5XOOQWGS.mjs";
 
 // ../node_modules/.pnpm/@zag-js+slider@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/slider/dist/slider.anatomy.mjs
 var anatomy = createAnatomy("slider").parts("root", "label", "thumb", "valueText", "track", "range", "control", "markerGroup", "marker", "draggingIndicator", "hiddenInput");
@@ -1283,6 +1284,17 @@ var Slider = class extends Component {
 };
 
 // hooks/slider.ts
+var SLIDER_BINDINGS = {
+  bindings: [
+    {
+      prop: "value",
+      attr: "value",
+      defaultAttr: "defaultValue",
+      kind: "numberList",
+      formFieldSync: true
+    }
+  ]
+};
 function valueChangePayload(el, details) {
   return {
     id: el.id,
@@ -1401,7 +1413,7 @@ var SliderHook = createZagLiveHook({
     hook.fieldTouched = getBoolean(el, "fieldUsed") === true;
     const zag = new Slider(el, {
       id: el.id,
-      ...mountNumberListBinding(el),
+      ...bindProps(el, SLIDER_BINDINGS),
       ...sliderStaticProps(el),
       onValueChange: (details) => {
         hook.fieldTouched = true;
@@ -1513,7 +1525,7 @@ var SliderHook = createZagLiveHook({
   },
   update(hook, zag) {
     const el = hook.el;
-    const valuePatch = readUpdatedServerNumberList(el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, SLIDER_BINDINGS, hook.beforeAttrs);
     if (getBoolean(el, "fieldUsed")) {
       hook.fieldTouched = true;
     }

@@ -8,7 +8,7 @@ defmodule Corex.MixProject do
     end
   end
 
-  @version "0.2.4"
+  @version "0.3.0"
   @elixir_requirement "~> 1.17"
 
   def project do
@@ -270,6 +270,7 @@ defmodule Corex.MixProject do
         "guides/production.md",
         "guides/configuration.md",
         "guides/update.md",
+        "guides/upgrade-0.3.md",
         "guides/usage_rules.md"
       ],
       formatters: ["html", "epub"],
@@ -300,6 +301,7 @@ defmodule Corex.MixProject do
            "guides/production.md",
            "guides/configuration.md",
            "guides/update.md",
+           "guides/upgrade-0.3.md",
            "guides/usage_rules.md"
          ]},
         {"Tableau Guides",

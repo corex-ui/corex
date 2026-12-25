@@ -2544,6 +2544,19 @@ function createHookHandleEventRegistry(hook) {
 }
 
 // lib/zag-live-hook.ts
+function datasetDigest(el) {
+  const keys = Object.keys(el.dataset).sort();
+  let out = "";
+  for (const key2 of keys) {
+    const value = el.dataset[key2];
+    if (value === void 0) continue;
+    out += key2;
+    out += "=";
+    out += value;
+    out += ";";
+  }
+  return out;
+}
 var REGISTRIES = Symbol("corex:zag-hook-registries");
 function createZagLiveHook(config) {
   const componentOf = (hook) => hook[config.key];
@@ -2569,6 +2582,7 @@ function createZagLiveHook(config) {
       if (config.controlledKeys) {
         this.beforeAttrs = snapshotDataset(this.el, config.controlledKeys);
       }
+      this.propsDigest = datasetDigest(this.el);
       config.beforeUpdate?.(this);
     },
     updated() {

@@ -1,13 +1,14 @@
 import "./chunks/chunk-EC2CDZ7M.mjs";
-import "./chunks/chunk-3TTPDPDA.mjs";
+import "./chunks/chunk-CGXNHQNC.mjs";
+import {
+  bindOpen,
+  readUpdatedOpen
+} from "./chunks/chunk-7I36NYBS.mjs";
 import {
   getTabbables
-} from "./chunks/chunk-233FFHZ6.mjs";
-import {
-  readBooleanControlledZagProps,
-  readBooleanControlledZagUpdate
-} from "./chunks/chunk-JWFD6LO2.mjs";
-import "./chunks/chunk-GFZUNJEL.mjs";
+} from "./chunks/chunk-WRY7JOVA.mjs";
+import "./chunks/chunk-SI5TSDRV.mjs";
+import "./chunks/chunk-PQOQYG4U.mjs";
 import {
   createValueEmitter,
   idMatches,
@@ -37,7 +38,7 @@ import {
   setAttribute,
   setStyle,
   toPx
-} from "./chunks/chunk-BTA5ZNMK.mjs";
+} from "./chunks/chunk-5XOOQWGS.mjs";
 
 // ../node_modules/.pnpm/@zag-js+collapsible@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/collapsible/dist/collapsible.anatomy.mjs
 var anatomy = createAnatomy("collapsible").parts("root", "trigger", "content", "indicator");
@@ -498,7 +499,7 @@ var CollapsibleHook = createZagLiveHook({
     const canPush = () => canPushEvent(hook.liveSocket);
     const collapsible = new Collapsible(el, {
       id: el.id,
-      ...readBooleanControlledZagProps(el, "open", "defaultOpen"),
+      ...bindOpen(el),
       disabled: getBoolean(el, "disabled"),
       dir: getDir(el),
       onOpenChange: (details) => {
@@ -541,12 +542,7 @@ var CollapsibleHook = createZagLiveHook({
     return collapsible;
   },
   update(hook, collapsible) {
-    const openPatch = readBooleanControlledZagUpdate(
-      hook.el,
-      "open",
-      "defaultOpen",
-      hook.beforeAttrs
-    );
+    const openPatch = readUpdatedOpen(hook.el, hook.beforeAttrs);
     collapsible.updateProps({
       id: hook.el.id,
       ...openPatch,
