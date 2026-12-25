@@ -2,7 +2,7 @@ import { corexPart, partSelector } from "../lib/core";
 import { Slider } from "../components/slider";
 import type { Props, ValueChangeDetails } from "@zag-js/slider";
 import { getString, getBoolean, getDir, getNumber, canPushEvent } from "../lib/util";
-import { mountNumberListBinding, readUpdatedServerNumberList } from "../lib/read-props";
+import { bindProps, readUpdatedProps, type SpecBindings } from "../lib/prop-bindings";
 import { createZagLiveHook } from "../lib/zag-live-hook";
 import { notifyPhoenixFormChange } from "../lib/phoenix-form-bridge";
 import {
@@ -17,6 +17,22 @@ import {
 type SliderHookState = {
   slider?: Slider;
   fieldTouched?: boolean;
+};
+
+/**
+ * `value` is a number list. Sliders also sync from the server when bound to a
+ * form field.
+ */
+const SLIDER_BINDINGS: SpecBindings = {
+  bindings: [
+    {
+      prop: "value",
+      attr: "value",
+      defaultAttr: "defaultValue",
+      kind: "numberList",
+      formFieldSync: true,
+    },
+  ],
 };
 
 export function valueChangePayload(
@@ -159,7 +175,7 @@ const SliderHook = createZagLiveHook<SliderHookState, Slider>({
 
     const zag = new Slider(el, {
       id: el.id,
-      ...mountNumberListBinding(el),
+      ...bindProps(el, SLIDER_BINDINGS),
       ...sliderStaticProps(el),
       onValueChange: (details: ValueChangeDetails) => {
         hook.fieldTouched = true;
@@ -286,7 +302,7 @@ const SliderHook = createZagLiveHook<SliderHookState, Slider>({
 
   update(hook, zag) {
     const el = hook.el;
-    const valuePatch = readUpdatedServerNumberList(el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, SLIDER_BINDINGS, hook.beforeAttrs);
     if (getBoolean(el, "fieldUsed")) {
       hook.fieldTouched = true;
     }

@@ -4,7 +4,6 @@ import {
   readBooleanControlledZagProps,
   readControlledOrDefaultBoolean,
   readControlledOrDefaultStringList,
-  readNumberControlledZagProps,
   readStringControlledZagProps,
   readBooleanControlledZagUpdate,
   readNumberControlledZagUpdate,
@@ -30,17 +29,6 @@ describe.each([
   it("returns update binding", () => {
     const node = el({ controlled, ...(dataset as Record<string, string>) });
     expect(readStringControlledZagUpdate(node, "value", "defaultValue")).toEqual(expected);
-  });
-});
-
-describe.each([
-  ["controlled", { controlled: true, value: 5, step: 2 }, { value: "5", step: 2 }],
-  ["default", { defaultValue: 3, step: 1 }, { defaultValue: "3", step: 1 }],
-] as const)("readNumberControlledZagProps %s", (_label, dataset, expected) => {
-  it("reads numbers", () => {
-    expect(readNumberControlledZagProps(el(dataset as Record<string, string | number>))).toEqual(
-      expected
-    );
   });
 });
 

@@ -42,13 +42,6 @@ export function readStringControlledZagUpdate(
   return { value: z(getString(el, valueKey)) };
 }
 
-export function readCheckedControlledZagUpdate(
-  el: HTMLElement,
-  before?: DatasetSnapshot
-): { checked: CheckedState } | Record<string, never> {
-  return readUpdatedServerChecked(el, before);
-}
-
 export function parseDatasetValueList(raw: string | undefined): string[] {
   if (raw === undefined) return [];
   const trimmed = raw.trim();
@@ -352,28 +345,9 @@ export function readStringListControlledZagUpdate(
   return readUpdatedServerStringList(el, before);
 }
 
-export function readPressedControlledZagUpdate(
-  el: HTMLElement,
-  before?: DatasetSnapshot
-): { pressed: boolean } | Record<string, never> {
-  if (!getBoolean(el, "controlled")) {
-    return {};
-  }
-
-  if (!datasetKeyChanged(before, el, "pressed")) {
-    return {};
-  }
-
-  return { pressed: getBoolean(el, "pressed") };
-}
-
 type NumZag =
   | { value: string | undefined; step: number | undefined; defaultValue?: never }
   | { value?: never; defaultValue: string | undefined; step: number | undefined };
-
-export function readNumberControlledZagProps(el: HTMLElement): NumZag {
-  return mountNumberBinding(el);
-}
 
 export function readNumberControlledZagUpdate(
   el: HTMLElement,

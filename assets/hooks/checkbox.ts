@@ -2,7 +2,7 @@ import { corexPart, partSelector } from "../lib/core";
 import { Checkbox } from "../components/checkbox";
 import type { CheckedChangeDetails } from "@zag-js/checkbox";
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
-import { mountCheckedBinding, readUpdatedServerChecked } from "../lib/read-props";
+import { bindProps, readUpdatedProps, type SpecBindings } from "../lib/prop-bindings";
 import { syncCheckedHiddenInput } from "../lib/phoenix-form-bridge";
 import { createZagLiveHook } from "../lib/zag-live-hook";
 import {
@@ -21,6 +21,22 @@ type CheckboxHookState = {
 
 export { checkedChangePayload };
 
+/**
+ * `checked` is the only bindable prop. Checkboxes also sync from the server
+ * when bound to a form field, so `formFieldSync` is on.
+ */
+const BINDINGS: SpecBindings = {
+  bindings: [
+    {
+      prop: "checked",
+      attr: "checked",
+      defaultAttr: "defaultChecked",
+      kind: "checked",
+      formFieldSync: true,
+    },
+  ],
+};
+
 const CheckboxHook = createZagLiveHook<CheckboxHookState, Checkbox>({
   key: "checkbox",
   controlledKeys: ["checked"],
@@ -31,7 +47,7 @@ const CheckboxHook = createZagLiveHook<CheckboxHookState, Checkbox>({
 
     const zagCheckbox = new Checkbox(el, {
       id: el.id,
-      ...mountCheckedBinding(el),
+      ...bindProps(el, BINDINGS),
       disabled: getBoolean(el, "disabled"),
       name: getString(el, "name"),
       form: getString(el, "form"),
@@ -141,11 +157,13 @@ const CheckboxHook = createZagLiveHook<CheckboxHookState, Checkbox>({
   },
 
   update(hook, zagCheckbox) {
-    const checkedPatch = readUpdatedServerChecked(hook.el, hook.beforeAttrs);
+    const checkedPatch = readUpdatedProps(hook.el, BINDINGS, hook.beforeAttrs);
 
     zagCheckbox.updateProps({
       id: hook.el.id,
-      ...("checked" in checkedPatch ? { checked: checkedPatch.checked } : {}),
+      ...("checked" in checkedPatch
+        ? { checked: checkedPatch.checked as boolean | "indeterminate" }
+        : {}),
       disabled: getBoolean(hook.el, "disabled"),
       name: getString(hook.el, "name"),
       form: getString(hook.el, "form"),

@@ -1,13 +1,22 @@
 import { Toggle } from "../components/toggle";
 import type { Props } from "@zag-js/toggle";
 
-import { getString, getBoolean, getBooleanValue, getDir, canPushEvent } from "../lib/util";
-import { readPressedControlledZagUpdate } from "../lib/read-props";
+import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
+import { bindProps, readUpdatedProps, type SpecBindings } from "../lib/prop-bindings";
 import { idMatches, notifyChange, readPayloadId, readPayloadPressed } from "../lib/respond-to";
 import { createZagLiveHook } from "../lib/zag-live-hook";
 
 type ToggleHookState = {
   toggle?: Toggle;
+};
+
+/**
+ * The spec for this component's bindable props. `pressed` is the only one, and
+ * `bindProps` turns it into `pressed` or `defaultPressed` depending on whether
+ * the server owns it.
+ */
+const BINDINGS: SpecBindings = {
+  bindings: [{ prop: "pressed", attr: "pressed", defaultAttr: "defaultPressed", kind: "boolean" }],
 };
 
 export function pressedChangePayload(el: HTMLElement, pressed: boolean): Record<string, unknown> {
@@ -24,14 +33,9 @@ const ToggleHook = createZagLiveHook<ToggleHookState, Toggle>({
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
-    const controlled = getBoolean(el, "controlled");
-    const pressedFromDataset = getBooleanValue(el, "pressed");
-    const defaultPressedFromDataset = getBooleanValue(el, "defaultPressed");
     const toggle = new Toggle(el, {
       id: el.id,
-      ...(controlled
-        ? { pressed: pressedFromDataset === true }
-        : { defaultPressed: defaultPressedFromDataset === true }),
+      ...bindProps(el, BINDINGS),
       disabled: getBoolean(el, "disabled"),
       dir: getDir(el),
       onPressedChange: (pressed: boolean) => {
@@ -79,7 +83,7 @@ const ToggleHook = createZagLiveHook<ToggleHookState, Toggle>({
   },
 
   update(hook, toggle) {
-    const pressedPatch = readPressedControlledZagUpdate(hook.el, hook.beforeAttrs);
+    const pressedPatch = readUpdatedProps(hook.el, BINDINGS, hook.beforeAttrs);
 
     toggle.updateProps({
       id: hook.el.id,

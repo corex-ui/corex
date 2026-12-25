@@ -11,7 +11,50 @@ export type ZagComponent = {
 
 export type ZagLiveHookState = {
   beforeAttrs?: DatasetSnapshot;
+  /** Digest of the data attributes the last `update` saw. */
+  propsDigest?: string;
 };
+
+/**
+ * A stable digest of an element's data attributes.
+ *
+ * Hooks used to snapshot individual keys in `beforeUpdate` and compare them in
+ * `updated`. That misses any prop a component forgot to list, and the lists
+ * drifted. The digest covers every data attribute, so a server patch that
+ * changes anything the machine reads is always detected.
+ *
+ * Keys are sorted so attribute order cannot cause a false change.
+ */
+export function datasetDigest(el: HTMLElement): string {
+  const keys = Object.keys(el.dataset).sort();
+  let out = "";
+  for (const key of keys) {
+    const value = el.dataset[key];
+    if (value === undefined) continue;
+    out += key;
+    out += "=";
+    out += value;
+    out += ";";
+  }
+  return out;
+}
+
+/**
+ * Whether a data attribute changed since `digest` was taken.
+ *
+ * Use it in `update` to re-read only the props the server actually touched.
+ */
+export function datasetChanged(el: HTMLElement, digest: string | undefined, key: string): boolean {
+  if (digest === undefined) return true;
+  const previous = new Map<string, string>();
+  for (const part of digest.split(";")) {
+    if (!part) continue;
+    const eq = part.indexOf("=");
+    if (eq < 0) continue;
+    previous.set(part.slice(0, eq), part.slice(eq + 1));
+  }
+  return previous.get(key) !== el.dataset[key];
+}
 
 /**
  * The listener registries a hook wires in `mount`. Both are torn down with the
@@ -94,6 +137,9 @@ export function createZagLiveHook<
       if (config.controlledKeys) {
         this.beforeAttrs = snapshotDataset(this.el, config.controlledKeys);
       }
+      // Capture the full digest too, so `update` can tell which props the
+      // server touched without a hand-maintained key list.
+      this.propsDigest = datasetDigest(this.el);
       config.beforeUpdate?.(this);
     },
 

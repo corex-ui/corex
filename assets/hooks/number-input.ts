@@ -14,7 +14,7 @@ import {
   mergeFormatOptions,
   resolveNumberInputSubmitValue,
 } from "../lib/number-input-format";
-import { mountNumberBinding, readUpdatedServerNumber } from "../lib/read-props";
+import { bindProps, readUpdatedProps, numberFormat, type SpecBindings } from "../lib/prop-bindings";
 import {
   notifyChange,
   emitResponse,
@@ -101,10 +101,35 @@ function setZagValue(zag: NumberInput, value: number | string): void {
   zag.machine.service.send({ type: "VALUE.SET", value: trimmed });
 }
 
+/**
+ * `value` is a formatted string. Number inputs also sync from the server when
+ * bound to a form field.
+ */
+function numberBindings(): SpecBindings {
+  return {
+    bindings: [
+      {
+        prop: "value",
+        attr: "value",
+        defaultAttr: "defaultValue",
+        kind: "string",
+        formFieldSync: true,
+      },
+    ],
+  };
+}
+
+function numberFormatters(el: HTMLElement): Record<string, (raw: string) => string> {
+  return { value: numberFormat(getNumber(el, "step") ?? 1) };
+}
+
 function initialDisplayValue(el: HTMLElement): string {
-  const binding = mountNumberBinding(el);
-  if ("value" in binding) return binding.value ?? "";
-  return binding.defaultValue ?? "";
+  const step = getNumber(el, "step") ?? 1;
+  const raw =
+    (getBoolean(el, "controlled") || getBoolean(el, "formField")
+      ? getString(el, "value")
+      : getString(el, "defaultValue")) ?? "";
+  return raw === "" ? "" : numberFormat(step)(raw);
 }
 
 function bindFormSubmitFlush(el: HTMLElement, zag: NumberInput): () => void {
@@ -129,7 +154,7 @@ export function buildMachineProps(
 
   return {
     id: el.id,
-    ...mountNumberBinding(el),
+    ...bindProps(el, numberBindings(), { format: numberFormatters(el) }),
     min: getNumber(el, "min"),
     max: getNumber(el, "max"),
     step,
@@ -312,7 +337,9 @@ const NumberInputHook = createZagLiveHook<NumberInputHookState, NumberInput>({
       hook.fieldTouched = true;
     }
 
-    const valuePatch = readUpdatedServerNumber(el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, numberBindings(), hook.beforeAttrs, {
+      format: numberFormatters(el),
+    });
 
     if (valuePatch.value === "") {
       zag.api.clearValue();

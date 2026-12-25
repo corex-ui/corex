@@ -5,7 +5,7 @@ import type { OpenChangeDetails } from "@zag-js/dialog";
 import { anatomy } from "@zag-js/dialog";
 
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
-import { readBooleanControlledZagProps, readControlledOrDefaultBoolean } from "../lib/read-props";
+import { bindOpen, readOpenOrDefault } from "../lib/prop-bindings";
 import { idMatches, notifyChange, readPayloadId } from "../lib/respond-to";
 import {
   isJsAnimation,
@@ -68,18 +68,16 @@ const DialogHook = createZagLiveHook<DialogHookState, Dialog>({
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
 
-    self.lastOpen = readControlledOrDefaultBoolean(el, "open", "defaultOpen");
+    self.lastOpen = readOpenOrDefault(el);
 
     const dialog = new Dialog(el, {
       ...readDialogLayoutProps(el),
-      ...readBooleanControlledZagProps(el, "open", "defaultOpen"),
+      ...bindOpen(el),
       "aria-label": dialogInitialAriaLabel(el),
 
       onOpenChange: (details: OpenChangeDetails) => {
         const controlled = getBoolean(el, "controlled");
-        const previousOpen = controlled
-          ? readControlledOrDefaultBoolean(el, "open", "defaultOpen")
-          : (self.lastOpen ?? false);
+        const previousOpen = controlled ? readOpenOrDefault(el) : (self.lastOpen ?? false);
 
         if (!controlled) {
           self.lastOpen = details.open;

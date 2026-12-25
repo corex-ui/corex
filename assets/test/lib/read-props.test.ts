@@ -4,12 +4,9 @@ import {
   readBooleanControlledZagProps,
   readControlledOrDefaultBoolean,
   readControlledOrDefaultStringList,
-  readNumberControlledZagProps,
   readStringControlledZagProps,
   readBooleanControlledZagUpdate,
-  readCheckedControlledZagUpdate,
   readNumberControlledZagUpdate,
-  readPressedControlledZagUpdate,
   readStringControlledZagUpdate,
   readStringListControlledZagUpdate,
   readStringListControlledZagProps,
@@ -91,40 +88,6 @@ describe("mountCheckedBinding", () => {
   it("returns defaultChecked when uncontrolled", () => {
     const node = el({ defaultChecked: "true" });
     expect(mountCheckedBinding(node)).toEqual({ defaultChecked: true });
-  });
-});
-
-describe("readCheckedControlledZagUpdate", () => {
-  it("returns checked when controlled", () => {
-    const node = el({ controlled: true, checked: "true" });
-    expect(readCheckedControlledZagUpdate(node)).toEqual({ checked: true });
-  });
-
-  it("returns checked when form field with data-controlled", () => {
-    const node = el({ formField: true, controlled: true, checked: "false" });
-    expect(readCheckedControlledZagUpdate(node)).toEqual({ checked: false });
-  });
-
-  it("returns empty when uncontrolled", () => {
-    const node = el({ defaultChecked: true });
-    expect(readCheckedControlledZagUpdate(node)).toEqual({});
-  });
-
-  it("returns empty when checked attr unchanged across patch", () => {
-    const node = el({ controlled: true, checked: "true" });
-    expect(readCheckedControlledZagUpdate(node, { checked: "true" })).toEqual({});
-  });
-});
-
-describe("readNumberControlledZagProps", () => {
-  it("returns value and step when controlled", () => {
-    const node = el({ controlled: true, value: 5, step: 2 });
-    expect(readNumberControlledZagProps(node)).toEqual({ value: "5", step: 2 });
-  });
-
-  it("returns defaultValue and step when uncontrolled", () => {
-    const node = el({ defaultValue: 3, step: 1 });
-    expect(readNumberControlledZagProps(node)).toEqual({ defaultValue: "3", step: 1 });
   });
 });
 
@@ -236,22 +199,6 @@ describe("readNumberControlledZagUpdate", () => {
   it("returns step only when uncontrolled", () => {
     const node = el({ defaultValue: 3, step: 1 });
     expect(readNumberControlledZagUpdate(node)).toEqual({ step: 1 });
-  });
-});
-
-describe("readPressedControlledZagUpdate", () => {
-  it("returns pressed when controlled", () => {
-    const node = el({ controlled: true, pressed: "true" });
-    expect(readPressedControlledZagUpdate(node)).toEqual({ pressed: true });
-  });
-
-  it("returns empty when uncontrolled", () => {
-    expect(readPressedControlledZagUpdate(el({ defaultPressed: true }))).toEqual({});
-  });
-
-  it("returns empty when pressed attr unchanged across patch", () => {
-    const node = el({ controlled: true, pressed: "true" });
-    expect(readPressedControlledZagUpdate(node, { pressed: "true" })).toEqual({});
   });
 });
 
