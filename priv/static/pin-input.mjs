@@ -1,18 +1,25 @@
 import {
   stripZagSubmitNames
-} from "./chunks/chunk-CMKVPYCU.mjs";
+} from "./chunks/chunk-KIHLPUJS.mjs";
+import {
+  getBeforeInputValue
+} from "./chunks/chunk-CTIW43LU.mjs";
 import {
   bindArrayFieldSubmitIntent,
   isFormFieldUsed,
   setArrayValues,
   setScalarValue,
   syncHiddenInputValue
-} from "./chunks/chunk-422EUDLN.mjs";
+} from "./chunks/chunk-NLISW7U2.mjs";
+import {
+  dispatchInputValueEvent,
+  trackFormControl
+} from "./chunks/chunk-26SH5X2E.mjs";
 import {
   getJsonStringList,
   mountStringListBinding,
   readUpdatedServerStringList
-} from "./chunks/chunk-ZGXHBDA3.mjs";
+} from "./chunks/chunk-JWFD6LO2.mjs";
 import {
   emitResponse,
   idMatches,
@@ -30,9 +37,7 @@ import {
   createAnatomy,
   createZagLiveHook,
   dataAttr,
-  dispatchInputValueEvent,
   ensureProps,
-  getBeforeInputValue,
   getBoolean,
   getDir,
   getEventKey,
@@ -51,13 +56,13 @@ import {
   setup,
   visuallyHiddenStyle,
   warn
-} from "./chunks/chunk-ZEER4TUN.mjs";
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+pin-input@2.0.0-next.4/node_modules/@zag-js/pin-input/dist/pin-input.anatomy.mjs
-var anatomy = createAnatomy("pinInput").parts("root", "label", "input", "control");
+// ../node_modules/.pnpm/@zag-js+pin-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/pin-input/dist/pin-input.anatomy.mjs
+var anatomy = createAnatomy("pinInput").parts("root", "label", "input", "control", "hiddenInput");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+pin-input@2.0.0-next.4/node_modules/@zag-js/pin-input/dist/pin-input.dom.mjs
+// ../node_modules/.pnpm/@zag-js+pin-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/pin-input/dist/pin-input.dom.mjs
 var getRootId = (ctx) => ctx.ids?.root ?? `${ctx.id}`;
 var getInputId = (ctx, id) => ctx.ids?.input?.(id) ?? `${ctx.id}:${id}`;
 var getHiddenInputId = (ctx) => ctx.ids?.hiddenInput ?? `${ctx.id}:hidden`;
@@ -73,7 +78,7 @@ var setInputValue = (inputEl, value) => {
   inputEl.setAttribute("value", value);
 };
 
-// ../node_modules/.pnpm/@zag-js+pin-input@2.0.0-next.4/node_modules/@zag-js/pin-input/dist/pin-input.utils.mjs
+// ../node_modules/.pnpm/@zag-js+pin-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/pin-input/dist/pin-input.utils.mjs
 var REGEX = {
   numeric: /^[0-9]+$/,
   alphabetic: /^[A-Za-z]+$/,
@@ -105,19 +110,19 @@ function getPattern(length, type, pattern) {
   return `${pattern ? "." : CHAR_PATTERN[type] ?? "."}{${length}}`;
 }
 
-// ../node_modules/.pnpm/@zag-js+pin-input@2.0.0-next.4/node_modules/@zag-js/pin-input/dist/pin-input.connect.mjs
+// ../node_modules/.pnpm/@zag-js+pin-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/pin-input/dist/pin-input.connect.mjs
 var defaultTranslations = { inputLabel: (index, length) => `pin code ${index + 1} of ${length}` };
 function connect(service, normalize) {
   const { send, context, computed, prop, scope } = service;
   const complete = computed("isValueComplete");
-  const disabled = !!prop("disabled");
+  const disabled = !!prop("disabled") || context.get("fieldsetDisabled");
   const readOnly = !!prop("readOnly");
   const invalid = !!prop("invalid");
   const required = !!prop("required");
   const translations = mergeWithDefault(defaultTranslations, prop("translations"));
   const focusedIndex = context.get("focusedIndex");
   const valueLength = computed("valueLength");
-  const tabbableIndex = focusedIndex !== -1 ? focusedIndex : Math.min(computed("filledValueLength"), valueLength - 1);
+  const tabbableIndex = focusedIndex !== -1 ? focusedIndex : Math.min(computed("filledLength"), valueLength - 1);
   function focus() {
     getFirstInputEl(scope)?.focus();
   }
@@ -127,16 +132,18 @@ function connect(service, normalize) {
       disabled,
       complete,
       readOnly,
-      required
+      required,
+      filled: computed("filledLength") > 0,
+      focused: focusedIndex !== -1
     };
   }
   function getInputState(props) {
     const { index } = props;
     const valueLength2 = computed("valueLength");
-    const tabbableIndex2 = focusedIndex !== -1 ? focusedIndex : Math.min(computed("filledValueLength"), valueLength2 - 1);
+    const tabbableIndex2 = focusedIndex !== -1 ? focusedIndex : Math.min(computed("filledLength"), valueLength2 - 1);
     return {
       ...getRootState(),
-      filled: computed("_value")[index] !== "",
+      filled: computed("slotValues")[index] !== "",
       focused: focusedIndex === index,
       tabbable: index === tabbableIndex2
     };
@@ -152,17 +159,14 @@ function connect(service, normalize) {
       if (!Array.isArray(value)) invariant("[pin-input/setValue] value must be an array");
       send({
         type: "VALUE.SET",
-        value
+        value,
+        src: "script"
       });
     },
     clearValue() {
-      send({ type: "VALUE.CLEAR" });
-    },
-    setValueAtIndex(index, value) {
       send({
-        type: "VALUE.SET",
-        value,
-        index
+        type: "VALUE.CLEAR",
+        src: "script"
       });
     },
     getRootState,
@@ -174,7 +178,9 @@ function connect(service, normalize) {
         "data-invalid": dataAttr(rootState.invalid),
         "data-disabled": dataAttr(rootState.disabled),
         "data-complete": dataAttr(rootState.complete),
-        "data-readonly": dataAttr(rootState.readOnly)
+        "data-readonly": dataAttr(rootState.readOnly),
+        "data-filled": dataAttr(rootState.filled),
+        "data-focus": dataAttr(rootState.focused)
       });
     },
     getLabelProps() {
@@ -197,6 +203,7 @@ function connect(service, normalize) {
     },
     getHiddenInputProps() {
       return normalize.input({
+        ...parts.hiddenInput.attrs(scope.id),
         "aria-hidden": true,
         type: "text",
         tabIndex: -1,
@@ -209,7 +216,7 @@ function connect(service, normalize) {
         style: visuallyHiddenStyle,
         minLength: valueLength,
         maxLength: valueLength,
-        pattern: getPattern(valueLength, prop("type"), prop("pattern")),
+        pattern: getPattern(valueLength, prop("validationType"), prop("pattern")),
         defaultValue: computed("valueAsString"),
         onFocus() {
           getInputElAtIndex(scope, tabbableIndex)?.focus();
@@ -221,14 +228,15 @@ function connect(service, normalize) {
         ...parts.control.attrs(scope.id),
         dir: prop("dir"),
         role: "group",
-        "aria-labelledby": getLabelId(scope)
+        "aria-labelledby": prop("field")?.labelId ?? getLabelId(scope),
+        "aria-describedby": prop("field")?.ariaDescribedby
       });
     },
     getInputState,
     getInputProps(props) {
       const { index } = props;
       const inputState = getInputState(props);
-      const inputType = prop("type") === "numeric" ? "tel" : "text";
+      const inputType = prop("validationType") === "numeric" ? "tel" : "text";
       return normalize.input({
         ...parts.input.attrs(scope.id),
         dir: prop("dir"),
@@ -240,22 +248,21 @@ function connect(service, normalize) {
         id: getInputId(scope, index.toString()),
         "data-index": index,
         "aria-label": translations?.inputLabel?.(index, computed("valueLength")),
-        inputMode: prop("otp") || prop("type") === "numeric" ? "numeric" : "text",
+        inputMode: prop("inputMode") ?? (prop("otp") || prop("validationType") === "numeric" ? "numeric" : "text"),
         "aria-invalid": ariaAttr(inputState.invalid),
         "data-invalid": dataAttr(inputState.invalid),
         enterKeyHint: index === valueLength - 1 ? "done" : "next",
         type: prop("mask") ? "password" : inputType,
-        defaultValue: computed("_value")[index] || "",
+        defaultValue: computed("slotValues")[index] || "",
         readOnly: inputState.readOnly,
         required: inputState.required,
         autoCapitalize: "none",
         autoComplete: prop("otp") && index === 0 ? "one-time-code" : "off",
-        placeholder: inputState.focused ? "" : prop("placeholder"),
         onPaste(event) {
           event.preventDefault();
           if (readOnly) return;
           const pastedValue = event.clipboardData?.getData("text/plain");
-          if (pastedValue) pasteValue(service, pastedValue);
+          if (pastedValue) pasteValue(service, pastedValue, "paste");
         },
         onBeforeInput(event) {
           try {
@@ -263,10 +270,11 @@ function connect(service, normalize) {
             if (evt.inputType?.startsWith("delete") || evt.isComposing && !isAndroid()) return;
             const rawValue = getBeforeInputValue(event);
             const value = normalizeText(service, rawValue);
-            if (!isValidValue(value, prop("type"), prop("pattern"))) {
+            if (!isValidValue(value, prop("validationType"), prop("pattern"))) {
               send({
                 type: "VALUE.INVALID",
-                value: rawValue
+                value: rawValue,
+                src: "input-change"
               });
               event.preventDefault();
             }
@@ -282,18 +290,24 @@ function connect(service, normalize) {
             event.currentTarget.value = value[0] || "";
             return;
           }
-          const slotValue = computed("_value")[index] || "";
+          const slotValue = computed("slotValues")[index] || "";
           if (isMultiCharInsert(value, slotValue)) {
             event.currentTarget.value = slotValue;
-            pasteValue(service, value);
+            pasteValue(service, value, "input-change");
             return;
           }
           if (evt.inputType === "deleteContentBackward") {
-            send({ type: "INPUT.BACKSPACE" });
+            send({
+              type: "INPUT.BACKSPACE",
+              src: "backspace-key"
+            });
             return;
           }
           if (evt.inputType === "deleteByCut") {
-            send({ type: "INPUT.DELETE" });
+            send({
+              type: "INPUT.DELETE",
+              src: "delete-key"
+            });
             return;
           }
           const nextValue = normalizeText(service, value);
@@ -301,26 +315,29 @@ function connect(service, normalize) {
           send({
             type: "INPUT.CHANGE",
             value: nextValue,
-            index
+            index,
+            src: "input-change"
           });
         },
         onCompositionEnd(event) {
-          const slotValue = computed("_value")[index] || "";
+          const slotValue = computed("slotValues")[index] || "";
           const data = event.data && normalizeText(service, event.data);
           const value = normalizeText(service, event.currentTarget.value);
           if (!data || value === slotValue) return;
-          if (!isValidValue(data, prop("type"), prop("pattern"))) {
+          if (!isValidValue(data, prop("validationType"), prop("pattern"))) {
             event.currentTarget.value = slotValue;
             send({
               type: "VALUE.INVALID",
-              value: event.data
+              value: event.data,
+              src: "input-change"
             });
             return;
           }
           send({
             type: "INPUT.CHANGE",
             value,
-            index
+            index,
+            src: "input-change"
           });
         },
         onKeyDown(event) {
@@ -332,12 +349,15 @@ function connect(service, normalize) {
           });
           if ((event.ctrlKey || event.metaKey) && !event.altKey && (key === "ArrowLeft" || key === "ArrowRight")) {
             event.preventDefault();
-            send({ type: key === "ArrowLeft" ? "INPUT.HOME" : "INPUT.END" });
+            send({ type: key === "ArrowLeft" ? "INPUT.FOCUS_FIRST" : "INPUT.FOCUS_LAST" });
             return;
           }
           if (key === "Backspace" && (event.metaKey || event.ctrlKey || event.altKey)) {
             event.preventDefault();
-            if (!readOnly) send({ type: "INPUT.DELETE_TO_START" });
+            if (!readOnly) send({
+              type: "INPUT.DELETE_TO_START",
+              src: "backspace-key"
+            });
             return;
           }
           if (isModifierKey(event)) return;
@@ -348,31 +368,37 @@ function connect(service, normalize) {
           }
           const exec = {
             Backspace() {
-              if (!readOnly) send({ type: "INPUT.BACKSPACE" });
+              if (!readOnly) send({
+                type: "INPUT.BACKSPACE",
+                src: "backspace-key"
+              });
             },
             Delete() {
-              if (!readOnly) send({ type: "INPUT.DELETE" });
+              if (!readOnly) send({
+                type: "INPUT.DELETE",
+                src: "delete-key"
+              });
             },
             ArrowLeft() {
-              send({ type: "INPUT.ARROW_LEFT" });
+              send({ type: "INPUT.FOCUS_PREVIOUS" });
             },
             ArrowRight() {
-              send({ type: "INPUT.ARROW_RIGHT" });
+              send({ type: "INPUT.FOCUS_NEXT" });
             },
             Enter() {
               send({ type: "INPUT.ENTER" });
             },
             Home() {
-              send({ type: "INPUT.HOME" });
+              send({ type: "INPUT.FOCUS_FIRST" });
             },
             End() {
-              send({ type: "INPUT.END" });
+              send({ type: "INPUT.FOCUS_LAST" });
             },
             ArrowUp() {
-              send({ type: "INPUT.HOME" });
+              send({ type: "INPUT.FOCUS_FIRST" });
             },
             ArrowDown() {
-              send({ type: "INPUT.END" });
+              send({ type: "INPUT.FOCUS_LAST" });
             }
           }[key];
           if (exec) {
@@ -402,16 +428,18 @@ function normalizeText(service, text) {
   const normalizeValue = service.prop("normalizeValue");
   return normalizeValue ? normalizeValue(text) : text;
 }
-function pasteValue(service, text) {
+function pasteValue(service, text, reason) {
   const { prop, send } = service;
-  const { value, rejected } = filterValue(normalizeText(service, text), prop("type"), prop("pattern"));
+  const { value, rejected } = filterValue(normalizeText(service, text), prop("validationType"), prop("pattern"));
   if (rejected) send({
     type: "VALUE.INVALID",
-    value: text
+    value: text,
+    src: reason
   });
   if (value) send({
     type: "INPUT.PASTE",
-    value
+    value,
+    src: reason
   });
 }
 function isMultiCharInsert(value, slotValue) {
@@ -420,61 +448,71 @@ function isMultiCharInsert(value, slotValue) {
   return chars.length > 2 || !slotValue || !chars.includes(slotValue);
 }
 
-// ../node_modules/.pnpm/@zag-js+pin-input@2.0.0-next.4/node_modules/@zag-js/pin-input/dist/pin-input.machine.mjs
+// ../node_modules/.pnpm/@zag-js+pin-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/pin-input/dist/pin-input.machine.mjs
 var { choose, createMachine } = setup();
 var machine = createMachine({
   props({ props }) {
     ensureProps(props, ["count"], "pin-input");
     return {
-      placeholder: "\u25CB",
       otp: false,
-      type: "numeric",
+      validationType: "numeric",
       defaultValue: fill([], props.count),
-      ...props
+      ...props,
+      disabled: props.disabled || props.field?.disabled,
+      invalid: props.invalid || props.field?.invalid,
+      required: props.required || props.field?.required,
+      readOnly: props.readOnly || props.field?.readOnly
     };
   },
   initialState() {
     return "idle";
   },
-  context({ prop, bindable }) {
+  context({ prop, bindable, getEvent, getRefs }) {
     return {
       value: bindable(() => ({
         value: prop("value") ? fill(prop("value"), prop("count")) : void 0,
         defaultValue: fill(prop("defaultValue") ?? [], prop("count")),
         isEqual,
         onChange(value) {
-          prop("onValueChange")?.({
+          const reason = getRefs().get("frameReason") ?? getEvent().src;
+          const details = {
             value,
-            valueAsString: value.join("")
-          });
+            valueAsString: value.join(""),
+            reason
+          };
+          prop("onValueChange")?.(details);
+          if (isComplete(value, prop("count"))) prop("onValueComplete")?.(details);
         }
       })),
       focusedIndex: bindable(() => ({
         sync: true,
         defaultValue: -1
-      }))
+      })),
+      fieldsetDisabled: bindable(() => ({ defaultValue: false }))
     };
   },
   refs() {
     return {
+      frameReason: null,
       pasteFrame: AnimationFrame.create(),
       pasteFocusFrame: AnimationFrame.create(),
       selectFrame: AnimationFrame.create()
     };
   },
   computed: {
-    _value: ({ context, prop }) => fill(context.get("value"), prop("count")),
-    valueLength: ({ computed }) => computed("_value").length,
-    filledValueLength: ({ computed }) => computed("_value").filter((v) => v?.trim() !== "").length,
-    isValueComplete: ({ computed }) => computed("valueLength") === computed("filledValueLength"),
-    valueAsString: ({ computed }) => computed("_value").join(""),
-    focusedValue: ({ computed, context }) => computed("_value")[context.get("focusedIndex")] || ""
+    slotValues: ({ context, prop }) => fill(context.get("value"), prop("count")),
+    valueLength: ({ computed }) => computed("slotValues").length,
+    filledLength: ({ computed }) => computed("slotValues").filter((v) => v?.trim() !== "").length,
+    isValueComplete: ({ computed }) => computed("valueLength") === computed("filledLength"),
+    valueAsString: ({ computed }) => computed("slotValues").join(""),
+    focusedValue: ({ computed, context }) => computed("slotValues")[context.get("focusedIndex")] || ""
   },
   entry: choose([{
     guard: "autoFocus",
-    actions: ["warnOnCountMismatch", "setFocusIndexToFirst"]
+    actions: ["warnOnCountMismatch", "setFocusedIndexToFirst"]
   }, { actions: ["warnOnCountMismatch"] }]),
   exit: ["cancelFrames"],
+  effects: ["trackFormControl"],
   watch({ action, track, context, computed }) {
     track([() => context.get("focusedIndex")], () => {
       action(["focusInput", "selectInput"]);
@@ -487,16 +525,17 @@ var machine = createMachine({
       ]);
     });
     track([() => computed("isValueComplete")], () => {
-      action(["invokeOnComplete", "autoSubmitIfNeeded"]);
+      action(["autoSubmitIfNeeded"]);
     });
   },
   on: {
-    "VALUE.SET": [{
-      guard: "hasIndex",
-      actions: ["setValueAtIndex"]
-    }, { actions: ["setValue"] }],
-    "VALUE.CLEAR": { actions: ["clearValue", "setFocusIndexToFirst"] },
-    "VALUE.COMPLETE": { actions: ["invokeOnComplete", "autoSubmitIfNeeded"] }
+    "VALUE.SET": { actions: ["setValue"] },
+    "VALUE.RESET": { actions: ["resetValue"] },
+    "VALUE.CLEAR": { actions: ["clearValue", "setFocusedIndexToFirst"] },
+    "PASTE.COMPLETE": [{
+      guard: "isSameCode",
+      actions: ["invokeOnComplete", "autoSubmitIfNeeded"]
+    }, { actions: ["autoSubmitIfNeeded"] }]
   },
   states: {
     idle: { on: { "INPUT.FOCUS": {
@@ -508,29 +547,29 @@ var machine = createMachine({
       on: {
         "INPUT.CHANGE": { actions: [
           "setFocusedValue",
-          "syncInputValue",
+          "syncInputAtIndex",
           "advanceFocusedIndex"
         ] },
         "INPUT.ADVANCE": { actions: ["advanceFocusedIndex"] },
-        "INPUT.PASTE": { actions: ["setPastedValue", "setPastedFocusIndex"] },
+        "INPUT.PASTE": { actions: ["setPastedValue", "setPastedFocusedIndex"] },
         "INPUT.FOCUS": { actions: ["setFocusedIndex", "focusInput"] },
         "INPUT.BLUR": {
           target: "idle",
           actions: ["clearFocusedIndex"]
         },
         "INPUT.DELETE": {
-          guard: "hasValue",
+          guard: "hasFocusedValue",
           actions: ["clearFocusedValue"]
         },
-        "INPUT.DELETE_TO_START": { actions: ["clearValueToFocusedIndex", "setFocusIndexToFirst"] },
-        "INPUT.ARROW_LEFT": { actions: ["setPrevFocusedIndex"] },
-        "INPUT.ARROW_RIGHT": { actions: ["setNextFocusedIndex"] },
-        "INPUT.HOME": { actions: ["setFocusIndexToFirst"] },
-        "INPUT.END": { actions: ["setFocusIndexToLast"] },
+        "INPUT.DELETE_TO_START": { actions: ["clearValueToStart", "setFocusedIndexToFirst"] },
+        "INPUT.FOCUS_PREVIOUS": { actions: ["setPreviousFocusedIndex"] },
+        "INPUT.FOCUS_NEXT": { actions: ["setNextFocusedIndex"] },
+        "INPUT.FOCUS_FIRST": { actions: ["setFocusedIndexToFirst"] },
+        "INPUT.FOCUS_LAST": { actions: ["setFocusedIndexToLast"] },
         "INPUT.BACKSPACE": [{
-          guard: "hasValue",
-          actions: ["clearFocusedValue", "setPrevFocusedIndex"]
-        }, { actions: ["setPrevFocusedIndex", "clearFocusedValue"] }],
+          guard: "hasFocusedValue",
+          actions: ["clearFocusedValue", "setPreviousFocusedIndex"]
+        }, { actions: ["setPreviousFocusedIndex", "clearFocusedValue"] }],
         "INPUT.ENTER": { actions: ["requestFormSubmit"] },
         "VALUE.INVALID": { actions: ["invokeOnInvalid"] }
       }
@@ -538,10 +577,23 @@ var machine = createMachine({
   },
   implementations: {
     guards: {
+      isSameCode: ({ event }) => !!event.sameCode,
       autoFocus: ({ prop }) => !!prop("autoFocus"),
-      hasValue: ({ context, computed }) => computed("_value")[context.get("focusedIndex")] !== "",
-      hasIndex: ({ event }) => event.index !== void 0
+      hasFocusedValue: ({ context, computed }) => computed("slotValues")[context.get("focusedIndex")] !== ""
     },
+    effects: { trackFormControl({ context, scope, send }) {
+      return trackFormControl(getHiddenInputEl(scope), {
+        onFieldsetDisabledChange(disabled) {
+          context.set("fieldsetDisabled", disabled);
+        },
+        onFormReset() {
+          send({
+            type: "VALUE.RESET",
+            src: "form-reset"
+          });
+        }
+      });
+    } },
     actions: {
       dispatchInputEvent({ computed, scope }) {
         const inputEl = getHiddenInputEl(scope);
@@ -567,24 +619,26 @@ var machine = createMachine({
           if (scope.isActiveElement(inputEl)) inputEl?.select();
         });
       },
-      invokeOnComplete({ computed, prop }) {
+      invokeOnComplete({ computed, prop, event }) {
         if (!computed("isValueComplete")) return;
         prop("onValueComplete")?.({
-          value: computed("_value"),
-          valueAsString: computed("valueAsString")
+          value: computed("slotValues"),
+          valueAsString: computed("valueAsString"),
+          reason: event.src
         });
       },
       invokeOnInvalid({ context, event, prop }) {
         prop("onValueInvalid")?.({
           value: event.value,
-          index: context.get("focusedIndex")
+          index: context.get("focusedIndex"),
+          reason: event.src
         });
       },
       clearFocusedIndex({ context }) {
         context.set("focusedIndex", -1);
       },
       setFocusedIndex({ context, event, computed }) {
-        const maxIndex = Math.min(computed("filledValueLength"), computed("valueLength") - 1);
+        const maxIndex = Math.min(computed("filledLength"), computed("valueLength") - 1);
         context.set("focusedIndex", Math.min(event.index, maxIndex));
       },
       setValue({ context, event, prop }) {
@@ -596,14 +650,10 @@ var machine = createMachine({
         const focusedIndex = context.get("focusedIndex");
         const value = getNextValue(focusedValue, event.value);
         flush(() => {
-          context.set("value", setValueAtIndex(computed("_value"), focusedIndex, value));
+          context.set("value", setValueAtIndex(computed("slotValues"), focusedIndex, value));
         });
       },
-      revertInputValue({ context, computed, scope }) {
-        const inputEl = getInputElAtIndex(scope, context.get("focusedIndex"));
-        setInputValue(inputEl, computed("focusedValue"));
-      },
-      syncInputValue({ context, event, scope }) {
+      syncInputAtIndex({ context, event, scope }) {
         const value = context.get("value");
         const inputEl = getInputElAtIndex(scope, event.index);
         setInputValue(inputEl, value[event.index]);
@@ -616,21 +666,27 @@ var machine = createMachine({
         });
       },
       setPastedValue({ context, event, computed, flush, refs, send }) {
-        const startIndex = getPasteStartIndex(event.value, context.get("focusedIndex"), computed("filledValueLength"), computed("valueLength"));
+        const startIndex = getPasteStartIndex(event.value, context.get("focusedIndex"), computed("filledLength"), computed("valueLength"));
         refs.get("pasteFrame").request(() => {
-          const value = [...computed("_value")];
+          const value = [...computed("slotValues")];
           const chars = Array.from(event.value).slice(0, value.length - startIndex);
           value.splice(startIndex, chars.length, ...chars);
           const wasComplete = computed("isValueComplete");
+          const sameCode = isEqual(value, computed("slotValues"));
+          refs.set("frameReason", event.src);
           flush(() => {
             context.set("value", value);
           });
-          if (wasComplete && computed("isValueComplete")) send({ type: "VALUE.COMPLETE" });
+          refs.set("frameReason", null);
+          if (wasComplete) send({
+            type: "PASTE.COMPLETE",
+            src: event.src,
+            sameCode
+          });
         });
       },
-      setValueAtIndex({ context, event, computed }) {
-        const nextValue = getNextValue(computed("focusedValue"), event.value);
-        context.set("value", setValueAtIndex(computed("_value"), event.index, nextValue));
+      resetValue({ context }) {
+        context.set("value", context.initial("value"));
       },
       clearValue({ context, prop }) {
         const nextValue = Array.from({ length: prop("count") }).fill("");
@@ -639,40 +695,40 @@ var machine = createMachine({
       clearFocusedValue({ context, computed }) {
         const focusedIndex = context.get("focusedIndex");
         if (focusedIndex === -1) return;
-        const value = [...computed("_value")];
+        const value = [...computed("slotValues")];
         value.splice(focusedIndex, 1);
         value.push("");
         context.set("value", value);
       },
-      setFocusIndexToFirst({ context }) {
+      setFocusedIndexToFirst({ context }) {
         context.set("focusedIndex", 0);
       },
-      setFocusIndexToLast({ context, computed }) {
-        context.set("focusedIndex", Math.max(computed("filledValueLength") - 1, 0));
+      setFocusedIndexToLast({ context, computed }) {
+        context.set("focusedIndex", Math.max(computed("filledLength") - 1, 0));
       },
       advanceFocusedIndex({ context, computed }) {
         context.set("focusedIndex", Math.min(context.get("focusedIndex") + 1, computed("valueLength") - 1));
       },
       setNextFocusedIndex({ context, computed }) {
         const nextIndex = context.get("focusedIndex") + 1;
-        const maxIndex = Math.min(computed("filledValueLength"), computed("valueLength") - 1);
+        const maxIndex = Math.min(computed("filledLength"), computed("valueLength") - 1);
         context.set("focusedIndex", Math.min(nextIndex, maxIndex));
       },
-      clearValueToFocusedIndex({ context, computed }) {
-        const value = computed("_value");
+      clearValueToStart({ context, computed }) {
+        const value = computed("slotValues");
         const focusedIndex = context.get("focusedIndex");
         const end = value[focusedIndex] ? focusedIndex + 1 : focusedIndex;
         context.set("value", fill(value.slice(end), value.length));
       },
       clampFocusedIndex({ context, computed }) {
-        const maxIndex = Math.min(computed("filledValueLength"), computed("valueLength") - 1);
+        const maxIndex = Math.min(computed("filledLength"), computed("valueLength") - 1);
         if (context.get("focusedIndex") > maxIndex) context.set("focusedIndex", maxIndex);
       },
-      setPrevFocusedIndex({ context }) {
+      setPreviousFocusedIndex({ context }) {
         context.set("focusedIndex", Math.max(context.get("focusedIndex") - 1, 0));
       },
-      setPastedFocusIndex({ context, computed, event, refs }) {
-        const startIndex = getPasteStartIndex(event.value, context.get("focusedIndex"), computed("filledValueLength"), computed("valueLength"));
+      setPastedFocusedIndex({ context, computed, event, refs }) {
+        const startIndex = getPasteStartIndex(event.value, context.get("focusedIndex"), computed("filledLength"), computed("valueLength"));
         const nextIndex = Math.min(startIndex + Array.from(event.value).length, computed("valueLength") - 1);
         refs.get("pasteFocusFrame").request(() => {
           context.set("focusedIndex", nextIndex);
@@ -712,6 +768,7 @@ function fill(value, count) {
   const length = count || value.length;
   return Array.from({ length }).fill("").map((v, i) => value[i] || v);
 }
+var isComplete = (value, count) => value.length >= count && value.slice(0, count).every((char) => char?.trim() !== "");
 
 // components/pin-input.ts
 var parts2 = anatomy.build();
@@ -840,8 +897,7 @@ function buildMachineProps(el, pushEvent, canPush, initialValues, markFieldTouch
     name: zagNameForForm(el),
     form: getString(el, "submitName") ? void 0 : getString(el, "form"),
     dir: getDir(el),
-    type: getString(el, "type"),
-    placeholder: getString(el, "placeholder"),
+    validationType: getString(el, "type"),
     onValueChange: (details) => {
       if (!sameStringList(details.value, initialValues)) {
         markEdited();
@@ -1004,8 +1060,7 @@ var PinInputHook = createZagLiveHook({
       name: zagNameForForm(el),
       form: getString(el, "submitName") ? void 0 : getString(el, "form"),
       dir: getDir(el),
-      type: getString(el, "type"),
-      placeholder: getString(el, "placeholder"),
+      validationType: getString(el, "type"),
       // Don't clobber in-progress entry when a sibling field re-renders the form.
       ...valuePatch.value !== void 0 && !pinFocused ? { value: padToCount(valuePatch.value, count) } : {}
     });

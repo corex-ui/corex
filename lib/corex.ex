@@ -36,7 +36,7 @@ defmodule Corex do
        [
          carousel: 1,
          carousel_root: 1,
-         carousel_item_group: 1,
+         carousel_viewport: 1,
          carousel_item: 1,
          carousel_control: 1,
          carousel_prev_trigger: 1,

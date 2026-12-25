@@ -1,21 +1,27 @@
 import {
-  applyMove,
-  applyResize,
-  centerInRect,
-  clampPoint,
-  clampSize,
-  constrainRect,
-  createRect,
-  getDirectionDelta,
-  getElementRect,
-  getWindowRect,
-  isPointEqual,
-  isSizeEqual,
-  subtractPoints
-} from "./chunks/chunk-F3XRXUJH.mjs";
+  createStore
+} from "./chunks/chunk-BFSVUAUG.mjs";
+import "./chunks/chunk-6FAYS764.mjs";
+import {
+  DRAG_DISTANCE,
+  trackDrag
+} from "./chunks/chunk-5PMDW55Y.mjs";
+import "./chunks/chunk-G37B2RO6.mjs";
+import "./chunks/chunk-XU6KMDRB.mjs";
 import {
   readPositioningOptions
-} from "./chunks/chunk-G5VWPLJK.mjs";
+} from "./chunks/chunk-FYEQT2O2.mjs";
+import {
+  createLiveRegion
+} from "./chunks/chunk-3OL2GCQZ.mjs";
+import "./chunks/chunk-CW5WYETD.mjs";
+import "./chunks/chunk-6EUVTNTU.mjs";
+import {
+  getOverflowAncestors
+} from "./chunks/chunk-NB5GAKZS.mjs";
+import {
+  resizeObserverBorderBox
+} from "./chunks/chunk-GFZUNJEL.mjs";
 import {
   idMatches,
   notifyChange,
@@ -26,44 +32,48 @@ import {
   Component,
   VanillaMachine,
   addDomEvent,
+  addGlobalEvent,
   canPushEvent,
   clampValue,
   createAnatomy,
   createGuards,
   createMachine,
-  createStore,
+  createRect,
   createZagLiveHook,
   dataAttr,
   ensureProps,
   getBoolean,
   getDir,
+  getElementRect,
   getEventKey,
   getEventStep,
   getEventTarget,
-  getOverflowAncestors,
   getString,
+  getWindowRect,
   isHTMLElement,
   isLeftClick,
+  isPointEqual,
+  isSizeEqual,
   match,
   mergeWithDefault,
   pick,
   raf,
-  resizeObserverBorderBox,
-  toPx,
-  trackPointerMove
-} from "./chunks/chunk-ZEER4TUN.mjs";
+  subtractPoints,
+  toPx
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.4/node_modules/@zag-js/floating-panel/dist/floating-panel.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/floating-panel/dist/floating-panel.anatomy.mjs
 var anatomy = createAnatomy("floating-panel").parts("trigger", "positioner", "content", "header", "body", "title", "resizeTrigger", "dragTrigger", "stageTrigger", "closeTrigger", "control");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.4/node_modules/@zag-js/floating-panel/dist/floating-panel.dom.mjs
+// ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/floating-panel/dist/floating-panel.dom.mjs
 var getContentId = (ctx) => ctx.ids?.content ?? `${ctx.id}:content`;
 var getTitleId = (ctx) => ctx.ids?.title ?? `${ctx.id}:title`;
 var getTriggerEl = (ctx) => ctx.query(ctx.selector(parts.trigger));
 var getPositionerEl = (ctx) => ctx.query(ctx.selector(parts.positioner));
 var getContentEl = (ctx) => ctx.query(ctx.selector(parts.content));
 var getHeaderEl = (ctx) => ctx.query(ctx.selector(parts.header));
+var getDragTriggerEl = (ctx) => ctx.query(ctx.selector(parts.dragTrigger));
 var NO_OFFSET = {
   x: 0,
   y: 0
@@ -92,76 +102,461 @@ var getBoundaryRect = (ctx, boundaryEl, allowOverflow) => {
   ]);
 };
 
-// ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.4/node_modules/@zag-js/floating-panel/dist/get-resize-placement-style.mjs
-function getResizePlacementStyle(placement) {
-  switch (placement) {
-    case "n":
-      return {
-        cursor: "n-resize",
-        width: "100%",
-        top: 0,
-        left: "50%",
-        translate: "-50%"
-      };
-    case "e":
-      return {
-        cursor: "e-resize",
-        height: "100%",
-        right: 0,
-        top: "50%",
-        translate: "0 -50%"
-      };
-    case "s":
-      return {
-        cursor: "s-resize",
-        width: "100%",
-        bottom: 0,
-        left: "50%",
-        translate: "-50%"
-      };
-    case "w":
-      return {
-        cursor: "w-resize",
-        height: "100%",
-        left: 0,
-        top: "50%",
-        translate: "0 -50%"
-      };
-    case "se":
-      return {
-        cursor: "se-resize",
-        bottom: 0,
-        right: 0
-      };
-    case "sw":
-      return {
-        cursor: "sw-resize",
-        bottom: 0,
-        left: 0
-      };
-    case "ne":
-      return {
-        cursor: "ne-resize",
-        top: 0,
-        right: 0
-      };
-    case "nw":
-      return {
-        cursor: "nw-resize",
-        top: 0,
-        left: 0
-      };
-    default:
-      throw new Error(`Invalid placement: ${placement}`);
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/interaction/handle.mjs
+var hasEdge = (handle, edge) => handle.includes(edge);
+var isCorner = (handle) => handle.length === 2;
+var CURSORS = {
+  n: "ns-resize",
+  s: "ns-resize",
+  e: "ew-resize",
+  w: "ew-resize",
+  ne: "nesw-resize",
+  sw: "nesw-resize",
+  nw: "nwse-resize",
+  se: "nwse-resize"
+};
+var handleCursor = (handle) => CURSORS[handle];
+function handleStyle(handle, options = {}) {
+  const { align = "inside", edgeLength = "100%" } = options;
+  const start = align === "center" ? "-50%" : "0";
+  const end = align === "center" ? "50%" : "0";
+  const style = {
+    position: "absolute",
+    cursor: handleCursor(handle)
+  };
+  let x = "-50%";
+  if (hasEdge(handle, "w")) {
+    style.left = 0;
+    x = start;
+  } else if (hasEdge(handle, "e")) {
+    style.right = 0;
+    x = end;
+  } else {
+    style.left = "50%";
+    style.width = edgeLength;
   }
+  let y = "-50%";
+  if (hasEdge(handle, "n")) {
+    style.top = 0;
+    y = start;
+  } else if (hasEdge(handle, "s")) {
+    style.bottom = 0;
+    y = end;
+  } else {
+    style.top = "50%";
+    style.height = edgeLength;
+  }
+  if (x !== "0" || y !== "0") style.translate = `${x} ${y}`;
+  return style;
 }
 
-// ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.4/node_modules/@zag-js/floating-panel/dist/floating-panel.connect.mjs
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/interaction/keyboard.mjs
+var ARROW_DIRECTIONS = {
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1]
+};
+function arrowDelta(key, step) {
+  const [x, y] = ARROW_DIRECTIONS[key] ?? [0, 0];
+  return {
+    x: x * step,
+    y: y * step
+  };
+}
+function resizeKeyDelta(key, handle, step) {
+  const { x, y } = arrowDelta(key, step);
+  const horizontal = hasEdge(handle, "w") || hasEdge(handle, "e");
+  const vertical = hasEdge(handle, "n") || hasEdge(handle, "s");
+  return {
+    x: horizontal ? x : 0,
+    y: vertical ? y : 0
+  };
+}
+
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/interaction/resize.mjs
+var isSideX = (h) => h === "e" || h === "w";
+var isSideY = (h) => h === "n" || h === "s";
+var { min, max, abs, round } = Math;
+var clamp = (v, lo, hi) => min(max(v, lo), hi);
+var snapToGrid = (value, grid) => grid > 1 ? round(value / grid) * grid : value;
+function resolveLimits(opts) {
+  const minW = opts.minSize?.width ?? 0;
+  const minH = opts.minSize?.height ?? 0;
+  let maxW = opts.maxSize?.width ?? Infinity;
+  let maxH = opts.maxSize?.height ?? Infinity;
+  if (opts.boundary) {
+    if (Number.isFinite(maxW)) maxW = min(maxW, opts.boundary.width);
+    else maxW = opts.boundary.width;
+    if (Number.isFinite(maxH)) maxH = min(maxH, opts.boundary.height);
+    else maxH = opts.boundary.height;
+  }
+  return {
+    minW: max(0, minW),
+    minH: max(0, minH),
+    maxW: max(minW, maxW),
+    maxH: max(minH, maxH)
+  };
+}
+function resolveLimitsWithAspect(limits, boundary, ar) {
+  let { minW, minH, maxW, maxH } = limits;
+  const bw = boundary?.width ?? Infinity;
+  const bh = boundary?.height ?? Infinity;
+  const minWa = max(minW, minH * ar);
+  const minHa = minWa / ar;
+  minW = min(minWa, bw);
+  minH = min(minHa, bh);
+  let cmw = min(maxW, maxH * ar, bw);
+  let cmh = cmw / ar;
+  if (cmh > maxH || cmh > bh) {
+    cmh = min(maxH, bh);
+    cmw = cmh * ar;
+  }
+  maxW = max(minW, min(cmw, bw));
+  maxH = max(minH, min(cmh, bh));
+  return {
+    minW,
+    minH,
+    maxW,
+    maxH
+  };
+}
+function applyDelta(edges, delta, handle, limits, boundary) {
+  let { left, top, right, bottom } = edges;
+  const { minW, minH, maxW, maxH } = limits;
+  if (hasEdge(handle, "w")) {
+    const lo = boundary ? max(boundary.x, right - maxW) : right - maxW;
+    const hi = right - minW;
+    left = clamp(left + delta.x, lo, hi);
+  }
+  if (hasEdge(handle, "e")) {
+    const lo = left + minW;
+    const hi = boundary ? min(boundary.x + boundary.width, left + maxW) : left + maxW;
+    right = clamp(right + delta.x, lo, hi);
+  }
+  if (hasEdge(handle, "n")) {
+    const lo = boundary ? max(boundary.y, bottom - maxH) : bottom - maxH;
+    const hi = bottom - minH;
+    top = clamp(top + delta.y, lo, hi);
+  }
+  if (hasEdge(handle, "s")) {
+    const lo = top + minH;
+    const hi = boundary ? min(boundary.y + boundary.height, top + maxH) : top + maxH;
+    bottom = clamp(bottom + delta.y, lo, hi);
+  }
+  return {
+    left,
+    top,
+    right,
+    bottom
+  };
+}
+function clampAspectSize(wHint, hHint, ar, lim, bw, bh) {
+  const fromHeight = (h) => {
+    const w = clamp(h * ar, lim.minW, min(lim.maxW, bw));
+    return {
+      width: w,
+      height: w / ar
+    };
+  };
+  const tryWidth = (value) => {
+    let w = clamp(value, lim.minW, min(lim.maxW, bw));
+    let h = w / ar;
+    if (h < lim.minH) ({ width: w, height: h } = fromHeight(lim.minH));
+    if (h > min(lim.maxH, bh)) ({ width: w, height: h } = fromHeight(min(lim.maxH, bh)));
+    if (h > bh) {
+      ({ width: w, height: h } = fromHeight(bh));
+      if (h < lim.minH) ({ width: w, height: h } = fromHeight(lim.minH));
+    }
+    return {
+      width: w,
+      height: h
+    };
+  };
+  const tryHeight = (value) => {
+    let h = clamp(value, lim.minH, min(lim.maxH, bh));
+    let w = clamp(h * ar, lim.minW, min(lim.maxW, bw));
+    let ah = w / ar;
+    if (ah < lim.minH) ({ width: w, height: ah } = fromHeight(lim.minH));
+    if (ah > min(lim.maxH, bh)) ({ width: w, height: ah } = fromHeight(min(lim.maxH, bh)));
+    if (w > bw) {
+      w = bw;
+      ah = w / ar;
+      if (ah > min(lim.maxH, bh)) ({ width: w, height: ah } = fromHeight(min(lim.maxH, bh)));
+      if (ah < lim.minH) ({ width: w, height: ah } = fromHeight(lim.minH));
+    }
+    return {
+      width: w,
+      height: ah
+    };
+  };
+  const byW = tryWidth(wHint);
+  const byH = tryHeight(hHint);
+  const dw = abs(byW.width - wHint) + abs(byW.height - hHint);
+  return abs(byH.width - wHint) + abs(byH.height - hHint) < dw ? byH : byW;
+}
+function enforceAspect(edges, handle, ar, lim, boundary) {
+  const { left, top, right, bottom } = edges;
+  const bw = boundary?.width ?? Infinity;
+  const bh = boundary?.height ?? Infinity;
+  const bx = boundary?.x ?? 0;
+  const by = boundary?.y ?? 0;
+  if (isCorner(handle)) {
+    let w = right - left;
+    let h = w / ar;
+    if (h > bottom - top || boundary && (top + h > by + bh || left + w > bx + bw)) {
+      h = bottom - top;
+      w = h * ar;
+    }
+    const s = clampAspectSize(w, h, ar, lim, bw, bh);
+    w = s.width;
+    h = s.height;
+    if (hasEdge(handle, "e") && hasEdge(handle, "s")) return {
+      left,
+      top,
+      right: left + w,
+      bottom: top + h
+    };
+    if (hasEdge(handle, "e") && hasEdge(handle, "n")) return {
+      left,
+      top: bottom - h,
+      right: left + w,
+      bottom
+    };
+    if (hasEdge(handle, "w") && hasEdge(handle, "s")) return {
+      left: right - w,
+      top,
+      right,
+      bottom: top + h
+    };
+    return {
+      left: right - w,
+      top: bottom - h,
+      right,
+      bottom
+    };
+  }
+  if (isSideX(handle)) {
+    const centerY = (top + bottom) / 2;
+    let w = right - left;
+    let h = w / ar;
+    const s = clampAspectSize(w, h, ar, lim, bw, bh);
+    w = s.width;
+    h = s.height;
+    const halfH = h / 2;
+    let newTop = centerY - halfH;
+    let newBottom = centerY + halfH;
+    if (boundary) {
+      if (newTop < by) {
+        newTop = by;
+        newBottom = newTop + h;
+      }
+      if (newBottom > by + bh) {
+        newBottom = by + bh;
+        newTop = newBottom - h;
+      }
+    }
+    return {
+      left: hasEdge(handle, "e") ? left : right - w,
+      top: newTop,
+      right: hasEdge(handle, "e") ? left + w : right,
+      bottom: newBottom
+    };
+  }
+  if (isSideY(handle)) {
+    const centerX = (left + right) / 2;
+    let h = bottom - top;
+    let w = h * ar;
+    const s = clampAspectSize(w, h, ar, lim, bw, bh);
+    w = s.width;
+    h = s.height;
+    const halfW = w / 2;
+    let newLeft = centerX - halfW;
+    let newRight = centerX + halfW;
+    if (boundary) {
+      if (newLeft < bx) {
+        newLeft = bx;
+        newRight = newLeft + w;
+      }
+      if (newRight > bx + bw) {
+        newRight = bx + bw;
+        newLeft = newRight - w;
+      }
+    }
+    return {
+      left: newLeft,
+      top: hasEdge(handle, "s") ? top : bottom - h,
+      right: newRight,
+      bottom: hasEdge(handle, "s") ? top + h : bottom
+    };
+  }
+  return edges;
+}
+function centerIn(size, boundary) {
+  return {
+    x: boundary.x + max(0, (boundary.width - size.width) / 2),
+    y: boundary.y + max(0, (boundary.height - size.height) / 2)
+  };
+}
+function moveBox(rect, delta, options = {}) {
+  const { boundary, gridSize = 1 } = options;
+  let x = snapToGrid(rect.x + delta.x, gridSize);
+  let y = snapToGrid(rect.y + delta.y, gridSize);
+  if (boundary) {
+    x = clamp(x, boundary.x, boundary.x + boundary.width - rect.width);
+    y = clamp(y, boundary.y, boundary.y + boundary.height - rect.height);
+  }
+  return {
+    x,
+    y,
+    width: rect.width,
+    height: rect.height
+  };
+}
+function fitBox(box, options = {}) {
+  const { boundary, aspectRatio } = options;
+  const limits = resolveLimits(options);
+  let size;
+  if (aspectRatio != null && aspectRatio > 0) {
+    const arLimits = resolveLimitsWithAspect(limits, boundary, aspectRatio);
+    const bw = boundary?.width ?? Infinity;
+    const bh = boundary?.height ?? Infinity;
+    const width = min(box.width, box.height * aspectRatio);
+    size = clampAspectSize(width, width / aspectRatio, aspectRatio, arLimits, bw, bh);
+  } else size = {
+    width: clamp(box.width, limits.minW, limits.maxW),
+    height: clamp(box.height, limits.minH, limits.maxH)
+  };
+  if (!boundary) return {
+    x: box.x,
+    y: box.y,
+    ...size
+  };
+  return {
+    x: clamp(box.x, boundary.x, max(boundary.x, boundary.x + boundary.width - size.width)),
+    y: clamp(box.y, boundary.y, max(boundary.y, boundary.y + boundary.height - size.height)),
+    ...size
+  };
+}
+function resizeBox(rect, delta, handle, options = {}) {
+  const { boundary, aspectRatio, origin = "extent", gridSize = 1 } = options;
+  const baseLimits = resolveLimits(options);
+  const rectRight = rect.x + rect.width;
+  const rectBottom = rect.y + rect.height;
+  const snapped = {
+    x: hasEdge(handle, "w") ? snapToGrid(rect.x + delta.x, gridSize) - rect.x : hasEdge(handle, "e") ? snapToGrid(rectRight + delta.x, gridSize) - rectRight : delta.x,
+    y: hasEdge(handle, "n") ? snapToGrid(rect.y + delta.y, gridSize) - rect.y : hasEdge(handle, "s") ? snapToGrid(rectBottom + delta.y, gridSize) - rectBottom : delta.y
+  };
+  const effectiveDelta = origin === "center" ? {
+    x: snapped.x * 2,
+    y: snapped.y * 2
+  } : snapped;
+  let edges = applyDelta({
+    left: rect.x,
+    top: rect.y,
+    right: rect.x + rect.width,
+    bottom: rect.y + rect.height
+  }, effectiveDelta, handle, baseLimits, boundary);
+  if (aspectRatio != null && aspectRatio > 0) {
+    const arLimits = resolveLimitsWithAspect(baseLimits, boundary, aspectRatio);
+    edges = enforceAspect(edges, handle, aspectRatio, arLimits, boundary);
+  }
+  let { left, top, right, bottom } = edges;
+  if (origin === "center") {
+    const cx = rect.x + rect.width / 2;
+    const cy = rect.y + rect.height / 2;
+    const w = right - left;
+    const h = bottom - top;
+    left = cx - w / 2;
+    top = cy - h / 2;
+    right = cx + w / 2;
+    bottom = cy + h / 2;
+    if (boundary) {
+      if (left < boundary.x) {
+        right += boundary.x - left;
+        left = boundary.x;
+      }
+      if (right > boundary.x + boundary.width) {
+        left -= right - (boundary.x + boundary.width);
+        right = boundary.x + boundary.width;
+      }
+      if (top < boundary.y) {
+        bottom += boundary.y - top;
+        top = boundary.y;
+      }
+      if (bottom > boundary.y + boundary.height) {
+        top -= bottom - (boundary.y + boundary.height);
+        bottom = boundary.y + boundary.height;
+      }
+    }
+  }
+  if (boundary) {
+    const maxLeft = max(boundary.x, boundary.x + boundary.width - baseLimits.minW);
+    const maxTop = max(boundary.y, boundary.y + boundary.height - baseLimits.minH);
+    left = clamp(left, boundary.x, maxLeft);
+    top = clamp(top, boundary.y, maxTop);
+    right = clamp(right, left + baseLimits.minW, min(boundary.x + boundary.width, left + baseLimits.maxW));
+    bottom = clamp(bottom, top + baseLimits.minH, min(boundary.y + boundary.height, top + baseLimits.maxH));
+  }
+  return {
+    x: left,
+    y: top,
+    width: right - left,
+    height: bottom - top
+  };
+}
+
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/interaction/edit.mjs
+function createBoxEdit(options) {
+  const { box, point: start } = options;
+  const travel = (point) => ({
+    x: point.x - start.x,
+    y: point.y - start.y
+  });
+  if (options.type === "move") return {
+    type: "move",
+    box,
+    update: (point, rules) => moveBox(box, travel(point), rules)
+  };
+  const { handle } = options;
+  return {
+    type: "resize",
+    box,
+    update: (point, rules) => resizeBox(box, travel(point), handle, rules)
+  };
+}
+function stepBox(box, options, rules = {}) {
+  const { type, key, step, handle = "se" } = options;
+  if (type === "move") return moveBox(box, arrowDelta(key, step), rules);
+  if (key === "Home" || key === "End") {
+    const next = resizeBox(box, extremeDelta(handle, key === "End"), handle, rules);
+    return isFiniteBox(next) ? next : box;
+  }
+  return resizeBox(box, resizeKeyDelta(key, handle, step), handle, rules);
+}
+function extremeDelta(handle, grow) {
+  const sign = grow ? 1 : -1;
+  const x = hasEdge(handle, "e") ? sign : hasEdge(handle, "w") ? -sign : 0;
+  const y = hasEdge(handle, "s") ? sign : hasEdge(handle, "n") ? -sign : 0;
+  return {
+    x: x ? x * Infinity : 0,
+    y: y ? y * Infinity : 0
+  };
+}
+var isFiniteBox = (box) => Number.isFinite(box.x) && Number.isFinite(box.y) && Number.isFinite(box.width) && Number.isFinite(box.height);
+
+// ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/floating-panel/dist/floating-panel.translations.mjs
 var defaultTranslations = {
   minimize: "Minimize window",
   maximize: "Maximize window",
-  restore: "Restore window"
+  restore: "Restore window",
+  resizeTrigger: "Resize window",
+  moved: ({ position }) => `Window moved to ${Math.round(position.x)}, ${Math.round(position.y)}`,
+  resized: ({ size }) => `Window resized to ${Math.round(size.width)} by ${Math.round(size.height)}`
 };
+
+// ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/floating-panel/dist/floating-panel.connect.mjs
+var isArrowKey = (key) => key.startsWith("Arrow");
 var validStages = /* @__PURE__ */ new Set([
   "minimized",
   "maximized",
@@ -243,23 +638,34 @@ function connect(service, normalize) {
     setPosition(position2) {
       send({
         type: "SET_POSITION",
-        position: position2
+        position: position2,
+        src: "script"
       });
     },
     setSize(size2) {
       send({
         type: "SET_SIZE",
-        size: size2
+        size: size2,
+        src: "script"
       });
     },
     minimize() {
-      send({ type: "MINIMIZE" });
+      send({
+        type: "MINIMIZE",
+        src: "stage"
+      });
     },
     maximize() {
-      send({ type: "MAXIMIZE" });
+      send({
+        type: "MAXIMIZE",
+        src: "stage"
+      });
     },
     restore() {
-      send({ type: "RESTORE" });
+      send({
+        type: "RESTORE",
+        src: "stage"
+      });
     },
     getTriggerState,
     getTriggerProps() {
@@ -329,45 +735,22 @@ function connect(service, normalize) {
         onKeyDown(event) {
           if (event.defaultPrevented) return;
           if (event.key === "Escape" && isTopmost) {
-            send({ type: "ESCAPE" });
+            send({
+              type: "ESCAPE",
+              src: "escape-key"
+            });
             return;
           }
           if (event.currentTarget !== getEventTarget(event)) return;
-          const step = getEventStep(event) * prop("gridSize");
-          const handler = {
-            ArrowLeft() {
-              send({
-                type: "MOVE",
-                direction: "left",
-                step
-              });
-            },
-            ArrowRight() {
-              send({
-                type: "MOVE",
-                direction: "right",
-                step
-              });
-            },
-            ArrowUp() {
-              send({
-                type: "MOVE",
-                direction: "up",
-                step
-              });
-            },
-            ArrowDown() {
-              send({
-                type: "MOVE",
-                direction: "down",
-                step
-              });
-            }
-          }[getEventKey(event, { dir: prop("dir") })];
-          if (handler) {
-            event.preventDefault();
-            handler(event);
-          }
+          const key = getEventKey(event);
+          if (!isArrowKey(key)) return;
+          event.preventDefault();
+          send({
+            type: "MOVE",
+            key,
+            step: getEventStep(event) * prop("gridSize"),
+            src: "keyboard"
+          });
         }
       });
     },
@@ -411,18 +794,39 @@ function connect(service, normalize) {
             maximized: () => "MAXIMIZE",
             default: () => "RESTORE"
           });
-          send({ type: type.toUpperCase() });
+          send({
+            type: type.toUpperCase(),
+            src: "stage"
+          });
         }
       });
     },
     getResizeTriggerState,
     getResizeTriggerProps(props) {
       const resizeTriggerState = getResizeTriggerState(props);
+      const isGrip = props.placement === "se" && canResize;
       return normalize.element({
         ...parts.resizeTrigger.attrs(scope.id),
         dir: prop("dir"),
         "data-disabled": dataAttr(resizeTriggerState.disabled),
         "data-placement": resizeTriggerState.placement,
+        role: isGrip ? "button" : void 0,
+        tabIndex: isGrip ? 0 : void 0,
+        "aria-label": isGrip ? translations.resizeTrigger : void 0,
+        "aria-hidden": isGrip ? void 0 : true,
+        onKeyDown(event) {
+          if (!isGrip || event.defaultPrevented) return;
+          if (event.altKey || event.ctrlKey || event.metaKey) return;
+          if (!isArrowKey(event.key) && event.key !== "Home" && event.key !== "End") return;
+          event.preventDefault();
+          send({
+            type: "RESIZE",
+            placement: props.placement,
+            key: event.key,
+            step: getEventStep(event) * prop("gridSize"),
+            src: "keyboard"
+          });
+        },
         onPointerDown(event) {
           if (!canResize) return;
           if (!isLeftClick(event)) return;
@@ -434,7 +838,8 @@ function connect(service, normalize) {
             position: {
               x: event.clientX,
               y: event.clientY
-            }
+            },
+            pointerId: event.pointerId
           });
         },
         onPointerUp(event) {
@@ -443,9 +848,8 @@ function connect(service, normalize) {
           if (node.hasPointerCapture(event.pointerId)) node.releasePointerCapture(event.pointerId);
         },
         style: {
-          position: "absolute",
           touchAction: "none",
-          ...getResizePlacementStyle(props.placement)
+          ...handleStyle(props.placement)
         }
       });
     },
@@ -459,7 +863,6 @@ function connect(service, normalize) {
           if (!isLeftClick(event)) return;
           const target = getEventTarget(event);
           if (target?.closest("button") || target?.closest("[data-no-drag]")) return;
-          event.currentTarget.setPointerCapture(event.pointerId);
           event.stopPropagation();
           send({
             type: "DRAG_START",
@@ -470,15 +873,13 @@ function connect(service, normalize) {
             }
           });
         },
-        onPointerUp(event) {
-          if (!canDrag) return;
-          const node = event.currentTarget;
-          if (node.hasPointerCapture(event.pointerId)) node.releasePointerCapture(event.pointerId);
-        },
         onDoubleClick(event) {
           if (event.defaultPrevented) return;
           if (!prop("resizable")) return;
-          send({ type: isStaged ? "RESTORE" : "MAXIMIZE" });
+          send({
+            type: isStaged ? "RESTORE" : "MAXIMIZE",
+            src: "stage"
+          });
         },
         style: {
           WebkitUserSelect: "none",
@@ -534,7 +935,7 @@ function connect(service, normalize) {
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.4/node_modules/@zag-js/floating-panel/dist/floating-panel.store.mjs
+// ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/floating-panel/dist/floating-panel.store.mjs
 var store = createStore({ stack: [] });
 var panelStack = {
   subscribe: store.subscribe,
@@ -565,7 +966,7 @@ var panelStack = {
   }
 };
 
-// ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.4/node_modules/@zag-js/floating-panel/dist/floating-panel.machine.mjs
+// ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/floating-panel/dist/floating-panel.machine.mjs
 var { not, and } = createGuards();
 var FALLBACK_SIZE = Object.freeze({
   width: 320,
@@ -590,7 +991,7 @@ var machine = createMachine({
   initialState({ prop }) {
     return prop("open") ?? prop("defaultOpen") ? "open" : "closed";
   },
-  context({ prop, bindable }) {
+  context({ prop, bindable, getRefs }) {
     return {
       size: bindable(() => ({
         defaultValue: prop("defaultSize") ?? FALLBACK_SIZE,
@@ -600,18 +1001,24 @@ var machine = createMachine({
           return `W:${v.width} H:${v.height}`;
         },
         onChange(value) {
-          prop("onSizeChange")?.({ size: value });
+          prop("onSizeChange")?.({
+            size: value,
+            reason: getRefs().get("rectReason")
+          });
         }
       })),
       position: bindable(() => ({
-        defaultValue: prop("defaultPosition") ?? FALLBACK_POSITION,
+        defaultValue: getStaticPosition(prop("defaultPosition")) ?? FALLBACK_POSITION,
         value: prop("position"),
         isEqual: isPointEqual,
         hash(v) {
           return `X:${v.x} Y:${v.y}`;
         },
         onChange(value) {
-          prop("onPositionChange")?.({ position: value });
+          prop("onPositionChange")?.({
+            position: value,
+            reason: getRefs().get("rectReason")
+          });
         }
       })),
       stage: bindable(() => ({
@@ -627,7 +1034,6 @@ var machine = createMachine({
         },
         isEqual: isPointEqual
       })),
-      lastEventPosition: bindable(() => ({ defaultValue: null })),
       prevPosition: bindable(() => ({ defaultValue: null })),
       prevSize: bindable(() => ({ defaultValue: null })),
       isTopmost: bindable(() => ({ defaultValue: void 0 })),
@@ -637,14 +1043,17 @@ var machine = createMachine({
   refs() {
     return {
       offsetOriginFrame: AnimationFrame.create(),
-      focusFrame: AnimationFrame.create()
+      focusFrame: AnimationFrame.create(),
+      liveRegion: null,
+      edit: null,
+      rectReason: void 0
     };
   },
   computed: {
     isMaximized: ({ context }) => context.get("stage") === "maximized",
     isMinimized: ({ context }) => context.get("stage") === "minimized",
     isStaged: ({ context }) => context.get("stage") !== "default",
-    hasSpecifiedPosition: ({ prop }) => prop("defaultPosition") != null || prop("position") != null,
+    hasSpecifiedPosition: ({ prop }) => getStaticPosition(prop("defaultPosition")) != null || prop("position") != null,
     canResize: ({ context, prop }) => prop("resizable") && !prop("disabled") && context.get("stage") === "default",
     canDrag: ({ prop, computed }) => prop("draggable") && !prop("disabled") && !computed("isMaximized")
   },
@@ -677,7 +1086,7 @@ var machine = createMachine({
           target: "open",
           actions: [
             "setOffsetOrigin",
-            "setAnchorPosition",
+            "setOpenPosition",
             "setPositionStyle",
             "setSizeStyle",
             "setInitialFocus"
@@ -691,7 +1100,7 @@ var machine = createMachine({
           actions: [
             "invokeOnOpen",
             "setOffsetOrigin",
-            "setAnchorPosition",
+            "setOpenPosition",
             "setPositionStyle",
             "setSizeStyle",
             "setInitialFocus"
@@ -703,6 +1112,7 @@ var machine = createMachine({
       tags: ["open"],
       entry: ["bringToFrontOfPanelStack"],
       exit: ["removeFromPanelStack"],
+      effects: ["trackLiveRegion"],
       initial: "idle",
       on: {
         "CONTROLLED.CLOSE": {
@@ -729,12 +1139,12 @@ var machine = createMachine({
             DRAG_START: {
               guard: not("isMaximized"),
               target: "dragging",
-              actions: ["setPrevPosition"]
+              actions: ["startMove"]
             },
             RESIZE_START: {
               guard: not("isMinimized"),
               target: "resizing",
-              actions: ["setPrevSize"]
+              actions: ["startResize"]
             },
             ESCAPE: [{
               guard: and("isOpenControlled", "closeOnEsc"),
@@ -751,34 +1161,43 @@ var machine = createMachine({
             MINIMIZE: { actions: ["setMinimized"] },
             MAXIMIZE: { actions: ["setMaximized"] },
             RESTORE: { actions: ["setRestored"] },
-            MOVE: { actions: ["setPositionFromKeyboard"] }
+            MOVE: { actions: ["moveFromKeyboard"] },
+            RESIZE: { actions: ["resizeFromKeyboard"] }
           }
         },
         dragging: {
-          effects: ["trackPointerMove"],
+          effects: ["trackDrag"],
           on: {
             DRAG: { actions: ["setPositionFromDrag"] },
             DRAG_END: {
               target: "idle",
-              actions: ["invokeOnDragEnd", "clearPrevPosition"]
+              actions: [
+                "invokeOnDragEnd",
+                "announcePosition",
+                "clearEdit"
+              ]
             },
             ESCAPE: {
               target: "idle",
-              actions: ["restorePosition", "clearPrevPosition"]
+              actions: ["restoreEditBox", "clearEdit"]
             }
           }
         },
         resizing: {
-          effects: ["trackPointerMove"],
+          effects: ["trackDrag"],
           on: {
             DRAG: { actions: ["setSizeFromDrag"] },
             DRAG_END: {
               target: "idle",
-              actions: ["invokeOnResizeEnd", "clearPrevSize"]
+              actions: [
+                "invokeOnResizeEnd",
+                "announceSize",
+                "clearEdit"
+              ]
             },
             ESCAPE: {
               target: "idle",
-              actions: ["restoreSize", "clearPrevSize"]
+              actions: ["restoreEditBox", "clearEdit"]
             }
           }
         }
@@ -793,12 +1212,28 @@ var machine = createMachine({
       isOpenControlled: ({ prop }) => prop("open") != void 0
     },
     effects: {
-      trackPointerMove({ scope, send, event: evt, prop }) {
+      trackLiveRegion({ refs, scope }) {
+        const liveRegion = createLiveRegion({
+          level: "polite",
+          document: scope.getDoc(),
+          root: () => getContentEl(scope)
+        });
+        refs.set("liveRegion", liveRegion);
+        return () => {
+          liveRegion.destroy();
+          refs.set("liveRegion", null);
+        };
+      },
+      trackDrag({ scope, send, event: evt, prop, state }) {
         const doc = scope.getDoc();
         const boundaryEl = prop("getBoundaryEl")?.();
         const boundaryRect = getBoundaryRect(scope, boundaryEl, false);
-        return trackPointerMove(doc, {
-          onPointerMove({ point, event }) {
+        return trackDrag(doc, {
+          startPoint: evt.position,
+          pointerId: evt.pointerId,
+          threshold: state.matches("open.dragging") ? DRAG_DISTANCE : 0,
+          capture: state.matches("open.dragging") ? getDragTriggerEl(scope) : null,
+          onMove({ point, event }) {
             const { altKey, shiftKey } = event;
             send({
               type: "DRAG",
@@ -808,15 +1243,19 @@ var machine = createMachine({
               },
               placement: evt.placement,
               altKey,
-              shiftKey
+              shiftKey,
+              src: "drag"
             });
           },
-          onPointerUp() {
-            send({ type: "DRAG_END" });
+          onEnd({ cancelled }) {
+            send(cancelled ? {
+              type: "ESCAPE",
+              src: "escape-key"
+            } : { type: "DRAG_END" });
           }
         });
       },
-      trackBoundaryRect({ context, scope, prop, computed }) {
+      trackBoundaryRect({ context, refs, scope, prop, computed }) {
         const win = scope.getWin();
         const readRect = () => getBoundaryRect(scope, prop("getBoundaryEl")?.(), false);
         let prevRect = readRect();
@@ -825,10 +1264,13 @@ var machine = createMachine({
           const dy = rect.y - prevRect.y;
           if (dx === 0 && dy === 0) return;
           const position = context.get("position");
-          context.set("position", {
+          setRect({
+            context,
+            refs
+          }, { position: {
             x: position.x + dx,
             y: position.y + dy
-          });
+          } }, "boundary");
         };
         const syncSize = (rect) => {
           if (rect.width === prevRect.width && rect.height === prevRect.height) return;
@@ -836,9 +1278,15 @@ var machine = createMachine({
             ...context.get("position"),
             ...context.get("size")
           };
-          const nextRect = computed("isMaximized") ? rect : constrainRect(panelRect, rect);
-          context.set("size", pick(nextRect, ["width", "height"]));
-          context.set("position", pick(nextRect, ["x", "y"]));
+          const nextRect = computed("isMaximized") ? rect : fitBox(panelRect, getFitRules(prop, panelRect, rect));
+          const size = pick(nextRect, ["width", "height"]);
+          setRect({
+            context,
+            refs
+          }, {
+            size,
+            position: pick(nextRect, ["x", "y"])
+          }, "boundary");
         };
         const syncOffsetOrigin = () => {
           context.set("offsetOrigin", getOffsetOrigin(scope, prop("strategy")));
@@ -855,7 +1303,7 @@ var machine = createMachine({
         if (isHTMLElement(boundaryEl)) {
           cleanups.push(resizeObserverBorderBox.observe(boundaryEl, sync));
           for (const ancestor of getOverflowAncestors(boundaryEl)) cleanups.push(addDomEvent(ancestor, "scroll", sync));
-        } else cleanups.push(addDomEvent(win, "resize", sync));
+        } else cleanups.push(addGlobalEvent(win, "resize", sync));
         return () => cleanups.forEach((fn) => fn?.());
       },
       trackPanelStack({ context, scope }) {
@@ -870,63 +1318,93 @@ var machine = createMachine({
       }
     },
     actions: {
-      setPosition({ context, event, prop, scope }) {
+      setPosition(params) {
+        const { context, event, prop, scope } = params;
         const boundaryEl = prop("getBoundaryEl")?.();
         const boundaryRect = getBoundaryRect(scope, boundaryEl, prop("allowOverflow"));
-        const position = clampPoint(event.position, context.get("size"), boundaryRect);
-        context.set("position", position);
+        const box = {
+          ...context.get("position"),
+          ...context.get("size")
+        };
+        const moved = moveBox(box, subtractPoints(event.position, box), { boundary: boundaryRect });
+        setRect(params, { position: pick(moved, ["x", "y"]) }, event.src);
       },
-      setSize({ context, event, scope, prop }) {
+      setSize(params) {
+        const { context, event, scope, prop } = params;
         const boundaryEl = prop("getBoundaryEl")?.();
         const boundaryRect = getBoundaryRect(scope, boundaryEl, false);
-        let nextSize = event.size;
-        nextSize = clampSize(nextSize, prop("minSize"), prop("maxSize"));
-        nextSize = clampSize(nextSize, prop("minSize"), boundaryRect);
-        const nextPosition = clampPoint(context.get("position"), nextSize, boundaryRect);
-        context.set("size", nextSize);
-        context.set("position", nextPosition);
+        const box = {
+          ...context.get("position"),
+          ...event.size
+        };
+        const next = fitBox(box, {
+          boundary: boundaryRect,
+          minSize: prop("minSize"),
+          maxSize: prop("maxSize")
+        });
+        setRect(params, {
+          size: pick(next, ["width", "height"]),
+          position: pick(next, ["x", "y"])
+        }, event.src);
       },
-      setAnchorPosition({ context, computed, prop, scope }) {
+      setOpenPosition({ context, computed, prop, scope }) {
         if (computed("hasSpecifiedPosition")) return;
-        const hasPrevRect = context.get("prevPosition") || context.get("prevSize");
-        if (prop("persistRect") && hasPrevRect) return;
+        if (prop("persistRect") && !isPointEqual(context.get("position"), context.initial("position"))) return;
         const triggerRect = getTriggerEl(scope);
         const boundaryRect = getBoundaryRect(scope, prop("getBoundaryEl")?.(), false);
-        let anchorPosition = prop("getAnchorPosition")?.({
-          triggerRect: triggerRect ? DOMRect.fromRect(getElementRect(triggerRect)) : null,
-          boundaryRect: DOMRect.fromRect(boundaryRect)
-        });
-        if (!anchorPosition) anchorPosition = centerInRect(context.get("size"), boundaryRect);
-        if (!anchorPosition) return;
-        context.set("position", anchorPosition);
-      },
-      setPrevPosition({ context, event }) {
-        context.set("prevPosition", { ...context.get("position") });
-        context.set("lastEventPosition", event.position);
-      },
-      clearPrevPosition({ context, prop }) {
-        if (!prop("persistRect")) context.set("prevPosition", null);
-        context.set("lastEventPosition", null);
-      },
-      restorePosition({ context }) {
-        const prevPosition = context.get("prevPosition");
-        if (prevPosition) context.set("position", prevPosition);
-      },
-      setPositionFromDrag({ context, event, prop, scope }) {
-        const prevPosition = context.get("prevPosition");
-        if (!prevPosition) return;
-        const delta = subtractPoints(event.position, context.get("lastEventPosition"));
-        const boundaryEl = prop("getBoundaryEl")?.();
-        const boundaryRect = getBoundaryRect(scope, boundaryEl, prop("allowOverflow"));
         const size = context.get("size");
-        const result = applyMove({
-          ...prevPosition,
-          ...size
-        }, delta, {
+        const defaultPosition = prop("defaultPosition");
+        const openPosition = typeof defaultPosition === "function" ? defaultPosition({
+          triggerRect: triggerRect ? DOMRect.fromRect(getElementRect(triggerRect)) : null,
+          boundaryRect: DOMRect.fromRect(boundaryRect),
+          size
+        }) : void 0;
+        context.set("position", openPosition ?? centerIn(size, boundaryRect));
+      },
+      startMove({ context, event, refs }) {
+        const box = {
+          ...context.get("position"),
+          ...context.get("size")
+        };
+        refs.set("edit", createBoxEdit({
+          type: "move",
+          box,
+          point: event.position
+        }));
+      },
+      startResize({ context, event, refs }) {
+        const box = {
+          ...context.get("position"),
+          ...context.get("size")
+        };
+        refs.set("edit", createBoxEdit({
+          type: "resize",
+          box,
+          handle: event.placement,
+          point: event.position
+        }));
+      },
+      restoreEditBox(params) {
+        const edit = params.refs.get("edit");
+        if (!edit) return;
+        setRect(params, {
+          size: pick(edit.box, ["width", "height"]),
+          position: pick(edit.box, ["x", "y"])
+        }, params.event.src);
+      },
+      clearEdit({ refs }) {
+        refs.set("edit", null);
+      },
+      setPositionFromDrag(params) {
+        const { event, prop, scope, refs } = params;
+        const edit = refs.get("edit");
+        if (!edit) return;
+        const boundaryRect = getBoundaryRect(scope, prop("getBoundaryEl")?.(), prop("allowOverflow"));
+        const result = edit.update(event.position, {
           boundary: boundaryRect,
           gridSize: prop("gridSize")
         });
-        context.set("position", pick(result, ["x", "y"]));
+        setRect(params, { position: pick(result, ["x", "y"]) }, event.src);
       },
       setOffsetOrigin({ scope, context, prop, refs }) {
         const apply = () => context.set("offsetOrigin", getOffsetOrigin(scope, prop("strategy")));
@@ -952,43 +1430,24 @@ var machine = createMachine({
           context.set("size", context.initial("size"));
         }
       },
-      setPrevSize({ context, event }) {
-        context.set("prevSize", { ...context.get("size") });
-        context.set("prevPosition", { ...context.get("position") });
-        context.set("lastEventPosition", event.position);
-      },
-      clearPrevSize({ context }) {
-        context.set("prevSize", null);
-        context.set("prevPosition", null);
-        context.set("lastEventPosition", null);
-      },
-      restoreSize({ context }) {
-        const prevSize = context.get("prevSize");
-        if (prevSize) context.set("size", prevSize);
-        const prevPosition = context.get("prevPosition");
-        if (prevPosition) context.set("position", prevPosition);
-      },
-      setSizeFromDrag({ context, event, scope, prop }) {
-        const prevSize = context.get("prevSize");
-        const prevPosition = context.get("prevPosition");
-        const lastEventPosition = context.get("lastEventPosition");
-        if (!prevSize || !prevPosition || !lastEventPosition) return;
-        const delta = subtractPoints(event.position, lastEventPosition);
-        const boundaryEl = prop("getBoundaryEl")?.();
-        const boundaryRect = getBoundaryRect(scope, boundaryEl, false);
-        const aspectRatio = !!prop("lockAspectRatio") || event.shiftKey ? prevSize.width / prevSize.height : void 0;
-        const result = applyResize({
-          ...prevPosition,
-          ...prevSize
-        }, delta, event.placement, {
+      setSizeFromDrag(params) {
+        const { event, scope, prop, refs } = params;
+        const edit = refs.get("edit");
+        if (!edit) return;
+        const boundaryRect = getBoundaryRect(scope, prop("getBoundaryEl")?.(), false);
+        const aspectRatio = !!prop("lockAspectRatio") || event.shiftKey ? edit.box.width / edit.box.height : void 0;
+        const result = edit.update(event.position, {
           boundary: boundaryRect,
           minSize: prop("minSize"),
           maxSize: prop("maxSize"),
           aspectRatio,
-          origin: event.altKey ? "center" : "extent"
+          origin: event.altKey ? "center" : "extent",
+          gridSize: prop("gridSize")
         });
-        context.set("size", pick(result, ["width", "height"]));
-        context.set("position", pick(result, ["x", "y"]));
+        setRect(params, {
+          size: pick(result, ["width", "height"]),
+          position: pick(result, ["x", "y"])
+        }, event.src);
       },
       setSizeStyle({ scope, context }) {
         queueMicrotask(() => {
@@ -998,7 +1457,8 @@ var machine = createMachine({
           el?.style.setProperty("--height", `${size.height}px`);
         });
       },
-      setMaximized({ context, prop, scope }) {
+      setMaximized(params) {
+        const { context, event, prop, scope } = params;
         if (context.get("stage") === "maximized") return;
         const wasDefault = context.get("stage") === "default";
         const currentSize = context.get("size");
@@ -1012,10 +1472,13 @@ var machine = createMachine({
           context.set("prevSize", currentSize);
           context.set("prevPosition", currentPosition);
         }
-        context.set("position", nextPosition);
-        context.set("size", nextSize);
+        setRect(params, {
+          size: nextSize,
+          position: nextPosition
+        }, event.src);
       },
-      setMinimized({ context, scope }) {
+      setMinimized(params) {
+        const { context, event, scope } = params;
         if (context.get("stage") === "minimized") return;
         const wasDefault = context.get("stage") === "default";
         const currentSize = context.get("size");
@@ -1027,40 +1490,94 @@ var machine = createMachine({
         }
         const headerEl = getHeaderEl(scope);
         if (!headerEl) return;
-        const size = {
+        setRect(params, { size: {
           ...currentSize,
-          height: headerEl?.offsetHeight
-        };
-        context.set("size", size);
+          height: headerEl.offsetHeight
+        } }, event.src);
       },
-      setRestored({ context, prop, scope }) {
+      setRestored(params) {
+        const { context, event, prop, scope } = params;
         const boundaryRect = getBoundaryRect(scope, prop("getBoundaryEl")?.(), false);
         context.set("stage", "default");
-        let restoredSize = context.get("size");
-        const prevSize = context.get("prevSize");
-        if (prevSize) {
-          restoredSize = clampSize(prevSize, prop("minSize"), prop("maxSize"));
-          restoredSize = clampSize(restoredSize, prop("minSize"), boundaryRect);
-        }
-        let restoredPosition = context.get("position");
-        const prevPosition = context.get("prevPosition");
-        if (prevPosition) restoredPosition = clampPoint(prevPosition, restoredSize, boundaryRect);
-        context.set("size", restoredSize);
-        context.set("position", restoredPosition);
+        const prevRect = {
+          ...context.get("prevPosition") ?? context.get("position"),
+          ...context.get("prevSize") ?? context.get("size")
+        };
+        const restored = fitBox(prevRect, getFitRules(prop, prevRect, boundaryRect));
+        setRect(params, {
+          size: pick(restored, ["width", "height"]),
+          position: pick(restored, ["x", "y"])
+        }, event.src);
         context.set("prevSize", null);
         context.set("prevPosition", null);
       },
-      setPositionFromKeyboard({ context, event, prop, scope }) {
-        const size = context.get("size");
+      moveFromKeyboard(params) {
+        const { context, event, prop, scope } = params;
         const position = context.get("position");
-        const boundaryEl = prop("getBoundaryEl")?.();
-        const boundaryRect = getBoundaryRect(scope, boundaryEl, false);
-        const delta = getDirectionDelta(event.direction, event.step);
-        const result = applyMove({
+        const boundaryRect = getBoundaryRect(scope, prop("getBoundaryEl")?.(), false);
+        const box = {
           ...position,
+          ...context.get("size")
+        };
+        const result = stepBox(box, {
+          type: "move",
+          key: event.key,
+          step: event.step
+        }, { boundary: boundaryRect });
+        const next = pick(result, ["x", "y"]);
+        if (isPointEqual(position, next)) return;
+        setRect(params, { position: next }, event.src);
+        prop("onPositionChangeEnd")?.({
+          position: next,
+          reason: "keyboard"
+        });
+        announce(params, (t) => t.moved({ position: next }));
+      },
+      resizeFromKeyboard(params) {
+        const { context, event, prop, scope } = params;
+        const size = context.get("size");
+        const boundaryRect = getBoundaryRect(scope, prop("getBoundaryEl")?.(), false);
+        const box = {
+          ...context.get("position"),
           ...size
-        }, delta, { boundary: boundaryRect });
-        context.set("position", pick(result, ["x", "y"]));
+        };
+        const step = {
+          type: "resize",
+          key: event.key,
+          step: event.step,
+          handle: event.placement
+        };
+        const result = stepBox(box, step, {
+          boundary: boundaryRect,
+          minSize: prop("minSize"),
+          maxSize: prop("maxSize"),
+          aspectRatio: prop("lockAspectRatio") ? size.width / size.height : void 0
+        });
+        const next = pick(result, ["width", "height"]);
+        if (isSizeEqual(size, next)) return;
+        setRect(params, {
+          size: next,
+          position: pick(result, ["x", "y"])
+        }, event.src);
+        prop("onSizeChangeEnd")?.({
+          size: next,
+          reason: "keyboard"
+        });
+        announce(params, (t) => t.resized({ size: next }));
+      },
+      announcePosition(params) {
+        const { context, refs } = params;
+        const position = context.get("position");
+        const start = refs.get("edit")?.box;
+        if (start && isPointEqual(start, position)) return;
+        announce(params, (t) => t.moved({ position }));
+      },
+      announceSize(params) {
+        const { context, refs } = params;
+        const size = context.get("size");
+        const start = refs.get("edit")?.box;
+        if (start && isSizeEqual(start, size)) return;
+        announce(params, (t) => t.resized({ size }));
       },
       bringToFrontOfPanelStack({ prop }) {
         panelStack.bringToFront(prop("id"));
@@ -1081,20 +1598,28 @@ var machine = createMachine({
         });
       },
       invokeOnDragEnd({ context, prop }) {
-        prop("onPositionChangeEnd")?.({ position: context.get("position") });
+        prop("onPositionChangeEnd")?.({
+          position: context.get("position"),
+          reason: "drag"
+        });
       },
       invokeOnResizeEnd({ context, prop }) {
-        prop("onSizeChangeEnd")?.({ size: context.get("size") });
+        prop("onSizeChangeEnd")?.({
+          size: context.get("size"),
+          reason: "drag"
+        });
       },
       setFinalFocus({ scope, prop, refs }) {
-        if (prop("restoreFocus") === false) return;
+        const finalFocusEl = prop("finalFocusEl");
+        if (finalFocusEl === false) return;
         refs.get("focusFrame").request(() => {
-          (prop("finalFocusEl")?.() ?? getTriggerEl(scope))?.focus({ preventScroll: true });
+          (finalFocusEl?.() ?? getTriggerEl(scope))?.focus({ preventScroll: true });
         });
       },
       setInitialFocus({ scope, prop, refs }) {
         refs.get("focusFrame").request(() => {
-          const initialEl = prop("initialFocusEl")?.();
+          const initialFocusEl = prop("initialFocusEl");
+          const initialEl = typeof initialFocusEl === "function" ? initialFocusEl() : initialFocusEl;
           if (initialEl === false) return;
           (initialEl ?? getContentEl(scope))?.focus({ preventScroll: true });
         });
@@ -1113,8 +1638,28 @@ var machine = createMachine({
   }
 });
 function getOpenChangeReason(event) {
-  if (event.type === "ESCAPE") return "escape-key";
   return event.src;
+}
+function getFitRules(prop, rect, boundary) {
+  return {
+    boundary,
+    minSize: prop("minSize"),
+    maxSize: prop("maxSize"),
+    aspectRatio: prop("lockAspectRatio") ? rect.width / rect.height : void 0
+  };
+}
+function getStaticPosition(defaultPosition) {
+  return typeof defaultPosition === "function" ? void 0 : defaultPosition;
+}
+function setRect({ context, refs }, rect, reason) {
+  refs.set("rectReason", reason);
+  if (rect.size) context.set("size", rect.size);
+  if (rect.position) context.set("position", rect.position);
+  refs.set("rectReason", void 0);
+}
+function announce(params, getMessage) {
+  const message = getMessage(mergeWithDefault(defaultTranslations, params.prop("translations")));
+  if (message) params.refs.get("liveRegion")?.announce(message);
 }
 
 // components/floating-panel.ts

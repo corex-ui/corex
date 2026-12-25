@@ -1,7 +1,15 @@
+import "./chunks/chunk-EC2CDZ7M.mjs";
+import "./chunks/chunk-3TTPDPDA.mjs";
+import {
+  getFocusables
+} from "./chunks/chunk-233FFHZ6.mjs";
 import {
   readStringControlledZagProps,
   readStringControlledZagUpdate
-} from "./chunks/chunk-ZGXHBDA3.mjs";
+} from "./chunks/chunk-JWFD6LO2.mjs";
+import {
+  resizeObserverBorderBox
+} from "./chunks/chunk-GFZUNJEL.mjs";
 import {
   idMatches,
   notifyChange,
@@ -16,13 +24,13 @@ import {
   canPushEvent,
   contains,
   createAnatomy,
+  createSharedMutationObserver,
   createZagLiveHook,
   dataAttr,
-  first,
+  escapeSelectorValue,
   getDir,
   getEventKey,
   getEventTarget,
-  getFocusables,
   getRelativeDirection,
   getString,
   isAnchorElement,
@@ -32,33 +40,42 @@ import {
   isModifierKey,
   isOpeningInNewTab,
   isSafari,
-  last,
-  nextById,
-  observeChildren,
-  prevById,
-  resizeObserverBorderBox,
+  next,
+  prev,
   setup,
-  toPx
-} from "./chunks/chunk-ZEER4TUN.mjs";
+  toPx,
+  whenNode
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+tabs@2.0.0-next.4/node_modules/@zag-js/tabs/dist/tabs.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+tabs@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tabs/dist/tabs.anatomy.mjs
 var anatomy = createAnatomy("tabs").parts("root", "list", "trigger", "content", "indicator");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+tabs@2.0.0-next.4/node_modules/@zag-js/tabs/dist/tabs.dom.mjs
+// ../node_modules/.pnpm/@zag-js+tabs@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tabs/dist/tabs.dom.mjs
 var getContentId = (ctx, value) => ctx.ids?.content?.(value) ?? `${ctx.id}:content:${value}`;
 var getTriggerId = (ctx, value) => ctx.ids?.trigger?.(value) ?? `${ctx.id}:trigger:${value}`;
 var getListEl = (ctx) => ctx.query(ctx.selector(parts.list));
 var getContentEl = (ctx, value) => ctx.getById(getContentId(ctx, value));
-var getTriggerEl = (ctx, value) => value != null ? ctx.query(`${ctx.selector(parts.trigger)}[data-value="${CSS.escape(value)}"]`) : null;
+var getTriggerEl = (ctx, value) => value != null ? ctx.query(`${ctx.selector(parts.trigger)}[data-value="${escapeSelectorValue(value)}"]`) : null;
 var getIndicatorEl = (ctx) => ctx.query(ctx.selector(parts.indicator));
 var getElements = (ctx) => {
   return ctx.queryAll(`${ctx.selector(parts.trigger)}:not([disabled])`);
 };
-var getFirstTriggerEl = (ctx) => first(getElements(ctx));
-var getLastTriggerEl = (ctx) => last(getElements(ctx));
-var getNextTriggerEl = (ctx, opts) => nextById(getElements(ctx), getTriggerId(ctx, opts.value), opts.loopFocus);
-var getPrevTriggerEl = (ctx, opts) => prevById(getElements(ctx), getTriggerId(ctx, opts.value), opts.loopFocus);
+var getFirstTriggerEl = (ctx) => getElements(ctx)[0];
+var getLastTriggerEl = (ctx) => {
+  const els = getElements(ctx);
+  return els[els.length - 1];
+};
+var getNextTriggerEl = (ctx, opts) => {
+  const els = getElements(ctx);
+  const id = getTriggerId(ctx, opts.value);
+  return next(els, els.findIndex((el) => el.id === id), { loop: opts.loopFocus });
+};
+var getPrevTriggerEl = (ctx, opts) => {
+  const els = getElements(ctx);
+  const id = getTriggerId(ctx, opts.value);
+  return prev(els, els.findIndex((el) => el.id === id), { loop: opts.loopFocus });
+};
 var getSiblingTriggerEl = (ctx, value, step, loopFocus) => {
   if (value == null) return step > 0 ? getFirstTriggerEl(ctx) : getLastTriggerEl(ctx);
   return step > 0 ? getNextTriggerEl(ctx, {
@@ -100,7 +117,7 @@ var getActivationDirection = (ctx, prevValue, value, orientation) => {
   return getRelativeDirection(getTriggerEl(ctx, prevValue), getTriggerEl(ctx, value), { orientation });
 };
 
-// ../node_modules/.pnpm/@zag-js+tabs@2.0.0-next.4/node_modules/@zag-js/tabs/dist/tabs.connect.mjs
+// ../node_modules/.pnpm/@zag-js+tabs@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tabs/dist/tabs.connect.mjs
 function connect(service, normalize) {
   const { state, send, context, prop, scope, computed } = service;
   const translations = prop("translations");
@@ -144,7 +161,8 @@ function connect(service, normalize) {
     return {
       ...getRootState(),
       visible: !isRectEmpty(rect),
-      instant: context.get("indicatorInstant")
+      instant: context.get("indicatorInstant"),
+      previewing: computed("indicatorValue") !== context.get("value")
     };
   }
   return {
@@ -217,6 +235,10 @@ function connect(service, normalize) {
         "data-orientation": rootState.orientation,
         "data-activation-direction": rootState.activationDirection,
         "aria-label": translations?.listLabel,
+        onPointerLeave() {
+          if (context.get("previewValue") == null) return;
+          send({ type: "LIST.POINTER_LEAVE" });
+        },
         onKeyDown(event) {
           if (event.defaultPrevented) return;
           if (isComposingEvent(event)) return;
@@ -279,6 +301,15 @@ function connect(service, normalize) {
         "data-activation-direction": activationDirection,
         id: getTriggerId(scope, value),
         tabIndex: !virtualFocus && tabStopValue === value ? 0 : -1,
+        onPointerMove(event) {
+          if (disabled || !prop("previewOnHover")) return;
+          if (context.get("previewValue") === value) return;
+          send({
+            type: "TRIGGER.POINTER_MOVE",
+            value,
+            pointerType: event.pointerType
+          });
+        },
         onFocus() {
           send({
             type: "TRIGGER.FOCUS",
@@ -314,6 +345,7 @@ function connect(service, normalize) {
         ...parts.content.attrs(scope.id),
         dir: prop("dir"),
         id: getContentId(scope, value),
+        "data-value": value,
         tabIndex: virtualFocus ? -1 : contentState.selected && context.get("hasFocusableContent") ? void 0 : 0,
         "aria-labelledby": getTriggerId(scope, value),
         role: "tabpanel",
@@ -332,6 +364,7 @@ function connect(service, normalize) {
         dir: prop("dir"),
         "data-orientation": indicatorState.orientation,
         "data-instant": dataAttr(indicatorState.instant),
+        "data-hover": dataAttr(indicatorState.previewing),
         "data-activation-direction": indicatorState.activationDirection,
         hidden: !indicatorState.visible,
         style: {
@@ -348,7 +381,12 @@ function connect(service, normalize) {
 }
 var isRectEmpty = (rect) => rect == null || rect.width === 0 && rect.height === 0 && rect.x === 0 && rect.y === 0;
 
-// ../node_modules/.pnpm/@zag-js+tabs@2.0.0-next.4/node_modules/@zag-js/tabs/dist/tabs.machine.mjs
+// ../node_modules/.pnpm/@zag-js+tabs@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tabs/dist/tabs.machine.mjs
+var triggerObserver = /* @__PURE__ */ createSharedMutationObserver({
+  childList: true,
+  subtree: true,
+  attributeFilter: ["disabled"]
+});
 var { createMachine } = setup();
 var machine = createMachine({
   props({ props }) {
@@ -387,6 +425,7 @@ var machine = createMachine({
         }
       })),
       ssr: bindable(() => ({ defaultValue: true })),
+      previewValue: bindable(() => ({ defaultValue: null })),
       indicatorRect: bindable(() => ({ defaultValue: null })),
       indicatorInstant: bindable(() => ({ defaultValue: false })),
       tabStopValue: bindable(() => ({ defaultValue: null })),
@@ -405,20 +444,31 @@ var machine = createMachine({
       directionFrame: AnimationFrame.create()
     };
   },
-  computed: { activationDirection({ context, refs, scope, prop }) {
-    const value = context.get("value");
-    const previousValue = refs.get("previousValue");
-    if (value === previousValue) return context.get("activationDirection");
-    return getActivationDirection(scope, previousValue, value, prop("orientation"));
-  } },
-  watch({ context, prop, track, action }) {
+  computed: {
+    activationDirection({ context, refs, scope, prop }) {
+      const value = context.get("value");
+      const previousValue = refs.get("previousValue");
+      if (value === previousValue) return context.get("activationDirection");
+      return getActivationDirection(scope, previousValue, value, prop("orientation"));
+    },
+    indicatorValue({ context, prop }) {
+      const previewValue = context.get("previewValue");
+      return prop("previewOnHover") && previewValue != null ? previewValue : context.get("value");
+    }
+  },
+  watch({ context, prop, track, action, computed }) {
     track([() => context.get("value")], () => {
       action([
         "setActivationDirection",
-        "syncIndicatorRect",
         "syncTabIndex",
         "syncTabStopValue"
       ]);
+    });
+    track([() => computed("indicatorValue")], () => {
+      action(["syncIndicatorRect"]);
+    });
+    track([() => prop("previewOnHover")], () => {
+      action(["clearPreviewValue"]);
     });
     track([() => prop("dir"), () => prop("orientation")], () => {
       action(["snapIndicator", "syncIndicatorRect"]);
@@ -444,6 +494,8 @@ var machine = createMachine({
       target: "focused",
       actions: ["stepValue"]
     }, { actions: ["stepValue"] }],
+    "TRIGGER.POINTER_MOVE": { actions: ["setPreviewValue"] },
+    "LIST.POINTER_LEAVE": { actions: ["clearPreviewValue"] },
     "INDICATOR.SET": { actions: ["setIndicatorRect"] },
     "INDICATOR.RESIZE": [{
       guard: "isIndicatorTransitioning",
@@ -556,9 +608,10 @@ var machine = createMachine({
       cancelFocusFrame({ refs }) {
         refs.get("focusFrame").cancel();
       },
-      cancelFrames({ refs }) {
+      cancelFrames({ context, refs }) {
         refs.get("focusFrame").cancel();
         refs.get("indicatorFrame").cancel();
+        context.set("indicatorInstant", false);
         refs.get("selectFrame").cancel();
         refs.get("tabIndexFrame").cancel();
         refs.get("directionFrame").cancel();
@@ -567,9 +620,16 @@ var machine = createMachine({
         const cleanup = refs.get("indicatorCleanup");
         if (cleanup) cleanup();
       },
-      setIndicatorRect({ context, event, scope }) {
+      setPreviewValue({ context, event, prop }) {
+        if (!prop("previewOnHover") || event.pointerType === "touch") return;
+        context.set("previewValue", event.value);
+      },
+      clearPreviewValue({ context }) {
+        context.set("previewValue", null);
+      },
+      setIndicatorRect({ context, event, scope, computed }) {
         if (!getIndicatorEl(scope)) return;
-        const triggerEl = getTriggerEl(scope, event.value ?? context.get("value"));
+        const triggerEl = getTriggerEl(scope, event.value ?? computed("indicatorValue"));
         if (!triggerEl) return;
         context.set("indicatorRect", getTriggerRect(scope, triggerEl));
       },
@@ -577,24 +637,32 @@ var machine = createMachine({
         context.set("ssr", false);
       },
       snapIndicator({ context, refs }) {
-        const frame = refs.get("indicatorFrame");
-        context.set("indicatorInstant", true);
-        frame.request(() => frame.request(() => context.set("indicatorInstant", false)));
+        snapIndicator({
+          context,
+          refs
+        });
       },
       setResizedIndicatorRect({ context, event }) {
         context.set("indicatorRect", event.rect);
       },
-      syncIndicatorRect({ context, refs, scope, send }) {
+      syncIndicatorRect({ context, refs, scope, send, computed }) {
         const cleanup = refs.get("indicatorCleanup");
         if (cleanup) cleanup();
         const indicatorEl = getIndicatorEl(scope);
         if (!indicatorEl) return;
         const getRect = () => {
-          const triggerEl = getTriggerEl(scope, context.get("value"));
+          const triggerEl = getTriggerEl(scope, computed("indicatorValue"));
           return triggerEl ? getTriggerRect(scope, triggerEl) : null;
         };
         const rect = getRect();
-        if (rect) context.set("indicatorRect", (prev) => isEqual(prev, rect) ? prev : rect);
+        if (computed("indicatorValue") == null) context.set("indicatorRect", null);
+        if (rect) {
+          if (isRectEmpty2(context.get("indicatorRect"))) snapIndicator({
+            context,
+            refs
+          });
+          context.set("indicatorRect", (prev2) => isEqual(prev2, rect) ? prev2 : rect);
+        }
         const onResize = () => {
           const rect2 = getRect();
           if (!rect2 || isEqual(context.get("indicatorRect"), rect2)) return;
@@ -622,13 +690,7 @@ var machine = createMachine({
       }
     },
     effects: { trackTriggers({ scope, send }) {
-      return observeChildren(() => getListEl(scope), {
-        attributes: true,
-        attributeFilter: ["disabled"],
-        callback() {
-          send({ type: "TRIGGERS.CHANGE" });
-        }
-      });
+      return whenNode(() => getListEl(scope), (el) => triggerObserver.observe(el, () => send({ type: "TRIGGERS.CHANGE" })));
     } }
   }
 });
@@ -643,6 +705,12 @@ function focusTrigger(params, getTriggerEl2) {
     if (triggerEl?.dataset.value != null) context.set("focusedValue", triggerEl.dataset.value);
   });
 }
+function snapIndicator({ context, refs }) {
+  const frame = refs.get("indicatorFrame");
+  context.set("indicatorInstant", true);
+  frame.request(() => frame.request(() => context.set("indicatorInstant", false)));
+}
+var isRectEmpty2 = (rect) => rect == null || rect.width === 0 && rect.height === 0;
 
 // components/tabs.ts
 function tabsDomIds(rootId) {

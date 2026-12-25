@@ -9,7 +9,7 @@
         "aria-pressed": "state",
         "data-disabled": "state",
         "data-pressed": "state",
-        "data-state": "state",
+        "data-toggle-root": "props",
         "disabled": "structure",
         "type": "structure"
       }
@@ -18,7 +18,7 @@
       "attrs": {
         "data-disabled": "state",
         "data-pressed": "state",
-        "data-state": "state"
+        "data-toggle-indicator": "props"
       }
     }
   }

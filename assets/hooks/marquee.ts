@@ -34,7 +34,7 @@ const MarqueeHook = createZagLiveHook<MarqueeHookState, Marquee>({
 
     const zag = new Marquee(el, {
       ...readMarqueeProps(el),
-      onPauseChange: (details) => {
+      onPauseChange: (details: { paused: boolean }) => {
         const eventName = getString(el, "onPauseChange");
         if (eventName && canPushEvent(hook.liveSocket)) {
           pushEvent(eventName, { id: el.id, paused: details.paused });
@@ -78,8 +78,8 @@ const MarqueeHook = createZagLiveHook<MarqueeHookState, Marquee>({
     zag.buildDom();
 
     dom.add("corex:marquee:pause", () => zag.api.pause());
-    dom.add("corex:marquee:resume", () => zag.api.resume());
-    dom.add("corex:marquee:toggle-pause", () => zag.api.togglePause());
+    dom.add("corex:marquee:resume", () => zag.api.play());
+    dom.add("corex:marquee:toggle-pause", () => zag.api.togglePlaying());
 
     server.add("marquee_pause", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
@@ -88,12 +88,12 @@ const MarqueeHook = createZagLiveHook<MarqueeHookState, Marquee>({
 
     server.add("marquee_resume", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
-      zag.api.resume();
+      zag.api.play();
     });
 
     server.add("marquee_toggle_pause", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
-      zag.api.togglePause();
+      zag.api.togglePlaying();
     });
 
     return zag;

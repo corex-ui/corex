@@ -1,15 +1,17 @@
 import {
+  addDomEvent,
   getActiveElement,
   getDocument,
   getEventTarget,
   getWindow,
+  globalStore,
   isDocument,
   isMac,
   isVirtualClick,
   isWindow
-} from "./chunk-ZEER4TUN.mjs";
+} from "./chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+focus-visible@2.0.0-next.4/node_modules/@zag-js/focus-visible/dist/index.mjs
+// ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/focus-visible/index.mjs
 function isValidKey(e) {
   return !(e.metaKey || !isMac() && e.altKey || e.ctrlKey || e.key === "Control" || e.key === "Shift" || e.key === "Meta");
 }
@@ -46,79 +48,82 @@ function isKeyboardFocusEvent(isTextInput, modality, e) {
   isTextInput = isTextInput || activeElement instanceof win.HTMLInputElement && !nonTextInputTypes.has(activeElement?.type) || activeElement instanceof win.HTMLTextAreaElement || activeElement instanceof win.HTMLElement && activeElement.isContentEditable;
   return !(isTextInput && modality === "keyboard" && e instanceof win.KeyboardEvent && !Reflect.has(FOCUS_VISIBLE_INPUT_KEYS, e.key));
 }
-var currentModality = null;
-var changeHandlers = /* @__PURE__ */ new Set();
-var listenerMap = /* @__PURE__ */ new Map();
-var hasEventBeforeFocus = false;
-var pendingLabelControl = null;
-var hasBlurredWindowRecently = false;
-var focusRestoredByWindow = false;
-var lastPointerPosition = null;
+var state = globalStore("focus-visible@1", () => ({
+  modality: null,
+  changeHandlers: /* @__PURE__ */ new Set(),
+  listenerMap: /* @__PURE__ */ new Map(),
+  hasEventBeforeFocus: false,
+  pendingLabelControl: null,
+  hasBlurredWindowRecently: false,
+  focusRestoredByWindow: false,
+  lastPointerPosition: null
+}));
+var listenerMap = state.listenerMap;
 var FOCUS_VISIBLE_INPUT_KEYS = {
   Tab: true,
   Escape: true
 };
 function triggerChangeHandlers(modality, e) {
-  for (let handler of changeHandlers) handler(modality, e);
+  for (let handler of state.changeHandlers) handler(modality, e);
 }
 function handleKeyboardEvent(e) {
-  pendingLabelControl = null;
-  hasEventBeforeFocus = true;
+  state.pendingLabelControl = null;
+  state.hasEventBeforeFocus = true;
   if (isValidKey(e)) {
-    currentModality = "keyboard";
+    state.modality = "keyboard";
     triggerChangeHandlers("keyboard", e);
   }
 }
 function handlePointerEvent(e) {
-  if ((e.type === "pointermove" || e.type === "mousemove") && e.isTrusted && lastPointerPosition?.x === e.clientX && lastPointerPosition?.y === e.clientY) return;
-  lastPointerPosition = {
+  if ((e.type === "pointermove" || e.type === "mousemove") && e.isTrusted && state.lastPointerPosition?.x === e.clientX && state.lastPointerPosition?.y === e.clientY) return;
+  state.lastPointerPosition = {
     x: e.clientX,
     y: e.clientY
   };
-  currentModality = "pointer";
+  state.modality = "pointer";
   if (e.type === "mousedown" || e.type === "pointerdown") {
-    pendingLabelControl = null;
-    hasEventBeforeFocus = true;
+    state.pendingLabelControl = null;
+    state.hasEventBeforeFocus = true;
     triggerChangeHandlers("pointer", e);
   }
 }
 function handleClickEvent(e) {
   if (isVirtualClick(e)) {
-    pendingLabelControl = null;
-    hasEventBeforeFocus = true;
-    currentModality = "virtual";
+    state.pendingLabelControl = null;
+    state.hasEventBeforeFocus = true;
+    state.modality = "virtual";
     return;
   }
-  pendingLabelControl = null;
+  state.pendingLabelControl = null;
   const target = getEventTarget(e);
   const label = target?.closest("label");
   const control = label?.control;
   if (!label || !control || control.matches(":disabled")) return;
   const interactive = target?.closest(interactiveContentSelector);
   if (interactive && label.contains(interactive) && interactive !== control) return;
-  if (control !== getActiveElement(label.ownerDocument)) pendingLabelControl = control;
+  if (control !== getActiveElement(label.ownerDocument)) state.pendingLabelControl = control;
 }
 function handleFocusEvent(e) {
   const target = getEventTarget(e);
-  const isLabelActivationFocus = target === pendingLabelControl;
+  const isLabelActivationFocus = target === state.pendingLabelControl;
   if (isWindow(target)) {
-    hasBlurredWindowRecently = true;
+    state.hasBlurredWindowRecently = true;
     return;
   }
   if (isDocument(target) || !e.isTrusted) return;
-  if (!hasEventBeforeFocus && !isLabelActivationFocus && !hasBlurredWindowRecently) {
-    currentModality = "virtual";
+  if (!state.hasEventBeforeFocus && !isLabelActivationFocus && !state.hasBlurredWindowRecently) {
+    state.modality = "virtual";
     triggerChangeHandlers("virtual", e);
   }
-  focusRestoredByWindow = hasBlurredWindowRecently && !hasEventBeforeFocus;
-  hasEventBeforeFocus = false;
-  pendingLabelControl = null;
-  hasBlurredWindowRecently = false;
+  state.focusRestoredByWindow = state.hasBlurredWindowRecently && !state.hasEventBeforeFocus;
+  state.hasEventBeforeFocus = false;
+  state.pendingLabelControl = null;
+  state.hasBlurredWindowRecently = false;
 }
 function handleWindowBlur() {
-  hasEventBeforeFocus = false;
-  pendingLabelControl = null;
-  hasBlurredWindowRecently = true;
+  state.hasEventBeforeFocus = false;
+  state.pendingLabelControl = null;
+  state.hasBlurredWindowRecently = true;
 }
 function readPrototypeFocus(proto) {
   try {
@@ -131,7 +136,7 @@ function patchFocusMethod(win) {
   const proto = win.HTMLElement.prototype;
   try {
     let patchedFocus = function() {
-      hasEventBeforeFocus = true;
+      state.hasEventBeforeFocus = true;
       (nativeFocus ?? getFocus.call(this)).apply(this, arguments);
     };
     const nativeFocus = readPrototypeFocus(proto);
@@ -152,34 +157,36 @@ function patchFocusMethod(win) {
   }
 }
 function setupGlobalFocusEvents(root) {
-  if (typeof window === "undefined" || listenerMap.get(getWindow(root))) return;
+  if (typeof window === "undefined" || state.listenerMap.get(getWindow(root))) return;
   const win = getWindow(root);
   const doc = getDocument(root);
   const focusData = patchFocusMethod(win);
-  doc.addEventListener("keydown", handleKeyboardEvent, true);
-  doc.addEventListener("keyup", handleKeyboardEvent, true);
-  doc.addEventListener("click", handleClickEvent, true);
-  win.addEventListener("focus", handleFocusEvent, true);
-  win.addEventListener("blur", handleWindowBlur, false);
-  if (typeof win.PointerEvent !== "undefined") {
-    doc.addEventListener("pointerdown", handlePointerEvent, true);
-    doc.addEventListener("pointermove", handlePointerEvent, true);
-    doc.addEventListener("pointerup", handlePointerEvent, true);
-  } else {
-    doc.addEventListener("mousedown", handlePointerEvent, true);
-    doc.addEventListener("mousemove", handlePointerEvent, true);
-    doc.addEventListener("mouseup", handlePointerEvent, true);
-  }
-  win.addEventListener("beforeunload", () => {
-    tearDownWindowFocusTracking(root);
-  }, { once: true });
-  listenerMap.set(win, focusData);
+  const pointerEvents = typeof win.PointerEvent !== "undefined" ? [
+    "pointerdown",
+    "pointermove",
+    "pointerup"
+  ] : [
+    "mousedown",
+    "mousemove",
+    "mouseup"
+  ];
+  const cleanups = [
+    addDomEvent(doc, "keydown", handleKeyboardEvent, true),
+    addDomEvent(doc, "keyup", handleKeyboardEvent, true),
+    addDomEvent(doc, "click", handleClickEvent, true),
+    addDomEvent(win, "focus", handleFocusEvent, true),
+    addDomEvent(win, "blur", handleWindowBlur, false),
+    ...pointerEvents.map((type) => addDomEvent(doc, type, handlePointerEvent, true)),
+    addDomEvent(win, "beforeunload", () => tearDownWindowFocusTracking(root), { once: true })
+  ];
+  state.listenerMap.set(win, {
+    ...focusData,
+    cleanup: () => cleanups.forEach((fn) => fn())
+  });
 }
-var tearDownWindowFocusTracking = (root, loadListener) => {
+var tearDownWindowFocusTracking = (root) => {
   const win = getWindow(root);
-  const doc = getDocument(root);
-  if (loadListener) doc.removeEventListener("DOMContentLoaded", loadListener);
-  const listenerData = listenerMap.get(win);
+  const listenerData = state.listenerMap.get(win);
   if (!listenerData) return;
   if (listenerData.focus || listenerData.descriptor) try {
     Object.defineProperty(win.HTMLElement.prototype, "focus", listenerData.descriptor ?? {
@@ -189,41 +196,28 @@ var tearDownWindowFocusTracking = (root, loadListener) => {
     });
   } catch {
   }
-  doc.removeEventListener("keydown", handleKeyboardEvent, true);
-  doc.removeEventListener("keyup", handleKeyboardEvent, true);
-  doc.removeEventListener("click", handleClickEvent, true);
-  win.removeEventListener("focus", handleFocusEvent, true);
-  win.removeEventListener("blur", handleWindowBlur, false);
-  if (typeof win.PointerEvent !== "undefined") {
-    doc.removeEventListener("pointerdown", handlePointerEvent, true);
-    doc.removeEventListener("pointermove", handlePointerEvent, true);
-    doc.removeEventListener("pointerup", handlePointerEvent, true);
-  } else {
-    doc.removeEventListener("mousedown", handlePointerEvent, true);
-    doc.removeEventListener("mousemove", handlePointerEvent, true);
-    doc.removeEventListener("mouseup", handlePointerEvent, true);
-  }
-  listenerMap.delete(win);
+  listenerData.cleanup?.();
+  state.listenerMap.delete(win);
 };
 function getInteractionModality() {
-  return currentModality;
+  return state.modality;
 }
 function setInteractionModality(modality) {
-  currentModality = modality;
+  state.modality = modality;
   triggerChangeHandlers(modality, null);
 }
 function isFocusRestoredByWindow() {
-  return focusRestoredByWindow;
+  return state.focusRestoredByWindow;
 }
 function isFocusVisible() {
-  return currentModality === "keyboard" || currentModality === "virtual";
+  return state.modality === "keyboard" || state.modality === "virtual";
 }
 function trackFocusVisible(props = {}) {
   const { isTextInput, autoFocus, onChange, root } = props;
   setupGlobalFocusEvents(root);
   onChange?.({
     isFocusVisible: autoFocus || isFocusVisible(),
-    modality: currentModality
+    modality: state.modality
   });
   const handler = (modality, e) => {
     if (!isKeyboardFocusEvent(!!isTextInput, modality, e)) return;
@@ -232,9 +226,9 @@ function trackFocusVisible(props = {}) {
       modality
     });
   };
-  changeHandlers.add(handler);
+  state.changeHandlers.add(handler);
   return () => {
-    changeHandlers.delete(handler);
+    state.changeHandlers.delete(handler);
   };
 }
 

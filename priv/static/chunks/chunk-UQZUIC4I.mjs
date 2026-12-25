@@ -1,28 +1,38 @@
 import {
-  GridCollection,
-  ListCollection,
   Selection,
+  createGridCollection,
+  createListCollection,
+  createListNavigation,
   createSelectedItemMap,
+  createTypeahead,
   deriveSelectionState,
+  getSelectAllCoverage,
   isGridCollection,
-  resolveSelectedItems
-} from "./chunk-JJJQJQQR.mjs";
+  isTypeaheadKey,
+  resolveSelectedItems,
+  selectAllValues,
+  toggleSelectAll
+} from "./chunk-7HCTGHC3.mjs";
 import {
   performRedirect,
   readDomItemRedirect
-} from "./chunk-2CIZCHZB.mjs";
+} from "./chunk-UBLSDSA4.mjs";
+import {
+  scrollToNearest
+} from "./chunk-CW5WYETD.mjs";
 import {
   getInteractionModality,
   setInteractionModality,
   trackFocusVisible
-} from "./chunk-KM66DJG6.mjs";
+} from "./chunk-3N7GYGVR.mjs";
 import {
   ariaAttr,
   contains,
   createAnatomy,
+  createSharedMutationObserver,
   dataAttr,
   ensure,
-  getByTypeahead,
+  escapeSelectorValue,
   getEventKey,
   getEventTarget,
   getNativeEvent,
@@ -33,35 +43,37 @@ import {
   isEditableElement,
   isEqual,
   isOpeningInNewTab,
-  observeAttributes,
   raf,
   safeParseJson,
-  scrollToNearest,
-  setup
-} from "./chunk-ZEER4TUN.mjs";
+  setup,
+  whenNode
+} from "./chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+listbox@2.0.0-next.4/node_modules/@zag-js/listbox/dist/listbox.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+listbox@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/listbox/dist/listbox.anatomy.mjs
 var anatomy = createAnatomy("listbox").parts("empty", "label", "input", "item", "itemText", "itemIndicator", "itemGroup", "itemGroupLabel", "content", "list", "root", "valueText");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+listbox@2.0.0-next.4/node_modules/@zag-js/listbox/dist/listbox.collection.mjs
+// ../node_modules/.pnpm/@zag-js+listbox@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/listbox/dist/listbox.collection.mjs
 var collection = (options) => {
-  return new ListCollection(options);
+  return createListCollection(options);
 };
 collection.empty = () => {
-  return new ListCollection({ items: [] });
+  return createListCollection({ items: [] });
 };
 var gridCollection = (options) => {
-  return new GridCollection(options);
+  return createGridCollection(options);
 };
 gridCollection.empty = () => {
-  return new GridCollection({
+  return createGridCollection({
     items: [],
     columnCount: 0
   });
 };
 
-// ../node_modules/.pnpm/@zag-js+listbox@2.0.0-next.4/node_modules/@zag-js/listbox/dist/listbox.dom.mjs
+// ../node_modules/.pnpm/@zag-js+listbox@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/listbox/dist/utils/select-all.mjs
+var SELECT_ALL_VALUE = "@@select-all";
+
+// ../node_modules/.pnpm/@zag-js+listbox@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/listbox/dist/listbox.dom.mjs
 var getContentId = (ctx) => ctx.ids?.content ?? `${ctx.id}:content`;
 var getListId = (ctx) => ctx.ids?.list ?? `${ctx.id}:list`;
 var getLabelId = (ctx) => ctx.ids?.label ?? `${ctx.id}:label`;
@@ -69,9 +81,12 @@ var getItemId = (ctx, id) => ctx.ids?.item?.(id) ?? `${ctx.id}:item:${id}`;
 var getItemGroupId = (ctx, id) => ctx.ids?.itemGroup?.(id) ?? `${ctx.id}:item-group:${id}`;
 var getItemGroupLabelId = (ctx, id) => ctx.ids?.itemGroupLabel?.(id) ?? `${ctx.id}:item-group-label:${id}`;
 var getListEl = (ctx) => ctx.query(ctx.selector(parts.list));
-var getItemEl = (ctx, id) => ctx.query(`${ctx.selector(parts.item)}[data-value="${id}"]`);
+var getInputEl = (ctx) => ctx.query(ctx.selector(parts.input));
+var getSelectAllEl = (ctx) => ctx.query(`${ctx.selector(parts.item)}[data-type="select-all"]`);
+var getItemEl = (ctx, id) => id === "@@select-all" ? getSelectAllEl(ctx) : ctx.query(`${ctx.selector(parts.item)}[data-value="${escapeSelectorValue(id)}"]`);
+var isShown = (el) => !!el && !el.hidden;
 
-// ../node_modules/.pnpm/@zag-js+listbox@2.0.0-next.4/node_modules/@zag-js/listbox/dist/listbox.connect.mjs
+// ../node_modules/.pnpm/@zag-js+listbox@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/listbox/dist/listbox.connect.mjs
 function connect(service, normalize) {
   const { context, prop, scope, computed, send, refs } = service;
   const disabled = prop("disabled");
@@ -79,7 +94,6 @@ function connect(service, normalize) {
   const layout = isGridCollection(collection2) ? "grid" : "list";
   const focused = context.get("focused");
   const focusVisible = refs.get("focusVisible") && focused;
-  const inputState = refs.get("inputState");
   const value = context.get("value");
   const selectedItems = computed("selectedItems");
   const highlightedValue = context.get("highlightedValue");
@@ -87,19 +101,45 @@ function connect(service, normalize) {
   const isTypingAhead = computed("isTypingAhead");
   const interactive = computed("isInteractive");
   const ariaActiveDescendant = highlightedValue ? getItemId(scope, highlightedValue) : void 0;
+  const listCollection = () => collection2;
+  function navigate() {
+    const hasSelectAll = computed("multiple") && !isGridCollection(collection2) && isShown(getSelectAllEl(scope));
+    return createListNavigation(listCollection(), { before: hasSelectAll ? [SELECT_ALL_VALUE] : [] });
+  }
+  let selectAllState;
+  function getSelectAllState() {
+    if (selectAllState) return selectAllState;
+    const { enabled, checked, indeterminate } = getSelectAllCoverage(listCollection(), value);
+    selectAllState = {
+      checked,
+      indeterminate,
+      highlighted: highlightedValue === "@@select-all" && focused,
+      disabled: !!disabled || enabled.length === 0
+    };
+    return selectAllState;
+  }
+  function getPageStep() {
+    const pageSize = prop("pageSize");
+    return isGridCollection(collection2) ? pageSize * collection2.columnCount : pageSize;
+  }
+  const itemStates = /* @__PURE__ */ new Map();
+  let selectedValues;
   function getItemState(props) {
+    const cached = itemStates.get(props.item);
+    if (cached) return cached;
     const itemDisabled = collection2.getItemDisabled(props.item);
     const value2 = collection2.getItemValue(props.item);
     ensure(value2, () => `[zag-js] No value found for item ${JSON.stringify(props.item)}`);
     const highlighted = highlightedValue === value2;
-    return {
+    const state = {
       value: value2,
       disabled: Boolean(disabled || itemDisabled),
-      focused: highlighted && focused,
+      highlighted: highlighted && focused,
       focusVisible: highlighted && focusVisible,
-      highlighted: highlighted && (inputState.focused ? focused : focusVisible),
-      selected: context.get("value").includes(value2)
+      selected: (selectedValues ?? (selectedValues = new Set(context.get("value")))).has(value2)
     };
+    itemStates.set(props.item, state);
+    return state;
   }
   function getContentState() {
     return {
@@ -129,26 +169,33 @@ function connect(service, normalize) {
     selectValue(value2) {
       send({
         type: "ITEM.SELECT",
-        value: value2
+        value: value2,
+        src: "script"
       });
     },
     setValue(value2) {
       send({
         type: "VALUE.SET",
-        value: value2
+        value: value2,
+        src: "script"
       });
     },
     selectAll() {
       if (!computed("multiple")) throw new Error("[zag-js] Cannot select all items in a single-select listbox");
       send({
         type: "VALUE.SET",
-        value: collection2.getValues()
+        value: selectAllValues(listCollection(), value),
+        src: "script"
       });
+    },
+    focus() {
+      (getInputEl(scope) ?? getListEl(scope))?.focus({ preventScroll: true });
     },
     setHighlightedValue(value2) {
       send({
         type: "HIGHLIGHTED_VALUE.SET",
-        value: value2
+        value: value2,
+        src: "script"
       });
     },
     highlightFirst() {
@@ -166,9 +213,13 @@ function connect(service, normalize) {
     clearValue(value2) {
       if (value2) send({
         type: "ITEM.CLEAR",
-        value: value2
+        value: value2,
+        src: "script"
       });
-      else send({ type: "VALUE.CLEAR" });
+      else send({
+        type: "VALUE.CLEAR",
+        src: "script"
+      });
     },
     getItemState,
     getRootProps() {
@@ -212,10 +263,7 @@ function connect(service, normalize) {
           if (!props?.autoHighlight) return;
           if (event.currentTarget.value.trim()) return;
           queueMicrotask(() => {
-            send({
-              type: "HIGHLIGHTED_VALUE.SET",
-              value: null
-            });
+            send({ type: "HIGHLIGHT.CLEAR" });
           });
         },
         onKeyDown(event) {
@@ -250,7 +298,8 @@ function connect(service, normalize) {
                 event.preventDefault();
                 send({
                   type: "ITEM.CLICK",
-                  value: highlightedValue
+                  value: highlightedValue,
+                  src: getItemClickSrc(highlightedValue)
                 });
               }
           }
@@ -278,6 +327,7 @@ function connect(service, normalize) {
         id: getItemId(scope, itemState.value),
         role: "option",
         ...parts.item.attrs(scope.id),
+        "data-type": "item",
         dir: prop("dir"),
         "data-value": itemState.value,
         "aria-selected": itemState.selected,
@@ -286,6 +336,7 @@ function connect(service, normalize) {
         "data-state": itemState.selected ? "checked" : "unchecked",
         "data-orientation": prop("orientation"),
         "data-highlighted": dataAttr(itemState.highlighted),
+        "data-focus-visible": dataAttr(itemState.focusVisible),
         "data-disabled": dataAttr(itemState.disabled),
         "aria-disabled": ariaAttr(itemState.disabled),
         onPointerMove(event) {
@@ -300,7 +351,7 @@ function connect(service, normalize) {
         },
         onMouseDown(event) {
           event.preventDefault();
-          getListEl(scope)?.focus();
+          getListEl(scope)?.focus({ focusVisible: false });
         },
         onClick(event) {
           if (event.defaultPrevented) return;
@@ -311,8 +362,51 @@ function connect(service, normalize) {
           send({
             type: "ITEM.CLICK",
             value: itemState.value,
+            src: "item-select",
             shiftKey: event.shiftKey,
             metaKey: isCtrlOrMetaKey(event)
+          });
+        }
+      });
+    },
+    getSelectAllState,
+    getSelectAllProps() {
+      const selectAllState2 = getSelectAllState();
+      const checkedState = selectAllState2.checked ? "checked" : selectAllState2.indeterminate ? "indeterminate" : "unchecked";
+      return normalize.element({
+        ...parts.item.attrs(scope.id),
+        "data-type": "select-all",
+        id: getItemId(scope, SELECT_ALL_VALUE),
+        role: "option",
+        dir: prop("dir"),
+        hidden: !computed("multiple") || isGridCollection(collection2),
+        "data-value": SELECT_ALL_VALUE,
+        "aria-selected": selectAllState2.checked,
+        "aria-checked": selectAllState2.indeterminate ? "mixed" : selectAllState2.checked,
+        "data-state": checkedState,
+        "data-highlighted": dataAttr(selectAllState2.highlighted),
+        "data-focus-visible": dataAttr(selectAllState2.highlighted && focusVisible),
+        "data-disabled": dataAttr(selectAllState2.disabled),
+        "aria-disabled": ariaAttr(selectAllState2.disabled),
+        onPointerMove(event) {
+          if (selectAllState2.disabled || event.pointerType !== "mouse") return;
+          if (getInteractionModality() !== "pointer") return;
+          if (selectAllState2.highlighted) return;
+          send({
+            type: "ITEM.POINTER_MOVE",
+            value: SELECT_ALL_VALUE
+          });
+        },
+        onMouseDown(event) {
+          event.preventDefault();
+          getListEl(scope)?.focus({ focusVisible: false });
+        },
+        onClick(event) {
+          if (event.defaultPrevented || selectAllState2.disabled) return;
+          send({
+            type: "ITEM.CLICK",
+            value: SELECT_ALL_VALUE,
+            src: "select-all"
           });
         }
       });
@@ -367,89 +461,122 @@ function connect(service, normalize) {
         "data-orientation": contentState.orientation,
         "data-layout": contentState.layout,
         "data-empty": dataAttr(contentState.empty),
+        "data-disabled": dataAttr(disabled),
         onKeyDown(event) {
           if (!interactive) return;
           if (event.defaultPrevented) return;
           const target = getEventTarget(event);
           if (!contains(event.currentTarget, getEventTarget(event))) return;
           const shiftKey = event.shiftKey;
+          const loop = !!prop("loopFocus");
           const keyMap = {
             ArrowUp(event2) {
               if (!isGridCollection(collection2) && prop("orientation") === "horizontal") return;
               let nextValue = null;
-              if (isGridCollection(collection2) && highlightedValue) nextValue = collection2.getPreviousRowValue(highlightedValue);
-              else if (highlightedValue) nextValue = collection2.getPreviousValue(highlightedValue);
-              if (!nextValue && (prop("loopFocus") || !highlightedValue)) nextValue = collection2.lastValue;
+              if (isGridCollection(collection2)) {
+                if (highlightedValue) nextValue = collection2.getPreviousRowValue(highlightedValue, loop);
+                if (!nextValue && (loop || !highlightedValue)) nextValue = collection2.lastValue;
+              } else nextValue = navigate().prev(highlightedValue, loop);
               if (!nextValue) return;
               event2.preventDefault();
               send({
                 type: "NAVIGATE",
                 value: nextValue,
-                shiftKey
+                shiftKey,
+                src: "keyboard"
               });
             },
             ArrowDown(event2) {
               if (!isGridCollection(collection2) && prop("orientation") === "horizontal") return;
               let nextValue = null;
-              if (isGridCollection(collection2) && highlightedValue) nextValue = collection2.getNextRowValue(highlightedValue);
-              else if (highlightedValue) nextValue = collection2.getNextValue(highlightedValue);
-              if (!nextValue && (prop("loopFocus") || !highlightedValue)) nextValue = collection2.firstValue;
+              if (isGridCollection(collection2)) {
+                if (highlightedValue) nextValue = collection2.getNextRowValue(highlightedValue, loop);
+                if (!nextValue && (loop || !highlightedValue)) nextValue = collection2.firstValue;
+              } else nextValue = navigate().next(highlightedValue, loop);
               if (!nextValue) return;
               event2.preventDefault();
               send({
                 type: "NAVIGATE",
                 value: nextValue,
-                shiftKey
+                shiftKey,
+                src: "keyboard"
               });
             },
             ArrowLeft() {
               if (!isGridCollection(collection2) && prop("orientation") === "vertical") return;
-              let nextValue = highlightedValue ? collection2.getPreviousValue(highlightedValue) : null;
-              if (!nextValue && (prop("loopFocus") || !highlightedValue)) nextValue = collection2.lastValue;
+              const nextValue = navigate().prev(highlightedValue, loop);
               if (!nextValue) return;
               event.preventDefault();
               send({
                 type: "NAVIGATE",
                 value: nextValue,
-                shiftKey
+                shiftKey,
+                src: "keyboard"
               });
             },
             ArrowRight() {
               if (!isGridCollection(collection2) && prop("orientation") === "vertical") return;
-              let nextValue = highlightedValue ? collection2.getNextValue(highlightedValue) : null;
-              if (!nextValue && (prop("loopFocus") || !highlightedValue)) nextValue = collection2.firstValue;
+              const nextValue = navigate().next(highlightedValue, loop);
               if (!nextValue) return;
               event.preventDefault();
               send({
                 type: "NAVIGATE",
                 value: nextValue,
-                shiftKey
+                shiftKey,
+                src: "keyboard"
               });
             },
             Home(event2) {
               if (isEditableElement(target)) return;
               event2.preventDefault();
-              let nextValue = collection2.firstValue;
+              const nextValue = navigate().first;
               send({
                 type: "NAVIGATE",
                 value: nextValue,
-                shiftKey
+                shiftKey,
+                src: "keyboard"
               });
             },
             End(event2) {
               if (isEditableElement(target)) return;
               event2.preventDefault();
-              let nextValue = collection2.lastValue;
+              const nextValue = navigate().last;
               send({
                 type: "NAVIGATE",
                 value: nextValue,
-                shiftKey
+                shiftKey,
+                src: "keyboard"
+              });
+            },
+            PageDown(event2) {
+              event2.preventDefault();
+              const step = getPageStep();
+              const nextValue = collection2.has(highlightedValue) ? collection2.getNextValue(highlightedValue, step, true) ?? collection2.lastValue : collection2.firstValue;
+              if (!nextValue) return;
+              send({
+                type: "NAVIGATE",
+                value: nextValue,
+                shiftKey,
+                src: "keyboard"
+              });
+            },
+            PageUp(event2) {
+              event2.preventDefault();
+              const step = getPageStep();
+              const nextValue = collection2.has(highlightedValue) ? collection2.getPreviousValue(highlightedValue, step, true) ?? collection2.firstValue : collection2.lastValue;
+              if (!nextValue) return;
+              send({
+                type: "NAVIGATE",
+                value: nextValue,
+                shiftKey,
+                src: "keyboard"
               });
             },
             Enter() {
               send({
                 type: "ITEM.CLICK",
-                value: highlightedValue
+                value: highlightedValue,
+                src: getItemClickSrc(highlightedValue)
               });
             },
             a(event2) {
@@ -457,7 +584,8 @@ function connect(service, normalize) {
                 event2.preventDefault();
                 send({
                   type: "VALUE.SET",
-                  value: collection2.getValues()
+                  value: selectAllValues(listCollection(), value),
+                  src: "select-all"
                 });
               }
             },
@@ -472,7 +600,10 @@ function connect(service, normalize) {
               if (prop("deselectable") && value.length > 0) {
                 event2.preventDefault();
                 event2.stopPropagation();
-                send({ type: "VALUE.CLEAR" });
+                send({
+                  type: "VALUE.CLEAR",
+                  src: "escape-key"
+                });
               }
             }
           };
@@ -483,7 +614,7 @@ function connect(service, normalize) {
             return;
           }
           if (isEditableElement(target)) return;
-          if (getByTypeahead.isValidEvent(event) && prop("typeahead")) {
+          if (isTypeaheadKey(event) && prop("typeahead")) {
             send({
               type: "CONTENT.TYPEAHEAD",
               key: event.key
@@ -515,11 +646,14 @@ function connect(service, normalize) {
         "data-orientation": listState.orientation,
         "aria-multiselectable": listState.multiple ? true : void 0,
         "aria-labelledby": getLabelId(scope),
-        tabIndex: 0,
+        "aria-disabled": ariaAttr(disabled),
+        "data-disabled": dataAttr(disabled),
+        tabIndex: disabled ? -1 : 0,
         "data-layout": listState.layout,
         "data-empty": dataAttr(listState.empty),
         style: { "--column-count": isGridCollection(collection2) ? collection2.columnCount : 1 },
         onFocus() {
+          if (!interactive) return;
           send({ type: "CONTENT.FOCUS" });
         },
         onBlur() {
@@ -529,13 +663,18 @@ function connect(service, normalize) {
     }
   };
 }
+function getItemClickSrc(highlightedValue) {
+  return highlightedValue === "@@select-all" ? "select-all" : "item-select";
+}
 
-// ../node_modules/.pnpm/@zag-js+listbox@2.0.0-next.4/node_modules/@zag-js/listbox/dist/listbox.machine.mjs
+// ../node_modules/.pnpm/@zag-js+listbox@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/listbox/dist/listbox.machine.mjs
+var activeDescendantObserver = /* @__PURE__ */ createSharedMutationObserver({ attributeFilter: ["data-activedescendant"] });
 var { createMachine } = setup();
 var machine = createMachine({
   props({ props }) {
     return {
       loopFocus: false,
+      pageSize: 10,
       defaultValue: [],
       multiple: false,
       typeahead: true,
@@ -545,7 +684,7 @@ var machine = createMachine({
       ...props
     };
   },
-  context({ prop, bindable, getContext }) {
+  context({ prop, bindable, getContext, getEvent, getRefs }) {
     const initialValue = prop("value") ?? prop("defaultValue") ?? [];
     const initialSelectedItems = prop("collection").findMany(initialValue);
     return {
@@ -569,9 +708,11 @@ var machine = createMachine({
             selectedItemMap: proposed.nextSelectedItemMap
           });
           context.set("selectedItemMap", effective.nextSelectedItemMap);
+          const reason = getEvent().src;
           return prop("onValueChange")?.({
             value,
-            items: proposed.selectedItems
+            items: proposed.selectedItems,
+            reason
           });
         }
       })),
@@ -583,7 +724,8 @@ var machine = createMachine({
           prop("onHighlightChange")?.({
             highlightedValue: value,
             highlightedItem: prop("collection").find(value),
-            highlightedIndex: prop("collection").indexOf(value)
+            highlightedIndex: prop("collection").indexOf(value),
+            reason: getRefs().get("highlightReason")
           });
         }
       })),
@@ -602,7 +744,8 @@ var machine = createMachine({
   },
   refs() {
     return {
-      typeahead: { ...getByTypeahead.defaultOptions },
+      highlightReason: void 0,
+      typeahead: createTypeahead(),
       focusVisible: false,
       inputState: {
         autoHighlight: false,
@@ -614,7 +757,7 @@ var machine = createMachine({
   },
   computed: {
     hasSelectedItems: ({ context }) => context.get("value").length > 0,
-    isTypingAhead: ({ refs }) => refs.get("typeahead").keysSoFar !== "",
+    isTypingAhead: ({ refs }) => refs.get("typeahead").typing(),
     isInteractive: ({ prop }) => !prop("disabled"),
     selection: ({ context, prop }) => {
       const selection = new Selection(context.get("value"));
@@ -630,6 +773,7 @@ var machine = createMachine({
     }),
     valueAsString: ({ computed, prop }) => prop("collection").stringifyItems(computed("selectedItems"))
   },
+  exit: ["resetTypeahead"],
   initialState() {
     return "idle";
   },
@@ -647,6 +791,7 @@ var machine = createMachine({
   effects: ["trackFocusVisible"],
   on: {
     "HIGHLIGHTED_VALUE.SET": { actions: ["setHighlightedItem"] },
+    "HIGHLIGHT.CLEAR": { actions: ["clearHighlightedItem"] },
     "ITEM.SELECT": { actions: ["selectItem"] },
     "ITEM.CLEAR": { actions: ["clearItem"] },
     "VALUE.SET": { actions: ["setSelectedItems", "clearRangeEnd"] },
@@ -665,13 +810,12 @@ var machine = createMachine({
         actions: ["setFocused"]
       }, { actions: ["setFocused", "setDefaultHighlightedValue"] }],
       "CONTENT.BLUR": { actions: ["clearFocused", "clearInputState"] },
-      "ITEM.CLICK": { actions: ["setHighlightedItem", "selectHighlightedItem"] },
+      "ITEM.CLICK": { actions: ["highlightItem", "selectHighlightedItem"] },
       "CONTENT.TYPEAHEAD": { actions: ["setFocused", "highlightMatchingItem"] },
       "ITEM.POINTER_MOVE": { actions: ["highlightItem"] },
-      "ITEM.POINTER_LEAVE": { actions: ["clearHighlightedItem"] },
       NAVIGATE: { actions: [
         "setFocused",
-        "setHighlightedItem",
+        "highlightNavigatedItem",
         "selectWithKeyboard"
       ] }
     }
@@ -694,7 +838,7 @@ var machine = createMachine({
           if (getInteractionModality() === "pointer") return;
           const listEl2 = getListEl(scope);
           const scrollToIndexFn = prop("scrollToIndexFn");
-          if (scrollToIndexFn) {
+          if (scrollToIndexFn && highlightedValue !== "@@select-all") {
             const highlightedIndex = prop("collection").indexOf(highlightedValue);
             scrollToIndexFn?.({
               index: highlightedIndex,
@@ -713,13 +857,7 @@ var machine = createMachine({
           exec(true);
         });
         const listEl = () => getListEl(scope);
-        const observerCleanup = observeAttributes(listEl, {
-          defer: true,
-          attributes: ["data-activedescendant"],
-          callback() {
-            exec(false);
-          }
-        });
+        const observerCleanup = whenNode(listEl, (el) => activeDescendantObserver.observe(el, () => exec(false)), { defer: true });
         return () => {
           rafCleanup();
           observerCleanup();
@@ -727,9 +865,18 @@ var machine = createMachine({
       }
     },
     actions: {
+      resetTypeahead({ refs }) {
+        refs.get("typeahead").reset();
+      },
       selectHighlightedItem({ context, prop, event, computed, refs }) {
         const value = event.value ?? context.get("highlightedValue");
         const collection2 = prop("collection");
+        if (value === "@@select-all") {
+          if (!computed("multiple")) return;
+          const listCollection = collection2;
+          context.set("value", toggleSelectAll(listCollection, context.get("value")));
+          return;
+        }
         if (value == null || !collection2.has(value)) return;
         const selection = computed("selection");
         const anchorValue = refs.get("anchorValue");
@@ -747,6 +894,7 @@ var machine = createMachine({
         }
       },
       selectWithKeyboard({ context, prop, event, computed, refs }) {
+        if (event.value === "@@select-all") return;
         const selection = computed("selection");
         const collection2 = prop("collection");
         const anchorValue = refs.get("anchorValue");
@@ -765,45 +913,69 @@ var machine = createMachine({
           context.set("value", Array.from(next));
         }
       },
-      highlightItem({ context, event }) {
-        context.set("highlightedValue", event.value);
+      highlightItem({ context, event, refs }) {
+        setHighlight({
+          context,
+          refs
+        }, event.value, "pointer");
+      },
+      highlightNavigatedItem({ context, event, refs }) {
+        setHighlight({
+          context,
+          refs
+        }, event.value, "keyboard");
       },
       highlightMatchingItem({ context, prop, event, refs }) {
-        const value = prop("collection").search(event.key, {
-          state: refs.get("typeahead"),
-          currentValue: context.get("highlightedValue")
-        });
+        const value = prop("collection").findByText(refs.get("typeahead").type(event.key), { activeValue: context.get("highlightedValue") });
         if (value == null) return;
-        context.set("highlightedValue", value);
+        setHighlight({
+          context,
+          refs
+        }, value, "typeahead");
       },
-      setHighlightedItem({ context, event }) {
-        context.set("highlightedValue", event.value);
+      setHighlightedItem({ context, event, refs }) {
+        setHighlight({
+          context,
+          refs
+        }, event.value, "script");
       },
-      highlightFirstValue({ context, prop }) {
-        context.set("highlightedValue", prop("collection").firstValue ?? null);
+      highlightFirstValue({ context, prop, refs }) {
+        setHighlight({
+          context,
+          refs
+        }, prop("collection").firstValue ?? null, "script");
       },
-      highlightLastValue({ context, prop }) {
-        context.set("highlightedValue", prop("collection").lastValue ?? null);
+      highlightLastValue({ context, prop, refs }) {
+        setHighlight({
+          context,
+          refs
+        }, prop("collection").lastValue ?? null, "script");
       },
-      highlightNextValue({ context, prop }) {
+      highlightNextValue({ context, prop, refs }) {
         const collection2 = prop("collection");
         const highlightedValue = context.get("highlightedValue");
         let nextValue = null;
-        if (isGridCollection(collection2) && highlightedValue) nextValue = collection2.getNextRowValue(highlightedValue);
+        if (isGridCollection(collection2) && highlightedValue) nextValue = collection2.getNextRowValue(highlightedValue, !!prop("loopFocus"));
         else if (highlightedValue) nextValue = collection2.getNextValue(highlightedValue);
         if (!nextValue && (prop("loopFocus") || !highlightedValue)) nextValue = collection2.firstValue;
         if (!nextValue) return;
-        context.set("highlightedValue", nextValue);
+        setHighlight({
+          context,
+          refs
+        }, nextValue, "script");
       },
-      highlightPreviousValue({ context, prop }) {
+      highlightPreviousValue({ context, prop, refs }) {
         const collection2 = prop("collection");
         const highlightedValue = context.get("highlightedValue");
         let nextValue = null;
-        if (isGridCollection(collection2) && highlightedValue) nextValue = collection2.getPreviousRowValue(highlightedValue);
+        if (isGridCollection(collection2) && highlightedValue) nextValue = collection2.getPreviousRowValue(highlightedValue, !!prop("loopFocus"));
         else if (highlightedValue) nextValue = collection2.getPreviousValue(highlightedValue);
         if (!nextValue && (prop("loopFocus") || !highlightedValue)) nextValue = collection2.lastValue;
         if (!nextValue) return;
-        context.set("highlightedValue", nextValue);
+        setHighlight({
+          context,
+          refs
+        }, nextValue, "script");
       },
       clearHighlightedItem({ context }) {
         context.set("highlightedValue", null);
@@ -857,7 +1029,7 @@ var machine = createMachine({
           });
           return;
         }
-        if (highlightedValue != null && !collection2.has(highlightedValue)) queueMicrotask(() => {
+        if (highlightedValue != null && highlightedValue !== "@@select-all" && !collection2.has(highlightedValue)) queueMicrotask(() => {
           context.set("highlightedValue", null);
         });
       },
@@ -896,6 +1068,11 @@ var diff = (a, b) => {
 function invokeOnSelect(current, next, onSelect) {
   const added = diff(next, current);
   for (const item of added) onSelect?.({ value: item });
+}
+function setHighlight({ context, refs }, value, reason) {
+  refs.set("highlightReason", reason);
+  context.set("highlightedValue", value);
+  refs.set("highlightReason", void 0);
 }
 
 // lib/list-collection.ts

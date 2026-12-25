@@ -272,7 +272,7 @@ defmodule Corex.FileUploadLive do
               phx-click={@cancel_event}
               phx-value-ref={entry.ref}
               phx-value-upload_field={Atom.to_string(@upload_name)}
-              data-file-upload-item-delete-trigger
+              data-file-upload-item-remove-trigger
             >
               {render_slot(@close)}
             </button>

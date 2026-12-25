@@ -14,7 +14,7 @@ import {
 type TimerMachineState = {
   running: boolean;
   paused: boolean;
-  progressPercent: number;
+  progress: number;
   time: Api["time"];
   formattedTime: Api["formattedTime"];
 };
@@ -23,7 +23,7 @@ function machineState(api: Api): TimerMachineState {
   return {
     running: api.running,
     paused: api.paused,
-    progressPercent: api.progressPercent,
+    progress: api.progress,
     time: api.time,
     formattedTime: api.formattedTime,
   };

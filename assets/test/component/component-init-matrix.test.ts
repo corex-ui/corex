@@ -211,7 +211,7 @@ const cases: [string, Factory][] = [
     "Editable",
     () => {
       const el = editableTree();
-      const c = new Editable(el, { id: el.id, defaultValue: "x" });
+      const c = new Editable(el, { id: el.id, getValueText: () => "" });
       return { init: () => c.init(), destroy: () => c.destroy() };
     },
   ],
@@ -341,7 +341,7 @@ const cases: [string, Factory][] = [
     "Tabs",
     () => {
       const el = tabsTree();
-      const c = new Tabs(el, { id: el.id, defaultValue: "home" });
+      const c = new Tabs(el, { id: el.id });
       return { init: () => c.init(), destroy: () => c.destroy() };
     },
   ],

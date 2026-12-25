@@ -72,10 +72,7 @@ function tooltipProps(el: HTMLElement, hook: HookInterface<HTMLElement>): Toolti
     openDelay: getNumber(el, "openDelay"),
     closeDelay: getCloseDelay(el),
     positioning: readPositioningOptions(el),
-    closeOnEscape: getBoolean(el, "closeOnEscape"),
     closeOnClick: getBoolean(el, "closeOnClick"),
-    closeOnPointerDown: getBoolean(el, "closeOnPointerDown"),
-    closeOnScroll: getBoolean(el, "closeOnScroll"),
     interactive: getBoolean(el, "interactive"),
     ...createTooltipCallbacks(el, hook.pushEvent.bind(hook), hook.liveSocket),
   };

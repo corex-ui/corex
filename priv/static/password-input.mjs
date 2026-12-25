@@ -7,6 +7,7 @@ import {
 import {
   Component,
   VanillaMachine,
+  addGlobalEvent,
   ariaAttr,
   canPushEvent,
   createAnatomy,
@@ -21,26 +22,26 @@ import {
   isVirtualClick,
   mergeWithDefault,
   uuid
-} from "./chunks/chunk-ZEER4TUN.mjs";
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+password-input@2.0.0-next.4/node_modules/@zag-js/password-input/dist/password-input.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+password-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/password-input/dist/password-input.anatomy.mjs
 var anatomy = createAnatomy("password-input").parts("root", "input", "label", "control", "indicator", "visibilityTrigger");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+password-input@2.0.0-next.4/node_modules/@zag-js/password-input/dist/password-input.dom.mjs
+// ../node_modules/.pnpm/@zag-js+password-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/password-input/dist/password-input.dom.mjs
 var getInputId = (ctx) => ctx.ids?.input ?? `${ctx.id}:input`;
 var getInputEl = (ctx) => ctx.query(ctx.selector(parts.input));
 
-// ../node_modules/.pnpm/@zag-js+password-input@2.0.0-next.4/node_modules/@zag-js/password-input/dist/password-input.connect.mjs
+// ../node_modules/.pnpm/@zag-js+password-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/password-input/dist/password-input.connect.mjs
 var defaultTranslations = { visibilityTrigger: (visible) => visible ? "Hide password" : "Show password" };
 function connect(service, normalize) {
-  const { scope, prop, context } = service;
+  const { scope, prop, context, send } = service;
   const visible = context.get("visible");
+  const capsLock = context.get("capsLock");
   const disabled = !!prop("disabled");
   const invalid = !!prop("invalid");
   const readOnly = !!prop("readOnly");
   const required = !!prop("required");
-  const interactive = !(readOnly || disabled);
   const translations = mergeWithDefault(defaultTranslations, prop("translations"));
   function getRootState() {
     return {
@@ -48,27 +49,33 @@ function connect(service, normalize) {
       invalid,
       readOnly,
       required,
-      visible
+      visible,
+      capsLock
     };
+  }
+  function syncCapsLock(event) {
+    const next = !!event.getModifierState?.("CapsLock");
+    if (next !== capsLock) send({
+      type: "CAPS_LOCK.SET",
+      value: next
+    });
   }
   return {
     visible,
+    capsLock,
     disabled,
     invalid,
     focus() {
       getInputEl(scope)?.focus();
     },
     setVisible(value) {
-      service.send({
+      send({
         type: "VISIBILITY.SET",
         value
       });
     },
     toggleVisible() {
-      service.send({
-        type: "VISIBILITY.SET",
-        value: !visible
-      });
+      send({ type: "VISIBILITY.TOGGLE" });
     },
     getRootState,
     getRootProps() {
@@ -78,6 +85,7 @@ function connect(service, normalize) {
         dir: prop("dir"),
         "data-disabled": dataAttr(rootState.disabled),
         "data-invalid": dataAttr(rootState.invalid),
+        "data-capslock": dataAttr(rootState.capsLock),
         "data-readonly": dataAttr(rootState.readOnly)
       });
     },
@@ -88,6 +96,7 @@ function connect(service, normalize) {
         htmlFor: getInputId(scope),
         "data-disabled": dataAttr(rootState.disabled),
         "data-invalid": dataAttr(rootState.invalid),
+        "data-capslock": dataAttr(rootState.capsLock),
         "data-readonly": dataAttr(rootState.readOnly),
         "data-required": dataAttr(rootState.required)
       });
@@ -97,6 +106,8 @@ function connect(service, normalize) {
       return normalize.input({
         ...parts.input.attrs(scope.id),
         id: getInputId(scope),
+        "aria-labelledby": prop("field")?.labelId,
+        "aria-describedby": prop("field")?.ariaDescribedby,
         autoCapitalize: "off",
         name: prop("name"),
         required: rootState.required,
@@ -109,8 +120,18 @@ function connect(service, normalize) {
         "aria-invalid": ariaAttr(rootState.invalid),
         "data-disabled": dataAttr(rootState.disabled),
         "data-invalid": dataAttr(rootState.invalid),
+        "data-capslock": dataAttr(rootState.capsLock),
         "data-readonly": dataAttr(rootState.readOnly),
-        ...prop("ignorePasswordManagers") ? passwordManagerProps : {}
+        ...prop("ignorePasswordManagers") ? passwordManagerProps : {},
+        onKeyDown: syncCapsLock,
+        onKeyUp: syncCapsLock,
+        onPointerDown: syncCapsLock,
+        onBlur() {
+          if (capsLock) send({
+            type: "CAPS_LOCK.SET",
+            value: false
+          });
+        }
       });
     },
     getVisibilityTriggerProps() {
@@ -123,20 +144,21 @@ function connect(service, normalize) {
         disabled: rootState.disabled,
         "data-disabled": dataAttr(rootState.disabled),
         "data-state": rootState.visible ? "visible" : "hidden",
+        "data-capslock": dataAttr(rootState.capsLock),
         "aria-label": translations?.visibilityTrigger?.(rootState.visible),
         onPointerDown(event) {
           if (!isLeftClick(event)) return;
-          if (!interactive) return;
+          if (disabled) return;
           event.preventDefault();
-          service.send({
+          send({
             type: "TRIGGER.CLICK",
             src: "pointer"
           });
         },
         onClick(event) {
           if (!isVirtualClick(getNativeEvent(event))) return;
-          if (!interactive) return;
-          service.send({
+          if (disabled) return;
+          send({
             type: "TRIGGER.CLICK",
             src: "keyboard"
           });
@@ -151,6 +173,7 @@ function connect(service, normalize) {
         "data-state": rootState.visible ? "visible" : "hidden",
         "data-disabled": dataAttr(rootState.disabled),
         "data-invalid": dataAttr(rootState.invalid),
+        "data-capslock": dataAttr(rootState.capsLock),
         "data-readonly": dataAttr(rootState.readOnly)
       });
     },
@@ -160,6 +183,7 @@ function connect(service, normalize) {
         ...parts.control.attrs(scope.id),
         "data-disabled": dataAttr(rootState.disabled),
         "data-invalid": dataAttr(rootState.invalid),
+        "data-capslock": dataAttr(rootState.capsLock),
         "data-readonly": dataAttr(rootState.readOnly)
       });
     }
@@ -173,7 +197,7 @@ var passwordManagerProps = {
   "data-protonpass-ignore": "true"
 };
 
-// ../node_modules/.pnpm/@zag-js+password-input@2.0.0-next.4/node_modules/@zag-js/password-input/dist/password-input.machine.mjs
+// ../node_modules/.pnpm/@zag-js+password-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/password-input/dist/password-input.machine.mjs
 var machine = createMachine({
   props({ props }) {
     return {
@@ -181,63 +205,95 @@ var machine = createMachine({
       defaultVisible: false,
       autoComplete: "current-password",
       ignorePasswordManagers: false,
-      ...props
+      ...props,
+      disabled: props.disabled || props.field?.disabled,
+      invalid: props.invalid || props.field?.invalid,
+      required: props.required || props.field?.required,
+      readOnly: props.readOnly || props.field?.readOnly
     };
   },
   context({ prop, bindable }) {
-    return { visible: bindable(() => ({
-      value: prop("visible"),
-      defaultValue: prop("defaultVisible"),
-      onChange(value) {
-        prop("onVisibilityChange")?.({ visible: value });
-      }
-    })) };
+    return {
+      visible: bindable(() => ({
+        value: prop("visible"),
+        defaultValue: prop("defaultVisible")
+      })),
+      capsLock: bindable(() => ({ defaultValue: false }))
+    };
   },
   initialState() {
     return "idle";
   },
-  effects: ["trackFormEvents"],
+  effects: ["trackFormEvents", "trackPageHide"],
   states: { idle: { on: {
     "VISIBILITY.SET": { actions: ["setVisibility"] },
+    "VISIBILITY.TOGGLE": { actions: ["toggleVisibility"] },
+    "FORM.SUBMIT": { actions: ["hideOnFormSubmit"] },
+    "FORM.RESET": { actions: ["resetVisibility"] },
+    "PAGE.HIDE": { actions: ["hideOnPageHide"] },
+    "CAPS_LOCK.SET": { actions: ["setCapsLock"] },
     "TRIGGER.CLICK": [{
       guard: "isKeyboardClick",
-      actions: ["toggleVisibility"]
-    }, { actions: ["toggleVisibility", "focusInputEl"] }]
+      actions: ["toggleVisibilityFromTrigger"]
+    }, { actions: ["toggleVisibilityFromTrigger", "focusInputEl"] }]
   } } },
   implementations: {
     guards: { isKeyboardClick: ({ event }) => event.src === "keyboard" },
     actions: {
-      setVisibility({ context, event }) {
-        context.set("visible", event.value);
+      setVisibility(params) {
+        setVisibility(params, params.event.value, "script");
       },
-      toggleVisibility({ context }) {
-        context.set("visible", (c) => !c);
+      setCapsLock({ context, event }) {
+        context.set("capsLock", event.value);
+      },
+      toggleVisibility(params) {
+        setVisibility(params, !params.context.get("visible"), "script");
+      },
+      toggleVisibilityFromTrigger(params) {
+        setVisibility(params, !params.context.get("visible"), "trigger-click");
+      },
+      hideOnFormSubmit(params) {
+        setVisibility(params, false, "form-submit");
+      },
+      hideOnPageHide(params) {
+        setVisibility(params, false, "page-hide");
+      },
+      resetVisibility(params) {
+        setVisibility(params, !!params.prop("defaultVisible"), "form-reset");
       },
       focusInputEl({ scope }) {
         getInputEl(scope)?.focus();
       }
     },
-    effects: { trackFormEvents({ scope, send }) {
-      const form = getInputEl(scope)?.form;
-      if (!form) return;
-      const controller = new (scope.getWin()).AbortController();
-      form.addEventListener("reset", (event) => {
-        if (event.defaultPrevented) return;
-        send({
-          type: "VISIBILITY.SET",
-          value: false
+    effects: {
+      trackFormEvents({ scope, send }) {
+        const form = getInputEl(scope)?.form;
+        if (!form) return;
+        const cleanups = [addGlobalEvent(form, "submit", () => {
+          send({ type: "FORM.SUBMIT" });
+        }), addGlobalEvent(form, "reset", (event) => {
+          if (event.defaultPrevented) return;
+          send({ type: "FORM.RESET" });
+        })];
+        return () => cleanups.forEach((cleanup) => cleanup());
+      },
+      trackPageHide({ scope, send }) {
+        return addGlobalEvent(scope.getWin(), "pagehide", () => {
+          send({ type: "PAGE.HIDE" });
         });
-      }, { signal: controller.signal });
-      form.addEventListener("submit", () => {
-        send({
-          type: "VISIBILITY.SET",
-          value: false
-        });
-      }, { signal: controller.signal });
-      return () => controller.abort();
-    } }
+      }
+    }
   }
 });
+function setVisibility(params, visible, reason) {
+  const { context, prop } = params;
+  if (visible === context.get("visible")) return;
+  context.set("visible", visible);
+  prop("onVisibilityChange")?.({
+    visible,
+    reason
+  });
+}
 
 // components/password-input.ts
 var parts2 = anatomy.build();

@@ -5,31 +5,108 @@
   "generated": true,
   "parts": {
     "empty": {
-      "attrs": {}
+      "attrs": {
+        "aria-atomic": "state",
+        "aria-live": "state",
+        "data-combobox-empty": "props",
+        "dir": "structure",
+        "role": "structure"
+      }
     },
     "root": {
-      "attrs": {}
+      "attrs": {
+        "data-combobox-root": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-state": "state",
+        "dir": "structure"
+      }
     },
     "clearTrigger": {
-      "attrs": {}
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-label": "structure",
+        "data-combobox-clear-trigger": "props",
+        "data-invalid": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "hidden": "state",
+        "tabindex": "state",
+        "type": "structure"
+      }
     },
     "content": {
-      "attrs": {}
+      "attrs": {
+        "data-align": "props",
+        "data-combobox-content": "props",
+        "data-empty": "props",
+        "data-placement": "state",
+        "data-side": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      }
     },
     "control": {
-      "attrs": {}
+      "attrs": {
+        "data-combobox-control": "props",
+        "data-disabled": "state",
+        "data-focus": "state",
+        "data-invalid": "state",
+        "data-state": "state",
+        "dir": "structure"
+      }
     },
     "input": {
-      "attrs": {}
+      "attrs": {
+        "aria-autocomplete": "state",
+        "aria-controls": "structure",
+        "aria-expanded": "state",
+        "aria-invalid": "state",
+        "aria-required": "state",
+        "autocapitalize": "structure",
+        "autocomplete": "structure",
+        "autocorrect": "structure",
+        "data-combobox-input": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "readonly": "structure",
+        "role": "structure",
+        "spellcheck": "structure",
+        "type": "structure",
+        "value": "structure"
+      }
     },
     "item": {
       "attrs": {}
     },
     "itemGroup": {
-      "attrs": {}
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-combobox-item-group": "props",
+        "data-empty": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure"
+      }
     },
     "itemGroupLabel": {
-      "attrs": {}
+      "attrs": {
+        "data-combobox-item-group-label": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure"
+      }
     },
     "itemIndicator": {
       "attrs": {}
@@ -38,31 +115,106 @@
       "attrs": {}
     },
     "label": {
-      "attrs": {}
+      "attrs": {
+        "data-combobox-label": "props",
+        "data-disabled": "state",
+        "data-focus": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "dir": "structure",
+        "for": "structure",
+        "id": "structure"
+      }
     },
     "list": {
-      "attrs": {}
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-combobox-list": "props",
+        "data-empty": "props",
+        "id": "structure",
+        "role": "structure",
+        "tabindex": "state"
+      }
     },
     "positioner": {
-      "attrs": {}
+      "attrs": {
+        "data-combobox-positioner": "props",
+        "dir": "structure",
+        "style": "state"
+      }
     },
     "separator": {
-      "attrs": {}
+      "attrs": {
+        "aria-orientation": "structure",
+        "data-combobox-separator": "props",
+        "dir": "structure",
+        "role": "structure"
+      }
     },
     "trigger": {
-      "attrs": {}
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-expanded": "state",
+        "aria-haspopup": "structure",
+        "aria-label": "structure",
+        "data-combobox-trigger": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "tabindex": "state",
+        "type": "structure"
+      }
     },
     "chipGroup": {
-      "attrs": {}
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-combobox-chip-group": "props",
+        "data-disabled": "state",
+        "dir": "structure",
+        "role": "structure"
+      }
     },
     "chip": {
-      "attrs": {}
+      "attrs": {
+        "aria-disabled": "state",
+        "data-combobox-chip": "props",
+        "data-disabled": "state",
+        "data-value": "props",
+        "dir": "structure",
+        "id": "structure",
+        "tabindex": "state"
+      }
     },
     "chipRemoveTrigger": {
-      "attrs": {}
+      "attrs": {
+        "aria-label": "structure",
+        "data-combobox-chip-remove-trigger": "props",
+        "data-disabled": "state",
+        "data-value": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "tabindex": "state",
+        "type": "structure"
+      }
     },
     "hiddenInput": {
-      "attrs": {}
+      "attrs": {
+        "aria-hidden": "structure",
+        "disabled": "structure",
+        "form": "structure",
+        "id": "structure",
+        "name": "structure",
+        "required": "structure",
+        "style": "state",
+        "tabindex": "state",
+        "type": "structure",
+        "value": "structure"
+      }
     }
   }
 }

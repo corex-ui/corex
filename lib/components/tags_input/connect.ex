@@ -18,9 +18,9 @@ defmodule Corex.TagsInput.Connect do
     Props,
     Root,
     SsrItem,
-    SsrItemDeleteTrigger,
     SsrItemInput,
     SsrItemPreview,
+    SsrItemRemoveTrigger,
     SsrItemText,
     ValueInput
   }
@@ -93,11 +93,11 @@ defmodule Corex.TagsInput.Connect do
     )
   end
 
-  @spec ssr_item_delete_trigger(SsrItemDeleteTrigger.t()) :: map()
-  def ssr_item_delete_trigger(%SsrItemDeleteTrigger{} = a) do
+  @spec ssr_item_remove_trigger(SsrItemRemoveTrigger.t()) :: map()
+  def ssr_item_remove_trigger(%SsrItemRemoveTrigger{} = a) do
     base =
       %{
-        "data-tags-input-item-delete-trigger" => a.root_id,
+        "data-tags-input-item-remove-trigger" => a.root_id,
         "type" => "button",
         "id" => tag_delete_dom_id(a.root_id, a.value, a.index),
         "tabindex" => "-1",
@@ -110,8 +110,8 @@ defmodule Corex.TagsInput.Connect do
     if a.disabled, do: Map.put(base, "disabled", true), else: base
   end
 
-  def ignore_ssr_item_delete_trigger(%SsrItemDeleteTrigger{} = a) do
-    JS.ignore_attributes(SsrItemDeleteTrigger.ignored_attrs(),
+  def ignore_ssr_item_remove_trigger(%SsrItemRemoveTrigger{} = a) do
+    JS.ignore_attributes(SsrItemRemoveTrigger.ignored_attrs(),
       to: Selectors.css_id(tag_delete_dom_id(a.root_id, a.value, a.index))
     )
   end

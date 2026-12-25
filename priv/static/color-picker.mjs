@@ -1,26 +1,55 @@
 import {
-  getPlacement,
-  getPlacementSide,
-  getPlacementStyles
-} from "./chunks/chunk-V4CLCILR.mjs";
+  trackPopup
+} from "./chunks/chunk-RJ7O6UZB.mjs";
 import {
-  getDismissReason,
+  formatNumber
+} from "./chunks/chunk-FJFJYKXU.mjs";
+import "./chunks/chunk-6FAYS764.mjs";
+import {
+  trackDrag
+} from "./chunks/chunk-5PMDW55Y.mjs";
+import {
+  disableTextSelection
+} from "./chunks/chunk-G37B2RO6.mjs";
+import "./chunks/chunk-XU6KMDRB.mjs";
+import "./chunks/chunk-EC2CDZ7M.mjs";
+import {
+  getInitialFocus
+} from "./chunks/chunk-3TTPDPDA.mjs";
+import {
+  getPlacement,
+  getPlacementDetails,
+  getPlacementStyles
+} from "./chunks/chunk-C4BQNVXY.mjs";
+import {
   getDismissableLayerAttrs,
   getDismissableLayerStyle,
-  trackDismissableElement
-} from "./chunks/chunk-QFEVWS4I.mjs";
-import "./chunks/chunk-JUMSO4NH.mjs";
+  isDismissedFromOutside
+} from "./chunks/chunk-VRGM4NDC.mjs";
+import "./chunks/chunk-6CKTKDN6.mjs";
 import {
   readPositioningOptions
-} from "./chunks/chunk-G5VWPLJK.mjs";
+} from "./chunks/chunk-FYEQT2O2.mjs";
+import "./chunks/chunk-WE5UQLGX.mjs";
+import "./chunks/chunk-NB5GAKZS.mjs";
+import "./chunks/chunk-3N7GYGVR.mjs";
 import {
   notifyPhoenixFormChange,
   syncHiddenInputValue
-} from "./chunks/chunk-422EUDLN.mjs";
+} from "./chunks/chunk-NLISW7U2.mjs";
+import {
+  dispatchInputValueEvent,
+  setElementValue,
+  trackFormControl
+} from "./chunks/chunk-26SH5X2E.mjs";
+import "./chunks/chunk-233FFHZ6.mjs";
 import {
   mountStringBinding,
   readUpdatedServerString
-} from "./chunks/chunk-ZGXHBDA3.mjs";
+} from "./chunks/chunk-JWFD6LO2.mjs";
+import {
+  trackRenderedParts
+} from "./chunks/chunk-GFZUNJEL.mjs";
 import {
   idMatches,
   notifyChange,
@@ -40,14 +69,13 @@ import {
   createMachine,
   createZagLiveHook,
   dataAttr,
-  disableTextSelection,
-  dispatchInputValueEvent,
+  decimalsOf,
   getBoolean,
   getDir,
   getEventKey,
+  getEventMove,
   getEventPoint,
   getEventStep,
-  getInitialFocus,
   getPercentValue,
   getRelativePoint,
   getString,
@@ -56,20 +84,18 @@ import {
   isFocusOutside,
   isLeftClick,
   isModifierKey,
+  mergeWithDefault,
   mod,
   partSelector,
   query,
   queryAll,
-  setElementValue,
   snapValueToStep,
   toFixedNumber,
-  trackFormControl,
-  trackPointerMove,
   tryCatch,
   visuallyHiddenStyle
-} from "./chunks/chunk-ZEER4TUN.mjs";
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.4/node_modules/@zag-js/color-picker/dist/color-picker.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/color-picker/dist/color-picker.anatomy.mjs
 var anatomy = createAnatomy("color-picker", [
   "root",
   "label",
@@ -95,11 +121,1244 @@ var anatomy = createAnatomy("color-picker", [
   "swatch",
   "eyeDropperTrigger",
   "formatTrigger",
-  "formatSelect"
+  "formatSelect",
+  "hiddenInput"
 ]);
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.4/node_modules/@zag-js/color-picker/dist/color-picker.dom.mjs
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/color/math.mjs
+var clamp01 = (x) => x < 0 ? 0 : x > 1 ? 1 : x;
+var toLinear = (c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+var fromLinear = (c) => c <= 31308e-7 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
+var mul = (m, [x, y, z]) => [
+  m[0] * x + m[1] * y + m[2] * z,
+  m[3] * x + m[4] * y + m[5] * z,
+  m[6] * x + m[7] * y + m[8] * z
+];
+var RGB_LMS = [
+  0.4122214708,
+  0.5363325363,
+  0.0514459929,
+  0.2119034982,
+  0.6806995451,
+  0.1073969566,
+  0.0883024619,
+  0.2817188376,
+  0.6299787005
+];
+var LMS_LAB = [
+  0.2104542553,
+  0.793617785,
+  -0.0040720468,
+  1.9779984951,
+  -2.428592205,
+  0.4505937099,
+  0.0259040371,
+  0.7827717662,
+  -0.808675766
+];
+var LAB_LMS = [
+  1,
+  0.3963377774,
+  0.2158037573,
+  1,
+  -0.1055613458,
+  -0.0638541728,
+  1,
+  -0.0894841775,
+  -1.291485548
+];
+var LMS_RGB = [
+  4.0767416621,
+  -3.3077115913,
+  0.2309699292,
+  -1.2684380046,
+  2.6097574011,
+  -0.341319396,
+  -0.0041960863,
+  -0.7034186147,
+  1.707614701
+];
+var P3_SRGB = [
+  1.2249401762805596,
+  -0.22494017628055993,
+  0,
+  -0.04205695470968818,
+  1.0420569547096883,
+  0,
+  -0.019637554590334436,
+  -0.07863604555063189,
+  1.0982736001409663
+];
+var XYZ_SRGB = [
+  12831 / 3959,
+  -329 / 214,
+  -1974 / 3959,
+  -851781 / 878810,
+  1648619 / 878810,
+  36519 / 878810,
+  705 / 12673,
+  -2585 / 12673,
+  705 / 667
+];
+var D50_D65 = [
+  0.955473421488075,
+  -0.02309845494876471,
+  0.06325924320057072,
+  -0.0283697093338637,
+  1.0099953980813041,
+  0.021041441191917323,
+  0.012314014864481998,
+  -0.020507649298898964,
+  1.330365926242124
+];
+var D50_WHITE = [
+  0.3457 / 0.3585,
+  1,
+  0.2958 / 0.3585
+];
+var KAPPA = 24389 / 27;
+var EPSILON = 216 / 24389;
+var SRGB_P3 = [
+  0.8224619687143625,
+  0.17753803128563778,
+  0,
+  0.033194198850961636,
+  0.9668058011490384,
+  0,
+  0.01708263072112004,
+  0.07239744066396346,
+  0.9105199286149167
+];
+var linearRgbToP3 = (rgb) => mul(SRGB_P3, rgb).map(fromLinear);
+var xyzToLinearRgb = (xyz) => mul(XYZ_SRGB, xyz);
+var xyzD50ToLinearRgb = (xyz) => xyzToLinearRgb(mul(D50_D65, xyz));
+var p3ToLinearRgb = (p3) => mul(P3_SRGB, p3.map(toLinear));
+var labToLinearRgb = ([L, a, b]) => {
+  const y = (L + 16) / 116;
+  const x = a / 500 + y;
+  const z = y - b / 200;
+  const f = (t) => t ** 3 > EPSILON ? t ** 3 : (116 * t - 16) / KAPPA;
+  return xyzD50ToLinearRgb([
+    f(x) * D50_WHITE[0],
+    (L > KAPPA * EPSILON ? y ** 3 : L / KAPPA) * D50_WHITE[1],
+    f(z) * D50_WHITE[2]
+  ]);
+};
+var fromPolar = ([L, C, H]) => {
+  const h = H * Math.PI / 180;
+  return [
+    L,
+    C * Math.cos(h),
+    C * Math.sin(h)
+  ];
+};
+var linearRgbToOklab = (rgb) => mul(LMS_LAB, mul(RGB_LMS, rgb).map(Math.cbrt));
+var oklabToLinearRgb = (lab) => mul(LMS_RGB, mul(LAB_LMS, lab).map((v) => v * v * v));
+var oklchToOklab = fromPolar;
+var OKLCH_ACHROMATIC = 4e-6;
+var oklabToOklch = ([L, a, b]) => {
+  const C = Math.sqrt(a * a + b * b);
+  if (C <= OKLCH_ACHROMATIC) return [
+    L,
+    0,
+    0
+  ];
+  const H = Math.atan2(b, a) * 180 / Math.PI;
+  return [
+    L,
+    C,
+    H < 0 ? H + 360 : H
+  ];
+};
+var isLinearRgbInSrgbGamut = (rgb, eps = 1e-3) => rgb.every((v) => v >= -eps && v <= 1 + eps);
+var hsvToRgb = (h, s, v) => {
+  const f = (n, k = (n + h / 60) % 6) => v - v * s * Math.max(Math.min(k, 4 - k, 1), 0);
+  return [
+    f(5),
+    f(3),
+    f(1)
+  ];
+};
+var isDisplayP3HsvInSrgbGamut = (h, s, v, eps = 1e-3) => isLinearRgbInSrgbGamut(p3ToLinearRgb(hsvToRgb(h, s, v)), eps);
+
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/_virtual/_@oxc-project_runtime@0.162.0/helpers/esm/typeof.mjs
+function _typeof(o) {
+  "@babel/helpers - typeof";
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
+    return typeof o2;
+  } : function(o2) {
+    return o2 && "function" == typeof Symbol && o2.constructor === Symbol && o2 !== Symbol.prototype ? "symbol" : typeof o2;
+  }, _typeof(o);
+}
+
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/_virtual/_@oxc-project_runtime@0.162.0/helpers/esm/toPrimitive.mjs
+function toPrimitive(t, e) {
+  if ("object" != _typeof(t) || !t) return t;
+  var r;
+  if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+    var i = r.call(t, e || "default");
+    if ("object" != _typeof(i)) return i;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === e ? String : Number)(t);
+}
+
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/_virtual/_@oxc-project_runtime@0.162.0/helpers/esm/toPropertyKey.mjs
+function toPropertyKey(t) {
+  var i = toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/_virtual/_@oxc-project_runtime@0.162.0/helpers/esm/defineProperty.mjs
+function _defineProperty(e, r, t) {
+  return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: true,
+    configurable: true,
+    writable: true
+  }) : e[r] = t, e;
+}
+
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/color/color.mjs
+var spec = (minValue, maxValue, step, pageSize, format, extra) => ({
+  range: {
+    minValue,
+    maxValue,
+    step,
+    pageSize
+  },
+  format,
+  ...extra
+});
+var PERCENT_FORMAT = { style: "percent" };
+var OK_FORMAT = {
+  style: "decimal",
+  maximumFractionDigits: 4
+};
+var HUE = spec(0, 360, 1, 15, {
+  style: "unit",
+  unit: "degree",
+  unitDisplay: "narrow",
+  maximumFractionDigits: 2
+});
+var PERCENT = spec(0, 100, 1, 10, PERCENT_FORMAT, { scale: 100 });
+var ALPHA = spec(0, 1, 0.01, 0.1, PERCENT_FORMAT);
+var BYTE = spec(0, 255, 1, 17, {
+  style: "decimal",
+  maximumFractionDigits: 0
+});
+var OK_ALPHA = spec(0, 1, 0.01, 0.1, OK_FORMAT);
+var OK_LIGHTNESS = spec(0, 1, 1e-3, 0.05, OK_FORMAT);
+var OK_AB = spec(-0.4, 0.4, 1e-3, 0.02, OK_FORMAT);
+var f2 = (v) => toFixedNumber(v, 2);
+var f4 = (v) => toFixedNumber(v, 4);
+var hex = (v) => Math.round(v).toString(16).padStart(2, "0");
+var hueCss = (name) => (v, alpha, format) => {
+  const body = `${f2(v[0])}, ${f2(v[1])}%, ${f2(v[2])}%`;
+  if (format === name) return `${name}(${body})`;
+  if (format === name + "a" || format === "css" && name === "hsl") return `${name}a(${body}, ${alpha})`;
+};
+var okCss = (name, order) => (v, alpha, format) => {
+  if (format !== "css" && format !== name) return;
+  const body = order.map(([i, d]) => toFixedNumber(v[i], d)).join(" ");
+  return alpha >= 1 ? `${name}(${body})` : `${name}(${body} / ${f4(alpha)})`;
+};
+var SPACES = {
+  rgba: {
+    ch: [
+      "red",
+      "green",
+      "blue"
+    ],
+    specs: [
+      BYTE,
+      BYTE,
+      BYTE,
+      ALPHA
+    ],
+    json: [
+      "r",
+      "g",
+      "b",
+      "a"
+    ],
+    css: ([r, g, b], alpha, format) => {
+      if (format === "hex" || format === "hexa") return "#" + (hex(r) + hex(g) + hex(b) + (format === "hexa" ? hex(alpha * 255) : "")).toUpperCase();
+      const body = [
+        r,
+        g,
+        b
+      ].map(Math.round).join(", ");
+      if (format === "rgb") return `rgb(${body})`;
+      if (format === "css" || format === "rgba") return `rgba(${body}, ${alpha})`;
+    }
+  },
+  hsla: {
+    ch: [
+      "hue",
+      "saturation",
+      "lightness"
+    ],
+    specs: [
+      HUE,
+      PERCENT,
+      PERCENT,
+      ALPHA
+    ],
+    json: [
+      "h",
+      "s",
+      "l",
+      "a"
+    ],
+    css: hueCss("hsl")
+  },
+  hsba: {
+    ch: [
+      "hue",
+      "saturation",
+      "brightness"
+    ],
+    specs: [
+      HUE,
+      PERCENT,
+      PERCENT,
+      ALPHA
+    ],
+    json: [
+      "h",
+      "s",
+      "b",
+      "a"
+    ],
+    css: hueCss("hsb")
+  },
+  oklab: {
+    ch: [
+      "lightness",
+      "a",
+      "b"
+    ],
+    specs: [
+      OK_LIGHTNESS,
+      OK_AB,
+      OK_AB,
+      OK_ALPHA
+    ],
+    json: [
+      "l",
+      "a",
+      "b",
+      "alpha"
+    ],
+    css: okCss("oklab", [
+      [0, 4],
+      [1, 4],
+      [2, 4]
+    ])
+  },
+  oklch: {
+    ch: [
+      "lightness",
+      "hue",
+      "chroma"
+    ],
+    specs: [
+      OK_LIGHTNESS,
+      {
+        ...HUE,
+        range: {
+          ...HUE.range,
+          step: 0.01
+        },
+        wrap: true
+      },
+      spec(0, 0.5, 1e-3, 0.02, OK_FORMAT),
+      OK_ALPHA
+    ],
+    json: [
+      "l",
+      "h",
+      "c",
+      "alpha"
+    ],
+    css: okCss("oklch", [
+      [0, 4],
+      [2, 4],
+      [1, 2]
+    ])
+  }
+};
+var FORMAT_OF = {
+  hex: "rgba",
+  hexa: "rgba",
+  rgb: "rgba",
+  hsl: "hsla",
+  hsb: "hsba"
+};
+var read = (n) => toFixedNumber(n, 4);
+function hueOf(r, g, b) {
+  const min = Math.min(r, g, b);
+  const max = Math.max(r, g, b);
+  const chroma = max - min;
+  let hue = 0;
+  if (chroma !== 0) hue = max === r ? (g - b) / chroma + (g < b ? 6 : 0) : max === g ? (b - r) / chroma + 2 : (r - g) / chroma + 4;
+  return {
+    hue: hue * 60,
+    min,
+    max,
+    chroma
+  };
+}
+var hueRgb = (channel, offsets) => offsets.map((n) => channel(n));
+var hslToRgb = ([h, s, l]) => {
+  const [S, L] = [s / 100, l / 100];
+  const a = S * Math.min(L, 1 - L);
+  return hueRgb((n, k = (n + h / 30) % 12) => L - a * Math.max(Math.min(k - 3, 9 - k, 1), -1), [
+    0,
+    8,
+    4
+  ]);
+};
+var hsbToRgb = ([h, s, b]) => {
+  const [S, B] = [s / 100, b / 100];
+  return hueRgb((n, k = (n + h / 60) % 6) => B - S * B * Math.max(Math.min(k, 4 - k, 1), 0), [
+    5,
+    3,
+    1
+  ]);
+};
+var rgbToHsl = ([r, g, b]) => {
+  const { hue, min, max, chroma } = hueOf(r, g, b);
+  const l = (max + min) / 2;
+  return [
+    hue,
+    chroma === 0 ? 0 : chroma / (l < 0.5 ? max + min : 2 - max - min) * 100,
+    l * 100
+  ];
+};
+var rgbToHsb = ([r, g, b]) => {
+  const { hue, max, chroma } = hueOf(r, g, b);
+  return [
+    hue,
+    max === 0 ? 0 : chroma / max * 100,
+    max * 100
+  ];
+};
+var clip = (rgb) => rgb.map(clamp01);
+var labToRgb = (lab) => oklabToLinearRgb(lab).map(fromLinear);
+var rgbToLab = (rgb) => linearRgbToOklab(rgb.map(toLinear));
+var HUB = {
+  rgba: [(v) => v.map((c) => c / 255), (rgb) => clip(rgb).map((c) => c * 255)],
+  hsla: [hslToRgb, (rgb) => rgbToHsl(clip(rgb))],
+  hsba: [hsbToRgb, (rgb) => rgbToHsb(clip(rgb))],
+  oklab: [labToRgb, rgbToLab],
+  oklch: [([L, H, C]) => labToRgb(oklchToOklab([
+    L,
+    C,
+    H
+  ])), (rgb) => {
+    const [L, C, H] = oklabToOklch(rgbToLab(rgb));
+    return [
+      L,
+      H,
+      C
+    ];
+  }]
+};
+function hslHsb(v, to) {
+  const [h, s, x] = [
+    v[0],
+    v[1] / 100,
+    v[2] / 100
+  ];
+  if (to === "hsba") {
+    const b = x + s * Math.min(x, 1 - x);
+    return [
+      h,
+      b === 0 ? 0 : 2 * (1 - x / b) * 100,
+      b * 100
+    ];
+  }
+  const l = x * (1 - s / 2);
+  return [
+    h,
+    l === 0 || l === 1 ? 0 : (x - l) / Math.min(l, 1 - l) * 100,
+    l * 100
+  ];
+}
+function convert(from, v, alpha, to) {
+  return new ColorValue(to, from[0] === "h" && to[0] === "h" ? hslHsb(v, to) : HUB[to][1](HUB[from][0](v)), alpha);
+}
+var ColorValue = class ColorValue2 {
+  constructor(f, values, alpha) {
+    this.f = f;
+    this.alpha = alpha;
+    _defineProperty(this, "v", void 0);
+    this.v = values;
+  }
+  spec(channel) {
+    const { ch, specs } = SPACES[this.f];
+    const result = specs[channel === "alpha" ? 3 : ch.indexOf(channel)];
+    if (!result) throw new Error("Unknown color channel: " + channel);
+    return result;
+  }
+  getFormat() {
+    return this.f;
+  }
+  getChannels() {
+    return SPACES[this.f].ch;
+  }
+  toFormat(format) {
+    if (format === this.f) return this;
+    if (!SPACES[format]) throw new Error(`Unsupported color conversion: ${this.f} -> ${format}`);
+    return convert(this.f, this.v, this.alpha, format);
+  }
+  toString(format = "css") {
+    if (format === "css" && this.f === "hsba") return this.toFormat("hsla").toString("css");
+    const own = SPACES[this.f].css(this.v, this.alpha, format);
+    if (own != null) return own;
+    return this.toFormat(FORMAT_OF[format] ?? format).toString(format);
+  }
+  toJSON() {
+    const [a, b, c, alpha] = SPACES[this.f].json;
+    const [x, y, z] = this.v.map(read);
+    return {
+      [a]: x,
+      [b]: y,
+      [c]: z,
+      [alpha]: this.alpha
+    };
+  }
+  toHexInt() {
+    if (this.f !== "rgba") return this.toFormat("rgba").toHexInt();
+    const [r, g, b] = this.v.map(Math.round);
+    return r << 16 | g << 8 | b;
+  }
+  clone() {
+    return new ColorValue2(this.f, [...this.v], this.alpha);
+  }
+  getChannelValue(channel) {
+    if (channel === "alpha") return this.alpha;
+    const index = SPACES[this.f].ch.indexOf(channel);
+    if (index < 0) throw new Error("Unsupported color channel: " + channel);
+    return read(this.v[index]);
+  }
+  withChannelValue(channel, value) {
+    const { range, wrap } = this.spec(channel);
+    let next = clampValue(value, range.minValue, range.maxValue);
+    if (wrap) next = mod(next, range.maxValue);
+    if (channel === "alpha") return new ColorValue2(this.f, [...this.v], next);
+    const v = [...this.v];
+    v[SPACES[this.f].ch.indexOf(channel)] = next;
+    return new ColorValue2(this.f, v, this.alpha);
+  }
+  getChannelRange(channel) {
+    return { ...this.spec(channel).range };
+  }
+  formatChannelValue(channel, locale) {
+    const { format, scale = 1 } = this.spec(channel);
+    return formatNumber(this.getChannelValue(channel) / scale, locale, format);
+  }
+  getChannelValuePercent(channel, valueToCheck) {
+    const value = valueToCheck ?? this.getChannelValue(channel);
+    const { minValue, maxValue } = this.getChannelRange(channel);
+    return getValuePercent(value, minValue, maxValue);
+  }
+  getChannelPercentValue(channel, percentToCheck) {
+    const { minValue, maxValue, step } = this.getChannelRange(channel);
+    return snapValueToStep(getPercentValue(percentToCheck, minValue, maxValue, step), minValue, maxValue, step);
+  }
+  getColorAxes(xyChannels) {
+    const { xChannel, yChannel } = xyChannels;
+    const channels = this.getChannels();
+    const x = xChannel || channels.find((c) => c !== yChannel);
+    const y = yChannel || channels.find((c) => c !== x);
+    return {
+      xChannel: x,
+      yChannel: y,
+      zChannel: channels.find((c) => c !== x && c !== y)
+    };
+  }
+  incrementChannel(channel, stepSize) {
+    const { minValue, maxValue, step } = this.getChannelRange(channel);
+    const value = clampValue(this.getChannelValue(channel) + stepSize, minValue, maxValue);
+    return this.withChannelValue(channel, snapValueToStep(value, minValue, maxValue, step));
+  }
+  decrementChannel(channel, stepSize) {
+    return this.incrementChannel(channel, -stepSize);
+  }
+  isEqual(color) {
+    const a = this.toJSON();
+    const b = color.toJSON();
+    const keys = Object.keys(a);
+    return keys.length === Object.keys(b).length && keys.every((key) => a[key] === b[key]) && this.alpha === color.getChannelValue("alpha");
+  }
+};
+function getChannelColor(color, channel) {
+  const format = color.getFormat();
+  if (channel === "alpha" || color.getChannels().includes(channel)) return color;
+  switch (channel) {
+    case "hue":
+    case "saturation":
+      return color.toFormat(format === "hsla" ? "hsla" : "hsba");
+    case "lightness":
+      return color.toFormat("hsla");
+    case "brightness":
+      return color.toFormat("hsba");
+    case "a":
+    case "b":
+      return color.toFormat("oklab");
+    case "chroma":
+      return color.toFormat("oklch");
+    default:
+      return color.toFormat("rgba");
+  }
+}
+var isHsx = (format) => format === "hsla" || format === "hsba";
+function isHuePowerless(color) {
+  switch (color.getFormat()) {
+    case "hsba":
+      return color.getChannelValue("saturation") === 0 || color.getChannelValue("brightness") === 0;
+    case "hsla": {
+      const lightness = color.getChannelValue("lightness");
+      return color.getChannelValue("saturation") === 0 || lightness === 0 || lightness === 100;
+    }
+    case "oklch":
+      return color.getChannelValue("chroma") === 0;
+    default:
+      return false;
+  }
+}
+function getHueIn(source, format) {
+  const from = source.getFormat();
+  const hue = source.getChannelValue("hue");
+  if (from === format || isHsx(from) && isHsx(format)) return hue;
+  return getVividColor(source).toFormat(format).getChannelValue("hue");
+}
+function getVividColor(color) {
+  const hue = color.getChannelValue("hue");
+  const alpha = color.getChannelValue("alpha");
+  switch (color.getFormat()) {
+    case "oklch":
+      return new ColorValue("oklch", [
+        0.7,
+        hue,
+        0.15
+      ], alpha);
+    case "hsla":
+      return new ColorValue("hsla", [
+        hue,
+        100,
+        50
+      ], alpha);
+    default:
+      return new ColorValue("hsba", [
+        hue,
+        100,
+        100
+      ], alpha);
+  }
+}
+function withHueOf(color, source) {
+  if (!color.getChannels().includes("hue") || !source.getChannels().includes("hue")) return color;
+  if (!isHuePowerless(color)) return color;
+  return color.withChannelValue("hue", getHueIn(source, color.getFormat()));
+}
+function isSaturationPowerless(color) {
+  switch (color.getFormat()) {
+    case "hsba":
+      return color.getChannelValue("brightness") === 0;
+    case "hsla": {
+      const lightness = color.getChannelValue("lightness");
+      return lightness === 0 || lightness === 100;
+    }
+    default:
+      return false;
+  }
+}
+function withSaturationOf(color, source) {
+  if (!isHsx(color.getFormat()) || !isHsx(source.getFormat())) return color;
+  if (!isSaturationPowerless(color)) return color;
+  return color.withChannelValue("saturation", source.toFormat(color.getFormat()).getChannelValue("saturation"));
+}
+function toDisplayP3Hsb(color) {
+  const lab = color.toFormat("oklab");
+  const linear = oklabToLinearRgb([
+    lab.getChannelValue("lightness"),
+    lab.getChannelValue("a"),
+    lab.getChannelValue("b")
+  ]);
+  const p3 = linearRgbToP3(linear).map(clamp01);
+  return new ColorValue("hsba", rgbToHsb(p3), color.getChannelValue("alpha"));
+}
+function fromDisplayP3Hsb(color, format) {
+  const hsb = color.toFormat("hsba");
+  const p3 = hsbToRgb([
+    hsb.getChannelValue("hue"),
+    hsb.getChannelValue("saturation"),
+    hsb.getChannelValue("brightness")
+  ]);
+  return new ColorValue("oklab", linearRgbToOklab(p3ToLinearRgb(p3)), color.getChannelValue("alpha")).toFormat(format);
+}
+function getDisplayP3HsbCss(color) {
+  const hsb = color.toFormat("hsba");
+  const [r, g, b] = hsbToRgb([
+    hsb.getChannelValue("hue"),
+    hsb.getChannelValue("saturation"),
+    hsb.getChannelValue("brightness")
+  ]).map((v) => toFixedNumber(v, 4));
+  return `color(display-p3 ${r} ${g} ${b} / ${hsb.getChannelValue("alpha")})`;
+}
+
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/color/gradient.mjs
+var HUES = [
+  0,
+  60,
+  120,
+  180,
+  240,
+  300
+];
+var hueStops = (stop, last) => [...HUES, last].map(stop).join(",");
+var hueStrip = (alpha) => hueStops((h) => `hsla(${h},100%,50%,${alpha})`, 359);
+var masked = (background, maskImage) => ({
+  ...background,
+  WebkitMaskImage: maskImage,
+  maskImage
+});
+function getColorAreaGradient(color, options) {
+  const { xChannel, yChannel, dir: dirProp = "ltr", displayP3 } = options;
+  const { zChannel } = color.getColorAxes({
+    xChannel,
+    yChannel
+  });
+  const z = color.getChannelValue(zChannel);
+  const { minValue, maxValue } = color.getChannelRange(zChannel);
+  const alpha = (z - minValue) / (maxValue - minValue);
+  const sides = ["top", dirProp === "rtl" ? "left" : "right"];
+  const format = color.getFormat();
+  const at = (flip) => [sides[Number(flip)], sides[Number(!flip)]];
+  const empty = {
+    areaStyles: {},
+    areaGradientStyles: {}
+  };
+  switch (zChannel) {
+    case "red":
+    case "green":
+    case "blue": {
+      const index = [
+        "red",
+        "green",
+        "blue"
+      ].indexOf(zChannel);
+      const [a, b] = at(xChannel === (zChannel === "red" ? "green" : "red"));
+      const rgb = (x, y) => {
+        const v = [x, y];
+        v.splice(index, 0, z);
+        return `rgb(${v.join(",")})`;
+      };
+      return {
+        areaStyles: { backgroundImage: `linear-gradient(to ${a},${rgb(0, 0)},${rgb(255, 0)})` },
+        areaGradientStyles: masked({ backgroundImage: `linear-gradient(to ${a},${rgb(0, 255)},${rgb(255, 255)})` }, `linear-gradient(to ${b}, transparent, #000)`)
+      };
+    }
+    case "hue": {
+      const [a, b] = at(xChannel !== "saturation");
+      const background = format === "hsla" ? [`linear-gradient(to ${a}, hsla(0,0%,0%,1) 0%, hsla(0,0%,0%,0) 50%, hsla(0,0%,100%,0) 50%, hsla(0,0%,100%,1) 100%)`, `linear-gradient(to ${b},hsl(0,0%,50%),hsla(0,0%,50%,0))`] : [`linear-gradient(to ${a},hsl(0,0%,0%),hsla(0,0%,0%,0))`, `linear-gradient(to ${b},hsl(0,0%,100%),hsla(0,0%,100%,0))`];
+      const base = displayP3 && format === "hsba" ? getDisplayP3HsbCss(new ColorValue("hsba", [
+        z,
+        100,
+        100
+      ], 1)) : `hsl(${z}, 100%, 50%)`;
+      return {
+        areaStyles: {},
+        areaGradientStyles: { background: [...background, base].join(",") }
+      };
+    }
+    case "saturation": {
+      const [a, b] = at(xChannel === "hue");
+      return {
+        areaStyles: {},
+        areaGradientStyles: { background: (format === "hsla" ? [
+          `linear-gradient(to ${b}, hsla(0,0%,0%,${alpha}) 0%, hsla(0,0%,0%,0) 50%, hsla(0,0%,100%,0) 50%, hsla(0,0%,100%,${alpha}) 100%)`,
+          `linear-gradient(to ${a},${hueStrip(alpha)})`,
+          "hsl(0, 0%, 50%)"
+        ] : [
+          `linear-gradient(to ${b},hsla(0,0%,0%,${alpha}),hsla(0,0%,0%,0))`,
+          `linear-gradient(to ${a},${hueStrip(alpha)})`,
+          `linear-gradient(to ${b},hsl(0,0%,0%),hsl(0,0%,100%))`
+        ]).join(",") }
+      };
+    }
+    case "brightness": {
+      const [a, b] = at(xChannel === "hue");
+      return {
+        areaStyles: {},
+        areaGradientStyles: { background: [
+          `linear-gradient(to ${b},hsla(0,0%,100%,${alpha}),hsla(0,0%,100%,0))`,
+          `linear-gradient(to ${a},${hueStrip(alpha)})`,
+          "#000"
+        ].join(",") }
+      };
+    }
+    case "lightness": {
+      if (format === "oklab") {
+        const [a2, b2] = at(xChannel === "b");
+        const l = z === 0 ? "none" : `${(z * 100).toFixed(2)}%`;
+        const mask = `linear-gradient(to ${b2}, black, transparent)`;
+        const plane = (y) => `linear-gradient(to ${a2} in oklab, oklab(${l} -100% ${y}), oklab(${l} 100% ${y}))`;
+        return {
+          areaStyles: { background: plane("100%") },
+          areaGradientStyles: {
+            background: plane("-100%"),
+            maskImage: mask,
+            WebkitMaskImage: mask
+          }
+        };
+      }
+      const [a, b] = at(xChannel === "hue");
+      return {
+        areaStyles: {},
+        areaGradientStyles: { backgroundImage: [`linear-gradient(to ${b},hsl(0,0%,${z}%),hsla(0,0%,${z}%,0))`, `linear-gradient(to ${a},${hueStops((h) => `hsl(${h},100%,${z}%)`, 360)})`].join(",") }
+      };
+    }
+  }
+  return empty;
+}
+var RAINBOW = "rgb(255, 0, 0) 0%, rgb(255, 255, 0) 17%, rgb(0, 255, 0) 33%, rgb(0, 255, 255) 50%, rgb(0, 0, 255) 67%, rgb(255, 0, 255) 83%, rgb(255, 0, 0) 100%";
+function getChannelGradient(color, channel, side) {
+  const format = color.getFormat();
+  if (channel === "hue") {
+    if (format !== "oklch") return `linear-gradient(to ${side}, ${RAINBOW})`;
+    const L = color.getChannelValue("lightness");
+    const C = color.getChannelValue("chroma");
+    return `linear-gradient(to ${side} in oklch increasing hue, oklch(${L} ${C} 0), oklch(${L} ${C} 360))`;
+  }
+  const { minValue, maxValue } = color.getChannelRange(channel);
+  const at = (v) => color.withChannelValue(channel, v).toString("css");
+  const stops = channel === "lightness" ? [
+    minValue,
+    (maxValue - minValue) / 2,
+    maxValue
+  ] : [minValue, maxValue];
+  return `linear-gradient(to ${side}${format === "oklab" && (channel === "a" || channel === "b") || format === "oklch" && channel === "chroma" ? ` in ${format}` : ""}, ${stops.map(at).join(", ")})`;
+}
+function getChannelThumbColor(color, channel) {
+  if (channel === "alpha") return color;
+  if (channel === "hue" && color.getFormat() !== "oklch") return new ColorValue("hsla", [
+    color.getChannelValue("hue"),
+    100,
+    50
+  ], 1);
+  return color.withChannelValue("alpha", 1);
+}
+var gamutRows = (pixelRatio) => Math.min(200, Math.round(80 * Math.max(1, pixelRatio)));
+function getSrgbGamutPath(hue, pixelRatio = 1) {
+  const rows = gamutRows(pixelRatio);
+  const points = [];
+  for (let i = 0; i <= rows; i++) {
+    const brightness = i / rows;
+    if (brightness < 0.01) continue;
+    let lo = 0;
+    let hi = 1;
+    for (let j = 0; j < 20; j++) {
+      const mid = (lo + hi) / 2;
+      if (isDisplayP3HsvInSrgbGamut(hue, mid, brightness)) lo = mid;
+      else hi = mid;
+    }
+    points.push({
+      x: Math.min(lo * 100, 100),
+      y: 100 - brightness * 100
+    });
+  }
+  if (points.length < 2) return null;
+  const path = points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(" ");
+  const labelY = 96;
+  let labelX = points[0].x;
+  if (points[0].y >= labelY) for (let i = 0; i < points.length - 1; i++) {
+    const a = points[i];
+    const b = points[i + 1];
+    if (a.y >= labelY && b.y <= labelY || a.y <= labelY && b.y >= labelY) {
+      labelX = a.x + (labelY - a.y) / (b.y - a.y) * (b.x - a.x);
+      break;
+    }
+  }
+  return {
+    path,
+    labelPosition: {
+      x: Math.min(labelX - 16, 99),
+      y: labelY
+    }
+  };
+}
+
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/color/name.mjs
+var HUES2 = [
+  [0, "pink"],
+  [15, "red"],
+  [48, "orange"],
+  [94, "yellow"],
+  [135, "green"],
+  [175, "cyan"],
+  [264, "blue"],
+  [284, "purple"],
+  [320, "magenta"],
+  [349, "pink"]
+];
+function getHueName(hue, lightness) {
+  const index = HUES2.findLastIndex(([start2]) => hue >= start2);
+  const [start, name] = HUES2[index];
+  const [end, next] = HUES2[index + 1] ?? [360, HUES2[0][1]];
+  if (name === "orange" && lightness < 0.68) return "brown";
+  return hue - start > (end - start) / 2 && next !== name ? `${name} ${next}` : name;
+}
+function getLightnessName(lightness) {
+  if (lightness < 0.3) return "very dark";
+  if (lightness < 0.55) return "dark";
+  if (lightness < 0.7) return "";
+  if (lightness < 0.85) return "light";
+  return "very light";
+}
+function getChromaName(chroma, lightness) {
+  if (chroma < 0.1) return lightness >= 0.7 ? "pale" : "grayish";
+  if (chroma >= 0.15) return "vibrant";
+  return "";
+}
+function getColorName(color) {
+  const oklch = color.toFormat("oklch");
+  const lightness = oklch.getChannelValue("lightness");
+  const chroma = oklch.getChannelValue("chroma");
+  const alpha = color.getChannelValue("alpha");
+  let name;
+  if (lightness > 0.999) name = "white";
+  else if (lightness < 1e-3) name = "black";
+  else if (chroma < 1e-3) name = [getLightnessName(lightness), "gray"].filter(Boolean).join(" ");
+  else {
+    const hue = getHueName(oklch.getChannelValue("hue"), lightness);
+    name = [
+      getLightnessName(lightness),
+      getChromaName(chroma, lightness),
+      hue
+    ].filter(Boolean).join(" ");
+  }
+  if (alpha >= 1) return name;
+  if (alpha <= 0) return "transparent";
+  return `${name}, ${Math.round((1 - alpha) * 100)}% transparent`;
+}
+
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/color/parse.mjs
+var NAMES = "aliceblue:f0f8ff,antiquewhite:faebd7,aqua:00ffff,aquamarine:7fffd4,azure:f0ffff,beige:f5f5dc,bisque:ffe4c4,black:000000,blanchedalmond:ffebcd,blue:0000ff,blueviolet:8a2be2,brown:a52a2a,burlywood:deb887,cadetblue:5f9ea0,chartreuse:7fff00,chocolate:d2691e,coral:ff7f50,cornflowerblue:6495ed,cornsilk:fff8dc,crimson:dc143c,cyan:00ffff,darkblue:00008b,darkcyan:008b8b,darkgoldenrod:b8860b,darkgray:a9a9a9,darkgreen:006400,darkkhaki:bdb76b,darkmagenta:8b008b,darkolivegreen:556b2f,darkorange:ff8c00,darkorchid:9932cc,darkred:8b0000,darksalmon:e9967a,darkseagreen:8fbc8f,darkslateblue:483d8b,darkslategray:2f4f4f,darkturquoise:00ced1,darkviolet:9400d3,deeppink:ff1493,deepskyblue:00bfff,dimgray:696969,dodgerblue:1e90ff,firebrick:b22222,floralwhite:fffaf0,forestgreen:228b22,fuchsia:ff00ff,gainsboro:dcdcdc,ghostwhite:f8f8ff,gold:ffd700,goldenrod:daa520,gray:808080,green:008000,greenyellow:adff2f,honeydew:f0fff0,hotpink:ff69b4,indianred:cd5c5c,indigo:4b0082,ivory:fffff0,khaki:f0e68c,lavender:e6e6fa,lavenderblush:fff0f5,lawngreen:7cfc00,lemonchiffon:fffacd,lightblue:add8e6,lightcoral:f08080,lightcyan:e0ffff,lightgoldenrodyellow:fafad2,lightgray:d3d3d3,lightgreen:90ee90,lightpink:ffb6c1,lightsalmon:ffa07a,lightseagreen:20b2aa,lightskyblue:87cefa,lightslategray:778899,lightsteelblue:b0c4de,lightyellow:ffffe0,lime:00ff00,limegreen:32cd32,linen:faf0e6,magenta:ff00ff,maroon:800000,mediumaquamarine:66cdaa,mediumblue:0000cd,mediumorchid:ba55d3,mediumpurple:9370db,mediumseagreen:3cb371,mediumslateblue:7b68ee,mediumspringgreen:00fa9a,mediumturquoise:48d1cc,mediumvioletred:c71585,midnightblue:191970,mintcream:f5fffa,mistyrose:ffe4e1,moccasin:ffe4b5,navajowhite:ffdead,navy:000080,oldlace:fdf5e6,olive:808000,olivedrab:6b8e23,orange:ffa500,orangered:ff4500,orchid:da70d6,palegoldenrod:eee8aa,palegreen:98fb98,paleturquoise:afeeee,palevioletred:db7093,papayawhip:ffefd5,peachpuff:ffdab9,peru:cd853f,pink:ffc0cb,plum:dda0dd,powderblue:b0e0e6,purple:800080,rebeccapurple:663399,red:ff0000,rosybrown:bc8f8f,royalblue:4169e1,saddlebrown:8b4513,salmon:fa8072,sandybrown:f4a460,seagreen:2e8b57,seashell:fff5ee,sienna:a0522d,silver:c0c0c0,skyblue:87ceeb,slateblue:6a5acd,slategray:708090,snow:fffafa,springgreen:00ff7f,steelblue:4682b4,tan:d2b48c,teal:008080,thistle:d8bfd8,tomato:ff6347,turquoise:40e0d0,violet:ee82ee,wheat:f5deb3,white:ffffff,whitesmoke:f5f5f5,yellow:ffff00,yellowgreen:9acd32,transparent:00000000";
+var names;
+var getNamedColor = (name) => {
+  if (!names) {
+    names = /* @__PURE__ */ new Map();
+    for (const entry of NAMES.split(",")) {
+      const [key, value] = entry.split(":");
+      names.set(key, `#${value}`);
+      if (key.includes("gray")) names.set(key.replace("gray", "grey"), `#${value}`);
+    }
+  }
+  return names.get(name);
+};
+var NUMBER = /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?$/i;
+var HEX = /^#[\da-f]+$/i;
+function args(value, names2) {
+  const start = value.indexOf("(");
+  if (start < 0 || value[value.length - 1] !== ")" || !names2.includes(value.slice(0, start))) return;
+  const body = value.slice(start + 1, -1);
+  let tokens;
+  if (body.includes(",")) tokens = body.split(",");
+  else {
+    const [main, alpha, ...rest] = body.split("/");
+    if (rest.length) return;
+    tokens = main.trim().split(/\s+/);
+    if (alpha !== void 0) tokens.push(alpha);
+  }
+  return tokens.length < 3 || tokens.length > 4 ? void 0 : tokens;
+}
+function num(token, percentOf) {
+  token = token.trim();
+  const percent = token.endsWith("%");
+  if (percent) {
+    if (percentOf === void 0) return;
+    token = token.slice(0, -1);
+  }
+  if (!NUMBER.test(token)) return;
+  return percent ? Number(token) / 100 * percentOf : Number(token);
+}
+function parseRgb(value) {
+  const c = [];
+  if (HEX.test(value) && [
+    4,
+    5,
+    7,
+    9
+  ].includes(value.length)) {
+    const digits = value.length < 6 ? value.replace(/[^#]/g, "$&$&") : value;
+    for (let i = 1; i < digits.length; i += 2) c.push(parseInt(digits.slice(i, i + 2), 16));
+    if (c[3] !== void 0) c[3] /= 255;
+  }
+  const tokens = args(value, ["rgb", "rgba"]);
+  if (tokens) for (let i = 0; i < tokens.length; i++) {
+    const max = i < 3 ? 255 : 1;
+    const n = num(tokens[i], max);
+    if (n === void 0) return;
+    c[i] = clampValue(n, 0, max);
+  }
+  if (c.length >= 3) return new ColorValue("rgba", c.slice(0, 3), c[3] ?? 1);
+}
+function parseHue(value, name) {
+  const tokens = args(value, [name, name + "a"]);
+  if (!tokens) return;
+  const hueToken = tokens[0].trim();
+  const hue = num(hueToken.endsWith("deg") ? hueToken.slice(0, -3) : hueToken);
+  const x = num(tokens[1], 100);
+  const y = num(tokens[2], 100);
+  const alpha = tokens[3] === void 0 ? 1 : num(tokens[3], 1);
+  if (hue === void 0 || x === void 0 || y === void 0 || alpha === void 0) return;
+  const v = [
+    mod(hue, 360),
+    clampValue(x, 0, 100),
+    clampValue(y, 0, 100)
+  ];
+  return new ColorValue(name === "hsl" ? "hsla" : "hsba", v, clampValue(alpha, 0, 1));
+}
+function cssValue(token) {
+  const t = token.trim().toLowerCase();
+  const n = Number.parseFloat(t);
+  if (t === "none" || !Number.isFinite(n)) return;
+  if (t.endsWith("%")) return n / 100;
+  if (t.endsWith("turn")) return n * 360;
+  if (t.endsWith("grad")) return n / 400 * 360;
+  if (t.endsWith("rad")) return n * 180 / Math.PI;
+  return n;
+}
+function fnArgs(value) {
+  const open = value.indexOf("(");
+  const end = value.lastIndexOf(")");
+  if (open < 0 || end < open) return;
+  const [main, alphaPart] = value.slice(open + 1, end).split(/\s*\/\s*/);
+  let alpha = 1;
+  const av = alphaPart && cssValue(alphaPart);
+  if (av !== void 0 && av !== "") alpha = clampValue(av, 0, 1);
+  return {
+    name: value.slice(0, open).toLowerCase(),
+    tokens: main.trim().split(/\s+/).filter(Boolean),
+    alpha
+  };
+}
+function parseOk(value) {
+  const f = fnArgs(value);
+  if (!f || f.name !== "oklab" && f.name !== "oklch" || f.tokens.length < 3) return;
+  const { name, tokens, alpha } = f;
+  const [a, b, c] = tokens.map(cssValue);
+  if (a === void 0 || b === void 0 || c === void 0) return;
+  const isPercent = (i) => tokens[i].endsWith("%");
+  if (name === "oklab") return new ColorValue("oklab", [
+    clampValue(a, 0, 1),
+    b,
+    c
+  ], alpha);
+  const chroma = clampValue(isPercent(1) ? b * 0.5 : b, 0, 0.5);
+  return new ColorValue("oklch", [
+    isPercent(0) ? a : clampValue(a, 0, 1),
+    mod(c, 360),
+    chroma
+  ], alpha);
+}
+var LINEAR = {
+  "srgb-linear": (v) => v,
+  "display-p3": p3ToLinearRgb,
+  xyz: xyzToLinearRgb,
+  "xyz-d65": xyzToLinearRgb,
+  "xyz-d50": xyzD50ToLinearRgb
+};
+var okFromLinear = (rgb, alpha) => new ColorValue("oklab", linearRgbToOklab(rgb), alpha);
+function parseCss4(value) {
+  const f = fnArgs(value);
+  if (!f) return;
+  const { alpha } = f;
+  const tokens = [...f.tokens];
+  const space = f.name === "color" ? tokens.shift()?.toLowerCase() : f.name;
+  if (!space || tokens.length !== 3) return;
+  const v = tokens.map((t) => t.toLowerCase() === "none" ? 0 : cssValue(t));
+  if (v.some((n) => n === void 0)) return;
+  const [x, y, z] = v;
+  const pct = (i, of, n) => tokens[i].endsWith("%") ? n * of : n;
+  switch (space) {
+    case "hwb": {
+      const w = tokens[1].endsWith("%") ? y : y / 100;
+      const b = tokens[2].endsWith("%") ? z : z / 100;
+      const total = w + b;
+      const brightness = total >= 1 ? w / total : 1 - b;
+      const saturation = total >= 1 || brightness === 0 ? 0 : 1 - w / brightness;
+      return new ColorValue("hsba", [
+        mod(x, 360),
+        saturation * 100,
+        brightness * 100
+      ], alpha);
+    }
+    case "srgb":
+      return new ColorValue("rgba", [
+        x,
+        y,
+        z
+      ].map((n) => clampValue(n * 255, 0, 255)), alpha);
+    case "lab":
+      return okFromLinear(labToLinearRgb([
+        pct(0, 100, x),
+        pct(1, 125, y),
+        pct(2, 125, z)
+      ]), alpha);
+    case "lch": {
+      const lab = fromPolar([
+        pct(0, 100, x),
+        pct(1, 150, y),
+        z
+      ]);
+      return okFromLinear(labToLinearRgb(lab), alpha).toFormat("oklch");
+    }
+  }
+  const toLinear2 = LINEAR[space];
+  return toLinear2 && okFromLinear(toLinear2([
+    x,
+    y,
+    z
+  ]), alpha);
+}
+var parseColor = (value) => {
+  const named = getNamedColor(value.trim().toLowerCase());
+  if (named) return parseColor(named);
+  const result = parseOk(value) || parseRgb(value) || parseHue(value, "hsb") || parseHue(value, "hsl") || parseCss4(value);
+  if (!result) {
+    const error = /* @__PURE__ */ new Error("Invalid color value: " + value);
+    Error.captureStackTrace?.(error, parseColor);
+    throw error;
+  }
+  return result;
+};
+var normalizeColor = (v) => typeof v === "string" ? parseColor(v) : v;
+var HEX_DIGITS = /^(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+function isValidHex(value) {
+  return HEX_DIGITS.test(value);
+}
+function prefixHex(value) {
+  if (value.startsWith("#")) return value;
+  return isValidHex(value) ? `#${value}` : value;
+}
+
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/color/ops.mjs
+var valuesOf = (color) => color.getChannels().map((c) => color.getChannelValue(c));
+var oklabOf = (color) => valuesOf(color.toFormat("oklab"));
+var distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+var isInSrgbGamut = (color) => isLinearRgbInSrgbGamut(oklabToLinearRgb(oklabOf(color)));
+var JND = 0.02;
+var EPSILON2 = 1e-4;
+var GAMUTS = {
+  srgb: [(lab) => oklabToLinearRgb(lab).map(fromLinear), (rgb) => linearRgbToOklab(rgb.map(toLinear))],
+  p3: [(lab) => linearRgbToP3(oklabToLinearRgb(lab)), (rgb) => linearRgbToOklab(p3ToLinearRgb(rgb))]
+};
+var inRange = (rgb) => rgb.every((v) => v >= -75e-6 && v <= 1.000075);
+var clip2 = (rgb) => rgb.map(clamp01);
+function toGamut(color, gamut = "srgb") {
+  const [toRgb, toLab] = GAMUTS[gamut];
+  const format = color.getFormat();
+  const alpha = color.getChannelValue("alpha");
+  const [L, H, C] = valuesOf(color.toFormat("oklch"));
+  const result = (rgb) => new ColorValue("oklab", toLab(rgb), alpha).toFormat(format);
+  if (L >= 1) return result([
+    1,
+    1,
+    1
+  ]);
+  if (L <= 0) return result([
+    0,
+    0,
+    0
+  ]);
+  const at = (chroma) => oklchToOklab([
+    L,
+    chroma,
+    H
+  ]);
+  if (inRange(toRgb(at(C)))) return color;
+  let clipped = clip2(toRgb(at(C)));
+  if (distance(toLab(clipped), at(C)) < JND) return result(clipped);
+  let min = 0;
+  let max = C;
+  let minInGamut = true;
+  while (max - min > EPSILON2) {
+    const chroma = (min + max) / 2;
+    const current = at(chroma);
+    if (minInGamut && inRange(toRgb(current))) {
+      min = chroma;
+      continue;
+    }
+    clipped = clip2(toRgb(current));
+    const e = distance(toLab(clipped), current);
+    if (e >= JND) max = chroma;
+    else if (JND - e < EPSILON2) break;
+    else {
+      minInGamut = false;
+      min = chroma;
+    }
+  }
+  return result(clipped);
+}
+
+// ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/color-picker/dist/color-picker.utils.mjs
+function isWideGamutFormat(format) {
+  return format === "oklch" || format === "oklab";
+}
+function getAreaFormat(format) {
+  return format.startsWith("hsl") ? "hsla" : "hsba";
+}
+function toAreaColor(value, format) {
+  return isWideGamutFormat(format) ? toDisplayP3Hsb(value) : value.toFormat(getAreaFormat(format));
+}
+function fromAreaColor(color, format) {
+  return isWideGamutFormat(format) ? fromDisplayP3Hsb(color, format) : color.toFormat(format);
+}
+var hasHue = (color) => color.getChannels().includes("hue");
+function getAreaHueColor(color, format) {
+  return fromAreaColor(getVividColor(color), format);
+}
+function getAreaColor(value, format, previous) {
+  if (previous && isAreaColorOf(previous.color, value, format)) return previous.color;
+  const color = toAreaColor(value, format);
+  const hueSource = hasHue(value) && !(previous && isSameHue(previous.value, value)) ? toAreaColor(getVividColor(value), format) : previous?.color;
+  const withHue = hueSource ? withHueOf(color, hueSource) : color;
+  return previous ? withSaturationOf(withHue, previous.color) : withHue;
+}
+function isSameHue(a, b) {
+  return a.getFormat() === b.getFormat() && a.getChannelValue("hue") === b.getChannelValue("hue");
+}
+function isAreaColorOf(color, value, format) {
+  return color.getFormat() === getAreaFormat(format) && fromAreaColor(color, format).isEqual(value);
+}
+function getChannelValue(color, channel) {
+  if (channel == null) return "";
+  if (channel === "hex" || channel === "css") return color.toString(channel);
+  const owner = getChannelColor(color, channel);
+  const value = owner.getChannelValue(channel);
+  const { step } = owner.getChannelRange(channel);
+  return String(toFixedNumber(value, Math.min(4, decimalsOf(step))));
+}
+var HEX_RANGE = {
+  minValue: 0,
+  maxValue: 16777215,
+  pageSize: 10,
+  step: 1
+};
+function getChannelRange(color, channel) {
+  if (channel === "hex") return HEX_RANGE;
+  if (channel === "css") return void 0;
+  return getChannelColor(color, channel).getChannelRange(channel);
+}
+
+// ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/color-picker/dist/color-picker.dom.mjs
 var getLabelId = (ctx) => ctx.ids?.label ?? `${ctx.id}:label`;
 var getHiddenInputId = (ctx) => ctx.ids?.hiddenInput ?? `${ctx.id}:hidden-input`;
 var getTriggerId = (ctx) => ctx.ids?.trigger ?? `${ctx.id}:trigger`;
@@ -146,1386 +1405,10 @@ var getChannelSliderValueFromPoint = (ctx, point, channel, dir) => {
 var getChannelInputEls = (ctx) => {
   return [...queryAll(getContentEl(ctx), "input[data-channel]"), ...queryAll(getControlEl(ctx), "input[data-channel]")];
 };
+var getRootEl = (ctx) => ctx.query(ctx.selector(parts.root));
+var getLabelEl = (ctx) => ctx.getById(getLabelId(ctx));
 
-// ../node_modules/.pnpm/@zag-js+color-utils@2.0.0-next.4/node_modules/@zag-js/color-utils/dist/color-format-gradient.mjs
-var generateRGB_R = (orientation, dir, zValue) => {
-  const maskImage = `linear-gradient(to ${orientation[Number(!dir)]}, transparent, #000)`;
-  return {
-    areaStyles: { backgroundImage: `linear-gradient(to ${orientation[Number(dir)]},rgb(${zValue},0,0),rgb(${zValue},255,0))` },
-    areaGradientStyles: {
-      backgroundImage: `linear-gradient(to ${orientation[Number(dir)]},rgb(${zValue},0,255),rgb(${zValue},255,255))`,
-      WebkitMaskImage: maskImage,
-      maskImage
-    }
-  };
-};
-var generateRGB_G = (orientation, dir, zValue) => {
-  const maskImage = `linear-gradient(to ${orientation[Number(!dir)]}, transparent, #000)`;
-  return {
-    areaStyles: { backgroundImage: `linear-gradient(to ${orientation[Number(dir)]},rgb(0,${zValue},0),rgb(255,${zValue},0))` },
-    areaGradientStyles: {
-      backgroundImage: `linear-gradient(to ${orientation[Number(dir)]},rgb(0,${zValue},255),rgb(255,${zValue},255))`,
-      WebkitMaskImage: maskImage,
-      maskImage
-    }
-  };
-};
-var generateRGB_B = (orientation, dir, zValue) => {
-  const maskImage = `linear-gradient(to ${orientation[Number(!dir)]}, transparent, #000)`;
-  return {
-    areaStyles: { backgroundImage: `linear-gradient(to ${orientation[Number(dir)]},rgb(0,0,${zValue}),rgb(255,0,${zValue}))` },
-    areaGradientStyles: {
-      backgroundImage: `linear-gradient(to ${orientation[Number(dir)]},rgb(0,255,${zValue}),rgb(255,255,${zValue}))`,
-      WebkitMaskImage: maskImage,
-      maskImage
-    }
-  };
-};
-var generateHSL_H = (orientation, dir, zValue) => {
-  return {
-    areaStyles: {},
-    areaGradientStyles: { background: [
-      `linear-gradient(to ${orientation[Number(dir)]}, hsla(0,0%,0%,1) 0%, hsla(0,0%,0%,0) 50%, hsla(0,0%,100%,0) 50%, hsla(0,0%,100%,1) 100%)`,
-      `linear-gradient(to ${orientation[Number(!dir)]},hsl(0,0%,50%),hsla(0,0%,50%,0))`,
-      `hsl(${zValue}, 100%, 50%)`
-    ].join(",") }
-  };
-};
-var generateHSL_S = (orientation, dir, alphaValue) => {
-  return {
-    areaStyles: {},
-    areaGradientStyles: { background: [
-      `linear-gradient(to ${orientation[Number(!dir)]}, hsla(0,0%,0%,${alphaValue}) 0%, hsla(0,0%,0%,0) 50%, hsla(0,0%,100%,0) 50%, hsla(0,0%,100%,${alphaValue}) 100%)`,
-      `linear-gradient(to ${orientation[Number(dir)]},hsla(0,100%,50%,${alphaValue}),hsla(60,100%,50%,${alphaValue}),hsla(120,100%,50%,${alphaValue}),hsla(180,100%,50%,${alphaValue}),hsla(240,100%,50%,${alphaValue}),hsla(300,100%,50%,${alphaValue}),hsla(359,100%,50%,${alphaValue}))`,
-      "hsl(0, 0%, 50%)"
-    ].join(",") }
-  };
-};
-var generateHSL_L = (orientation, dir, zValue) => {
-  return {
-    areaStyles: {},
-    areaGradientStyles: { backgroundImage: [`linear-gradient(to ${orientation[Number(!dir)]},hsl(0,0%,${zValue}%),hsla(0,0%,${zValue}%,0))`, `linear-gradient(to ${orientation[Number(dir)]},hsl(0,100%,${zValue}%),hsl(60,100%,${zValue}%),hsl(120,100%,${zValue}%),hsl(180,100%,${zValue}%),hsl(240,100%,${zValue}%),hsl(300,100%,${zValue}%),hsl(360,100%,${zValue}%))`].join(",") }
-  };
-};
-var generateHSB_H = (orientation, dir, zValue) => {
-  return {
-    areaStyles: {},
-    areaGradientStyles: { background: [
-      `linear-gradient(to ${orientation[Number(dir)]},hsl(0,0%,0%),hsla(0,0%,0%,0))`,
-      `linear-gradient(to ${orientation[Number(!dir)]},hsl(0,0%,100%),hsla(0,0%,100%,0))`,
-      `hsl(${zValue}, 100%, 50%)`
-    ].join(",") }
-  };
-};
-var generateHSB_S = (orientation, dir, alphaValue) => {
-  return {
-    areaStyles: {},
-    areaGradientStyles: { background: [
-      `linear-gradient(to ${orientation[Number(!dir)]},hsla(0,0%,0%,${alphaValue}),hsla(0,0%,0%,0))`,
-      `linear-gradient(to ${orientation[Number(dir)]},hsla(0,100%,50%,${alphaValue}),hsla(60,100%,50%,${alphaValue}),hsla(120,100%,50%,${alphaValue}),hsla(180,100%,50%,${alphaValue}),hsla(240,100%,50%,${alphaValue}),hsla(300,100%,50%,${alphaValue}),hsla(359,100%,50%,${alphaValue}))`,
-      `linear-gradient(to ${orientation[Number(!dir)]},hsl(0,0%,0%),hsl(0,0%,100%))`
-    ].join(",") }
-  };
-};
-var generateHSB_B = (orientation, dir, alphaValue) => {
-  return {
-    areaStyles: {},
-    areaGradientStyles: { background: [
-      `linear-gradient(to ${orientation[Number(!dir)]},hsla(0,0%,100%,${alphaValue}),hsla(0,0%,100%,0))`,
-      `linear-gradient(to ${orientation[Number(dir)]},hsla(0,100%,50%,${alphaValue}),hsla(60,100%,50%,${alphaValue}),hsla(120,100%,50%,${alphaValue}),hsla(180,100%,50%,${alphaValue}),hsla(240,100%,50%,${alphaValue}),hsla(300,100%,50%,${alphaValue}),hsla(359,100%,50%,${alphaValue}))`,
-      "#000"
-    ].join(",") }
-  };
-};
-var generateOKLAB_AB = (orientation, dir, L) => {
-  const l = L === 0 ? "none" : `${(L * 100).toFixed(2)}%`;
-  const maskImage = `linear-gradient(to ${orientation[Number(!dir)]}, black, transparent)`;
-  return {
-    areaStyles: { background: `linear-gradient(to ${orientation[Number(dir)]} in oklab, oklab(${l} -100% 100%), oklab(${l} 100% 100%))` },
-    areaGradientStyles: {
-      background: `linear-gradient(to ${orientation[Number(dir)]} in oklab, oklab(${l} -100% -100%), oklab(${l} 100% -100%))`,
-      maskImage,
-      WebkitMaskImage: maskImage
-    }
-  };
-};
-
-// ../node_modules/.pnpm/@zag-js+color-utils@2.0.0-next.4/node_modules/@zag-js/color-utils/dist/area-gradient.mjs
-function getColorAreaGradient(color, options) {
-  const { xChannel, yChannel, dir: dirProp = "ltr" } = options;
-  const { zChannel } = color.getColorAxes({
-    xChannel,
-    yChannel
-  });
-  const zValue = color.getChannelValue(zChannel);
-  const { minValue: zMin, maxValue: zMax } = color.getChannelRange(zChannel);
-  const orientation = ["top", dirProp === "rtl" ? "left" : "right"];
-  let dir = false;
-  let background = {
-    areaStyles: {},
-    areaGradientStyles: {}
-  };
-  let alphaValue = (zValue - zMin) / (zMax - zMin);
-  let isHSL = color.getFormat() === "hsla";
-  switch (zChannel) {
-    case "red":
-      dir = xChannel === "green";
-      background = generateRGB_R(orientation, dir, zValue);
-      break;
-    case "green":
-      dir = xChannel === "red";
-      background = generateRGB_G(orientation, dir, zValue);
-      break;
-    case "blue":
-      dir = xChannel === "red";
-      background = generateRGB_B(orientation, dir, zValue);
-      break;
-    case "hue":
-      dir = xChannel !== "saturation";
-      if (isHSL) background = generateHSL_H(orientation, dir, zValue);
-      else background = generateHSB_H(orientation, dir, zValue);
-      break;
-    case "saturation":
-      dir = xChannel === "hue";
-      if (isHSL) background = generateHSL_S(orientation, dir, alphaValue);
-      else background = generateHSB_S(orientation, dir, alphaValue);
-      break;
-    case "brightness":
-      dir = xChannel === "hue";
-      background = generateHSB_B(orientation, dir, alphaValue);
-      break;
-    case "lightness":
-      if (color.getFormat() === "oklab") {
-        dir = xChannel === "b";
-        background = generateOKLAB_AB(orientation, dir, zValue);
-        break;
-      }
-      dir = xChannel === "hue";
-      background = generateHSL_L(orientation, dir, zValue);
-  }
-  return background;
-}
-
-// ../node_modules/.pnpm/@zag-js+color-utils@2.0.0-next.4/node_modules/@zag-js/color-utils/dist/color.mjs
-var isEqualObject = (a, b) => {
-  if (Object.keys(a).length !== Object.keys(b).length) return false;
-  for (let key in a) if (a[key] !== b[key]) return false;
-  return true;
-};
-var Color = class {
-  toHexInt() {
-    return this.toFormat("rgba").toHexInt();
-  }
-  getChannelValue(channel) {
-    if (channel in this) return this[channel];
-    throw new Error("Unsupported color channel: " + channel);
-  }
-  getChannelValuePercent(channel, valueToCheck) {
-    const value = valueToCheck ?? this.getChannelValue(channel);
-    const { minValue, maxValue } = this.getChannelRange(channel);
-    return getValuePercent(value, minValue, maxValue);
-  }
-  getChannelPercentValue(channel, percentToCheck) {
-    const { minValue, maxValue, step } = this.getChannelRange(channel);
-    const percentValue = getPercentValue(percentToCheck, minValue, maxValue, step);
-    return snapValueToStep(percentValue, minValue, maxValue, step);
-  }
-  withChannelValue(channel, value) {
-    const { minValue, maxValue } = this.getChannelRange(channel);
-    if (channel in this) {
-      let clone = this.clone();
-      clone[channel] = clampValue(value, minValue, maxValue);
-      return clone;
-    }
-    throw new Error("Unsupported color channel: " + channel);
-  }
-  getColorAxes(xyChannels) {
-    let { xChannel, yChannel } = xyChannels;
-    let xCh = xChannel || this.getChannels().find((c) => c !== yChannel);
-    let yCh = yChannel || this.getChannels().find((c) => c !== xCh);
-    return {
-      xChannel: xCh,
-      yChannel: yCh,
-      zChannel: this.getChannels().find((c) => c !== xCh && c !== yCh)
-    };
-  }
-  incrementChannel(channel, stepSize) {
-    const { minValue, maxValue, step } = this.getChannelRange(channel);
-    const value = snapValueToStep(clampValue(this.getChannelValue(channel) + stepSize, minValue, maxValue), minValue, maxValue, step);
-    return this.withChannelValue(channel, value);
-  }
-  decrementChannel(channel, stepSize) {
-    return this.incrementChannel(channel, -stepSize);
-  }
-  isEqual(color) {
-    return isEqualObject(this.toJSON(), color.toJSON()) && this.getChannelValue("alpha") === color.getChannelValue("alpha");
-  }
-};
-
-// ../node_modules/.pnpm/@zag-js+color-utils@2.0.0-next.4/node_modules/@zag-js/color-utils/dist/oklab-math.mjs
-function srgbChannelToLinear(c) {
-  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-}
-function linearChannelToSrgb(c) {
-  return c <= 31308e-7 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
-}
-function srgbToLinearRgb(r255, g255, b255) {
-  return {
-    r: srgbChannelToLinear(r255 / 255),
-    g: srgbChannelToLinear(g255 / 255),
-    b: srgbChannelToLinear(b255 / 255)
-  };
-}
-function linearRgbToSrgb({ r, g, b }) {
-  return {
-    r: Math.round(clamp01(linearChannelToSrgb(r)) * 255),
-    g: Math.round(clamp01(linearChannelToSrgb(g)) * 255),
-    b: Math.round(clamp01(linearChannelToSrgb(b)) * 255)
-  };
-}
-function clamp01(x) {
-  return x < 0 ? 0 : x > 1 ? 1 : x;
-}
-function linearRgbToOklab({ r, g, b }) {
-  const l = 0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b;
-  const m = 0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b;
-  const s = 0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b;
-  const l_ = Math.cbrt(l);
-  const m_ = Math.cbrt(m);
-  const s_ = Math.cbrt(s);
-  return {
-    L: 0.2104542553 * l_ + 0.793617785 * m_ - 0.0040720468 * s_,
-    a: 1.9779984951 * l_ - 2.428592205 * m_ + 0.4505937099 * s_,
-    b: 0.0259040371 * l_ + 0.7827717662 * m_ - 0.808675766 * s_
-  };
-}
-function oklabToLinearRgb(L, a, b) {
-  const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
-  const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
-  const s_ = L - 0.0894841775 * a - 1.291485548 * b;
-  const l = l_ * l_ * l_;
-  const m = m_ * m_ * m_;
-  const s = s_ * s_ * s_;
-  return {
-    r: 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
-    g: -1.2684380046 * l + 2.6097574011 * m - 0.341319396 * s,
-    b: -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s
-  };
-}
-function oklchToOklab(L, C, Hdeg) {
-  const h = Hdeg * Math.PI / 180;
-  return {
-    L,
-    a: C * Math.cos(h),
-    b: C * Math.sin(h)
-  };
-}
-function oklabToOklch(L, a, b) {
-  const C = Math.sqrt(a * a + b * b);
-  let H = Math.atan2(b, a) * 180 / Math.PI;
-  if (H < 0) H += 360;
-  return {
-    L,
-    C,
-    H
-  };
-}
-function isLinearRgbInSrgbGamut({ r, g, b }, eps = 1e-3) {
-  return r >= -eps && r <= 1 + eps && g >= -eps && g <= 1 + eps && b >= -eps && b <= 1 + eps;
-}
-function linearDisplayP3ToLinearSrgb(r, g, b) {
-  const x = 0.4865709486482162 * r + 0.26566769316909306 * g + 0.1982172852343625 * b;
-  const y = 0.2289745640697488 * r + 0.6917385218365064 * g + 0.079286914093745 * b;
-  const z = 0 * r + 0.04511338185890264 * g + 1.043944368900976 * b;
-  return {
-    r: 3.2404541621141054 * x - 1.5371385940306088 * y - 0.4985314095560158 * z,
-    g: -0.9692660305051868 * x + 1.8760108454466942 * y + 0.0415560175303498 * z,
-    b: 0.0556434309591147 * x - 0.2039769598730574 * y + 1.0572251882231791 * z
-  };
-}
-function hsvToRgb(h, s, v) {
-  const c = v * s;
-  const x = c * (1 - Math.abs(h / 60 % 2 - 1));
-  const m = v - c;
-  let r1 = 0, g1 = 0, b1 = 0;
-  if (h < 60) {
-    r1 = c;
-    g1 = x;
-    b1 = 0;
-  } else if (h < 120) {
-    r1 = x;
-    g1 = c;
-    b1 = 0;
-  } else if (h < 180) {
-    r1 = 0;
-    g1 = c;
-    b1 = x;
-  } else if (h < 240) {
-    r1 = 0;
-    g1 = x;
-    b1 = c;
-  } else if (h < 300) {
-    r1 = x;
-    g1 = 0;
-    b1 = c;
-  } else {
-    r1 = c;
-    g1 = 0;
-    b1 = x;
-  }
-  return [
-    r1 + m,
-    g1 + m,
-    b1 + m
-  ];
-}
-function isDisplayP3HsvInSrgbGamut(h, s, v, eps = 1e-3) {
-  const [r, g, b] = hsvToRgb(h, s, v);
-  return isLinearRgbInSrgbGamut(linearDisplayP3ToLinearSrgb(srgbChannelToLinear(r), srgbChannelToLinear(g), srgbChannelToLinear(b)), eps);
-}
-
-// ../node_modules/.pnpm/@zag-js+color-utils@2.0.0-next.4/node_modules/@zag-js/color-utils/dist/gamut.mjs
-function isInSrgbGamut(color) {
-  const oklab = color.toFormat("oklab");
-  const L = oklab.getChannelValue("lightness");
-  const a = oklab.getChannelValue("a");
-  const b = oklab.getChannelValue("b");
-  return isLinearRgbInSrgbGamut(oklabToLinearRgb(L, a, b));
-}
-
-// ../node_modules/.pnpm/@zag-js+color-utils@2.0.0-next.4/node_modules/@zag-js/color-utils/dist/_virtual/_@oxc-project_runtime@0.158.0/helpers/esm/typeof.mjs
-function _typeof(o) {
-  "@babel/helpers - typeof";
-  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
-    return typeof o2;
-  } : function(o2) {
-    return o2 && "function" == typeof Symbol && o2.constructor === Symbol && o2 !== Symbol.prototype ? "symbol" : typeof o2;
-  }, _typeof(o);
-}
-
-// ../node_modules/.pnpm/@zag-js+color-utils@2.0.0-next.4/node_modules/@zag-js/color-utils/dist/_virtual/_@oxc-project_runtime@0.158.0/helpers/esm/toPrimitive.mjs
-function toPrimitive(t, e) {
-  if ("object" != _typeof(t) || !t) return t;
-  var r;
-  if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
-    var i = r.call(t, e || "default");
-    if ("object" != _typeof(i)) return i;
-    throw new TypeError("@@toPrimitive must return a primitive value.");
-  }
-  return ("string" === e ? String : Number)(t);
-}
-
-// ../node_modules/.pnpm/@zag-js+color-utils@2.0.0-next.4/node_modules/@zag-js/color-utils/dist/_virtual/_@oxc-project_runtime@0.158.0/helpers/esm/toPropertyKey.mjs
-function toPropertyKey(t) {
-  var i = toPrimitive(t, "string");
-  return "symbol" == _typeof(i) ? i : i + "";
-}
-
-// ../node_modules/.pnpm/@zag-js+color-utils@2.0.0-next.4/node_modules/@zag-js/color-utils/dist/_virtual/_@oxc-project_runtime@0.158.0/helpers/esm/defineProperty.mjs
-function _defineProperty(e, r, t) {
-  return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
-    value: t,
-    enumerable: true,
-    configurable: true,
-    writable: true
-  }) : e[r] = t, e;
-}
-
-// ../node_modules/.pnpm/@zag-js+color-utils@2.0.0-next.4/node_modules/@zag-js/color-utils/dist/rgb-color.mjs
-var HEX_COLOR_REGEX = /^#[\da-f]+$/i;
-var RGB_COLOR_REGEX = /^rgba?\((.*)\)$/;
-var HEX_STARTING_REGEX = /[^#]/gi;
-var RGBColor = class RGBColor2 extends Color {
-  constructor(red, green, blue, alpha) {
-    super();
-    this.red = red;
-    this.green = green;
-    this.blue = blue;
-    this.alpha = alpha;
-  }
-  static parse(value) {
-    let colors = [];
-    if (HEX_COLOR_REGEX.test(value) && [
-      4,
-      5,
-      7,
-      9
-    ].includes(value.length)) {
-      const values = (value.length < 6 ? value.replace(HEX_STARTING_REGEX, "$&$&") : value).slice(1).split("");
-      while (values.length > 0) colors.push(parseInt(values.splice(0, 2).join(""), 16));
-      colors[3] = colors[3] !== void 0 ? colors[3] / 255 : void 0;
-    }
-    const match = value.match(RGB_COLOR_REGEX);
-    if (match?.[1]) colors = match[1].split(",").map((value2) => Number(value2.trim())).map((num, i) => clampValue(num, 0, i < 3 ? 255 : 1));
-    return colors.length < 3 ? void 0 : new RGBColor2(colors[0], colors[1], colors[2], colors[3] ?? 1);
-  }
-  toString(format = "css") {
-    switch (format) {
-      case "hex":
-        return "#" + (this.red.toString(16).padStart(2, "0") + this.green.toString(16).padStart(2, "0") + this.blue.toString(16).padStart(2, "0")).toUpperCase();
-      case "hexa":
-        return "#" + (this.red.toString(16).padStart(2, "0") + this.green.toString(16).padStart(2, "0") + this.blue.toString(16).padStart(2, "0") + Math.round(this.alpha * 255).toString(16).padStart(2, "0")).toUpperCase();
-      case "rgb":
-        return `rgb(${this.red}, ${this.green}, ${this.blue})`;
-      case "css":
-      case "rgba":
-        return `rgba(${this.red}, ${this.green}, ${this.blue}, ${this.alpha})`;
-      case "hsl":
-        return this.toHSL().toString("hsl");
-      case "hsb":
-        return this.toHSB().toString("hsb");
-      default:
-        return this.toFormat(format).toString(format);
-    }
-  }
-  toFormat(format) {
-    switch (format) {
-      case "rgba":
-        return this;
-      case "hsba":
-        return this.toHSB();
-      case "hsla":
-        return this.toHSL();
-      case "oklab": {
-        const lin = srgbToLinearRgb(this.red, this.green, this.blue);
-        const { L, a, b } = linearRgbToOklab(lin);
-        return new OklabColor(L, a, b, toFixedNumber(this.alpha, 4));
-      }
-      case "oklch":
-        return this.toFormat("oklab").toFormat("oklch");
-      default:
-        throw new Error("Unsupported color conversion: rgb -> " + format);
-    }
-  }
-  toHexInt() {
-    return this.red << 16 | this.green << 8 | this.blue;
-  }
-  /**
-  * Converts an RGB color value to HSB.
-  * Conversion formula adapted from https://en.wikipedia.org/wiki/HSL_and_HSV#From_RGB.
-  * @returns An HSBColor object.
-  */
-  toHSB() {
-    const red = this.red / 255;
-    const green = this.green / 255;
-    const blue = this.blue / 255;
-    const min = Math.min(red, green, blue);
-    const brightness = Math.max(red, green, blue);
-    const chroma = brightness - min;
-    const saturation = brightness === 0 ? 0 : chroma / brightness;
-    let hue = 0;
-    if (chroma !== 0) {
-      switch (brightness) {
-        case red:
-          hue = (green - blue) / chroma + (green < blue ? 6 : 0);
-          break;
-        case green:
-          hue = (blue - red) / chroma + 2;
-          break;
-        case blue:
-          hue = (red - green) / chroma + 4;
-      }
-      hue /= 6;
-    }
-    return new HSBColor(toFixedNumber(hue * 360, 2), toFixedNumber(saturation * 100, 2), toFixedNumber(brightness * 100, 2), toFixedNumber(this.alpha, 2));
-  }
-  /**
-  * Converts an RGB color value to HSL.
-  * Conversion formula adapted from https://en.wikipedia.org/wiki/HSL_and_HSV#From_RGB.
-  * @returns An HSLColor object.
-  */
-  toHSL() {
-    const red = this.red / 255;
-    const green = this.green / 255;
-    const blue = this.blue / 255;
-    const min = Math.min(red, green, blue);
-    const max = Math.max(red, green, blue);
-    const lightness = (max + min) / 2;
-    const chroma = max - min;
-    let hue = -1;
-    let saturation = -1;
-    if (chroma === 0) hue = saturation = 0;
-    else {
-      saturation = chroma / (lightness < 0.5 ? max + min : 2 - max - min);
-      switch (max) {
-        case red:
-          hue = (green - blue) / chroma + (green < blue ? 6 : 0);
-          break;
-        case green:
-          hue = (blue - red) / chroma + 2;
-          break;
-        case blue:
-          hue = (red - green) / chroma + 4;
-      }
-      hue /= 6;
-    }
-    return new HSLColor(toFixedNumber(hue * 360, 2), toFixedNumber(saturation * 100, 2), toFixedNumber(lightness * 100, 2), toFixedNumber(this.alpha, 2));
-  }
-  clone() {
-    return new RGBColor2(this.red, this.green, this.blue, this.alpha);
-  }
-  getChannelFormatOptions(channel) {
-    switch (channel) {
-      case "red":
-      case "green":
-      case "blue":
-        return { style: "decimal" };
-      case "alpha":
-        return { style: "percent" };
-      default:
-        throw new Error("Unknown color channel: " + channel);
-    }
-  }
-  formatChannelValue(channel, locale) {
-    let options = this.getChannelFormatOptions(channel);
-    let value = this.getChannelValue(channel);
-    return new Intl.NumberFormat(locale, options).format(value);
-  }
-  getChannelRange(channel) {
-    switch (channel) {
-      case "red":
-      case "green":
-      case "blue":
-        return {
-          minValue: 0,
-          maxValue: 255,
-          step: 1,
-          pageSize: 17
-        };
-      case "alpha":
-        return {
-          minValue: 0,
-          maxValue: 1,
-          step: 0.01,
-          pageSize: 0.1
-        };
-      default:
-        throw new Error("Unknown color channel: " + channel);
-    }
-  }
-  toJSON() {
-    return {
-      r: this.red,
-      g: this.green,
-      b: this.blue,
-      a: this.alpha
-    };
-  }
-  getFormat() {
-    return "rgba";
-  }
-  getChannels() {
-    return RGBColor2.colorChannels;
-  }
-};
-_defineProperty(RGBColor, "colorChannels", [
-  "red",
-  "green",
-  "blue"
-]);
-
-// ../node_modules/.pnpm/@zag-js+color-utils@2.0.0-next.4/node_modules/@zag-js/color-utils/dist/hsl-color.mjs
-var HSL_REGEX = /hsl\(([-+]?\d+(?:.\d+)?\s*,\s*[-+]?\d+(?:.\d+)?%\s*,\s*[-+]?\d+(?:.\d+)?%)\)|hsla\(([-+]?\d+(?:.\d+)?\s*,\s*[-+]?\d+(?:.\d+)?%\s*,\s*[-+]?\d+(?:.\d+)?%\s*,\s*[-+]?\d(.\d+)?)\)/;
-var HSLColor = class HSLColor2 extends Color {
-  constructor(hue, saturation, lightness, alpha) {
-    super();
-    this.hue = hue;
-    this.saturation = saturation;
-    this.lightness = lightness;
-    this.alpha = alpha;
-  }
-  static parse(value) {
-    let m;
-    if (m = value.match(HSL_REGEX)) {
-      const [h, s, l, a] = (m[1] ?? m[2]).split(",").map((n) => Number(n.trim().replace("%", "")));
-      return new HSLColor2(mod(h, 360), clampValue(s, 0, 100), clampValue(l, 0, 100), clampValue(a ?? 1, 0, 1));
-    }
-  }
-  toString(format = "css") {
-    switch (format) {
-      case "hex":
-        return this.toRGB().toString("hex");
-      case "hexa":
-        return this.toRGB().toString("hexa");
-      case "hsl":
-        return `hsl(${this.hue}, ${toFixedNumber(this.saturation, 2)}%, ${toFixedNumber(this.lightness, 2)}%)`;
-      case "css":
-      case "hsla":
-        return `hsla(${this.hue}, ${toFixedNumber(this.saturation, 2)}%, ${toFixedNumber(this.lightness, 2)}%, ${this.alpha})`;
-      case "hsb":
-        return this.toHSB().toString("hsb");
-      case "rgb":
-        return this.toRGB().toString("rgb");
-      default:
-        return this.toFormat(format).toString(format);
-    }
-  }
-  toFormat(format) {
-    switch (format) {
-      case "hsla":
-        return this;
-      case "hsba":
-        return this.toHSB();
-      case "rgba":
-        return this.toRGB();
-      case "oklab":
-      case "oklch":
-        return this.toRGB().toFormat(format);
-      default:
-        throw new Error("Unsupported color conversion: hsl -> " + format);
-    }
-  }
-  /**
-  * Converts a HSL color to HSB.
-  * Conversion formula adapted from https://en.wikipedia.org/wiki/HSL_and_HSV#HSL_to_HSV.
-  * @returns An HSBColor object.
-  */
-  toHSB() {
-    let saturation = this.saturation / 100;
-    let lightness = this.lightness / 100;
-    let brightness = lightness + saturation * Math.min(lightness, 1 - lightness);
-    saturation = brightness === 0 ? 0 : 2 * (1 - lightness / brightness);
-    return new HSBColor(toFixedNumber(this.hue, 2), toFixedNumber(saturation * 100, 2), toFixedNumber(brightness * 100, 2), toFixedNumber(this.alpha, 2));
-  }
-  /**
-  * Converts a HSL color to RGB.
-  * Conversion formula adapted from https://en.wikipedia.org/wiki/HSL_and_HSV#HSL_to_RGB_alternative.
-  * @returns An RGBColor object.
-  */
-  toRGB() {
-    let hue = this.hue;
-    let saturation = this.saturation / 100;
-    let lightness = this.lightness / 100;
-    let a = saturation * Math.min(lightness, 1 - lightness);
-    let fn = (n, k = (n + hue / 30) % 12) => lightness - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
-    return new RGBColor(Math.round(fn(0) * 255), Math.round(fn(8) * 255), Math.round(fn(4) * 255), toFixedNumber(this.alpha, 2));
-  }
-  clone() {
-    return new HSLColor2(this.hue, this.saturation, this.lightness, this.alpha);
-  }
-  getChannelFormatOptions(channel) {
-    switch (channel) {
-      case "hue":
-        return {
-          style: "unit",
-          unit: "degree",
-          unitDisplay: "narrow"
-        };
-      case "saturation":
-      case "lightness":
-      case "alpha":
-        return { style: "percent" };
-      default:
-        throw new Error("Unknown color channel: " + channel);
-    }
-  }
-  formatChannelValue(channel, locale) {
-    let options = this.getChannelFormatOptions(channel);
-    let value = this.getChannelValue(channel);
-    if (channel === "saturation" || channel === "lightness") value /= 100;
-    return new Intl.NumberFormat(locale, options).format(value);
-  }
-  getChannelRange(channel) {
-    switch (channel) {
-      case "hue":
-        return {
-          minValue: 0,
-          maxValue: 360,
-          step: 1,
-          pageSize: 15
-        };
-      case "saturation":
-      case "lightness":
-        return {
-          minValue: 0,
-          maxValue: 100,
-          step: 1,
-          pageSize: 10
-        };
-      case "alpha":
-        return {
-          minValue: 0,
-          maxValue: 1,
-          step: 0.01,
-          pageSize: 0.1
-        };
-      default:
-        throw new Error("Unknown color channel: " + channel);
-    }
-  }
-  toJSON() {
-    return {
-      h: this.hue,
-      s: this.saturation,
-      l: this.lightness,
-      a: this.alpha
-    };
-  }
-  getFormat() {
-    return "hsla";
-  }
-  getChannels() {
-    return HSLColor2.colorChannels;
-  }
-};
-_defineProperty(HSLColor, "colorChannels", [
-  "hue",
-  "saturation",
-  "lightness"
-]);
-
-// ../node_modules/.pnpm/@zag-js+color-utils@2.0.0-next.4/node_modules/@zag-js/color-utils/dist/hsb-color.mjs
-var HSB_REGEX = /hsb\(([-+]?\d+(?:.\d+)?\s*,\s*[-+]?\d+(?:.\d+)?%\s*,\s*[-+]?\d+(?:.\d+)?%)\)|hsba\(([-+]?\d+(?:.\d+)?\s*,\s*[-+]?\d+(?:.\d+)?%\s*,\s*[-+]?\d+(?:.\d+)?%\s*,\s*[-+]?\d(.\d+)?)\)/;
-var HSBColor = class HSBColor2 extends Color {
-  constructor(hue, saturation, brightness, alpha) {
-    super();
-    this.hue = hue;
-    this.saturation = saturation;
-    this.brightness = brightness;
-    this.alpha = alpha;
-  }
-  /**
-  * Create HSBColor from float sRGB values (0-1 range, clamped).
-  * Higher precision than going through integer RGBColor (0-255).
-  */
-  static fromSrgbFloat(r, g, b, alpha) {
-    const rc = Math.max(0, Math.min(1, r));
-    const gc = Math.max(0, Math.min(1, g));
-    const bc = Math.max(0, Math.min(1, b));
-    const min = Math.min(rc, gc, bc);
-    const brightness = Math.max(rc, gc, bc);
-    const chroma = brightness - min;
-    const saturation = brightness === 0 ? 0 : chroma / brightness;
-    let hue = 0;
-    if (chroma !== 0) {
-      switch (brightness) {
-        case rc:
-          hue = (gc - bc) / chroma + (gc < bc ? 6 : 0);
-          break;
-        case gc:
-          hue = (bc - rc) / chroma + 2;
-          break;
-        case bc:
-          hue = (rc - gc) / chroma + 4;
-      }
-      hue /= 6;
-    }
-    return new HSBColor2(toFixedNumber(hue * 360, 4), toFixedNumber(saturation * 100, 4), toFixedNumber(brightness * 100, 4), toFixedNumber(alpha, 4));
-  }
-  static parse(value) {
-    let m;
-    if (m = value.match(HSB_REGEX)) {
-      const [h, s, b, a] = (m[1] ?? m[2]).split(",").map((n) => Number(n.trim().replace("%", "")));
-      return new HSBColor2(mod(h, 360), clampValue(s, 0, 100), clampValue(b, 0, 100), clampValue(a ?? 1, 0, 1));
-    }
-  }
-  toString(format = "css") {
-    switch (format) {
-      case "css":
-        return this.toHSL().toString("css");
-      case "hex":
-        return this.toRGB().toString("hex");
-      case "hexa":
-        return this.toRGB().toString("hexa");
-      case "hsb":
-        return `hsb(${this.hue}, ${toFixedNumber(this.saturation, 2)}%, ${toFixedNumber(this.brightness, 2)}%)`;
-      case "hsba":
-        return `hsba(${this.hue}, ${toFixedNumber(this.saturation, 2)}%, ${toFixedNumber(this.brightness, 2)}%, ${this.alpha})`;
-      case "hsl":
-        return this.toHSL().toString("hsl");
-      case "rgb":
-        return this.toRGB().toString("rgb");
-      default:
-        return this.toFormat(format).toString(format);
-    }
-  }
-  toFormat(format) {
-    switch (format) {
-      case "hsba":
-        return this;
-      case "hsla":
-        return this.toHSL();
-      case "rgba":
-        return this.toRGB();
-      case "oklab":
-      case "oklch":
-        return this.toRGB().toFormat(format);
-      default:
-        throw new Error("Unsupported color conversion: hsb -> " + format);
-    }
-  }
-  /**
-  * Converts a HSB color to HSL.
-  * Conversion formula adapted from https://en.wikipedia.org/wiki/HSL_and_HSV#HSV_to_HSL.
-  * @returns An HSLColor object.
-  */
-  toHSL() {
-    let saturation = this.saturation / 100;
-    let brightness = this.brightness / 100;
-    let lightness = brightness * (1 - saturation / 2);
-    saturation = lightness === 0 || lightness === 1 ? 0 : (brightness - lightness) / Math.min(lightness, 1 - lightness);
-    return new HSLColor(toFixedNumber(this.hue, 2), toFixedNumber(saturation * 100, 2), toFixedNumber(lightness * 100, 2), toFixedNumber(this.alpha, 2));
-  }
-  /**
-  * Converts a HSV color value to RGB.
-  * Conversion formula adapted from https://en.wikipedia.org/wiki/HSL_and_HSV#HSV_to_RGB_alternative.
-  * @returns An RGBColor object.
-  */
-  toRGB() {
-    let hue = this.hue;
-    let saturation = this.saturation / 100;
-    let brightness = this.brightness / 100;
-    let fn = (n, k = (n + hue / 60) % 6) => brightness - saturation * brightness * Math.max(Math.min(k, 4 - k, 1), 0);
-    return new RGBColor(Math.round(fn(5) * 255), Math.round(fn(3) * 255), Math.round(fn(1) * 255), toFixedNumber(this.alpha, 2));
-  }
-  clone() {
-    return new HSBColor2(this.hue, this.saturation, this.brightness, this.alpha);
-  }
-  getChannelFormatOptions(channel) {
-    switch (channel) {
-      case "hue":
-        return {
-          style: "unit",
-          unit: "degree",
-          unitDisplay: "narrow"
-        };
-      case "saturation":
-      case "brightness":
-      case "alpha":
-        return { style: "percent" };
-      default:
-        throw new Error("Unknown color channel: " + channel);
-    }
-  }
-  formatChannelValue(channel, locale) {
-    let options = this.getChannelFormatOptions(channel);
-    let value = this.getChannelValue(channel);
-    if (channel === "saturation" || channel === "brightness") value /= 100;
-    return new Intl.NumberFormat(locale, options).format(value);
-  }
-  getChannelRange(channel) {
-    switch (channel) {
-      case "hue":
-        return {
-          minValue: 0,
-          maxValue: 360,
-          step: 1,
-          pageSize: 15
-        };
-      case "saturation":
-      case "brightness":
-        return {
-          minValue: 0,
-          maxValue: 100,
-          step: 1,
-          pageSize: 10
-        };
-      case "alpha":
-        return {
-          minValue: 0,
-          maxValue: 1,
-          step: 0.01,
-          pageSize: 0.1
-        };
-      default:
-        throw new Error("Unknown color channel: " + channel);
-    }
-  }
-  toJSON() {
-    return {
-      h: this.hue,
-      s: this.saturation,
-      b: this.brightness,
-      a: this.alpha
-    };
-  }
-  getFormat() {
-    return "hsba";
-  }
-  getChannels() {
-    return HSBColor2.colorChannels;
-  }
-};
-_defineProperty(HSBColor, "colorChannels", [
-  "hue",
-  "saturation",
-  "brightness"
-]);
-
-// ../node_modules/.pnpm/@zag-js+color-utils@2.0.0-next.4/node_modules/@zag-js/color-utils/dist/oklab-color.mjs
-function oklabToHsb(L, a, b, alpha) {
-  const lin = oklabToLinearRgb(L, a, b);
-  return HSBColor.fromSrgbFloat(linearChannelToSrgb(lin.r), linearChannelToSrgb(lin.g), linearChannelToSrgb(lin.b), alpha);
-}
-var OKLAB_HEAD = /^oklab\(\s*/i;
-function parseCssNumber(token) {
-  const t = token.trim().toLowerCase();
-  if (t === "none") return void 0;
-  if (t.endsWith("%")) return Number.parseFloat(t) / 100;
-  const n = Number.parseFloat(t);
-  return Number.isFinite(n) ? n : void 0;
-}
-function parseOklabParams(inner) {
-  const [main, alphaPart] = inner.split(/\s*\/\s*/);
-  const tokens = main.trim().split(/\s+/).filter(Boolean);
-  if (tokens.length < 3) return;
-  const L = parseCssNumber(tokens[0]);
-  const a = parseCssNumber(tokens[1]);
-  const b = parseCssNumber(tokens[2]);
-  if (L === void 0 || a === void 0 || b === void 0) return;
-  let alpha = 1;
-  if (alphaPart) {
-    const at = alphaPart.trim().toLowerCase();
-    if (at !== "none") {
-      const av = at.endsWith("%") ? Number.parseFloat(at) / 100 : Number.parseFloat(at);
-      if (Number.isFinite(av)) alpha = clampValue(av, 0, 1);
-    }
-  }
-  return {
-    L: clampValue(L, 0, 1),
-    a,
-    b,
-    alpha
-  };
-}
-var OklabColor = class OklabColor2 extends Color {
-  constructor(lightness, a, b, alpha) {
-    super();
-    this.lightness = lightness;
-    this.a = a;
-    this.b = b;
-    this.alpha = alpha;
-  }
-  static parse(value) {
-    if (!OKLAB_HEAD.test(value)) return;
-    const end = value.lastIndexOf(")");
-    if (end < 0) return;
-    const p = parseOklabParams(value.slice(value.indexOf("(") + 1, end));
-    if (!p) return;
-    return new OklabColor2(p.L, p.a, p.b, p.alpha);
-  }
-  toString(format = "css") {
-    switch (format) {
-      case "hex":
-        return this.toFormat("rgba").toString("hex");
-      case "hexa":
-        return this.toFormat("rgba").toString("hexa");
-      case "oklab":
-        return formatOklabCss(this.lightness, this.a, this.b, this.alpha);
-      case "css":
-        return formatOklabCss(this.lightness, this.a, this.b, this.alpha);
-      default:
-        return this.toFormat(format).toString(format);
-    }
-  }
-  toFormat(format) {
-    switch (format) {
-      case "oklab":
-        return this;
-      case "oklch":
-        return this.toOklch();
-      case "rgba":
-        return this.toRgb();
-      case "hsla":
-        return this.toRgb().toFormat("hsla");
-      case "hsba":
-        return oklabToHsb(this.lightness, this.a, this.b, this.alpha);
-      default:
-        throw new Error("Unsupported color conversion: oklab -> " + format);
-    }
-  }
-  toRgb() {
-    const { r, g, b } = linearRgbToSrgb(oklabToLinearRgb(this.lightness, this.a, this.b));
-    return new RGBColor(r, g, b, toFixedNumber(this.alpha, 4));
-  }
-  toOklch() {
-    const { L, C, H } = oklabToOklch(this.lightness, this.a, this.b);
-    return new OklchColor(L, H, C, toFixedNumber(this.alpha, 4));
-  }
-  clone() {
-    return new OklabColor2(this.lightness, this.a, this.b, this.alpha);
-  }
-  getChannelValue(channel) {
-    switch (channel) {
-      case "lightness":
-        return this.lightness;
-      case "a":
-        return this.a;
-      case "b":
-        return this.b;
-      case "alpha":
-        return this.alpha;
-      default:
-        throw new Error("Unsupported color channel: " + channel);
-    }
-  }
-  withChannelValue(channel, value) {
-    const { minValue, maxValue } = this.getChannelRange(channel);
-    const v = clampValue(value, minValue, maxValue);
-    switch (channel) {
-      case "lightness":
-        return new OklabColor2(v, this.a, this.b, this.alpha);
-      case "a":
-        return new OklabColor2(this.lightness, v, this.b, this.alpha);
-      case "b":
-        return new OklabColor2(this.lightness, this.a, v, this.alpha);
-      case "alpha":
-        return new OklabColor2(this.lightness, this.a, this.b, v);
-      default:
-        throw new Error("Unsupported color channel: " + channel);
-    }
-  }
-  formatChannelValue(channel, locale) {
-    const options = this.getChannelFormatOptions(channel);
-    const val = this.getChannelValue(channel);
-    return new Intl.NumberFormat(locale, options).format(val);
-  }
-  getChannelFormatOptions(channel) {
-    switch (channel) {
-      case "lightness":
-      case "a":
-      case "b":
-      case "alpha":
-        return {
-          style: "decimal",
-          maximumFractionDigits: 4
-        };
-      default:
-        throw new Error("Unknown color channel: " + channel);
-    }
-  }
-  getChannelRange(channel) {
-    switch (channel) {
-      case "lightness":
-        return {
-          minValue: 0,
-          maxValue: 1,
-          step: 1e-3,
-          pageSize: 0.05
-        };
-      case "a":
-      case "b":
-        return {
-          minValue: -0.4,
-          maxValue: 0.4,
-          step: 1e-3,
-          pageSize: 0.02
-        };
-      case "alpha":
-        return {
-          minValue: 0,
-          maxValue: 1,
-          step: 0.01,
-          pageSize: 0.1
-        };
-      default:
-        throw new Error("Unknown color channel: " + channel);
-    }
-  }
-  toJSON() {
-    return {
-      l: this.lightness,
-      a: this.a,
-      b: this.b,
-      alpha: this.alpha
-    };
-  }
-  getFormat() {
-    return "oklab";
-  }
-  getChannels() {
-    return OklabColor2.colorChannels;
-  }
-  isEqual(color) {
-    if (color.getFormat() !== "oklab") return super.isEqual(color);
-    const o = color;
-    return this.lightness === o.lightness && this.a === o.a && this.b === o.b && this.alpha === o.alpha;
-  }
-};
-_defineProperty(OklabColor, "colorChannels", [
-  "lightness",
-  "a",
-  "b"
-]);
-function formatOklabCss(L, a, b, alpha) {
-  const l = toFixedNumber(L, 4);
-  const aa = toFixedNumber(a, 4);
-  const bb = toFixedNumber(b, 4);
-  if (alpha >= 1) return `oklab(${l} ${aa} ${bb})`;
-  return `oklab(${l} ${aa} ${bb} / ${toFixedNumber(alpha, 4)})`;
-}
-var OKLCH_HEAD = /^oklch\(\s*/i;
-function parseCssNumberOrAngle(token) {
-  const t = token.trim().toLowerCase();
-  if (t === "none") return void 0;
-  if (t.endsWith("deg")) return Number.parseFloat(t);
-  if (t.endsWith("turn")) return Number.parseFloat(t) * 360;
-  if (t.endsWith("grad")) return Number.parseFloat(t) / 400 * 360;
-  if (t.endsWith("rad")) return Number.parseFloat(t) * 180 / Math.PI;
-  if (t.endsWith("%")) return Number.parseFloat(t) / 100;
-  const n = Number.parseFloat(t);
-  return Number.isFinite(n) ? n : void 0;
-}
-function parseOklchParams(inner) {
-  const [main, alphaPart] = inner.split(/\s*\/\s*/);
-  const tokens = main.trim().split(/\s+/).filter(Boolean);
-  if (tokens.length < 3) return;
-  const Lraw = parseCssNumberOrAngle(tokens[0]);
-  const Craw = parseCssNumberOrAngle(tokens[1]);
-  const Hraw = parseCssNumberOrAngle(tokens[2]);
-  if (Lraw === void 0 || Craw === void 0 || Hraw === void 0) return;
-  const L = tokens[0].trim().endsWith("%") ? Lraw : clampValue(Lraw, 0, 1);
-  const C = tokens[1].trim().endsWith("%") ? Craw * 0.5 : Craw;
-  const H = mod(Hraw, 360);
-  let alpha = 1;
-  if (alphaPart) {
-    const at = alphaPart.trim().toLowerCase();
-    if (at !== "none") {
-      const av = at.endsWith("%") ? Number.parseFloat(at) / 100 : Number.parseFloat(at);
-      if (Number.isFinite(av)) alpha = clampValue(av, 0, 1);
-    }
-  }
-  return {
-    L,
-    C: clampValue(C, 0, 0.5),
-    H,
-    alpha
-  };
-}
-var OklchColor = class OklchColor2 extends Color {
-  constructor(lightness, hue, chroma, alpha) {
-    super();
-    this.lightness = lightness;
-    this.hue = hue;
-    this.chroma = chroma;
-    this.alpha = alpha;
-  }
-  static parse(value) {
-    if (!OKLCH_HEAD.test(value)) return;
-    const end = value.lastIndexOf(")");
-    if (end < 0) return;
-    const p = parseOklchParams(value.slice(value.indexOf("(") + 1, end));
-    if (!p) return;
-    return new OklchColor2(p.L, p.H, p.C, p.alpha);
-  }
-  toString(format = "css") {
-    switch (format) {
-      case "hex":
-        return this.toFormat("rgba").toString("hex");
-      case "hexa":
-        return this.toFormat("rgba").toString("hexa");
-      case "oklch":
-        return formatOklchCss(this.lightness, this.chroma, this.hue, this.alpha);
-      case "css":
-        return formatOklchCss(this.lightness, this.chroma, this.hue, this.alpha);
-      default:
-        return this.toFormat(format).toString(format);
-    }
-  }
-  toFormat(format) {
-    switch (format) {
-      case "oklch":
-        return this;
-      case "oklab":
-        return this.toOklab();
-      case "rgba":
-        return this.toRgb();
-      case "hsla":
-        return this.toRgb().toFormat("hsla");
-      case "hsba": {
-        const { a, b, L } = oklchToOklab(this.lightness, this.chroma, this.hue);
-        return oklabToHsb(L, a, b, this.alpha);
-      }
-      default:
-        throw new Error("Unsupported color conversion: oklch -> " + format);
-    }
-  }
-  toOklab() {
-    const { a, b, L } = oklchToOklab(this.lightness, this.chroma, this.hue);
-    return new OklabColor(L, a, b, toFixedNumber(this.alpha, 4));
-  }
-  toRgb() {
-    return this.toOklab().toFormat("rgba");
-  }
-  clone() {
-    return new OklchColor2(this.lightness, this.hue, this.chroma, this.alpha);
-  }
-  getChannelValue(channel) {
-    switch (channel) {
-      case "lightness":
-        return this.lightness;
-      case "hue":
-        return this.hue;
-      case "chroma":
-        return this.chroma;
-      case "alpha":
-        return this.alpha;
-      default:
-        throw new Error("Unsupported color channel: " + channel);
-    }
-  }
-  withChannelValue(channel, value) {
-    const { minValue, maxValue } = this.getChannelRange(channel);
-    let v = clampValue(value, minValue, maxValue);
-    if (channel === "hue") v = mod(v, 360);
-    switch (channel) {
-      case "lightness":
-        return new OklchColor2(v, this.hue, this.chroma, this.alpha);
-      case "hue":
-        return new OklchColor2(this.lightness, v, this.chroma, this.alpha);
-      case "chroma":
-        return new OklchColor2(this.lightness, this.hue, v, this.alpha);
-      case "alpha":
-        return new OklchColor2(this.lightness, this.hue, this.chroma, v);
-      default:
-        throw new Error("Unsupported color channel: " + channel);
-    }
-  }
-  formatChannelValue(channel, locale) {
-    const options = this.getChannelFormatOptions(channel);
-    const val = this.getChannelValue(channel);
-    return new Intl.NumberFormat(locale, options).format(val);
-  }
-  getChannelFormatOptions(channel) {
-    switch (channel) {
-      case "lightness":
-      case "chroma":
-      case "alpha":
-        return {
-          style: "decimal",
-          maximumFractionDigits: 4
-        };
-      case "hue":
-        return {
-          style: "unit",
-          unit: "degree",
-          unitDisplay: "narrow"
-        };
-      default:
-        throw new Error("Unknown color channel: " + channel);
-    }
-  }
-  getChannelRange(channel) {
-    switch (channel) {
-      case "lightness":
-        return {
-          minValue: 0,
-          maxValue: 1,
-          step: 1e-3,
-          pageSize: 0.05
-        };
-      case "hue":
-        return {
-          minValue: 0,
-          maxValue: 360,
-          step: 0.01,
-          pageSize: 15
-        };
-      case "chroma":
-        return {
-          minValue: 0,
-          maxValue: 0.5,
-          step: 1e-3,
-          pageSize: 0.02
-        };
-      case "alpha":
-        return {
-          minValue: 0,
-          maxValue: 1,
-          step: 0.01,
-          pageSize: 0.1
-        };
-      default:
-        throw new Error("Unknown color channel: " + channel);
-    }
-  }
-  toJSON() {
-    return {
-      l: this.lightness,
-      h: this.hue,
-      c: this.chroma,
-      alpha: this.alpha
-    };
-  }
-  getFormat() {
-    return "oklch";
-  }
-  getChannels() {
-    return OklchColor2.colorChannels;
-  }
-  isEqual(color) {
-    if (color.getFormat() !== "oklch") return super.isEqual(color);
-    const o = color;
-    return this.lightness === o.lightness && this.hue === o.hue && this.chroma === o.chroma && this.alpha === o.alpha;
-  }
-};
-_defineProperty(OklchColor, "colorChannels", [
-  "lightness",
-  "hue",
-  "chroma"
-]);
-function formatOklchCss(L, C, H, alpha) {
-  const l = toFixedNumber(L, 4);
-  const c = toFixedNumber(C, 4);
-  const h = toFixedNumber(H, 2);
-  if (alpha >= 1) return `oklch(${l} ${c} ${h})`;
-  return `oklch(${l} ${c} ${h} / ${toFixedNumber(alpha, 4)})`;
-}
-
-// ../node_modules/.pnpm/@zag-js+color-utils@2.0.0-next.4/node_modules/@zag-js/color-utils/dist/native-color.mjs
-var nativeColors = "aliceblue:f0f8ff,antiquewhite:faebd7,aqua:00ffff,aquamarine:7fffd4,azure:f0ffff,beige:f5f5dc,bisque:ffe4c4,black:000000,blanchedalmond:ffebcd,blue:0000ff,blueviolet:8a2be2,brown:a52a2a,burlywood:deb887,cadetblue:5f9ea0,chartreuse:7fff00,chocolate:d2691e,coral:ff7f50,cornflowerblue:6495ed,cornsilk:fff8dc,crimson:dc143c,cyan:00ffff,darkblue:00008b,darkcyan:008b8b,darkgoldenrod:b8860b,darkgray:a9a9a9,darkgreen:006400,darkkhaki:bdb76b,darkmagenta:8b008b,darkolivegreen:556b2f,darkorange:ff8c00,darkorchid:9932cc,darkred:8b0000,darksalmon:e9967a,darkseagreen:8fbc8f,darkslateblue:483d8b,darkslategray:2f4f4f,darkturquoise:00ced1,darkviolet:9400d3,deeppink:ff1493,deepskyblue:00bfff,dimgray:696969,dodgerblue:1e90ff,firebrick:b22222,floralwhite:fffaf0,forestgreen:228b22,fuchsia:ff00ff,gainsboro:dcdcdc,ghostwhite:f8f8ff,gold:ffd700,goldenrod:daa520,gray:808080,green:008000,greenyellow:adff2f,honeydew:f0fff0,hotpink:ff69b4,indianred:cd5c5c,indigo:4b0082,ivory:fffff0,khaki:f0e68c,lavender:e6e6fa,lavenderblush:fff0f5,lawngreen:7cfc00,lemonchiffon:fffacd,lightblue:add8e6,lightcoral:f08080,lightcyan:e0ffff,lightgoldenrodyellow:fafad2,lightgrey:d3d3d3,lightgreen:90ee90,lightpink:ffb6c1,lightsalmon:ffa07a,lightseagreen:20b2aa,lightskyblue:87cefa,lightslategray:778899,lightsteelblue:b0c4de,lightyellow:ffffe0,lime:00ff00,limegreen:32cd32,linen:faf0e6,magenta:ff00ff,maroon:800000,mediumaquamarine:66cdaa,mediumblue:0000cd,mediumorchid:ba55d3,mediumpurple:9370d8,mediumseagreen:3cb371,mediumslateblue:7b68ee,mediumspringgreen:00fa9a,mediumturquoise:48d1cc,mediumvioletred:c71585,midnightblue:191970,mintcream:f5fffa,mistyrose:ffe4e1,moccasin:ffe4b5,navajowhite:ffdead,navy:000080,oldlace:fdf5e6,olive:808000,olivedrab:6b8e23,orange:ffa500,orangered:ff4500,orchid:da70d6,palegoldenrod:eee8aa,palegreen:98fb98,paleturquoise:afeeee,palevioletred:d87093,papayawhip:ffefd5,peachpuff:ffdab9,peru:cd853f,pink:ffc0cb,plum:dda0dd,powderblue:b0e0e6,purple:800080,rebeccapurple:663399,red:ff0000,rosybrown:bc8f8f,royalblue:4169e1,saddlebrown:8b4513,salmon:fa8072,sandybrown:f4a460,seagreen:2e8b57,seashell:fff5ee,sienna:a0522d,silver:c0c0c0,skyblue:87ceeb,slateblue:6a5acd,slategray:708090,snow:fffafa,springgreen:00ff7f,steelblue:4682b4,tan:d2b48c,teal:008080,thistle:d8bfd8,tomato:ff6347,turquoise:40e0d0,violet:ee82ee,wheat:f5deb3,white:ffffff,whitesmoke:f5f5f5,yellow:ffff00,yellowgreen:9acd32";
-var makeMap = (str) => {
-  const map = /* @__PURE__ */ new Map();
-  const list = str.split(",");
-  for (let i = 0; i < list.length; i++) {
-    const [key, val] = list[i].split(":");
-    map.set(key, `#${val}`);
-    if (key.includes("gray")) map.set(key.replace("gray", "grey"), `#${val}`);
-  }
-  return map;
-};
-var nativeColorMap = makeMap(nativeColors);
-
-// ../node_modules/.pnpm/@zag-js+color-utils@2.0.0-next.4/node_modules/@zag-js/color-utils/dist/parse-color.mjs
-var parseColor = (value) => {
-  if (nativeColorMap.has(value)) return parseColor(nativeColorMap.get(value));
-  const result = OklabColor.parse(value) || OklchColor.parse(value) || RGBColor.parse(value) || HSBColor.parse(value) || HSLColor.parse(value);
-  if (!result) {
-    const error = /* @__PURE__ */ new Error("Invalid color value: " + value);
-    Error.captureStackTrace?.(error, parseColor);
-    throw error;
-  }
-  return result;
-};
-var normalizeColor = (v) => {
-  return typeof v === "string" ? parseColor(v) : v;
-};
-
-// ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.4/node_modules/@zag-js/color-picker/dist/utils/get-channel-display-color.mjs
-function getChannelDisplayColor(color, channel) {
-  const fmt = color.getFormat();
-  switch (channel) {
-    case "hue":
-      if (fmt === "oklch") return color.withChannelValue("alpha", 1);
-      return parseColor(`hsl(${color.getChannelValue("hue")}, 100%, 50%)`);
-    case "lightness":
-    case "chroma":
-    case "a":
-    case "b":
-    case "brightness":
-    case "saturation":
-    case "red":
-    case "green":
-    case "blue":
-      return color.withChannelValue("alpha", 1);
-    case "alpha":
-      return color;
-    default:
-      throw new Error("Unknown color channel: " + channel);
-  }
-}
-
-// ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.4/node_modules/@zag-js/color-picker/dist/utils/get-channel-label.mjs
+// ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/color-picker/dist/color-picker.translations.mjs
 var channelLabels = {
   hue: "Hue",
   saturation: "Saturation",
@@ -1541,191 +1424,67 @@ var channelLabels = {
   hex: "Hex",
   css: "CSS color"
 };
-function getChannelLabel(channel) {
-  return channelLabels[channel];
-}
-
-// ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.4/node_modules/@zag-js/color-picker/dist/utils/get-channel-input-value.mjs
-function getChannelValue(color, channel) {
-  if (channel == null) return "";
-  if (channel === "hex") return color.toString("hex");
-  if (channel === "css") return color.toString("css");
-  if (channel in color) return roundedValue(color, channel);
-  const fmt = color.getFormat();
-  const isHSL = fmt === "hsla";
-  switch (channel) {
-    case "hue":
-      if (fmt === "oklch") return roundedValue(color.toFormat("oklch"), "hue");
-      return isHSL ? roundedValue(color.toFormat("hsla"), "hue") : roundedValue(color.toFormat("hsba"), "hue");
-    case "saturation":
-      return isHSL ? roundedValue(color.toFormat("hsla"), "saturation") : roundedValue(color.toFormat("hsba"), "saturation");
-    case "lightness":
-      if (fmt === "oklab" || fmt === "oklch") return roundedValue(color, "lightness");
-      return roundedValue(color.toFormat("hsla"), "lightness");
-    case "brightness":
-      return roundedValue(color.toFormat("hsba"), "brightness");
-    case "a":
-    case "b":
-      return roundedValue(color.toFormat("oklab"), channel);
-    case "chroma":
-      return roundedValue(color.toFormat("oklch"), channel);
-    case "red":
-    case "green":
-    case "blue":
-      return roundedValue(color.toFormat("rgba"), channel);
-    default:
-      return roundedValue(color, channel);
-  }
-}
-function roundedValue(color, channel) {
-  const value = color.getChannelValue(channel);
-  const { step } = color.getChannelRange(channel);
-  if (step >= 1) return Math.round(value).toString();
-  const decimals = Math.min(4, Math.max(0, Math.ceil(-Math.log10(step))));
-  return parseFloat(value.toFixed(decimals)).toString();
-}
-function getChannelRange(color, channel) {
-  switch (channel) {
-    case "hex":
-      const minColor = parseColor("#000000");
-      const maxColor = parseColor("#FFFFFF");
-      return {
-        minValue: minColor.toHexInt(),
-        maxValue: maxColor.toHexInt(),
-        pageSize: 10,
-        step: 1
-      };
-    case "css":
-      return;
-    case "hue":
-      if (color.getFormat() === "oklch") return color.toFormat("oklch").getChannelRange("hue");
-      return color.toFormat("hsla").getChannelRange(channel);
-    case "saturation":
-    case "lightness":
-      if (color.getFormat() === "oklab" || color.getFormat() === "oklch") return color.getChannelRange(channel);
-      return color.toFormat("hsla").getChannelRange(channel);
-    case "brightness":
-      return color.toFormat("hsba").getChannelRange(channel);
-    case "a":
-    case "b":
-      return color.toFormat("oklab").getChannelRange(channel);
-    case "chroma":
-      return color.toFormat("oklch").getChannelRange(channel);
-    case "red":
-    case "green":
-    case "blue":
-      return color.toFormat("rgba").getChannelRange(channel);
-    default:
-      return color.getChannelRange(channel);
-  }
-}
-
-// ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.4/node_modules/@zag-js/color-picker/dist/utils/get-gamut-overlay-path.mjs
-function getGamutOverlayData(areaValue, axes, format, options) {
-  if (format !== "oklch" && format !== "oklab") return null;
-  if (axes.xChannel !== "saturation" || axes.yChannel !== "brightness") return null;
-  return buildDisplayP3GamutPath(areaValue.getChannelValue("hue"), options?.pixelRatio ?? 1);
-}
-function gamutOverlayRowCount(pixelRatio) {
-  return Math.min(200, Math.max(32, Math.round(80 * Math.max(1, pixelRatio))));
-}
-function buildDisplayP3GamutPath(hue, pixelRatio) {
-  const steps = gamutOverlayRowCount(pixelRatio);
-  const points = [];
-  for (let i = 0; i <= steps; i++) {
-    const brightness = i / steps;
-    if (brightness < 0.01) continue;
-    let lo = 0;
-    let hi = 1;
-    for (let j = 0; j < 20; j++) {
-      const mid = (lo + hi) / 2;
-      if (isDisplayP3HsvInSrgbGamut(hue, mid, brightness)) lo = mid;
-      else hi = mid;
-    }
-    const xp = Math.min(lo * 100, 100);
-    const yp = 100 - brightness * 100;
-    points.push({
-      x: xp,
-      y: yp
-    });
-  }
-  if (points.length < 2) return null;
-  const cmds = points.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`);
-  const labelY = 96;
-  let labelX = points[0].x;
-  for (let i = 0; i < points.length - 1; i++) {
-    const a = points[i], b = points[i + 1];
-    if (a.y >= labelY && b.y <= labelY || a.y <= labelY && b.y >= labelY) {
-      const t = (labelY - a.y) / (b.y - a.y);
-      labelX = a.x + t * (b.x - a.x);
-      break;
-    }
-  }
-  if (points[0].y < labelY) labelX = points[0].x;
-  return {
-    path: cmds.join(" "),
-    labelPosition: {
-      x: Math.min(labelX - 16, 99),
-      y: labelY
-    }
-  };
-}
-
-// ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.4/node_modules/@zag-js/color-picker/dist/utils/get-slider-background.mjs
-function getSliderBackgroundDirection(orientation, dir) {
-  if (orientation === "vertical") return "top";
-  else if (dir === "ltr") return "right";
-  else return "left";
-}
-var getSliderBackground = (props) => {
-  const { channel, value, dir, orientation } = props;
-  const bgDirection = getSliderBackgroundDirection(orientation, dir);
-  const fmt = value.getFormat();
-  switch (channel) {
-    case "hue":
-      if (fmt === "oklch") {
-        const L = value.getChannelValue("lightness");
-        const C = value.getChannelValue("chroma");
-        return `linear-gradient(to ${bgDirection} in oklch increasing hue, oklch(${L} ${C} 0), oklch(${L} ${C} 360))`;
-      }
-      return `linear-gradient(to ${bgDirection}, rgb(255, 0, 0) 0%, rgb(255, 255, 0) 17%, rgb(0, 255, 0) 33%, rgb(0, 255, 255) 50%, rgb(0, 0, 255) 67%, rgb(255, 0, 255) 83%, rgb(255, 0, 0) 100%)`;
-    case "lightness": {
-      const { minValue, maxValue } = value.getChannelRange(channel);
-      return `linear-gradient(to ${bgDirection}, ${value.withChannelValue(channel, minValue).toString("css")}, ${value.withChannelValue(channel, (maxValue - minValue) / 2).toString("css")}, ${value.withChannelValue(channel, maxValue).toString("css")})`;
-    }
-    case "saturation":
-    case "brightness":
-    case "red":
-    case "green":
-    case "blue":
-    case "alpha":
-    case "a":
-    case "b":
-    case "chroma": {
-      const { minValue, maxValue } = value.getChannelRange(channel);
-      let start = value.withChannelValue(channel, minValue).toString("css");
-      let end = value.withChannelValue(channel, maxValue).toString("css");
-      if (fmt === "oklab" && (channel === "a" || channel === "b")) return `linear-gradient(to ${bgDirection} in oklab, ${start}, ${end})`;
-      if (fmt === "oklch" && channel === "chroma") return `linear-gradient(to ${bgDirection} in oklch, ${start}, ${end})`;
-      return `linear-gradient(to ${bgDirection}, ${start}, ${end})`;
-    }
-    default:
-      throw new Error("Unknown color channel: " + channel);
-  }
+var defaultTranslations = {
+  triggerLabel: (valueAsString) => `select color. current color is ${valueAsString}`,
+  channelLabel: (channel) => channelLabels[channel],
+  areaThumbLabel: ({ xLabel, yLabel }) => `${xLabel} and ${yLabel}`,
+  areaThumbRoleDescription: "2d slider",
+  eyeDropperTriggerLabel: "Pick a color from the screen",
+  swatchTriggerLabel: (valueAsString) => `select ${valueAsString} as the color`,
+  formatTriggerLabel: (nextFormat) => `change color format to ${nextFormat}`,
+  formatSelectLabel: "change color format",
+  colorName: getColorName
 };
 
-// ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.4/node_modules/@zag-js/color-picker/dist/color-picker.connect.mjs
-function getDefaultDevicePixelRatio() {
-  if (typeof globalThis === "undefined") return 1;
-  const dpr = globalThis.devicePixelRatio;
-  return typeof dpr === "number" && Number.isFinite(dpr) ? dpr : 1;
-}
+// ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/color-picker/dist/color-picker.connect.mjs
+var AREA_KEYS = {
+  ArrowUp: {
+    axis: "y",
+    direction: 1
+  },
+  ArrowDown: {
+    axis: "y",
+    direction: -1
+  },
+  ArrowLeft: {
+    axis: "x",
+    direction: -1
+  },
+  ArrowRight: {
+    axis: "x",
+    direction: 1
+  },
+  PageUp: {
+    axis: "y",
+    direction: 1,
+    page: true
+  },
+  PageDown: {
+    axis: "y",
+    direction: -1,
+    page: true
+  },
+  Home: {
+    axis: "x",
+    direction: -1,
+    page: true
+  },
+  End: {
+    axis: "x",
+    direction: 1,
+    page: true
+  }
+};
 function connect(service, normalize) {
   const { context, send, prop, computed, state, scope, refs } = service;
   const layer = context.get("layer");
   const value = context.get("value");
+  const rendered = context.get("rendered");
+  const field = prop("field");
+  const labelId = field?.labelId ?? (rendered.label ? getLabelId(scope) : void 0);
   const format = context.get("format");
   const locale = prop("locale");
+  const translations = mergeWithDefault(defaultTranslations, prop("translations"));
   const areaValue = computed("areaValue");
   const valueAsString = computed("valueAsString");
   const disabled = computed("disabled");
@@ -1733,6 +1492,15 @@ function connect(service, normalize) {
   const invalid = !!prop("invalid");
   const required = !!prop("required");
   const interactive = computed("interactive");
+  const dir = prop("dir");
+  const fieldAttrs = {
+    "data-disabled": dataAttr(disabled),
+    "data-readonly": dataAttr(readOnly),
+    "data-invalid": dataAttr(invalid)
+  };
+  const eyeDropperSupported = context.get("platform").supportsEyeDropper;
+  const inSrgbGamut = isInSrgbGamut(value);
+  const colorName = translations.colorName(value);
   const dragging = state.hasTag("dragging");
   const open = state.hasTag("open");
   const focused = state.hasTag("focused");
@@ -1744,17 +1512,26 @@ function connect(service, normalize) {
     };
   };
   function resolveGamutOverlay(props = {}) {
-    const pixelRatio = props.pixelRatio ?? getDefaultDevicePixelRatio();
-    return getGamutOverlayData(areaValue, getAreaChannels(props), format, { pixelRatio });
+    if (format !== "oklch" && format !== "oklab") return null;
+    const { xChannel, yChannel } = getAreaChannels(props);
+    if (xChannel !== "saturation" || yChannel !== "brightness") return null;
+    const pixelRatio = props.pixelRatio ?? globalThis.devicePixelRatio ?? 1;
+    return getSrgbGamutPath(areaValue.getChannelValue("hue"), pixelRatio);
   }
+  const wideGamut = isWideGamutFormat(format);
+  const getAreaGradient = (props) => getColorAreaGradient(areaValue, {
+    ...getAreaChannels(props),
+    dir,
+    displayP3: wideGamut
+  });
   const currentPlacement = context.get("currentPlacement");
-  const currentPlacementSide = currentPlacement ? getPlacementSide(currentPlacement) : void 0;
+  const { side: currentPlacementSide, align: currentPlacementAlign } = getPlacementDetails(currentPlacement);
   const popperStyles = getPlacementStyles({
     ...prop("positioning"),
     placement: currentPlacement
   });
   function getSwatchTriggerState(props) {
-    const color = normalizeColor(props.value).toFormat(context.get("format"));
+    const color = normalizeColor(props.value).toFormat(format);
     return {
       value: color,
       valueAsString: color.toString("hex"),
@@ -1777,7 +1554,8 @@ function connect(service, normalize) {
       invalid,
       readOnly,
       placement: currentPlacement,
-      side: currentPlacementSide
+      side: currentPlacementSide,
+      align: currentPlacementAlign
     };
   }
   function getContentState() {
@@ -1786,7 +1564,8 @@ function connect(service, normalize) {
       nested: !!layer?.nested,
       hasNested: !!layer?.hasNested,
       placement: currentPlacement,
-      side: currentPlacementSide
+      side: currentPlacementSide,
+      align: currentPlacementAlign
     };
   }
   return {
@@ -1794,7 +1573,14 @@ function connect(service, normalize) {
     open,
     valueAsString,
     value,
-    isInSrgbGamut: isInSrgbGamut(value),
+    isInSrgbGamut: inSrgbGamut,
+    fitToGamut(gamut = "srgb") {
+      send({
+        type: "VALUE.SET",
+        value: toGamut(value, gamut),
+        src: "script"
+      });
+    },
     getGamutOverlay(props = {}) {
       return resolveGamutOverlay(props);
     },
@@ -1811,7 +1597,7 @@ function connect(service, normalize) {
       send({
         type: "VALUE.SET",
         value: normalizeColor(value2),
-        src: "set-color"
+        src: "script"
       });
     },
     getChannelValue(channel) {
@@ -1825,7 +1611,7 @@ function connect(service, normalize) {
       send({
         type: "VALUE.SET",
         value: color,
-        src: "set-channel"
+        src: "script"
       });
     },
     format: context.get("format"),
@@ -1833,7 +1619,7 @@ function connect(service, normalize) {
       send({
         type: "FORMAT.SET",
         format: format2,
-        src: "set-format"
+        src: "script"
       });
     },
     alpha: value.getChannelValue("alpha"),
@@ -1842,30 +1628,26 @@ function connect(service, normalize) {
       send({
         type: "VALUE.SET",
         value: color,
-        src: "set-alpha"
+        src: "script"
       });
     },
     getRootState,
     getRootProps() {
-      const rootState = getRootState();
       return normalize.element({
         ...parts.root.attrs(scope.id),
-        dir: prop("dir"),
-        "data-disabled": dataAttr(rootState.disabled),
-        "data-readonly": dataAttr(rootState.readOnly),
-        "data-invalid": dataAttr(rootState.invalid),
+        dir,
+        ...fieldAttrs,
+        "data-out-of-gamut": dataAttr(!inSrgbGamut),
         style: { "--value": value.toString("css") }
       });
     },
     getLabelProps() {
       return normalize.element({
         ...parts.label.attrs(scope.id),
-        dir: prop("dir"),
+        dir,
         id: getLabelId(scope),
         htmlFor: getHiddenInputId(scope),
-        "data-disabled": dataAttr(disabled),
-        "data-readonly": dataAttr(readOnly),
-        "data-invalid": dataAttr(invalid),
+        ...fieldAttrs,
         "data-required": dataAttr(required),
         "data-focus": dataAttr(focused),
         onClick(event) {
@@ -1877,10 +1659,8 @@ function connect(service, normalize) {
     getControlProps() {
       return normalize.element({
         ...parts.control.attrs(scope.id),
-        dir: prop("dir"),
-        "data-disabled": dataAttr(disabled),
-        "data-readonly": dataAttr(readOnly),
-        "data-invalid": dataAttr(invalid),
+        dir,
+        ...fieldAttrs,
         "data-state": open ? "open" : "closed",
         "data-focus": dataAttr(focused)
       });
@@ -1891,17 +1671,19 @@ function connect(service, normalize) {
       return normalize.button({
         ...parts.trigger.attrs(scope.id),
         id: getTriggerId(scope),
-        dir: prop("dir"),
+        dir,
         disabled: triggerState.disabled,
-        "aria-label": `select color. current color is ${valueAsString}`,
+        "aria-label": translations.triggerLabel(valueAsString),
         "aria-controls": getContentId(scope),
-        "aria-labelledby": getLabelId(scope),
+        "aria-labelledby": labelId ? `${labelId} ${getTriggerId(scope)}` : void 0,
+        "aria-describedby": field?.ariaDescribedby,
         "aria-haspopup": prop("inline") ? void 0 : "dialog",
         "data-disabled": dataAttr(triggerState.disabled),
         "data-readonly": dataAttr(triggerState.readOnly),
         "data-invalid": dataAttr(triggerState.invalid),
         "data-placement": triggerState.placement,
         "data-side": triggerState.side,
+        "data-align": triggerState.align,
         "aria-expanded": triggerState.open,
         "data-state": triggerState.open ? "open" : "closed",
         "data-focus": dataAttr(triggerState.focused),
@@ -1923,7 +1705,7 @@ function connect(service, normalize) {
     getPositionerProps() {
       return normalize.element({
         ...parts.positioner.attrs(scope.id),
-        dir: prop("dir"),
+        dir,
         ...getDismissableLayerAttrs(layer),
         style: {
           ...popperStyles.floating,
@@ -1937,11 +1719,13 @@ function connect(service, normalize) {
       return normalize.element({
         ...parts.content.attrs(scope.id),
         id: getContentId(scope),
-        dir: prop("dir"),
+        dir,
         role: prop("inline") ? void 0 : "dialog",
+        "aria-labelledby": !prop("inline") ? labelId : void 0,
         tabIndex: -1,
         "data-placement": contentState.placement,
         "data-side": contentState.side,
+        "data-align": contentState.align,
         "data-state": contentState.open ? "open" : "closed",
         hidden: !contentState.open,
         ...getDismissableLayerAttrs(layer),
@@ -1951,37 +1735,33 @@ function connect(service, normalize) {
     getValueTextProps() {
       return normalize.element({
         ...parts.valueText.attrs(scope.id),
-        dir: prop("dir"),
+        dir,
         "data-disabled": dataAttr(disabled),
         "data-focus": dataAttr(focused)
       });
     },
     getAreaProps(props = {}) {
       const { xChannel, yChannel } = getAreaChannels(props);
-      const { areaStyles } = getColorAreaGradient(areaValue, {
-        xChannel,
-        yChannel,
-        dir: prop("dir")
-      });
+      const { areaStyles } = getAreaGradient(props);
       return normalize.element({
         ...parts.area.attrs(scope.id),
         role: "group",
-        "data-invalid": dataAttr(invalid),
-        "data-disabled": dataAttr(disabled),
-        "data-readonly": dataAttr(readOnly),
+        ...fieldAttrs,
         onPointerDown(event) {
           if (!interactive) return;
           if (!isLeftClick(event)) return;
           if (isModifierKey(event)) return;
           const point = getEventPoint(event);
           send({
-            type: "AREA.POINTER_DOWN",
+            type: "POINTER_DOWN",
             point,
             channel: {
               xChannel,
               yChannel
             },
-            id: "area"
+            id: "area",
+            pointerId: event.pointerId,
+            src: "area-drag"
           });
           event.preventDefault();
         },
@@ -1994,17 +1774,10 @@ function connect(service, normalize) {
       });
     },
     getAreaBackgroundProps(props = {}) {
-      const { xChannel, yChannel } = getAreaChannels(props);
-      const { areaGradientStyles } = getColorAreaGradient(areaValue, {
-        xChannel,
-        yChannel,
-        dir: prop("dir")
-      });
+      const { areaGradientStyles } = getAreaGradient(props);
       return normalize.element({
         ...parts.areaBackground.attrs(scope.id),
-        "data-invalid": dataAttr(invalid),
-        "data-disabled": dataAttr(disabled),
-        "data-readonly": dataAttr(readOnly),
+        ...fieldAttrs,
         style: {
           position: "relative",
           touchAction: "none",
@@ -2038,42 +1811,40 @@ function connect(service, normalize) {
         xChannel,
         yChannel
       };
-      const dragPos = context.get("areaDragPosition");
-      const isRtl = prop("dir") === "rtl";
-      let xPercent;
-      let yPercent;
-      if (dragPos) {
-        xPercent = dragPos.x;
-        yPercent = dragPos.y;
-      } else {
-        xPercent = areaValue.getChannelValuePercent(xChannel);
-        yPercent = 1 - areaValue.getChannelValuePercent(yChannel);
-      }
-      const finalXPercent = isRtl ? 1 - xPercent : xPercent;
+      const { x, y } = context.get("areaDragPosition") ?? {
+        x: areaValue.getChannelValuePercent(xChannel),
+        y: 1 - areaValue.getChannelValuePercent(yChannel)
+      };
+      const xLabel = translations.channelLabel(xChannel);
+      const yLabel = translations.channelLabel(yChannel);
       const xRange = areaValue.getChannelRange(xChannel);
       const yRange = areaValue.getChannelRange(yChannel);
-      const color = areaValue.withChannelValue("alpha", 1).toString("css");
+      const xText = areaValue.formatChannelValue(xChannel, locale);
+      const yText = areaValue.formatChannelValue(yChannel, locale);
+      const color = fromAreaColor(areaValue.withChannelValue("alpha", 1), format).toString("css");
       return normalize.element({
         ...parts.areaThumb.attrs(scope.id),
         id: getAreaThumbId(scope),
-        dir: prop("dir"),
+        dir,
         tabIndex: disabled ? void 0 : 0,
-        "data-disabled": dataAttr(disabled),
-        "data-invalid": dataAttr(invalid),
-        "data-readonly": dataAttr(readOnly),
+        ...fieldAttrs,
         role: "slider",
         "aria-disabled": ariaAttr(disabled),
         "aria-invalid": ariaAttr(invalid),
         "aria-valuemin": xRange.minValue,
         "aria-valuemax": xRange.maxValue,
         "aria-valuenow": areaValue.getChannelValue(xChannel),
-        "aria-label": `${getChannelLabel(xChannel)} and ${getChannelLabel(yChannel)}`,
-        "aria-roledescription": "2d slider",
-        "aria-valuetext": `${getChannelLabel(xChannel)} ${areaValue.formatChannelValue(xChannel, locale)}, ${getChannelLabel(yChannel)} ${areaValue.formatChannelValue(yChannel, locale)}`,
+        "aria-label": translations.areaThumbLabel({
+          xLabel,
+          yLabel
+        }),
+        "aria-roledescription": translations.areaThumbRoleDescription,
+        "aria-valuetext": `${xLabel} ${xText}, ${yLabel} ${yText}, ${colorName}`,
+        "data-out-of-gamut": dataAttr(!inSrgbGamut),
         style: {
           position: "absolute",
-          left: `${finalXPercent * 100}%`,
-          top: `${yPercent * 100}%`,
+          left: `${(dir === "rtl" ? 1 - x : x) * 100}%`,
+          top: `${y * 100}%`,
           transform: "translate(-50%, -50%)",
           touchAction: "none",
           forcedColorAdjust: "none",
@@ -2091,72 +1862,20 @@ function connect(service, normalize) {
         onKeyDown(event) {
           if (event.defaultPrevented) return;
           if (!interactive) return;
-          const step = getEventStep(event);
-          const exec = {
-            ArrowUp() {
-              send({
-                type: "AREA.ARROW_UP",
-                channel,
-                step
-              });
-            },
-            ArrowDown() {
-              send({
-                type: "AREA.ARROW_DOWN",
-                channel,
-                step
-              });
-            },
-            ArrowLeft() {
-              send({
-                type: "AREA.ARROW_LEFT",
-                channel,
-                step
-              });
-            },
-            ArrowRight() {
-              send({
-                type: "AREA.ARROW_RIGHT",
-                channel,
-                step
-              });
-            },
-            PageUp() {
-              send({
-                type: "AREA.PAGE_UP",
-                channel,
-                step: yRange.pageSize
-              });
-            },
-            PageDown() {
-              send({
-                type: "AREA.PAGE_DOWN",
-                channel,
-                step: yRange.pageSize
-              });
-            },
-            Home() {
-              send({
-                type: "AREA.HOME",
-                channel,
-                step: xRange.pageSize
-              });
-            },
-            End() {
-              send({
-                type: "AREA.END",
-                channel,
-                step: xRange.pageSize
-              });
-            },
-            Escape(event2) {
-              event2.stopPropagation();
-            }
-          }[getEventKey(event, { dir: prop("dir") })];
-          if (exec) {
-            exec(event);
-            event.preventDefault();
-          }
+          const key = getEventKey(event, { dir });
+          if (key === "Escape") event.stopPropagation();
+          const move = AREA_KEYS[key];
+          if (move) {
+            const isX = move.axis === "x";
+            const step = move.page ? (isX ? xRange : yRange).pageSize : getEventStep(event);
+            send({
+              type: "CHANNEL.STEP",
+              channel: isX ? xChannel : yChannel,
+              step: move.direction * step,
+              src: "keyboard"
+            });
+          } else if (key !== "Escape") return;
+          event.preventDefault();
         }
       });
     },
@@ -2191,12 +1910,14 @@ function connect(service, normalize) {
           if (isModifierKey(event)) return;
           const point = getEventPoint(event);
           send({
-            type: "CHANNEL_SLIDER.POINTER_DOWN",
+            type: "POINTER_DOWN",
             channel,
             format: format2,
             point,
             id: channel,
-            orientation
+            orientation,
+            pointerId: event.pointerId,
+            src: "channel-drag"
           });
           event.preventDefault();
         },
@@ -2217,12 +1938,7 @@ function connect(service, normalize) {
         style: {
           position: "relative",
           forcedColorAdjust: "none",
-          backgroundImage: getSliderBackground({
-            orientation,
-            channel,
-            dir: prop("dir"),
-            value: normalizedValue
-          })
+          backgroundImage: getChannelGradient(normalizedValue, channel, orientation === "vertical" ? "top" : dir === "rtl" ? "left" : "right")
         }
       });
     },
@@ -2254,11 +1970,11 @@ function connect(service, normalize) {
       const normalizedValue = format2 ? value.toFormat(format2) : areaValue;
       const channelRange = normalizedValue.getChannelRange(channel);
       const channelValue = normalizedValue.getChannelValue(channel);
-      const offset = (channelValue - channelRange.minValue) / (channelRange.maxValue - channelRange.minValue);
-      const isRtl = prop("dir") === "rtl";
-      const finalOffset = orientation === "horizontal" && isRtl ? 1 - offset : offset;
+      const valueText = normalizedValue.formatChannelValue(channel, locale);
+      const offset = (context.get("activeId") === channel ? context.get("sliderDragPercent") : null) ?? normalizedValue.getChannelValuePercent(channel);
+      const thumbColor = getChannelThumbColor(areaValue, channel).toString("css");
       const placementStyles = orientation === "horizontal" ? {
-        left: `${finalOffset * 100}%`,
+        left: `${(dir === "rtl" ? 1 - offset : offset) * 100}%`,
         top: "50%"
       } : {
         top: `${(1 - offset) * 100}%`,
@@ -2268,7 +1984,7 @@ function connect(service, normalize) {
         ...parts.channelSliderThumb.attrs(scope.id),
         id: getChannelSliderThumbId(scope, channel),
         role: "slider",
-        "aria-label": getChannelLabel(channel),
+        "aria-label": translations.channelLabel(channel),
         tabIndex: disabled ? void 0 : 0,
         "data-channel": channel,
         "data-disabled": dataAttr(disabled),
@@ -2279,11 +1995,12 @@ function connect(service, normalize) {
         "aria-valuemax": channelRange.maxValue,
         "aria-valuemin": channelRange.minValue,
         "aria-valuenow": channelValue,
-        "aria-valuetext": normalizedValue.formatChannelValue(channel, locale),
+        "aria-valuetext": channel === "alpha" ? valueText : `${valueText}, ${colorName}`,
         style: {
           forcedColorAdjust: "none",
           position: "absolute",
-          background: getChannelDisplayColor(areaValue, channel).toString("css"),
+          "--color": thumbColor,
+          background: thumbColor,
           ...placementStyles
         },
         onFocus() {
@@ -2296,78 +2013,31 @@ function connect(service, normalize) {
         onKeyDown(event) {
           if (event.defaultPrevented) return;
           if (!interactive) return;
-          const step = getEventStep(event) * channelRange.step;
-          const exec = {
-            ArrowUp() {
-              send({
-                type: "CHANNEL_SLIDER.ARROW_UP",
-                channel,
-                format: format2,
-                step
-              });
-            },
-            ArrowDown() {
-              send({
-                type: "CHANNEL_SLIDER.ARROW_DOWN",
-                channel,
-                format: format2,
-                step
-              });
-            },
-            ArrowLeft() {
-              send({
-                type: "CHANNEL_SLIDER.ARROW_LEFT",
-                channel,
-                format: format2,
-                step
-              });
-            },
-            ArrowRight() {
-              send({
-                type: "CHANNEL_SLIDER.ARROW_RIGHT",
-                channel,
-                format: format2,
-                step
-              });
-            },
-            PageUp() {
-              send({
-                type: "CHANNEL_SLIDER.PAGE_UP",
-                channel,
-                format: format2,
-                step: channelRange.pageSize
-              });
-            },
-            PageDown() {
-              send({
-                type: "CHANNEL_SLIDER.PAGE_DOWN",
-                channel,
-                format: format2,
-                step: channelRange.pageSize
-              });
-            },
-            Home() {
-              send({
-                type: "CHANNEL_SLIDER.HOME",
-                channel,
-                format: format2
-              });
-            },
-            End() {
-              send({
-                type: "CHANNEL_SLIDER.END",
-                channel,
-                format: format2
-              });
-            },
-            Escape(event2) {
-              event2.stopPropagation();
-            }
-          }[getEventKey(event, { dir: prop("dir") })];
-          if (exec) {
-            exec(event);
-            event.preventDefault();
+          if (event.key === "Escape") {
+            event.stopPropagation();
+            return;
           }
+          const move = getEventMove(event, { dir });
+          if (!move) return;
+          if ("bound" in move) send({
+            type: "CHANNEL.STEP",
+            channel,
+            format: format2,
+            bound: move.bound,
+            src: "keyboard"
+          });
+          else {
+            const { pageSize, step } = channelRange;
+            const size = event.key.startsWith("Page") ? pageSize : move.size === "large" ? step * 10 : step;
+            send({
+              type: "CHANNEL.STEP",
+              channel,
+              format: format2,
+              step: move.direction * size,
+              src: "keyboard"
+            });
+          }
+          event.preventDefault();
         }
       });
     },
@@ -2378,17 +2048,15 @@ function connect(service, normalize) {
       const draft = refs.get("channelDraft");
       return normalize.input({
         ...parts.channelInput.attrs(scope.id),
-        dir: prop("dir"),
+        dir,
         type: isTextField ? "text" : "number",
         "data-channel": channel,
-        "aria-label": getChannelLabel(channel),
+        "aria-label": translations.channelLabel(channel),
         "aria-invalid": ariaAttr(invalid),
         spellCheck: false,
         autoComplete: "off",
         disabled,
-        "data-disabled": dataAttr(disabled),
-        "data-invalid": dataAttr(invalid),
-        "data-readonly": dataAttr(readOnly),
+        ...fieldAttrs,
         readOnly,
         defaultValue: draft?.channel === channel ? draft.value : getChannelValue(value, channel),
         min: channelRange?.minValue,
@@ -2417,13 +2085,16 @@ function connect(service, normalize) {
         },
         onBlur(event) {
           if (!interactive) return;
+          const edited = refs.get("channelDraft")?.channel === channel;
           refs.set("channelDraft", null);
           const value2 = isTextField ? event.currentTarget.value : event.currentTarget.valueAsNumber;
           send({
             type: "CHANNEL_INPUT.BLUR",
             channel,
             value: value2,
-            isTextField
+            isTextField,
+            edited,
+            src: "channel-input"
           });
         },
         onKeyDown(event) {
@@ -2437,7 +2108,8 @@ function connect(service, normalize) {
               type: "CHANNEL_INPUT.CHANGE",
               channel,
               value: value2,
-              isTextField
+              isTextField,
+              src: "channel-input"
             });
           };
           const stepBy = (direction) => {
@@ -2465,6 +2137,7 @@ function connect(service, normalize) {
     },
     getHiddenInputProps() {
       return normalize.input({
+        ...parts.hiddenInput.attrs(scope.id),
         type: "text",
         disabled,
         name: prop("name"),
@@ -2480,12 +2153,12 @@ function connect(service, normalize) {
       return normalize.button({
         ...parts.eyeDropperTrigger.attrs(scope.id),
         type: "button",
-        dir: prop("dir"),
-        disabled,
-        "data-disabled": dataAttr(disabled),
-        "data-invalid": dataAttr(invalid),
-        "data-readonly": dataAttr(readOnly),
-        "aria-label": "Pick a color from the screen",
+        dir,
+        disabled: disabled || !eyeDropperSupported,
+        ...fieldAttrs,
+        "data-disabled": dataAttr(disabled || !eyeDropperSupported),
+        "data-unsupported": dataAttr(!eyeDropperSupported),
+        "aria-label": translations.eyeDropperTriggerLabel,
         onClick() {
           if (!interactive) return;
           send({ type: "EYEDROPPER.CLICK" });
@@ -2504,9 +2177,9 @@ function connect(service, normalize) {
       return normalize.button({
         ...parts.swatchTrigger.attrs(scope.id),
         disabled: swatchState.disabled,
-        dir: prop("dir"),
+        dir,
         type: "button",
-        "aria-label": `select ${swatchState.valueAsString} as the color`,
+        "aria-label": props.label ?? translations.swatchTriggerLabel(swatchState.valueAsString),
         "aria-pressed": swatchState.checked,
         "data-state": swatchState.checked ? "checked" : "unchecked",
         "data-value": swatchState.valueAsString,
@@ -2529,7 +2202,7 @@ function connect(service, normalize) {
       const swatchState = getSwatchTriggerState(props);
       return normalize.element({
         ...parts.swatchIndicator.attrs(scope.id),
-        dir: prop("dir"),
+        dir,
         hidden: !swatchState.checked
       });
     },
@@ -2539,8 +2212,9 @@ function connect(service, normalize) {
       const color = swatchState.value.toString(respectAlpha ? "css" : "hex");
       return normalize.element({
         ...parts.swatch.attrs(scope.id),
-        dir: prop("dir"),
+        dir,
         "data-state": swatchState.checked ? "checked" : "unchecked",
+        "data-out-of-gamut": dataAttr(!isInSrgbGamut(swatchState.value)),
         "data-value": swatchState.valueAsString,
         style: {
           "--color": color,
@@ -2552,9 +2226,9 @@ function connect(service, normalize) {
     getFormatTriggerProps() {
       return normalize.button({
         ...parts.formatTrigger.attrs(scope.id),
-        dir: prop("dir"),
+        dir,
         type: "button",
-        "aria-label": `change color format to ${getNextFormat(format)}`,
+        "aria-label": translations.formatTriggerLabel(getNextFormat(format)),
         onClick(event) {
           if (event.currentTarget.disabled) return;
           const nextFormat = getNextFormat(format);
@@ -2569,8 +2243,8 @@ function connect(service, normalize) {
     getFormatSelectProps() {
       return normalize.select({
         ...parts.formatSelect.attrs(scope.id),
-        "aria-label": "change color format",
-        dir: prop("dir"),
+        "aria-label": translations.formatSelectLabel,
+        dir,
         defaultValue: format,
         disabled,
         onChange(event) {
@@ -2592,42 +2266,18 @@ var formats = [
   "oklab",
   "oklch"
 ];
-var formatRegex = new RegExp(`^(${formats.join("|")})$`);
-function getNextFormat(format) {
-  const index = formats.indexOf(format);
-  return formats[index + 1] ?? formats[0];
-}
+var getNextFormat = (format) => formats[(formats.indexOf(format) + 1) % formats.length];
 function assertFormat(format) {
-  if (formatRegex.test(format)) return format;
+  if (formats.includes(format)) return format;
   throw new Error(`Unsupported color format: ${format}`);
 }
 
-// ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.4/node_modules/@zag-js/color-picker/dist/color-picker.parse.mjs
+// ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/color-picker/dist/color-picker.parse.mjs
 var parse = (colorString) => {
   return parseColor(colorString);
 };
 
-// ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.4/node_modules/@zag-js/color-picker/dist/utils/get-area-format.mjs
-function getAreaFormat(format) {
-  if (format.startsWith("hsl")) return "hsla";
-  if (format.startsWith("hsb")) return "hsba";
-  if (format === "oklab") return "hsba";
-  if (format === "oklch") return "hsba";
-  return "hsba";
-}
-
-// ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.4/node_modules/@zag-js/color-picker/dist/utils/is-valid-hex.mjs
-var HEX_REGEX = /^[0-9a-fA-F]{3,8}$/;
-function isValidHex(value) {
-  return HEX_REGEX.test(value);
-}
-function prefixHex(value) {
-  if (value.startsWith("#")) return value;
-  if (isValidHex(value)) return `#${value}`;
-  return value;
-}
-
-// ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.4/node_modules/@zag-js/color-picker/dist/color-picker.machine.mjs
+// ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/color-picker/dist/color-picker.machine.mjs
 var { and } = createGuards();
 var hashObject = (obj) => {
   let hash = "";
@@ -2635,6 +2285,21 @@ var hashObject = (obj) => {
   return hash;
 };
 var DEFAULT_COLOR = parse("#000000");
+var OPEN = [{
+  guard: "isOpenControlled",
+  actions: ["invokeOnOpen"]
+}, {
+  target: "open",
+  actions: ["invokeOnOpen", "setInitialFocus"]
+}];
+var OPEN_ON = {
+  "CONTROLLED.OPEN": {
+    target: "open",
+    actions: ["setInitialFocus"]
+  },
+  OPEN,
+  "TRIGGER.CLICK": OPEN
+};
 var machine = createMachine({
   props({ props }) {
     const color = props.value ?? props.defaultValue ?? DEFAULT_COLOR;
@@ -2643,8 +2308,11 @@ var machine = createMachine({
       locale: "en-US",
       defaultValue: DEFAULT_COLOR,
       defaultFormat: color.getFormat(),
-      openAutoFocus: true,
       ...props,
+      disabled: props.disabled || props.field?.disabled,
+      invalid: props.invalid || props.field?.invalid,
+      required: props.required || props.field?.required,
+      readOnly: props.readOnly || props.field?.readOnly,
       positioning: {
         placement: "bottom",
         ...props.positioning
@@ -2656,17 +2324,18 @@ var machine = createMachine({
   },
   refs() {
     return {
+      valueReason: void 0,
       focusFrame: AnimationFrame.create(),
       inputSyncFrame: AnimationFrame.create(),
       formatSyncFrame: AnimationFrame.create(),
       channelDraft: null
     };
   },
-  context({ prop, bindable, getContext }) {
+  context({ prop, bindable, getContext, getEvent, getRefs }) {
     return {
       layer: bindable(() => ({ defaultValue: null })),
       value: bindable(() => ({
-        defaultValue: prop("defaultValue").toFormat(prop("format") ?? prop("defaultFormat")),
+        defaultValue: fitGamut(prop, prop("defaultValue").toFormat(prop("format") ?? prop("defaultFormat"))),
         value: prop("value")?.toFormat(prop("format") ?? prop("defaultFormat")),
         isEqual(a, b) {
           return b != null && a.isEqual(b);
@@ -2676,9 +2345,11 @@ var machine = createMachine({
         },
         onChange(value) {
           const format = getContext().get("format");
+          const reason = getRefs().get("valueReason") ?? getValueChangeReason(getEvent());
           prop("onValueChange")?.({
             value,
-            valueAsString: value.toString(format)
+            valueAsString: value.toString(format),
+            reason
           });
         }
       })),
@@ -2686,16 +2357,23 @@ var machine = createMachine({
         defaultValue: prop("defaultFormat"),
         value: prop("format"),
         onChange(format) {
-          prop("onFormatChange")?.({ format });
+          const reason = getEvent().src;
+          prop("onFormatChange")?.({
+            format,
+            reason
+          });
         }
       })),
       activeId: bindable(() => ({ defaultValue: null })),
       activeChannel: bindable(() => ({ defaultValue: null })),
       activeOrientation: bindable(() => ({ defaultValue: null })),
-      editedColor: bindable(() => ({ defaultValue: null })),
+      areaColor: bindable(() => ({ defaultValue: null })),
       areaDragPosition: bindable(() => ({ defaultValue: null })),
+      sliderDragPercent: bindable(() => ({ defaultValue: null })),
       fieldsetDisabled: bindable(() => ({ defaultValue: false })),
+      rendered: bindable(() => ({ defaultValue: { label: true } })),
       restoreFocus: bindable(() => ({ defaultValue: true })),
+      platform: bindable(() => ({ defaultValue: { supportsEyeDropper: false } })),
       currentPlacement: bindable(() => ({ defaultValue: void 0 }))
     };
   },
@@ -2707,20 +2385,37 @@ var machine = createMachine({
     areaValue: ({ context }) => {
       const value = context.get("value");
       const format = context.get("format");
-      const editedColor = context.get("editedColor");
-      if (editedColor?.toFormat(format).isEqual(value)) return editedColor;
-      return value.toFormat(getAreaFormat(format));
+      return getAreaColor(value, format, context.get("areaColor"));
     }
   },
-  effects: ["trackFormControl"],
-  entry: ["syncFormatSelectElement"],
+  effects: [
+    "trackFormControl",
+    "detectPlatform",
+    "trackRenderedElements"
+  ],
+  entry: ["syncFormatSelectElement", "syncAreaColor"],
   exit: ["cancelFrames"],
-  watch({ prop, context, action, track }) {
+  watch({ prop, context, action, track, computed, send }) {
+    track([() => computed("disabled"), () => prop("readOnly")], () => {
+      if (!computed("disabled") && !prop("readOnly")) return;
+      send({
+        type: "POINTER_UP",
+        src: context.get("activeId") === "area" ? "area-drag" : "channel-drag"
+      });
+    });
     track([() => context.hash("value")], () => {
-      action(["syncInputElements", "dispatchChangeEvent"]);
+      action([
+        "syncAreaColor",
+        "syncInputElements",
+        "dispatchChangeEvent"
+      ]);
     });
     track([() => context.get("format")], () => {
-      action(["syncFormatSelectElement", "syncValueWithFormat"]);
+      action([
+        "syncFormatSelectElement",
+        "syncValueWithFormat",
+        "syncAreaColor"
+      ]);
     });
     track([() => prop("open")], () => {
       action(["toggleVisibility"]);
@@ -2737,24 +2432,7 @@ var machine = createMachine({
     idle: {
       tags: ["closed"],
       on: {
-        "CONTROLLED.OPEN": {
-          target: "open",
-          actions: ["setInitialFocus"]
-        },
-        OPEN: [{
-          guard: "isOpenControlled",
-          actions: ["invokeOnOpen"]
-        }, {
-          target: "open",
-          actions: ["invokeOnOpen", "setInitialFocus"]
-        }],
-        "TRIGGER.CLICK": [{
-          guard: "isOpenControlled",
-          actions: ["invokeOnOpen"]
-        }, {
-          target: "open",
-          actions: ["invokeOnOpen", "setInitialFocus"]
-        }],
+        ...OPEN_ON,
         "CHANNEL_INPUT.FOCUS": {
           target: "focused",
           actions: ["setActiveChannel"]
@@ -2765,24 +2443,7 @@ var machine = createMachine({
       id: "color-picker-focused",
       tags: ["closed", "focused"],
       on: {
-        "CONTROLLED.OPEN": {
-          target: "open",
-          actions: ["setInitialFocus"]
-        },
-        OPEN: [{
-          guard: "isOpenControlled",
-          actions: ["invokeOnOpen"]
-        }, {
-          target: "open",
-          actions: ["invokeOnOpen", "setInitialFocus"]
-        }],
-        "TRIGGER.CLICK": [{
-          guard: "isOpenControlled",
-          actions: ["invokeOnOpen"]
-        }, {
-          target: "open",
-          actions: ["invokeOnOpen", "setInitialFocus"]
-        }],
+        ...OPEN_ON,
         "CHANNEL_INPUT.FOCUS": { actions: ["setActiveChannel"] },
         "CHANNEL_INPUT.BLUR": {
           target: "idle",
@@ -2793,7 +2454,7 @@ var machine = createMachine({
     },
     open: {
       tags: ["open"],
-      effects: ["trackPositioning", "trackDismissableElement"],
+      effects: ["trackPositioning", "trackPopup"],
       exit: ["clearContentChannelDraft"],
       initial: "idle",
       on: {
@@ -2834,40 +2495,17 @@ var machine = createMachine({
             target: "#color-picker-focused",
             actions: ["invokeOnClose"]
           }],
-          "AREA.POINTER_DOWN": {
+          POINTER_DOWN: {
             target: "dragging",
             actions: [
               "setActiveChannel",
-              "setAreaColorFromPoint",
-              "focusAreaThumb"
+              "setColorFromPoint",
+              "focusThumb"
             ]
           },
           "AREA.FOCUS": { actions: ["setActiveChannel"] },
-          "CHANNEL_SLIDER.POINTER_DOWN": {
-            target: "dragging",
-            actions: [
-              "setActiveChannel",
-              "setChannelColorFromPoint",
-              "focusChannelThumb"
-            ]
-          },
           "CHANNEL_SLIDER.FOCUS": { actions: ["setActiveChannel"] },
-          "AREA.ARROW_LEFT": { actions: ["decrementAreaXChannel", "invokeOnChangeEnd"] },
-          "AREA.ARROW_RIGHT": { actions: ["incrementAreaXChannel", "invokeOnChangeEnd"] },
-          "AREA.ARROW_UP": { actions: ["incrementAreaYChannel", "invokeOnChangeEnd"] },
-          "AREA.ARROW_DOWN": { actions: ["decrementAreaYChannel", "invokeOnChangeEnd"] },
-          "AREA.PAGE_UP": { actions: ["incrementAreaYChannel", "invokeOnChangeEnd"] },
-          "AREA.PAGE_DOWN": { actions: ["decrementAreaYChannel", "invokeOnChangeEnd"] },
-          "AREA.HOME": { actions: ["decrementAreaXChannel", "invokeOnChangeEnd"] },
-          "AREA.END": { actions: ["incrementAreaXChannel", "invokeOnChangeEnd"] },
-          "CHANNEL_SLIDER.ARROW_LEFT": { actions: ["decrementChannel", "invokeOnChangeEnd"] },
-          "CHANNEL_SLIDER.ARROW_RIGHT": { actions: ["incrementChannel", "invokeOnChangeEnd"] },
-          "CHANNEL_SLIDER.ARROW_UP": { actions: ["incrementChannel", "invokeOnChangeEnd"] },
-          "CHANNEL_SLIDER.ARROW_DOWN": { actions: ["decrementChannel", "invokeOnChangeEnd"] },
-          "CHANNEL_SLIDER.PAGE_UP": { actions: ["incrementChannel", "invokeOnChangeEnd"] },
-          "CHANNEL_SLIDER.PAGE_DOWN": { actions: ["decrementChannel", "invokeOnChangeEnd"] },
-          "CHANNEL_SLIDER.HOME": { actions: ["setChannelToMin", "invokeOnChangeEnd"] },
-          "CHANNEL_SLIDER.END": { actions: ["setChannelToMax", "invokeOnChangeEnd"] },
+          "CHANNEL.STEP": { actions: ["stepChannel", "invokeOnChangeEnd"] },
           "CHANNEL_INPUT.BLUR": { actions: ["setChannelColorFromInput"] },
           "SWATCH_TRIGGER.CLICK": [
             {
@@ -2894,15 +2532,10 @@ var machine = createMachine({
         dragging: {
           tags: ["dragging"],
           exit: ["clearActiveChannel"],
-          effects: ["trackPointerMove", "disableTextSelection"],
+          effects: ["trackDrag", "disableTextSelection"],
           on: {
-            "AREA.POINTER_MOVE": { actions: ["setAreaColorFromPoint", "focusAreaThumb"] },
-            "AREA.POINTER_UP": {
-              target: "idle",
-              actions: ["invokeOnChangeEnd"]
-            },
-            "CHANNEL_SLIDER.POINTER_MOVE": { actions: ["setChannelColorFromPoint", "focusChannelThumb"] },
-            "CHANNEL_SLIDER.POINTER_UP": {
+            POINTER_MOVE: { actions: ["setColorFromPoint", "focusThumb"] },
+            POINTER_UP: {
               target: "idle",
               actions: ["invokeOnChangeEnd"]
             }
@@ -2918,6 +2551,14 @@ var machine = createMachine({
       shouldRestoreFocus: ({ context }) => !!context.get("restoreFocus")
     },
     effects: {
+      trackRenderedElements({ context, scope }) {
+        return trackRenderedParts({
+          getContainerEl: () => getRootEl(scope),
+          getRootNode: () => scope.getRootNode(),
+          parts: { label: () => getLabelEl(scope) },
+          onChange: (rendered) => context.set("rendered", rendered)
+        });
+      },
       trackPositioning({ context, prop, scope }) {
         if (prop("inline")) return;
         if (!context.get("currentPlacement")) context.set("currentPlacement", prop("positioning")?.placement);
@@ -2931,32 +2572,32 @@ var machine = createMachine({
           }
         });
       },
-      trackDismissableElement({ context, scope, prop, send }) {
+      trackPopup({ context, scope, prop, send }) {
         if (prop("inline")) return;
-        const getContentEl$1 = () => getContentEl(scope);
-        return trackDismissableElement(getContentEl$1, {
+        return trackPopup(() => getContentEl(scope), () => ({
           type: "popover",
-          onLayerChange(layer) {
-            context.set("layer", layer);
-          },
-          exclude: getTriggerEl(scope),
-          defer: true,
+          modal: false,
+          manageFocus: false,
+          id: scope.id,
+          parentId: prop("parentId"),
           getRootNode: scope.getRootNode,
-          onInteractOutside(event) {
-            prop("onInteractOutside")?.(event);
-            if (event.defaultPrevented) return;
-            context.set("restoreFocus", !(event.detail.focusable || event.detail.contextmenu));
-          },
-          onPointerDownOutside: prop("onPointerDownOutside"),
-          onFocusOutside: prop("onFocusOutside"),
-          onDismiss(event) {
+          getTriggerEls: () => [getTriggerEl(scope)],
+          persistentElements: prop("persistentElements"),
+          onLayerChange: (layer) => context.set("layer", layer),
+          dismissable: prop("dismissable"),
+          onDismiss(details) {
+            const { reason } = details;
+            if (isDismissedFromOutside(details)) context.set("restoreFocus", !(details.focusable || details.contextmenu));
             send({
               type: "INTERACT_OUTSIDE",
-              src: getDismissReason(event),
-              focusVisible: event?.type === "keydown"
+              src: reason,
+              focusVisible: reason === "escape-key"
             });
           }
-        });
+        }));
+      },
+      detectPlatform({ context, scope }) {
+        context.set("platform", { supportsEyeDropper: "EyeDropper" in scope.getWin() });
       },
       trackFormControl({ context, scope, send }) {
         const inputEl = getHiddenInputEl(scope);
@@ -2968,23 +2609,28 @@ var machine = createMachine({
             send({
               type: "VALUE.SET",
               value: context.initial("value"),
-              src: "form.reset"
+              src: "form-reset"
             });
           }
         });
       },
-      trackPointerMove({ context, scope, event, send }) {
-        return trackPointerMove(scope.getDoc(), {
-          onPointerMove({ point }) {
+      trackDrag({ scope, event, send }) {
+        return trackDrag(scope.getDoc(), {
+          startPoint: event.point,
+          pointerId: event.pointerId,
+          onMove({ point }) {
             send({
-              type: context.get("activeId") === "area" ? "AREA.POINTER_MOVE" : "CHANNEL_SLIDER.POINTER_MOVE",
+              type: "POINTER_MOVE",
               point,
               format: event.format,
-              orientation: context.get("activeOrientation") ?? void 0
+              src: event.src
             });
           },
-          onPointerUp() {
-            send({ type: context.get("activeId") === "area" ? "AREA.POINTER_UP" : "CHANNEL_SLIDER.POINTER_UP" });
+          onEnd() {
+            send({
+              type: "POINTER_UP",
+              src: event.src
+            });
           }
         });
       },
@@ -2996,18 +2642,22 @@ var machine = createMachine({
       }
     },
     actions: {
-      openEyeDropper({ scope, context, prop }) {
+      openEyeDropper(params) {
+        const { scope, context, prop, refs } = params;
         const win = scope.getWin();
         if (!("EyeDropper" in win)) return;
         new win.EyeDropper().open().then(({ sRGBHex }) => {
-          const format = context.get("value").getFormat();
-          const color = parseColor(sRGBHex).toFormat(format);
-          context.set("value", color);
+          const color = toValue(params, parseColor(sRGBHex));
+          setValueWithReason({
+            context,
+            refs
+          }, color, "eyedropper");
           return color;
         }).then((value) => {
           prop("onValueChangeEnd")?.({
             value,
-            valueAsString: value.toString(context.get("format"))
+            valueAsString: value.toString(context.get("format")),
+            reason: "eyedropper"
           });
         }).catch(() => void 0);
       },
@@ -3021,29 +2671,35 @@ var machine = createMachine({
         context.set("activeId", null);
         context.set("activeOrientation", null);
         context.set("areaDragPosition", null);
+        context.set("sliderDragPercent", null);
       },
-      setAreaColorFromPoint(params) {
+      setColorFromPoint(params) {
         const { context, event, scope, prop } = params;
-        const { xChannel, yChannel } = event.channel || context.get("activeChannel");
-        const percent = getAreaValueFromPoint(scope, event.point, prop("dir"));
+        const id = context.get("activeId");
+        const dir = prop("dir");
+        if (id === "area") {
+          const { xChannel, yChannel } = context.get("activeChannel");
+          const percent2 = getAreaValueFromPoint(scope, event.point, dir);
+          if (!percent2) return;
+          context.set("areaDragPosition", percent2);
+          editColor(params, event.format, (color) => color.withChannelValue(xChannel, color.getChannelPercentValue(xChannel, percent2.x)).withChannelValue(yChannel, color.getChannelPercentValue(yChannel, 1 - percent2.y)));
+          return;
+        }
+        const channel = id;
+        const percent = getChannelSliderValueFromPoint(scope, event.point, channel, dir);
         if (!percent) return;
-        context.set("areaDragPosition", {
-          x: percent.x,
-          y: percent.y
+        const sliderPercent = context.get("activeOrientation") === "vertical" ? percent.y : percent.x;
+        context.set("sliderDragPercent", sliderPercent);
+        editColor(params, event.format, (color) => color.withChannelValue(channel, color.getChannelPercentValue(channel, sliderPercent)));
+      },
+      setValue(params) {
+        params.context.set("value", toValue(params, params.event.value));
+      },
+      syncAreaColor({ context, computed }) {
+        context.set("areaColor", {
+          color: computed("areaValue"),
+          value: context.get("value")
         });
-        editColor(params, event.format, (color) => color.withChannelValue(xChannel, color.getChannelPercentValue(xChannel, percent.x)).withChannelValue(yChannel, color.getChannelPercentValue(yChannel, 1 - percent.y)));
-      },
-      setChannelColorFromPoint(params) {
-        const { context, event, scope, prop } = params;
-        const channel = event.channel || context.get("activeId");
-        const percent = getChannelSliderValueFromPoint(scope, event.point, channel, prop("dir"));
-        if (!percent) return;
-        const channelPercent = (event.orientation || context.get("activeOrientation") || "horizontal") === "horizontal" ? percent.x : percent.y;
-        editColor(params, event.format, (color) => color.withChannelValue(channel, color.getChannelPercentValue(channel, channelPercent)));
-      },
-      setValue({ context, event }) {
-        const format = context.get("format");
-        context.set("value", event.value.toFormat(format));
       },
       setFormat({ context, event }) {
         context.set("format", event.format);
@@ -3058,80 +2714,56 @@ var machine = createMachine({
       syncInputElements({ context, scope, refs }) {
         syncChannelInputs(refs, scope, context.get("value"));
       },
-      invokeOnChangeEnd({ context, prop, computed }) {
+      invokeOnChangeEnd({ context, prop, computed, event }) {
         prop("onValueChangeEnd")?.({
           value: context.get("value"),
-          valueAsString: computed("valueAsString")
+          valueAsString: computed("valueAsString"),
+          reason: getValueChangeReason(event)
         });
       },
-      setChannelColorFromInput({ context, event, scope, prop, refs }) {
+      setChannelColorFromInput(params) {
+        const { context, event, scope, prop, refs } = params;
+        if (event.type === "CHANNEL_INPUT.BLUR" && !event.edited) return;
         const { channel, isTextField, value } = event;
-        const currentAlpha = context.get("value").getChannelValue("alpha");
+        const current = context.get("value");
+        const format = context.get("format");
+        const alpha = current.getChannelValue("alpha");
         let color;
         if (channel === "alpha") {
-          let valueAsNumber = parseFloat(value);
-          valueAsNumber = Number.isNaN(valueAsNumber) ? currentAlpha : valueAsNumber;
-          color = context.get("value").withChannelValue("alpha", valueAsNumber);
-        } else if (isTextField) color = tryCatch(() => {
-          const parseValue = channel === "hex" ? prefixHex(value) : value;
-          return parse(parseValue).withChannelValue("alpha", currentAlpha).toFormat(context.get("format"));
-        }, () => context.get("value"));
+          const n = parseFloat(value);
+          color = current.withChannelValue("alpha", Number.isNaN(n) ? alpha : n);
+        } else if (isTextField) color = tryCatch(() => parse(channel === "hex" ? prefixHex(value) : value).withChannelValue("alpha", alpha), () => current);
         else {
-          const current = context.get("value").toFormat(context.get("format"));
-          const valueAsNumber = Number.isNaN(value) ? current.getChannelValue(channel) : value;
-          color = current.withChannelValue(channel, valueAsNumber);
+          const inFormat = current.toFormat(format);
+          color = Number.isNaN(value) ? inFormat : inFormat.withChannelValue(channel, value);
         }
-        syncChannelInputs(refs, scope, context.get("value"), color);
+        color = toValue(params, color);
+        syncChannelInputs(refs, scope, current, color);
         context.set("value", color);
         prop("onValueChangeEnd")?.({
           value: color,
-          valueAsString: color.toString(context.get("format"))
+          valueAsString: color.toString(format),
+          reason: getValueChangeReason(event)
         });
       },
-      incrementChannel(params) {
-        const { channel, format, step } = params.event;
-        editColor(params, format, (color) => color.incrementChannel(channel, step));
-      },
-      decrementChannel(params) {
-        const { channel, format, step } = params.event;
-        editColor(params, format, (color) => color.decrementChannel(channel, step));
-      },
-      incrementAreaXChannel(params) {
-        const { channel, step } = params.event;
-        editColor(params, void 0, (color) => color.incrementChannel(channel.xChannel, step));
-      },
-      decrementAreaXChannel(params) {
-        const { channel, step } = params.event;
-        editColor(params, void 0, (color) => color.decrementChannel(channel.xChannel, step));
-      },
-      incrementAreaYChannel(params) {
-        const { channel, step } = params.event;
-        editColor(params, void 0, (color) => color.incrementChannel(channel.yChannel, step));
-      },
-      decrementAreaYChannel(params) {
-        const { channel, step } = params.event;
-        editColor(params, void 0, (color) => color.decrementChannel(channel.yChannel, step));
-      },
-      setChannelToMax(params) {
-        const { channel, format } = params.event;
-        editColor(params, format, (color) => color.withChannelValue(channel, color.getChannelRange(channel).maxValue));
-      },
-      setChannelToMin(params) {
-        const { channel, format } = params.event;
-        editColor(params, format, (color) => color.withChannelValue(channel, color.getChannelRange(channel).minValue));
-      },
-      focusAreaThumb({ scope, refs }) {
-        refs.get("focusFrame").request(() => {
-          getAreaThumbEl(scope)?.focus({ preventScroll: true });
+      stepChannel(params) {
+        const { channel, format, step, bound } = params.event;
+        editColor(params, format, (color) => {
+          if (!bound) return color.incrementChannel(channel, step);
+          const { minValue, maxValue } = color.getChannelRange(channel);
+          return color.withChannelValue(channel, bound === "min" ? minValue : maxValue);
         });
       },
-      focusChannelThumb({ event, scope, refs }) {
+      focusThumb({ context, scope, refs }) {
+        const id = context.get("activeId");
         refs.get("focusFrame").request(() => {
-          getChannelSliderThumbEl(scope, event.channel)?.focus({ preventScroll: true });
+          (id === "area" ? getAreaThumbEl(scope) : getChannelSliderThumbEl(scope, id))?.focus({
+            preventScroll: true,
+            focusVisible: false
+          });
         });
       },
       setInitialFocus({ prop, scope, refs }) {
-        if (!prop("openAutoFocus")) return;
         refs.get("focusFrame").request(() => {
           const element = getInitialFocus({
             root: getContentEl(scope),
@@ -3141,12 +2773,14 @@ var machine = createMachine({
           element.focus({ preventScroll: true });
         });
       },
-      setReturnFocus({ scope, event, refs }) {
+      setReturnFocus({ scope, event, refs, prop }) {
+        const finalFocusEl = prop("finalFocusEl");
+        if (finalFocusEl === false) return;
         const contentEl = getContentEl(scope);
         const focusOptions = getReturnFocusOptions(event);
         refs.get("focusFrame").request(() => {
           if (isFocusOutside(scope.getActiveElement(), [contentEl])) return;
-          getTriggerEl(scope)?.focus(focusOptions);
+          (finalFocusEl?.() ?? getTriggerEl(scope))?.focus(focusOptions);
         });
       },
       syncFormatSelectElement({ context, scope, refs }) {
@@ -3157,11 +2791,15 @@ var machine = createMachine({
         refs.get("inputSyncFrame").cancel();
         refs.get("formatSyncFrame").cancel();
       },
-      syncValueWithFormat({ context }) {
+      syncValueWithFormat(params) {
+        const { context, refs } = params;
         const value = context.get("value");
-        const newValue = value.toFormat(context.get("format"));
+        const newValue = toValue(params, value);
         if (newValue.isEqual(value)) return;
-        context.set("value", newValue);
+        setValueWithReason({
+          context,
+          refs
+        }, newValue, "format-change");
       },
       invokeOnOpen({ prop, context, event }) {
         if (prop("inline")) return;
@@ -3208,15 +2846,51 @@ function getOpenChangeReason(event) {
   return event.src;
 }
 function getReturnFocusOptions(event) {
-  return event.focusVisible ?? event.previousEvent?.focusVisible ? {
+  const focusVisible = event.focusVisible ?? event.previousEvent?.focusVisible;
+  return focusVisible == null ? { preventScroll: true } : {
     preventScroll: true,
-    focusVisible: true
-  } : { preventScroll: true };
+    focusVisible
+  };
 }
-function editColor({ context, computed }, format, edit) {
-  const next = edit(format ? context.get("value").toFormat(format) : computed("areaValue"));
-  context.set("editedColor", next);
-  context.set("value", next.toFormat(context.get("format")));
+function fitGamut(prop, color) {
+  const gamut = prop("gamut");
+  return gamut ? toGamut(color, gamut) : color;
+}
+function toValue(params, color, hueSource) {
+  const { context, prop } = params;
+  const format = context.get("format");
+  if (color.getFormat() === format) return fitGamut(prop, color);
+  return fitGamut(prop, withHueOf(color.toFormat(format), hueSource ?? getHueSource(params, color)));
+}
+function getHueSource({ context, computed }, color) {
+  if (hasHue(color) && !isHuePowerless(color)) return color;
+  const value = context.get("value");
+  if (hasHue(value)) return value;
+  return getAreaHueColor(computed("areaValue"), context.get("format"));
+}
+function editColor(params, format, edit) {
+  const { context, computed } = params;
+  if (!format) {
+    const next2 = edit(computed("areaValue"));
+    const valueFormat = context.get("format");
+    const value = toValue(params, withHueOf(fromAreaColor(next2, valueFormat), getAreaHueColor(next2, valueFormat)));
+    context.set("areaColor", {
+      color: next2,
+      value
+    });
+    context.set("value", value);
+    return;
+  }
+  const next = edit(context.get("value").toFormat(format));
+  context.set("value", toValue(params, next, hasHue(next) ? next : void 0));
+}
+function getValueChangeReason(event) {
+  return event.src;
+}
+function setValueWithReason({ context, refs }, value, reason) {
+  refs.set("valueReason", reason);
+  context.set("value", value);
+  refs.set("valueReason", void 0);
 }
 
 // components/color-picker.ts

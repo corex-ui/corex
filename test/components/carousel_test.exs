@@ -115,11 +115,11 @@ defmodule Corex.CarouselTest do
     end
   end
 
-  describe "Connect.item_group/1" do
+  describe "Connect.viewport/1" do
     test "returns item group attributes for horizontal" do
       assigns = %{id: "test-carousel", orientation: "horizontal", dir: "ltr"}
-      result = Connect.item_group(assigns)
-      assert result["id"] == "carousel:test-carousel:item-group"
+      result = Connect.viewport(assigns)
+      assert result["id"] == "carousel:test-carousel:viewport"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
     end
   end

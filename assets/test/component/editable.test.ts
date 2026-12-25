@@ -5,7 +5,7 @@ import { editableTree } from "../helpers/component-smoke";
 describe("Editable", () => {
   it("render includes preview and input parts", () => {
     const el = editableTree();
-    const c = new Editable(el, { id: el.id, defaultValue: "Edit me" });
+    const c = new Editable(el, { id: el.id, getValueText: () => "Edit me" });
     c.render();
     expect(el.querySelector("[data-editable-preview]")).toBeTruthy();
     expect(el.querySelector("[data-editable-input]")).toBeTruthy();
@@ -19,7 +19,7 @@ describe("Editable", () => {
     hidden.id = `${el.id}-value`;
     hidden.setAttribute("data-editable-form-value", "");
     el.appendChild(hidden);
-    const c = new Editable(el, { id: el.id, defaultValue: "Saved" });
+    const c = new Editable(el, { id: el.id, getValueText: () => "Saved" });
     c.init();
     expect(hidden.value).toBe("Saved");
     c.destroy();

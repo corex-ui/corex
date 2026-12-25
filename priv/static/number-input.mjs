@@ -1,16 +1,44 @@
 import {
+  createNumberParser
+} from "./chunks/chunk-QJYK6FGA.mjs";
+import "./chunks/chunk-FJFJYKXU.mjs";
+import {
+  requestPointerLock
+} from "./chunks/chunk-6FAYS764.mjs";
+import "./chunks/chunk-5PMDW55Y.mjs";
+import "./chunks/chunk-G37B2RO6.mjs";
+import {
+  LONG_PRESS_STYLE,
+  trackLongPress
+} from "./chunks/chunk-3NLKE25K.mjs";
+import "./chunks/chunk-XU6KMDRB.mjs";
+import {
+  recordCursor,
+  restoreCursor,
+  setCaretToEnd
+} from "./chunks/chunk-CTIW43LU.mjs";
+import "./chunks/chunk-4YBCP5B3.mjs";
+import "./chunks/chunk-WE5UQLGX.mjs";
+import {
   dispatchFormInputEvents,
   markUsed,
   syncFormInput,
   syncHiddenInputValue
-} from "./chunks/chunk-422EUDLN.mjs";
+} from "./chunks/chunk-NLISW7U2.mjs";
+import {
+  dispatchInputValueEvent,
+  isInternalChangeEvent,
+  setElementValue,
+  trackFormControl
+} from "./chunks/chunk-26SH5X2E.mjs";
 import {
   formatDisplayValue,
   mergeFormatOptions,
   mountNumberBinding,
   readUpdatedServerNumber,
   resolveNumberInputSubmitValue
-} from "./chunks/chunk-ZGXHBDA3.mjs";
+} from "./chunks/chunk-JWFD6LO2.mjs";
+import "./chunks/chunk-GFZUNJEL.mjs";
 import {
   emitResponse,
   idMatches,
@@ -30,14 +58,16 @@ import {
   clampValue,
   corexPart,
   createAnatomy,
+  createSharedMutationObserver,
   createZagLiveHook,
   dataAttr,
+  decimalsOf,
   decrementValue,
-  dispatchInputValueEvent,
   getBoolean,
   getDir,
+  getEventMove,
   getEventPoint,
-  getEventStepValue,
+  getInputType,
   getNativeEvent,
   getNumber,
   getString,
@@ -46,7 +76,6 @@ import {
   isComposingEvent,
   isFirefox,
   isIPhone,
-  isInternalChangeEvent,
   isIos,
   isLeftClick,
   isModifierKey,
@@ -54,29 +83,22 @@ import {
   isValueWithinRange,
   memo,
   mergeWithDefault,
-  observeAttributes,
   partSelector,
   raf,
-  recordCursor,
-  requestPointerLock,
-  restoreCursor,
   roundToDpr,
-  roundToStepPrecision,
-  setCaretToEnd,
-  setElementValue,
   setup,
+  snapValueToStepDirection,
   syncInputFormAssociation,
   toPx,
-  trackFormControl,
   visuallyHiddenStyle,
   wrap
-} from "./chunks/chunk-ZEER4TUN.mjs";
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+number-input@2.0.0-next.4/node_modules/@zag-js/number-input/dist/number-input.anatomy.mjs
-var anatomy = createAnatomy("numberInput").parts("root", "label", "input", "control", "valueText", "incrementTrigger", "decrementTrigger", "scrubber", "scrubberCursor");
+// ../node_modules/.pnpm/@zag-js+number-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/number-input/dist/number-input.anatomy.mjs
+var anatomy = createAnatomy("numberInput").parts("root", "label", "input", "control", "valueText", "incrementTrigger", "decrementTrigger", "scrubber", "scrubberCursor", "hiddenInput");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+number-input@2.0.0-next.4/node_modules/@zag-js/number-input/dist/number-input.dom.mjs
+// ../node_modules/.pnpm/@zag-js+number-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/number-input/dist/number-input.dom.mjs
 var getInputId = (ctx) => ctx.ids?.input ?? `${ctx.id}:input`;
 var getLabelId = (ctx) => ctx.ids?.label ?? `${ctx.id}:label`;
 var getHiddenInputId = (ctx) => ctx.ids?.hiddenInput ?? `${ctx.id}:hidden-input`;
@@ -149,360 +171,32 @@ var getMousemoveValue = (ctx, opts) => {
   };
 };
 
-// ../node_modules/.pnpm/@zag-js+number-input@2.0.0-next.4/node_modules/@zag-js/number-input/dist/number-input.translations.mjs
+// ../node_modules/.pnpm/@zag-js+number-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/number-input/dist/number-input.translations.mjs
 var defaultTranslations = {
   incrementLabel: "increment value",
   decrementLabel: "decrease value",
   roleDescription: "number field"
 };
 
-// ../node_modules/.pnpm/@internationalized+number@3.6.9/node_modules/@internationalized/number/dist/private/NumberFormatter.mjs
-var $1dfb119a85e764e5$var$formatterCache = /* @__PURE__ */ new Map();
-var $1dfb119a85e764e5$var$supportsSignDisplay = false;
-try {
-  $1dfb119a85e764e5$var$supportsSignDisplay = new Intl.NumberFormat("de-DE", {
-    signDisplay: "exceptZero"
-  }).resolvedOptions().signDisplay === "exceptZero";
-} catch {
-}
-var $1dfb119a85e764e5$export$cc77c4ff7e8673c5 = class {
-  constructor(locale, options = {}) {
-    this.numberFormatter = $1dfb119a85e764e5$var$getCachedNumberFormatter(locale, options);
-    this.options = options;
-  }
-  /**
-  * Formats a number value as a string, according to the locale and options provided to the
-  * constructor.
-  */
-  format(value) {
-    let res = "";
-    if (!$1dfb119a85e764e5$var$supportsSignDisplay && this.options.signDisplay != null) res = $1dfb119a85e764e5$export$711b50b3c525e0f2(this.numberFormatter, this.options.signDisplay, value);
-    else res = this.numberFormatter.format(value);
-    return res;
-  }
-  /** Formats a number to an array of parts such as separators, digits, punctuation, and more. */
-  formatToParts(value) {
-    return this.numberFormatter.formatToParts(value);
-  }
-  /** Formats a number range as a string. */
-  formatRange(start, end) {
-    if (typeof this.numberFormatter.formatRange === "function") return this.numberFormatter.formatRange(start, end);
-    if (end < start) throw new RangeError("End date must be >= start date");
-    return `${this.format(start)} \u2013 ${this.format(end)}`;
-  }
-  /** Formats a number range as an array of parts. */
-  formatRangeToParts(start, end) {
-    if (typeof this.numberFormatter.formatRangeToParts === "function") return this.numberFormatter.formatRangeToParts(start, end);
-    if (end < start) throw new RangeError("End date must be >= start date");
-    let startParts = this.numberFormatter.formatToParts(start);
-    let endParts = this.numberFormatter.formatToParts(end);
-    return [
-      ...startParts.map((p) => ({
-        ...p,
-        source: "startRange"
-      })),
-      {
-        type: "literal",
-        value: " \u2013 ",
-        source: "shared"
-      },
-      ...endParts.map((p) => ({
-        ...p,
-        source: "endRange"
-      }))
-    ];
-  }
-  /** Returns the resolved formatting options based on the values passed to the constructor. */
-  resolvedOptions() {
-    let options = this.numberFormatter.resolvedOptions();
-    if (!$1dfb119a85e764e5$var$supportsSignDisplay && this.options.signDisplay != null) options = {
-      ...options,
-      signDisplay: this.options.signDisplay
-    };
-    return options;
-  }
-};
-function $1dfb119a85e764e5$var$getCachedNumberFormatter(locale, options = {}) {
-  let { numberingSystem } = options;
-  if (numberingSystem && locale.includes("-nu-")) {
-    if (!locale.includes("-u-")) locale += "-u-";
-    locale += `-nu-${numberingSystem}`;
-  }
-  let cacheKey = locale + (options ? Object.entries(options).sort((a, b) => a[0] < b[0] ? -1 : 1).join() : "");
-  if ($1dfb119a85e764e5$var$formatterCache.has(cacheKey)) return $1dfb119a85e764e5$var$formatterCache.get(cacheKey);
-  let numberFormatter = new Intl.NumberFormat(locale, options);
-  $1dfb119a85e764e5$var$formatterCache.set(cacheKey, numberFormatter);
-  return numberFormatter;
-}
-function $1dfb119a85e764e5$export$711b50b3c525e0f2(numberFormat, signDisplay, num) {
-  if (signDisplay === "auto") return numberFormat.format(num);
-  else if (signDisplay === "never") return numberFormat.format(Math.abs(num));
-  else {
-    let needsPositiveSign = false;
-    if (signDisplay === "always") needsPositiveSign = num > 0 || Object.is(num, 0);
-    else if (signDisplay === "exceptZero") {
-      if (Object.is(num, -0) || Object.is(num, 0)) num = Math.abs(num);
-      else needsPositiveSign = num > 0;
-    }
-    if (needsPositiveSign) {
-      let negative = numberFormat.format(-num);
-      let noSign = numberFormat.format(num);
-      let minus = negative.replace(noSign, "").replace(/\u200e|\u061C/, "");
-      if ([
-        ...minus
-      ].length !== 1) console.warn("@react-aria/i18n polyfill for NumberFormat signDisplay: Unsupported case");
-      let positive = negative.replace(noSign, "!!!").replace(minus, "+").replace("!!!", noSign);
-      return positive;
-    } else return numberFormat.format(num);
-  }
-}
-
-// ../node_modules/.pnpm/@internationalized+number@3.6.9/node_modules/@internationalized/number/dist/private/NumberParser.mjs
-var $eb76cf4feb040f77$var$CURRENCY_SIGN_REGEX = new RegExp("^.*\\(.*\\).*$");
-var $eb76cf4feb040f77$var$NUMBERING_SYSTEMS = [
-  "latn",
-  "arab",
-  "hanidec",
-  "deva",
-  "beng",
-  "fullwide"
-];
-var $eb76cf4feb040f77$export$cd11ab140839f11d = class {
-  constructor(locale, options = {}) {
-    this.locale = locale;
-    this.options = options;
-  }
-  /**
-  * Parses the given string to a number. Returns NaN if a valid number could not be parsed.
-  */
-  parse(value) {
-    return $eb76cf4feb040f77$var$getNumberParserImpl(this.locale, this.options, value).parse(value);
-  }
-  /**
-  * Returns whether the given string could potentially be a valid number. This should be used to
-  * validate user input as the user types. If a `minValue` or `maxValue` is provided, the validity
-  * of the minus/plus sign characters can be checked.
-  */
-  isValidPartialNumber(value, minValue, maxValue) {
-    return $eb76cf4feb040f77$var$getNumberParserImpl(this.locale, this.options, value).isValidPartialNumber(value, minValue, maxValue);
-  }
-  /**
-  * Returns a numbering system for which the given string is valid in the current locale.
-  * If no numbering system could be detected, the default numbering system for the current
-  * locale is returned.
-  */
-  getNumberingSystem(value) {
-    return $eb76cf4feb040f77$var$getNumberParserImpl(this.locale, this.options, value).options.numberingSystem;
-  }
-};
-var $eb76cf4feb040f77$var$numberParserCache = /* @__PURE__ */ new Map();
-function $eb76cf4feb040f77$var$getNumberParserImpl(locale, options, value) {
-  let defaultParser = $eb76cf4feb040f77$var$getCachedNumberParser(locale, options);
-  if (!locale.includes("-nu-") && !defaultParser.isValidPartialNumber(value)) {
-    for (let numberingSystem of $eb76cf4feb040f77$var$NUMBERING_SYSTEMS) if (numberingSystem !== defaultParser.options.numberingSystem) {
-      let parser = $eb76cf4feb040f77$var$getCachedNumberParser(locale + (locale.includes("-u-") ? "-nu-" : "-u-nu-") + numberingSystem, options);
-      if (parser.isValidPartialNumber(value)) return parser;
-    }
-  }
-  return defaultParser;
-}
-function $eb76cf4feb040f77$var$getCachedNumberParser(locale, options) {
-  let cacheKey = locale + (options ? Object.entries(options).sort((a, b) => a[0] < b[0] ? -1 : 1).join() : "");
-  let parser = $eb76cf4feb040f77$var$numberParserCache.get(cacheKey);
-  if (!parser) {
-    parser = new $eb76cf4feb040f77$var$NumberParserImpl(locale, options);
-    $eb76cf4feb040f77$var$numberParserCache.set(cacheKey, parser);
-  }
-  return parser;
-}
-var $eb76cf4feb040f77$var$NumberParserImpl = class {
-  constructor(locale, options = {}) {
-    this.locale = locale;
-    if (options.roundingIncrement !== 1 && options.roundingIncrement != null) {
-      if (options.maximumFractionDigits == null && options.minimumFractionDigits == null) {
-        options.maximumFractionDigits = 0;
-        options.minimumFractionDigits = 0;
-      } else if (options.maximumFractionDigits == null) options.maximumFractionDigits = options.minimumFractionDigits;
-      else if (options.minimumFractionDigits == null) options.minimumFractionDigits = options.maximumFractionDigits;
-    }
-    this.formatter = new Intl.NumberFormat(locale, options);
-    this.options = this.formatter.resolvedOptions();
-    this.symbols = $eb76cf4feb040f77$var$getSymbols(locale, this.formatter, this.options, options);
-    if (this.options.style === "percent" && ((this.options.minimumFractionDigits ?? 0) > 18 || (this.options.maximumFractionDigits ?? 0) > 18)) console.warn("NumberParser cannot handle percentages with greater than 18 decimal places, please reduce the number in your options.");
-  }
-  parse(value) {
-    let isGroupSymbolAllowed = this.formatter.resolvedOptions().useGrouping;
-    let fullySanitizedValue = this.sanitize(value);
-    if (!isGroupSymbolAllowed && this.symbols.group && fullySanitizedValue.includes(this.symbols.group)) return NaN;
-    else if (this.symbols.group) fullySanitizedValue = fullySanitizedValue.replaceAll(this.symbols.group, "");
-    if (this.symbols.decimal) fullySanitizedValue = fullySanitizedValue.replace(this.symbols.decimal, ".");
-    if (this.symbols.minusSign) fullySanitizedValue = fullySanitizedValue.replace(this.symbols.minusSign, "-");
-    fullySanitizedValue = fullySanitizedValue.replace(this.symbols.numeral, this.symbols.index);
-    if (this.options.style === "percent") {
-      let isNegative = fullySanitizedValue.indexOf("-");
-      fullySanitizedValue = fullySanitizedValue.replace("-", "");
-      fullySanitizedValue = fullySanitizedValue.replace("+", "");
-      let index = fullySanitizedValue.indexOf(".");
-      if (index === -1) index = fullySanitizedValue.length;
-      fullySanitizedValue = fullySanitizedValue.replace(".", "");
-      if (index - 2 === 0) fullySanitizedValue = `0.${fullySanitizedValue}`;
-      else if (index - 2 === -1) fullySanitizedValue = `0.0${fullySanitizedValue}`;
-      else if (index - 2 === -2) fullySanitizedValue = "0.00";
-      else fullySanitizedValue = `${fullySanitizedValue.slice(0, index - 2)}.${fullySanitizedValue.slice(index - 2)}`;
-      if (isNegative > -1) fullySanitizedValue = `-${fullySanitizedValue}`;
-    }
-    let newValue = fullySanitizedValue ? +fullySanitizedValue : NaN;
-    if (isNaN(newValue)) return NaN;
-    if (this.options.style === "percent") {
-      let options = {
-        ...this.options,
-        style: "decimal",
-        minimumFractionDigits: Math.min((this.options.minimumFractionDigits ?? 0) + 2, 20),
-        maximumFractionDigits: Math.min((this.options.maximumFractionDigits ?? 0) + 2, 20)
-      };
-      return new $eb76cf4feb040f77$export$cd11ab140839f11d(this.locale, options).parse(new (0, $1dfb119a85e764e5$export$cc77c4ff7e8673c5)(this.locale, options).format(newValue));
-    }
-    if (this.options.currencySign === "accounting" && $eb76cf4feb040f77$var$CURRENCY_SIGN_REGEX.test(value)) newValue = -1 * newValue;
-    return newValue;
-  }
-  sanitize(value) {
-    let isGroupSymbolAllowed = this.formatter.resolvedOptions().useGrouping;
-    if (this.symbols.noNumeralUnits.length > 0 && this.symbols.noNumeralUnits.find((obj) => obj.unit === value)) return this.symbols.noNumeralUnits.find((obj) => obj.unit === value).value.toString();
-    value = value.replace(this.symbols.literals, "");
-    if (this.symbols.minusSign) value = value.replace("-", this.symbols.minusSign);
-    if (this.options.numberingSystem === "arab") {
-      if (this.symbols.decimal) {
-        value = $eb76cf4feb040f77$var$replaceAll(value, ",", this.symbols.decimal);
-        value = $eb76cf4feb040f77$var$replaceAll(value, String.fromCharCode(1548), this.symbols.decimal);
-      }
-      if (this.symbols.group && isGroupSymbolAllowed) value = $eb76cf4feb040f77$var$replaceAll(value, ".", this.symbols.group);
-    }
-    if (this.symbols.group === "\u2019" && value.includes("'") && isGroupSymbolAllowed) value = $eb76cf4feb040f77$var$replaceAll(value, "'", this.symbols.group);
-    if (this.symbols.group === "'" && value.includes("\u2019") && isGroupSymbolAllowed) value = $eb76cf4feb040f77$var$replaceAll(value, "\u2019", this.symbols.group);
-    if (this.options.locale === "fr-FR" && this.symbols.group && isGroupSymbolAllowed) {
-      value = $eb76cf4feb040f77$var$replaceAll(value, " ", this.symbols.group);
-      value = $eb76cf4feb040f77$var$replaceAll(value, /\u00A0/g, this.symbols.group);
-    }
-    return value;
-  }
-  isValidPartialNumber(value, minValue = -Infinity, maxValue = Infinity) {
-    let isGroupSymbolAllowed = this.formatter.resolvedOptions().useGrouping;
-    value = this.sanitize(value);
-    if (this.symbols.minusSign && value.startsWith(this.symbols.minusSign) && minValue < 0) value = value.slice(this.symbols.minusSign.length);
-    else if (this.symbols.plusSign && value.startsWith(this.symbols.plusSign) && maxValue > 0) value = value.slice(this.symbols.plusSign.length);
-    if (this.symbols.decimal && value.indexOf(this.symbols.decimal) > -1 && this.options.maximumFractionDigits === 0) return false;
-    if (this.symbols.group && isGroupSymbolAllowed) value = $eb76cf4feb040f77$var$replaceAll(value, this.symbols.group, "");
-    value = value.replace(this.symbols.numeral, "");
-    if (this.symbols.decimal) value = value.replace(this.symbols.decimal, "");
-    return value.length === 0;
-  }
-};
-var $eb76cf4feb040f77$var$nonLiteralParts = /* @__PURE__ */ new Set([
-  "decimal",
-  "fraction",
-  "integer",
-  "minusSign",
-  "plusSign",
-  "group"
-]);
-var $eb76cf4feb040f77$var$pluralNumbers = [
-  0,
-  4,
-  2,
-  1,
-  11,
-  20,
-  3,
-  7,
-  100,
-  21,
-  0.1,
-  1.1
-];
-function $eb76cf4feb040f77$var$getSymbols(locale, formatter, intlOptions, originalOptions) {
-  let symbolFormatter = new Intl.NumberFormat(locale, {
-    ...intlOptions,
-    // Resets so we get the full range of symbols
-    minimumSignificantDigits: 1,
-    maximumSignificantDigits: 21,
-    roundingIncrement: 1,
-    roundingPriority: "auto",
-    roundingMode: "halfExpand",
-    useGrouping: true
+// ../node_modules/.pnpm/@zag-js+number-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/number-input/dist/number-input.utils.mjs
+var createFormatter = (locale, options = {}, step = 1) => {
+  const formatter = new Intl.NumberFormat(locale, options);
+  if (options.maximumFractionDigits != null || options.maximumSignificantDigits != null) return formatter;
+  const decimals = decimalsOf(step) - (options.style === "percent" ? 2 : 0);
+  const { maximumFractionDigits = 0, minimumFractionDigits = 0 } = formatter.resolvedOptions();
+  if (decimals <= maximumFractionDigits) return formatter;
+  return new Intl.NumberFormat(locale, {
+    ...options,
+    maximumFractionDigits: Math.min(Math.max(decimals, minimumFractionDigits), 100)
   });
-  let allParts = symbolFormatter.formatToParts(-10000.111);
-  let posAllParts = symbolFormatter.formatToParts(10000.111);
-  let pluralParts = $eb76cf4feb040f77$var$pluralNumbers.map((n) => symbolFormatter.formatToParts(n));
-  let noNumeralUnits = pluralParts.map((p, i) => {
-    let unit = p.find((p2) => p2.type === "unit");
-    if (unit && !p.some((p2) => p2.type === "integer" || p2.type === "fraction")) return {
-      unit: unit.value,
-      value: $eb76cf4feb040f77$var$pluralNumbers[i]
-    };
-    return null;
-  }).filter((p) => !!p);
-  let minusSign = allParts.find((p) => p.type === "minusSign")?.value ?? "-";
-  let plusSign = posAllParts.find((p) => p.type === "plusSign")?.value;
-  if (!plusSign && (originalOptions?.signDisplay === "exceptZero" || originalOptions?.signDisplay === "always")) plusSign = "+";
-  let decimalParts = new Intl.NumberFormat(locale, {
-    ...intlOptions,
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  }).formatToParts(1e-3);
-  let decimal = decimalParts.find((p) => p.type === "decimal")?.value;
-  let group = allParts.find((p) => p.type === "group")?.value;
-  let allPartsLiterals = allParts.filter((p) => !$eb76cf4feb040f77$var$nonLiteralParts.has(p.type)).map((p) => $eb76cf4feb040f77$var$escapeRegex(p.value));
-  let pluralPartsLiterals = pluralParts.flatMap((p) => p.filter((p2) => !$eb76cf4feb040f77$var$nonLiteralParts.has(p2.type)).map((p2) => $eb76cf4feb040f77$var$escapeRegex(p2.value)));
-  let sortedLiterals = [
-    .../* @__PURE__ */ new Set([
-      ...allPartsLiterals,
-      ...pluralPartsLiterals
-    ])
-  ].sort((a, b) => b.length - a.length);
-  let literals = sortedLiterals.length === 0 ? new RegExp("\\p{White_Space}|\\p{Cf}", "gu") : new RegExp(`${sortedLiterals.join("|")}|\\p{White_Space}|\\p{Cf}`, "gu");
-  let numerals = [
-    ...new Intl.NumberFormat(intlOptions.locale, {
-      useGrouping: false
-    }).format(9876543210)
-  ].reverse();
-  let indexes = new Map(numerals.map((d, i) => [
-    d,
-    i
-  ]));
-  let numeral = new RegExp(`[${numerals.join("")}]`, "g");
-  let index = (d) => String(indexes.get(d));
-  return {
-    minusSign,
-    plusSign,
-    decimal,
-    group,
-    literals,
-    numeral,
-    numerals,
-    index,
-    noNumeralUnits
-  };
-}
-function $eb76cf4feb040f77$var$replaceAll(str, find, replace) {
-  if (str.replaceAll) return str.replaceAll(find, replace);
-  return str.split(find).join(replace);
-}
-function $eb76cf4feb040f77$var$escapeRegex(string) {
-  return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-// ../node_modules/.pnpm/@zag-js+number-input@2.0.0-next.4/node_modules/@zag-js/number-input/dist/number-input.utils.mjs
-var createFormatter = (locale, options = {}) => {
-  return new Intl.NumberFormat(locale, options);
 };
 var createParser = (locale, options = {}) => {
-  return new $eb76cf4feb040f77$export$cd11ab140839f11d(locale, options);
+  return createNumberParser(locale, options);
 };
 var MINUS_SIGNS = /[\u2012\u2013\u2014\u2212\uFE63\uFF0D]/g;
-var PERSIAN_DIGITS = /[\u06F0-\u06F9]/g;
 var FULLWIDTH_DECIMAL = /\uFF0E/g;
 var FULLWIDTH_GROUP = /\uFF0C/g;
-var normalizeNumberText = (value) => value.replace(MINUS_SIGNS, "-").replace(PERSIAN_DIGITS, (d) => String(d.charCodeAt(0) - 1776)).replace(FULLWIDTH_DECIMAL, ".").replace(FULLWIDTH_GROUP, "");
+var normalizeNumberText = (value) => value.replace(MINUS_SIGNS, "-").replace(FULLWIDTH_DECIMAL, ".").replace(FULLWIDTH_GROUP, "");
 var parseValue = (input, params) => {
   const { computed } = params;
   const value = normalizeNumberText(input);
@@ -524,14 +218,8 @@ var getDefaultStep = (step, formatOptions) => {
   if (formatOptions?.style === "percent" && (step === void 0 || Number.isNaN(step))) defaultStep = 0.01;
   return defaultStep;
 };
-function snapToStep(value, base, step, direction) {
-  const tolerance = 1e-10;
-  const steps = (value - base) / step;
-  const snapped = direction > 0 ? Math.floor(steps + tolerance) : Math.ceil(steps - tolerance);
-  return roundToStepPrecision(base + snapped * step, step);
-}
 
-// ../node_modules/.pnpm/@zag-js+number-input@2.0.0-next.4/node_modules/@zag-js/number-input/dist/number-input.connect.mjs
+// ../node_modules/.pnpm/@zag-js+number-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/number-input/dist/number-input.connect.mjs
 function connect(service, normalize) {
   const { state, send, prop, scope, computed, context } = service;
   const focused = state.hasTag("focus");
@@ -553,6 +241,7 @@ function connect(service, normalize) {
       disabled,
       focused,
       invalid,
+      readOnly,
       scrubbing
     };
   }
@@ -630,6 +319,7 @@ function connect(service, normalize) {
         "data-disabled": dataAttr(rootState.disabled),
         "data-focus": dataAttr(rootState.focused),
         "data-invalid": dataAttr(rootState.invalid),
+        "data-readonly": dataAttr(rootState.readOnly),
         "data-scrubbing": dataAttr(rootState.scrubbing)
       });
     },
@@ -640,6 +330,7 @@ function connect(service, normalize) {
         "data-disabled": dataAttr(disabled),
         "data-focus": dataAttr(focused),
         "data-invalid": dataAttr(invalid),
+        "data-readonly": dataAttr(readOnly),
         "data-required": dataAttr(required),
         "data-scrubbing": dataAttr(scrubbing),
         id: getLabelId(scope),
@@ -660,6 +351,7 @@ function connect(service, normalize) {
         "data-focus": dataAttr(focused),
         "data-disabled": dataAttr(disabled),
         "data-invalid": dataAttr(invalid),
+        "data-readonly": dataAttr(readOnly),
         "data-scrubbing": dataAttr(scrubbing),
         "aria-invalid": ariaAttr(invalid)
       });
@@ -681,6 +373,8 @@ function connect(service, normalize) {
         ...parts.input.attrs(scope.id),
         dir: prop("dir"),
         id: getInputId(scope),
+        "aria-labelledby": prop("field")?.labelId,
+        "aria-describedby": prop("field")?.ariaDescribedby,
         defaultValue: context.get("inputValue"),
         pattern: prop("formatOptions") ? void 0 : prop("pattern"),
         inputMode,
@@ -689,6 +383,7 @@ function connect(service, normalize) {
         disabled: inputState.disabled,
         "data-disabled": dataAttr(inputState.disabled),
         readOnly: inputState.readOnly,
+        "data-readonly": dataAttr(inputState.readOnly),
         required: prop("required"),
         autoComplete: "off",
         autoCorrect: "off",
@@ -707,11 +402,12 @@ function connect(service, normalize) {
         },
         onInput(event) {
           const selection = recordCursor(event.currentTarget);
+          const src = getInputType(event) === "insertFromPaste" ? "input-paste" : "input-change";
           send({
             type: "INPUT.CHANGE",
             value: event.currentTarget.value,
             selection,
-            src: "input-change"
+            src
           });
         },
         onBeforeInput(event) {
@@ -727,76 +423,33 @@ function connect(service, normalize) {
           if (event.defaultPrevented) return;
           if (readOnly) return;
           if (isComposingEvent(event)) return;
-          const step = getEventStepValue(event, {
-            step: prop("step"),
-            largeStep: prop("largeStep"),
-            smallStep: prop("smallStep")
-          });
-          const exec = {
-            ArrowUp() {
-              send({
-                type: "INPUT.ARROW_UP",
-                step,
-                src: "keyboard"
-              });
-              event.preventDefault();
-              event.stopPropagation();
-            },
-            ArrowDown() {
-              send({
-                type: "INPUT.ARROW_DOWN",
-                step,
-                src: "keyboard"
-              });
-              event.preventDefault();
-              event.stopPropagation();
-            },
-            PageUp() {
-              send({
-                type: "INPUT.ARROW_UP",
-                step,
-                src: "keyboard"
-              });
-              event.preventDefault();
-              event.stopPropagation();
-            },
-            PageDown() {
-              send({
-                type: "INPUT.ARROW_DOWN",
-                step,
-                src: "keyboard"
-              });
-              event.preventDefault();
-              event.stopPropagation();
-            },
-            Home() {
-              if (isModifierKey(event) || min == null) return;
-              send({
-                type: "INPUT.HOME",
-                src: "keyboard"
-              });
-              event.preventDefault();
-              event.stopPropagation();
-            },
-            End() {
-              if (isModifierKey(event) || max == null) return;
-              send({
-                type: "INPUT.END",
-                src: "keyboard"
-              });
-              event.preventDefault();
-              event.stopPropagation();
-            },
-            Enter(event2) {
-              const selection = recordCursor(event2.currentTarget);
-              send({
-                type: "INPUT.ENTER",
-                selection,
-                src: "keyboard"
-              });
-            }
-          }[event.key];
-          exec?.(event);
+          if (event.key === "Enter") {
+            const selection = recordCursor(event.currentTarget);
+            send({
+              type: "INPUT.ENTER",
+              selection,
+              src: "keyboard"
+            });
+            return;
+          }
+          const move = getEventMove(event, { arrows: "vertical" });
+          if (!move) return;
+          if ("bound" in move) {
+            if (isModifierKey(event) || (move.bound === "min" ? min : max) == null) return;
+            send({
+              type: move.bound === "min" ? "INPUT.HOME" : "INPUT.END",
+              src: "keyboard"
+            });
+          } else {
+            const step = move.size === "large" ? prop("largeStep") : move.size === "small" ? prop("smallStep") : prop("step");
+            send({
+              type: move.direction > 0 ? "INPUT.ARROW_UP" : "INPUT.ARROW_DOWN",
+              step,
+              src: "keyboard"
+            });
+          }
+          event.preventDefault();
+          event.stopPropagation();
         }
       });
     },
@@ -816,6 +469,7 @@ function connect(service, normalize) {
         });
       };
       return normalize.input({
+        ...parts.hiddenInput.attrs(scope.id),
         type: "number",
         id: getHiddenInputId(scope),
         name: prop("name"),
@@ -850,6 +504,7 @@ function connect(service, normalize) {
         tabIndex: -1,
         "aria-controls": getInputId(scope),
         "data-scrubbing": dataAttr(scrubbing),
+        style: LONG_PRESS_STYLE,
         onClick(event) {
           if (decrementTriggerState.disabled || event.detail !== 0) return;
           send({
@@ -863,38 +518,13 @@ function connect(service, normalize) {
           send({
             type: "TRIGGER.PRESS_DOWN",
             direction: -1,
+            pointerId: event.pointerId,
             pointerType: event.pointerType,
+            point: getEventPoint(event),
             src: "decrement-trigger"
           });
           if (event.pointerType === "mouse") event.preventDefault();
           if (event.pointerType === "touch") event.currentTarget?.focus({ preventScroll: true });
-        },
-        onPointerUp(event) {
-          send({
-            type: "TRIGGER.PRESS_UP",
-            direction: -1,
-            pointerType: event.pointerType,
-            src: "decrement-trigger"
-          });
-        },
-        onPointerLeave(event) {
-          if (decrementTriggerState.disabled) return;
-          send({
-            type: "TRIGGER.PRESS_UP",
-            direction: -1,
-            pointerType: event.pointerType,
-            cancelled: true,
-            src: "decrement-trigger"
-          });
-        },
-        onPointerCancel(event) {
-          send({
-            type: "TRIGGER.PRESS_UP",
-            direction: -1,
-            pointerType: event.pointerType,
-            cancelled: true,
-            src: "decrement-trigger"
-          });
         }
       });
     },
@@ -911,6 +541,7 @@ function connect(service, normalize) {
         tabIndex: -1,
         "aria-controls": getInputId(scope),
         "data-scrubbing": dataAttr(scrubbing),
+        style: LONG_PRESS_STYLE,
         onClick(event) {
           if (incrementTriggerState.disabled || event.detail !== 0) return;
           send({
@@ -923,37 +554,13 @@ function connect(service, normalize) {
           send({
             type: "TRIGGER.PRESS_DOWN",
             direction: 1,
+            pointerId: event.pointerId,
             pointerType: event.pointerType,
+            point: getEventPoint(event),
             src: "increment-trigger"
           });
           if (event.pointerType === "mouse") event.preventDefault();
           if (event.pointerType === "touch") event.currentTarget?.focus({ preventScroll: true });
-        },
-        onPointerUp(event) {
-          send({
-            type: "TRIGGER.PRESS_UP",
-            direction: 1,
-            pointerType: event.pointerType,
-            src: "increment-trigger"
-          });
-        },
-        onPointerLeave(event) {
-          send({
-            type: "TRIGGER.PRESS_UP",
-            direction: 1,
-            pointerType: event.pointerType,
-            cancelled: true,
-            src: "increment-trigger"
-          });
-        },
-        onPointerCancel(event) {
-          send({
-            type: "TRIGGER.PRESS_UP",
-            direction: 1,
-            pointerType: event.pointerType,
-            cancelled: true,
-            src: "increment-trigger"
-          });
         }
       });
     },
@@ -1008,9 +615,9 @@ function connect(service, normalize) {
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+number-input@2.0.0-next.4/node_modules/@zag-js/number-input/dist/number-input.machine.mjs
-var { choose, guards, createMachine } = setup();
-var { not, and } = guards;
+// ../node_modules/.pnpm/@zag-js+number-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/number-input/dist/number-input.machine.mjs
+var disabledObserver = /* @__PURE__ */ createSharedMutationObserver({ attributeFilter: ["disabled"] });
+var { choose, not, and, createMachine } = setup();
 var machine = createMachine({
   props({ props }) {
     const step = getDefaultStep(props.step, props.formatOptions);
@@ -1027,6 +634,10 @@ var machine = createMachine({
       scrubberDirection: "horizontal",
       snapOnStep: false,
       ...props,
+      disabled: props.disabled || props.field?.disabled,
+      invalid: props.invalid || props.field?.invalid,
+      required: props.required || props.field?.required,
+      readOnly: props.readOnly || props.field?.readOnly,
       largeStep: props.largeStep ?? 10 * step,
       smallStep: props.smallStep ?? step / 10
     };
@@ -1038,6 +649,7 @@ var machine = createMachine({
     return {
       syncFrame: AnimationFrame.create(),
       pressDirection: 1,
+      pressPointer: null,
       focusFrame: AnimationFrame.create(),
       committedValue: prop("value") ?? prop("defaultValue") ?? null
     };
@@ -1060,7 +672,7 @@ var machine = createMachine({
           });
         }
       })),
-      inputValue: bindable(() => ({ defaultValue: formatNumber(prop("value") ?? prop("defaultValue"), createFormatter(prop("locale"), prop("formatOptions")), prop("formatOptions")) })),
+      inputValue: bindable(() => ({ defaultValue: formatNumber(prop("value") ?? prop("defaultValue"), createFormatter(prop("locale"), prop("formatOptions"), prop("step")), prop("formatOptions")) })),
       scrubberCursorPoint: bindable(() => ({
         defaultValue: null,
         hash(value) {
@@ -1101,7 +713,11 @@ var machine = createMachine({
     isDisabled: ({ prop, context }) => !!prop("disabled") || context.get("fieldsetDisabled"),
     canIncrement: ({ computed }) => !computed("isAtMax"),
     canDecrement: ({ computed }) => !computed("isAtMin"),
-    formatter: memo(({ prop }) => [prop("locale"), prop("formatOptions")], ([locale, formatOptions]) => createFormatter(locale, formatOptions)),
+    formatter: memo(({ prop }) => [
+      prop("locale"),
+      prop("formatOptions"),
+      prop("step")
+    ], ([locale, formatOptions, step]) => createFormatter(locale, formatOptions, step)),
     parser: memo(({ prop }) => [prop("locale"), prop("formatOptions")], ([locale, formatOptions]) => createParser(locale, formatOptions))
   },
   watch({ track, action, context, computed, prop }) {
@@ -1128,6 +744,7 @@ var machine = createMachine({
     "INPUT.FOCUS": { actions: ["invokeOnFocus"] },
     "VALUE.SET": { actions: ["setRawValue", "invokeOnValueCommit"] },
     "VALUE.CLEAR": { actions: ["clearValue", "invokeOnValueCommit"] },
+    "VALUE.RESET": { actions: ["resetValue"] },
     "VALUE.INCREMENT": { actions: ["increment", "invokeOnValueCommit"] },
     "VALUE.DECREMENT": { actions: ["decrement", "invokeOnValueCommit"] }
   },
@@ -1196,7 +813,7 @@ var machine = createMachine({
     pressed: {
       tags: ["focus"],
       initial: "waiting",
-      effects: ["trackButtonDisabled", "preventContextMenu"],
+      effects: ["trackButtonDisabled", "trackLongPress"],
       on: { "TRIGGER.PRESS_UP": [{
         guard: "isTouchPointer",
         target: "focused",
@@ -1207,7 +824,6 @@ var machine = createMachine({
       }] },
       states: {
         waiting: {
-          effects: ["waitForChangeDelay"],
           entry: choose([{
             guard: not("isTouchPointer"),
             actions: ["step"]
@@ -1228,16 +844,14 @@ var machine = createMachine({
                 actions: ["focusInput", "invokeOnValueCommit"]
               }
             ],
-            CHANGE_DELAY: {
+            HOLD: {
               target: "repeating",
-              guard: and("isInRange", "spinOnPress")
+              guard: and("isInRange", "spinOnPress"),
+              actions: ["step"]
             }
           }
         },
-        repeating: {
-          effects: ["spinValue"],
-          on: { SPIN: { actions: ["step"] } }
-        }
+        repeating: { on: { HOLD: { actions: ["step"] } } }
       }
     },
     scrubbing: {
@@ -1273,23 +887,33 @@ var machine = createMachine({
       isTouchTap: ({ event }) => !event.cancelled
     },
     effects: {
-      waitForChangeDelay({ send }) {
-        const id = setTimeout(() => {
-          send({ type: "CHANGE_DELAY" });
-        }, 400);
-        return () => clearTimeout(id);
-      },
-      preventContextMenu({ scope }) {
-        return addDomEvent(scope.getWin(), "contextmenu", (event) => event.preventDefault());
-      },
-      spinValue({ send, refs }) {
-        const id = setInterval(() => {
-          send({
-            type: "SPIN",
-            src: getPressSource(refs.get("pressDirection"))
-          });
-        }, 60);
-        return () => clearInterval(id);
+      trackLongPress({ scope, refs, send }) {
+        const pointer = refs.get("pressPointer");
+        if (!pointer) return;
+        const direction = refs.get("pressDirection");
+        const src = getPressSource(direction);
+        return trackLongPress(scope.getDoc(), {
+          startPoint: pointer.point,
+          pointerId: pointer.id,
+          target: getTriggerEl(scope, direction),
+          delay: 400,
+          interval: 60,
+          tolerance: pointer.type === "mouse" ? Infinity : 10,
+          onHold() {
+            send({
+              type: "HOLD",
+              src
+            });
+          },
+          onEnd({ cancelled }) {
+            send({
+              type: "TRIGGER.PRESS_UP",
+              pointerType: pointer.type,
+              cancelled,
+              src
+            });
+          }
+        });
       },
       detectPlatform({ context }) {
         context.set("platform", {
@@ -1298,14 +922,17 @@ var machine = createMachine({
           supportsPointerLock: !isSafari()
         });
       },
-      trackFormControl({ context, scope }) {
+      trackFormControl({ context, scope, send }) {
         const inputEl = getHiddenInputEl(scope) ?? getInputEl(scope);
         return trackFormControl(inputEl, {
           onFieldsetDisabledChange(disabled) {
             context.set("fieldsetDisabled", disabled);
           },
           onFormReset() {
-            context.set("value", context.initial("value") ?? null);
+            send({
+              type: "VALUE.RESET",
+              src: "form-reset"
+            });
           }
         });
       },
@@ -1315,14 +942,12 @@ var machine = createMachine({
       trackButtonDisabled({ refs, scope, send }) {
         const direction = refs.get("pressDirection");
         const btn = getTriggerEl(scope, direction);
-        return observeAttributes(btn, {
-          attributes: ["disabled"],
-          callback() {
-            send({
-              type: "TRIGGER.PRESS_UP",
-              src: getPressSource(direction)
-            });
-          }
+        if (!btn) return;
+        return disabledObserver.observe(btn, () => {
+          send({
+            type: "TRIGGER.PRESS_UP",
+            src: getPressSource(direction)
+          });
         });
       },
       attachWheelListener({ scope, send, prop }) {
@@ -1396,7 +1021,10 @@ var machine = createMachine({
         if (!prop("focusInputOnChange")) return;
         const inputEl = getInputEl(scope);
         if (scope.isActiveElement(inputEl)) return;
-        refs.get("focusFrame").request(() => inputEl?.focus({ preventScroll: true }));
+        refs.get("focusFrame").request(() => {
+          inputEl?.focus({ preventScroll: true });
+          setCaretToEnd(inputEl);
+        });
       },
       cancelFrames({ refs }) {
         refs.get("syncFrame").cancel();
@@ -1458,6 +1086,9 @@ var machine = createMachine({
         });
         if (!Number.isNaN(value)) context.set("value", normalizeZero(value));
       },
+      resetValue({ context }) {
+        context.set("value", context.initial("value") ?? null);
+      },
       clearValue({ context }) {
         context.set("value", null);
         context.set("inputValue", "");
@@ -1478,6 +1109,11 @@ var machine = createMachine({
       },
       setPressDirection({ refs, event }) {
         refs.set("pressDirection", event.direction);
+        refs.set("pressPointer", {
+          id: event.pointerId,
+          type: event.pointerType,
+          point: event.point
+        });
       },
       step({ event, refs, action }) {
         action([(event.direction ?? refs.get("pressDirection")) > 0 ? "increment" : "decrement"]);
@@ -1500,7 +1136,7 @@ var machine = createMachine({
         const value = context.get("value");
         if (value == null) return;
         prop("onValueInvalid")?.({
-          reason: value > computed("max") ? "rangeOverflow" : "rangeUnderflow",
+          reason: value > computed("max") ? "range-overflow" : "range-underflow",
           value,
           formattedValue: computed("formattedValue")
         });
@@ -1536,6 +1172,7 @@ var machine = createMachine({
           const unchanged = inputEl?.value === value;
           setElementValue(inputEl, value);
           if (!unchanged) restoreCursor(inputEl, sel);
+          else if (!event.selection) setCaretToEnd(inputEl);
         });
       },
       syncHiddenInput({ scope, context }) {
@@ -1590,7 +1227,7 @@ function setNumber({ context, prop, computed }, value) {
   }));
 }
 function getStepValue(value, step, direction, { prop, computed }) {
-  if (prop("snapOnStep")) value = snapToStep(value, prop("min") ?? 0, step, direction);
+  if (prop("snapOnStep")) value = snapValueToStepDirection(value, prop("min") ?? 0, step, direction);
   return clampValue(value, computed("min"), computed("max"));
 }
 function representsValue(text, value, params) {

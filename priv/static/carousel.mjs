@@ -1,3 +1,24 @@
+import "./chunks/chunk-6FAYS764.mjs";
+import {
+  trackDrag
+} from "./chunks/chunk-5PMDW55Y.mjs";
+import "./chunks/chunk-G37B2RO6.mjs";
+import "./chunks/chunk-XU6KMDRB.mjs";
+import "./chunks/chunk-EC2CDZ7M.mjs";
+import "./chunks/chunk-3TTPDPDA.mjs";
+import {
+  trackScrollEnd
+} from "./chunks/chunk-CW5WYETD.mjs";
+import "./chunks/chunk-6EUVTNTU.mjs";
+import "./chunks/chunk-NB5GAKZS.mjs";
+import {
+  getTabbables,
+  isFocusable
+} from "./chunks/chunk-233FFHZ6.mjs";
+import {
+  createSharedIntersectionObserver,
+  resizeObserverBorderBox
+} from "./chunks/chunk-GFZUNJEL.mjs";
 import {
   idMatches,
   notifyChange,
@@ -6,10 +27,11 @@ import {
 import {
   AnimationFrame,
   Component,
+  Microtask,
   Timeout,
   VanillaMachine,
-  add,
   addDomEvent,
+  addGlobalEvent,
   ariaAttr,
   callAll,
   canPushEvent,
@@ -17,6 +39,7 @@ import {
   contains,
   createAnatomy,
   createMachine,
+  createSharedMutationObserver,
   createZagLiveHook,
   dataAttr,
   ensureProps,
@@ -24,70 +47,65 @@ import {
   getComputedStyle,
   getDir,
   getEventKey,
+  getEventPoint,
   getEventTarget,
   getNumber,
   getScale,
   getString,
-  getTabbables,
-  isFocusable,
   isLeftClick,
   isObject,
   mergeWithDefault,
   nextIndex,
+  prefersReducedMotion,
   prevIndex,
   queryAll,
-  raf,
-  remove,
-  resizeObserverBorderBox,
-  throttle,
-  trackPointerMove,
-  trackScrollEnd,
-  uniq
-} from "./chunks/chunk-ZEER4TUN.mjs";
+  raf
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.4/node_modules/@zag-js/carousel/dist/carousel.anatomy.mjs
-var anatomy = createAnatomy("carousel").parts("root", "itemGroup", "item", "control", "nextTrigger", "previousTrigger", "indicatorGroup", "indicator", "autoplayTrigger", "progressText");
+// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/carousel/dist/carousel.anatomy.mjs
+var anatomy = createAnatomy("carousel").parts("root", "viewport", "item", "control", "nextTrigger", "previousTrigger", "indicatorGroup", "indicator", "autoplayTrigger", "progressText");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.4/node_modules/@zag-js/carousel/dist/carousel.dom.mjs
+// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/carousel/dist/carousel.dom.mjs
 var getItemId = (ctx, index) => ctx.ids?.item?.(index) ?? `${ctx.id}:item:${index}`;
-var getItemGroupId = (ctx) => ctx.ids?.itemGroup ?? `${ctx.id}:item-group`;
+var getViewportId = (ctx) => ctx.ids?.viewport ?? `${ctx.id}:viewport`;
 var getNextTriggerId = (ctx) => ctx.ids?.nextTrigger ?? `${ctx.id}:next-trigger`;
 var getPreviousTriggerId = (ctx) => ctx.ids?.previousTrigger ?? `${ctx.id}:previous-trigger`;
-var getItemGroupEl = (ctx) => ctx.query(ctx.selector(parts.itemGroup));
-var getItemEls = (ctx) => queryAll(getItemGroupEl(ctx), `[${parts.item.attr}]`);
+var getViewportEl = (ctx) => ctx.query(ctx.selector(parts.viewport));
+var getItemEl = (ctx, index) => ctx.query(`${ctx.selector(parts.item)}[data-index="${index}"]:not([data-clone])`);
+var getItemEls = (ctx) => queryAll(getViewportEl(ctx), `[${parts.item.attr}]:not([data-clone])`);
+var isCloneEl = (el) => el.hasAttribute("data-clone");
+var isSlideEl = (el, index) => el.dataset.index === String(index) && !isCloneEl(el);
+var isFirstSlideEl = (el) => isSlideEl(el, 0);
 var getIndicatorEl = (ctx, page) => ctx.query(`${ctx.selector(parts.indicator)}[data-index="${page}"]`);
+var syncCloneTabIndex = (ctx) => {
+  const clones = queryAll(getViewportEl(ctx), `[${parts.item.attr}][data-clone]`);
+  for (const clone of clones) for (const el of getTabbables(clone)) el.tabIndex = -1;
+};
 var syncTabIndex = (ctx) => {
-  const el = getItemGroupEl(ctx);
+  const el = getViewportEl(ctx);
   if (!el) return;
   const tabbables = getTabbables(el);
   el.setAttribute("tabindex", tabbables.length > 0 ? "-1" : "0");
 };
+var getLoopLength = (ctx, horizontal) => {
+  const first = getItemEl(ctx, 0);
+  const copy = queryAll(getViewportEl(ctx), `[${parts.item.attr}][data-index="0"][data-clone]`).find((el) => first && first.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+  if (!first || !copy) return 0;
+  return horizontal ? copy.offsetLeft - first.offsetLeft : copy.offsetTop - first.offsetTop;
+};
 
-// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.4/node_modules/@zag-js/carousel/dist/carousel.utils.mjs
+// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/carousel/dist/carousel.utils.mjs
 var getSlidesPerMove = (slidesPerMove, slidesPerPage) => slidesPerMove === "auto" ? Math.floor(slidesPerPage) : slidesPerMove;
+var getCloneCount = (count, slidesPerPage, perMove) => count <= slidesPerPage ? 0 : Math.min(count, Math.ceil(slidesPerPage) + perMove);
 var isSnapTarget = (index, perMove) => (index + perMove) % perMove === 0;
 var getPageForIndex = (index, perMove, pageCount) => {
   if (perMove <= 0 || pageCount <= 0) return;
   return clampValue(Math.floor(index / perMove), 0, pageCount - 1);
 };
-var VELOCITY_WINDOW = 100;
-var IDLE_TIMEOUT = 50;
 var FLICK_VELOCITY = 0.3;
 var FLICK_DISTANCE = 10;
-var getReleaseVelocity = (samples, releaseTime, distance) => {
-  const last = samples[samples.length - 1];
-  if (!last || releaseTime - last.time > IDLE_TIMEOUT || Math.abs(distance) < FLICK_DISTANCE) return 0;
-  let sum = 0;
-  let start = releaseTime;
-  for (const sample of samples) {
-    if (releaseTime - sample.time > VELOCITY_WINDOW) continue;
-    sum += sample.delta;
-    start = Math.min(start, sample.time);
-  }
-  const velocity = sum / Math.max(releaseTime - start, 16);
-  return Math.abs(velocity) < FLICK_VELOCITY ? 0 : velocity;
-};
+var getFlickVelocity = (velocity, distance) => Math.abs(distance) < FLICK_DISTANCE || Math.abs(velocity) < FLICK_VELOCITY ? 0 : velocity;
 function getPageSnapPoints(totalSlides, slidesPerMove, slidesPerPage) {
   if (totalSlides == null || slidesPerPage <= 0) return [];
   const snapPoints = [];
@@ -99,8 +117,23 @@ function getPageSnapPoints(totalSlides, slidesPerMove, slidesPerPage) {
   }
   return snapPoints;
 }
+function getPlayingChangeReason(event) {
+  switch (event.type) {
+    case "AUTOPLAY.START":
+    case "AUTOPLAY.PAUSE":
+      return event.src ?? "script";
+    case "VIEWPORT.FOCUS":
+      return "focus";
+    case "PAGE.NEXT":
+    case "PAGE.PREV":
+    case "PAGE.SET":
+    case "INDEX.SET":
+    case "DRAGGING.START":
+      return "interaction";
+  }
+}
 
-// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.4/node_modules/@zag-js/carousel/dist/carousel.connect.mjs
+// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/carousel/dist/carousel.connect.mjs
 var defaultTranslations = {
   nextTrigger: "Next slide",
   previousTrigger: "Previous slide",
@@ -123,12 +156,19 @@ function connect(service, normalize) {
   const page = context.get("page");
   const activePage = pageSnapPoints.length ? clampValue(page, 0, pageSnapPoints.length - 1) : 0;
   const slidesPerPage = prop("slidesPerPage");
-  const itemSpacing = prop("itemSpacing");
+  const perMove = getSlidesPerMove(prop("slidesPerMove"), slidesPerPage);
   const translations = mergeWithDefault(defaultTranslations, prop("translations"));
   function getItemState(props) {
     return {
       index: props.index,
       inView: context.get("slidesInView").includes(props.index)
+    };
+  }
+  function getItemStyle(props) {
+    return {
+      flex: "0 0 auto",
+      [horizontal ? "maxWidth" : "maxHeight"]: "100%",
+      scrollSnapAlign: isSnapTarget(props.index, perMove) ? props.snapAlign ?? "start" : void 0
     };
   }
   function getIndicatorState(props) {
@@ -159,36 +199,46 @@ function connect(service, normalize) {
       send({
         type: "INDEX.SET",
         index,
-        instant
+        instant,
+        src: "script"
       });
     },
     scrollTo(index, instant) {
       send({
         type: "PAGE.SET",
         index,
-        instant
+        instant,
+        src: "script"
       });
     },
     scrollNext(instant) {
       send({
         type: "PAGE.NEXT",
-        instant
+        instant,
+        src: "script"
       });
     },
     scrollPrevious(instant) {
       send({
         type: "PAGE.PREV",
-        instant
+        instant,
+        src: "script"
       });
     },
     play() {
-      send({ type: "AUTOPLAY.START" });
+      send({
+        type: "AUTOPLAY.START",
+        src: "script"
+      });
     },
     pause() {
-      send({ type: "AUTOPLAY.PAUSE" });
+      send({
+        type: "AUTOPLAY.PAUSE",
+        src: "script"
+      });
     },
     isInView(index) {
-      return Array.from(context.get("slidesInView")).includes(index);
+      return context.get("slidesInView").includes(index);
     },
     refresh() {
       send({ type: "SNAP.REFRESH" });
@@ -200,6 +250,14 @@ function connect(service, normalize) {
         "aria-roledescription": "carousel",
         "data-orientation": prop("orientation"),
         dir: prop("dir"),
+        onPointerEnter(event) {
+          if (event.pointerType === "touch") return;
+          send({ type: "POINTER.ENTER" });
+        },
+        onPointerLeave(event) {
+          if (event.pointerType === "touch") return;
+          send({ type: "POINTER.LEAVE" });
+        },
         style: {
           "--slides-per-page": slidesPerPage,
           "--slide-spacing": prop("spacing"),
@@ -207,10 +265,10 @@ function connect(service, normalize) {
         }
       });
     },
-    getItemGroupProps() {
+    getViewportProps() {
       return normalize.element({
-        ...parts.itemGroup.attrs(scope.id),
-        id: getItemGroupId(scope),
+        ...parts.viewport.attrs(scope.id),
+        id: getViewportId(scope),
         "data-orientation": prop("orientation"),
         "data-dragging": dataAttr(isDragging),
         dir: prop("dir"),
@@ -230,14 +288,17 @@ function connect(service, normalize) {
           const target = getEventTarget(event);
           if (isFocusable(target) && target !== event.currentTarget) return;
           event.preventDefault();
-          send({ type: "DRAGGING.START" });
+          send({
+            type: "DRAGGING.START",
+            point: getEventPoint(event)
+          });
         },
-        onWheel: throttle((event) => {
-          const axis = prop("orientation") === "horizontal" ? "deltaX" : "deltaY";
-          if (event[axis] < 0 && !computed("canScrollPrevious")) return;
-          if (event[axis] > 0 && !computed("canScrollNext")) return;
+        onWheel(event) {
+          const delta = horizontal ? event.deltaX : event.deltaY;
+          if (delta < 0 && !canScrollPrevious) return;
+          if (delta > 0 && !canScrollNext) return;
           send({ type: "USER.SCROLL" });
-        }, 150),
+        },
         onTouchStart() {
           send({ type: "USER.SCROLL" });
         },
@@ -249,8 +310,6 @@ function connect(service, normalize) {
           scrollbarWidth: "none",
           overscrollBehaviorX: "contain",
           [horizontal ? "gridAutoColumns" : "gridAutoRows"]: autoSize ? void 0 : "var(--slide-item-size)",
-          [horizontal ? "scrollPaddingInline" : "scrollPaddingBlock"]: itemSpacing,
-          [horizontal ? "paddingInline" : "paddingBlock"]: itemSpacing,
           [horizontal ? "overflowX" : "overflowY"]: "auto"
         }
       });
@@ -269,12 +328,26 @@ function connect(service, normalize) {
         "data-orientation": prop("orientation"),
         "aria-label": translations.item(props.index, prop("count")),
         "aria-hidden": ariaAttr(!itemState.inView),
-        style: {
-          flex: "0 0 auto",
-          [horizontal ? "maxWidth" : "maxHeight"]: "100%",
-          scrollSnapAlign: isSnapTarget(props.index, getSlidesPerMove(prop("slidesPerMove"), prop("slidesPerPage"))) ? props.snapAlign ?? "start" : void 0
-        }
+        style: getItemStyle(props)
       });
+    },
+    getItemCloneProps(props) {
+      return normalize.element({
+        ...parts.item.attrs(scope.id),
+        dir: prop("dir"),
+        "data-index": props.index,
+        "data-clone": "",
+        "data-orientation": prop("orientation"),
+        "aria-hidden": true,
+        style: getItemStyle(props)
+      });
+    },
+    getClones(props) {
+      if (!prop("loop") || !context.get("mounted")) return [];
+      const count = prop("count");
+      const size = getCloneCount(count, slidesPerPage, perMove);
+      const indexes = Array.from({ length: size }, (_, i) => i);
+      return props.type === "before" ? indexes.map((i) => count - size + i) : indexes;
     },
     getControlProps() {
       return normalize.element({
@@ -291,12 +364,12 @@ function connect(service, normalize) {
         dir: prop("dir"),
         "aria-label": translations.previousTrigger,
         "data-orientation": prop("orientation"),
-        "aria-controls": getItemGroupId(scope),
+        "aria-controls": getViewportId(scope),
         onClick(event) {
           if (event.defaultPrevented) return;
           send({
             type: "PAGE.PREV",
-            src: "trigger"
+            src: "trigger-click"
           });
         }
       });
@@ -309,13 +382,13 @@ function connect(service, normalize) {
         type: "button",
         "aria-label": translations.nextTrigger,
         "data-orientation": prop("orientation"),
-        "aria-controls": getItemGroupId(scope),
+        "aria-controls": getViewportId(scope),
         disabled: !canScrollNext,
         onClick(event) {
           if (event.defaultPrevented) return;
           send({
             type: "PAGE.NEXT",
-            src: "trigger"
+            src: "trigger-click"
           });
         }
       });
@@ -327,13 +400,14 @@ function connect(service, normalize) {
         "data-orientation": prop("orientation"),
         onKeyDown(event) {
           if (event.defaultPrevented) return;
-          const src = "indicator";
-          const exec = {
+          const src = "keyboard";
+          (0, {
             ArrowDown(event2) {
               if (horizontal) return;
               send({
                 type: "PAGE.NEXT",
-                src
+                src,
+                focusIndicator: true
               });
               event2.preventDefault();
             },
@@ -341,7 +415,8 @@ function connect(service, normalize) {
               if (horizontal) return;
               send({
                 type: "PAGE.PREV",
-                src
+                src,
+                focusIndicator: true
               });
               event2.preventDefault();
             },
@@ -349,7 +424,8 @@ function connect(service, normalize) {
               if (!horizontal) return;
               send({
                 type: "PAGE.NEXT",
-                src
+                src,
+                focusIndicator: true
               });
               event2.preventDefault();
             },
@@ -357,7 +433,8 @@ function connect(service, normalize) {
               if (!horizontal) return;
               send({
                 type: "PAGE.PREV",
-                src
+                src,
+                focusIndicator: true
               });
               event2.preventDefault();
             },
@@ -365,7 +442,8 @@ function connect(service, normalize) {
               send({
                 type: "PAGE.SET",
                 index: 0,
-                src
+                src,
+                focusIndicator: true
               });
               event2.preventDefault();
             },
@@ -373,15 +451,15 @@ function connect(service, normalize) {
               send({
                 type: "PAGE.SET",
                 index: pageSnapPoints.length - 1,
-                src
+                src,
+                focusIndicator: true
               });
               event2.preventDefault();
             }
           }[getEventKey(event, {
             dir: prop("dir"),
             orientation: prop("orientation")
-          })];
-          exec?.(event);
+          })])?.(event);
         }
       });
     },
@@ -403,7 +481,8 @@ function connect(service, normalize) {
           send({
             type: "PAGE.SET",
             index: props.index,
-            src: "indicator"
+            src: "indicator-click",
+            focusIndicator: true
           });
         }
       });
@@ -417,7 +496,10 @@ function connect(service, normalize) {
         "aria-label": isPlaying ? translations.autoplayStop : translations.autoplayStart,
         onClick(event) {
           if (event.defaultPrevented) return;
-          send({ type: isPlaying ? "AUTOPLAY.PAUSE" : "AUTOPLAY.START" });
+          send({
+            type: isPlaying ? "AUTOPLAY.PAUSE" : "AUTOPLAY.START",
+            src: "toggle"
+          });
         }
       });
     },
@@ -427,7 +509,7 @@ function connect(service, normalize) {
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+scroll-snap@2.0.0-next.4/node_modules/@zag-js/scroll-snap/dist/utils.mjs
+// ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/scroll-snap/utils.mjs
 var getDirection = (element) => getComputedStyle(element).direction;
 var toPx = (raw, size) => (parseFloat(raw) || 0) * (raw.includes("%") ? size / 100 : 1);
 function getScrollPadding(element) {
@@ -446,10 +528,9 @@ function getScrollPadding(element) {
     }
   };
 }
-var uniq2 = (arr) => [...new Set(arr)];
 var clamp = (value, max) => Math.max(0, Math.min(max, value));
 
-// ../node_modules/.pnpm/@zag-js+scroll-snap@2.0.0-next.4/node_modules/@zag-js/scroll-snap/dist/snap-positions.mjs
+// ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/scroll-snap/snap-positions.mjs
 var AXES = ["x", "y"];
 var ALIGNS = [
   "start",
@@ -525,15 +606,23 @@ function resolveScrollSnapPositions(element) {
 function getScrollSnapPositions(element) {
   const { x, y } = resolveScrollSnapPositions(element);
   return {
-    x: uniq2(x.map((v) => v.position)),
-    y: uniq2(y.map((v) => v.position))
+    x: dedupePositions(x),
+    y: dedupePositions(y)
   };
+}
+function dedupePositions(list) {
+  const positions = [];
+  for (const { position } of list) {
+    if (positions.some((p) => Math.abs(p - position) < 1)) continue;
+    positions.push(position === 0 ? 0 : position);
+  }
+  return positions;
 }
 function findSnapPoint(parent, axis, predicate) {
   return resolveScrollSnapPositions(parent)[axis].find((v) => predicate(v.node))?.position;
 }
 
-// ../node_modules/.pnpm/@zag-js+scroll-snap@2.0.0-next.4/node_modules/@zag-js/scroll-snap/dist/snap-selection.mjs
+// ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/scroll-snap/snap-selection.mjs
 function getClosestSnapIndex(snapPoints, position) {
   return snapPoints.reduce((closest, point, index) => Math.abs(point - position) < Math.abs(snapPoints[closest] - position) ? index : closest, 0);
 }
@@ -548,7 +637,122 @@ function getReleaseSnapIndex(snapPoints, position, velocity = 0) {
   return target === -1 ? getClosestSnapIndex(snapPoints, position) : target;
 }
 
-// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.4/node_modules/@zag-js/carousel/dist/carousel.machine.mjs
+// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/carousel/dist/_virtual/_@oxc-project_runtime@0.162.0/helpers/esm/typeof.mjs
+function _typeof(o) {
+  "@babel/helpers - typeof";
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
+    return typeof o2;
+  } : function(o2) {
+    return o2 && "function" == typeof Symbol && o2.constructor === Symbol && o2 !== Symbol.prototype ? "symbol" : typeof o2;
+  }, _typeof(o);
+}
+
+// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/carousel/dist/_virtual/_@oxc-project_runtime@0.162.0/helpers/esm/toPrimitive.mjs
+function toPrimitive(t, e) {
+  if ("object" != _typeof(t) || !t) return t;
+  var r;
+  if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+    var i = r.call(t, e || "default");
+    if ("object" != _typeof(i)) return i;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === e ? String : Number)(t);
+}
+
+// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/carousel/dist/_virtual/_@oxc-project_runtime@0.162.0/helpers/esm/toPropertyKey.mjs
+function toPropertyKey(t) {
+  var i = toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+
+// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/carousel/dist/_virtual/_@oxc-project_runtime@0.162.0/helpers/esm/defineProperty.mjs
+function _defineProperty(e, r, t) {
+  return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: true,
+    configurable: true,
+    writable: true
+  }) : e[r] = t, e;
+}
+
+// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/carousel/dist/utils/countdown.mjs
+var Countdown = class Countdown2 {
+  constructor() {
+    _defineProperty(this, "timeout", Timeout.create());
+    _defineProperty(this, "startedAt", 0);
+    _defineProperty(this, "elapsed", 0);
+  }
+  static create() {
+    return new Countdown2();
+  }
+  /** Runs `fn` once `delay` is used up, counting the time spent before the last pause */
+  resume(delay, fn) {
+    this.startedAt = Date.now();
+    this.timeout.start(Math.max(0, delay - this.elapsed), fn);
+  }
+  pause() {
+    if (!this.timeout.isActive()) return;
+    this.timeout.cancel();
+    this.elapsed += Date.now() - this.startedAt;
+  }
+  /** Forgets the time spent, so the next `resume` waits the full delay */
+  reset() {
+    this.elapsed = 0;
+  }
+  clear() {
+    this.timeout.cancel();
+    this.elapsed = 0;
+  }
+};
+
+// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/carousel/dist/utils/loop.mjs
+var EPSILON = 1e-3;
+var getLapOffset = (position, start, length) => Math.floor((position - start) / length + EPSILON);
+var getCopies = (target, length, snapPoints) => [
+  target - length,
+  target,
+  target + length
+].filter((copy) => snapPoints.some((point) => Math.abs(point - copy) < 1));
+var getNearest = (list, position) => list.reduce((a, b) => Math.abs(b - position) < Math.abs(a - position) ? b : a);
+function getLoopTarget(target, position, length, snapPoints, dir) {
+  const copies = getCopies(target, length, snapPoints);
+  if (!copies.length) return {
+    target,
+    jump: 0
+  };
+  if (!dir) return {
+    target: getNearest(copies, position),
+    jump: 0
+  };
+  const forward = Math.sign(length) * dir;
+  const ahead = (from) => copies.filter((copy) => (copy - from) * forward > 1);
+  let jump = 0;
+  let list = ahead(position);
+  if (!list.length) {
+    jump = -dir * length;
+    list = ahead(position + jump);
+  }
+  if (!list.length) return {
+    target: getNearest(copies, position),
+    jump: 0
+  };
+  return {
+    target: getNearest(list, position + jump),
+    jump
+  };
+}
+function getClosestLoopPage(pageSnapPoints, position, length) {
+  const start = pageSnapPoints[0];
+  const real = position - getLapOffset(position, start, length) * length;
+  const index = getClosestSnapIndex([...pageSnapPoints, start + length], real);
+  return index === pageSnapPoints.length ? 0 : index;
+}
+
+// ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/carousel/dist/carousel.machine.mjs
+var slideListObserver = /* @__PURE__ */ createSharedMutationObserver({
+  childList: true,
+  subtree: true
+});
 var DRIFT_THRESHOLD = 1;
 var machine = createMachine({
   props({ props }) {
@@ -558,7 +762,8 @@ var machine = createMachine({
       defaultPage: 0,
       orientation: "horizontal",
       snapType: "mandatory",
-      loop: !!props.autoPlay,
+      loop: !!(props.autoPlay || props.playing || props.defaultPlaying),
+      defaultPlaying: !!props.autoPlay,
       slidesPerPage: 1,
       slidesPerMove: "auto",
       spacing: "0px",
@@ -572,30 +777,37 @@ var machine = createMachine({
   refs() {
     return {
       scrollEndTimeout: Timeout.create(),
+      autoplayCountdown: Countdown.create(),
       scrollFrame: AnimationFrame.create(),
-      focusFrame: AnimationFrame.create()
+      focusFrame: AnimationFrame.create(),
+      loop: {
+        length: 0,
+        snapPoints: []
+      },
+      pageDirection: 0
     };
   },
   initialState({ prop }) {
-    return prop("autoPlay") ? "autoplay" : "idle";
+    return prop("playing") ?? prop("defaultPlaying") ? "autoplay" : "idle";
   },
-  context({ prop, bindable, getContext }) {
+  context({ prop, bindable, getContext, getEvent }) {
     return {
       page: bindable(() => ({
         defaultValue: prop("defaultPage"),
         value: prop("page"),
         onChange(page) {
           const pageSnapPoints = getContext().get("pageSnapPoints");
+          const reason = getEvent().src;
           prop("onPageChange")?.({
             page,
-            pageSnapPoint: pageSnapPoints[page]
+            pageSnapPoint: pageSnapPoints[page],
+            reason
           });
         }
       })),
-      pageSnapPoints: bindable(() => {
-        return { defaultValue: prop("autoSize") ? Array.from({ length: prop("count") }, (_, i) => i) : getPageSnapPoints(prop("count"), prop("slidesPerMove"), prop("slidesPerPage")) };
-      }),
-      slidesInView: bindable(() => ({ defaultValue: [] }))
+      pageSnapPoints: bindable(() => ({ defaultValue: prop("autoSize") ? Array.from({ length: prop("count") }, (_, i) => i) : getPageSnapPoints(prop("count"), prop("slidesPerMove"), prop("slidesPerPage")) })),
+      slidesInView: bindable(() => ({ defaultValue: [] })),
+      mounted: bindable(() => ({ defaultValue: false }))
     };
   },
   computed: {
@@ -605,133 +817,164 @@ var machine = createMachine({
     canScrollPrevious: ({ prop, context }) => prop("loop") || context.get("page") > 0,
     autoplayInterval: ({ prop }) => {
       const autoPlay = prop("autoPlay");
-      return isObject(autoPlay) ? autoPlay.delay : 4e3;
+      return (isObject(autoPlay) ? autoPlay.delay : void 0) ?? 4e3;
+    },
+    pauseOnHover: ({ prop }) => {
+      const autoPlay = prop("autoPlay");
+      return !isObject(autoPlay) || autoPlay.pauseOnHover !== false;
     }
   },
   watch({ track, action, context, prop, send, flush }) {
     track([() => prop("slidesPerPage"), () => prop("slidesPerMove")], () => {
-      action(["setSnapPoints"]);
+      action(["measureSnapPoints"]);
     });
     track([() => context.get("page")], () => {
-      action(["scrollToPage", "focusIndicatorEl"]);
+      action([
+        "scrollToPage",
+        "focusIndicator",
+        "resetAutoplayCountdown"
+      ]);
     });
     track([
       () => prop("orientation"),
       () => prop("autoSize"),
       () => prop("dir")
     ], () => {
-      flush(() => action(["setSnapPoints", "scrollToPage"]));
+      flush(() => action(["measureSnapPoints", "scrollToPage"]));
     });
     track([() => context.get("pageSnapPoints").join(",")], () => {
       send({ type: "SNAP.CHANGE" });
     });
     track([() => prop("count")], () => {
-      send({
-        type: "SNAP.REFRESH",
-        src: "slide.count"
-      });
+      send({ type: "SNAP.REFRESH" });
     });
-    track([() => !!prop("autoPlay")], () => {
-      send({
-        type: prop("autoPlay") ? "AUTOPLAY.START" : "AUTOPLAY.PAUSE",
-        src: "autoplay.prop.change"
-      });
+    track([() => prop("playing")], () => {
+      if (prop("playing") === void 0) return;
+      send({ type: prop("playing") ? "CONTROLLED.PLAY" : "CONTROLLED.STOP" });
     });
   },
   on: {
     "PAGE.NEXT": {
       target: "idle",
-      actions: ["clearScrollEndTimer", "setNextPage"]
+      actions: ["clearScrollEndTimeout", "setNextPage"]
     },
     "PAGE.PREV": {
       target: "idle",
-      actions: ["clearScrollEndTimer", "setPrevPage"]
+      actions: ["clearScrollEndTimeout", "setPrevPage"]
     },
     "PAGE.SET": {
       target: "idle",
-      actions: ["clearScrollEndTimer", "setPage"]
+      actions: ["clearScrollEndTimeout", "setPage"]
     },
     "INDEX.SET": {
       target: "idle",
-      actions: ["clearScrollEndTimer", "setMatchingPage"]
+      actions: ["clearScrollEndTimeout", "setPageForIndex"]
     },
-    "SNAP.REFRESH": { actions: ["setSnapPoints"] },
+    "SNAP.REFRESH": { actions: ["measureSnapPoints"] },
     "PAGE.SCROLL": { actions: ["scrollToPage"] }
   },
   effects: [
     "trackSlideMutation",
     "trackSlideIntersections",
-    "trackSlideResize"
+    "trackSlideResize",
+    "trackLoopJump"
   ],
-  entry: ["setSnapPoints", "setPage"],
-  exit: ["clearScrollEndTimer", "cancelFrames"],
+  entry: [
+    "measureSnapPoints",
+    "setPage",
+    "scrollToPageIfDrifted",
+    "setMounted",
+    "skipAutoplayForReducedMotion"
+  ],
+  exit: [
+    "clearScrollEndTimeout",
+    "cancelFrames",
+    "clearAutoplayCountdown"
+  ],
   states: {
     idle: { on: {
       "SNAP.CHANGE": { actions: ["scrollToPageIfDrifted"] },
       "DRAGGING.START": {
         target: "dragging",
-        actions: ["invokeDragStart"]
+        actions: ["invokeOnDragStart"]
       },
-      "AUTOPLAY.START": {
+      "AUTOPLAY.START": [{
+        guard: "isPlayingControlled",
+        actions: ["invokeOnPlay"]
+      }, {
         target: "autoplay",
-        actions: ["invokeAutoplayStart"]
-      },
+        actions: ["invokeOnPlay"]
+      }],
+      "CONTROLLED.PLAY": { target: "autoplay" },
       "USER.SCROLL": { target: "userScroll" },
       "VIEWPORT.FOCUS": { target: "focus" }
     } },
     focus: {
-      effects: ["trackKeyboardScroll"],
+      effects: ["trackKeyboardPaging"],
       on: {
         "SNAP.CHANGE": { actions: ["scrollToPageIfDrifted"] },
         "VIEWPORT.BLUR": { target: "idle" },
-        "PAGE.NEXT": { actions: ["clearScrollEndTimer", "setNextPage"] },
-        "PAGE.PREV": { actions: ["clearScrollEndTimer", "setPrevPage"] },
-        "PAGE.SET": { actions: ["clearScrollEndTimer", "setPage"] },
-        "INDEX.SET": { actions: ["clearScrollEndTimer", "setMatchingPage"] },
+        "CONTROLLED.PLAY": { target: "autoplay" },
+        "PAGE.NEXT": { actions: ["clearScrollEndTimeout", "setNextPage"] },
+        "PAGE.PREV": { actions: ["clearScrollEndTimeout", "setPrevPage"] },
+        "PAGE.SET": { actions: ["clearScrollEndTimeout", "setPage"] },
+        "INDEX.SET": { actions: ["clearScrollEndTimeout", "setPageForIndex"] },
         "USER.SCROLL": { target: "userScroll" }
       }
     },
     dragging: {
-      effects: ["trackPointerMove"],
+      effects: ["trackDrag"],
       on: {
-        DRAGGING: { actions: ["scrollSlides", "invokeDragging"] },
+        "DRAGGING.MOVE": { actions: ["scrollByDrag", "invokeOnDragMove"] },
         "DRAGGING.END": {
           target: "settling",
-          actions: ["endDragging"]
+          actions: ["scrollToReleaseSnap"]
         }
       }
     },
     settling: {
-      effects: ["trackSettlingScroll"],
+      effects: ["trackSettleEnd"],
       on: {
         "DRAGGING.START": {
           target: "dragging",
-          actions: ["clearScrollEndTimer", "invokeDragStart"]
+          actions: ["clearScrollEndTimeout", "invokeOnDragStart"]
         },
-        "SCROLL.END": [{
-          guard: "isFocused",
-          target: "focus",
-          actions: [
-            "clearScrollEndTimer",
-            "setClosestPage",
-            "invokeDraggingEnd"
-          ]
-        }, {
-          target: "idle",
-          actions: [
-            "clearScrollEndTimer",
-            "setClosestPage",
-            "invokeDraggingEnd"
-          ]
-        }]
+        "SCROLL.END": [
+          {
+            guard: "isPlayingOn",
+            target: "autoplay",
+            actions: [
+              "clearScrollEndTimeout",
+              "setClosestPage",
+              "invokeOnDragEnd"
+            ]
+          },
+          {
+            guard: "isFocused",
+            target: "focus",
+            actions: [
+              "clearScrollEndTimeout",
+              "setClosestPage",
+              "invokeOnDragEnd"
+            ]
+          },
+          {
+            target: "idle",
+            actions: [
+              "clearScrollEndTimeout",
+              "setClosestPage",
+              "invokeOnDragEnd"
+            ]
+          }
+        ]
       }
     },
     userScroll: {
-      effects: ["trackScroll"],
+      effects: ["trackScrollEnd"],
       on: {
         "DRAGGING.START": {
           target: "dragging",
-          actions: ["invokeDragStart"]
+          actions: ["invokeOnDragStart"]
         },
         "SCROLL.END": [{
           guard: "isFocused",
@@ -744,333 +987,510 @@ var machine = createMachine({
       }
     },
     autoplay: {
-      effects: [
-        "trackDocumentVisibility",
-        "trackScroll",
-        "autoUpdateSlide"
-      ],
-      exit: ["invokeAutoplayEnd"],
+      initial: "running",
+      effects: ["trackDocumentVisibility", "trackScrollEnd"],
       on: {
         "SNAP.CHANGE": { actions: ["scrollToPageIfDrifted"] },
-        "AUTOPLAY.TICK": { actions: ["setNextPage", "invokeAutoplay"] },
         "DRAGGING.START": {
           target: "dragging",
-          actions: ["invokeDragStart"]
+          actions: ["invokeOnDragStart", "invokeOnStop"]
         },
-        "AUTOPLAY.PAUSE": { target: "idle" }
+        "AUTOPLAY.PAUSE": [{
+          guard: "isPlayingControlled",
+          actions: ["invokeOnStop"]
+        }, {
+          target: "idle",
+          actions: ["invokeOnStop"]
+        }],
+        "CONTROLLED.STOP": { target: "idle" },
+        "VIEWPORT.FOCUS": [{
+          guard: "isPlayingControlled",
+          actions: ["invokeOnStop"]
+        }, {
+          target: "focus",
+          actions: ["invokeOnStop"]
+        }],
+        "PAGE.NEXT": [{
+          guard: "isPlayingControlled",
+          actions: [
+            "clearScrollEndTimeout",
+            "setNextPage",
+            "invokeOnStop",
+            "restartAutoplayCountdown"
+          ]
+        }, {
+          target: "idle",
+          actions: [
+            "clearScrollEndTimeout",
+            "setNextPage",
+            "invokeOnStop"
+          ]
+        }],
+        "PAGE.PREV": [{
+          guard: "isPlayingControlled",
+          actions: [
+            "clearScrollEndTimeout",
+            "setPrevPage",
+            "invokeOnStop",
+            "restartAutoplayCountdown"
+          ]
+        }, {
+          target: "idle",
+          actions: [
+            "clearScrollEndTimeout",
+            "setPrevPage",
+            "invokeOnStop"
+          ]
+        }],
+        "PAGE.SET": [{
+          guard: "isPlayingControlled",
+          actions: [
+            "clearScrollEndTimeout",
+            "setPage",
+            "invokeOnStop",
+            "restartAutoplayCountdown"
+          ]
+        }, {
+          target: "idle",
+          actions: [
+            "clearScrollEndTimeout",
+            "setPage",
+            "invokeOnStop"
+          ]
+        }],
+        "INDEX.SET": [{
+          guard: "isPlayingControlled",
+          actions: [
+            "clearScrollEndTimeout",
+            "setPageForIndex",
+            "invokeOnStop",
+            "restartAutoplayCountdown"
+          ]
+        }, {
+          target: "idle",
+          actions: [
+            "clearScrollEndTimeout",
+            "setPageForIndex",
+            "invokeOnStop"
+          ]
+        }]
+      },
+      states: {
+        running: {
+          entry: ["resumeAutoplayCountdown"],
+          exit: ["pauseAutoplayCountdown"],
+          on: {
+            "AUTOPLAY.TICK": { actions: [
+              "setNextPage",
+              "resetAutoplayCountdown",
+              "resumeAutoplayCountdown"
+            ] },
+            "POINTER.ENTER": {
+              guard: "pauseOnHover",
+              target: "hovered"
+            },
+            "DOC.HIDDEN": { target: "hidden" }
+          }
+        },
+        hovered: { on: {
+          "POINTER.LEAVE": { target: "running" },
+          "DOC.HIDDEN": { target: "hidden" }
+        } },
+        hidden: { on: { "DOC.VISIBLE": { target: "running" } } }
       }
     }
   },
   implementations: {
-    guards: { isFocused: ({ scope }) => scope.isActiveElement(getItemGroupEl(scope)) },
+    guards: {
+      isFocused: ({ scope }) => scope.isActiveElement(getViewportEl(scope)),
+      pauseOnHover: ({ computed }) => computed("pauseOnHover"),
+      isPlayingControlled: ({ prop }) => prop("playing") !== void 0,
+      isPlayingOn: ({ prop }) => prop("playing") === true
+    },
     effects: {
-      autoUpdateSlide({ computed, send }) {
-        const id = setInterval(() => {
-          send({
-            type: computed("canScrollNext") ? "AUTOPLAY.TICK" : "AUTOPLAY.PAUSE",
-            src: "autoplay.interval"
-          });
-        }, computed("autoplayInterval"));
-        return () => clearInterval(id);
-      },
       trackSlideMutation({ scope, send }) {
-        const el = getItemGroupEl(scope);
+        const el = getViewportEl(scope);
         if (!el) return;
-        const observer = new (scope.getWin()).MutationObserver(() => {
-          send({
-            type: "SNAP.REFRESH",
-            src: "slide.mutation"
-          });
+        const sync = () => {
+          syncCloneTabIndex(scope);
           syncTabIndex(scope);
-        });
-        syncTabIndex(scope);
-        observer.observe(el, {
-          childList: true,
-          subtree: true
-        });
-        return () => observer.disconnect();
-      },
-      trackSlideResize({ scope, send }) {
-        const el = getItemGroupEl(scope);
-        if (!el) return;
-        const exec = () => {
-          send({
-            type: "SNAP.REFRESH",
-            src: "slide.resize"
+        };
+        const microtask = Microtask.create();
+        const refresh = () => {
+          microtask.request(() => {
+            send({ type: "SNAP.REFRESH" });
+            sync();
           });
         };
+        sync();
+        return callAll(slideListObserver.observe(el, refresh), microtask.cancel);
+      },
+      trackSlideResize({ scope, send }) {
+        const el = getViewportEl(scope);
+        if (!el) return;
+        const microtask = Microtask.create();
+        const refresh = () => microtask.request(() => send({ type: "SNAP.REFRESH" }));
         const cancelInitialSync = raf(() => {
-          exec();
-          return raf(() => {
-            send({
-              type: "PAGE.SCROLL",
-              instant: true
-            });
-          });
+          send({ type: "SNAP.REFRESH" });
+          return raf(() => send({
+            type: "PAGE.SCROLL",
+            instant: true
+          }));
         });
-        const itemEls = getItemEls(scope);
-        itemEls.forEach(exec);
-        const cleanups = [
-          resizeObserverBorderBox.observe(el, exec),
-          ...itemEls.map((el2) => resizeObserverBorderBox.observe(el2, exec)),
-          cancelInitialSync
-        ];
-        return callAll(...cleanups);
+        return callAll(resizeObserverBorderBox.observe(el, refresh), ...getItemEls(scope).map((itemEl) => resizeObserverBorderBox.observe(itemEl, refresh)), cancelInitialSync, microtask.cancel);
       },
       trackSlideIntersections({ scope, prop, context }) {
-        const el = getItemGroupEl(scope);
-        const observer = new (scope.getWin()).IntersectionObserver((entries) => {
-          const slidesInView = entries.reduce((acc, entry) => {
-            const target = entry.target;
-            const index = Number(target.dataset.index ?? "-1");
-            if (index == null || Number.isNaN(index) || index === -1) return acc;
-            return entry.isIntersecting ? add(acc, index) : remove(acc, index);
-          }, context.get("slidesInView"));
-          context.set("slidesInView", uniq(slidesInView));
-        }, {
+        const el = getViewportEl(scope);
+        const slideObserver = createSharedIntersectionObserver({
           root: el,
           threshold: prop("inViewThreshold")
         });
-        getItemEls(scope).forEach((slide) => observer.observe(slide));
-        return () => observer.disconnect();
+        const onChange = (entry) => {
+          const index = Number(entry.target.dataset.index ?? "-1");
+          if (Number.isNaN(index) || index === -1) return;
+          const slidesInView = context.get("slidesInView");
+          const next = entry.isIntersecting ? Array.from(/* @__PURE__ */ new Set([...slidesInView, index])) : slidesInView.filter((i) => i !== index);
+          context.set("slidesInView", next);
+        };
+        return callAll(...getItemEls(scope).map((slide) => slideObserver.observe(slide, onChange)));
       },
-      trackScroll({ send, refs, scope }) {
-        const el = getItemGroupEl(scope);
+      trackScrollEnd({ send, refs, scope }) {
+        const el = getViewportEl(scope);
         if (!el) return;
-        return trackScrollEnd(el, () => send({ type: "SCROLL.END" }), { timeout: refs.get("scrollEndTimeout") });
+        return trackScrollEnd(el, () => send({
+          type: "SCROLL.END",
+          src: "scroll"
+        }), { timeout: refs.get("scrollEndTimeout") });
       },
-      trackSettlingScroll({ send, refs, scope }) {
-        const el = getItemGroupEl(scope);
+      trackSettleEnd({ send, refs, scope }) {
+        const el = getViewportEl(scope);
         if (!el) return;
-        return trackScrollEnd(el, () => send({ type: "SCROLL.END" }), {
+        return trackScrollEnd(el, () => send({
+          type: "SCROLL.END",
+          src: "drag"
+        }), {
           delay: 200,
           immediate: true,
           timeout: refs.get("scrollEndTimeout")
         });
       },
-      trackDocumentVisibility({ scope, send }) {
-        const doc = scope.getDoc();
-        const onVisibilityChange = () => {
-          if (doc.visibilityState === "visible") return;
-          send({
-            type: "AUTOPLAY.PAUSE",
-            src: "doc.hidden"
-          });
-        };
-        return addDomEvent(doc, "visibilitychange", onVisibilityChange);
-      },
-      trackPointerMove({ scope, send, computed }) {
-        const samples = [];
-        let distance = 0;
-        return trackPointerMove(scope.getDoc(), {
-          onPointerMove({ event }) {
-            const left = -event.movementX;
-            const top = -event.movementY;
-            const delta = computed("isHorizontal") ? left : top;
-            distance += delta;
-            samples.push({
-              time: event.timeStamp,
-              delta
+      trackLoopJump({ scope, refs, context, computed, prop, watchEffect }) {
+        return watchEffect([() => prop("loop")], () => {
+          const el = getViewportEl(scope);
+          if (!el || !prop("loop")) return;
+          return trackScrollEnd(el, () => {
+            const { length } = refs.get("loop");
+            const start = context.get("pageSnapPoints")[0];
+            if (!length || start == null) return;
+            const horizontal = computed("isHorizontal");
+            const position = horizontal ? el.scrollLeft : el.scrollTop;
+            const laps = getLapOffset(position, start, length);
+            if (!laps) return;
+            el.scrollTo({
+              [horizontal ? "left" : "top"]: position - laps * length,
+              behavior: "instant"
             });
+          });
+        });
+      },
+      trackDrag({ scope, send, computed, event: press }) {
+        const axis = () => computed("isHorizontal") ? "x" : "y";
+        return trackDrag(scope.getDoc(), {
+          startPoint: press.point,
+          onMove({ delta }) {
             send({
-              type: "DRAGGING",
-              left,
-              top
+              type: "DRAGGING.MOVE",
+              left: -delta.x,
+              top: -delta.y
             });
           },
-          onPointerUp({ event }) {
+          onEnd({ offset, velocity, cancelled }) {
             send({
               type: "DRAGGING.END",
-              velocity: event.type === "pointerup" ? getReleaseVelocity(samples, event.timeStamp, distance) : 0
+              velocity: cancelled ? 0 : getFlickVelocity(-velocity[axis()], -offset[axis()])
             });
           }
         });
       },
-      trackKeyboardScroll({ scope, send, context }) {
-        const win = scope.getWin();
+      trackKeyboardPaging({ scope, send, context }) {
         const onKeyDown = (event) => {
           switch (event.key) {
             case "ArrowRight":
               event.preventDefault();
-              send({ type: "PAGE.NEXT" });
+              send({
+                type: "PAGE.NEXT",
+                src: "keyboard"
+              });
               break;
             case "ArrowLeft":
               event.preventDefault();
-              send({ type: "PAGE.PREV" });
+              send({
+                type: "PAGE.PREV",
+                src: "keyboard"
+              });
               break;
             case "Home":
               event.preventDefault();
               send({
                 type: "PAGE.SET",
-                index: 0
+                index: 0,
+                src: "keyboard"
               });
               break;
             case "End":
               event.preventDefault();
               send({
                 type: "PAGE.SET",
-                index: context.get("pageSnapPoints").length - 1
+                index: context.get("pageSnapPoints").length - 1,
+                src: "keyboard"
               });
           }
         };
-        return addDomEvent(win, "keydown", onKeyDown, { capture: true });
+        return addDomEvent(scope.getWin(), "keydown", onKeyDown, { capture: true });
+      },
+      trackDocumentVisibility({ scope, send }) {
+        const doc = scope.getDoc();
+        const onVisibilityChange = () => {
+          send({ type: doc.visibilityState === "visible" ? "DOC.VISIBLE" : "DOC.HIDDEN" });
+        };
+        return addGlobalEvent(doc, "visibilitychange", onVisibilityChange);
       }
     },
     actions: {
-      clearScrollEndTimer({ refs }) {
+      measureSnapPoints({ context, computed, scope, refs }) {
+        const el = getViewportEl(scope);
+        if (!el) return;
+        const horizontal = computed("isHorizontal");
+        const axis = horizontal ? "x" : "y";
+        const snapPoints = getScrollSnapPositions(el)[axis];
+        const length = getLoopLength(scope, horizontal);
+        const start = length ? findSnapPoint(el, axis, (node) => isFirstSlideEl(node)) : void 0;
+        const looping = length !== 0 && start != null;
+        const copiesAdded = looping && !refs.get("loop").length;
+        refs.set("loop", looping ? {
+          length,
+          snapPoints
+        } : {
+          length: 0,
+          snapPoints: []
+        });
+        const pageSnapPoints = looping ? snapPoints.filter((point) => getLapOffset(point, start, length) === 0) : snapPoints;
+        context.set("pageSnapPoints", pageSnapPoints);
+        if (!pageSnapPoints.length) return;
+        const page = context.get("page");
+        const index = clampValue(page, 0, pageSnapPoints.length - 1);
+        if (index !== page) context.set("page", index);
+        if (copiesAdded) el.scrollTo({
+          [horizontal ? "left" : "top"]: pageSnapPoints[index],
+          behavior: "instant"
+        });
+      },
+      setMounted({ context }) {
+        context.set("mounted", true);
+      },
+      setNextPage({ context, prop, state, refs }) {
+        const loop = state.matches("autoplay") || prop("loop");
+        refs.set("pageDirection", 1);
+        context.set("page", nextIndex(context.get("pageSnapPoints"), context.get("page"), { loop }));
+      },
+      setPrevPage({ context, prop, state, refs }) {
+        const loop = state.matches("autoplay") || prop("loop");
+        refs.set("pageDirection", -1);
+        context.set("page", prevIndex(context.get("pageSnapPoints"), context.get("page"), { loop }));
+      },
+      setPage({ context, event, refs }) {
+        const page = event.index ?? context.get("page");
+        refs.set("pageDirection", Math.sign(page - context.get("page")));
+        context.set("page", page);
+      },
+      setPageForIndex({ context, event, computed, scope, prop, refs }) {
+        const el = getViewportEl(scope);
+        if (!el) return;
+        const pageSnapPoints = context.get("pageSnapPoints");
+        const axis = computed("isHorizontal") ? "x" : "y";
+        const snapPoint = findSnapPoint(el, axis, (node) => isSlideEl(node, event.index));
+        let page = snapPoint == null ? -1 : pageSnapPoints.findIndex((point) => Math.abs(point - snapPoint) < 1);
+        if (page === -1) {
+          const perMove = getSlidesPerMove(prop("slidesPerMove"), prop("slidesPerPage"));
+          page = getPageForIndex(event.index, perMove, pageSnapPoints.length) ?? -1;
+        }
+        if (page === -1) return;
+        refs.set("pageDirection", Math.sign(page - context.get("page")));
+        context.set("page", page);
+      },
+      setClosestPage({ context, scope, computed, refs }) {
+        const el = getViewportEl(scope);
+        if (!el) return;
+        const snapPoints = context.get("pageSnapPoints");
+        if (!snapPoints.length) return;
+        const position = computed("isHorizontal") ? el.scrollLeft : el.scrollTop;
+        const { length } = refs.get("loop");
+        const page = length ? getClosestLoopPage(snapPoints, position, length) : getClosestSnapIndex(snapPoints, position);
+        refs.set("pageDirection", 0);
+        context.set("page", page);
+      },
+      scrollToPage({ context, event, scope, computed, flush, refs }) {
+        const el = getViewportEl(scope);
+        if (!el) return;
+        const index = clampValue(context.get("page"), 0, context.get("pageSnapPoints").length - 1);
+        const behavior = event.instant ? "instant" : "smooth";
+        const horizontal = computed("isHorizontal");
+        const axis = horizontal ? "left" : "top";
+        const direction = refs.get("pageDirection");
+        refs.set("pageDirection", 0);
+        flush(() => {
+          const target = context.get("pageSnapPoints")[index];
+          const { length, snapPoints } = refs.get("loop");
+          if (!length || event.instant) {
+            el.scrollTo({
+              [axis]: target,
+              behavior
+            });
+            return;
+          }
+          const position = horizontal ? el.scrollLeft : el.scrollTop;
+          const loopTarget = getLoopTarget(target, position, length, snapPoints, direction);
+          if (loopTarget.jump) el.scrollTo({
+            [axis]: position + loopTarget.jump,
+            behavior: "instant"
+          });
+          el.scrollTo({
+            [axis]: loopTarget.target,
+            behavior
+          });
+        });
+      },
+      scrollToPageIfDrifted({ context, scope, computed }) {
+        const el = getViewportEl(scope);
+        if (!el) return;
+        const snapPoint = context.get("pageSnapPoints")[context.get("page")];
+        if (snapPoint == null) return;
+        const horizontal = computed("isHorizontal");
+        const position = horizontal ? el.scrollLeft : el.scrollTop;
+        if (Math.abs(position - snapPoint) <= DRIFT_THRESHOLD) return;
+        el.scrollTo({
+          [horizontal ? "left" : "top"]: snapPoint,
+          behavior: "instant"
+        });
+      },
+      scrollByDrag({ scope, event }) {
+        getViewportEl(scope)?.scrollBy({
+          left: event.left,
+          top: event.top,
+          behavior: "instant"
+        });
+      },
+      scrollToReleaseSnap({ scope, context, computed, event, refs }) {
+        const el = getViewportEl(scope);
+        if (!el) return;
+        const { length, snapPoints: loopSnapPoints } = refs.get("loop");
+        const snapPoints = length ? loopSnapPoints : context.get("pageSnapPoints");
+        if (!snapPoints.length) return;
+        const horizontal = computed("isHorizontal");
+        const position = horizontal ? el.scrollLeft : el.scrollTop;
+        const target = snapPoints[getReleaseSnapIndex(snapPoints, position, event.velocity)];
+        refs.get("scrollFrame").request(() => {
+          el.scrollTo({
+            left: horizontal ? target : el.scrollLeft,
+            top: horizontal ? el.scrollTop : target,
+            behavior: "smooth"
+          });
+        });
+      },
+      focusIndicator({ context, event, scope, refs }) {
+        if (!event.focusIndicator) return;
+        const el = getIndicatorEl(scope, context.get("page"));
+        if (!el) return;
+        refs.get("focusFrame").request(() => el.focus({ preventScroll: true }));
+      },
+      resumeAutoplayCountdown({ refs, computed, send }) {
+        resumeCountdown({
+          refs,
+          computed,
+          send
+        });
+      },
+      pauseAutoplayCountdown({ refs }) {
+        refs.get("autoplayCountdown").pause();
+      },
+      resetAutoplayCountdown({ refs }) {
+        refs.get("autoplayCountdown").reset();
+      },
+      restartAutoplayCountdown({ state, refs, computed, send }) {
+        if (!state.matches("autoplay.running")) return;
+        refs.get("autoplayCountdown").reset();
+        resumeCountdown({
+          refs,
+          computed,
+          send
+        });
+      },
+      clearAutoplayCountdown({ refs }) {
+        refs.get("autoplayCountdown").clear();
+      },
+      skipAutoplayForReducedMotion({ state, prop, scope, send }) {
+        if (prop("playing") !== void 0 || !state.matches("autoplay")) return;
+        if (!prefersReducedMotion(scope.getWin())) return;
+        send({
+          type: "AUTOPLAY.PAUSE",
+          src: "reduced-motion"
+        });
+      },
+      clearScrollEndTimeout({ refs }) {
         refs.get("scrollEndTimeout").cancel();
       },
       cancelFrames({ refs }) {
         refs.get("scrollFrame").cancel();
         refs.get("focusFrame").cancel();
       },
-      scrollToPage({ context, event, scope, computed, flush }) {
-        const behavior = event.instant ? "instant" : "smooth";
-        const index = clampValue(context.get("page"), 0, context.get("pageSnapPoints").length - 1);
-        const el = getItemGroupEl(scope);
-        if (!el) return;
-        const axis = computed("isHorizontal") ? "left" : "top";
-        flush(() => {
-          el.scrollTo({
-            [axis]: context.get("pageSnapPoints")[index],
-            behavior
-          });
-        });
-      },
-      scrollToPageIfDrifted({ context, scope, computed }) {
-        const el = getItemGroupEl(scope);
-        if (!el) return;
-        const snapPoint = context.get("pageSnapPoints")[context.get("page")];
-        if (snapPoint == null) return;
-        const scrollPos = computed("isHorizontal") ? el.scrollLeft : el.scrollTop;
-        if (Math.abs(scrollPos - snapPoint) <= DRIFT_THRESHOLD) return;
-        const axis = computed("isHorizontal") ? "left" : "top";
-        el.scrollTo({
-          [axis]: snapPoint,
-          behavior: "instant"
-        });
-      },
-      setClosestPage({ context, scope, computed }) {
-        const el = getItemGroupEl(scope);
-        if (!el) return;
-        const scrollPosition = computed("isHorizontal") ? el.scrollLeft : el.scrollTop;
-        const snapPoints = context.get("pageSnapPoints");
-        if (!snapPoints.length) return;
-        context.set("page", getClosestSnapIndex(snapPoints, scrollPosition));
-      },
-      setNextPage({ context, prop, state }) {
-        const loop = state.matches("autoplay") || prop("loop");
-        const page = nextIndex(context.get("pageSnapPoints"), context.get("page"), { loop });
-        context.set("page", page);
-      },
-      setPrevPage({ context, prop, state }) {
-        const loop = state.matches("autoplay") || prop("loop");
-        const page = prevIndex(context.get("pageSnapPoints"), context.get("page"), { loop });
-        context.set("page", page);
-      },
-      setMatchingPage({ context, event, computed, scope, prop }) {
-        const el = getItemGroupEl(scope);
-        if (!el) return;
-        const pageSnapPoints = context.get("pageSnapPoints");
-        const snapPoint = findSnapPoint(el, computed("isHorizontal") ? "x" : "y", (node) => node.dataset.index === event.index.toString());
-        const page = snapPoint == null ? -1 : pageSnapPoints.findIndex((point) => Math.abs(point - snapPoint) < 1);
-        if (page !== -1) {
-          context.set("page", page);
-          return;
-        }
-        const perMove = getSlidesPerMove(prop("slidesPerMove"), prop("slidesPerPage"));
-        const fallbackPage = getPageForIndex(event.index, perMove, pageSnapPoints.length);
-        if (fallbackPage != null) context.set("page", fallbackPage);
-      },
-      setPage({ context, event }) {
-        const page = event.index ?? context.get("page");
-        context.set("page", page);
-      },
-      setSnapPoints({ context, computed, scope }) {
-        const el = getItemGroupEl(scope);
-        if (!el) return;
-        const scrollSnapPoints = getScrollSnapPositions(el);
-        const pageSnapPoints = computed("isHorizontal") ? scrollSnapPoints.x : scrollSnapPoints.y;
-        context.set("pageSnapPoints", pageSnapPoints);
-        if (!pageSnapPoints.length) return;
-        const page = context.get("page");
-        const index = clampValue(page, 0, pageSnapPoints.length - 1);
-        if (index !== page) context.set("page", index);
-      },
-      scrollSlides({ scope, event }) {
-        getItemGroupEl(scope)?.scrollBy({
-          left: event.left,
-          top: event.top,
-          behavior: "instant"
-        });
-      },
-      endDragging({ scope, context, computed, event, refs }) {
-        const el = getItemGroupEl(scope);
-        if (!el) return;
-        const isHorizontal = computed("isHorizontal");
-        const scrollPos = isHorizontal ? el.scrollLeft : el.scrollTop;
-        const snapPoints = context.get("pageSnapPoints");
-        if (!snapPoints.length) return;
-        const target = snapPoints[getReleaseSnapIndex(snapPoints, scrollPos, event.velocity)];
-        refs.get("scrollFrame").request(() => {
-          el.scrollTo({
-            left: isHorizontal ? target : el.scrollLeft,
-            top: isHorizontal ? el.scrollTop : target,
-            behavior: "smooth"
-          });
-        });
-      },
-      focusIndicatorEl({ context, event, scope, refs }) {
-        if (event.src !== "indicator") return;
-        const el = getIndicatorEl(scope, context.get("page"));
-        if (!el) return;
-        refs.get("focusFrame").request(() => el.focus({ preventScroll: true }));
-      },
-      invokeDragStart({ context, prop }) {
+      invokeOnDragStart({ context, prop }) {
         prop("onDragStatusChange")?.({
           type: "dragging.start",
           isDragging: true,
           page: context.get("page")
         });
       },
-      invokeDragging({ context, prop }) {
+      invokeOnDragMove({ context, prop }) {
         prop("onDragStatusChange")?.({
           type: "dragging",
           isDragging: true,
           page: context.get("page")
         });
       },
-      invokeDraggingEnd({ context, prop }) {
+      invokeOnDragEnd({ context, prop }) {
         prop("onDragStatusChange")?.({
           type: "dragging.end",
           isDragging: false,
           page: context.get("page")
         });
       },
-      invokeAutoplay({ context, prop }) {
-        prop("onAutoplayStatusChange")?.({
-          type: "autoplay",
-          isPlaying: true,
-          page: context.get("page")
+      invokeOnPlay({ prop, event }) {
+        prop("onPlayingChange")?.({
+          playing: true,
+          reason: getPlayingChangeReason(event)
         });
       },
-      invokeAutoplayStart({ context, prop }) {
-        prop("onAutoplayStatusChange")?.({
-          type: "autoplay.start",
-          isPlaying: true,
-          page: context.get("page")
-        });
-      },
-      invokeAutoplayEnd({ context, prop }) {
-        prop("onAutoplayStatusChange")?.({
-          type: "autoplay.stop",
-          isPlaying: false,
-          page: context.get("page")
+      invokeOnStop({ prop, event }) {
+        prop("onPlayingChange")?.({
+          playing: false,
+          reason: getPlayingChangeReason(event)
         });
       }
     }
   }
 });
+function resumeCountdown({ refs, computed, send }) {
+  refs.get("autoplayCountdown").resume(computed("autoplayInterval"), () => {
+    if (computed("canScrollNext")) send({
+      type: "AUTOPLAY.TICK",
+      src: "autoplay"
+    });
+    else send({
+      type: "AUTOPLAY.PAUSE",
+      src: "end"
+    });
+  });
+}
 
 // components/carousel.ts
 var parts2 = anatomy.build();
@@ -1091,8 +1511,8 @@ var Carousel = class extends Component {
     this.spreadProps(rootEl, this.api.getRootProps());
     const controlEl = this.queryPart(parts2.control);
     if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
-    const itemGroupEl = this.queryPart(parts2.itemGroup);
-    if (itemGroupEl) this.spreadProps(itemGroupEl, this.api.getItemGroupProps());
+    const viewportEl = this.queryPart(parts2.viewport);
+    if (viewportEl) this.spreadProps(viewportEl, this.api.getViewportProps());
     const slideCount = Number(this.el.dataset.slideCount) || 0;
     for (let i = 0; i < slideCount; i++) {
       const itemEl = this.el.querySelector(`[data-carousel-item][data-index="${i}"]`);
@@ -1101,8 +1521,8 @@ var Carousel = class extends Component {
         this.syncSlideInert(itemEl);
       }
     }
-    const prevTriggerEl = this.queryPart(parts2.previousTrigger);
-    if (prevTriggerEl) this.spreadProps(prevTriggerEl, this.api.getPreviousTriggerProps());
+    const previousTriggerEl = this.queryPart(parts2.previousTrigger);
+    if (previousTriggerEl) this.spreadProps(previousTriggerEl, this.api.getPreviousTriggerProps());
     const nextTriggerEl = this.queryPart(parts2.nextTrigger);
     if (nextTriggerEl) this.spreadProps(nextTriggerEl, this.api.getNextTriggerProps());
     const autoplayTriggerEl = this.queryPart(parts2.autoplayTrigger);

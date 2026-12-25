@@ -12,7 +12,7 @@ describe("parsePaginationTranslations matrix", () => {
   it.each([
     [undefined, undefined],
     ['{"rootLabel":"Pages"}', "Pages"],
-    ['{"prevTriggerLabel":"Prev","nextTriggerLabel":"Next"}', undefined],
+    ['{"previousTriggerLabel":"Prev","nextTriggerLabel":"Next"}', undefined],
     ['{"itemLabel":"Page %{page} of %{total_pages}"}', undefined],
     ["{bad", undefined],
     ['{"rootLabel":""}', undefined],
@@ -23,7 +23,7 @@ describe("parsePaginationTranslations matrix", () => {
     if (rootLabel) expect(t?.rootLabel).toBe(rootLabel);
     else if (raw?.includes("itemLabel"))
       expect(t?.itemLabel?.({ page: 2, totalPages: 5 })).toContain("2");
-    else if (raw?.includes("prevTriggerLabel")) expect(t?.previousTriggerLabel).toBe("Prev");
+    else if (raw?.includes("previousTriggerLabel")) expect(t?.previousTriggerLabel).toBe("Prev");
     else expect(t).toBeUndefined();
   });
 });

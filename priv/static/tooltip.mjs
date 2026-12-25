@@ -1,16 +1,27 @@
 import {
+  createStore
+} from "./chunks/chunk-BFSVUAUG.mjs";
+import {
   getPlacement,
-  getPlacementSide,
+  getPlacementDetails,
   getPlacementStyles
-} from "./chunks/chunk-V4CLCILR.mjs";
+} from "./chunks/chunk-C4BQNVXY.mjs";
 import {
   readPositioningOptions
-} from "./chunks/chunk-G5VWPLJK.mjs";
+} from "./chunks/chunk-FYEQT2O2.mjs";
+import "./chunks/chunk-CW5WYETD.mjs";
+import "./chunks/chunk-6EUVTNTU.mjs";
+import {
+  getOverflowAncestors
+} from "./chunks/chunk-NB5GAKZS.mjs";
 import {
   isFocusRestoredByWindow,
   isFocusVisible,
   trackFocusVisible
-} from "./chunks/chunk-KM66DJG6.mjs";
+} from "./chunks/chunk-3N7GYGVR.mjs";
+import {
+  resizeObserverBorderBox
+} from "./chunks/chunk-GFZUNJEL.mjs";
 import {
   idMatches,
   readPayloadId
@@ -18,38 +29,43 @@ import {
 import {
   AnimationFrame,
   Component,
+  Timeout,
   VanillaMachine,
   addDomEvent,
+  addGlobalEvent,
   canPushEvent,
+  containsPoint,
   createAnatomy,
   createGuards,
   createMachine,
-  createStore,
   createZagLiveHook,
   dataAttr,
   ensureProps,
+  escapeSelectorValue,
   getBoolean,
+  getConvexHull,
   getDir,
   getDocument,
+  getEventTarget,
   getNumber,
-  getOverflowAncestors,
   getPopupActivationDirection,
+  getRectPolygon,
   getString,
   getWindow,
   isComposingEvent,
   isFunction,
   isLeftClick,
+  isPointInPolygon,
   partSelector,
   raf,
-  resizeObserverBorderBox,
   waitForAnimationEnd
-} from "./chunks/chunk-ZEER4TUN.mjs";
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+tooltip@2.0.0-next.4/node_modules/@zag-js/tooltip/dist/tooltip.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+tooltip@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tooltip/dist/tooltip.anatomy.mjs
 var anatomy = createAnatomy("tooltip").parts("trigger", "arrow", "arrowTip", "positioner", "viewport", "content");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+tooltip@2.0.0-next.4/node_modules/@zag-js/tooltip/dist/tooltip.dom.mjs
+// ../node_modules/.pnpm/@zag-js+tooltip@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tooltip/dist/tooltip.dom.mjs
 var getTriggerId = (scope, value) => {
   const customId = scope.ids?.trigger;
   if (customId != null) return isFunction(customId) ? customId(value) : customId;
@@ -62,7 +78,7 @@ var getContentId = (scope, value) => {
 var getContentEl = (scope, value) => {
   const selector = scope.selector(parts.content);
   if (value == null) return scope.query(selector);
-  return scope.query(`${selector}[data-value="${value}"]`) ?? scope.query(`${selector}:not([data-value])`);
+  return scope.query(`${selector}[data-value="${escapeSelectorValue(value)}"]`) ?? scope.query(`${selector}:not([data-value])`);
 };
 var getViewportEl = (scope) => scope.query(scope.selector(parts.viewport));
 var getPopupEl = (scope, value) => getViewportEl(scope) ?? getContentEl(scope, value);
@@ -71,10 +87,10 @@ var getArrowEl = (scope) => scope.query(scope.selector(parts.arrow));
 var getTriggerEls = (scope) => scope.queryAll(scope.selector(parts.trigger));
 var getTriggerEl = (scope, value) => {
   if (value == null) return getTriggerEls(scope)[0] ?? null;
-  return scope.query(`${scope.selector(parts.trigger)}[data-value="${value}"]`);
+  return scope.query(`${scope.selector(parts.trigger)}[data-value="${escapeSelectorValue(value)}"]`);
 };
 
-// ../node_modules/.pnpm/@zag-js+tooltip@2.0.0-next.4/node_modules/@zag-js/tooltip/dist/tooltip.store.mjs
+// ../node_modules/.pnpm/@zag-js+tooltip@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tooltip/dist/tooltip.store.mjs
 var SKIP_DELAY_WINDOW = 400;
 var store = createStore({
   id: null,
@@ -84,7 +100,7 @@ var store = createStore({
 });
 var isWarm = () => store.get("id") !== null || Date.now() - store.get("closedAt") < SKIP_DELAY_WINDOW;
 
-// ../node_modules/.pnpm/@zag-js+tooltip@2.0.0-next.4/node_modules/@zag-js/tooltip/dist/tooltip.style.mjs
+// ../node_modules/.pnpm/@zag-js+tooltip@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tooltip/dist/tooltip.style.mjs
 function getViewportSizeStyle(size) {
   if (!size) return {};
   return {
@@ -106,14 +122,14 @@ function getViewportStyle(side) {
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+tooltip@2.0.0-next.4/node_modules/@zag-js/tooltip/dist/tooltip.connect.mjs
+// ../node_modules/.pnpm/@zag-js+tooltip@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tooltip/dist/tooltip.connect.mjs
 function connect(service, normalize) {
   const { state, context, send, scope, prop, event: _event } = service;
   const id = prop("id");
   const open = state.matches("open", "closing");
   const triggerValue = context.get("triggerValue");
   const currentPlacement = context.get("currentPlacement");
-  const currentPlacementSide = currentPlacement ? getPlacementSide(currentPlacement) : void 0;
+  const { side: currentPlacementSide, align: currentPlacementAlign } = getPlacementDetails(currentPlacement);
   const activationDirection = context.get("activationDirection");
   const transitioning = context.get("transitioning");
   const viewportRendered = context.get("viewportRendered");
@@ -141,6 +157,7 @@ function connect(service, normalize) {
       instant,
       placement: currentPlacement,
       side: currentPlacementSide,
+      align: currentPlacementAlign,
       activationDirection
     };
   }
@@ -149,6 +166,7 @@ function connect(service, normalize) {
       open,
       instant,
       side: currentPlacementSide,
+      align: currentPlacementAlign,
       activationDirection,
       transitioning
     };
@@ -229,7 +247,7 @@ function connect(service, normalize) {
           if (event.defaultPrevented) return;
           if (disabled) return;
           if (id !== store.get("id")) return;
-          if (!((event.relatedTarget ?? scope.getDoc().activeElement)?.closest(`[${parts.trigger.attr}="${scope.id}"]`) != null)) send({
+          if (!((event.relatedTarget ?? scope.getDoc().activeElement)?.closest(`[${parts.trigger.attr}="${escapeSelectorValue(scope.id)}"]`) != null)) send({
             type: "CLOSE",
             src: "trigger-blur",
             value,
@@ -240,7 +258,7 @@ function connect(service, normalize) {
           if (event.defaultPrevented) return;
           if (disabled) return;
           if (!isLeftClick(event)) return;
-          if (!prop("closeOnPointerDown")) return;
+          if (!prop("closeOnClick")) return;
           send({
             type: "CLOSE",
             src: "trigger-click",
@@ -321,6 +339,7 @@ function connect(service, normalize) {
         "data-state": viewportState.open ? "open" : "closed",
         "data-instant": dataAttr(viewportState.instant),
         "data-side": viewportState.side,
+        "data-align": viewportState.align,
         "data-activation-direction": viewportState.activationDirection ?? void 0,
         "data-transitioning": dataAttr(viewportState.transitioning),
         onPointerEnter: popupPointerProps.onPointerEnter,
@@ -343,9 +362,9 @@ function connect(service, normalize) {
         "data-instant": dataAttr(contentState.instant),
         role: "tooltip",
         id: getContentId(scope, value),
-        "aria-label": prop("aria-label"),
         "data-placement": contentState.placement,
         "data-side": contentState.side,
+        "data-align": contentState.align,
         "data-activation-direction": contentState.activationDirection ?? void 0,
         ...viewportRendered ? { style: popupPointerProps.style } : popupPointerProps
       });
@@ -353,76 +372,7 @@ function connect(service, normalize) {
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+safe-area@2.0.0-next.4/node_modules/@zag-js/safe-area/dist/geometry.mjs
-function isMeasuredRect(rect) {
-  if (!rect) return false;
-  for (let i = 0; i < 4; i++) if (!Number.isFinite(rect[i])) return false;
-  return rect[2] > 0 && rect[3] > 0;
-}
-function getRectCorners(rect, padding = 0) {
-  const minX = rect[0] - padding;
-  const minY = rect[1] - padding;
-  const maxX = rect[0] + rect[2] + padding;
-  const maxY = rect[1] + rect[3] + padding;
-  return [
-    [minX, minY],
-    [maxX, minY],
-    [maxX, maxY],
-    [minX, maxY]
-  ];
-}
-function isPointInRect(rect, point, padding = 0) {
-  return point[0] >= rect[0] - padding && point[0] <= rect[0] + rect[2] + padding && point[1] >= rect[1] - padding && point[1] <= rect[1] + rect[3] + padding;
-}
-function getConvexHull(points) {
-  if (points.length < 3) return [];
-  const sorted = points.slice().sort((a, b) => a[0] !== b[0] ? a[0] - b[0] : a[1] - b[1]);
-  const lower = [];
-  for (let i = 0; i < sorted.length; i++) {
-    const point = sorted[i];
-    while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], point) <= 0) lower.pop();
-    lower.push(point);
-  }
-  const upper = [];
-  for (let i = sorted.length - 1; i >= 0; i--) {
-    const point = sorted[i];
-    while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], point) <= 0) upper.pop();
-    upper.push(point);
-  }
-  lower.pop();
-  upper.pop();
-  const hull = lower.concat(upper);
-  return hull.length < 3 ? [] : hull;
-}
-function cross(o, a, b) {
-  return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
-}
-function isPointInPolygon(polygon, point) {
-  if (polygon.length < 3) return false;
-  const x = point[0];
-  const y = point[1];
-  let inside = false;
-  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
-    const xi = polygon[i][0];
-    const yi = polygon[i][1];
-    const xj = polygon[j][0];
-    const yj = polygon[j][1];
-    if (yi > y !== yj > y && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
-  }
-  return inside;
-}
-function getSafeAreaPolygon(options) {
-  const { exitPoint, contentRect, padding = 8 } = options;
-  if (!isMeasuredRect(contentRect)) return [];
-  return getConvexHull(getRectCorners([
-    exitPoint[0],
-    exitPoint[1],
-    0,
-    0
-  ], padding).concat(getRectCorners(contentRect, padding)));
-}
-
-// ../node_modules/.pnpm/@zag-js+safe-area@2.0.0-next.4/node_modules/@zag-js/safe-area/dist/safe-area.mjs
+// ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/safe-area/safe-area.mjs
 function trackSafeArea(options) {
   const { getTriggerEl: getTriggerEl2, getContentEl: getContentEl2, padding = 8, travelTimeout, openedByPointer, isTargetInside, onEnter, onLeave, defer } = options;
   const cleanups = [];
@@ -432,76 +382,114 @@ function trackSafeArea(options) {
     const win = getWindow(triggerEl);
     const doc = getDocument(triggerEl);
     const frame = AnimationFrame.create();
-    let state = openedByPointer?.() ? "anchored" : "unengaged";
-    let exitPoint = null;
-    let travelTimer;
-    let pendingPoint = null;
-    let pendingTarget = null;
-    const clearTravelTimer = () => {
-      if (travelTimer == null) return;
-      clearTimeout(travelTimer);
-      travelTimer = void 0;
+    const timer = Timeout.create();
+    const state = {
+      phase: openedByPointer?.() ? "inside" : "unengaged",
+      exitPoint: null
     };
-    const transition = (next) => {
-      if (next === state) return;
-      const prev = state;
-      state = next;
-      if (next !== "traversing") clearTravelTimer();
-      if (prev !== "departed" && next === "departed") onLeave?.();
+    function send(input) {
+      switch (input.type) {
+        case "MOVE": {
+          const region = getRegion(input.point, input.target);
+          if (region === "inside") {
+            state.exitPoint = input.point;
+            return setPhase("inside");
+          }
+          if (state.phase === "unengaged") return;
+          if (region === "corridor") {
+            if (state.phase !== "traversing") setPhase("traversing");
+            return;
+          }
+          return setPhase("departed");
+        }
+        case "LEAVE":
+          if (state.phase === "unengaged") return;
+          return setPhase("departed");
+        case "TIMEOUT":
+          if (state.phase !== "traversing") return;
+          return setPhase("departed");
+      }
+    }
+    function setPhase(next) {
+      const prev = state.phase;
+      if (next === prev) return;
+      state.phase = next;
+      if (prev === "traversing") timer.cancel();
+      if (next === "traversing" && travelTimeout != null) timer.start(travelTimeout, () => send({ type: "TIMEOUT" }));
+      if (next === "departed") onLeave?.();
       else if (prev === "departed") onEnter?.();
-      if (next === "traversing" && travelTimeout != null && travelTimer == null) travelTimer = setTimeout(() => transition("departed"), travelTimeout);
-    };
-    const rectOf = (el) => {
-      if (!el || !el.isConnected) return null;
+    }
+    function getRect(el) {
+      if (!el?.isConnected) return null;
       const { x, y, width, height } = el.getBoundingClientRect();
-      const rect = [
+      const rect = {
         x,
         y,
         width,
         height
-      ];
+      };
       return isMeasuredRect(rect) ? rect : null;
-    };
-    const resolve = (point, target) => {
-      const triggerRect = rectOf(getTriggerEl2());
-      const contentRect = rectOf(getContentEl2());
-      if (!triggerRect || !contentRect) return "departed";
-      if (isPointInRect(triggerRect, point, padding)) return "anchored";
-      if (isPointInRect(contentRect, point, padding) || isTargetInside?.(target)) return "settled";
-      if (!exitPoint) return "departed";
-      const polygon = getSafeAreaPolygon({
-        exitPoint,
+    }
+    function getRegion(point, target) {
+      const triggerRect = getRect(getTriggerEl2());
+      const contentRect = getRect(getContentEl2());
+      if (!triggerRect || !contentRect) return "outside";
+      if (containsPoint(triggerRect, point, padding)) return "inside";
+      if (containsPoint(contentRect, point, padding) || isTargetInside?.(target)) return "inside";
+      if (!state.exitPoint) return "outside";
+      const corridor = getSafeAreaPolygon({
+        exitPoint: state.exitPoint,
         contentRect,
         padding
       });
-      return isPointInPolygon(polygon, point) ? "traversing" : "departed";
-    };
-    const onPointerMove = (event) => {
+      return isPointInPolygon(corridor, point) ? "corridor" : "outside";
+    }
+    let pending = null;
+    cleanups.push(addGlobalEvent(win, "pointermove", (event) => {
       if (event.pointerType === "touch") return;
-      pendingPoint = [event.clientX, event.clientY];
-      pendingTarget = event.target;
+      pending = {
+        point: {
+          x: event.clientX,
+          y: event.clientY
+        },
+        target: getEventTarget(event)
+      };
       frame.request(() => {
-        const point = pendingPoint;
-        if (!point) return;
-        const next = resolve(point, pendingTarget);
-        const inside = next === "anchored" || next === "settled";
-        if (inside) exitPoint = point;
-        if (state === "unengaged" && !inside) return;
-        transition(next);
+        if (pending) send({
+          type: "MOVE",
+          ...pending
+        });
       });
-    };
-    cleanups.push(addDomEvent(win, "pointermove", onPointerMove, { passive: true }), addDomEvent(doc.documentElement, "pointerleave", () => {
-      if (state === "unengaged") return;
-      transition("departed");
-    }), frame.cleanup, clearTravelTimer);
+    }, { passive: true }), addGlobalEvent(doc.documentElement, "pointerleave", () => send({ type: "LEAVE" })), frame.cleanup, timer.cancel);
   };
   cleanups.push(defer ? raf(setup) : (setup(), void 0));
   return () => {
     cleanups.forEach((fn) => fn?.());
   };
 }
+function isMeasuredRect(rect) {
+  if (!rect) return false;
+  const { x, y, width, height } = rect;
+  if (![
+    x,
+    y,
+    width,
+    height
+  ].every(Number.isFinite)) return false;
+  return width > 0 && height > 0;
+}
+function getSafeAreaPolygon(options) {
+  const { exitPoint, contentRect, padding = 8 } = options;
+  if (!isMeasuredRect(contentRect)) return [];
+  const base = getRectPolygon({
+    ...exitPoint,
+    width: 0,
+    height: 0
+  }, padding);
+  return getConvexHull(base.concat(getRectPolygon(contentRect, padding)));
+}
 
-// ../node_modules/.pnpm/@zag-js+tooltip@2.0.0-next.4/node_modules/@zag-js/tooltip/dist/tooltip.machine.mjs
+// ../node_modules/.pnpm/@zag-js+tooltip@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tooltip/dist/tooltip.machine.mjs
 var { and, not } = createGuards();
 var machine = createMachine({
   initialState: ({ prop }) => {
@@ -509,18 +497,13 @@ var machine = createMachine({
   },
   props({ props }) {
     ensureProps(props, ["id"]);
-    const closeOnClick = props.closeOnClick ?? true;
-    const closeOnPointerDown = props.closeOnPointerDown ?? closeOnClick;
     return {
       openDelay: 400,
       closeDelay: 150,
-      closeOnEscape: true,
-      interactive: false,
-      closeOnScroll: true,
+      closeOnClick: true,
+      interactive: true,
       disabled: false,
       ...props,
-      closeOnPointerDown,
-      closeOnClick,
       positioning: {
         placement: "bottom",
         ...props.positioning
@@ -591,7 +574,11 @@ var machine = createMachine({
         POINTER_MOVE: [{
           guard: and(not("isWarm"), not("hasPointerMoveOpened")),
           target: "opening",
-          actions: ["setTriggerValue", "setPointerMoveOpened"]
+          actions: [
+            "setTriggerValue",
+            "setPointerMoveOpened",
+            "setIsPointer"
+          ]
         }, {
           guard: not("hasPointerMoveOpened"),
           target: "open",
@@ -859,8 +846,8 @@ var machine = createMachine({
         if (event.type !== "POSITIONING.SET") return;
         if (refs.get("awaitingViewportSize")) return;
         const getPositionerEl$3 = () => getPositionerEl(scope);
-        const getTriggerEl$3 = () => getTriggerEl(scope, context.get("triggerValue"));
-        getPlacement(getTriggerEl$3, getPositionerEl$3, {
+        const getTriggerEl$1 = () => getTriggerEl(scope, context.get("triggerValue"));
+        getPlacement(getTriggerEl$1, getPositionerEl$3, {
           getArrowElement: () => getArrowEl(scope),
           ...prop("positioning"),
           ...event.options,
@@ -874,8 +861,8 @@ var machine = createMachine({
         if (refs.get("awaitingViewportSize")) return;
         const triggerValue = event.value ?? context.get("triggerValue");
         const getPositionerEl$1 = () => getPositionerEl(scope);
-        const getTriggerEl$1 = () => getTriggerEl(scope, triggerValue);
-        return getPlacement(getTriggerEl$1, getPositionerEl$1, {
+        const getTriggerEl$2 = () => getTriggerEl(scope, triggerValue);
+        return getPlacement(getTriggerEl$2, getPositionerEl$1, {
           getArrowElement: () => getArrowEl(scope),
           ...prop("positioning"),
           onComplete(data) {
@@ -964,9 +951,9 @@ var machine = createMachine({
       trackPositioning: ({ context, prop, scope, refs }) => {
         if (!context.get("currentPlacement")) context.set("currentPlacement", prop("positioning").placement);
         const getPositionerEl$2 = () => getPositionerEl(scope);
-        const getTriggerEl$2 = () => getTriggerEl(scope, context.get("triggerValue"));
+        const getTriggerEl$3 = () => getTriggerEl(scope, context.get("triggerValue"));
         const positioning = prop("positioning");
-        return getPlacement(getTriggerEl$2, getPositionerEl$2, {
+        return getPlacement(getTriggerEl$3, getPositionerEl$2, {
           getArrowElement: () => getArrowEl(scope),
           ...positioning,
           updatePosition(data) {
@@ -1010,8 +997,8 @@ var machine = createMachine({
         });
         return addDomEvent(doc, "pointerlockchange", onChange, false);
       },
-      trackScroll: ({ send, prop, scope, context }) => {
-        if (!prop("closeOnScroll")) return;
+      trackScroll: ({ send, scope, context }) => {
+        if (!context.get("isPointer")) return;
         const triggerValue = context.get("triggerValue");
         const triggerEl = getTriggerEl(scope, triggerValue);
         if (!triggerEl) return;
@@ -1022,10 +1009,7 @@ var machine = createMachine({
               src: "scroll"
             });
           };
-          return addDomEvent(overflowParent, "scroll", onScroll, {
-            passive: true,
-            capture: true
-          });
+          return addDomEvent(overflowParent, "scroll", onScroll, { passive: true });
         });
         return () => {
           cleanups.forEach((fn) => fn?.());
@@ -1049,8 +1033,7 @@ var machine = createMachine({
           cleanup?.();
         };
       },
-      trackEscapeKey: ({ send, prop, scope }) => {
-        if (!prop("closeOnEscape")) return;
+      trackEscapeKey: ({ send, scope }) => {
         const onKeyDown = (event) => {
           if (isComposingEvent(event)) return;
           if (event.key !== "Escape") return;
@@ -1182,10 +1165,7 @@ function tooltipProps(el, hook) {
     openDelay: getNumber(el, "openDelay"),
     closeDelay: getCloseDelay(el),
     positioning: readPositioningOptions(el),
-    closeOnEscape: getBoolean(el, "closeOnEscape"),
     closeOnClick: getBoolean(el, "closeOnClick"),
-    closeOnPointerDown: getBoolean(el, "closeOnPointerDown"),
-    closeOnScroll: getBoolean(el, "closeOnScroll"),
     interactive: getBoolean(el, "interactive"),
     ...createTooltipCallbacks(el, hook.pushEvent.bind(hook), hook.liveSocket)
   };

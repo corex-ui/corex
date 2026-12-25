@@ -1,6 +1,6 @@
 import {
   readPressedControlledZagUpdate
-} from "./chunks/chunk-ZGXHBDA3.mjs";
+} from "./chunks/chunk-JWFD6LO2.mjs";
 import {
   idMatches,
   notifyChange,
@@ -19,13 +19,13 @@ import {
   getBooleanValue,
   getDir,
   getString
-} from "./chunks/chunk-ZEER4TUN.mjs";
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+toggle@2.0.0-next.4/node_modules/@zag-js/toggle/dist/toggle.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+toggle@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toggle/dist/toggle.anatomy.mjs
 var anatomy = createAnatomy("toggle", ["root", "indicator"]);
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+toggle@2.0.0-next.4/node_modules/@zag-js/toggle/dist/toggle.connect.mjs
+// ../node_modules/.pnpm/@zag-js+toggle@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toggle/dist/toggle.connect.mjs
 function connect(service, normalize) {
   const { context, prop, send, scope } = service;
   const pressed = context.get("pressed");
@@ -73,7 +73,7 @@ function connect(service, normalize) {
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+toggle@2.0.0-next.4/node_modules/@zag-js/toggle/dist/toggle.machine.mjs
+// ../node_modules/.pnpm/@zag-js+toggle@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toggle/dist/toggle.machine.mjs
 var machine = createMachine({
   props({ props }) {
     return {
@@ -86,7 +86,7 @@ var machine = createMachine({
       value: prop("pressed"),
       defaultValue: prop("defaultPressed"),
       onChange(value) {
-        prop("onPressedChange")?.(value);
+        prop("onPressedChange")?.({ pressed: value });
       }
     })) };
   },

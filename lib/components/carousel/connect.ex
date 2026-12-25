@@ -102,8 +102,8 @@ defmodule Corex.Carousel.Connect do
     )
   end
 
-  @spec item_group(ItemGroup.t()) :: map()
-  def item_group(assigns) do
+  @spec viewport(ItemGroup.t()) :: map()
+  def viewport(assigns) do
     horizontal = (assigns.orientation || "horizontal") == "horizontal"
 
     style =
@@ -114,9 +114,9 @@ defmodule Corex.Carousel.Connect do
       end
 
     %{
-      "data-carousel-item-group" => assigns.id,
+      "data-carousel-viewport" => assigns.id,
       "data-orientation" => assigns.orientation || "horizontal",
-      "id" => "carousel:#{assigns.id}:item-group",
+      "id" => "carousel:#{assigns.id}:viewport",
       "aria-live" => "polite",
       "style" => style,
       "tabindex" => "0"
@@ -124,9 +124,9 @@ defmodule Corex.Carousel.Connect do
     |> put_dir_attr(assigns.dir)
   end
 
-  def ignore_item_group(%ItemGroup{} = assigns) do
+  def ignore_viewport(%ItemGroup{} = assigns) do
     JS.ignore_attributes(ItemGroup.ignored_attrs(),
-      to: Selectors.css_id("carousel:#{assigns.id}:item-group")
+      to: Selectors.css_id("carousel:#{assigns.id}:viewport")
     )
   end
 

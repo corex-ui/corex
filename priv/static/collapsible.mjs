@@ -1,7 +1,13 @@
+import "./chunks/chunk-EC2CDZ7M.mjs";
+import "./chunks/chunk-3TTPDPDA.mjs";
+import {
+  getTabbables
+} from "./chunks/chunk-233FFHZ6.mjs";
 import {
   readBooleanControlledZagProps,
   readBooleanControlledZagUpdate
-} from "./chunks/chunk-ZGXHBDA3.mjs";
+} from "./chunks/chunk-JWFD6LO2.mjs";
+import "./chunks/chunk-GFZUNJEL.mjs";
 import {
   createValueEmitter,
   idMatches,
@@ -18,6 +24,7 @@ import {
   canPushEvent,
   createAnatomy,
   createMachine,
+  createSharedMutationObserver,
   createZagLiveHook,
   dataAttr,
   getBoolean,
@@ -25,25 +32,23 @@ import {
   getDir,
   getEventTarget,
   getString,
-  getTabbables,
   nextTick,
-  observeChildren,
   raf,
   setAttribute,
   setStyle,
   toPx
-} from "./chunks/chunk-ZEER4TUN.mjs";
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+collapsible@2.0.0-next.4/node_modules/@zag-js/collapsible/dist/collapsible.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+collapsible@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/collapsible/dist/collapsible.anatomy.mjs
 var anatomy = createAnatomy("collapsible").parts("root", "trigger", "content", "indicator");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+collapsible@2.0.0-next.4/node_modules/@zag-js/collapsible/dist/collapsible.dom.mjs
+// ../node_modules/.pnpm/@zag-js+collapsible@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/collapsible/dist/collapsible.dom.mjs
 var getContentId = (ctx) => ctx.ids?.content ?? `${ctx.id}:content`;
 var getTriggerId = (ctx) => ctx.ids?.trigger ?? `${ctx.id}:trigger`;
 var getContentEl = (ctx) => ctx.query(ctx.selector(parts.content));
 
-// ../node_modules/.pnpm/@zag-js+collapsible@2.0.0-next.4/node_modules/@zag-js/collapsible/dist/collapsible.connect.mjs
+// ../node_modules/.pnpm/@zag-js+collapsible@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/collapsible/dist/collapsible.connect.mjs
 function connect(service, normalize) {
   const { state, send, context, scope, prop } = service;
   const visible = state.matches("open") || state.matches("closing");
@@ -159,7 +164,11 @@ function connect(service, normalize) {
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+collapsible@2.0.0-next.4/node_modules/@zag-js/collapsible/dist/collapsible.machine.mjs
+// ../node_modules/.pnpm/@zag-js+collapsible@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/collapsible/dist/collapsible.machine.mjs
+var contentObserver = /* @__PURE__ */ createSharedMutationObserver({
+  childList: true,
+  subtree: true
+});
 var machine = createMachine({
   initialState({ prop }) {
     return prop("open") || prop("defaultOpen") ? "open" : "closed";
@@ -192,6 +201,7 @@ var machine = createMachine({
       ]);
     });
   },
+  entry: ["measureSizeOnMount"],
   exit: ["cleanupNode"],
   states: {
     closed: {
@@ -354,10 +364,10 @@ var machine = createMachine({
           };
         };
         let restoreInert = applyInertToTabbables();
-        const observerCleanup = observeChildren(contentEl, { callback() {
+        const observerCleanup = contentObserver.observe(contentEl, () => {
           restoreInert();
           restoreInert = applyInertToTabbables();
-        } });
+        });
         return () => {
           restoreInert();
           observerCleanup();
@@ -379,15 +389,14 @@ var machine = createMachine({
         refs.get("cleanup")?.();
         refs.set("stylesRef", null);
       },
-      measureSize: ({ context, scope }) => {
-        const contentEl = getContentEl(scope);
-        if (!contentEl) return;
-        const { height, width } = contentEl.getBoundingClientRect();
-        context.set("size", {
-          height,
-          width
+      measureSizeOnMount: ({ prop, context, scope }) => {
+        if (!(prop("open") ?? prop("defaultOpen"))) return;
+        setMeasuredSize({
+          context,
+          scope
         });
       },
+      measureSize: setMeasuredSize,
       computeSize: ({ refs, scope, context }) => {
         refs.get("cleanup")?.();
         const rafCleanup = raf(() => {
@@ -433,6 +442,15 @@ var machine = createMachine({
 });
 function getOpenChangeReason(event) {
   return "src" in event ? event.src : void 0;
+}
+function setMeasuredSize({ context, scope }) {
+  const contentEl = getContentEl(scope);
+  if (!contentEl) return;
+  const { height, width } = contentEl.getBoundingClientRect();
+  context.set("size", {
+    height,
+    width
+  });
 }
 
 // components/collapsible.ts

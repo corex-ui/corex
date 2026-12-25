@@ -65,10 +65,10 @@ defmodule Corex.Carousel do
   ```heex
   <.carousel compound :let={ctx} item_count={2} class="carousel">
     <.carousel_root ctx={ctx}>
-      <.carousel_item_group ctx={ctx}>
+      <.carousel_viewport ctx={ctx}>
         <.carousel_item ctx={ctx} index={0}>First slide</.carousel_item>
         <.carousel_item ctx={ctx} index={1}>Second slide</.carousel_item>
-      </.carousel_item_group>
+      </.carousel_viewport>
       <.carousel_control ctx={ctx}>
         <.carousel_prev_trigger ctx={ctx}><.heroicon name="hero-arrow-left" /></.carousel_prev_trigger>
         <.carousel_indicator_group ctx={ctx}>
@@ -175,7 +175,7 @@ defmodule Corex.Carousel do
   ```css
   [data-carousel-root] {}
   [data-carousel-control] {}
-  [data-carousel-item-group] {}
+  [data-carousel-viewport] {}
   [data-carousel-item] {}
   [data-carousel-previous-trigger] {}
   [data-carousel-next-trigger] {}
@@ -368,7 +368,7 @@ defmodule Corex.Carousel do
   attr(:compound, :boolean,
     default: false,
     doc:
-      "Enable compound mode with :let={ctx} and carousel_root, carousel_item_group, carousel_item, carousel_control, carousel_prev_trigger, carousel_next_trigger, carousel_indicator_group, carousel_indicator."
+      "Enable compound mode with :let={ctx} and carousel_root, carousel_viewport, carousel_item, carousel_control, carousel_prev_trigger, carousel_next_trigger, carousel_indicator_group, carousel_indicator."
   )
 
   attr(:rest, :global)
@@ -466,7 +466,7 @@ defmodule Corex.Carousel do
         {Connect.mounted_root(%Root{id: @id, dir: @dir, orientation: @orientation, slides_per_page: @slides_per_page, spacing: @spacing, aria_label: @aria_label})}
       >
         <div
-          {Connect.mounted_item_group(%ItemGroup{id: @id, orientation: @orientation, dir: @dir})}
+          {Connect.mounted_viewport(%ItemGroup{id: @id, orientation: @orientation, dir: @dir})}
         >
           <div
             :for={{item, i} <- Enum.with_index(@items)}
@@ -541,7 +541,7 @@ defmodule Corex.Carousel do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
-  def carousel_item_group(assigns) do
+  def carousel_viewport(assigns) do
     ig = %ItemGroup{
       id: assigns.ctx.id,
       orientation: assigns.ctx.orientation,
@@ -551,7 +551,7 @@ defmodule Corex.Carousel do
     assigns = assign(assigns, :ig, ig)
 
     ~H"""
-    <div {Connect.mounted_item_group(@ig)} {@rest}>
+    <div {Connect.mounted_viewport(@ig)} {@rest}>
       {render_slot(@inner_block)}
     </div>
     """

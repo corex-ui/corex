@@ -126,7 +126,7 @@ export function parsePaginationTranslations(el: HTMLElement): IntlTranslations |
     if (typeof o.rootLabel === "string" && o.rootLabel.length > 0) {
       translations.rootLabel = o.rootLabel;
     }
-    const previousLabel = o.previousTriggerLabel ?? o.prevTriggerLabel;
+    const previousLabel = o.previousTriggerLabel ?? o.previousTriggerLabel;
     if (typeof previousLabel === "string" && previousLabel.length > 0) {
       translations.previousTriggerLabel = previousLabel;
     }

@@ -14,7 +14,33 @@ globalThis.Element = win.Element;
 globalThis.Node = win.Node;
 globalThis.CSS = win.CSS;
 globalThis.getComputedStyle = win.getComputedStyle.bind(win);
+globalThis.requestAnimationFrame = (cb) => setTimeout(() => cb(Date.now()), 0);
+globalThis.cancelAnimationFrame = (id) => clearTimeout(id);
+globalThis.ResizeObserver =
+  win.ResizeObserver ??
+  class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+globalThis.IntersectionObserver =
+  win.IntersectionObserver ??
+  class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
 Object.defineProperty(globalThis, "navigator", { value: win.navigator, configurable: true });
+
+/**
+ * Props a machine refuses to start without. The probe only needs the machine to
+ * reach a stable state so `get*Props()` can be read.
+ */
+const BASE_PROPS = {
+  carousel: { count: 3, slideCount: 3, page: 0 },
+  "date-picker": { locale: "en-US" },
+  "date-input": { locale: "en-US" },
+};
 
 /**
  * Attributes Zag writes from machine state. The server renders these once for
@@ -88,6 +114,7 @@ function isEvent(attr) {
 async function probe(pkg) {
   const mod = await import(`@zag-js/${pkg}`);
   const { VanillaMachine, normalizeProps } = await import("@zag-js/vanilla");
+  const baseProps = BASE_PROPS[pkg] ?? {};
 
   /**
    * Zag drops attributes whose value is `undefined` (`dataAttr(false)`), so a
@@ -118,8 +145,16 @@ async function probe(pkg) {
     el.id = `probe-${pkg}`;
     document.body.appendChild(el);
 
-    const machine = new VanillaMachine(mod.machine, { id: el.id, ...extra });
-    machine.start();
+    let machine;
+    try {
+      machine = new VanillaMachine(mod.machine, { id: el.id, ...baseProps, ...extra });
+      machine.start();
+    } catch {
+      // A machine that refuses these props still contributes the parts it
+      // declared; skip the permutation rather than the whole package.
+      el.remove();
+      continue;
+    }
     const api = mod.connect(machine.service, normalizeProps);
 
     for (const name of Object.keys(mod.anatomy.build())) {

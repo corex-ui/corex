@@ -1,6 +1,17 @@
+import "./chunks/chunk-EC2CDZ7M.mjs";
+import "./chunks/chunk-3TTPDPDA.mjs";
+import {
+  scrollToNearest
+} from "./chunks/chunk-CW5WYETD.mjs";
+import "./chunks/chunk-6EUVTNTU.mjs";
+import "./chunks/chunk-NB5GAKZS.mjs";
+import {
+  getFocusTarget
+} from "./chunks/chunk-233FFHZ6.mjs";
 import {
   readStringListControlledZagUpdate
-} from "./chunks/chunk-ZGXHBDA3.mjs";
+} from "./chunks/chunk-JWFD6LO2.mjs";
+import "./chunks/chunk-GFZUNJEL.mjs";
 import {
   idMatches,
   notifyChange,
@@ -16,50 +27,59 @@ import {
   createAnatomy,
   createGuards,
   createMachine,
+  createSharedMutationObserver,
   createZagLiveHook,
   dataAttr,
   ensureProps,
-  first,
   getBoolean,
   getDir,
   getEventKey,
   getEventTarget,
-  getFocusTarget,
   getString,
   getStringList,
   isArray,
   isEqual,
   isSafari,
-  last,
-  nextById,
-  observeChildren,
+  next,
   partSelector,
-  prevById,
-  scrollToNearest
-} from "./chunks/chunk-ZEER4TUN.mjs";
+  prev
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+toggle-group@2.0.0-next.4/node_modules/@zag-js/toggle-group/dist/toggle-group.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+toggle-group@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toggle-group/dist/toggle-group.anatomy.mjs
 var anatomy = createAnatomy("toggle-group").parts("root", "item");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+toggle-group@2.0.0-next.4/node_modules/@zag-js/toggle-group/dist/toggle-group.dom.mjs
+// ../node_modules/.pnpm/@zag-js+toggle-group@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toggle-group/dist/toggle-group.dom.mjs
 var getItemId = (ctx, value) => ctx.ids?.item?.(value) ?? `${ctx.id}:${value}`;
 var getRootEl = (ctx) => ctx.query(ctx.selector(parts.root));
 var getElements = (ctx) => {
   return ctx.queryAll(`${ctx.selector(parts.item)}:not([data-disabled])`);
 };
-var getFirstEl = (ctx) => first(getElements(ctx));
-var getLastEl = (ctx) => last(getElements(ctx));
+var getFirstEl = (ctx) => getElements(ctx)[0];
+var getLastEl = (ctx) => {
+  const els = getElements(ctx);
+  return els[els.length - 1];
+};
+var getEntryEl = (ctx) => {
+  const els = getElements(ctx);
+  return els.find((el) => el.hasAttribute("data-pressed")) ?? els[0];
+};
 var hasFocusableItem = (ctx) => getElements(ctx).some((el) => el.tabIndex === 0);
-var getNextEl = (ctx, id, loopFocus) => nextById(getElements(ctx), id, loopFocus);
-var getPrevEl = (ctx, id, loopFocus) => prevById(getElements(ctx), id, loopFocus);
+var getNextEl = (ctx, id, loopFocus) => {
+  const els = getElements(ctx);
+  return next(els, els.findIndex((el) => el.id === id), { loop: loopFocus });
+};
+var getPrevEl = (ctx, id, loopFocus) => {
+  const els = getElements(ctx);
+  return prev(els, els.findIndex((el) => el.id === id), { loop: loopFocus });
+};
 var focusItem = (ctx, el) => {
   if (!el) return;
   el.focus({ preventScroll: true });
   scrollToNearest(el, { rootEl: getRootEl(ctx) });
 };
 
-// ../node_modules/.pnpm/@zag-js+toggle-group@2.0.0-next.4/node_modules/@zag-js/toggle-group/dist/toggle-group.connect.mjs
+// ../node_modules/.pnpm/@zag-js+toggle-group@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toggle-group/dist/toggle-group.connect.mjs
 function connect(service, normalize) {
   const { context, send, prop, scope } = service;
   const value = context.get("value");
@@ -98,7 +118,7 @@ function connect(service, normalize) {
         ...parts.root.attrs(scope.id),
         dir: prop("dir"),
         role: "group",
-        tabIndex: isWithinToolbar || disabled ? void 0 : context.get("hasInteracted") ? -1 : 0,
+        tabIndex: isWithinToolbar || disabled || !rovingFocus ? void 0 : context.get("hasInteracted") ? -1 : 0,
         "data-disabled": dataAttr(rootState.disabled),
         "data-multiple": dataAttr(rootState.multiple),
         "data-orientation": rootState.orientation,
@@ -123,7 +143,11 @@ function connect(service, normalize) {
           const target = event.relatedTarget;
           if (contains(event.currentTarget, target)) return;
           if (disabled) return;
-          send({ type: "ROOT.BLUR" });
+          const toolbar = isWithinToolbar ? event.currentTarget.closest("[role=toolbar]") : null;
+          send({
+            type: "ROOT.BLUR",
+            withinToolbar: contains(toolbar, target)
+          });
         }
       });
     },
@@ -134,6 +158,7 @@ function connect(service, normalize) {
       return normalize.button({
         ...parts.item.attrs(scope.id),
         id: itemState.id,
+        "data-value": props.value,
         type: "button",
         disabled: itemState.disabled,
         tabIndex: rovingFocus ? rovingTabIndex : void 0,
@@ -199,8 +224,13 @@ function connect(service, normalize) {
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+toggle-group@2.0.0-next.4/node_modules/@zag-js/toggle-group/dist/toggle-group.machine.mjs
+// ../node_modules/.pnpm/@zag-js+toggle-group@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toggle-group/dist/toggle-group.machine.mjs
 var { not } = createGuards();
+var itemObserver = /* @__PURE__ */ createSharedMutationObserver({
+  childList: true,
+  subtree: true,
+  attributeFilter: ["disabled", "data-disabled"]
+});
 var machine = createMachine({
   props({ props }) {
     return {
@@ -250,7 +280,7 @@ var machine = createMachine({
         target: "focused",
         guard: not("isClickFocus"),
         actions: [
-          "focusFirstToggle",
+          "focusEntryToggle",
           "setHasInteracted",
           "clearClickFocus"
         ]
@@ -263,10 +293,17 @@ var machine = createMachine({
     focused: {
       exit: ["cancelFocusFrame"],
       on: {
-        "ROOT.BLUR": { actions: ["clearClickFocus", "cancelFocusFrame"] },
+        "ROOT.BLUR": [{
+          guard: "isFocusWithinToolbar",
+          actions: [
+            "clearClickFocus",
+            "cancelFocusFrame",
+            "clearFocusedValue"
+          ]
+        }, { actions: ["clearClickFocus", "cancelFocusFrame"] }],
         "ROOT.FOCUS": {
           guard: not("isClickFocus"),
-          actions: ["focusFirstToggle", "clearClickFocus"]
+          actions: ["focusEntryToggle", "clearClickFocus"]
         },
         "TOGGLE.FOCUS": { actions: ["setFocusedValue"] },
         "TOGGLE.FOCUS_NEXT": { actions: ["focusNextToggle"] },
@@ -277,7 +314,10 @@ var machine = createMachine({
     }
   },
   implementations: {
-    guards: { isClickFocus: ({ context }) => context.get("isClickFocus") },
+    guards: {
+      isClickFocus: ({ context }) => context.get("isClickFocus"),
+      isFocusWithinToolbar: ({ event }) => !!event.withinToolbar
+    },
     actions: {
       setClickFocus({ context }) {
         context.set("isClickFocus", true);
@@ -301,15 +341,18 @@ var machine = createMachine({
       setFocusedValue({ context, event }) {
         context.set("focusedValue", event.value);
       },
+      clearFocusedValue({ context }) {
+        context.set("focusedValue", null);
+      },
       setValue({ context, event, prop }) {
         ensureProps(event, ["value"]);
-        let next = context.get("value");
-        if (isArray(event.value)) next = event.value;
+        let next2 = context.get("value");
+        if (isArray(event.value)) next2 = event.value;
         else if (prop("multiple")) {
-          next = addOrRemove(next, event.value);
-          if (!next.length && !prop("deselectable")) return;
-        } else next = isEqual(next, [event.value]) && prop("deselectable") ? [] : [event.value];
-        context.set("value", next);
+          next2 = addOrRemove(next2, event.value);
+          if (!next2.length && !prop("deselectable")) return;
+        } else next2 = isEqual(next2, [event.value]) && prop("deselectable") ? [] : [event.value];
+        context.set("value", next2);
       },
       focusNextToggle({ context, scope, computed, refs }) {
         refs.get("focusFrame").request(() => {
@@ -325,6 +368,11 @@ var machine = createMachine({
           if (!focusedValue) return;
           const id = getItemId(scope, focusedValue);
           focusItem(scope, getPrevEl(scope, id, computed("currentLoopFocus")));
+        });
+      },
+      focusEntryToggle({ scope, refs }) {
+        refs.get("focusFrame").request(() => {
+          focusItem(scope, getEntryEl(scope));
         });
       },
       focusFirstToggle({ scope, refs }) {
@@ -344,13 +392,7 @@ var machine = createMachine({
     effects: { trackItemMutations({ scope, send }) {
       const root = getRootEl(scope);
       if (!root) return;
-      return observeChildren(root, {
-        attributes: true,
-        attributeFilter: ["disabled", "data-disabled"],
-        callback() {
-          send({ type: "ITEMS.CHANGE" });
-        }
-      });
+      return itemObserver.observe(root, () => send({ type: "ITEMS.CHANGE" }));
     } }
   }
 });

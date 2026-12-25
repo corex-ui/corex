@@ -302,7 +302,7 @@ defmodule Corex.TagsInput.Anatomy do
     def ignored_attrs, do: @ignored_attrs
   end
 
-  defmodule SsrItemDeleteTrigger do
+  defmodule SsrItemRemoveTrigger do
     @moduledoc false
 
     defstruct [:root_id, :dir, :value, :index, :disabled, :aria_label]

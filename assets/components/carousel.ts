@@ -29,8 +29,8 @@ export class Carousel extends Component<Props, Api, Schema> {
     const controlEl = this.queryPart(parts.control);
     if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
 
-    const itemGroupEl = this.queryPart(parts.itemGroup);
-    if (itemGroupEl) this.spreadProps(itemGroupEl, this.api.getItemGroupProps());
+    const viewportEl = this.queryPart(parts.viewport);
+    if (viewportEl) this.spreadProps(viewportEl, this.api.getViewportProps());
 
     const slideCount = Number(this.el.dataset.slideCount) || 0;
     for (let i = 0; i < slideCount; i++) {
@@ -41,8 +41,8 @@ export class Carousel extends Component<Props, Api, Schema> {
       }
     }
 
-    const prevTriggerEl = this.queryPart(parts.previousTrigger);
-    if (prevTriggerEl) this.spreadProps(prevTriggerEl, this.api.getPreviousTriggerProps());
+    const previousTriggerEl = this.queryPart(parts.previousTrigger);
+    if (previousTriggerEl) this.spreadProps(previousTriggerEl, this.api.getPreviousTriggerProps());
 
     const nextTriggerEl = this.queryPart(parts.nextTrigger);
     if (nextTriggerEl) this.spreadProps(nextTriggerEl, this.api.getNextTriggerProps());

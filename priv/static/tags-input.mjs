@@ -1,18 +1,28 @@
 import {
+  isCaretAtStart
+} from "./chunks/chunk-CTIW43LU.mjs";
+import {
   trackInteractOutside
-} from "./chunks/chunk-JUMSO4NH.mjs";
+} from "./chunks/chunk-6CKTKDN6.mjs";
 import {
   createLiveRegion
-} from "./chunks/chunk-77CWTJH2.mjs";
+} from "./chunks/chunk-3OL2GCQZ.mjs";
+import "./chunks/chunk-NB5GAKZS.mjs";
 import {
   bindArrayFieldSubmitIntent,
   isFormFieldUsed,
   setArrayValues
-} from "./chunks/chunk-422EUDLN.mjs";
+} from "./chunks/chunk-NLISW7U2.mjs";
+import {
+  dispatchInputValueEvent,
+  setElementValue,
+  trackFormControl
+} from "./chunks/chunk-26SH5X2E.mjs";
+import "./chunks/chunk-233FFHZ6.mjs";
 import {
   isZagValueControlled,
   mountTagsBinding
-} from "./chunks/chunk-ZGXHBDA3.mjs";
+} from "./chunks/chunk-JWFD6LO2.mjs";
 import {
   idMatches,
   notifyChange,
@@ -24,6 +34,7 @@ import {
   AnimationFrame,
   Component,
   VanillaMachine,
+  addDomEvent,
   ariaAttr,
   canPushEvent,
   contains,
@@ -34,7 +45,7 @@ import {
   createZagLiveHook,
   dataAttr,
   datasetKeyChanged,
-  dispatchInputValueEvent,
+  escapeSelectorValue,
   getBoolean,
   getBooleanValue,
   getComputedStyle,
@@ -45,29 +56,25 @@ import {
   getNumber,
   getString,
   getWindow,
-  indexOfId,
-  isCaretAtStart,
+  globalStore,
   isComposingEvent,
   isEqual,
   isLeftClick,
   mergeWithDefault,
-  nextById,
+  next,
   parseJsonStringList,
   partSelector,
-  prevById,
-  removeAt,
-  setElementValue,
+  prev,
+  queryAll,
   templatesContentRoot,
-  trackFormControl,
-  uniq,
   warn
-} from "./chunks/chunk-ZEER4TUN.mjs";
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+tags-input@2.0.0-next.4/node_modules/@zag-js/tags-input/dist/tags-input.anatomy.mjs
-var anatomy = createAnatomy("tagsInput").parts("root", "label", "control", "input", "clearTrigger", "item", "itemPreview", "itemInput", "itemText", "itemDeleteTrigger");
+// ../node_modules/.pnpm/@zag-js+tags-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tags-input/dist/tags-input.anatomy.mjs
+var anatomy = createAnatomy("tagsInput").parts("root", "label", "control", "input", "clearTrigger", "item", "itemPreview", "itemInput", "itemText", "itemRemoveTrigger", "hiddenInput");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+tags-input@2.0.0-next.4/node_modules/@zag-js/tags-input/dist/tags-input.dom.mjs
+// ../node_modules/.pnpm/@zag-js+tags-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tags-input/dist/tags-input.dom.mjs
 var getInputId = (ctx) => ctx.ids?.input ?? `${ctx.id}:input`;
 var getHiddenInputId = (ctx) => ctx.ids?.hiddenInput ?? `${ctx.id}:hidden-input`;
 var getItemId = (ctx, opt) => ctx.ids?.item?.(opt) ?? `${ctx.id}:tag:${opt.value}:${opt.index}`;
@@ -88,41 +95,58 @@ var getHiddenInputEl = (ctx) => ctx.getById(getHiddenInputId(ctx));
 var getTagElements = (ctx) => ctx.queryAll(`${ctx.selector(parts.itemPreview)}:not([data-disabled])`);
 var getFirstEl = (ctx) => getTagElements(ctx)[0];
 var getLastEl = (ctx) => getTagElements(ctx)[getTagElements(ctx).length - 1];
-var getPrevEl = (ctx, id) => prevById(getTagElements(ctx), id, false);
-var getNextEl = (ctx, id) => nextById(getTagElements(ctx), id, false);
+var getPrevEl = (ctx, id) => {
+  const els = getTagElements(ctx);
+  return prev(els, els.findIndex((el) => el.id === id), { loop: false });
+};
+var getNextEl = (ctx, id) => {
+  const els = getTagElements(ctx);
+  return next(els, els.findIndex((el) => el.id === id), { loop: false });
+};
 var getTagElAtIndex = (ctx, index) => getTagElements(ctx)[index];
-var getIndexOfId = (ctx, id) => indexOfId(getTagElements(ctx), id);
+var getIndexOfId = (ctx, id) => getTagElements(ctx).findIndex((el) => el.id === id);
 var setHoverIntent = (el) => {
   const tagEl = el.closest("[data-tags-input-item-preview]");
   if (!tagEl) return;
-  tagEl.dataset.deleteIntent = "";
+  tagEl.dataset.removeIntent = "";
 };
 var clearHoverIntent = (el) => {
   const tagEl = el.closest("[data-tags-input-item-preview]");
   if (!tagEl) return;
-  delete tagEl.dataset.deleteIntent;
+  delete tagEl.dataset.removeIntent;
 };
 var dispatchInputEvent = (ctx, value) => {
   const inputEl = getHiddenInputEl(ctx);
   if (!inputEl) return;
   dispatchInputValueEvent(inputEl, { value });
 };
+var warnOnMissingHiddenInputs = (ctx, name, value) => {
+  if (!name) return;
+  const inputEl = getHiddenInputEl(ctx);
+  if (!inputEl) {
+    warn("[zag-js/tags-input] `name` is set but the hidden input isn't rendered. Render `getHiddenInputProps()`.");
+    return;
+  }
+  if (value.length === 0) return;
+  const valueInputEls = queryAll(inputEl.form ?? ctx.getDoc(), `input[type="hidden"][name="${escapeSelectorValue(name)}"]`);
+  warn(valueInputEls.length === 0, "[zag-js/tags-input] No tags are submitted. Render `getHiddenInputProps({ value })` for each tag.");
+};
 
-// ../node_modules/.pnpm/@zag-js+tags-input@2.0.0-next.4/node_modules/@zag-js/tags-input/dist/tags-input.translations.mjs
+// ../node_modules/.pnpm/@zag-js+tags-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tags-input/dist/tags-input.translations.mjs
 var defaultTranslations = {
   clearTriggerLabel: "Clear all tags",
-  deleteTagTriggerLabel: (value) => `Delete tag ${value}`,
+  removeTagTriggerLabel: (value) => `Remove tag ${value}`,
   tagAdded: (value) => `Added tag ${value}`,
   tagsPasted: (values) => `Pasted ${values.length} tags`,
   tagEdited: (value) => `Editing tag ${value}. Press enter to save or escape to cancel.`,
   tagUpdated: (value) => `Tag update to ${value}`,
-  tagDeleted: (value) => `Tag ${value} deleted`,
+  tagRemoved: (value) => `Tag ${value} removed`,
   tagSelected: (value) => `Tag ${value} selected. Press enter to edit, delete or backspace to remove.`,
   noTagsSelected: "No tags selected",
   inputLabel: (count) => count === 1 ? "1 tag" : `${count} tags`
 };
 
-// ../node_modules/.pnpm/@zag-js+tags-input@2.0.0-next.4/node_modules/@zag-js/tags-input/dist/tags-input.utils.mjs
+// ../node_modules/.pnpm/@zag-js+tags-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tags-input/dist/tags-input.utils.mjs
 function trimTrailingDelimiter(value, delimiter) {
   if (!delimiter) return;
   if (typeof delimiter === "string") return value.endsWith(delimiter) ? value.slice(0, -delimiter.length) : void 0;
@@ -130,33 +154,47 @@ function trimTrailingDelimiter(value, delimiter) {
   if (!match?.[0]) return;
   return value.slice(0, match.index);
 }
+function getTagRejection(tag, value, options) {
+  if (options.validate && !options.validate({
+    inputValue: tag,
+    value: Array.from(value)
+  })) return "invalid-tag";
+  if (!options.allowDuplicates && value.includes(tag)) return "duplicate";
+  return null;
+}
 function getPastedTags(tags, options) {
   const { max, allowOverflow, allowDuplicates, validate } = options;
   const value = Array.from(options.value);
   const added = [];
   const invalid = [];
+  const duplicates = [];
   for (const tag of tags) {
     if (!tag) continue;
     if (!allowOverflow && value.length >= max) break;
-    if (validate && !validate({
-      inputValue: tag,
-      value: Array.from(value)
-    })) {
+    const rejection = getTagRejection(tag, value, {
+      allowDuplicates,
+      validate
+    });
+    if (rejection === "invalid-tag") {
       invalid.push(tag);
       continue;
     }
-    if (!allowDuplicates && value.includes(tag)) continue;
+    if (rejection === "duplicate") {
+      duplicates.push(tag);
+      continue;
+    }
     value.push(tag);
     added.push(tag);
   }
   return {
     value,
     added,
-    invalid
+    invalid,
+    duplicates
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+tags-input@2.0.0-next.4/node_modules/@zag-js/tags-input/dist/tags-input.connect.mjs
+// ../node_modules/.pnpm/@zag-js+tags-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tags-input/dist/tags-input.connect.mjs
 function connect(service, normalize) {
   const { state, send, computed, prop, scope, context } = service;
   const interactive = computed("isInteractive");
@@ -166,7 +204,7 @@ function connect(service, normalize) {
   const invalid = prop("invalid") || computed("isOverflowing");
   const translations = mergeWithDefault(defaultTranslations, prop("translations"));
   const focused = state.hasTag("focused");
-  const editingTag = state.matches("editing:tag");
+  const editingTag = state.matches("editing");
   const empty = computed("count") === 0;
   function getItemState(options) {
     const id = getItemId(scope, options);
@@ -194,44 +232,40 @@ function connect(service, normalize) {
     value: context.get("value"),
     valueAsString: computed("valueAsString"),
     count: computed("count"),
-    atMax: computed("isAtMax"),
+    isAtMax: computed("isAtMax"),
     highlightedValue: computed("highlightedValue"),
     setValue(value) {
       send({
-        type: "SET_VALUE",
-        value
+        type: "VALUE.SET",
+        value,
+        src: "script"
       });
     },
-    clearValue(id) {
-      if (id) send({
-        type: "CLEAR_TAG",
-        id
+    clearValue() {
+      send({
+        type: "VALUE.CLEAR",
+        src: "script"
       });
-      else send({ type: "CLEAR_VALUE" });
+    },
+    removeValue(value) {
+      send({
+        type: "VALUE.REMOVE",
+        value,
+        src: "script"
+      });
     },
     addValue(value) {
       send({
-        type: "ADD_TAG",
-        value
-      });
-    },
-    setValueAtIndex(index, value) {
-      send({
-        type: "SET_VALUE_AT_INDEX",
-        index,
-        value
+        type: "VALUE.ADD",
+        value,
+        src: "script"
       });
     },
     setInputValue(value) {
       send({
-        type: "SET_INPUT_VALUE",
-        value
-      });
-    },
-    clearInputValue() {
-      send({
-        type: "SET_INPUT_VALUE",
-        value: ""
+        type: "INPUT_VALUE.SET",
+        value,
+        src: "script"
       });
     },
     focus() {
@@ -251,7 +285,7 @@ function connect(service, normalize) {
         "data-empty": dataAttr(rootState.empty),
         onPointerDown() {
           if (!interactive) return;
-          send({ type: "POINTER_DOWN" });
+          send({ type: "ROOT.POINTER_DOWN" });
         }
       });
     },
@@ -281,6 +315,8 @@ function connect(service, normalize) {
       return normalize.input({
         ...parts.input.attrs(scope.id),
         dir: prop("dir"),
+        "aria-labelledby": prop("field")?.labelId,
+        "aria-describedby": prop("field")?.ariaDescribedby,
         "data-invalid": dataAttr(invalid),
         "aria-invalid": ariaAttr(invalid),
         "data-readonly": dataAttr(readOnly),
@@ -299,30 +335,36 @@ function connect(service, normalize) {
           const value = event.currentTarget.value;
           if (evt.inputType === "insertFromPaste") {
             send({
-              type: "PASTE",
-              value
+              type: "INPUT.PASTE",
+              value,
+              src: "paste"
             });
             return;
           }
           const valueBeforeDelimiter = trimTrailingDelimiter(value, prop("delimiter"));
           if (valueBeforeDelimiter != null) {
             send({
-              type: "TYPE",
+              type: "INPUT.CHANGE",
               value: valueBeforeDelimiter,
-              key: evt.inputType
+              key: evt.inputType,
+              src: "input-change"
             });
-            send({ type: "DELIMITER_KEY" });
+            send({
+              type: "INPUT.DELIMITER",
+              src: "delimiter"
+            });
             return;
           }
           send({
-            type: "TYPE",
+            type: "INPUT.CHANGE",
             value,
-            key: evt.inputType
+            key: evt.inputType,
+            src: "input-change"
           });
         },
         onFocus() {
           queueMicrotask(() => {
-            send({ type: "FOCUS" });
+            send({ type: "INPUT.FOCUS" });
           });
         },
         onKeyDown(event) {
@@ -333,31 +375,40 @@ function connect(service, normalize) {
           const isExpanded = target.ariaExpanded === "true";
           const exec = {
             ArrowDown() {
-              send({ type: "ARROW_DOWN" });
+              send({ type: "INPUT.ARROW_DOWN" });
             },
             ArrowLeft() {
               if (isCombobox && isExpanded) return;
-              send({ type: "ARROW_LEFT" });
+              send({ type: "INPUT.ARROW_LEFT" });
             },
             ArrowRight(event2) {
               if (context.get("highlightedTagId")) event2.preventDefault();
               if (isCombobox && isExpanded) return;
-              send({ type: "ARROW_RIGHT" });
+              send({ type: "INPUT.ARROW_RIGHT" });
             },
             Escape(event2) {
               event2.preventDefault();
-              send({ type: "ESCAPE" });
+              send({ type: "INPUT.ESCAPE" });
             },
             Backspace() {
-              send({ type: "BACKSPACE" });
+              send({
+                type: "INPUT.BACKSPACE",
+                src: "backspace-key"
+              });
             },
             Delete() {
-              send({ type: "DELETE" });
+              send({
+                type: "INPUT.DELETE",
+                src: "delete-key"
+              });
             },
             Enter(event2) {
               const hasHighlightedItem = target.getAttribute("aria-activedescendant");
               if (isCombobox && isExpanded && hasHighlightedItem) return;
-              send({ type: "ENTER" });
+              send({
+                type: "INPUT.ENTER",
+                src: "enter-key"
+              });
               event2.preventDefault();
             }
           }[getEventKey(event, { dir: prop("dir") })];
@@ -368,11 +419,18 @@ function connect(service, normalize) {
         }
       });
     },
-    getHiddenInputProps() {
+    getHiddenInputProps(props = {}) {
+      if (props.value !== void 0) return normalize.input({
+        ...parts.hiddenInput.attrs(scope.id),
+        type: "hidden",
+        name: prop("name"),
+        form: prop("form"),
+        disabled,
+        value: props.value
+      });
       return normalize.input({
         type: "text",
         hidden: true,
-        name: prop("name"),
         form: prop("form"),
         disabled,
         readOnly,
@@ -404,14 +462,14 @@ function connect(service, normalize) {
           if (!isLeftClick(event)) return;
           event.preventDefault();
           send({
-            type: "POINTER_DOWN_TAG",
+            type: "ITEM.POINTER_DOWN",
             id: itemState.id
           });
         },
         onDoubleClick() {
           if (!interactive || itemState.disabled) return;
           send({
-            type: "DOUBLE_CLICK_TAG",
+            type: "ITEM.DOUBLE_CLICK",
             id: itemState.id
           });
         }
@@ -440,14 +498,14 @@ function connect(service, normalize) {
         defaultValue: itemState.editing ? context.get("editedTagValue") : "",
         onInput(event) {
           send({
-            type: "TAG_INPUT_TYPE",
+            type: "ITEM_INPUT.CHANGE",
             value: event.currentTarget.value
           });
         },
         onBlur(event) {
           queueMicrotask(() => {
             send({
-              type: "TAG_INPUT_BLUR",
+              type: "ITEM_INPUT.BLUR",
               target: event.relatedTarget,
               id: itemState.id
             });
@@ -458,10 +516,13 @@ function connect(service, normalize) {
           if (isComposingEvent(event)) return;
           const exec = {
             Enter() {
-              send({ type: "TAG_INPUT_ENTER" });
+              send({
+                type: "ITEM_INPUT.ENTER",
+                src: "edit-commit"
+              });
             },
             Escape() {
-              send({ type: "TAG_INPUT_ESCAPE" });
+              send({ type: "ITEM_INPUT.ESCAPE" });
             }
           }[event.key];
           if (exec) {
@@ -471,17 +532,17 @@ function connect(service, normalize) {
         }
       });
     },
-    getItemDeleteTriggerProps(props) {
+    getItemRemoveTriggerProps(props) {
       const itemState = getItemState(props);
       return normalize.button({
-        ...parts.itemDeleteTrigger.attrs(scope.id),
+        ...parts.itemRemoveTrigger.attrs(scope.id),
         dir: prop("dir"),
         "data-disabled": dataAttr(itemState.disabled),
         "aria-disabled": itemState.disabled,
         "data-highlighted": dataAttr(itemState.highlighted),
         type: "button",
         disabled: itemState.disabled,
-        "aria-label": translations.deleteTagTriggerLabel(props.value),
+        "aria-label": translations.removeTagTriggerLabel(props.value),
         tabIndex: -1,
         onPointerDown(event) {
           if (!isLeftClick(event)) return;
@@ -499,8 +560,9 @@ function connect(service, normalize) {
           if (event.defaultPrevented) return;
           if (!interactive) return;
           send({
-            type: "CLICK_DELETE_TAG",
-            id: itemState.id
+            type: "ITEM_REMOVE_TRIGGER.CLICK",
+            id: itemState.id,
+            src: "remove-trigger"
           });
         }
       });
@@ -516,53 +578,93 @@ function connect(service, normalize) {
         hidden: empty,
         onClick() {
           if (!interactive) return;
-          send({ type: "CLEAR_VALUE" });
+          send({
+            type: "VALUE.CLEAR",
+            src: "clear-trigger"
+          });
         }
       });
     }
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+auto-resize@2.0.0-next.4/node_modules/@zag-js/auto-resize/dist/visual-style.mjs
-function getVisualStyles(node) {
-  if (!node) return;
-  const style = getComputedStyle(node);
-  return "box-sizing:" + style.boxSizing + ";border-left:" + style.borderLeftWidth + " solid red;border-right:" + style.borderRightWidth + " solid red;font-family:" + style.fontFamily + ";font-feature-settings:" + style.fontFeatureSettings + ";font-kerning:" + style.fontKerning + ";font-size:" + style.fontSize + ";font-stretch:" + style.fontStretch + ";font-style:" + style.fontStyle + ";font-variant:" + style.fontVariant + ";font-variant-caps:" + style.fontVariantCaps + ";font-variant-ligatures:" + style.fontVariantLigatures + ";font-variant-numeric:" + style.fontVariantNumeric + ";font-weight:" + style.fontWeight + ";letter-spacing:" + style.letterSpacing + ";margin-left:" + style.marginLeft + ";margin-right:" + style.marginRight + ";padding-left:" + style.paddingLeft + ";padding-right:" + style.paddingRight + ";text-indent:" + style.textIndent + ";text-transform:" + style.textTransform;
+// ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/auto-resize/autoresize-input.mjs
+var GHOST_ATTR = "data-autoresize-ghost";
+var BASE_RULE = `[${GHOST_ATTR}]{display:inline-block;height:0;overflow:hidden;position:absolute;top:0;left:0;visibility:hidden;white-space:pre;pointer-events:none}`;
+var TEXT_PROPS = [
+  "box-sizing",
+  "border-left-width",
+  "border-right-width",
+  "font-family",
+  "font-feature-settings",
+  "font-kerning",
+  "font-size",
+  "font-stretch",
+  "font-style",
+  "font-variant",
+  "font-weight",
+  "letter-spacing",
+  "padding-left",
+  "padding-right",
+  "text-indent",
+  "text-transform"
+];
+var shared = globalStore("autoresize-ghost@1", () => ({
+  sheets: /* @__PURE__ */ new WeakMap(),
+  id: 0
+}));
+function getSheet(doc) {
+  let sheet = shared.sheets.get(doc);
+  if (sheet) return sheet;
+  const win = getWindow(doc);
+  if ("adoptedStyleSheets" in doc && win.CSSStyleSheet && "replaceSync" in win.CSSStyleSheet.prototype) {
+    sheet = new win.CSSStyleSheet();
+    doc.adoptedStyleSheets = [...doc.adoptedStyleSheets, sheet];
+  } else {
+    const style = doc.createElement("style");
+    doc.head.append(style);
+    sheet = style.sheet;
+  }
+  sheet.insertRule(BASE_RULE);
+  shared.sheets.set(doc, sheet);
+  return sheet;
 }
-
-// ../node_modules/.pnpm/@zag-js+auto-resize@2.0.0-next.4/node_modules/@zag-js/auto-resize/dist/autoresize-input.mjs
-function createGhostElement(doc) {
-  const el = doc.createElement("div");
-  el.id = "ghost";
-  el.style.cssText = "display:inline-block;height:0;overflow:hidden;position:absolute;top:0;visibility:hidden;white-space:nowrap;";
-  doc.body.appendChild(el);
-  return el;
+function getTextStyles(el) {
+  const style = getComputedStyle(el);
+  return TEXT_PROPS.map((prop) => `${prop}:${style.getPropertyValue(prop)}`).join(";") + ";border-style:solid";
 }
 function autoResizeInput(input) {
   if (!input) return;
   const doc = getDocument(input);
-  const win = getWindow(input);
-  const ghost = createGhostElement(doc);
-  const cssText = getVisualStyles(input);
-  if (cssText) ghost.style.cssText += cssText;
-  function resize() {
-    win.requestAnimationFrame(() => {
+  const sheet = getSheet(doc);
+  const id = String(++shared.id);
+  const ghost = doc.createElement("div");
+  ghost.setAttribute(GHOST_ATTR, id);
+  doc.body.appendChild(ghost);
+  const index = sheet.insertRule(`[${GHOST_ATTR}="${id}"]{}`, sheet.cssRules.length);
+  const rule = sheet.cssRules[index];
+  const frame = AnimationFrame.create();
+  let textStyles = "";
+  const resize = () => {
+    frame.request(() => {
+      const next2 = getTextStyles(input);
+      if (next2 !== textStyles) rule.style.cssText = textStyles = next2;
       ghost.textContent = input.value;
-      const rect = win.getComputedStyle(ghost);
-      input?.style.setProperty("width", rect.width);
+      input.style.setProperty("width", getComputedStyle(ghost).width);
     });
-  }
+  };
   resize();
-  input?.addEventListener("input", resize);
-  input?.addEventListener("change", resize);
+  const cleanups = [addDomEvent(input, "input", resize), addDomEvent(input, "change", resize)];
   return () => {
-    doc.body.removeChild(ghost);
-    input?.removeEventListener("input", resize);
-    input?.removeEventListener("change", resize);
+    frame.cancel();
+    cleanups.forEach((fn) => fn());
+    ghost.remove();
+    const ruleIndex = Array.prototype.indexOf.call(sheet.cssRules, rule);
+    if (ruleIndex !== -1) sheet.deleteRule(ruleIndex);
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+tags-input@2.0.0-next.4/node_modules/@zag-js/tags-input/dist/tags-input.machine.mjs
+// ../node_modules/.pnpm/@zag-js+tags-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tags-input/dist/tags-input.machine.mjs
 var { and, not, or } = createGuards();
 var machine = createMachine({
   props({ props }) {
@@ -576,16 +678,22 @@ var machine = createMachine({
       defaultValue: [],
       defaultInputValue: "",
       max: Infinity,
-      sanitizeValue: (value) => value.trim(),
-      ...props
+      normalizeValue: (value) => value.trim(),
+      ...props,
+      disabled: props.disabled || props.field?.disabled,
+      invalid: props.invalid || props.field?.invalid,
+      required: props.required || props.field?.required,
+      readOnly: props.readOnly || props.field?.readOnly
     };
   },
   initialState({ prop }) {
-    return prop("autoFocus") ? "focused:input" : "idle";
+    return prop("autoFocus") ? "focused.input" : "idle";
   },
   refs() {
     return {
       liveRegion: null,
+      pasteReason: void 0,
+      highlightReason: void 0,
       log: {
         current: null,
         prev: null
@@ -593,10 +701,11 @@ var machine = createMachine({
       highlightFrame: AnimationFrame.create(),
       focusInputFrame: AnimationFrame.create(),
       pasteFrame: AnimationFrame.create(),
+      warnFrame: AnimationFrame.create(),
       editInputFrame: AnimationFrame.create()
     };
   },
-  context({ bindable, prop, scope, getContext }) {
+  context({ bindable, prop, scope, getContext, getEvent, getRefs }) {
     return {
       value: bindable(() => ({
         defaultValue: prop("defaultValue"),
@@ -606,7 +715,11 @@ var machine = createMachine({
           return value.join(", ");
         },
         onChange(value) {
-          prop("onValueChange")?.({ value });
+          const reason = getRefs().get("pasteReason") ?? getEvent().src;
+          prop("onValueChange")?.({
+            value,
+            reason
+          });
         }
       })),
       inputValue: bindable(() => ({
@@ -614,7 +727,11 @@ var machine = createMachine({
         defaultValue: prop("defaultInputValue"),
         value: prop("inputValue"),
         onChange(value) {
-          prop("onInputValueChange")?.({ inputValue: value });
+          const reason = getRefs().get("pasteReason") ?? getEvent().src;
+          prop("onInputValueChange")?.({
+            inputValue: value,
+            reason
+          });
         }
       })),
       fieldsetDisabled: bindable(() => ({ defaultValue: false })),
@@ -628,7 +745,10 @@ var machine = createMachine({
         defaultValue: null,
         sync: true,
         onChange(id) {
-          prop("onHighlightChange")?.({ highlightedValue: getValueOfItemId(scope, getContext().get("value"), id) });
+          prop("onHighlightChange")?.({
+            highlightedValue: getValueOfItemId(scope, getContext().get("value"), id),
+            reason: getRefs().get("highlightReason")
+          });
         }
       }))
     };
@@ -636,7 +756,7 @@ var machine = createMachine({
   computed: {
     count: ({ context }) => context.get("value").length,
     valueAsString: ({ context }) => context.hash("value"),
-    sanitizedInputValue: ({ context, prop }) => prop("sanitizeValue")(context.get("inputValue")),
+    normalizedInputValue: ({ context, prop }) => prop("normalizeValue")(context.get("inputValue")),
     isDisabled: ({ prop, context }) => !!prop("disabled") || context.get("fieldsetDisabled"),
     isInteractive: ({ prop, computed }) => !(prop("readOnly") || computed("isDisabled")),
     isAtMax: ({ context, prop }) => context.get("value").length === prop("max"),
@@ -645,7 +765,7 @@ var machine = createMachine({
   },
   watch({ track, context, action, computed, refs }) {
     track([() => computed("valueAsString")], () => {
-      action(["dispatchChangeEvent"]);
+      action(["dispatchChangeEvent", "checkHiddenInputs"]);
     });
     track([() => context.get("editedTagValue")], () => {
       action(["syncEditedTagInputValue"]);
@@ -657,45 +777,51 @@ var machine = createMachine({
       action(["logHighlightedTag"]);
     });
     track([() => computed("isOverflowing")], () => {
-      action(["invokeOnInvalid"]);
+      action(["invokeOnOverflow"]);
     });
     track([() => JSON.stringify(refs.get("log"))], () => {
       action(["announceLog"]);
     });
   },
-  effects: ["trackLiveRegion", "trackFormControlState"],
+  effects: [
+    "trackLiveRegion",
+    "trackFormControlState",
+    "warnOnMissingHiddenInputs"
+  ],
   exit: ["clearLog", "cancelFrames"],
   on: {
-    DOUBLE_CLICK_TAG: {
+    "ITEM.DOUBLE_CLICK": {
       guard: "isTagEditable",
-      target: "editing:tag",
-      actions: ["setEditedId"]
+      target: "editing",
+      actions: ["setEditedTag"]
     },
-    POINTER_DOWN_TAG: {
-      target: "navigating:tag",
+    "ITEM.POINTER_DOWN": {
+      target: "focused.navigating",
       actions: ["highlightTag", "focusInput"]
     },
-    CLICK_DELETE_TAG: {
-      target: "focused:input",
-      actions: ["deleteTag"]
+    "ITEM_REMOVE_TRIGGER.CLICK": {
+      target: "focused.input",
+      actions: ["removeTag"]
     },
-    SET_INPUT_VALUE: { actions: ["setInputValue"] },
-    SET_VALUE: { actions: ["setValue"] },
-    CLEAR_TAG: { actions: ["deleteTag"] },
-    SET_VALUE_AT_INDEX: { actions: ["setValueAtIndex"] },
-    CLEAR_VALUE: { actions: [
+    "INPUT_VALUE.SET": { actions: ["setInputValue"] },
+    "VALUE.SET": { actions: ["setValue"] },
+    "VALUE.REMOVE": { actions: ["removeValue"] },
+    "VALUE.CLEAR": { actions: [
       "clearTags",
       "clearInputValue",
       "focusInput"
     ] },
-    ADD_TAG: { actions: ["addTag"] },
-    INSERT_TAG: {
-      guard: and(or(not("isAtMax"), "allowOverflow"), not("isInputValueEmpty")),
+    "VALUE.ADD": { actions: ["addTag"] },
+    "INPUT.COMMIT": [{
+      guard: and(or(not("isAtMax"), "allowOverflow"), not("isInputValueEmpty"), "isInputValueAccepted"),
       actions: ["addTag", "clearInputValue"]
-    },
-    EXTERNAL_BLUR: [{
+    }, {
+      guard: and(or(not("isAtMax"), "allowOverflow"), not("isInputValueEmpty")),
+      actions: ["addTag", "syncInputValue"]
+    }],
+    "INPUT.BLUR": [{
       guard: "addOnBlur",
-      actions: ["raiseInsertTagEvent"]
+      actions: ["raiseCommitEvent"]
     }, {
       guard: "clearOnBlur",
       actions: ["clearInputValue"]
@@ -703,161 +829,164 @@ var machine = createMachine({
   },
   states: {
     idle: { on: {
-      FOCUS: { target: "focused:input" },
-      POINTER_DOWN: {
+      "INPUT.FOCUS": { target: "focused.input" },
+      "ROOT.POINTER_DOWN": {
         guard: not("hasHighlightedTag"),
-        target: "focused:input"
+        target: "focused.input"
       }
     } },
-    "focused:input": {
+    focused: {
       tags: ["focused"],
-      entry: ["focusInput", "clearHighlightedId"],
-      exit: ["cancelHighlight", "cancelFocusInput"],
+      initial: "input",
       effects: ["trackInteractOutside"],
-      on: {
-        TYPE: { actions: ["setInputValue"] },
-        BLUR: [
-          {
-            guard: "addOnBlur",
-            target: "idle",
-            actions: ["raiseInsertTagEvent"]
-          },
-          {
-            guard: "clearOnBlur",
-            target: "idle",
-            actions: ["clearInputValue"]
-          },
-          { target: "idle" }
-        ],
-        ENTER: { actions: ["raiseInsertTagEvent"] },
-        DELIMITER_KEY: { actions: ["raiseInsertTagEvent"] },
-        ARROW_LEFT: {
-          guard: and("hasTags", "isCaretAtStart"),
-          target: "navigating:tag",
-          actions: ["highlightLastTag"]
+      states: {
+        input: {
+          entry: ["focusInput", "clearHighlightedTag"],
+          exit: ["cancelHighlight", "cancelFocusInput"],
+          on: {
+            "INPUT.CHANGE": { actions: ["setInputValue"] },
+            INTERACT_OUTSIDE: [
+              {
+                guard: "addOnBlur",
+                target: "idle",
+                actions: ["raiseCommitEvent"]
+              },
+              {
+                guard: "clearOnBlur",
+                target: "idle",
+                actions: ["clearInputValue"]
+              },
+              { target: "idle" }
+            ],
+            "INPUT.ENTER": { actions: ["raiseCommitEvent"] },
+            "INPUT.DELIMITER": { actions: ["raiseCommitEvent"] },
+            "INPUT.ARROW_LEFT": {
+              guard: and("hasTags", "isCaretAtStart"),
+              target: "focused.navigating",
+              actions: ["highlightLastTag"]
+            },
+            "INPUT.BACKSPACE": {
+              target: "focused.navigating",
+              guard: and("hasTags", "isCaretAtStart"),
+              actions: ["highlightLastTag"]
+            },
+            "INPUT.DELETE": {
+              guard: "hasHighlightedTag",
+              actions: ["removeHighlightedTag", "highlightTagAtIndex"]
+            },
+            "INPUT.PASTE": [{
+              guard: "addOnPaste",
+              actions: ["setInputValue", "addTagFromPaste"]
+            }, { actions: ["setInputValue"] }]
+          }
         },
-        BACKSPACE: {
-          target: "navigating:tag",
-          guard: and("hasTags", "isCaretAtStart"),
-          actions: ["highlightLastTag"]
-        },
-        DELETE: {
-          guard: "hasHighlightedTag",
-          actions: ["deleteHighlightedTag", "highlightTagAtIndex"]
-        },
-        PASTE: [{
-          guard: "addOnPaste",
-          actions: ["setInputValue", "addTagFromPaste"]
-        }, { actions: ["setInputValue"] }]
+        navigating: {
+          exit: ["cancelHighlight", "cancelFocusInput"],
+          on: {
+            "INPUT.ARROW_RIGHT": [{
+              guard: and("hasTags", "isCaretAtStart", not("isLastTagHighlighted")),
+              actions: ["highlightNextTag"]
+            }, { target: "focused.input" }],
+            "INPUT.ARROW_LEFT": [{
+              guard: not("isCaretAtStart"),
+              target: "focused.input"
+            }, { actions: ["highlightPrevTag"] }],
+            INTERACT_OUTSIDE: {
+              target: "idle",
+              actions: ["clearHighlightedTag"]
+            },
+            "INPUT.ENTER": {
+              guard: and("isTagEditable", "hasHighlightedTag"),
+              target: "editing",
+              actions: ["setEditedTag", "focusEditedTagInput"]
+            },
+            "INPUT.ARROW_DOWN": { target: "focused.input" },
+            "INPUT.ESCAPE": { target: "focused.input" },
+            "INPUT.CHANGE": {
+              target: "focused.input",
+              actions: ["setInputValue"]
+            },
+            "INPUT.BACKSPACE": [
+              {
+                guard: not("isCaretAtStart"),
+                target: "focused.input"
+              },
+              {
+                guard: "isFirstTagHighlighted",
+                actions: ["removeHighlightedTag", "highlightFirstTag"]
+              },
+              {
+                guard: "hasHighlightedTag",
+                actions: ["removeHighlightedTag", "highlightPrevTag"]
+              },
+              { actions: ["highlightLastTag"] }
+            ],
+            "INPUT.DELETE": [{
+              guard: not("isCaretAtStart"),
+              target: "focused.input"
+            }, {
+              target: "focused.input",
+              actions: ["removeHighlightedTag", "highlightTagAtIndex"]
+            }],
+            "INPUT.PASTE": [{
+              guard: "addOnPaste",
+              target: "focused.input",
+              actions: ["setInputValue", "addTagFromPaste"]
+            }, {
+              target: "focused.input",
+              actions: ["setInputValue"]
+            }]
+          }
+        }
       }
     },
-    "navigating:tag": {
-      tags: ["focused"],
-      exit: ["cancelHighlight", "cancelFocusInput"],
-      effects: ["trackInteractOutside"],
-      on: {
-        ARROW_RIGHT: [{
-          guard: and("hasTags", "isCaretAtStart", not("isLastTagHighlighted")),
-          actions: ["highlightNextTag"]
-        }, { target: "focused:input" }],
-        ARROW_LEFT: [{
-          guard: not("isCaretAtStart"),
-          target: "focused:input"
-        }, { actions: ["highlightPrevTag"] }],
-        BLUR: {
-          target: "idle",
-          actions: ["clearHighlightedId"]
-        },
-        ENTER: {
-          guard: and("isTagEditable", "hasHighlightedTag"),
-          target: "editing:tag",
-          actions: ["setEditedId", "focusEditedTagInput"]
-        },
-        ARROW_DOWN: { target: "focused:input" },
-        ESCAPE: { target: "focused:input" },
-        TYPE: {
-          target: "focused:input",
-          actions: ["setInputValue"]
-        },
-        BACKSPACE: [
-          {
-            guard: not("isCaretAtStart"),
-            target: "focused:input"
-          },
-          {
-            guard: "isFirstTagHighlighted",
-            actions: ["deleteHighlightedTag", "highlightFirstTag"]
-          },
-          {
-            guard: "hasHighlightedTag",
-            actions: ["deleteHighlightedTag", "highlightPrevTag"]
-          },
-          { actions: ["highlightLastTag"] }
-        ],
-        DELETE: [{
-          guard: not("isCaretAtStart"),
-          target: "focused:input"
-        }, {
-          target: "focused:input",
-          actions: ["deleteHighlightedTag", "highlightTagAtIndex"]
-        }],
-        PASTE: [{
-          guard: "addOnPaste",
-          target: "focused:input",
-          actions: ["setInputValue", "addTagFromPaste"]
-        }, {
-          target: "focused:input",
-          actions: ["setInputValue"]
-        }]
-      }
-    },
-    "editing:tag": {
+    editing: {
       tags: ["editing", "focused"],
       entry: ["focusEditedTagInput"],
       effects: ["autoResize"],
       on: {
-        TAG_INPUT_TYPE: { actions: ["setEditedTagValue"] },
-        TAG_INPUT_ESCAPE: {
-          target: "navigating:tag",
+        "ITEM_INPUT.CHANGE": { actions: ["setEditedTagValue"] },
+        "ITEM_INPUT.ESCAPE": {
+          target: "focused.navigating",
           actions: [
             "clearEditedTagValue",
             "focusInput",
-            "clearEditedId",
+            "clearEditedTag",
             "highlightTagAtIndex"
           ]
         },
-        TAG_INPUT_BLUR: [{
+        "ITEM_INPUT.BLUR": [{
           guard: "isInputRelatedTarget",
-          target: "navigating:tag",
+          target: "focused.navigating",
           actions: [
             "clearEditedTagValue",
-            "clearHighlightedId",
-            "clearEditedId"
+            "clearHighlightedTag",
+            "clearEditedTag"
           ]
         }, {
           target: "idle",
           actions: [
             "clearEditedTagValue",
-            "clearHighlightedId",
-            "clearEditedId",
-            "raiseExternalBlurEvent"
+            "clearHighlightedTag",
+            "clearEditedTag",
+            "raiseInputBlurEvent"
           ]
         }],
-        TAG_INPUT_ENTER: [{
+        "ITEM_INPUT.ENTER": [{
           guard: "isEditedTagEmpty",
-          target: "navigating:tag",
+          target: "focused.navigating",
           actions: [
-            "deleteHighlightedTag",
+            "removeHighlightedTag",
             "focusInput",
-            "clearEditedId",
+            "clearEditedTag",
             "highlightTagAtIndex"
           ]
         }, {
-          target: "navigating:tag",
+          target: "focused.navigating",
           actions: [
-            "submitEditedTagValue",
+            "commitEditedTag",
             "focusInput",
-            "clearEditedId",
+            "clearEditedTag",
             "highlightTagAtIndex"
           ]
         }]
@@ -876,7 +1005,7 @@ var machine = createMachine({
           index: 0
         }) === context.get("highlightedTagId");
       },
-      isEditedTagEmpty: ({ context, prop }) => prop("sanitizeValue")(context.get("editedTagValue")) === "",
+      isEditedTagEmpty: ({ context, prop }) => prop("normalizeValue")(context.get("editedTagValue")) === "",
       isLastTagHighlighted: ({ context, scope }) => {
         const value = context.get("value");
         const lastIndex = value.length - 1;
@@ -885,7 +1014,13 @@ var machine = createMachine({
           index: lastIndex
         }) === context.get("highlightedTagId");
       },
-      isInputValueEmpty: ({ context, prop }) => prop("sanitizeValue")(context.get("inputValue")).length === 0,
+      isInputValueEmpty: ({ context, prop }) => prop("normalizeValue")(context.get("inputValue")).length === 0,
+      isInputValueAccepted: ({ context, computed, prop }) => {
+        return getTagRejection(computed("normalizedInputValue"), context.get("value"), {
+          allowDuplicates: prop("allowDuplicates"),
+          validate: prop("validate")
+        }) == null;
+      },
       hasTags: ({ context }) => context.get("value").length > 0,
       allowOverflow: ({ prop }) => !!prop("allowOverflow"),
       autoFocus: ({ prop }) => !!prop("autoFocus"),
@@ -901,17 +1036,20 @@ var machine = createMachine({
           exclude(target) {
             return getItemEls(scope).some((el) => contains(el, target));
           },
-          onFocusOutside: prop("onFocusOutside"),
-          onPointerDownOutside: prop("onPointerDownOutside"),
-          onInteractOutside(event) {
-            prop("onInteractOutside")?.(event);
-            if (event.defaultPrevented) return;
+          onInteractOutside(details) {
+            prop("onInteractOutside")?.(details);
+            if (details.defaultPrevented) return;
             send({
-              type: "BLUR",
-              src: "interact-outside"
+              type: "INTERACT_OUTSIDE",
+              src: "input-blur"
             });
           }
         });
+      },
+      warnOnMissingHiddenInputs({ context, prop, scope }) {
+        const frame = AnimationFrame.create();
+        frame.request(() => warnOnMissingHiddenInputs(scope, prop("name"), context.get("value")));
+        return () => frame.cancel();
       },
       trackFormControlState({ context, send, scope }) {
         return trackFormControl(getHiddenInputEl(scope), {
@@ -920,7 +1058,7 @@ var machine = createMachine({
           },
           onFormReset() {
             send({
-              type: "SET_VALUE",
+              type: "VALUE.SET",
               value: context.initial("value"),
               src: "form-reset"
             });
@@ -956,13 +1094,22 @@ var machine = createMachine({
       }
     },
     actions: {
-      raiseInsertTagEvent({ send }) {
-        send({ type: "INSERT_TAG" });
+      checkHiddenInputs({ context, prop, scope, refs }) {
+        refs.get("warnFrame").request(() => {
+          warnOnMissingHiddenInputs(scope, prop("name"), context.get("value"));
+        });
       },
-      raiseExternalBlurEvent({ send, event }) {
+      raiseCommitEvent({ send, event }) {
         send({
-          type: "EXTERNAL_BLUR",
-          id: event.id
+          type: "INPUT.COMMIT",
+          src: event.src
+        });
+      },
+      raiseInputBlurEvent({ send, event }) {
+        send({
+          type: "INPUT.BLUR",
+          id: event.id,
+          src: "input-blur"
         });
       },
       dispatchChangeEvent({ scope, computed }) {
@@ -970,30 +1117,45 @@ var machine = createMachine({
           dispatchInputEvent(scope, computed("valueAsString"));
         });
       },
-      highlightNextTag({ context, scope }) {
+      highlightNextTag({ context, scope, refs }) {
         const highlightedTagId = context.get("highlightedTagId");
         if (highlightedTagId == null) return;
-        const next = getNextEl(scope, highlightedTagId);
-        context.set("highlightedTagId", next?.id ?? null);
+        const next2 = getNextEl(scope, highlightedTagId);
+        setHighlight({
+          context,
+          refs
+        }, next2?.id ?? null, "keyboard");
       },
       highlightFirstTag({ context, scope, refs }) {
         refs.get("highlightFrame").request(() => {
           const first = getFirstEl(scope);
-          context.set("highlightedTagId", first?.id ?? null);
+          setHighlight({
+            context,
+            refs
+          }, first?.id ?? null, "keyboard");
         });
       },
-      highlightLastTag({ context, scope }) {
+      highlightLastTag({ context, scope, refs }) {
         const last = getLastEl(scope);
-        context.set("highlightedTagId", last?.id ?? null);
+        setHighlight({
+          context,
+          refs
+        }, last?.id ?? null, "keyboard");
       },
-      highlightPrevTag({ context, scope }) {
+      highlightPrevTag({ context, scope, refs }) {
         const highlightedTagId = context.get("highlightedTagId");
         if (highlightedTagId == null) return;
-        const prev = getPrevEl(scope, highlightedTagId);
-        context.set("highlightedTagId", prev?.id ?? null);
+        const prev2 = getPrevEl(scope, highlightedTagId);
+        setHighlight({
+          context,
+          refs
+        }, prev2?.id ?? null, "keyboard");
       },
-      highlightTag({ context, event }) {
-        context.set("highlightedTagId", event.id);
+      highlightTag({ context, event, refs }) {
+        setHighlight({
+          context,
+          refs
+        }, event.id, "pointer");
       },
       highlightTagAtIndex({ context, scope, refs }) {
         refs.get("highlightFrame").request(() => {
@@ -1001,24 +1163,39 @@ var machine = createMachine({
           if (idx == null) return;
           const tagEl = getTagElAtIndex(scope, idx);
           if (tagEl == null) return;
-          context.set("highlightedTagId", tagEl.id);
+          setHighlight({
+            context,
+            refs
+          }, tagEl.id, "keyboard");
           context.set("editedTagIndex", null);
         });
       },
-      deleteTag({ context, scope, event, refs }) {
+      removeValue({ context, event, refs }) {
+        if (!context.get("value").includes(event.value)) return;
+        const prevLog = refs.get("log");
+        refs.set("log", {
+          prev: prevLog.current,
+          current: {
+            type: "remove",
+            value: event.value
+          }
+        });
+        context.set("value", (prev2) => prev2.filter((value) => value !== event.value));
+      },
+      removeTag({ context, scope, event, refs }) {
         const index = getIndexOfId(scope, event.id);
         const value = context.get("value")[index];
         const prevLog = refs.get("log");
         refs.set("log", {
           prev: prevLog.current,
           current: {
-            type: "delete",
+            type: "remove",
             value
           }
         });
-        context.set("value", (prev) => removeAt(prev, index));
+        context.set("value", (prev2) => prev2.filter((_, i) => i !== index));
       },
-      deleteHighlightedTag({ context, scope, refs }) {
+      removeHighlightedTag({ context, scope, refs }) {
         const highlightedTagId = context.get("highlightedTagId");
         if (highlightedTagId == null) return;
         const index = getIndexOfId(scope, highlightedTagId);
@@ -1028,13 +1205,13 @@ var machine = createMachine({
         refs.set("log", {
           prev: prevLog.current,
           current: {
-            type: "delete",
+            type: "remove",
             value: value[index]
           }
         });
-        context.set("value", (prev) => removeAt(prev, index));
+        context.set("value", (prev2) => prev2.filter((_, i) => i !== index));
       },
-      setEditedId({ context, event, scope }) {
+      setEditedTag({ context, event, scope }) {
         const highlightedTagId = context.get("highlightedTagId");
         const editedTagId = event.id ?? highlightedTagId;
         context.set("editedTagId", editedTagId);
@@ -1043,7 +1220,7 @@ var machine = createMachine({
         context.set("editedTagIndex", index);
         context.set("editedTagValue", valueAtIndex);
       },
-      clearEditedId({ context }) {
+      clearEditedTag({ context }) {
         context.set("editedTagId", null);
       },
       clearEditedTagValue({ context }) {
@@ -1052,7 +1229,7 @@ var machine = createMachine({
       setEditedTagValue({ context, event }) {
         context.set("editedTagValue", event.value);
       },
-      submitEditedTagValue({ context, scope, refs, prop }) {
+      commitEditedTag({ context, scope, refs, prop }) {
         const editedTagId = context.get("editedTagId");
         if (!editedTagId) return;
         const index = getIndexOfId(scope, editedTagId);
@@ -1061,8 +1238,8 @@ var machine = createMachine({
         const hasDuplicate = value.some((item, idx) => idx !== index && item === editedTagValue);
         if (!prop("allowDuplicates") && hasDuplicate) return;
         if (value[index] === editedTagValue) return;
-        context.set("value", (prev) => {
-          const nextValue = prev.slice();
+        context.set("value", (prev2) => {
+          const nextValue = prev2.slice();
           nextValue[index] = editedTagValue;
           return nextValue;
         });
@@ -1075,27 +1252,6 @@ var machine = createMachine({
           }
         });
       },
-      setValueAtIndex({ context, event, refs, prop }) {
-        if (event.value) {
-          const value = context.get("value");
-          const hasDuplicate = value.some((item, idx) => idx !== event.index && item === event.value);
-          if (!prop("allowDuplicates") && hasDuplicate) return;
-          if (value[event.index] === event.value) return;
-          context.set("value", (prev) => {
-            const nextValue = prev.slice();
-            nextValue[event.index] = event.value;
-            return nextValue;
-          });
-          const prevLog = refs.get("log");
-          refs.set("log", {
-            prev: prevLog.current,
-            current: {
-              type: "update",
-              value: event.value
-            }
-          });
-        } else warn("You need to provide a value for the tag");
-      },
       focusEditedTagInput({ context, scope, refs }) {
         refs.get("editInputFrame").request(() => {
           const editedTagId = context.get("editedTagId");
@@ -1106,7 +1262,7 @@ var machine = createMachine({
       setInputValue({ context, event }) {
         context.set("inputValue", event.value);
       },
-      clearHighlightedId({ context }) {
+      clearHighlightedTag({ context }) {
         context.set("highlightedTagId", null);
       },
       focusInput({ scope, refs }) {
@@ -1124,6 +1280,7 @@ var machine = createMachine({
         refs.get("highlightFrame").cancel();
         refs.get("focusInputFrame").cancel();
         refs.get("pasteFrame").cancel();
+        refs.get("warnFrame").cancel();
         refs.get("editInputFrame").cancel();
       },
       clearInputValue({ context }) {
@@ -1142,33 +1299,35 @@ var machine = createMachine({
         setElementValue(editTagInputEl, context.get("editedTagValue"));
       },
       addTag({ context, event, computed, prop, refs }) {
-        const inputValue = event.value ?? computed("sanitizedInputValue");
+        const inputValue = event.value ?? computed("normalizedInputValue");
         const value = context.get("value");
-        if (prop("validate")?.({
-          inputValue,
-          value: Array.from(value)
-        })) {
-          const nextValue = prop("allowDuplicates") ? value.concat(inputValue) : uniq(value.concat(inputValue));
-          context.set("value", nextValue);
-          const prevLog = refs.get("log");
-          refs.set("log", {
-            prev: prevLog.current,
-            current: {
-              type: "add",
-              value: inputValue
-            }
+        const rejection = getTagRejection(inputValue, value, {
+          allowDuplicates: prop("allowDuplicates"),
+          validate: prop("validate")
+        });
+        if (rejection) {
+          prop("onValueInvalid")?.({
+            reason: rejection,
+            values: [inputValue]
           });
-        } else prop("onValueInvalid")?.({
-          reason: "invalidTag",
-          values: [inputValue]
+          return;
+        }
+        context.set("value", value.concat(inputValue));
+        const prevLog = refs.get("log");
+        refs.set("log", {
+          prev: prevLog.current,
+          current: {
+            type: "add",
+            value: inputValue
+          }
         });
       },
       addTagFromPaste({ context, computed, prop, refs }) {
         refs.get("pasteFrame").request(() => {
-          const pasted = computed("sanitizedInputValue");
+          const pasted = computed("normalizedInputValue");
           const delimiter = prop("delimiter");
-          const tags = delimiter ? pasted.split(delimiter).map(prop("sanitizeValue")) : [pasted];
-          const { value, added, invalid } = getPastedTags(tags, {
+          const tags = delimiter ? pasted.split(delimiter).map(prop("normalizeValue")) : [pasted];
+          const { value, added, invalid, duplicates } = getPastedTags(tags, {
             value: context.get("value"),
             max: prop("max"),
             allowOverflow: prop("allowOverflow"),
@@ -1176,6 +1335,7 @@ var machine = createMachine({
             validate: prop("validate")
           });
           if (added.length) {
+            refs.set("pasteReason", "paste");
             context.set("value", value);
             const prevLog = refs.get("log");
             refs.set("log", {
@@ -1186,10 +1346,15 @@ var machine = createMachine({
               }
             });
             context.set("inputValue", "");
+            refs.set("pasteReason", void 0);
           }
           if (invalid.length) prop("onValueInvalid")?.({
-            reason: "invalidTag",
+            reason: "invalid-tag",
             values: invalid
+          });
+          if (duplicates.length) prop("onValueInvalid")?.({
+            reason: "duplicate",
+            values: duplicates
           });
         });
       },
@@ -1204,8 +1369,8 @@ var machine = createMachine({
       setValue({ context, event }) {
         context.set("value", event.value);
       },
-      invokeOnInvalid({ prop, computed }) {
-        if (computed("isOverflowing")) prop("onValueInvalid")?.({ reason: "rangeOverflow" });
+      invokeOnOverflow({ prop, computed }) {
+        if (computed("isOverflowing")) prop("onValueInvalid")?.({ reason: "range-overflow" });
       },
       clearLog({ refs }) {
         const log = refs.get("log");
@@ -1232,14 +1397,14 @@ var machine = createMachine({
         const log = refs.get("log");
         if (!log.current || liveRegion == null) return;
         const region = liveRegion;
-        const { current, prev } = log;
+        const { current, prev: prev2 } = log;
         let msg;
         switch (current.type) {
           case "add":
             msg = translations.tagAdded(current.value);
             break;
-          case "delete":
-            msg = translations.tagDeleted(current.value);
+          case "remove":
+            msg = translations.tagRemoved(current.value);
             break;
           case "update":
             msg = translations.tagUpdated(current.value);
@@ -1249,8 +1414,8 @@ var machine = createMachine({
             break;
           case "select":
             msg = translations.tagSelected(current.value);
-            if (prev?.type === "delete") msg = `${translations.tagDeleted(prev.value)}. ${msg}`;
-            else if (prev?.type === "update") msg = `${translations.tagUpdated(prev.value)}. ${msg}`;
+            if (prev2?.type === "remove") msg = `${translations.tagRemoved(prev2.value)}. ${msg}`;
+            else if (prev2?.type === "update") msg = `${translations.tagUpdated(prev2.value)}. ${msg}`;
             break;
           case "clear":
             msg = translations.noTagsSelected;
@@ -1260,6 +1425,11 @@ var machine = createMachine({
     }
   }
 });
+function setHighlight({ context, refs }, id, reason) {
+  refs.set("highlightReason", reason);
+  context.set("highlightedTagId", id);
+  refs.set("highlightReason", void 0);
+}
 
 // components/tags-input.ts
 var TAG_PLACEHOLDER = "%{tag}";
@@ -1269,10 +1439,10 @@ function formatTagTemplate(template, tag) {
   return template.split(TAG_PLACEHOLDER).join(tag);
 }
 function buildZagTagsInputTranslations(m) {
-  const deleteTemplate = m.deleteTagTriggerLabel ?? DEFAULT_DELETE_TEMPLATE;
+  const deleteTemplate = m.removeTagTriggerLabel ?? DEFAULT_DELETE_TEMPLATE;
   const editTemplate = m.tagEdited ?? DEFAULT_TAG_EDITED_TEMPLATE;
   return {
-    deleteTagTriggerLabel: (value) => formatTagTemplate(deleteTemplate, value),
+    removeTagTriggerLabel: (value) => formatTagTemplate(deleteTemplate, value),
     tagEdited: (value) => formatTagTemplate(editTemplate, value)
   };
 }
@@ -1329,10 +1499,10 @@ var TagsInput = class extends Component {
     if (previewEl) this.spreadProps(previewEl, this.api.getItemPreviewProps({ index, value }));
     const textEl = this.queryPart(parts2.itemText, { root: itemEl });
     if (textEl) this.spreadProps(textEl, this.api.getItemTextProps({ index, value }));
-    const delEl = this.queryPart(parts2.itemDeleteTrigger, { root: itemEl });
+    const delEl = this.queryPart(parts2.itemRemoveTrigger, { root: itemEl });
     if (delEl) {
       normalizeDeleteTriggerContent(delEl);
-      const deleteProps = this.api.getItemDeleteTriggerProps({ index, value });
+      const deleteProps = this.api.getItemRemoveTriggerProps({ index, value });
       const onPointerDown = deleteProps.onPointerDown;
       deleteProps.onPointerDown = (event) => {
         event.stopPropagation();

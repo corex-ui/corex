@@ -154,7 +154,7 @@
  font-weight: var(--font-weight-medium);
  }
 
- .file-upload [data-file-upload-item-delete-trigger] {
+ .file-upload [data-file-upload-item-remove-trigger] {
  aspect-ratio: 1 / 1;
  padding: 0;
  justify-content: center;

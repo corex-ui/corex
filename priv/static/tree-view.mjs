@@ -6,14 +6,30 @@ import {
   prepareJsHeightInitialState,
   runHeightOpenTransition,
   stripHiddenFromProps
-} from "./chunks/chunk-D3VOWCVW.mjs";
+} from "./chunks/chunk-5WRMTCYZ.mjs";
+import "./chunks/chunk-EC2CDZ7M.mjs";
+import "./chunks/chunk-3TTPDPDA.mjs";
 import {
-  TreeCollection
-} from "./chunks/chunk-JJJQJQQR.mjs";
+  createTreeCollection,
+  createTypeahead,
+  findByText,
+  getTreeCheckedStates,
+  isTypeaheadKey,
+  toggleTreeChecked
+} from "./chunks/chunk-7HCTGHC3.mjs";
 import {
   performRedirect,
   readDomItemRedirect
-} from "./chunks/chunk-2CIZCHZB.mjs";
+} from "./chunks/chunk-UBLSDSA4.mjs";
+import "./chunks/chunk-4YBCP5B3.mjs";
+import "./chunks/chunk-WE5UQLGX.mjs";
+import {
+  setElementValue
+} from "./chunks/chunk-26SH5X2E.mjs";
+import {
+  getFocusables,
+  isInteractiveDescendant
+} from "./chunks/chunk-233FFHZ6.mjs";
 import {
   createValueEmitter,
   idMatches,
@@ -25,7 +41,6 @@ import {
   AnimationFrame,
   Component,
   VanillaMachine,
-  add,
   addOrRemove,
   ariaAttr,
   canPushEvent,
@@ -36,48 +51,41 @@ import {
   dataAttr,
   diff,
   ensure,
-  first,
   getBoolean,
-  getByTypeahead,
   getDir,
   getEventKey,
   getEventTarget,
-  getFocusables,
   getString,
   getStringList,
   isAnchorElement,
   isArray,
   isComposingEvent,
+  isCtrlOrMetaKey,
   isEditableElement,
   isEqual,
-  isInteractiveDescendant,
   isLeftClick,
   isModifierKey,
-  last,
   match,
   mergeWithDefault,
   partSelector,
   partition,
-  remove,
   safeParseJson,
-  setElementValue,
-  toArray,
-  uniq
-} from "./chunks/chunk-ZEER4TUN.mjs";
+  toArray
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.4/node_modules/@zag-js/tree-view/dist/tree-view.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tree-view/dist/tree-view.anatomy.mjs
 var anatomy = createAnatomy("tree-view").parts("cell", "indentGuide", "label", "node", "nodeCheckbox", "nodeExpandTrigger", "nodeGroup", "nodeGroupContent", "nodeIndicator", "nodeRenameInput", "nodeText", "root", "tree");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.4/node_modules/@zag-js/tree-view/dist/tree-view.collection.mjs
+// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tree-view/dist/tree-view.collection.mjs
 var collection = (options) => {
-  return new TreeCollection(options);
+  return createTreeCollection(options);
 };
 collection.empty = () => {
-  return new TreeCollection({ rootNode: { children: [] } });
+  return createTreeCollection({ rootNode: { children: [] } });
 };
 
-// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.4/node_modules/@zag-js/tree-view/dist/tree-view.dom.mjs
+// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tree-view/dist/tree-view.dom.mjs
 var getLabelId = (ctx) => ctx.ids?.label ?? `${ctx.id}:label`;
 var getNodeId = (ctx, value) => ctx.ids?.node?.(value) ?? `${ctx.id}:node:${value}`;
 var getRenameInputId = (ctx, value) => `${ctx.id}:rename-input:${value}`;
@@ -89,43 +97,13 @@ var getRenameInputEl = (ctx, value) => {
   return ctx.getById(getRenameInputId(ctx, value));
 };
 
-// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.4/node_modules/@zag-js/tree-view/dist/utils/checked-state.mjs
-function getCheckedState(collection2, node, checkedValue) {
-  if (checkedValue.length === 0) return false;
-  const value = collection2.getNodeValue(node);
-  if (!collection2.isBranchNode(node)) return checkedValue.includes(value);
-  const childValues = collection2.getDescendantValues(value);
-  if (childValues.length === 0) return false;
-  const allChecked = childValues.every((v) => checkedValue.includes(v));
-  const someChecked = childValues.some((v) => checkedValue.includes(v));
-  return allChecked ? true : someChecked ? "indeterminate" : false;
-}
-function toggleBranchChecked(collection2, value, checkedValue) {
-  const childValues = collection2.getDescendantValues(value);
-  const allChecked = childValues.every((child) => checkedValue.includes(child));
-  return uniq(allChecked ? remove(checkedValue, ...childValues) : add(checkedValue, ...childValues));
-}
-function getCheckedValueMap(collection2, checkedValue) {
-  const map = /* @__PURE__ */ new Map();
-  collection2.visit({ onEnter: (node) => {
-    const value = collection2.getNodeValue(node);
-    const isBranch = collection2.isBranchNode(node);
-    const checked = getCheckedState(collection2, node, checkedValue);
-    map.set(value, {
-      type: isBranch ? "branch" : "leaf",
-      checked
-    });
-  } });
-  return map;
-}
-
-// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.4/node_modules/@zag-js/tree-view/dist/tree-view.connect.mjs
+// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tree-view/dist/tree-view.connect.mjs
 var defaultTranslations = {
   treeLabel: "Tree View",
   renameInputLabel: "Rename tree item"
 };
 function connect(service, normalize) {
-  const { context, scope, computed, prop, send } = service;
+  const { context, scope, computed, prop, send, refs } = service;
   const collection2 = prop("collection");
   const translations = mergeWithDefault(defaultTranslations, prop("translations"));
   const expandedValue = Array.from(context.get("expandedValue"));
@@ -136,33 +114,41 @@ function connect(service, normalize) {
   const loadingStatus = context.get("loadingStatus");
   const renamingValue = context.get("renamingValue");
   const isCheckboxMode = computed("isCheckboxMode");
-  const skip = ({ indexPath }) => {
-    return collection2.getValuePath(indexPath).slice(0, -1).some((value) => !expandedValue.includes(value));
-  };
-  const firstNode = collection2.getFirstNode(void 0, { skip });
+  const expandedSet = refs.get("treeState").expanded(expandedValue);
+  const selectedSet = refs.get("treeState").selected(selectedValue);
+  let checkedStates;
+  const getCheckedStates = () => checkedStates ?? (checkedStates = computed("checkedStates"));
+  const visibleTree = computed("visibleTree");
+  const firstNode = visibleTree.getFirstNode();
   const firstNodeValue = firstNode ? collection2.getNodeValue(firstNode) : null;
-  const focusedIndexPath = focusedValue != null ? collection2.getIndexPath(focusedValue) : void 0;
-  const tabbableValue = focusedIndexPath && !skip({ indexPath: focusedIndexPath }) ? focusedValue : firstNodeValue;
+  const tabbableValue = focusedValue != null && visibleTree.getIndex(focusedValue) != null ? focusedValue : firstNodeValue;
+  const nodeStates = /* @__PURE__ */ new Map();
   function getNodeState(props) {
     const { node, indexPath } = props;
     const value = collection2.getNodeValue(node);
-    return {
+    const cached = nodeStates.get(node);
+    if (cached && isEqual(cached.indexPath, indexPath)) return cached;
+    const state = {
       id: getNodeId(scope, value),
       value,
       indexPath,
-      valuePath: collection2.getValuePath(indexPath),
-      disabled: Boolean(node.disabled),
+      get valuePath() {
+        return collection2.getValuePath(indexPath);
+      },
+      disabled: collection2.getNodeDisabled(node),
       focused: tabbableValue === value,
-      selected: selectedValue.includes(value),
-      expanded: expandedValue.includes(value),
+      selected: selectedSet.has(value),
+      expanded: expandedSet.has(value),
       loading: loadingStatus[value] === "loading",
       depth: indexPath.length,
       isBranch: collection2.isBranchNode(node),
       renaming: renamingValue === value,
       get checked() {
-        return getCheckedState(collection2, node, checkedValue);
+        return isCheckboxMode ? getCheckedStates().get(value) ?? false : false;
       }
     };
+    nodeStates.set(node, state);
+    return state;
   }
   return {
     collection: collection2,
@@ -173,44 +159,64 @@ function connect(service, normalize) {
       send({
         type: "CHECKED.TOGGLE",
         value,
-        isBranch
+        isBranch,
+        src: "script"
       });
     },
     setChecked(value) {
       send({
         type: "CHECKED.SET",
-        value
+        value,
+        src: "script"
       });
     },
     clearChecked() {
-      send({ type: "CHECKED.CLEAR" });
+      send({
+        type: "CHECKED.CLEAR",
+        src: "script"
+      });
     },
     getCheckedMap() {
-      return getCheckedValueMap(collection2, checkedValue);
+      const states = getCheckedStates();
+      const map = /* @__PURE__ */ new Map();
+      const nodes = collection2.findNodes(collection2.getValues());
+      for (const node of nodes) {
+        if (node === collection2.rootNode) continue;
+        const value = collection2.getNodeValue(node);
+        map.set(value, {
+          type: collection2.isBranchNode(node) ? "branch" : "leaf",
+          checked: states.get(value) ?? false
+        });
+      }
+      return map;
     },
     expand(value) {
       send({
         type: value ? "BRANCH.EXPAND" : "EXPANDED.ALL",
-        value
+        value,
+        src: "script"
       });
     },
     collapse(value) {
       send({
         type: value ? "BRANCH.COLLAPSE" : "EXPANDED.CLEAR",
-        value
+        value,
+        src: "script"
       });
     },
     deselect(value) {
       send({
         type: value ? "NODE.DESELECT" : "SELECTED.CLEAR",
-        value
+        value,
+        src: "script"
       });
     },
     select(value) {
       send({
         type: value ? "NODE.SELECT" : "SELECTED.ALL",
         value,
-        isTrusted: false
+        additive: true,
+        src: "script"
       });
     },
     getVisibleNodes() {
@@ -222,35 +228,37 @@ function connect(service, normalize) {
     selectParent(value) {
       const parentNode = collection2.getParentNode(value);
       if (!parentNode) return;
-      const _selectedValue = add(selectedValue, collection2.getNodeValue(parentNode));
+      const _selectedValue = [...selectedValue, collection2.getNodeValue(parentNode)];
       send({
         type: "SELECTED.SET",
         value: _selectedValue,
-        src: "select.parent"
+        src: "script"
       });
     },
     expandParent(value) {
       const parentNode = collection2.getParentNode(value);
       if (!parentNode) return;
-      const _expandedValue = add(expandedValue, collection2.getNodeValue(parentNode));
+      const _expandedValue = [...expandedValue, collection2.getNodeValue(parentNode)];
       send({
         type: "EXPANDED.SET",
         value: _expandedValue,
-        src: "expand.parent"
+        src: "script"
       });
     },
     setExpandedValue(value) {
-      const _expandedValue = uniq(value);
+      const _expandedValue = Array.from(new Set(value));
       send({
         type: "EXPANDED.SET",
-        value: _expandedValue
+        value: _expandedValue,
+        src: "script"
       });
     },
     setSelectedValue(value) {
-      const _selectedValue = uniq(value);
+      const _selectedValue = Array.from(new Set(value));
       send({
         type: "SELECTED.SET",
-        value: _selectedValue
+        value: _selectedValue,
+        src: "script"
       });
     },
     startRenaming(value) {
@@ -323,7 +331,8 @@ function connect(service, normalize) {
                   send({
                     type: "NODE.ARROW_UP",
                     id: nodeId2,
-                    shiftKey: event2.shiftKey
+                    shiftKey: event2.shiftKey,
+                    src: "keyboard"
                   });
                 }
               },
@@ -334,7 +343,8 @@ function connect(service, normalize) {
                   send({
                     type: "NODE.ARROW_DOWN",
                     id: nodeId2,
-                    shiftKey: event2.shiftKey
+                    shiftKey: event2.shiftKey,
+                    src: "keyboard"
                   });
                 }
               },
@@ -372,7 +382,8 @@ function connect(service, normalize) {
               send({
                 type: "NODE.ARROW_DOWN",
                 id: nodeId,
-                shiftKey: event2.shiftKey
+                shiftKey: event2.shiftKey,
+                src: "keyboard"
               });
             },
             ArrowUp(event2) {
@@ -381,7 +392,8 @@ function connect(service, normalize) {
               send({
                 type: "NODE.ARROW_UP",
                 id: nodeId,
-                shiftKey: event2.shiftKey
+                shiftKey: event2.shiftKey,
+                src: "keyboard"
               });
             },
             ArrowLeft(event2) {
@@ -390,7 +402,8 @@ function connect(service, normalize) {
               send({
                 type: "NODE.ARROW_LEFT",
                 id: nodeId,
-                isBranch: isBranchNode
+                isBranch: isBranchNode,
+                src: "keyboard"
               });
             },
             ArrowRight(event2) {
@@ -400,7 +413,8 @@ function connect(service, normalize) {
                 send({
                   type: "NODE.ARROW_RIGHT",
                   id: nodeId,
-                  isBranch: true
+                  isBranch: true,
+                  src: "keyboard"
                 });
                 return;
               }
@@ -413,7 +427,8 @@ function connect(service, normalize) {
               send({
                 type: "NODE.HOME",
                 id: nodeId,
-                shiftKey: event2.shiftKey
+                shiftKey: event2.shiftKey,
+                src: "keyboard"
               });
             },
             End(event2) {
@@ -422,7 +437,8 @@ function connect(service, normalize) {
               send({
                 type: "NODE.END",
                 id: nodeId,
-                shiftKey: event2.shiftKey
+                shiftKey: event2.shiftKey,
+                src: "keyboard"
               });
             },
             Space(event2) {
@@ -438,9 +454,16 @@ function connect(service, normalize) {
               if (isCheckboxMode) send({
                 type: "CHECKED.TOGGLE",
                 value: nodeId,
-                isBranch: isBranchNode
+                isBranch: isBranchNode,
+                src: "keyboard"
               });
-              else keyMap.Enter?.(event2);
+              else send({
+                type: "NODE.CLICK",
+                id: nodeId,
+                isBranch: isBranchNode,
+                src: "keyboard",
+                ctrlKey: true
+              });
             },
             Enter(event2) {
               if (node.dataset.disabled) return;
@@ -458,15 +481,17 @@ function connect(service, normalize) {
               event2.preventDefault();
               send({
                 type: "SIBLINGS.EXPAND",
-                id: nodeId
+                id: nodeId,
+                src: "keyboard"
               });
             },
             a(event2) {
-              if (!event2.metaKey || node.dataset.disabled) return;
+              if (!isCtrlOrMetaKey(event2) || node.dataset.disabled) return;
               event2.preventDefault();
               send({
                 type: "SELECTED.ALL",
-                moveFocus: true
+                moveFocus: true,
+                src: "select-all"
               });
             },
             F2(event2) {
@@ -486,12 +511,12 @@ function connect(service, normalize) {
             }
           };
           const key = getEventKey(event, { dir: prop("dir") });
-          const exec = key === "a" && !event.metaKey ? void 0 : keyMap[key];
+          const exec = key === "a" && !isCtrlOrMetaKey(event) ? void 0 : keyMap[key];
           if (exec) {
             exec(event);
             return;
           }
-          if (!getByTypeahead.isValidEvent(event)) return;
+          if (!prop("typeahead") || !isTypeaheadKey(event)) return;
           send({
             type: "TREE.TYPEAHEAD",
             key: event.key,
@@ -518,8 +543,10 @@ function connect(service, normalize) {
     },
     getNodeProps(props) {
       const nodeState = getNodeState(props);
-      const siblings = collection2.getSiblingNodes(props.indexPath);
-      const posInSet = props.indexPath[props.indexPath.length - 1] + 1;
+      const { indexPath } = props;
+      const siblings = collection2.getSiblingNodes(indexPath);
+      const position = indexPath[indexPath.length - 1];
+      const posInSet = position == null ? void 0 : position + 1;
       return normalize.element({
         ...parts.node.attrs(scope.id),
         id: nodeState.id,
@@ -530,9 +557,8 @@ function connect(service, normalize) {
         tabIndex: nodeState.focused ? 0 : -1,
         "data-focus": dataAttr(nodeState.focused),
         "aria-level": nodeState.depth,
-        "aria-setsize": siblings.length,
+        "aria-setsize": siblings.length || void 0,
         "aria-posinset": posInSet,
-        "aria-current": nodeState.selected ? "true" : void 0,
         "aria-selected": nodeState.disabled ? void 0 : nodeState.selected,
         "data-selected": dataAttr(nodeState.selected),
         "aria-expanded": nodeState.isBranch ? nodeState.expanded : void 0,
@@ -565,6 +591,7 @@ function connect(service, normalize) {
             type: "NODE.CLICK",
             id: nodeState.value,
             isBranch: nodeState.isBranch,
+            src: "node-click",
             shiftKey: event.shiftKey,
             ctrlKey: isMetaKey
           });
@@ -590,7 +617,8 @@ function connect(service, normalize) {
           if (nodeState.disabled || nodeState.loading) return;
           send({
             type: "EXPAND_TRIGGER.CLICK",
-            id: nodeState.value
+            id: nodeState.value,
+            src: "expand-trigger"
           });
           event.stopPropagation();
         }
@@ -656,6 +684,7 @@ function connect(service, normalize) {
         ...parts.nodeCheckbox.attrs(scope.id),
         tabIndex: -1,
         role: "checkbox",
+        "aria-label": collection2.stringifyNode(props.node) || void 0,
         "aria-checked": checkedState === true ? "true" : checkedState === false ? "false" : "mixed",
         "data-state": checkedState === true ? "checked" : checkedState === false ? "unchecked" : "indeterminate",
         "data-disabled": dataAttr(nodeState.disabled),
@@ -666,7 +695,8 @@ function connect(service, normalize) {
           send({
             type: "CHECKED.TOGGLE",
             value: nodeState.value,
-            isBranch: nodeState.isBranch
+            isBranch: nodeState.isBranch,
+            src: "checkbox-click"
           });
           event.stopPropagation();
         },
@@ -677,7 +707,8 @@ function connect(service, normalize) {
             send({
               type: "CHECKED.TOGGLE",
               value: nodeState.value,
-              isBranch: nodeState.isBranch
+              isBranch: nodeState.isBranch,
+              src: "keyboard"
             });
           }
         }
@@ -728,23 +759,23 @@ function getInteractiveCells(row) {
   return Array.from(row.querySelectorAll('[role="gridcell"]')).filter((cell) => getFocusables(cell).length > 0);
 }
 
-// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.4/node_modules/@zag-js/tree-view/dist/utils/expand-branch.mjs
+// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tree-view/dist/utils/expand-branch.mjs
 function expandBranches(params, values) {
-  const { context, prop, refs } = params;
+  const { context, prop, refs, event } = params;
   if (!prop("loadChildren")) {
-    context.set("expandedValue", (prev) => uniq(add(prev, ...values)));
+    context.set("expandedValue", (prev) => Array.from(/* @__PURE__ */ new Set([...prev, ...values])));
     return;
   }
   const loadingStatus = context.get("loadingStatus");
   const [loadedValues, loadingValues] = partition(values, (value) => loadingStatus[value] === "loaded");
-  if (loadedValues.length > 0) context.set("expandedValue", (prev) => uniq(add(prev, ...loadedValues)));
+  if (loadedValues.length > 0) context.set("expandedValue", (prev) => Array.from(/* @__PURE__ */ new Set([...prev, ...loadedValues])));
   if (loadingValues.length === 0) return;
   const collection2 = prop("collection");
   const [nodeWithChildren, nodeWithoutChildren] = partition(loadingValues, (id) => {
     const node = collection2.findNode(id);
     return collection2.getNodeChildren(node).length > 0;
   });
-  if (nodeWithChildren.length > 0) context.set("expandedValue", (prev) => uniq(add(prev, ...nodeWithChildren)));
+  if (nodeWithChildren.length > 0) context.set("expandedValue", (prev) => Array.from(/* @__PURE__ */ new Set([...prev, ...nodeWithChildren])));
   if (nodeWithoutChildren.length === 0) return;
   context.set("loadingStatus", (prev) => ({
     ...prev,
@@ -765,6 +796,7 @@ function expandBranches(params, values) {
   const pendingAborts = refs.get("pendingAborts");
   const loadChildren = prop("loadChildren");
   ensure(loadChildren, () => "[zag-js/tree-view] `loadChildren` is required for async expansion");
+  const controllers = [];
   const proms = nodesToLoad.map(({ id, indexPath, valuePath, node }) => {
     const existingAbort = pendingAborts.get(id);
     if (existingAbort) {
@@ -773,6 +805,7 @@ function expandBranches(params, values) {
     }
     const abortController = new AbortController();
     pendingAborts.set(id, abortController);
+    controllers.push(abortController);
     return loadChildren({
       valuePath,
       indexPath,
@@ -783,10 +816,11 @@ function expandBranches(params, values) {
   Promise.allSettled(proms).then((results) => {
     const loadedValues2 = [];
     const nodeWithErrors = [];
-    const nextLoadingStatus = context.get("loadingStatus");
+    const nextLoadingStatus = { ...context.get("loadingStatus") };
     let collection3 = prop("collection");
     results.forEach((result, index) => {
       const { id, indexPath, node, valuePath } = nodesToLoad[index];
+      if (pendingAborts.get(id) === controllers[index]) pendingAborts.delete(id);
       if (result.status === "fulfilled") {
         nextLoadingStatus[id] = "loaded";
         loadedValues2.push(id);
@@ -795,7 +829,6 @@ function expandBranches(params, values) {
           children: result.value
         });
       } else {
-        pendingAborts.delete(id);
         Reflect.deleteProperty(nextLoadingStatus, id);
         nodeWithErrors.push({
           node,
@@ -807,22 +840,145 @@ function expandBranches(params, values) {
     });
     context.set("loadingStatus", nextLoadingStatus);
     if (loadedValues2.length) {
-      context.set("expandedValue", (prev) => uniq(add(prev, ...loadedValues2)));
+      refs.set("expandReason", event.src);
+      context.set("expandedValue", (prev) => Array.from(/* @__PURE__ */ new Set([...prev, ...loadedValues2])));
+      refs.set("expandReason", void 0);
       prop("onLoadChildrenComplete")?.({ collection: collection3 });
     }
     if (nodeWithErrors.length) prop("onLoadChildrenError")?.({ nodes: nodeWithErrors });
   });
 }
 
-// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.4/node_modules/@zag-js/tree-view/dist/utils/visit-skip.mjs
-function skipFn(params) {
-  const { prop, context } = params;
-  return function skip({ indexPath }) {
-    return prop("collection").getValuePath(indexPath).slice(0, -1).some((value) => !context.get("expandedValue").includes(value));
+// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tree-view/dist/_virtual/_@oxc-project_runtime@0.162.0/helpers/esm/typeof.mjs
+function _typeof(o) {
+  "@babel/helpers - typeof";
+  return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
+    return typeof o2;
+  } : function(o2) {
+    return o2 && "function" == typeof Symbol && o2.constructor === Symbol && o2 !== Symbol.prototype ? "symbol" : typeof o2;
+  }, _typeof(o);
+}
+
+// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tree-view/dist/_virtual/_@oxc-project_runtime@0.162.0/helpers/esm/toPrimitive.mjs
+function toPrimitive(t, e) {
+  if ("object" != _typeof(t) || !t) return t;
+  var r;
+  if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+    var i = r.call(t, e || "default");
+    if ("object" != _typeof(i)) return i;
+    throw new TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return ("string" === e ? String : Number)(t);
+}
+
+// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tree-view/dist/_virtual/_@oxc-project_runtime@0.162.0/helpers/esm/toPropertyKey.mjs
+function toPropertyKey(t) {
+  var i = toPrimitive(t, "string");
+  return "symbol" == _typeof(i) ? i : i + "";
+}
+
+// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tree-view/dist/_virtual/_@oxc-project_runtime@0.162.0/helpers/esm/defineProperty.mjs
+function _defineProperty(e, r, t) {
+  return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+    value: t,
+    enumerable: true,
+    configurable: true,
+    writable: true
+  }) : e[r] = t, e;
+}
+
+// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tree-view/dist/utils/visible-tree.mjs
+var VisibleTree = class {
+  constructor(collection2, expandedValue) {
+    this.collection = collection2;
+    _defineProperty(this, "nodes", void 0);
+    _defineProperty(this, "keys", void 0);
+    _defineProperty(this, "positions", /* @__PURE__ */ new Map());
+    this.nodes = collection2.getVisibleNodes(expandedValue);
+    this.keys = this.nodes.map(({ node }, index) => {
+      const value = collection2.getNodeValue(node);
+      this.positions.set(value, index);
+      return value;
+    });
+  }
+  values() {
+    return this.keys;
+  }
+  getIndex(value) {
+    return this.positions.get(value);
+  }
+  getNode(value) {
+    const index = this.getIndex(value);
+    return index == null ? void 0 : this.nodes[index];
+  }
+  getFirstNode() {
+    return this.findEnabled(0, 1);
+  }
+  getLastNode() {
+    return this.findEnabled(this.nodes.length - 1, -1);
+  }
+  getNextNode(value) {
+    const index = this.getIndex(value);
+    return index == null ? void 0 : this.findEnabled(index + 1, 1);
+  }
+  getPreviousNode(value) {
+    const index = this.getIndex(value);
+    return index == null ? void 0 : this.findEnabled(index - 1, -1);
+  }
+  findEnabled(start, direction) {
+    for (let index = start; index >= 0 && index < this.nodes.length; index += direction) {
+      const node = this.nodes[index].node;
+      if (!this.collection.getNodeDisabled(node)) return node;
+    }
+  }
+};
+function createVisibleTreeCache() {
+  let previousCollection;
+  let previousExpanded = [];
+  let tree;
+  return (collection2, expandedValue) => {
+    const unchanged = collection2 === previousCollection && expandedValue.length === previousExpanded.length && expandedValue.every((value, index) => value === previousExpanded[index]);
+    if (tree && unchanged) return tree;
+    tree = new VisibleTree(collection2, expandedValue);
+    previousCollection = collection2;
+    previousExpanded = Array.from(expandedValue);
+    return tree;
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.4/node_modules/@zag-js/tree-view/dist/tree-view.machine.mjs
+// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tree-view/dist/utils/tree-state.mjs
+var sameValues = (previous, next) => previous.length === next.length && next.every((value, index) => value === previous[index]);
+function createMembershipCache() {
+  let previous = [];
+  let values = /* @__PURE__ */ new Set();
+  return (next) => {
+    if (!sameValues(previous, next)) {
+      previous = Array.from(next);
+      values = new Set(next);
+    }
+    return values;
+  };
+}
+function createTreeState() {
+  let checkedTree;
+  let checkedValues = [];
+  let checkedStates = /* @__PURE__ */ new Map();
+  return {
+    visible: createVisibleTreeCache(),
+    expanded: createMembershipCache(),
+    selected: createMembershipCache(),
+    checked(tree, values) {
+      if (tree !== checkedTree || !sameValues(checkedValues, values)) {
+        checkedStates = getTreeCheckedStates(tree, values);
+        checkedValues = Array.from(values);
+        checkedTree = tree;
+      }
+      return checkedStates;
+    }
+  };
+}
+
+// ../node_modules/.pnpm/@zag-js+tree-view@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tree-view/dist/tree-view.machine.mjs
 var { and } = createGuards();
 var machine = createMachine({
   props({ props }) {
@@ -839,7 +995,7 @@ var machine = createMachine({
   initialState() {
     return "idle";
   },
-  context({ prop, bindable, getContext }) {
+  context({ prop, bindable, getContext, getEvent, getRefs }) {
     return {
       expandedValue: bindable(() => ({
         defaultValue: prop("defaultExpandedValue"),
@@ -847,9 +1003,11 @@ var machine = createMachine({
         isEqual,
         onChange(expandedValue) {
           const focusedValue = getContext().get("focusedValue");
+          const reason = getRefs().get("expandReason") ?? getEvent().src;
           prop("onExpandedChange")?.({
             expandedValue,
             focusedValue,
+            reason,
             get expandedNodes() {
               return prop("collection").findNodes(expandedValue);
             }
@@ -865,6 +1023,7 @@ var machine = createMachine({
           prop("onSelectionChange")?.({
             selectedValue,
             focusedValue,
+            reason: getEvent().src,
             get selectedNodes() {
               return prop("collection").findNodes(selectedValue);
             }
@@ -889,7 +1048,11 @@ var machine = createMachine({
         value: prop("checkedValue"),
         isEqual,
         onChange(value) {
-          prop("onCheckedChange")?.({ checkedValue: value });
+          const reason = getEvent().src;
+          prop("onCheckedChange")?.({
+            checkedValue: value,
+            reason
+          });
         }
       })),
       renamingValue: bindable(() => ({
@@ -900,7 +1063,9 @@ var machine = createMachine({
   },
   refs() {
     return {
-      typeaheadState: { ...getByTypeahead.defaultOptions },
+      expandReason: void 0,
+      treeState: createTreeState(),
+      typeaheadState: createTypeahead(),
       pendingAborts: /* @__PURE__ */ new Map(),
       focusNodeFrame: AnimationFrame.create(),
       renameSyncFrame: AnimationFrame.create(),
@@ -910,23 +1075,10 @@ var machine = createMachine({
   computed: {
     isMultipleSelection: ({ prop }) => prop("selectionMode") === "multiple",
     isCheckboxMode: ({ prop }) => prop("checkedValue") !== void 0 || prop("defaultCheckedValue") !== void 0,
-    isTypingAhead: ({ refs }) => refs.get("typeaheadState").keysSoFar.length > 0,
-    visibleNodes: ({ prop, context }) => {
-      const nodes = [];
-      prop("collection").visit({
-        skip: skipFn({
-          prop,
-          context
-        }),
-        onEnter: (node, indexPath) => {
-          nodes.push({
-            node,
-            indexPath
-          });
-        }
-      });
-      return nodes;
-    }
+    isTypingAhead: ({ refs }) => refs.get("typeaheadState").typing(),
+    visibleTree: ({ prop, context, refs }) => refs.get("treeState").visible(prop("collection"), context.get("expandedValue")),
+    visibleNodes: ({ computed }) => computed("visibleTree").nodes,
+    checkedStates: ({ prop, context, refs }) => refs.get("treeState").checked(prop("collection"), context.get("checkedValue"))
   },
   on: {
     "EXPANDED.SET": { actions: ["setExpanded"] },
@@ -951,11 +1103,11 @@ var machine = createMachine({
     "NODE.FOCUS": { actions: ["setFocusedNode"] },
     "NODE.ARROW_DOWN": [{
       guard: and("isShiftKey", "isMultipleSelection"),
-      actions: ["focusTreeNextNode", "extendSelectionToNextNode"]
+      actions: ["extendSelectionToNextNode", "focusTreeNextNode"]
     }, { actions: ["focusTreeNextNode"] }],
     "NODE.ARROW_UP": [{
       guard: and("isShiftKey", "isMultipleSelection"),
-      actions: ["focusTreePrevNode", "extendSelectionToPrevNode"]
+      actions: ["extendSelectionToPrevNode", "focusTreePrevNode"]
     }, { actions: ["focusTreePrevNode"] }],
     "NODE.ARROW_LEFT": [{
       guard: and("isBranchNode", "isBranchExpanded"),
@@ -992,13 +1144,18 @@ var machine = createMachine({
     "EXPAND_TRIGGER.CLICK": { actions: ["toggleBranchNode"] },
     "TREE.TYPEAHEAD": { actions: ["focusMatchedNode"] }
   },
-  exit: ["clearPendingAborts", "cancelFrames"],
+  exit: [
+    "clearPendingAborts",
+    "cancelFrames",
+    "resetTypeahead"
+  ],
   states: {
     idle: { on: { "NODE.RENAME": {
       target: "renaming",
       actions: ["setRenamingValue"]
     } } },
     renaming: {
+      exit: ["cancelRenameFrames"],
       entry: ["syncRenameInput", "focusRenameInput"],
       on: {
         "RENAME.SUBMIT": {
@@ -1025,17 +1182,23 @@ var machine = createMachine({
       isRenameLabelValid: ({ event }) => event.label.trim() !== ""
     },
     actions: {
-      selectNode({ context, event }) {
+      resetTypeahead({ refs }) {
+        refs.get("typeaheadState").reset();
+      },
+      selectNode({ context, event, prop }) {
         const value = event.id || event.value;
+        if (value == null) return;
+        const values = toArray(value).filter(Boolean);
+        if (!values.length) return;
+        const last = values[values.length - 1];
         context.set("selectedValue", (prev) => {
-          if (value == null) return prev;
-          if (!event.isTrusted && isArray(value)) return prev.concat(...value);
-          return [isArray(value) ? last(value) : value].filter(Boolean);
+          if (!event.additive || prop("selectionMode") !== "multiple") return [last];
+          return Array.from(/* @__PURE__ */ new Set([...prev, ...values]));
         });
       },
       deselectNode({ context, event }) {
         const value = toArray(event.id || event.value);
-        context.set("selectedValue", (prev) => remove(prev, ...value));
+        context.set("selectedValue", (prev) => prev.filter((v) => !value.includes(v)));
       },
       setFocusedNode({ context, event }) {
         context.set("focusedValue", event.id);
@@ -1053,12 +1216,12 @@ var machine = createMachine({
         expandBranches(params, diff(valuesToExpand, context.get("expandedValue")));
       },
       collapseBranch({ context, event }) {
-        context.set("expandedValue", (prev) => remove(prev, event.id));
+        context.set("expandedValue", (prev) => prev.filter((v) => v !== event.id));
       },
       collapseBranches(params) {
         const { context, event } = params;
         const value = toArray(event.value);
-        context.set("expandedValue", (prev) => remove(prev, ...value));
+        context.set("expandedValue", (prev) => prev.filter((v) => !value.includes(v)));
       },
       setExpanded({ context, event }) {
         if (!isArray(event.value)) return;
@@ -1075,35 +1238,36 @@ var machine = createMachine({
         context.set("selectedValue", []);
       },
       focusTreeFirstNode(params) {
-        const { prop, scope, refs } = params;
+        const { prop, scope, refs, computed } = params;
         const collection2 = prop("collection");
-        const firstNode = collection2.getFirstNode(void 0, { skip: skipFn(params) });
+        const firstNode = computed("visibleTree").getFirstNode();
         if (!firstNode) return;
         const firstValue = collection2.getNodeValue(firstNode);
         if (scrollToNode(params, firstValue)) refs.get("focusNodeFrame").request(() => focusNode(scope, firstValue));
         else focusNode(scope, firstValue);
       },
       focusTreeLastNode(params) {
-        const { prop, scope, refs } = params;
+        const { prop, scope, refs, computed } = params;
         const collection2 = prop("collection");
-        const lastNode = collection2.getLastNode(void 0, { skip: skipFn(params) });
+        const lastNode = computed("visibleTree").getLastNode();
+        if (!lastNode) return;
         const lastValue = collection2.getNodeValue(lastNode);
         if (scrollToNode(params, lastValue)) refs.get("focusNodeFrame").request(() => focusNode(scope, lastValue));
         else focusNode(scope, lastValue);
       },
       focusTreeNextNode(params) {
-        const { event, prop, scope, refs } = params;
+        const { event, prop, scope, refs, computed } = params;
         const collection2 = prop("collection");
-        const nextNode = collection2.getNextNode(event.id, { skip: skipFn(params) });
+        const nextNode = computed("visibleTree").getNextNode(event.id);
         if (!nextNode) return;
         const nextValue = collection2.getNodeValue(nextNode);
         if (scrollToNode(params, nextValue)) refs.get("focusNodeFrame").request(() => focusNode(scope, nextValue));
         else focusNode(scope, nextValue);
       },
       focusTreePrevNode(params) {
-        const { event, prop, scope, refs } = params;
+        const { event, prop, scope, refs, computed } = params;
         const collection2 = prop("collection");
-        const prevNode = collection2.getPreviousNode(event.id, { skip: skipFn(params) });
+        const prevNode = computed("visibleTree").getPreviousNode(event.id);
         if (!prevNode) return;
         const prevValue = collection2.getNodeValue(prevNode);
         if (scrollToNode(params, prevValue)) refs.get("focusNodeFrame").request(() => focusNode(scope, prevValue));
@@ -1123,18 +1287,15 @@ var machine = createMachine({
       },
       focusMatchedNode(params) {
         const { context, prop, refs, event, scope, computed } = params;
-        const elements = computed("visibleNodes").map(({ node: node2 }) => ({
-          textContent: prop("collection").stringifyNode(node2),
-          id: prop("collection").getNodeValue(node2)
-        }));
-        const node = getByTypeahead(elements, {
-          state: refs.get("typeaheadState"),
-          activeId: context.get("focusedValue"),
-          key: event.key
+        const collection2 = prop("collection");
+        const values = computed("visibleNodes").map(({ node }) => collection2.getNodeValue(node));
+        const value = findByText(values, refs.get("typeaheadState").type(event.key), {
+          activeIndex: values.indexOf(context.get("focusedValue")),
+          itemToString: (value2) => collection2.stringifyNode(collection2.findNode(value2)) ?? ""
         });
-        if (!node?.id) return;
-        if (scrollToNode(params, node.id)) refs.get("focusNodeFrame").request(() => focusNode(scope, node.id));
-        else focusNode(scope, node.id);
+        if (!value) return;
+        if (scrollToNode(params, value)) refs.get("focusNodeFrame").request(() => focusNode(scope, value));
+        else focusNode(scope, value);
       },
       toggleNodeSelection({ context, event }) {
         const selectedValue = addOrRemove(context.get("selectedValue"), event.id);
@@ -1151,28 +1312,29 @@ var machine = createMachine({
         const collection2 = prop("collection");
         const indexPath = collection2.getIndexPath(event.id);
         if (!indexPath) return;
-        const values = collection2.getSiblingNodes(indexPath).map((node) => collection2.getNodeValue(node));
+        const values = collection2.getSiblingNodes(indexPath).filter((node) => collection2.isBranchNode(node)).map((node) => collection2.getNodeValue(node));
         const valuesToExpand = diff(values, context.get("expandedValue"));
         expandBranches(params, valuesToExpand);
       },
       extendSelectionToNode(params) {
         const { context, event, prop, computed } = params;
         const collection2 = prop("collection");
-        const anchorValue = first(context.get("selectedValue")) || collection2.getNodeValue(collection2.getFirstNode());
+        const firstNode = computed("visibleTree").getFirstNode();
+        const anchorValue = context.get("selectedValue")[0] || firstNode && collection2.getNodeValue(firstNode);
+        if (anchorValue == null) return;
         const targetValue = event.id;
         let values = [anchorValue, targetValue];
         let hits = 0;
-        computed("visibleNodes").forEach(({ node }) => {
-          const nodeValue = collection2.getNodeValue(node);
+        for (const nodeValue of computed("visibleTree").values()) {
           if (hits === 1) values.push(nodeValue);
           if (nodeValue === anchorValue || nodeValue === targetValue) hits++;
-        });
-        context.set("selectedValue", uniq(values));
+        }
+        context.set("selectedValue", Array.from(new Set(values)));
       },
       extendSelectionToNextNode(params) {
-        const { context, event, prop } = params;
+        const { context, event, prop, computed } = params;
         const collection2 = prop("collection");
-        const nextNode = collection2.getNextNode(event.id, { skip: skipFn(params) });
+        const nextNode = computed("visibleTree").getNextNode(event.id);
         if (!nextNode) return;
         const values = new Set(context.get("selectedValue"));
         const nextValue = collection2.getNodeValue(nextNode);
@@ -1182,9 +1344,9 @@ var machine = createMachine({
         context.set("selectedValue", Array.from(values));
       },
       extendSelectionToPrevNode(params) {
-        const { context, event, prop } = params;
+        const { context, event, prop, computed } = params;
         const collection2 = prop("collection");
-        const prevNode = collection2.getPreviousNode(event.id, { skip: skipFn(params) });
+        const prevNode = computed("visibleTree").getPreviousNode(event.id);
         if (!prevNode) return;
         const values = new Set(context.get("selectedValue"));
         const prevValue = collection2.getNodeValue(prevNode);
@@ -1193,35 +1355,23 @@ var machine = createMachine({
         else if (!values.has(prevValue)) values.add(prevValue);
         context.set("selectedValue", Array.from(values));
       },
-      extendSelectionToFirstNode(params) {
-        const { context, prop } = params;
-        const collection2 = prop("collection");
-        const currentSelection = first(context.get("selectedValue"));
+      extendSelectionToFirstNode({ context, computed }) {
+        const currentSelection = context.get("selectedValue")[0];
         const values = [];
-        collection2.visit({
-          skip: skipFn(params),
-          onEnter: (node) => {
-            const nodeValue = collection2.getNodeValue(node);
-            values.push(nodeValue);
-            if (nodeValue === currentSelection) return "stop";
-          }
-        });
+        for (const nodeValue of computed("visibleTree").values()) {
+          values.push(nodeValue);
+          if (nodeValue === currentSelection) break;
+        }
         context.set("selectedValue", values);
       },
-      extendSelectionToLastNode(params) {
-        const { context, prop } = params;
-        const collection2 = prop("collection");
-        const currentSelection = first(context.get("selectedValue"));
+      extendSelectionToLastNode({ context, computed }) {
+        const currentSelection = context.get("selectedValue")[0];
         const values = [];
         let current = false;
-        collection2.visit({
-          skip: skipFn(params),
-          onEnter: (node) => {
-            const nodeValue = collection2.getNodeValue(node);
-            if (nodeValue === currentSelection) current = true;
-            if (current) values.push(nodeValue);
-          }
-        });
+        for (const nodeValue of computed("visibleTree").values()) {
+          if (nodeValue === currentSelection) current = true;
+          if (current) values.push(nodeValue);
+        }
         context.set("selectedValue", values);
       },
       clearPendingAborts({ refs }) {
@@ -1231,7 +1381,7 @@ var machine = createMachine({
       },
       toggleChecked({ context, event, prop }) {
         const collection2 = prop("collection");
-        context.set("checkedValue", (prev) => event.isBranch ? toggleBranchChecked(collection2, event.value, prev) : addOrRemove(prev, event.value));
+        context.set("checkedValue", (prev) => event.isBranch ? toggleTreeChecked(collection2, prev, event.value) : addOrRemove(prev, event.value));
       },
       setChecked({ context, event }) {
         context.set("checkedValue", event.value);
@@ -1308,6 +1458,10 @@ var machine = createMachine({
           inputEl.select();
         });
       },
+      cancelRenameFrames({ refs }) {
+        refs.get("renameSyncFrame").cancel();
+        refs.get("renameFocusFrame").cancel();
+      },
       cancelFrames({ refs }) {
         refs.get("focusNodeFrame").cancel();
         refs.get("renameSyncFrame").cancel();
@@ -1320,24 +1474,21 @@ function scrollToNode(params, value) {
   const { prop, scope, computed } = params;
   const scrollToIndexFn = prop("scrollToIndexFn");
   if (!scrollToIndexFn) return false;
-  const collection2 = prop("collection");
-  const visibleNodes = computed("visibleNodes");
-  for (let i = 0; i < visibleNodes.length; i++) {
-    const { node, indexPath } = visibleNodes[i];
-    if (collection2.getNodeValue(node) !== value) continue;
-    scrollToIndexFn({
-      index: i,
-      node,
-      indexPath,
-      getElement: () => scope.getById(getNodeId(scope, value))
-    });
-    return true;
-  }
-  return false;
+  const visibleTree = computed("visibleTree");
+  const index = visibleTree.getIndex(value);
+  if (index == null) return false;
+  const { node, indexPath } = visibleTree.getNode(value);
+  scrollToIndexFn({
+    index,
+    node,
+    indexPath,
+    getElement: () => scope.getById(getNodeId(scope, value))
+  });
+  return true;
 }
 
 // components/tree-view.ts
-function createTreeCollection(rootNode) {
+function createTreeCollection2(rootNode) {
   return collection({
     nodeToValue: (node) => node.value,
     nodeToString: (node) => node.name,
@@ -1355,12 +1506,12 @@ var TreeView = class extends Component {
   treeCollection;
   constructor(el, props) {
     const { rootNode, ...rest } = props;
-    const treeCollection = createTreeCollection(rootNode);
+    const treeCollection = createTreeCollection2(rootNode);
     super(el, { ...rest, collection: treeCollection });
     this.treeCollection = treeCollection;
   }
   replaceRootNode(rootNode) {
-    const treeCollection = createTreeCollection(rootNode);
+    const treeCollection = createTreeCollection2(rootNode);
     this.treeCollection = treeCollection;
     this.updateProps({ collection: treeCollection });
   }

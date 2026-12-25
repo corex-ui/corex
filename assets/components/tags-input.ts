@@ -5,7 +5,7 @@ import { getString, templatesContentRoot } from "../lib/util";
 type ZagTagsInputTranslations = NonNullable<Props["translations"]>;
 
 export type TagsInputMessageMap = {
-  deleteTagTriggerLabel?: string;
+  removeTagTriggerLabel?: string;
   tagEdited?: string;
 };
 
@@ -19,10 +19,10 @@ function formatTagTemplate(template: string, tag: string): string {
 }
 
 export function buildZagTagsInputTranslations(m: TagsInputMessageMap): ZagTagsInputTranslations {
-  const deleteTemplate = m.deleteTagTriggerLabel ?? DEFAULT_DELETE_TEMPLATE;
+  const deleteTemplate = m.removeTagTriggerLabel ?? DEFAULT_DELETE_TEMPLATE;
   const editTemplate = m.tagEdited ?? DEFAULT_TAG_EDITED_TEMPLATE;
   return {
-    deleteTagTriggerLabel: (value: string) => formatTagTemplate(deleteTemplate, value),
+    removeTagTriggerLabel: (value: string) => formatTagTemplate(deleteTemplate, value),
     tagEdited: (value: string) => formatTagTemplate(editTemplate, value),
   } as ZagTagsInputTranslations;
 }
@@ -94,10 +94,10 @@ export class TagsInput extends Component<Props, Api, Schema> {
     if (previewEl) this.spreadProps(previewEl, this.api.getItemPreviewProps({ index, value }));
     const textEl = this.queryPart(parts.itemText, { root: itemEl });
     if (textEl) this.spreadProps(textEl, this.api.getItemTextProps({ index, value }));
-    const delEl = this.queryPart(parts.itemDeleteTrigger, { root: itemEl });
+    const delEl = this.queryPart(parts.itemRemoveTrigger, { root: itemEl });
     if (delEl) {
       normalizeDeleteTriggerContent(delEl);
-      const deleteProps = this.api.getItemDeleteTriggerProps({ index, value });
+      const deleteProps = this.api.getItemRemoveTriggerProps({ index, value });
       const onPointerDown = deleteProps.onPointerDown;
       deleteProps.onPointerDown = (event: PointerEvent) => {
         event.stopPropagation();

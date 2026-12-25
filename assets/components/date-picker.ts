@@ -15,9 +15,9 @@ export type DatePickerMessageMap = {
   viewTriggerYear?: string;
   viewTriggerMonth?: string;
   viewTriggerDay?: string;
-  prevTriggerYear?: string;
-  prevTriggerMonth?: string;
-  prevTriggerDay?: string;
+  previousTriggerYear?: string;
+  previousTriggerMonth?: string;
+  previousTriggerDay?: string;
   nextTriggerYear?: string;
   nextTriggerMonth?: string;
   nextTriggerDay?: string;
@@ -63,13 +63,13 @@ export function buildZagDatePickerTranslations(m: DatePickerMessageMap): ZagDate
         m.viewTriggerYear
       );
   }
-  if (m.prevTriggerDay || m.prevTriggerMonth || m.prevTriggerYear) {
+  if (m.previousTriggerDay || m.previousTriggerMonth || m.previousTriggerYear) {
     t.previousTrigger = (view: string) =>
       pickViewLabel(
         view as DatePickerView,
-        m.prevTriggerDay,
-        m.prevTriggerMonth,
-        m.prevTriggerYear
+        m.previousTriggerDay,
+        m.previousTriggerMonth,
+        m.previousTriggerYear
       );
   }
   if (m.nextTriggerDay || m.nextTriggerMonth || m.nextTriggerYear) {
@@ -357,8 +357,10 @@ export class DatePicker extends Component<Props, Api, Schema> {
       const viewControl = dayView.querySelector<HTMLElement>(partSelector(parts.viewControl));
       if (viewControl)
         this.spreadProps(viewControl, this.api.getViewControlProps({ view: "year" }));
-      const prevTrigger = dayView.querySelector<HTMLElement>(partSelector(parts.previousTrigger));
-      if (prevTrigger) this.spreadProps(prevTrigger, this.api.getPreviousTriggerProps());
+      const previousTrigger = dayView.querySelector<HTMLElement>(
+        partSelector(parts.previousTrigger)
+      );
+      if (previousTrigger) this.spreadProps(previousTrigger, this.api.getPreviousTriggerProps());
       const viewTrigger = dayView.querySelector<HTMLElement>(partSelector(parts.viewTrigger));
       if (viewTrigger) {
         this.spreadProps(viewTrigger, this.api.getViewTriggerProps());
@@ -376,9 +378,11 @@ export class DatePicker extends Component<Props, Api, Schema> {
       const viewControl = monthView.querySelector<HTMLElement>(partSelector(parts.viewControl));
       if (viewControl)
         this.spreadProps(viewControl, this.api.getViewControlProps({ view: "month" }));
-      const prevTrigger = monthView.querySelector<HTMLElement>(partSelector(parts.previousTrigger));
-      if (prevTrigger)
-        this.spreadProps(prevTrigger, this.api.getPreviousTriggerProps({ view: "month" }));
+      const previousTrigger = monthView.querySelector<HTMLElement>(
+        partSelector(parts.previousTrigger)
+      );
+      if (previousTrigger)
+        this.spreadProps(previousTrigger, this.api.getPreviousTriggerProps({ view: "month" }));
       const viewTrigger = monthView.querySelector<HTMLElement>(partSelector(parts.viewTrigger));
       if (viewTrigger) {
         this.spreadProps(viewTrigger, this.api.getViewTriggerProps({ view: "month" }));
@@ -394,9 +398,11 @@ export class DatePicker extends Component<Props, Api, Schema> {
       const viewControl = yearView.querySelector<HTMLElement>(partSelector(parts.viewControl));
       if (viewControl)
         this.spreadProps(viewControl, this.api.getViewControlProps({ view: "year" }));
-      const prevTrigger = yearView.querySelector<HTMLElement>(partSelector(parts.previousTrigger));
-      if (prevTrigger)
-        this.spreadProps(prevTrigger, this.api.getPreviousTriggerProps({ view: "year" }));
+      const previousTrigger = yearView.querySelector<HTMLElement>(
+        partSelector(parts.previousTrigger)
+      );
+      if (previousTrigger)
+        this.spreadProps(previousTrigger, this.api.getPreviousTriggerProps({ view: "year" }));
       const decadeText = yearView.querySelector<HTMLElement>("[data-date-picker-decade]");
       if (decadeText) {
         const decade = this.api.getDecade();

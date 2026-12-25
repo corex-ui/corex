@@ -215,9 +215,9 @@ defmodule Corex.TagsInput do
     Props,
     Root,
     SsrItem,
-    SsrItemDeleteTrigger,
     SsrItemInput,
     SsrItemPreview,
+    SsrItemRemoveTrigger,
     SsrItemText
   }
 
@@ -424,7 +424,7 @@ defmodule Corex.TagsInput do
                 <button
                   phx-update="ignore"
                   phx-mounted={
-                    Connect.ignore_ssr_item_delete_trigger(%SsrItemDeleteTrigger{
+                    Connect.ignore_ssr_item_remove_trigger(%SsrItemRemoveTrigger{
                       root_id: @id,
                       dir: @dir,
                       value: tag,
@@ -432,7 +432,7 @@ defmodule Corex.TagsInput do
                       disabled: @disabled
                     })
                   }
-                  {Connect.ssr_item_delete_trigger(%SsrItemDeleteTrigger{
+                  {Connect.ssr_item_remove_trigger(%SsrItemRemoveTrigger{
                     root_id: @id,
                     dir: @dir,
                     value: tag,
@@ -492,7 +492,7 @@ defmodule Corex.TagsInput do
         >
           <div data-tags-input-item-preview>
             <span data-tags-input-item-text></span>
-            <button type="button" data-tags-input-item-delete-trigger>
+            <button type="button" data-tags-input-item-remove-trigger>
               {render_slot(@close)}
             </button>
           </div>

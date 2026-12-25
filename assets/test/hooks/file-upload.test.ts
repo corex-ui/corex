@@ -17,6 +17,7 @@ describe("fileChangePayload", () => {
     const payload = fileChangePayload(el, {
       acceptedFiles: [file],
       rejectedFiles: [],
+      reason: "picker",
     });
     expect(payload.id).toBe("fu");
     expect(payload.acceptedCount).toBe(1);
@@ -29,7 +30,7 @@ describe("fileAcceptPayload", () => {
   it("counts accepted files", () => {
     const el = document.createElement("div");
     el.id = "fu";
-    expect(fileAcceptPayload(el, { files: [new File([], "a")] })).toEqual({
+    expect(fileAcceptPayload(el, { files: [new File([], "a")], reason: "picker" })).toEqual({
       id: "fu",
       count: 1,
     });
@@ -43,6 +44,7 @@ describe("fileRejectPayload", () => {
     expect(
       fileRejectPayload(el, {
         files: [{ file: new File([], "b"), errors: [] }],
+        reason: "picker",
       })
     ).toEqual({
       id: "fu",

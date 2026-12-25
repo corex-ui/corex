@@ -138,8 +138,7 @@ function buildMachineProps(
     name: zagNameForForm(el),
     form: getString(el, "submitName") ? undefined : getString(el, "form"),
     dir: getDir(el),
-    type: getString<"alphanumeric" | "numeric" | "alphabetic">(el, "type"),
-    placeholder: getString(el, "placeholder"),
+    validationType: getString<"alphanumeric" | "numeric" | "alphabetic">(el, "type"),
     onValueChange: (details: ValueChangeDetails) => {
       if (!sameStringList(details.value, initialValues)) {
         markEdited();
@@ -333,8 +332,7 @@ const PinInputHook = createZagLiveHook<PinInputHookState, PinInput>({
       name: zagNameForForm(el),
       form: getString(el, "submitName") ? undefined : getString(el, "form"),
       dir: getDir(el),
-      type: getString<"alphanumeric" | "numeric" | "alphabetic">(el, "type"),
-      placeholder: getString(el, "placeholder"),
+      validationType: getString<"alphanumeric" | "numeric" | "alphabetic">(el, "type"),
       // Don't clobber in-progress entry when a sibling field re-renders the form.
       ...(valuePatch.value !== undefined && !pinFocused
         ? { value: padToCount(valuePatch.value, count) }

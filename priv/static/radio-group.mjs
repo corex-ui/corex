@@ -1,17 +1,25 @@
 import {
   isFocusVisible,
   trackFocusVisible
-} from "./chunks/chunk-KM66DJG6.mjs";
+} from "./chunks/chunk-3N7GYGVR.mjs";
 import {
   dispatchFormInputEvents,
   hiddenInputPropsWithoutChecked,
   notifyPhoenixFormChange,
   reapplyLiveViewValueInputUsage
-} from "./chunks/chunk-422EUDLN.mjs";
+} from "./chunks/chunk-NLISW7U2.mjs";
+import {
+  dispatchInputCheckedEvent,
+  isInternalChangeEvent,
+  trackFormControl
+} from "./chunks/chunk-26SH5X2E.mjs";
 import {
   readStringControlledZagProps,
   readUpdatedServerString
-} from "./chunks/chunk-ZGXHBDA3.mjs";
+} from "./chunks/chunk-JWFD6LO2.mjs";
+import {
+  trackRenderedParts
+} from "./chunks/chunk-GFZUNJEL.mjs";
 import {
   createValueEmitter,
   idMatches,
@@ -20,62 +28,47 @@ import {
   readPayloadId
 } from "./chunks/chunk-EAQ6WQNO.mjs";
 import {
-  AnimationFrame,
   Component,
   VanillaMachine,
   canPushEvent,
   corexPart,
   createAnatomy,
-  createGuards,
   createMachine,
   createZagLiveHook,
   dataAttr,
-  dispatchInputCheckedEvent,
   getBoolean,
   getDir,
+  getNativeEvent,
   getString,
-  isEqual,
   isLeftClick,
   isSafari,
   partSelector,
-  resizeObserverBorderBox,
   syncInputFormAssociation,
-  toPx,
-  trackFormControl,
   visuallyHiddenStyle
-} from "./chunks/chunk-ZEER4TUN.mjs";
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+radio-group@2.0.0-next.4/node_modules/@zag-js/radio-group/dist/radio-group.anatomy.mjs
-var anatomy = createAnatomy("radio-group").parts("root", "label", "item", "itemText", "itemControl", "indicator");
+// ../node_modules/.pnpm/@zag-js+radio-group@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/radio-group/dist/radio-group.anatomy.mjs
+var anatomy = createAnatomy("radio-group").parts("root", "label", "item", "itemText", "itemControl", "hiddenInput");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+radio-group@2.0.0-next.4/node_modules/@zag-js/radio-group/dist/radio-group.dom.mjs
+// ../node_modules/.pnpm/@zag-js+radio-group@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/radio-group/dist/radio-group.dom.mjs
 var getLabelId = (ctx) => ctx.ids?.label ?? `${ctx.id}:label`;
 var getItemId = (ctx, value) => ctx.ids?.item?.(value) ?? `${ctx.id}:radio:${value}`;
 var getItemHiddenInputId = (ctx, value) => ctx.ids?.itemHiddenInput?.(value) ?? `${ctx.id}:radio-input:${value}`;
 var getItemLabelId = (ctx, value) => ctx.ids?.itemLabel?.(value) ?? `${ctx.id}:radio-label:${value}`;
 var getRootEl = (ctx) => ctx.query(ctx.selector(parts.root));
 var getItemHiddenInputEl = (ctx, value) => ctx.getById(getItemHiddenInputId(ctx, value));
-var getIndicatorEl = (ctx) => ctx.query(ctx.selector(parts.indicator));
 var getFirstEnabledInputEl = (ctx) => getRootEl(ctx)?.querySelector("input:not(:disabled)");
 var getFirstEnabledAndCheckedInputEl = (ctx) => getRootEl(ctx)?.querySelector("input:not(:disabled):checked");
 var getInputEls = (ctx) => {
   return ctx.queryAll(`${ctx.selector(parts.item)} input[type=radio]`);
 };
-var getRadioEl = (ctx, value) => {
-  if (!value) return;
-  return ctx.getById(getItemId(ctx, value));
-};
-var getOffsetRect = (el) => ({
-  x: el?.offsetLeft ?? 0,
-  y: el?.offsetTop ?? 0,
-  width: el?.offsetWidth ?? 0,
-  height: el?.offsetHeight ?? 0
-});
+var getLabelEl = (ctx) => ctx.getById(getLabelId(ctx));
 
-// ../node_modules/.pnpm/@zag-js+radio-group@2.0.0-next.4/node_modules/@zag-js/radio-group/dist/radio-group.connect.mjs
+// ../node_modules/.pnpm/@zag-js+radio-group@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/radio-group/dist/radio-group.connect.mjs
 function connect(service, normalize) {
   const { context, send, computed, prop, scope } = service;
+  const rendered = context.get("rendered");
   const groupDisabled = computed("isDisabled");
   const groupInvalid = !!prop("invalid");
   const readOnly = !!prop("readOnly");
@@ -100,8 +93,6 @@ function connect(service, normalize) {
       active: context.get("activeValue") === props.value
     };
   }
-  const indicatorRect = context.get("indicatorRect");
-  const indicatorPending = context.get("ssr") || indicatorRect != null && isRectEmpty(indicatorRect);
   function getItemDataAttrs(props) {
     const itemState = getItemState(props);
     return {
@@ -112,8 +103,7 @@ function connect(service, normalize) {
       "data-state": itemState.checked ? "checked" : "unchecked",
       "data-hover": dataAttr(itemState.hovered),
       "data-invalid": dataAttr(itemState.invalid),
-      "data-orientation": prop("orientation"),
-      "data-indicator-pending": dataAttr(indicatorPending)
+      "data-orientation": prop("orientation")
     };
   }
   const focus = () => {
@@ -124,16 +114,14 @@ function connect(service, normalize) {
     value: context.get("value"),
     setValue(value) {
       send({
-        type: "SET_VALUE",
-        value,
-        isTrusted: false
+        type: "VALUE.SET",
+        value
       });
     },
     clearValue() {
       send({
-        type: "SET_VALUE",
-        value: null,
-        isTrusted: false
+        type: "VALUE.SET",
+        value: null
       });
     },
     getRootState,
@@ -142,7 +130,8 @@ function connect(service, normalize) {
       return normalize.element({
         ...parts.root.attrs(scope.id),
         role: "radiogroup",
-        "aria-labelledby": getLabelId(scope),
+        "aria-labelledby": prop("field")?.labelId ?? (rendered.label ? getLabelId(scope) : void 0),
+        "aria-describedby": prop("field")?.ariaDescribedby,
         "aria-required": rootState.required || void 0,
         "aria-disabled": rootState.disabled || void 0,
         "aria-readonly": rootState.readOnly || void 0,
@@ -151,8 +140,7 @@ function connect(service, normalize) {
         "data-invalid": dataAttr(rootState.invalid),
         "data-required": dataAttr(rootState.required),
         "aria-orientation": rootState.orientation,
-        dir: prop("dir"),
-        style: { position: "relative" }
+        dir: prop("dir")
       });
     },
     getLabelProps() {
@@ -174,40 +162,33 @@ function connect(service, normalize) {
         ...parts.item.attrs(scope.id),
         dir: prop("dir"),
         id: getItemId(scope, props.value),
+        "data-value": props.value,
         htmlFor: getItemHiddenInputId(scope, props.value),
         ...getItemDataAttrs(props),
         onPointerMove() {
           if (itemState.disabled) return;
           if (itemState.hovered) return;
           send({
-            type: "SET_HOVERED",
-            value: props.value,
-            hovered: true
+            type: "ITEM.POINTER_MOVE",
+            value: props.value
           });
         },
         onPointerLeave() {
           if (itemState.disabled) return;
-          send({
-            type: "SET_HOVERED",
-            value: null
-          });
+          send({ type: "ITEM.POINTER_LEAVE" });
         },
         onPointerDown(event) {
           if (itemState.disabled) return;
           if (!isLeftClick(event)) return;
           if (itemState.focused && event.pointerType === "mouse") event.preventDefault();
           send({
-            type: "SET_ACTIVE",
-            value: props.value,
-            active: true
+            type: "ITEM.PRESS",
+            value: props.value
           });
         },
         onPointerUp() {
           if (itemState.disabled) return;
-          send({
-            type: "SET_ACTIVE",
-            value: null
-          });
+          send({ type: "ITEM.RELEASE" });
         },
         onClick() {
           if (!itemState.disabled && isSafari()) getItemHiddenInputEl(scope, props.value)?.focus();
@@ -235,6 +216,7 @@ function connect(service, normalize) {
     getItemHiddenInputProps(props) {
       const itemState = getItemState(props);
       return normalize.input({
+        ...parts.hiddenInput.attrs(scope.id),
         id: getItemHiddenInputId(scope, props.value),
         type: "radio",
         name: prop("name") || prop("id"),
@@ -244,83 +226,56 @@ function connect(service, normalize) {
         "aria-labelledby": getItemLabelId(scope, props.value),
         "aria-invalid": itemState.invalid || void 0,
         onClick(event) {
+          if (isInternalChangeEvent(getNativeEvent(event))) return;
           if (readOnly) {
             event.preventDefault();
             return;
           }
           if (event.currentTarget.checked) send({
-            type: "SET_VALUE",
-            value: props.value,
-            isTrusted: true
+            type: "ITEM.CHECK",
+            value: props.value
           });
         },
         onBlur() {
-          send({
-            type: "SET_FOCUSED",
-            value: null,
-            focused: false,
-            focusVisible: false
-          });
+          send({ type: "ITEM.BLUR" });
         },
         onFocus() {
           const focusVisible = isFocusVisible();
           send({
-            type: "SET_FOCUSED",
+            type: "ITEM.FOCUS",
             value: props.value,
-            focused: true,
             focusVisible
           });
         },
         onKeyDown(event) {
           if (event.defaultPrevented) return;
           if (event.key === " ") send({
-            type: "SET_ACTIVE",
-            value: props.value,
-            active: true
+            type: "ITEM.PRESS",
+            value: props.value
           });
         },
         onKeyUp(event) {
           if (event.defaultPrevented) return;
-          if (event.key === " ") send({
-            type: "SET_ACTIVE",
-            value: null
-          });
+          if (event.key === " ") send({ type: "ITEM.RELEASE" });
         },
         disabled: itemState.disabled,
         defaultChecked: itemState.checked,
         style: visuallyHiddenStyle
       });
-    },
-    getIndicatorProps() {
-      const rect = context.get("indicatorRect");
-      return normalize.element({
-        ...parts.indicator.attrs(scope.id),
-        dir: prop("dir"),
-        hidden: context.get("value") == null || isRectEmpty(rect),
-        "data-disabled": dataAttr(groupDisabled),
-        "data-orientation": prop("orientation"),
-        "data-instant": dataAttr(context.get("indicatorInstant")),
-        style: {
-          "--left": toPx(rect?.x),
-          "--top": toPx(rect?.y),
-          "--width": toPx(rect?.width),
-          "--height": toPx(rect?.height),
-          position: "absolute",
-          [prop("orientation") === "horizontal" ? "left" : "top"]: prop("orientation") === "horizontal" ? "var(--left)" : "var(--top)"
-        }
-      });
     }
   };
 }
-var isRectEmpty = (rect) => rect == null || rect.width === 0 && rect.height === 0 && rect.x === 0 && rect.y === 0;
 
-// ../node_modules/.pnpm/@zag-js+radio-group@2.0.0-next.4/node_modules/@zag-js/radio-group/dist/radio-group.machine.mjs
-var { not } = createGuards();
+// ../node_modules/.pnpm/@zag-js+radio-group@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/radio-group/dist/radio-group.machine.mjs
 var machine = createMachine({
   props({ props }) {
     return {
       orientation: "vertical",
-      ...props
+      ...props,
+      disabled: props.disabled || props.field?.disabled,
+      invalid: props.invalid || props.field?.invalid,
+      required: props.required || props.field?.required,
+      readOnly: props.readOnly || props.field?.readOnly
     };
   },
   initialState() {
@@ -328,6 +283,7 @@ var machine = createMachine({
   },
   context({ prop, bindable }) {
     return {
+      rendered: bindable(() => ({ defaultValue: { label: true } })),
       value: bindable(() => ({
         defaultValue: prop("defaultValue"),
         value: prop("value"),
@@ -339,48 +295,41 @@ var machine = createMachine({
       focusedValue: bindable(() => ({ defaultValue: null })),
       focusVisibleValue: bindable(() => ({ defaultValue: null })),
       hoveredValue: bindable(() => ({ defaultValue: null })),
-      indicatorRect: bindable(() => ({ defaultValue: null })),
-      indicatorInstant: bindable(() => ({ defaultValue: false })),
-      fieldsetDisabled: bindable(() => ({ defaultValue: false })),
-      ssr: bindable(() => ({ defaultValue: true }))
-    };
-  },
-  refs() {
-    return {
-      indicatorCleanup: null,
-      indicatorFrame: AnimationFrame.create(),
-      focusVisibleValue: null
+      fieldsetDisabled: bindable(() => ({ defaultValue: false }))
     };
   },
   computed: { isDisabled: ({ prop, context }) => !!prop("disabled") || context.get("fieldsetDisabled") },
-  entry: ["syncIndicatorRect", "syncSsr"],
-  exit: ["cleanupObserver", "cancelIndicatorFrame"],
-  effects: ["trackFormControlState", "trackFocusVisible"],
+  effects: [
+    "trackFormControlState",
+    "trackFocusVisible",
+    "trackRenderedElements"
+  ],
   watch({ track, action, context }) {
     track([() => context.get("value")], () => {
-      action(["syncIndicatorRect", "syncInputElements"]);
+      action(["syncInputElements"]);
     });
   },
   on: {
-    SET_VALUE: [{
-      guard: not("isTrusted"),
-      actions: ["setValue", "dispatchChangeEvent"]
-    }, { actions: ["setValue"] }],
-    SET_HOVERED: { actions: ["setHovered"] },
-    SET_ACTIVE: { actions: ["setActive"] },
-    SET_FOCUSED: { actions: ["setFocused"] },
-    INDICATOR_RESIZE: [{
-      guard: "isIndicatorTransitioning",
-      actions: ["setResizedIndicatorRect"]
-    }, { actions: ["snapIndicator", "setResizedIndicatorRect"] }]
+    "VALUE.SET": { actions: ["setValue", "dispatchChangeEvent"] },
+    "ITEM.CHECK": { actions: ["setValue", "syncInputElements"] },
+    "ITEM.POINTER_MOVE": { actions: ["setHoveredValue"] },
+    "ITEM.POINTER_LEAVE": { actions: ["clearHoveredValue"] },
+    "ITEM.PRESS": { actions: ["setActiveValue"] },
+    "ITEM.RELEASE": { actions: ["clearActiveValue"] },
+    "ITEM.FOCUS": { actions: ["setFocusedValue"] },
+    "ITEM.BLUR": { actions: ["clearFocusedValue"] }
   },
   states: { idle: {} },
   implementations: {
-    guards: {
-      isTrusted: ({ event }) => !!event.isTrusted,
-      isIndicatorTransitioning: ({ event }) => !!event.transitioning
-    },
     effects: {
+      trackRenderedElements({ context, scope }) {
+        return trackRenderedParts({
+          getContainerEl: () => getRootEl(scope),
+          getRootNode: () => scope.getRootNode(),
+          parts: { label: () => getLabelEl(scope) },
+          onChange: (rendered) => context.set("rendered", rendered)
+        });
+      },
       trackFormControlState({ context, scope }) {
         return trackFormControl(getRootEl(scope), {
           onFieldsetDisabledChange(disabled) {
@@ -399,61 +348,30 @@ var machine = createMachine({
       setValue({ context, event }) {
         context.set("value", event.value);
       },
-      setHovered({ context, event }) {
+      setHoveredValue({ context, event }) {
         context.set("hoveredValue", event.value);
       },
-      setActive({ context, event }) {
+      clearHoveredValue({ context }) {
+        context.set("hoveredValue", null);
+      },
+      setActiveValue({ context, event }) {
         context.set("activeValue", event.value);
       },
-      setFocused({ context, event }) {
+      clearActiveValue({ context }) {
+        context.set("activeValue", null);
+      },
+      setFocusedValue({ context, event }) {
         context.set("focusedValue", event.value);
-        const focusVisibleValue = event.value != null && event.focusVisible ? event.value : null;
-        context.set("focusVisibleValue", focusVisibleValue);
+        context.set("focusVisibleValue", event.focusVisible ? event.value : null);
       },
-      snapIndicator({ context, refs }) {
-        const frame = refs.get("indicatorFrame");
-        context.set("indicatorInstant", true);
-        frame.request(() => frame.request(() => context.set("indicatorInstant", false)));
-      },
-      cancelIndicatorFrame({ refs }) {
-        refs.get("indicatorFrame").cancel();
+      clearFocusedValue({ context }) {
+        context.set("focusedValue", null);
+        context.set("focusVisibleValue", null);
       },
       syncInputElements({ context, scope }) {
         getInputEls(scope).forEach((input) => {
           input.checked = input.value === context.get("value");
         });
-      },
-      cleanupObserver({ refs }) {
-        refs.get("indicatorCleanup")?.();
-      },
-      syncSsr({ context }) {
-        context.set("ssr", false);
-      },
-      setResizedIndicatorRect({ context, event }) {
-        context.set("indicatorRect", event.rect);
-      },
-      syncIndicatorRect({ context, scope, refs, send }) {
-        refs.get("indicatorCleanup")?.();
-        const indicatorEl = getIndicatorEl(scope);
-        if (!indicatorEl) return;
-        const value = context.get("value");
-        const radioEl = getRadioEl(scope, value);
-        if (value == null || !radioEl) {
-          context.set("indicatorRect", null);
-          return;
-        }
-        context.set("indicatorRect", getOffsetRect(radioEl));
-        const onResize = () => {
-          const rect = getOffsetRect(radioEl);
-          if (isEqual(context.get("indicatorRect"), rect)) return;
-          send({
-            type: "INDICATOR_RESIZE",
-            rect,
-            transitioning: indicatorEl.getAnimations?.().length > 0
-          });
-        };
-        const indicatorCleanup = resizeObserverBorderBox.observe(radioEl, onResize);
-        refs.set("indicatorCleanup", indicatorCleanup);
       },
       dispatchChangeEvent({ context, scope }) {
         getInputEls(scope).forEach((inputEl) => {
@@ -480,8 +398,6 @@ var RadioGroup = class extends Component {
     this.spreadProps(rootEl, this.api.getRootProps());
     const labelEl = this.queryPart(parts2.label);
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
-    const indicatorEl = this.queryPart(parts2.indicator);
-    if (indicatorEl) this.spreadProps(indicatorEl, this.api.getIndicatorProps());
     this.el.querySelectorAll("[data-radio-group-item]").forEach((itemEl) => {
       const value = itemEl.dataset.value;
       if (value == null) return;
@@ -508,6 +424,12 @@ var RadioGroup = class extends Component {
         corexPart("radio-group", "item-hidden-input"),
         { root: itemEl }
       );
+      if (hiddenInputEl) {
+        this.spreadProps(
+          hiddenInputEl,
+          this.api.getItemHiddenInputProps({ value, disabled, invalid })
+        );
+      }
       if (hiddenInputEl instanceof HTMLInputElement) {
         this.spreadProps(
           hiddenInputEl,

@@ -1,3 +1,4 @@
+import "./chunks/chunk-GFZUNJEL.mjs";
 import {
   createValueEmitter,
   idMatches,
@@ -16,13 +17,13 @@ import {
   createZagLiveHook,
   getString,
   partSelector
-} from "./chunks/chunk-ZEER4TUN.mjs";
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+avatar@2.0.0-next.4/node_modules/@zag-js/avatar/dist/avatar.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+avatar@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/avatar/dist/avatar.anatomy.mjs
 var anatomy = createAnatomy("avatar").parts("root", "image", "fallback");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+avatar@2.0.0-next.4/node_modules/@zag-js/avatar/dist/avatar.connect.mjs
+// ../node_modules/.pnpm/@zag-js+avatar@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/avatar/dist/avatar.connect.mjs
 function connect(service, normalize) {
   const { send, prop, scope } = service;
   const status = getStatus(service);
@@ -91,11 +92,11 @@ function getStatus(service) {
   return "loading";
 }
 
-// ../node_modules/.pnpm/@zag-js+avatar@2.0.0-next.4/node_modules/@zag-js/avatar/dist/avatar.dom.mjs
+// ../node_modules/.pnpm/@zag-js+avatar@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/avatar/dist/avatar.dom.mjs
 var getRootEl = (ctx) => ctx.query(ctx.selector(parts.root));
 var getImageEl = (ctx) => ctx.query(ctx.selector(parts.image));
 
-// ../node_modules/.pnpm/@zag-js+avatar@2.0.0-next.4/node_modules/@zag-js/avatar/dist/avatar.machine.mjs
+// ../node_modules/.pnpm/@zag-js+avatar@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/avatar/dist/avatar.machine.mjs
 var imageObserver = /* @__PURE__ */ createSharedMutationObserver({
   childList: true,
   subtree: true,

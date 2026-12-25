@@ -1,16 +1,22 @@
+import "./chunks/chunk-6FAYS764.mjs";
+import {
+  trackDrag
+} from "./chunks/chunk-5PMDW55Y.mjs";
+import "./chunks/chunk-G37B2RO6.mjs";
+import "./chunks/chunk-XU6KMDRB.mjs";
 import {
   stripZagSubmitNames
-} from "./chunks/chunk-CMKVPYCU.mjs";
+} from "./chunks/chunk-KIHLPUJS.mjs";
 import {
   bindArrayFieldSubmitIntent,
   isFormFieldUsed,
   setArrayValues,
   syncFormInput
-} from "./chunks/chunk-422EUDLN.mjs";
+} from "./chunks/chunk-NLISW7U2.mjs";
 import {
   getJsonStringList,
   readFormFieldServerPaths
-} from "./chunks/chunk-ZGXHBDA3.mjs";
+} from "./chunks/chunk-JWFD6LO2.mjs";
 import {
   idMatches,
   readPayloadId
@@ -18,6 +24,7 @@ import {
 import {
   Component,
   VanillaMachine,
+  ariaAttr,
   canPushEvent,
   corexPart,
   createAnatomy,
@@ -25,32 +32,94 @@ import {
   createZagLiveHook,
   dataAttr,
   getBoolean,
-  getDataUrl,
   getDir,
   getEventTarget,
   getNumber,
   getRelativePoint,
   getString,
+  getWindow,
   isLeftClick,
   isModifierKey,
   mergeWithDefault,
-  partSelector,
-  trackPointerMove
-} from "./chunks/chunk-ZEER4TUN.mjs";
+  partSelector
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+signature-pad@2.0.0-next.4/node_modules/@zag-js/signature-pad/dist/signature-pad.anatomy.mjs
-var anatomy = createAnatomy("signature-pad").parts("root", "control", "segment", "segmentPath", "guide", "clearTrigger", "label");
+// ../node_modules/.pnpm/@zag-js+signature-pad@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/signature-pad/dist/signature-pad.anatomy.mjs
+var anatomy = createAnatomy("signature-pad").parts("root", "control", "segment", "segmentPath", "guide", "clearTrigger", "label", "hiddenInput");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+signature-pad@2.0.0-next.4/node_modules/@zag-js/signature-pad/dist/signature-pad.dom.mjs
+// ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/image/canvas.mjs
+function createCanvas(doc, width, height) {
+  const canvas = doc.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  if (!context || canvas.width !== width || canvas.height !== height) throw new RangeError(`[zag-js] A ${width}\xD7${height} canvas is too large`);
+  return {
+    canvas,
+    context
+  };
+}
+
+// ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/image/load-image.mjs
+var LOCAL_URL = /^(data|blob):/;
+var loadError = () => /* @__PURE__ */ new Error("[zag-js] The image failed to load");
+function whenLoaded(image) {
+  return new Promise((resolve, reject) => {
+    image.addEventListener("load", () => resolve(image), { once: true });
+    image.addEventListener("error", () => reject(loadError()), { once: true });
+  });
+}
+async function loadImage(source, options = {}) {
+  if (typeof source !== "string" && !(source instanceof Blob)) {
+    if (!source.complete) return whenLoaded(source);
+    if (!source.naturalWidth) throw loadError();
+    return source;
+  }
+  const { crossOrigin = "anonymous", doc = document } = options;
+  const image = doc.createElement("img");
+  const url = typeof source === "string" ? source : URL.createObjectURL(source);
+  if (typeof source === "string" && crossOrigin && !LOCAL_URL.test(url)) image.crossOrigin = crossOrigin;
+  const loaded = whenLoaded(image);
+  image.src = url;
+  try {
+    return await loaded;
+  } finally {
+    if (typeof source !== "string") URL.revokeObjectURL(url);
+  }
+}
+
+// ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/image/svg-to-data-url.mjs
+async function svgToDataUrl(svg, options) {
+  const { type, quality = 0.92, background, size } = options;
+  if (!svg) throw new Error("[zag-js > svgToDataUrl]: Could not find the svg element");
+  const win = getWindow(svg);
+  const bounds = size ?? svg.getBoundingClientRect();
+  const clone = svg.cloneNode(true);
+  if (!clone.hasAttribute("viewBox")) clone.setAttribute("viewBox", `0 0 ${bounds.width} ${bounds.height}`);
+  const source = '<?xml version="1.0" standalone="no"?>\r\n' + new win.XMLSerializer().serializeToString(clone);
+  const svgUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(source);
+  if (type === "image/svg+xml") return svgUrl;
+  const dpr = win.devicePixelRatio || 1;
+  const image = await loadImage(svgUrl, { doc: win.document });
+  const { canvas, context } = createCanvas(win.document, Math.max(1, Math.round(bounds.width * dpr)), Math.max(1, Math.round(bounds.height * dpr)));
+  if (type === "image/jpeg" || background) {
+    context.fillStyle = background || "white";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+  }
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return canvas.toDataURL(type, quality);
+}
+
+// ../node_modules/.pnpm/@zag-js+signature-pad@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/signature-pad/dist/signature-pad.dom.mjs
 var getHiddenInputId = (ctx) => ctx.ids?.hiddenInput ?? `${ctx.id}:input`;
 var getControlEl = (ctx) => ctx.query(ctx.selector(parts.control));
 var getSegmentEl = (ctx) => ctx.query(ctx.selector(parts.segment));
-var getDataUrl2 = (ctx, options) => {
-  return getDataUrl(getSegmentEl(ctx), options);
+var getDataUrl = (ctx, options) => {
+  return svgToDataUrl(getSegmentEl(ctx), options);
 };
 
-// ../node_modules/.pnpm/@zag-js+signature-pad@2.0.0-next.4/node_modules/@zag-js/signature-pad/dist/signature-pad.connect.mjs
+// ../node_modules/.pnpm/@zag-js+signature-pad@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/signature-pad/dist/signature-pad.connect.mjs
 var defaultTranslations = {
   control: "signature pad",
   clearTrigger: "clear signature"
@@ -61,12 +130,16 @@ function connect(service, normalize) {
   const empty = computed("isEmpty");
   const interactive = computed("isInteractive");
   const disabled = !!prop("disabled");
+  const readOnly = !!prop("readOnly");
   const required = !!prop("required");
+  const invalid = !!prop("invalid");
   const translations = mergeWithDefault(defaultTranslations, prop("translations"));
   function getRootState() {
     return {
       disabled,
+      readOnly,
       required,
+      invalid,
       drawing,
       empty
     };
@@ -81,7 +154,7 @@ function connect(service, normalize) {
     },
     getDataUrl(type, quality) {
       if (computed("isEmpty")) return Promise.resolve("");
-      return getDataUrl2(scope, {
+      return getDataUrl(scope, {
         type,
         quality
       });
@@ -93,12 +166,16 @@ function connect(service, normalize) {
         ...parts.label.attrs(scope.id),
         dir: prop("dir"),
         "data-disabled": dataAttr(rootState.disabled),
+        "data-invalid": dataAttr(rootState.invalid),
         "data-required": dataAttr(rootState.required),
         htmlFor: getHiddenInputId(scope),
         onClick(event) {
           if (!interactive) return;
           if (event.defaultPrevented) return;
-          getControlEl(scope)?.focus({ preventScroll: true });
+          getControlEl(scope)?.focus({
+            preventScroll: true,
+            focusVisible: false
+          });
         }
       });
     },
@@ -107,7 +184,9 @@ function connect(service, normalize) {
       return normalize.element({
         ...parts.root.attrs(scope.id),
         dir: prop("dir"),
-        "data-disabled": dataAttr(rootState.disabled)
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-readonly": dataAttr(rootState.readOnly),
+        "data-invalid": dataAttr(rootState.invalid)
       });
     },
     getControlProps() {
@@ -119,8 +198,13 @@ function connect(service, normalize) {
         role: "application",
         "aria-roledescription": "signature pad",
         "aria-label": translations.control,
+        "aria-labelledby": prop("field")?.labelId,
+        "aria-describedby": prop("field")?.ariaDescribedby,
         "aria-disabled": rootState.disabled,
+        "aria-invalid": ariaAttr(rootState.invalid),
         "data-disabled": dataAttr(rootState.disabled),
+        "data-readonly": dataAttr(rootState.readOnly),
+        "data-invalid": dataAttr(rootState.invalid),
         onPointerDown(event) {
           if (!isLeftClick(event)) return;
           if (isModifierKey(event)) return;
@@ -137,7 +221,10 @@ function connect(service, normalize) {
           send({
             type: "POINTER_DOWN",
             point: offset,
-            pressure: event.pressure
+            clientPoint: point,
+            pressure: event.pressure,
+            pointerType: event.pointerType,
+            pointerId: event.pointerId
           });
         },
         onPointerUp(event) {
@@ -189,237 +276,199 @@ function connect(service, normalize) {
         "aria-label": translations.clearTrigger,
         hidden: !context.get("paths").length || rootState.drawing,
         disabled: rootState.disabled,
+        "data-readonly": dataAttr(rootState.readOnly),
         onClick() {
-          send({ type: "CLEAR" });
+          if (!interactive) return;
+          send({
+            type: "CLEAR",
+            src: "clear-trigger"
+          });
         }
       });
     },
     getHiddenInputProps(props) {
       const rootState = getRootState();
       return normalize.input({
+        ...parts.hiddenInput.attrs(scope.id),
         id: getHiddenInputId(scope),
         type: "text",
         hidden: true,
         disabled: rootState.disabled,
         required: rootState.required,
-        readOnly: true,
+        readOnly: rootState.readOnly,
         name: prop("name"),
-        value: props.value
+        defaultValue: props.value
       });
     }
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+signature-pad@2.0.0-next.4/node_modules/@zag-js/signature-pad/dist/get-svg-path.mjs
-var average = (a2, b2) => (a2 + b2) / 2;
+// ../node_modules/.pnpm/@zag-js+signature-pad@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/signature-pad/dist/get-stroke.mjs
+var CAP_STEPS = 12;
+var DEFAULT_PRESSURE = 0.5;
+var SIMULATED_PRESSURE_RATE = 0.275;
+function getStroke(input, options = {}) {
+  const { size = 2, thinning = 0.7, smoothing = 0.4, streamline = 0.6, simulatePressure = false } = options;
+  const points = getStrokePoints(input, streamline);
+  if (points.length === 0) return [];
+  const radii = getRadii(points, {
+    size,
+    thinning,
+    simulatePressure
+  });
+  const totalLength = points[points.length - 1].runningLength;
+  if (points.length === 1 || totalLength === 0) return getCircle(points[0].point, radii[0]);
+  const left = [];
+  const right = [];
+  const lastIndex = points.length - 1;
+  for (let i = 0; i < points.length; i++) {
+    const { point } = points[i];
+    const radius = radii[i];
+    const prev = points[Math.max(0, i - 1)].point;
+    const next = points[Math.min(lastIndex, i + 1)].point;
+    const normal = perpendicular(unit(sub(next, prev)));
+    if (i > 0 && i < lastIndex) {
+      const incoming = unit(sub(point, prev));
+      if (dot(incoming, unit(sub(next, point))) < 0) {
+        const incomingNormal = perpendicular(incoming);
+        for (let step = 0; step <= CAP_STEPS; step++) {
+          const angle = Math.PI * step / CAP_STEPS;
+          left.push(add(point, rotate(scale(incomingNormal, radius), -angle)));
+          right.push(add(point, rotate(scale(incomingNormal, -radius), angle)));
+        }
+        continue;
+      }
+    }
+    const leftPoint = add(point, scale(normal, radius));
+    const rightPoint = sub(point, scale(normal, radius));
+    const minDistance = radius * smoothing;
+    const isEnd = i === 0 || i === lastIndex;
+    if (isEnd || left.length === 0 || distance(left[left.length - 1], leftPoint) >= minDistance) left.push(leftPoint);
+    if (isEnd || right.length === 0 || distance(right[right.length - 1], rightPoint) >= minDistance) right.push(rightPoint);
+  }
+  const startCap = [];
+  const endCap = [];
+  const first = points[0].point;
+  const startNormal = perpendicular(unit(sub(points[1].point, first)));
+  for (let step = 1; step < CAP_STEPS; step++) startCap.push(add(first, rotate(scale(startNormal, -radii[0]), -Math.PI * step / CAP_STEPS)));
+  const final = points[lastIndex].point;
+  const endNormal = perpendicular(unit(sub(final, points[lastIndex - 1].point)));
+  for (let step = 1; step < CAP_STEPS; step++) endCap.push(add(final, rotate(scale(endNormal, radii[lastIndex]), -Math.PI * step / CAP_STEPS)));
+  return [
+    ...left,
+    ...endCap,
+    ...right.reverse(),
+    ...startCap
+  ];
+}
+function getStrokePoints(input, streamline) {
+  if (input.length === 0) return [];
+  const follow = 0.15 + (1 - streamline) * 0.85;
+  const first = input[0];
+  const points = [{
+    point: [first.x, first.y],
+    pressure: first.pressure ?? DEFAULT_PRESSURE,
+    runningLength: 0
+  }];
+  for (let i = 1; i < input.length; i++) {
+    const raw = [input[i].x, input[i].y];
+    const prev = points[points.length - 1];
+    const point = lerp(prev.point, raw, follow);
+    const length = distance(prev.point, point);
+    if (length < 1) continue;
+    points.push({
+      point,
+      pressure: input[i].pressure ?? DEFAULT_PRESSURE,
+      runningLength: prev.runningLength + length
+    });
+  }
+  return points;
+}
+function getRadii(points, options) {
+  const { size, thinning, simulatePressure } = options;
+  const radii = [];
+  let pressure = points[0].pressure;
+  for (let i = 0; i < points.length; i++) {
+    if (simulatePressure) {
+      const length = i === 0 ? 0 : points[i].runningLength - points[i - 1].runningLength;
+      const speed = Math.min(1, length / size);
+      pressure = Math.min(1, pressure + (1 - speed - pressure) * speed * SIMULATED_PRESSURE_RATE);
+    } else pressure = points[i].pressure;
+    radii.push(size * (0.5 + thinning * (pressure - 0.5)));
+  }
+  return radii;
+}
+function getCircle(center, radius) {
+  const points = [];
+  const steps = 24;
+  for (let step = 0; step < steps; step++) points.push(add(center, rotate([radius, 0], 2 * Math.PI * step / steps)));
+  return points;
+}
+function add(a, b) {
+  return [a[0] + b[0], a[1] + b[1]];
+}
+function sub(a, b) {
+  return [a[0] - b[0], a[1] - b[1]];
+}
+function scale(a, n) {
+  return [a[0] * n, a[1] * n];
+}
+function dot(a, b) {
+  return a[0] * b[0] + a[1] * b[1];
+}
+function distance(a, b) {
+  return Math.hypot(a[0] - b[0], a[1] - b[1]);
+}
+function unit(a) {
+  const length = Math.hypot(a[0], a[1]);
+  return length === 0 ? [0, 0] : [a[0] / length, a[1] / length];
+}
+function perpendicular(a) {
+  return [-a[1], a[0]];
+}
+function rotate(a, angle) {
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  return [a[0] * cos - a[1] * sin, a[0] * sin + a[1] * cos];
+}
+function lerp(a, b, t) {
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+}
+
+// ../node_modules/.pnpm/@zag-js+signature-pad@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/signature-pad/dist/get-svg-path.mjs
+var average = (a, b) => (a + b) / 2;
 function getSvgPathFromStroke(points, closed = true) {
   const len = points.length;
   if (len < 4) return "";
-  let a2 = points[0];
-  let b2 = points[1];
-  const c2 = points[2];
-  let result = `M${a2[0].toFixed(2)},${a2[1].toFixed(2)} Q${b2[0].toFixed(2)},${b2[1].toFixed(2)} ${average(b2[0], c2[0]).toFixed(2)},${average(b2[1], c2[1]).toFixed(2)} T`;
-  for (let i2 = 2, max = len - 1; i2 < max; i2++) {
-    a2 = points[i2];
-    b2 = points[i2 + 1];
-    result += `${average(a2[0], b2[0]).toFixed(2)},${average(a2[1], b2[1]).toFixed(2)} `;
+  let a = points[0];
+  let b = points[1];
+  const c = points[2];
+  let result = `M${a[0].toFixed(2)},${a[1].toFixed(2)} Q${b[0].toFixed(2)},${b[1].toFixed(2)} ${average(b[0], c[0]).toFixed(2)},${average(b[1], c[1]).toFixed(2)} T`;
+  for (let i = 2, max = len - 1; i < max; i++) {
+    a = points[i];
+    b = points[i + 1];
+    result += `${average(a[0], b[0]).toFixed(2)},${average(a[1], b[1]).toFixed(2)} `;
   }
   if (closed) result += "Z";
   return result;
 }
 
-// ../node_modules/.pnpm/perfect-freehand@1.2.3/node_modules/perfect-freehand/dist/esm/index.mjs
-var { PI: e } = Math;
-var t = e + 1e-4;
-var n = 0.5;
-var r = [1, 1];
-function i(e2, t2, n2, r2 = (e3) => e3) {
-  return e2 * r2(0.5 - t2 * (0.5 - n2));
-}
-var { min: a } = Math;
-function o(e2, t2, n2) {
-  let r2 = a(1, t2 / n2);
-  return a(1, e2 + (a(1, 1 - r2) - e2) * (r2 * 0.275));
-}
-function s(e2) {
-  return [-e2[0], -e2[1]];
-}
-function c(e2, t2) {
-  return [e2[0] + t2[0], e2[1] + t2[1]];
-}
-function l(e2, t2, n2) {
-  return e2[0] = t2[0] + n2[0], e2[1] = t2[1] + n2[1], e2;
-}
-function u(e2, t2) {
-  return [e2[0] - t2[0], e2[1] - t2[1]];
-}
-function d(e2, t2, n2) {
-  return e2[0] = t2[0] - n2[0], e2[1] = t2[1] - n2[1], e2;
-}
-function f(e2, t2) {
-  return [e2[0] * t2, e2[1] * t2];
-}
-function p(e2, t2, n2) {
-  return e2[0] = t2[0] * n2, e2[1] = t2[1] * n2, e2;
-}
-function m(e2, t2) {
-  return [e2[0] / t2, e2[1] / t2];
-}
-function h(e2) {
-  return [e2[1], -e2[0]];
-}
-function g(e2, t2) {
-  let n2 = t2[0];
-  return e2[0] = t2[1], e2[1] = -n2, e2;
-}
-function ee(e2, t2) {
-  return e2[0] * t2[0] + e2[1] * t2[1];
-}
-function _(e2, t2) {
-  return e2[0] === t2[0] && e2[1] === t2[1];
-}
-function v(e2) {
-  return Math.hypot(e2[0], e2[1]);
-}
-function y(e2, t2) {
-  let n2 = e2[0] - t2[0], r2 = e2[1] - t2[1];
-  return n2 * n2 + r2 * r2;
-}
-function b(e2) {
-  return m(e2, v(e2));
-}
-function x(e2, t2) {
-  return Math.hypot(e2[1] - t2[1], e2[0] - t2[0]);
-}
-function S(e2, t2, n2) {
-  let r2 = Math.sin(n2), i2 = Math.cos(n2), a2 = e2[0] - t2[0], o2 = e2[1] - t2[1], s2 = a2 * i2 - o2 * r2, c2 = a2 * r2 + o2 * i2;
-  return [s2 + t2[0], c2 + t2[1]];
-}
-function C(e2, t2, n2, r2) {
-  let i2 = Math.sin(r2), a2 = Math.cos(r2), o2 = t2[0] - n2[0], s2 = t2[1] - n2[1], c2 = o2 * a2 - s2 * i2, l2 = o2 * i2 + s2 * a2;
-  return e2[0] = c2 + n2[0], e2[1] = l2 + n2[1], e2;
-}
-function w(e2, t2, n2) {
-  return c(e2, f(u(t2, e2), n2));
-}
-function te(e2, t2, n2, r2) {
-  let i2 = n2[0] - t2[0], a2 = n2[1] - t2[1];
-  return e2[0] = t2[0] + i2 * r2, e2[1] = t2[1] + a2 * r2, e2;
-}
-function T(e2, t2, n2) {
-  return c(e2, f(t2, n2));
-}
-var E = [0, 0];
-var D = [0, 0];
-var O = [0, 0];
-function k(e2, n2) {
-  let r2 = T(e2, b(h(u(e2, c(e2, [1, 1])))), -n2), i2 = [], a2 = 1 / 13;
-  for (let n3 = a2; n3 <= 1; n3 += a2) i2.push(S(r2, e2, t * 2 * n3));
-  return i2;
-}
-function A(e2, n2, r2) {
-  let i2 = [], a2 = 1 / r2;
-  for (let r3 = a2; r3 <= 1; r3 += a2) i2.push(S(n2, e2, t * r3));
-  return i2;
-}
-function j(e2, t2, n2) {
-  let r2 = u(t2, n2), i2 = f(r2, 0.5), a2 = f(r2, 0.51);
-  return [u(e2, i2), u(e2, a2), c(e2, a2), c(e2, i2)];
-}
-function M(e2, n2, r2, i2) {
-  let a2 = [], o2 = T(e2, n2, r2), s2 = 1 / i2;
-  for (let n3 = s2; n3 < 1; n3 += s2) a2.push(S(o2, e2, t * 3 * n3));
-  return a2;
-}
-function ne(e2, t2, n2) {
-  return [c(e2, f(t2, n2)), c(e2, f(t2, n2 * 0.99)), u(e2, f(t2, n2 * 0.99)), u(e2, f(t2, n2))];
-}
-function N(e2, t2, n2) {
-  return e2 === false || e2 === void 0 ? 0 : e2 === true ? Math.max(t2, n2) : e2;
-}
-function re(e2, t2, n2) {
-  return e2.slice(0, 10).reduce((e3, r2) => {
-    let i2 = r2.pressure;
-    return t2 && (i2 = o(e3, r2.distance, n2)), (e3 + i2) / 2;
-  }, e2[0].pressure);
-}
-function P(e2, n2 = {}) {
-  let { size: r2 = 16, smoothing: a2 = 0.5, thinning: f2 = 0.5, simulatePressure: m2 = true, easing: _2 = (e3) => e3, start: v2 = {}, end: b2 = {}, last: x2 = false } = n2, { cap: S2 = true, easing: w2 = (e3) => e3 * (2 - e3) } = v2, { cap: T2 = true, easing: P2 = (e3) => --e3 * e3 * e3 + 1 } = b2;
-  if (e2.length === 0 || r2 <= 0) return [];
-  let F2 = e2[e2.length - 1].runningLength, I2 = N(v2.taper, r2, F2), L2 = N(b2.taper, r2, F2), R2 = (r2 * a2) ** 2, z2 = [], B = [], V = re(e2, m2, r2), H = i(r2, f2, e2[e2.length - 1].pressure, _2), U, W = e2[0].vector, G = e2[0].point, K = G, q = G, J = K, Y = false;
-  for (let n3 = 0; n3 < e2.length; n3++) {
-    let { pressure: a3 } = e2[n3], { point: s2, vector: h2, distance: v3, runningLength: b3 } = e2[n3], x3 = n3 === e2.length - 1;
-    if (!x3 && F2 - b3 < 3) continue;
-    f2 ? (m2 && (a3 = o(V, v3, r2)), H = i(r2, f2, a3, _2)) : H = r2 / 2, U === void 0 && (U = H);
-    let S3 = b3 < I2 ? w2(b3 / I2) : 1, T3 = F2 - b3 < L2 ? P2((F2 - b3) / L2) : 1;
-    H = Math.max(0.01, H * Math.min(S3, T3));
-    let k2 = (x3 ? e2[n3] : e2[n3 + 1]).vector, A2 = x3 ? 1 : ee(h2, k2), j2 = ee(h2, W) < 0 && !Y, M2 = A2 !== null && A2 < 0;
-    if (j2 || M2) {
-      g(E, W), p(E, E, H);
-      for (let e3 = 0; e3 <= 1; e3 += 0.07692307692307693) d(D, s2, E), C(D, D, s2, t * e3), q = [D[0], D[1]], z2.push(q), l(O, s2, E), C(O, O, s2, t * -e3), J = [O[0], O[1]], B.push(J);
-      G = q, K = J, M2 && (Y = true);
-      continue;
-    }
-    if (Y = false, x3) {
-      g(E, h2), p(E, E, H), z2.push(u(s2, E)), B.push(c(s2, E));
-      continue;
-    }
-    te(E, k2, h2, A2), g(E, E), p(E, E, H), d(D, s2, E), q = [D[0], D[1]], (n3 <= 1 || y(G, q) > R2) && (z2.push(q), G = q), l(O, s2, E), J = [O[0], O[1]], (n3 <= 1 || y(K, J) > R2) && (B.push(J), K = J), V = a3, W = h2;
-  }
-  let X = [e2[0].point[0], e2[0].point[1]], Z = e2.length > 1 ? [e2[e2.length - 1].point[0], e2[e2.length - 1].point[1]] : c(e2[0].point, [1, 1]), Q = [], $ = [];
-  if (e2.length === 1) {
-    if (!(I2 || L2) || x2) return k(X, U || H);
-  } else {
-    I2 || L2 && e2.length === 1 || (S2 ? Q.push(...A(X, B[0], 13)) : Q.push(...j(X, z2[0], B[0])));
-    let t2 = h(s(e2[e2.length - 1].vector));
-    L2 || I2 && e2.length === 1 ? $.push(Z) : T2 ? $.push(...M(Z, t2, H, 29)) : $.push(...ne(Z, t2, H));
-  }
-  return z2.concat($, B.reverse(), Q);
-}
-var F = [0, 0];
-function I(e2) {
-  return e2 != null && e2 >= 0;
-}
-function L(e2, t2 = {}) {
-  let { streamline: i2 = 0.5, size: a2 = 16, last: o2 = false } = t2;
-  if (e2.length === 0) return [];
-  let s2 = 0.15 + (1 - i2) * 0.85, l2 = Array.isArray(e2[0]) ? e2 : e2.map(({ x: e3, y: t3, pressure: r2 = n }) => [e3, t3, r2]);
-  if (l2.length === 2) {
-    let e3 = l2[1];
-    l2 = l2.slice(0, -1);
-    for (let t3 = 1; t3 < 5; t3++) l2.push(w(l2[0], e3, t3 / 4));
-  }
-  l2.length === 1 && (l2 = [...l2, [...c(l2[0], r), ...l2[0].slice(2)]]);
-  let u2 = [{ point: [l2[0][0], l2[0][1]], pressure: I(l2[0][2]) ? l2[0][2] : 0.25, vector: [...r], distance: 0, runningLength: 0 }], f2 = false, p2 = 0, m2 = u2[0], h2 = l2.length - 1;
-  for (let e3 = 1; e3 < l2.length; e3++) {
-    let t3 = o2 && e3 === h2 ? [l2[e3][0], l2[e3][1]] : w(m2.point, l2[e3], s2);
-    if (_(m2.point, t3)) continue;
-    let r2 = x(t3, m2.point);
-    if (p2 += r2, e3 < h2 && !f2) {
-      if (p2 < a2) continue;
-      f2 = true;
-    }
-    d(F, m2.point, t3), m2 = { point: t3, pressure: I(l2[e3][2]) ? l2[e3][2] : n, vector: b(F), distance: r2, runningLength: p2 }, u2.push(m2);
-  }
-  return u2[0].vector = u2[1]?.vector || [0, 0], u2;
-}
-function R(e2, t2 = {}) {
-  return P(L(e2, t2), t2);
-}
-var z = R;
-
-// ../node_modules/.pnpm/@zag-js+signature-pad@2.0.0-next.4/node_modules/@zag-js/signature-pad/dist/signature-pad.machine.mjs
+// ../node_modules/.pnpm/@zag-js+signature-pad@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/signature-pad/dist/signature-pad.machine.mjs
 var machine = createMachine({
   props({ props }) {
     return {
       defaultPaths: [],
       ...props,
+      disabled: props.disabled || props.field?.disabled,
+      invalid: props.invalid || props.field?.invalid,
+      required: props.required || props.field?.required,
+      readOnly: props.readOnly || props.field?.readOnly,
       drawing: {
         size: 2,
-        simulatePressure: false,
         thinning: 0.7,
         smoothing: 0.4,
         streamline: 0.6,
+        simulatePressure: false,
         ...props.drawing
       }
     };
@@ -448,90 +497,99 @@ var machine = createMachine({
     isInteractive: ({ prop }) => !(prop("disabled") || prop("readOnly")),
     isEmpty: ({ context }) => context.get("paths").length === 0
   },
-  on: { CLEAR: { actions: [
-    "clearPoints",
-    "invokeOnDrawEnd",
-    "focusCanvasEl"
-  ] } },
+  on: { CLEAR: { actions: ["clearPoints", "focusCanvasEl"] } },
   states: {
     idle: { on: { POINTER_DOWN: {
       target: "drawing",
       actions: ["addPoint"]
     } } },
     drawing: {
-      effects: ["trackPointerMove"],
+      effects: ["trackDrag"],
       on: {
         POINTER_MOVE: { actions: ["addPoint", "invokeOnDraw"] },
         POINTER_UP: {
           target: "idle",
-          actions: ["endStroke", "invokeOnDrawEnd"]
+          actions: ["endStroke"]
         }
       }
     }
   },
   implementations: {
-    effects: { trackPointerMove({ scope, send }) {
+    effects: { trackDrag({ scope, send, event }) {
       const doc = scope.getDoc();
-      return trackPointerMove(doc, {
-        onPointerMove({ event, point }) {
+      return trackDrag(doc, {
+        startPoint: event.clientPoint,
+        pointerId: event.pointerId,
+        onMove({ events }) {
           const controlEl = getControlEl(scope);
           if (!controlEl) return;
-          const { offset } = getRelativePoint(point, controlEl);
-          send({
+          const { left, top } = controlEl.getBoundingClientRect();
+          for (const e of events) send({
             type: "POINTER_MOVE",
-            point: offset,
-            pressure: event.pressure
+            point: {
+              x: e.clientX - left,
+              y: e.clientY - top
+            },
+            pressure: e.pressure,
+            pointerType: e.pointerType
           });
         },
-        onPointerUp() {
+        onEnd() {
           send({ type: "POINTER_UP" });
         }
       });
     } },
     actions: {
       addPoint({ context, event, prop }) {
-        const nextPoints = [...context.get("currentPoints"), event.point];
+        const pressure = event.pointerType === "pen" ? event.pressure : void 0;
+        const nextPoints = [...context.get("currentPoints"), {
+          ...event.point,
+          pressure
+        }];
         context.set("currentPoints", nextPoints);
-        const stroke = z(nextPoints, prop("drawing"));
+        const stroke = getStroke(nextPoints, prop("drawing"));
         context.set("currentPath", getSvgPathFromStroke(stroke));
       },
-      endStroke({ context }) {
+      endStroke(params) {
+        const { context } = params;
         const nextPaths = [...context.get("paths"), context.get("currentPath")];
         context.set("paths", nextPaths);
         context.set("currentPoints", []);
         context.set("currentPath", null);
+        invokeOnDrawEnd(params, nextPaths);
       },
-      clearPoints({ context }) {
+      clearPoints(params) {
+        const { context } = params;
         context.set("currentPoints", []);
         context.set("paths", []);
         context.set("currentPath", null);
+        invokeOnDrawEnd(params, []);
       },
-      focusCanvasEl({ scope }) {
-        queueMicrotask(() => {
-          scope.getActiveElement()?.focus({ preventScroll: true });
-        });
+      focusCanvasEl({ scope, event }) {
+        if (event.src !== "clear-trigger") return;
+        getControlEl(scope)?.focus({ preventScroll: true });
       },
       invokeOnDraw({ context, prop }) {
         prop("onDraw")?.({
           paths: context.get("paths"),
           currentPath: context.get("currentPath")
         });
-      },
-      invokeOnDrawEnd({ context, prop, scope, computed }) {
-        prop("onDrawEnd")?.({
-          paths: [...context.get("paths")],
-          getDataUrl(type, quality = 0.92) {
-            if (computed("isEmpty")) return Promise.resolve("");
-            return getDataUrl2(scope, {
-              type,
-              quality
-            });
-          }
-        });
       }
     }
   }
 });
+function invokeOnDrawEnd({ prop, scope }, paths) {
+  prop("onDrawEnd")?.({
+    paths: [...paths],
+    getDataUrl(type, quality = 0.92) {
+      if (paths.length === 0) return Promise.resolve("");
+      return getDataUrl(scope, {
+        type,
+        quality
+      });
+    }
+  });
+}
 
 // components/signature-pad.ts
 var parts2 = anatomy.build();
@@ -651,7 +709,7 @@ function parsePathsFromDataset(el, key) {
   return raw.split("\n").map((line) => line.trim()).filter(Boolean);
 }
 function buildDrawingOptions(el) {
-  const o2 = {
+  const o = {
     fill: getString(el, "drawingFill"),
     size: getNumber(el, "drawingSize"),
     simulatePressure: getBoolean(el, "drawingSimulatePressure"),
@@ -660,8 +718,8 @@ function buildDrawingOptions(el) {
     streamline: getNumber(el, "drawingStreamline")
   };
   const easing = getString(el, "drawingEasing");
-  if (easing) o2.easing = easing;
-  return o2;
+  if (easing) o.easing = easing;
+  return o;
 }
 function zagNameForForm(el) {
   if (getString(el, "submitName")) return void 0;

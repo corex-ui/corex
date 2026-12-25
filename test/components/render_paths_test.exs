@@ -306,10 +306,10 @@ defmodule Corex.ComponentRenderPathsTest do
             ~H"""
             <Carousel.carousel id="compound-carousel" compound :let={ctx} item_count={2}>
               <Carousel.carousel_root ctx={ctx}>
-                <Carousel.carousel_item_group ctx={ctx}>
+                <Carousel.carousel_viewport ctx={ctx}>
                   <Carousel.carousel_item ctx={ctx} index={0}>One</Carousel.carousel_item>
                   <Carousel.carousel_item ctx={ctx} index={1}>Two</Carousel.carousel_item>
-                </Carousel.carousel_item_group>
+                </Carousel.carousel_viewport>
                 <Carousel.carousel_control ctx={ctx}>
                   <Carousel.carousel_prev_trigger ctx={ctx}>Prev</Carousel.carousel_prev_trigger>
                   <Carousel.carousel_indicator_group ctx={ctx}>

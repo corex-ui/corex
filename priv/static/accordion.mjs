@@ -7,13 +7,13 @@ import {
   prepareJsHeightInitialState,
   runHeightOpenTransition,
   stripHiddenFromProps
-} from "./chunks/chunk-D3VOWCVW.mjs";
+} from "./chunks/chunk-5WRMTCYZ.mjs";
 import {
   parseDatasetValueList,
   readControlledOrDefaultStringList,
   readStringListControlledZagProps,
   readStringListControlledZagUpdate
-} from "./chunks/chunk-ZGXHBDA3.mjs";
+} from "./chunks/chunk-JWFD6LO2.mjs";
 import {
   createValueEmitter,
   emitResponse,
@@ -27,7 +27,6 @@ import {
   Component,
   Timeout,
   VanillaMachine,
-  add,
   addDomEvent,
   canPushEvent,
   createAnatomy,
@@ -35,6 +34,7 @@ import {
   createMachine,
   createZagLiveHook,
   dataAttr,
+  escapeSelectorValue,
   getBoolean,
   getDir,
   getEventTarget,
@@ -42,23 +42,21 @@ import {
   isSafari,
   partSelector,
   queryAll,
-  raf,
-  remove,
-  warn
-} from "./chunks/chunk-ZEER4TUN.mjs";
+  raf
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+accordion@2.0.0-next.4/node_modules/@zag-js/accordion/dist/accordion.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+accordion@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/accordion/dist/accordion.anatomy.mjs
 var anatomy = createAnatomy("accordion").parts("root", "item", "itemHeader", "itemTrigger", "itemContent", "itemIndicator");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+accordion@2.0.0-next.4/node_modules/@zag-js/accordion/dist/accordion.dom.mjs
+// ../node_modules/.pnpm/@zag-js+accordion@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/accordion/dist/accordion.dom.mjs
 var getItemId = (ctx, value) => ctx.ids?.item?.(value) ?? `${ctx.id}:item:${value}`;
 var getItemContentId = (ctx, value) => ctx.ids?.itemContent?.(value) ?? `${ctx.id}:content:${value}`;
 var getItemTriggerId = (ctx, value) => ctx.ids?.itemTrigger?.(value) ?? `${ctx.id}:trigger:${value}`;
 var getRootEl = (ctx) => ctx.query(ctx.selector(parts.root));
 var getItemContentEls = (ctx) => {
-  const ownerId = CSS.escape(ctx.id);
-  return queryAll(getRootEl(ctx), `[${parts.itemContent.attr}='${ownerId}']`);
+  const ownerId = escapeSelectorValue(ctx.id);
+  return queryAll(getRootEl(ctx), `[${parts.itemContent.attr}="${ownerId}"]`);
 };
 var syncHiddenUntilFound = (ctx) => {
   getItemContentEls(ctx).forEach((contentEl) => {
@@ -73,7 +71,7 @@ var restoreHiddenUntilFound = (ctx, expanded) => {
   });
 };
 
-// ../node_modules/.pnpm/@zag-js+accordion@2.0.0-next.4/node_modules/@zag-js/accordion/dist/accordion.connect.mjs
+// ../node_modules/.pnpm/@zag-js+accordion@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/accordion/dist/accordion.connect.mjs
 function connect(service, normalize) {
   const { send, context, prop, scope } = service;
   const focusedValue = context.get("focusedValue");
@@ -92,7 +90,7 @@ function connect(service, normalize) {
     return {
       expanded: value.includes(props.value),
       focused: focusedValue === props.value,
-      disabled: Boolean(props.disabled ?? prop("disabled"))
+      disabled: Boolean(props.disabled || prop("disabled"))
     };
   }
   return {
@@ -166,6 +164,7 @@ function connect(service, normalize) {
         type: "button",
         dir: prop("dir"),
         id: getItemTriggerId(scope, value2),
+        "data-value": value2,
         "aria-controls": getItemContentId(scope, value2),
         "data-controls": getItemContentId(scope, value2),
         "aria-expanded": itemState.expanded,
@@ -198,7 +197,7 @@ function connect(service, normalize) {
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+accordion@2.0.0-next.4/node_modules/@zag-js/accordion/dist/accordion.machine.mjs
+// ../node_modules/.pnpm/@zag-js+accordion@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/accordion/dist/accordion.machine.mjs
 var { and, not } = createGuards();
 var machine = createMachine({
   props({ props }) {
@@ -308,11 +307,11 @@ var machine = createMachine({
     },
     actions: {
       collapse({ context, prop, event }) {
-        const next = prop("multiple") ? remove(context.get("value"), event.value) : [];
+        const next = prop("multiple") ? context.get("value").filter((v) => v !== event.value) : [];
         context.set("value", next);
       },
       expand({ context, prop, event }) {
-        const next = prop("multiple") ? add(context.get("value"), event.value) : [event.value];
+        const next = prop("multiple") ? [...context.get("value"), event.value] : [event.value];
         context.set("value", next);
       },
       setFocusedValue({ context, event }) {
@@ -330,12 +329,6 @@ var machine = createMachine({
       },
       cancelSyncFrame({ refs }) {
         refs.get("syncFrame").cancel();
-      },
-      coarseValue({ context, prop }) {
-        if (!prop("multiple") && context.get("value").length > 1) {
-          warn(`The value of accordion should be a single value when multiple is false.`);
-          context.set("value", [context.get("value")[0]]);
-        }
       }
     }
   }

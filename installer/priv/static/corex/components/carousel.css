@@ -97,7 +97,7 @@
  }
  }
 
- .carousel [data-carousel-item-group] {
+ .carousel [data-carousel-viewport] {
  overflow: hidden;
  align-self: stretch;
  min-width: 0;

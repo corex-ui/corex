@@ -48,9 +48,9 @@ describe("buildZagDatePickerTranslations", () => {
 
   it("picks view-specific prev/next labels", () => {
     const t = buildZagDatePickerTranslations({
-      prevTriggerDay: "Prev day",
-      prevTriggerMonth: "Prev month",
-      prevTriggerYear: "Prev year",
+      previousTriggerDay: "Prev day",
+      previousTriggerMonth: "Prev month",
+      previousTriggerYear: "Prev year",
     });
     expect(t.previousTrigger?.("day")).toBe("Prev day");
     expect(t.previousTrigger?.("month")).toBe("Prev month");

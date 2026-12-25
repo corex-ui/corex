@@ -1,11 +1,20 @@
 import {
+  formatBytes
+} from "./chunks/chunk-QJYK6FGA.mjs";
+import "./chunks/chunk-FJFJYKXU.mjs";
+import {
   createLiveRegion
-} from "./chunks/chunk-77CWTJH2.mjs";
+} from "./chunks/chunk-3OL2GCQZ.mjs";
+import "./chunks/chunk-4YBCP5B3.mjs";
+import "./chunks/chunk-WE5UQLGX.mjs";
 import {
   bindArrayFieldSubmitIntent,
   notifyPhoenixFormChange,
   reapplyLiveViewValueInputUsage
-} from "./chunks/chunk-422EUDLN.mjs";
+} from "./chunks/chunk-NLISW7U2.mjs";
+import {
+  trackFormControl
+} from "./chunks/chunk-26SH5X2E.mjs";
 import {
   idMatches,
   notifyChange,
@@ -15,7 +24,7 @@ import {
   AnimationFrame,
   Component,
   VanillaMachine,
-  addDomEvent,
+  addGlobalEvent,
   callAll,
   canPushEvent,
   contains,
@@ -24,81 +33,77 @@ import {
   createMachine,
   createZagLiveHook,
   dataAttr,
-  flatArray,
   getBoolean,
   getDir,
   getEventTarget,
   getNumber,
   getString,
   getWindow,
+  globalStore,
+  isEditableElement,
+  isFileInputElement,
   mergeWithDefault,
   partSelector,
-  visuallyHiddenStyle,
-  warn
-} from "./chunks/chunk-ZEER4TUN.mjs";
+  visuallyHiddenStyle
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+file-upload@2.0.0-next.4/node_modules/@zag-js/file-upload/dist/file-upload.anatomy.mjs
-var anatomy = createAnatomy("file-upload").parts("root", "dropzone", "item", "itemDeleteTrigger", "itemGroup", "itemName", "itemPreview", "itemPreviewImage", "itemSizeText", "label", "trigger", "clearTrigger");
+// ../node_modules/.pnpm/@zag-js+file-upload@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/file-upload/dist/file-upload.anatomy.mjs
+var anatomy = createAnatomy("file-upload").parts("root", "dropzone", "item", "itemRemoveTrigger", "itemGroup", "itemName", "itemPreview", "itemPreviewImage", "itemSizeText", "label", "trigger", "clearTrigger", "hiddenInput");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+file-upload@2.0.0-next.4/node_modules/@zag-js/file-upload/dist/file-upload.dom.mjs
-var getHiddenInputId = (ctx) => ctx.ids?.hiddenInput ?? `${ctx.id}:input`;
-var getLabelId = (ctx) => ctx.ids?.label ?? `${ctx.id}:label`;
-var getRootEl = (ctx) => ctx.query(ctx.selector(parts.root));
-var getHiddenInputEl = (ctx) => ctx.getById(getHiddenInputId(ctx));
-var getDropzoneEl = (ctx) => ctx.query(ctx.selector(parts.dropzone));
-var getTriggerEl = (ctx) => ctx.query(ctx.selector(parts.trigger));
-var getClearTriggerEl = (ctx) => ctx.query(ctx.selector(parts.clearTrigger));
-var getItemDeleteTriggerEls = (ctx, type) => ctx.queryAll(`${ctx.selector(parts.itemDeleteTrigger)}[data-type="${type}"]`);
-var getFallbackFocusEl = (ctx) => getTriggerEl(ctx) || getDropzoneEl(ctx);
-
-// ../node_modules/.pnpm/@zag-js+file-upload@2.0.0-next.4/node_modules/@zag-js/file-upload/dist/file-upload.translations.mjs
-var defaultTranslations = {
-  dropzone: "dropzone",
-  itemPreview: (file) => `preview of ${file.name}`,
-  deleteFile: (file) => `delete file ${file.name}`,
-  filesAdded: (files) => `${files.map((file) => file.name).join(", ")} added`,
-  fileDeleted: (file) => `${file.name} deleted`
-};
-
-// ../node_modules/.pnpm/@zag-js+file-utils@2.0.0-next.4/node_modules/@zag-js/file-utils/dist/data-transfer.mjs
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/file/io.mjs
 var getItemEntry = (item) => typeof item.getAsEntry === "function" ? item.getAsEntry() : typeof item.webkitGetAsEntry === "function" ? item.webkitGetAsEntry() : null;
-var isDirectoryEntry = (entry) => entry.isDirectory;
-var isFileEntry = (entry) => entry.isFile;
 var addRelativePath = (file, path) => {
   Object.defineProperty(file, "relativePath", { value: path ? `${path}/${file.name}` : file.name });
   return file;
 };
-var getFileEntries = (items, traverseDirectories) => Promise.all(Array.from(items).filter((item) => item.kind === "file").map((item) => {
-  const entry = getItemEntry(item);
-  if (!entry) return null;
-  if (isDirectoryEntry(entry) && traverseDirectories) return getDirectoryFiles(entry.createReader(), `${entry.name}`);
-  if (isFileEntry(entry) && typeof item.getAsFile === "function") {
-    const file = item.getAsFile();
-    return Promise.resolve(file ? addRelativePath(file, "") : null);
-  }
-  if (isFileEntry(entry)) return new Promise((resolve) => {
-    entry.file((file) => {
-      resolve(addRelativePath(file, ""));
-    });
-  });
-}).filter((b) => b));
-var getDirectoryFiles = (reader, path = "") => new Promise((resolve) => {
+var readFileEntry = (entry, path) => new Promise((resolve) => entry.file((file) => resolve(addRelativePath(file, path))));
+var MAX_FOLDER_FILES = 1e3;
+var isFile = (value) => Object.prototype.toString.call(value) === "[object File]";
+var getDroppedFiles = (items) => Array.from(items).flatMap((item) => {
+  if (item.kind !== "file" || getItemEntry(item)?.isDirectory) return [];
+  const file = item.getAsFile();
+  return file ? [addRelativePath(file, "")] : [];
+});
+var getFileEntries = (items, traverseDirectories) => {
+  const budget = { remaining: MAX_FOLDER_FILES };
+  return Promise.all(Array.from(items).filter((item) => item.kind === "file").map((item) => {
+    const entry = getItemEntry(item);
+    if (!entry) {
+      const file = item.getAsFile();
+      return file ? Promise.resolve(addRelativePath(file, "")) : null;
+    }
+    if (entry.isDirectory && traverseDirectories) return getDirectoryFiles(entry.createReader(), entry.name, budget);
+    if (!entry.isFile) return void 0;
+    if (typeof item.getAsFile === "function") {
+      const file = item.getAsFile();
+      return Promise.resolve(file ? addRelativePath(file, "") : null);
+    }
+    return readFileEntry(entry, "");
+  }).filter((b) => b));
+};
+var SYSTEM_FILES = /* @__PURE__ */ new Set([
+  ".DS_Store",
+  "Thumbs.db",
+  "desktop.ini"
+]);
+var getDirectoryFiles = (reader, path, budget) => new Promise((resolve) => {
   const entryPromises = [];
   const readDirectoryEntries = () => {
     reader.readEntries((entries) => {
-      if (entries.length === 0) {
+      if (entries.length === 0 || budget.remaining <= 0) {
         resolve(Promise.all(entryPromises).then((entries2) => entries2.flat()));
         return;
       }
       const promises = entries.map((entry) => {
         if (!entry) return null;
-        if (isDirectoryEntry(entry)) return getDirectoryFiles(entry.createReader(), `${path}${entry.name}`);
-        if (isFileEntry(entry)) return new Promise((resolve2) => {
-          entry.file((file) => {
-            resolve2(addRelativePath(file, path));
-          });
-        });
+        if (entry.isDirectory) {
+          const subPath = `${path}/${entry.name}`;
+          return getDirectoryFiles(entry.createReader(), subPath, budget);
+        }
+        if (!entry.isFile || SYSTEM_FILES.has(entry.name) || budget.remaining <= 0) return null;
+        budget.remaining--;
+        return readFileEntry(entry, path);
       }).filter((b) => b);
       entryPromises.push(Promise.all(promises));
       readDirectoryEntries();
@@ -106,8 +111,29 @@ var getDirectoryFiles = (reader, path = "") => new Promise((resolve) => {
   };
   readDirectoryEntries();
 });
+function getDragDetails(dataTransfer) {
+  const items = Array.from(dataTransfer.items).filter((item) => item.kind === "file");
+  return {
+    count: items.length,
+    types: items.map((item) => item.type)
+  };
+}
+function readDroppedFiles(dataTransfer, directory, fn) {
+  if (!directory) return fn(getDroppedFiles(dataTransfer.items));
+  getFileEntries(dataTransfer.items, true).then((entries) => fn(entries.flat().filter(isFile)));
+}
 
-// ../node_modules/.pnpm/@zag-js+file-utils@2.0.0-next.4/node_modules/@zag-js/file-utils/dist/get-accept-attr.mjs
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/file/mime.mjs
+var MIME_TYPES = "3g2_video/3gpp2[3gp,3gpp_video/3gpp[3mf_model/3mf[7z_application/x-7z-compressed[aac_audio/aac[ac_application/pkix-attr-cert[adp_audio/adpcm[adts_audio/aac[ai_application/postscript[aml_application/automationml-aml+xml[amlx_application/automationml-amlx+zip[amr_audio/amr[apk_application/vnd.android.package-archive[apng_image/apng[appcache,manifest_text/cache-manifest[appinstaller_application/appinstaller[appx_application/appx[appxbundle_application/appxbundle[asc_application/pgp-keys[atom_application/atom+xml[atomcat_application/atomcat+xml[atomdeleted_application/atomdeleted+xml[atomsvc_application/atomsvc+xml[au,snd_audio/basic[avi_video/x-msvideo[avci_image/avci[avcs_image/avcs[avif_image/avif[aw_application/applixware[bdoc_application/bdoc[bin,bpk,buffer,deb,deploy,dist,distz,dll,dmg,dms,dump,elc,exe,img,iso,lrf,mar,msi,msm,msp,pkg,so_application/octet-stream[bmp,dib_image/bmp[btf,btif_image/prs.btif[bz2_application/x-bzip2[c_text/x-c[ccxml_application/ccxml+xml[cdfx_application/cdfx+xml[cdmia_application/cdmi-capability[cdmic_application/cdmi-container[cdmid_application/cdmi-domain[cdmio_application/cdmi-object[cdmiq_application/cdmi-queue[cer_application/pkix-cert[cgm_image/cgm[cjs_application/node[class_application/java-vm[coffee,litcoffee_text/coffeescript[conf,def,in,ini,list,log,text,txt_text/plain[cpp,cxx,cc_text/x-c++src[cpl_application/cpl+xml[cpt_application/mac-compactpro[crl_application/pkix-crl[css_text/css[csv_text/csv[cu_application/cu-seeme[cwl_application/cwl[cww_application/prs.cww[davmount_application/davmount+xml[dbk_application/docbook+xml[doc_application/msword[docx_application/vnd.openxmlformats-officedocument.wordprocessingml.document[dsc_text/prs.lines.tag[dssc_application/dssc+der[dtd_application/xml-dtd[dwd_application/atsc-dwd+xml[ear,jar,war_application/java-archive[ecma_application/ecmascript[emf_image/emf[eml,mime_message/rfc822[emma_application/emma+xml[emotionml_application/emotionml+xml[eot_application/vnd.ms-fontobject[eps,ps_application/postscript[epub_application/epub+zip[exi_application/exi[exp_application/express[exr_image/aces[ez_application/andrew-inset[fdf_application/fdf[fdt_application/fdt+xml[fits_image/fits[flac_audio/flac[flv_video/x-flv[g3_image/g3fax[geojson_application/geo+json[gif_image/gif[glb_model/gltf-binary[gltf_model/gltf+json[gml_application/gml+xml[go_text/x-go[gpx_application/gpx+xml[gz_application/gzip[h_text/x-h[h261_video/h261[h263_video/h263[h264_video/h264[heic_image/heic[heics_image/heic-sequence[heif_image/heif[heifs_image/heif-sequence[htm,html,shtml_text/html[ico_image/x-icon[icns_image/x-icns[ics,ifb_text/calendar[iges,igs_model/iges[ink,inkml_application/inkml+xml[ipa_application/octet-stream[java_text/x-java-source[jp2,jpg2_image/jp2[jpeg,jpe,jpg_image/jpeg[jpf,jpx_image/jpx[jpm,jpgm_image/jpm[jpgv_video/jpeg[jph_image/jph[js,mjs_text/javascript[json_application/json[json5_application/json5[jsonld_application/ld+json[jsx_text/jsx[jxl_image/jxl[jxr_image/jxr[ktx_image/ktx[ktx2_image/ktx2[less_text/less[m1v,m2v,mpe,mpeg,mpg_video/mpeg[m4a_audio/mp4[m4v_video/x-m4v[md,markdown_text/markdown[mid,midi,kar,rmi_audio/midi[mkv_video/x-matroska[mp2,mp2a,mp3,mpga,m3a,m2a_audio/mpeg[mp4,mp4v,mpg4_video/mp4[mp4a_audio/mp4[mp4s,m4p_application/mp4[odp_application/vnd.oasis.opendocument.presentation[oda_application/oda[ods_application/vnd.oasis.opendocument.spreadsheet[odt_application/vnd.oasis.opendocument.text[oga,ogg,opus,spx_audio/ogg[ogv_video/ogg[ogx_application/ogg[otf_font/otf[p12,pfx_application/x-pkcs12[pdf_application/pdf[pem_application/x-pem-file[php_text/x-php[png_image/png[ppt_application/vnd.ms-powerpoint[pptx_application/vnd.openxmlformats-officedocument.presentationml.presentation[pskcxml_application/pskc+xml[psd_image/vnd.adobe.photoshop[py_text/x-python[qt,mov_video/quicktime[rar_application/vnd.rar[rdf_application/rdf+xml[rtf_text/rtf[sass_text/x-sass[scss_text/x-scss[sgm,sgml_text/sgml[sh_application/x-sh[svg,svgz_image/svg+xml[swf_application/x-shockwave-flash[tar_application/x-tar[tif,tiff_image/tiff[toml_application/toml[ts_video/mp2t[tsx_text/tsx[tsv_text/tab-separated-values[ttc_font/collection[ttf_font/ttf[vtt_text/vtt[wasm_application/wasm[wav_audio/wav[weba_audio/webm[webm_video/webm[webmanifest_application/manifest+json[webp_image/webp[wma_audio/x-ms-wma[wmv_video/x-ms-wmv[woff_font/woff[woff2_font/woff2[xls_application/vnd.ms-excel[xlsx_application/vnd.openxmlformats-officedocument.spreadsheetml.sheet[xml_application/xml[xz_application/x-xz[yaml,yml_text/yaml[zip_application/zip";
+var mimeTypesMap;
+var getMimeTypesMap = () => mimeTypesMap ?? (mimeTypesMap = new Map(MIME_TYPES.split("[").flatMap((entry) => {
+  const [extensions, mimeType] = entry.split("_");
+  return extensions.split(",").map((ext) => [ext, mimeType]);
+})));
+function getFileMimeType(name) {
+  const extension = name.split(".").pop()?.toLowerCase();
+  return extension ? getMimeTypesMap().get(extension) || null : null;
+}
 function isMIMEType(v) {
   return v === "audio/*" || v === "video/*" || v === "image/*" || v === "text/*" || /\w+\/[-+.\w]+/g.test(v);
 }
@@ -125,42 +151,6 @@ function getAcceptAttrString(accept) {
     ...ext
   ], []).filter(isValidMIME).join(",");
 }
-
-// ../node_modules/.pnpm/@zag-js+file-utils@2.0.0-next.4/node_modules/@zag-js/file-utils/dist/is-file-equal.mjs
-var isFileEqual = (file1, file2) => {
-  return file1.name === file2.name && file1.size === file2.size && file1.type === file2.type;
-};
-var getFileKey = (file) => {
-  return `${file.name}|${file.size}|${file.type}`;
-};
-
-// ../node_modules/.pnpm/@zag-js+file-utils@2.0.0-next.4/node_modules/@zag-js/file-utils/dist/is-valid-file-size.mjs
-var isDefined = (v) => v !== void 0 && v !== null;
-function isValidFileSize(file, minSize, maxSize) {
-  if (isDefined(file.size)) {
-    if (isDefined(minSize) && isDefined(maxSize)) {
-      if (file.size > maxSize) return [false, "FILE_TOO_LARGE"];
-      if (file.size < minSize) return [false, "FILE_TOO_SMALL"];
-    } else if (isDefined(minSize) && file.size < minSize) return [false, "FILE_TOO_SMALL"];
-    else if (isDefined(maxSize) && file.size > maxSize) return [false, "FILE_TOO_LARGE"];
-  }
-  return [true, null];
-}
-
-// ../node_modules/.pnpm/@zag-js+file-utils@2.0.0-next.4/node_modules/@zag-js/file-utils/dist/mime-types.mjs
-var mimeTypes = "3g2_video/3gpp2[3gp,3gpp_video/3gpp[3mf_model/3mf[7z_application/x-7z-compressed[aac_audio/aac[ac_application/pkix-attr-cert[adp_audio/adpcm[adts_audio/aac[ai_application/postscript[aml_application/automationml-aml+xml[amlx_application/automationml-amlx+zip[amr_audio/amr[apk_application/vnd.android.package-archive[apng_image/apng[appcache,manifest_text/cache-manifest[appinstaller_application/appinstaller[appx_application/appx[appxbundle_application/appxbundle[asc_application/pgp-keys[atom_application/atom+xml[atomcat_application/atomcat+xml[atomdeleted_application/atomdeleted+xml[atomsvc_application/atomsvc+xml[au,snd_audio/basic[avi_video/x-msvideo[avci_image/avci[avcs_image/avcs[avif_image/avif[aw_application/applixware[bdoc_application/bdoc[bin,bpk,buffer,deb,deploy,dist,distz,dll,dmg,dms,dump,elc,exe,img,iso,lrf,mar,msi,msm,msp,pkg,so_application/octet-stream[bmp,dib_image/bmp[btf,btif_image/prs.btif[bz2_application/x-bzip2[c_text/x-c[ccxml_application/ccxml+xml[cdfx_application/cdfx+xml[cdmia_application/cdmi-capability[cdmic_application/cdmi-container[cdmid_application/cdmi-domain[cdmio_application/cdmi-object[cdmiq_application/cdmi-queue[cer_application/pkix-cert[cgm_image/cgm[cjs_application/node[class_application/java-vm[coffee,litcoffee_text/coffeescript[conf,def,in,ini,list,log,text,txt_text/plain[cpp,cxx,cc_text/x-c++src[cpl_application/cpl+xml[cpt_application/mac-compactpro[crl_application/pkix-crl[css_text/css[csv_text/csv[cu_application/cu-seeme[cwl_application/cwl[cww_application/prs.cww[davmount_application/davmount+xml[dbk_application/docbook+xml[doc_application/msword[docx_application/vnd.openxmlformats-officedocument.wordprocessingml.document[dsc_text/prs.lines.tag[dssc_application/dssc+der[dtd_application/xml-dtd[dwd_application/atsc-dwd+xml[ear,jar,war_application/java-archive[ecma_application/ecmascript[emf_image/emf[eml,mime_message/rfc822[emma_application/emma+xml[emotionml_application/emotionml+xml[eot_application/vnd.ms-fontobject[eps,ps_application/postscript[epub_application/epub+zip[exi_application/exi[exp_application/express[exr_image/aces[ez_application/andrew-inset[fdf_application/fdf[fdt_application/fdt+xml[fits_image/fits[flac_audio/flac[flv_video/x-flv[g3_image/g3fax[geojson_application/geo+json[gif_image/gif[glb_model/gltf-binary[gltf_model/gltf+json[gml_application/gml+xml[go_text/x-go[gpx_application/gpx+xml[gz_application/gzip[h_text/x-h[h261_video/h261[h263_video/h263[h264_video/h264[heic_image/heic[heics_image/heic-sequence[heif_image/heif[heifs_image/heif-sequence[htm,html,shtml_text/html[ico_image/x-icon[icns_image/x-icns[ics,ifb_text/calendar[iges,igs_model/iges[ink,inkml_application/inkml+xml[ipa_application/octet-stream[java_text/x-java-source[jp2,jpg2_image/jp2[jpeg,jpe,jpg_image/jpeg[jpf,jpx_image/jpx[jpm,jpgm_image/jpm[jpgv_video/jpeg[jph_image/jph[js,mjs_text/javascript[json_application/json[json5_application/json5[jsonld_application/ld+json[jsx_text/jsx[jxl_image/jxl[jxr_image/jxr[ktx_image/ktx[ktx2_image/ktx2[less_text/less[m1v,m2v,mpe,mpeg,mpg_video/mpeg[m4a_audio/mp4[m4v_video/x-m4v[md,markdown_text/markdown[mid,midi,kar,rmi_audio/midi[mkv_video/x-matroska[mp2,mp2a,mp3,mpga,m3a,m2a_audio/mpeg[mp4,mp4v,mpg4_video/mp4[mp4a_audio/mp4[mp4s,m4p_application/mp4[odp_application/vnd.oasis.opendocument.presentation[oda_application/oda[ods_application/vnd.oasis.opendocument.spreadsheet[odt_application/vnd.oasis.opendocument.text[oga,ogg,opus,spx_audio/ogg[ogv_video/ogg[ogx_application/ogg[otf_font/otf[p12,pfx_application/x-pkcs12[pdf_application/pdf[pem_application/x-pem-file[php_text/x-php[png_image/png[ppt_application/vnd.ms-powerpoint[pptx_application/vnd.openxmlformats-officedocument.presentationml.presentation[pskcxml_application/pskc+xml[psd_image/vnd.adobe.photoshop[py_text/x-python[qt,mov_video/quicktime[rar_application/vnd.rar[rdf_application/rdf+xml[rtf_text/rtf[sass_text/x-sass[scss_text/x-scss[sgm,sgml_text/sgml[sh_application/x-sh[svg,svgz_image/svg+xml[swf_application/x-shockwave-flash[tar_application/x-tar[tif,tiff_image/tiff[toml_application/toml[ts_video/mp2t[tsx_text/tsx[tsv_text/tab-separated-values[ttc_font/collection[ttf_font/ttf[vtt_text/vtt[wasm_application/wasm[wav_audio/wav[weba_audio/webm[webm_video/webm[webmanifest_application/manifest+json[webp_image/webp[wma_audio/x-ms-wma[wmv_video/x-ms-wmv[woff_font/woff[woff2_font/woff2[xls_application/vnd.ms-excel[xlsx_application/vnd.openxmlformats-officedocument.spreadsheetml.sheet[xml_application/xml[xz_application/x-xz[yaml,yml_text/yaml[zip_application/zip";
-var mimeTypesMap = new Map(mimeTypes.split("[").flatMap((mime) => {
-  const [extensions, mimeType] = mime.split("_");
-  return extensions.split(",").map((ext) => [ext, mimeType]);
-}));
-
-// ../node_modules/.pnpm/@zag-js+file-utils@2.0.0-next.4/node_modules/@zag-js/file-utils/dist/get-file-mime-type.mjs
-function getFileMimeType(name) {
-  const extension = name.split(".").pop()?.toLowerCase();
-  return extension ? mimeTypesMap.get(extension) || null : null;
-}
-
-// ../node_modules/.pnpm/@zag-js+file-utils@2.0.0-next.4/node_modules/@zag-js/file-utils/dist/is-valid-file-type.mjs
 function parseAccept(accept) {
   if (!accept) return null;
   const types = Array.isArray(accept) ? accept : accept.split(",");
@@ -180,7 +170,7 @@ function parseAccept(accept) {
 }
 function matches(matchers, file) {
   const fileName = file.name || "";
-  const mimeType = (file.type || getFileMimeType(fileName) || "").toLowerCase();
+  const mimeType = (file.type || getFileMimeType(fileName) || "").split(";")[0].trim().toLowerCase();
   if (matchers.mimes.includes(mimeType)) return true;
   if (matchers.baseMimes.length) {
     const slash = mimeType.indexOf("/");
@@ -199,8 +189,40 @@ function createFileTypeValidator(accept) {
     return [isAcceptable, isAcceptable ? null : "FILE_INVALID_TYPE"];
   };
 }
+function isAcceptedDragType(type, accept) {
+  const matchers = parseAccept(accept);
+  const mime = type.split(";")[0].trim().toLowerCase();
+  if (!matchers || !mime) return true;
+  if (matchers.mimes.includes(mime)) return true;
+  if (matchers.baseMimes.includes(mime.slice(0, mime.indexOf("/")))) return true;
+  return matchers.extensions.some((ext) => {
+    const extMime = getFileMimeType(ext);
+    return !extMime || extMime === mime;
+  });
+}
 
-// ../node_modules/.pnpm/@zag-js+file-upload@2.0.0-next.4/node_modules/@zag-js/file-upload/dist/file-upload.utils.mjs
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/file/validate.mjs
+function isValidFileSize(file, minSize, maxSize) {
+  const size = file.size;
+  if (size == null) return [true, null];
+  if (maxSize != null && size > maxSize) return [false, "FILE_TOO_LARGE"];
+  if (minSize != null && size < minSize) return [false, "FILE_TOO_SMALL"];
+  return [true, null];
+}
+var isFileEqual = (file1, file2) => file1.name === file2.name && file1.size === file2.size && file1.type === file2.type;
+var getFileKey = (file) => `${file.name}|${file.size}|${file.type}`;
+
+// ../node_modules/.pnpm/@zag-js+file-upload@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/file-upload/dist/file-upload.translations.mjs
+var defaultTranslations = {
+  dropzone: "dropzone",
+  itemPreview: (file) => `preview of ${file.name}`,
+  removeFile: (file) => `Remove ${file.name}`,
+  filesAdded: (files) => `${files.map((file) => file.name).join(", ")} added`,
+  filesRejected: (rejections) => `${rejections.map((item) => item.file.name).join(", ")} rejected`,
+  fileRemoved: (file) => `${file.name} removed`
+};
+
+// ../node_modules/.pnpm/@zag-js+file-upload@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/file-upload/dist/file-upload.utils.mjs
 function isEventWithFiles(event) {
   const target = getEventTarget(event);
   if (!event.dataTransfer) return !!target && "files" in target;
@@ -209,11 +231,9 @@ function isEventWithFiles(event) {
   });
 }
 function isFilesWithinRange(ctx, incomingCount, currentAcceptedFiles) {
-  const { prop, computed } = ctx;
-  if (!computed("multiple") && incomingCount > 1) return false;
-  if (!computed("multiple") && incomingCount + currentAcceptedFiles.length === 2) return true;
-  if (incomingCount + currentAcceptedFiles.length > prop("maxFiles")) return false;
-  return true;
+  const { computed } = ctx;
+  if (!computed("multiple")) return incomingCount <= 1;
+  return incomingCount + currentAcceptedFiles.length <= computed("maxFiles");
 }
 function getEventFiles(ctx, files, currentAcceptedFiles = [], currentRejectedFiles = []) {
   const { prop, computed } = ctx;
@@ -246,25 +266,25 @@ function getEventFiles(ctx, files, currentAcceptedFiles = [], currentRejectedFil
       if (!valid) errors.push(...validateErrors ?? []);
       rejectedFiles.push({
         file,
-        errors
+        errors: Array.from(new Set(errors))
       });
     }
   });
-  if (!isFilesWithinRange(ctx, acceptedFiles.length, currentAcceptedFiles)) {
-    acceptedFiles.forEach((file) => {
-      rejectedFiles.push({
-        file,
-        errors: ["TOO_MANY_FILES"]
-      });
+  const room = computed("multiple") ? Math.max(0, computed("maxFiles") - currentAcceptedFiles.length) : 1;
+  acceptedFiles.splice(room).forEach((file) => {
+    rejectedFiles.push({
+      file,
+      errors: ["TOO_MANY_FILES"]
     });
-    acceptedFiles.splice(0);
-  }
+  });
   return {
     acceptedFiles,
     rejectedFiles
   };
 }
+var sameFileList = (list, files) => !!list && list.length === files.length && files.every((file, i) => list[i] === file);
 function setInputFiles(inputEl, files) {
+  if (sameFileList(inputEl.files, files)) return false;
   const win = getWindow(inputEl);
   try {
     if ("DataTransfer" in win) {
@@ -276,69 +296,138 @@ function setInputFiles(inputEl, files) {
     }
   } catch {
   }
+  return true;
 }
 function announce(ctx, getMessage) {
   const message = getMessage(mergeWithDefault(defaultTranslations, ctx.prop("translations")));
   if (message) ctx.refs.get("liveRegion")?.announce(message);
 }
+var sameFiles = (a, b) => a.length === b.length && a.every((file, i) => isFileEqual(file, b[i]));
+var sameRejections = (a, b) => a.length === b.length && a.every((item, i) => isFileEqual(item.file, b[i].file));
+function commitFiles(ctx, next, reason) {
+  const { context, prop } = ctx;
+  const prevAccepted = context.get("acceptedFiles");
+  const prevRejected = context.get("rejectedFiles");
+  const acceptedFiles = next.acceptedFiles ?? prevAccepted;
+  const rejectedFiles = next.rejectedFiles ?? prevRejected;
+  const acceptedChanged = !sameFiles(prevAccepted, acceptedFiles);
+  const rejectedChanged = !sameRejections(prevRejected, rejectedFiles);
+  const newlyRejected = next.incoming ? rejectedFiles : [];
+  if (!acceptedChanged && !rejectedChanged && !newlyRejected.length) return;
+  context.set("acceptedFiles", acceptedFiles);
+  context.set("rejectedFiles", rejectedFiles);
+  if (acceptedChanged) {
+    const prevKeys = new Set(prevAccepted.map(getFileKey));
+    const nextKeys = new Set(acceptedFiles.map(getFileKey));
+    const removed = prevAccepted.filter((file) => !nextKeys.has(getFileKey(file)));
+    const added = acceptedFiles.filter((file) => !prevKeys.has(getFileKey(file)));
+    if (removed.length) prop("onFileRemove")?.({
+      files: removed,
+      reason
+    });
+    if (added.length) prop("onFileAccept")?.({
+      files: added,
+      reason
+    });
+  }
+  if (newlyRejected.length) prop("onFileReject")?.({
+    files: newlyRejected,
+    reason
+  });
+  prop("onFileChange")?.({
+    acceptedFiles,
+    rejectedFiles,
+    reason
+  });
+}
 
-// ../node_modules/.pnpm/@zag-js+i18n-utils@2.0.0-next.4/node_modules/@zag-js/i18n-utils/dist/cache.mjs
-function i18nCache(Ins) {
-  const formatterCache = /* @__PURE__ */ new Map();
-  return function create(locale, options) {
-    const cacheKey = locale + (options ? Object.entries(options).sort((a, b) => a[0] < b[0] ? -1 : 1).join() : "");
-    if (formatterCache.has(cacheKey)) return formatterCache.get(cacheKey);
-    let formatter = new Ins(locale, options);
-    formatterCache.set(cacheKey, formatter);
-    return formatter;
+// ../node_modules/.pnpm/@zag-js+file-upload@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/file-upload/dist/file-upload.dom.mjs
+var getHiddenInputId = (ctx) => ctx.ids?.hiddenInput ?? `${ctx.id}:input`;
+var getLabelId = (ctx) => ctx.ids?.label ?? `${ctx.id}:label`;
+var getRootEl = (ctx) => ctx.query(ctx.selector(parts.root));
+var getHiddenInputEl = (ctx) => ctx.getById(getHiddenInputId(ctx));
+var getDropzoneEl = (ctx) => ctx.query(ctx.selector(parts.dropzone));
+var getTriggerEl = (ctx) => ctx.query(ctx.selector(parts.trigger));
+var getClearTriggerEl = (ctx) => ctx.query(ctx.selector(parts.clearTrigger));
+var getItemRemoveTriggerEls = (ctx, type) => ctx.queryAll(`${ctx.selector(parts.itemRemoveTrigger)}[data-type="${type}"]`);
+var getFallbackFocusEl = (ctx) => getTriggerEl(ctx) || getDropzoneEl(ctx);
+var { guards, claimed } = globalStore("file-upload-page-drop@1", () => ({
+  guards: /* @__PURE__ */ new WeakMap(),
+  claimed: /* @__PURE__ */ new WeakSet()
+}));
+var isOwnDropTarget = (target) => isEditableElement(target) || isFileInputElement(target);
+var isDragFromPage = (doc) => !!guards.get(doc)?.fromPage;
+var isFreeFileDrag = (doc, event) => !claimed.has(event) && !event.defaultPrevented && !isDragFromPage(doc) && isEventWithFiles(event) && !isOwnDropTarget(getEventTarget(event));
+function createPageDropGuard(doc) {
+  const win = doc.defaultView ?? window;
+  const guard = {
+    behaviors: /* @__PURE__ */ new Set(),
+    fromPage: false,
+    cleanup: () => {
+    }
+  };
+  const shouldPrevent = (event) => isFreeFileDrag(doc, event) && Array.from(guard.behaviors).some((getBehavior) => getBehavior() === "prevent");
+  guard.cleanup = callAll(addGlobalEvent(doc, "dragstart", () => guard.fromPage = true, { capture: true }), addGlobalEvent(doc, "dragend", () => guard.fromPage = false, { capture: true }), addGlobalEvent(doc, "drop", () => guard.fromPage = false, { capture: true }), addGlobalEvent(win, "dragover", (event) => {
+    if (!shouldPrevent(event)) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "none";
+  }), addGlobalEvent(win, "drop", (event) => {
+    if (shouldPrevent(event)) event.preventDefault();
+  }));
+  return guard;
+}
+function guardPageDrops(doc, getBehavior) {
+  let guard = guards.get(doc);
+  if (!guard) {
+    guard = createPageDropGuard(doc);
+    guards.set(doc, guard);
+  }
+  guard.behaviors.add(getBehavior);
+  return () => {
+    guard.behaviors.delete(getBehavior);
+    if (guard.behaviors.size) return;
+    guard.cleanup();
+    guards.delete(doc);
   };
 }
-
-// ../node_modules/.pnpm/@zag-js+i18n-utils@2.0.0-next.4/node_modules/@zag-js/i18n-utils/dist/format-number.mjs
-var getNumberFormatter = i18nCache(Intl.NumberFormat);
-function formatNumber(v, locale, options = {}) {
-  return getNumberFormatter(locale, options).format(v);
+function trackPageDrag(doc, options) {
+  const entered = /* @__PURE__ */ new Set();
+  const take = (event) => {
+    if (!isFreeFileDrag(doc, event) || options.getBehavior() !== "accept") return false;
+    claimed.add(event);
+    return true;
+  };
+  const reset = () => {
+    if (!entered.size) return;
+    entered.clear();
+    options.onLeave();
+  };
+  const onDragEnter = (event) => {
+    const target = getEventTarget(event);
+    if (!target || !take(event)) return;
+    entered.add(target);
+    if (entered.size === 1) options.onEnter(event.dataTransfer);
+  };
+  const onDragLeave = (event) => {
+    const target = getEventTarget(event);
+    if (!target || !entered.delete(target)) return;
+    for (const node of entered) if (!node.isConnected) entered.delete(node);
+    if (!entered.size) options.onLeave();
+  };
+  const onDragOver = (event) => {
+    if (!take(event)) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "copy";
+  };
+  const onDrop = (event) => {
+    if (!take(event)) return;
+    event.preventDefault();
+    options.onDrop(event.dataTransfer);
+  };
+  return callAll(guardPageDrops(doc, options.getBehavior), addGlobalEvent(doc, "drop", reset, { capture: true }), addGlobalEvent(doc, "dragenter", onDragEnter), addGlobalEvent(doc, "dragleave", onDragLeave), addGlobalEvent(doc, "dragover", onDragOver), addGlobalEvent(doc, "drop", onDrop));
 }
 
-// ../node_modules/.pnpm/@zag-js+i18n-utils@2.0.0-next.4/node_modules/@zag-js/i18n-utils/dist/format-bytes.mjs
-var bitPrefixes = [
-  "",
-  "kilo",
-  "mega",
-  "giga",
-  "tera"
-];
-var bytePrefixes = [
-  "",
-  "kilo",
-  "mega",
-  "giga",
-  "tera",
-  "peta"
-];
-var formatBytes = (bytes, locale = "en-US", options = {}) => {
-  if (Number.isNaN(bytes)) return "";
-  if (bytes === 0) return "0 B";
-  const { unitSystem = "decimal", precision = 3, unit = "byte", unitDisplay = "short" } = options;
-  const factor = unitSystem === "binary" ? 1024 : 1e3;
-  const prefix = unit === "bit" ? bitPrefixes : bytePrefixes;
-  const isNegative = bytes < 0;
-  let value = Math.abs(bytes);
-  let index = 0;
-  while (value >= factor && index < prefix.length - 1) {
-    value /= factor;
-    index++;
-  }
-  const v = parseFloat(value.toPrecision(precision));
-  const finalValue = isNegative ? -v : v;
-  return formatNumber(finalValue, locale, {
-    style: "unit",
-    unit: prefix[index] + unit,
-    unitDisplay
-  });
-};
-
-// ../node_modules/.pnpm/@zag-js+file-upload@2.0.0-next.4/node_modules/@zag-js/file-upload/dist/file-upload.connect.mjs
+// ../node_modules/.pnpm/@zag-js+file-upload@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/file-upload/dist/file-upload.connect.mjs
 var DEFAULT_ITEM_TYPE = "accepted";
 var INTERACTIVE_SELECTOR = "button, a[href], input:not([type='file']), select, textarea, [tabindex], [contenteditable]";
 function isInteractiveTarget(element, container) {
@@ -348,20 +437,24 @@ function isInteractiveTarget(element, container) {
 }
 function connect(service, normalize) {
   const { state, send, prop, computed, scope, context } = service;
-  const disabled = !!prop("disabled");
+  const disabled = computed("disabled");
   const readOnly = !!prop("readOnly");
   const required = !!prop("required");
   const allowDrop = prop("allowDrop");
   const translations = mergeWithDefault(defaultTranslations, prop("translations"));
   const dragging = state.matches("dragging");
+  const dragAccept = dragging && context.get("dragStatus") === "accept";
+  const dragReject = dragging && context.get("dragStatus") === "reject";
   const focused = state.matches("focused") && !disabled;
   const acceptedFiles = context.get("acceptedFiles");
-  const maxFiles = prop("maxFiles");
+  const maxFiles = computed("maxFiles");
   function getRootState() {
     return {
       disabled,
       readOnly,
-      dragging
+      dragging,
+      dragAccept,
+      dragReject
     };
   }
   function getDropzoneState() {
@@ -369,6 +462,8 @@ function connect(service, normalize) {
       disabled,
       readOnly,
       dragging,
+      dragAccept,
+      dragReject,
       invalid: !!prop("invalid")
     };
   }
@@ -399,19 +494,24 @@ function connect(service, normalize) {
     focused,
     disabled,
     readOnly,
-    transforming: context.get("transforming"),
+    transforming: context.get("transformState").status === "pending",
+    transformError: context.get("transformState").error,
     maxFilesReached: acceptedFiles.length >= maxFiles,
     remainingFiles: Math.max(0, maxFiles - acceptedFiles.length),
     openFilePicker() {
       if (disabled || readOnly) return;
       send({ type: "OPEN" });
     },
-    deleteFile(file, type = DEFAULT_ITEM_TYPE) {
+    focus() {
+      getFallbackFocusEl(scope)?.focus();
+    },
+    removeFile(file, type = DEFAULT_ITEM_TYPE) {
       if (disabled || readOnly) return;
       send({
-        type: "FILE.DELETE",
+        type: "FILE.REMOVE",
         file,
-        itemType: type
+        itemType: type,
+        reason: "script"
       });
     },
     acceptedFiles,
@@ -421,16 +521,31 @@ function connect(service, normalize) {
       send({
         type: "FILES.SET",
         files,
-        count: files.length
+        count: files.length,
+        reason: "script"
+      });
+    },
+    addFiles(files) {
+      if (disabled || readOnly) return;
+      send({
+        type: "FILE.SELECT",
+        files: Array.from(files),
+        reason: "script"
       });
     },
     clearRejectedFiles() {
       if (disabled || readOnly) return;
-      send({ type: "REJECTED_FILES.CLEAR" });
+      send({
+        type: "REJECTED_FILES.CLEAR",
+        reason: "script"
+      });
     },
     clearFiles() {
       if (disabled || readOnly) return;
-      send({ type: "FILES.CLEAR" });
+      send({
+        type: "FILES.CLEAR",
+        reason: "script"
+      });
     },
     getFileSize(file) {
       return formatBytes(file.size, prop("locale"));
@@ -443,16 +558,16 @@ function connect(service, normalize) {
     },
     setClipboardFiles(dt) {
       if (disabled || readOnly) return false;
-      const files = Array.from(dt?.items ?? []).reduce((acc, item) => {
-        if (item.kind !== "file") return acc;
-        const file = item.getAsFile();
-        if (!file) return acc;
-        return [...acc, file];
-      }, []);
+      const files = [];
+      for (const item of Array.from(dt?.items ?? [])) {
+        const file = item.kind === "file" ? item.getAsFile() : null;
+        if (file) files.push(file);
+      }
       if (!files.length) return false;
       send({
         type: "FILE.SELECT",
-        files
+        files,
+        reason: "paste"
       });
       return true;
     },
@@ -464,23 +579,37 @@ function connect(service, normalize) {
         dir: prop("dir"),
         "data-disabled": dataAttr(rootState.disabled),
         "data-readonly": dataAttr(rootState.readOnly),
-        "data-dragging": dataAttr(rootState.dragging)
+        "data-dragging": dataAttr(rootState.dragging),
+        "data-drag-accept": dataAttr(rootState.dragAccept),
+        "data-drag-reject": dataAttr(rootState.dragReject)
       });
     },
     getDropzoneState,
     getDropzoneProps(props = {}) {
       const dropzoneState = getDropzoneState();
+      if (prop("pageDropBehavior") === "accept") return normalize.element({
+        ...parts.dropzone.attrs(scope.id),
+        dir: prop("dir"),
+        "aria-hidden": true,
+        "data-disabled": dataAttr(dropzoneState.disabled),
+        "data-dragging": dataAttr(dropzoneState.dragging),
+        "data-drag-accept": dataAttr(dropzoneState.dragAccept),
+        "data-drag-reject": dataAttr(dropzoneState.dragReject)
+      });
       return normalize.element({
         ...parts.dropzone.attrs(scope.id),
         dir: prop("dir"),
         tabIndex: disabled || readOnly || props.disableClick ? void 0 : 0,
         role: props.disableClick ? "application" : "button",
         "aria-label": translations.dropzone,
+        "aria-describedby": prop("field")?.ariaDescribedby,
         "aria-disabled": disabled || readOnly || void 0,
         "data-invalid": dataAttr(dropzoneState.invalid),
         "data-disabled": dataAttr(dropzoneState.disabled),
         "data-readonly": dataAttr(dropzoneState.readOnly),
         "data-dragging": dataAttr(dropzoneState.dragging),
+        "data-drag-accept": dataAttr(dropzoneState.dragAccept),
+        "data-drag-reject": dataAttr(dropzoneState.dragReject),
         onKeyDown(event) {
           if (disabled || readOnly) return;
           if (event.defaultPrevented) return;
@@ -507,17 +636,18 @@ function connect(service, normalize) {
         onDragOver(event) {
           if (disabled || readOnly) return;
           if (!allowDrop) return;
+          if (isDragFromPage(scope.getDoc())) return;
           event.preventDefault();
           event.stopPropagation();
           try {
             event.dataTransfer.dropEffect = "copy";
           } catch {
           }
+          if (dragging) return;
           if (!isEventWithFiles(event)) return;
-          const count = event.dataTransfer.items.length;
           send({
             type: "DROPZONE.DRAG_OVER",
-            count
+            ...getDragDetails(event.dataTransfer)
           });
         },
         onDragLeave(event) {
@@ -528,15 +658,17 @@ function connect(service, normalize) {
         },
         onDrop(event) {
           if (disabled || readOnly) return;
+          if (isDragFromPage(scope.getDoc())) return;
           if (allowDrop) {
             event.preventDefault();
             event.stopPropagation();
           }
           if (!isEventWithFiles(event)) return;
-          getFileEntries(event.dataTransfer.items, prop("directory")).then((files) => {
+          readDroppedFiles(event.dataTransfer, prop("directory"), (files) => {
             send({
               type: "DROPZONE.DROP",
-              files: flatArray(files)
+              files,
+              reason: "drop"
             });
           });
         },
@@ -557,6 +689,7 @@ function connect(service, normalize) {
         ...parts.trigger.attrs(scope.id),
         dir: prop("dir"),
         disabled: triggerState.disabled || triggerState.readOnly,
+        "aria-describedby": prop("field")?.ariaDescribedby,
         "data-disabled": dataAttr(triggerState.disabled),
         "data-readonly": dataAttr(triggerState.readOnly),
         "data-invalid": dataAttr(triggerState.invalid),
@@ -570,6 +703,7 @@ function connect(service, normalize) {
     },
     getHiddenInputProps() {
       return normalize.input({
+        ...parts.hiddenInput.attrs(scope.id),
         id: getHiddenInputId(scope),
         tabIndex: -1,
         disabled,
@@ -577,9 +711,10 @@ function connect(service, normalize) {
         required: prop("required"),
         capture: prop("capture"),
         name: prop("name"),
+        form: prop("form"),
         accept: computed("acceptAttr"),
         webkitdirectory: prop("directory") ? "" : void 0,
-        multiple: computed("multiple") || prop("maxFiles") > 1,
+        multiple: computed("multiple"),
         "aria-hidden": true,
         onClick(event) {
           event.stopPropagation();
@@ -588,14 +723,6 @@ function connect(service, normalize) {
             return;
           }
           event.currentTarget.value = "";
-        },
-        onInput(event) {
-          if (disabled || readOnly) return;
-          const { files } = event.currentTarget;
-          send({
-            type: "FILE.SELECT",
-            files: files ? Array.from(files) : []
-          });
         },
         style: visuallyHiddenStyle
       });
@@ -659,24 +786,25 @@ function connect(service, normalize) {
         "data-type": itemState.type
       });
     },
-    getItemDeleteTriggerProps(props) {
+    getItemRemoveTriggerProps(props) {
       const { file } = props;
       const itemState = getItemState(props);
       return normalize.button({
-        ...parts.itemDeleteTrigger.attrs(scope.id),
+        ...parts.itemRemoveTrigger.attrs(scope.id),
         dir: prop("dir"),
         type: "button",
         disabled: itemState.disabled || itemState.readOnly,
         "data-disabled": dataAttr(itemState.disabled),
         "data-readonly": dataAttr(itemState.readOnly),
         "data-type": itemState.type,
-        "aria-label": translations.deleteFile?.(file),
+        "aria-label": translations.removeFile?.(file),
         onClick() {
           if (itemState.disabled || itemState.readOnly) return;
           send({
-            type: "FILE.DELETE",
+            type: "FILE.REMOVE",
             file,
-            itemType: itemState.type
+            itemType: itemState.type,
+            reason: "remove-trigger"
           });
         }
       });
@@ -704,24 +832,29 @@ function connect(service, normalize) {
         onClick(event) {
           if (event.defaultPrevented) return;
           if (disabled || readOnly) return;
-          send({ type: "FILES.CLEAR" });
+          send({
+            type: "FILES.CLEAR",
+            reason: "clear-trigger"
+          });
         }
       });
     }
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+file-upload@2.0.0-next.4/node_modules/@zag-js/file-upload/dist/file-upload.machine.mjs
+// ../node_modules/.pnpm/@zag-js+file-upload@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/file-upload/dist/file-upload.machine.mjs
 var machine = createMachine({
   props({ props }) {
     return {
-      minFileSize: 0,
-      maxFileSize: Number.POSITIVE_INFINITY,
-      maxFiles: 1,
+      multiple: false,
+      pageDropBehavior: "prevent",
       allowDrop: true,
-      preventDocumentDrop: true,
       defaultAcceptedFiles: [],
-      ...props
+      ...props,
+      disabled: props.disabled || props.field?.disabled,
+      invalid: props.invalid || props.field?.invalid,
+      required: props.required || props.field?.required,
+      readOnly: props.readOnly || props.field?.readOnly
     };
   },
   initialState() {
@@ -731,104 +864,108 @@ var machine = createMachine({
     return {
       liveRegion: null,
       focusFrame: AnimationFrame.create(),
-      pickerFrame: AnimationFrame.create()
+      pickerFrame: AnimationFrame.create(),
+      resetFrame: AnimationFrame.create(),
+      transformController: null,
+      dispatchingChange: false
     };
   },
-  context({ prop, bindable, getContext }) {
+  context({ prop, bindable }) {
     return {
       acceptedFiles: bindable(() => ({
         defaultValue: prop("defaultAcceptedFiles"),
         value: prop("acceptedFiles"),
-        isEqual: (a, b) => a.length === b?.length && a.every((file, i) => isFileEqual(file, b[i])),
+        isEqual: (a, b) => !!b && sameFiles(a, b),
         hash(value) {
-          return value.map((file) => `${file.name}-${file.size}`).join(",");
-        },
-        onChange(value) {
-          const ctx = getContext();
-          prop("onFileAccept")?.({ files: value });
-          prop("onFileChange")?.({
-            acceptedFiles: value,
-            rejectedFiles: ctx.get("rejectedFiles")
-          });
+          return value.map(getFileKey).join(",");
         }
       })),
       rejectedFiles: bindable(() => ({
         defaultValue: [],
-        isEqual: (a, b) => a.length === b?.length && a.every((file, i) => isFileEqual(file.file, b[i].file)),
-        onChange(value) {
-          const ctx = getContext();
-          prop("onFileReject")?.({ files: value });
-          prop("onFileChange")?.({
-            acceptedFiles: ctx.get("acceptedFiles"),
-            rejectedFiles: value
-          });
-        }
+        isEqual: (a, b) => !!b && sameRejections(a, b)
       })),
-      transforming: bindable(() => ({ defaultValue: false }))
+      transformState: bindable(() => ({ defaultValue: {
+        status: "idle",
+        error: null
+      } })),
+      dragStatus: bindable(() => ({ defaultValue: null })),
+      fieldsetDisabled: bindable(() => ({ defaultValue: false }))
     };
   },
   computed: {
+    disabled: ({ prop, context }) => !!prop("disabled") || context.get("fieldsetDisabled"),
     acceptAttr: ({ prop }) => getAcceptAttrString(prop("accept")),
-    multiple: ({ prop }) => prop("maxFiles") > 1
+    multiple: ({ prop }) => !!(prop("multiple") || prop("directory")),
+    maxFiles: ({ prop, computed }) => computed("multiple") ? prop("maxFiles") ?? Infinity : 1
   },
-  watch({ track, context, action, prop, send }) {
+  watch({ track, context, action, prop, computed, send }) {
     track([() => context.hash("acceptedFiles")], () => {
       action(["syncInputElement"]);
     });
-    track([() => !!(prop("disabled") || prop("readOnly"))], () => {
-      if (prop("disabled") || prop("readOnly")) send({ type: "DROPZONE.DRAG_LEAVE" });
+    track([() => !!(computed("disabled") || prop("readOnly"))], () => {
+      if (computed("disabled") || prop("readOnly")) send({ type: "DROPZONE.DRAG_LEAVE" });
     });
   },
   on: {
-    "FILES.SET": { actions: ["setFiles"] },
-    "FILE.SELECT": { actions: ["setEventFiles"] },
-    "FILE.DELETE": { actions: [
-      "restoreFocusAfterDelete",
-      "removeFile",
-      "announceFileDeleted"
+    OPEN: { actions: ["openFilePicker"] },
+    "DROPZONE.CLICK": { actions: ["openFilePicker"] },
+    "DROPZONE.DROP": { actions: ["setEventFiles"] },
+    "FILES.SET": { actions: ["abortTransform", "setFiles"] },
+    "FILE.SELECT": { actions: ["setEventFiles", "restoreInputFiles"] },
+    "INPUT.CANCEL": { actions: ["restoreInputFiles"] },
+    "FORM.RESET": { actions: [
+      "abortTransform",
+      "resetFiles",
+      "restoreInputFilesAfterReset"
     ] },
-    "FILES.CLEAR": { actions: ["restoreFocusAfterClear", "clearFiles"] },
+    "FILE.REMOVE": { actions: [
+      "restoreFocusAfterRemove",
+      "removeFile",
+      "announceFileRemoved"
+    ] },
+    "FILES.CLEAR": { actions: [
+      "abortTransform",
+      "restoreFocusAfterClear",
+      "clearFiles"
+    ] },
     "REJECTED_FILES.CLEAR": { actions: ["clearRejectedFiles"] }
   },
-  exit: ["cancelFocusFrame", "cancelPickerFrame"],
-  effects: ["preventDocumentDrop", "trackLiveRegion"],
+  entry: ["restoreInputFiles"],
+  exit: ["cancelFrames", "abortTransform"],
+  effects: [
+    "trackLiveRegion",
+    "trackInputEvents",
+    "trackFormControl",
+    "trackPageDrag"
+  ],
   states: {
     idle: { on: {
-      OPEN: { actions: ["openFilePicker"] },
-      "DROPZONE.CLICK": { actions: ["openFilePicker"] },
       "DROPZONE.FOCUS": { target: "focused" },
-      "DROPZONE.DRAG_OVER": { target: "dragging" }
+      "DROPZONE.DRAG_OVER": {
+        target: "dragging",
+        actions: ["setDragStatus"]
+      }
     } },
     focused: { on: {
       "DROPZONE.BLUR": { target: "idle" },
-      OPEN: { actions: ["openFilePicker"] },
-      "DROPZONE.CLICK": { actions: ["openFilePicker"] },
-      "DROPZONE.DRAG_OVER": { target: "dragging" }
+      "DROPZONE.DRAG_OVER": {
+        target: "dragging",
+        actions: ["setDragStatus"]
+      }
     } },
-    dragging: { on: {
-      "DROPZONE.DROP": {
-        target: "idle",
-        actions: ["setEventFiles"]
-      },
-      "DROPZONE.DRAG_LEAVE": { target: "idle" }
-    } }
+    dragging: {
+      exit: ["clearDragStatus"],
+      on: {
+        "DROPZONE.DROP": {
+          target: "idle",
+          actions: ["setEventFiles"]
+        },
+        "DROPZONE.DRAG_LEAVE": { target: "idle" }
+      }
+    }
   },
   implementations: {
     effects: {
-      preventDocumentDrop({ prop, scope }) {
-        if (!prop("preventDocumentDrop")) return;
-        if (!prop("allowDrop")) return;
-        if (prop("disabled")) return;
-        const doc = scope.getDoc();
-        const onDragOver = (event) => {
-          event?.preventDefault();
-        };
-        const onDrop = (event) => {
-          if (contains(getRootEl(scope), getEventTarget(event))) return;
-          event.preventDefault();
-        };
-        return callAll(addDomEvent(doc, "dragover", onDragOver, false), addDomEvent(doc, "drop", onDrop, false));
-      },
       trackLiveRegion({ refs, scope }) {
         const liveRegion = createLiveRegion({
           level: "polite",
@@ -837,16 +974,106 @@ var machine = createMachine({
         });
         refs.set("liveRegion", liveRegion);
         return () => liveRegion.destroy();
+      },
+      trackInputEvents({ scope, send, refs, computed, prop }) {
+        const rootNode = scope.getRootNode();
+        const getInputEl = (event) => {
+          const target = getEventTarget(event);
+          return target?.id === getHiddenInputId(scope) ? target : null;
+        };
+        const onInput = (event) => {
+          if (!getInputEl(event) || refs.get("dispatchingChange")) return;
+          event.stopPropagation();
+        };
+        const onChange = (event) => {
+          const inputEl = getInputEl(event);
+          if (!inputEl || refs.get("dispatchingChange")) return;
+          event.stopPropagation();
+          if (computed("disabled") || prop("readOnly")) return;
+          send({
+            type: "FILE.SELECT",
+            files: Array.from(inputEl.files ?? []),
+            reason: "picker"
+          });
+        };
+        const onCancel = (event) => {
+          if (getInputEl(event)) send({ type: "INPUT.CANCEL" });
+        };
+        const cleanups = [
+          addGlobalEvent(rootNode, "input", onInput, { capture: true }),
+          addGlobalEvent(rootNode, "change", onChange, { capture: true }),
+          addGlobalEvent(rootNode, "cancel", onCancel, { capture: true })
+        ];
+        return () => cleanups.forEach((cleanup) => cleanup());
+      },
+      trackFormControl({ scope, context, send }) {
+        return trackFormControl(getHiddenInputEl(scope), {
+          onFieldsetDisabledChange(disabled) {
+            context.set("fieldsetDisabled", disabled);
+          },
+          onFormReset() {
+            send({ type: "FORM.RESET" });
+          }
+        });
+      },
+      trackPageDrag({ prop, computed, scope, send }) {
+        return trackPageDrag(scope.getDoc(), {
+          getBehavior() {
+            if (!prop("allowDrop") || computed("disabled")) return "allow";
+            const behavior = prop("pageDropBehavior");
+            return behavior === "accept" && prop("readOnly") ? "prevent" : behavior;
+          },
+          onEnter(dataTransfer) {
+            send({
+              type: "DROPZONE.DRAG_OVER",
+              ...getDragDetails(dataTransfer)
+            });
+          },
+          onLeave() {
+            send({ type: "DROPZONE.DRAG_LEAVE" });
+          },
+          onDrop(dataTransfer) {
+            readDroppedFiles(dataTransfer, prop("directory"), (files) => {
+              send({
+                type: "DROPZONE.DROP",
+                files,
+                reason: "drop"
+              });
+            });
+          }
+        });
       }
     },
     actions: {
-      syncInputElement({ scope, context }) {
+      setDragStatus(params) {
+        const { context, event, computed } = params;
+        const types = event.types ?? [];
+        const rejected = !isFilesWithinRange(params, event.count, context.get("acceptedFiles")) || types.some((type) => !isAcceptedDragType(type, computed("acceptAttr")));
+        context.set("dragStatus", rejected ? "reject" : "accept");
+      },
+      clearDragStatus({ context }) {
+        context.set("dragStatus", null);
+      },
+      syncInputElement({ scope, context, refs }) {
         queueMicrotask(() => {
           const inputEl = getHiddenInputEl(scope);
           if (!inputEl) return;
           setInputFiles(inputEl, context.get("acceptedFiles"));
           const win = scope.getWin();
+          refs.set("dispatchingChange", true);
+          inputEl.dispatchEvent(new win.Event("input", { bubbles: true }));
           inputEl.dispatchEvent(new win.Event("change", { bubbles: true }));
+          refs.set("dispatchingChange", false);
+        });
+      },
+      restoreInputFiles({ scope, context }) {
+        const inputEl = getHiddenInputEl(scope);
+        if (inputEl) setInputFiles(inputEl, context.get("acceptedFiles"));
+      },
+      restoreInputFilesAfterReset({ scope, context, refs }) {
+        refs.get("resetFrame").request(() => {
+          const inputEl = getHiddenInputEl(scope);
+          if (inputEl) setInputFiles(inputEl, context.get("acceptedFiles"));
         });
       },
       openFilePicker({ scope, refs }) {
@@ -855,69 +1082,131 @@ var machine = createMachine({
         });
       },
       setFiles(params) {
-        const { computed, context, event } = params;
+        const { computed, event } = params;
         const { acceptedFiles, rejectedFiles } = getEventFiles(params, event.files);
-        context.set("acceptedFiles", computed("multiple") ? acceptedFiles : acceptedFiles.length > 0 ? [acceptedFiles[0]] : []);
-        context.set("rejectedFiles", rejectedFiles);
+        const nextAccepted = computed("multiple") ? acceptedFiles : acceptedFiles.slice(0, 1);
+        commitFiles(params, {
+          acceptedFiles: nextAccepted,
+          rejectedFiles,
+          incoming: true
+        }, event.reason ?? "script");
       },
       setEventFiles(params) {
-        const { computed, context, event, prop } = params;
+        const { computed, context, event, prop, refs } = params;
         const currentAcceptedFiles = context.get("acceptedFiles");
         const currentRejectedFiles = context.get("rejectedFiles");
         const { acceptedFiles, rejectedFiles } = getEventFiles(params, event.files, currentAcceptedFiles, currentRejectedFiles);
-        const set = (files) => {
+        const set = (files, rejected) => {
           const multiple = computed("multiple");
           const added = multiple ? files : files.slice(0, 1);
-          if (!multiple && !added.length && !rejectedFiles.length) return;
-          if (multiple) context.set("acceptedFiles", (prev) => [...prev, ...added]);
-          else if (added.length) context.set("acceptedFiles", added);
-          context.set("rejectedFiles", rejectedFiles);
-          if (added.length) announce(params, (t) => t.filesAdded(added));
+          if (!multiple && !added.length && !rejected.length) return;
+          let nextAccepted;
+          if (multiple) nextAccepted = [...context.get("acceptedFiles"), ...added];
+          else if (added.length) nextAccepted = added;
+          commitFiles(params, {
+            acceptedFiles: nextAccepted,
+            rejectedFiles: rejected,
+            incoming: true
+          }, event.reason ?? "picker");
+          announce(params, (t) => {
+            const messages = [];
+            if (added.length) messages.push(t.filesAdded(added));
+            if (rejected.length) messages.push(t.filesRejected(rejected));
+            return messages.join(". ");
+          });
         };
         const transform = prop("transformFiles");
-        if (transform) {
-          context.set("transforming", true);
-          transform(acceptedFiles).then(set).catch((err) => {
-            warn(`[zag-js/file-upload] error transforming files
-${err}`);
-          }).finally(() => {
-            context.set("transforming", false);
+        if (!transform) {
+          set(acceptedFiles, rejectedFiles);
+          return;
+        }
+        refs.get("transformController")?.abort();
+        const controller = new AbortController();
+        const { signal } = controller;
+        refs.set("transformController", controller);
+        context.set("transformState", {
+          status: "pending",
+          error: null
+        });
+        transform(acceptedFiles, { signal }).then((files) => {
+          if (signal.aborted) return;
+          refs.set("transformController", null);
+          context.set("transformState", {
+            status: "idle",
+            error: null
           });
-        } else set(acceptedFiles);
+          set(files, rejectedFiles);
+        }, (error) => {
+          if (signal.aborted) return;
+          refs.set("transformController", null);
+          context.set("transformState", {
+            status: "error",
+            error
+          });
+          const failed = acceptedFiles.map((file) => ({
+            file,
+            errors: ["TRANSFORM_FAILED"]
+          }));
+          set([], [...rejectedFiles, ...failed]);
+        });
       },
-      removeFile({ context, event }) {
-        if (event.itemType === "rejected") context.set("rejectedFiles", (prev) => prev.filter((item) => !isFileEqual(item.file, event.file)));
-        else context.set("acceptedFiles", (prev) => prev.filter((file) => !isFileEqual(file, event.file)));
+      removeFile(params) {
+        const { context, event } = params;
+        const reason = event.reason ?? "script";
+        if (event.itemType === "rejected") {
+          const rejectedFiles = context.get("rejectedFiles").filter((item) => !isFileEqual(item.file, event.file));
+          commitFiles(params, { rejectedFiles }, reason);
+        } else {
+          const acceptedFiles = context.get("acceptedFiles").filter((file) => !isFileEqual(file, event.file));
+          commitFiles(params, { acceptedFiles }, reason);
+        }
       },
-      announceFileDeleted(params) {
-        announce(params, (t) => t.fileDeleted(params.event.file));
+      announceFileRemoved(params) {
+        announce(params, (t) => t.fileRemoved(params.event.file));
       },
-      restoreFocusAfterDelete({ context, event, scope, refs }) {
+      restoreFocusAfterRemove({ context, event, scope, refs }) {
         const itemType = event.itemType === "rejected" ? "rejected" : "accepted";
         const index = (itemType === "rejected" ? context.get("rejectedFiles").map((item) => item.file) : context.get("acceptedFiles")).findIndex((file) => isFileEqual(file, event.file));
-        const triggerEl = getItemDeleteTriggerEls(scope, itemType)[index];
+        const triggerEl = getItemRemoveTriggerEls(scope, itemType)[index];
         if (index === -1 || !contains(triggerEl, scope.getActiveElement())) return;
         refs.get("focusFrame").request(() => {
-          const remaining = getItemDeleteTriggerEls(scope, itemType);
+          const remaining = getItemRemoveTriggerEls(scope, itemType);
           (remaining[Math.min(index, remaining.length - 1)] ?? getFallbackFocusEl(scope))?.focus();
         });
       },
-      clearRejectedFiles({ context }) {
-        context.set("rejectedFiles", []);
+      clearRejectedFiles(params) {
+        commitFiles(params, { rejectedFiles: [] }, params.event.reason ?? "script");
       },
-      clearFiles({ context }) {
-        context.set("acceptedFiles", []);
-        context.set("rejectedFiles", []);
+      clearFiles(params) {
+        commitFiles(params, {
+          acceptedFiles: [],
+          rejectedFiles: []
+        }, params.event.reason ?? "script");
+      },
+      resetFiles(params) {
+        commitFiles(params, {
+          acceptedFiles: params.context.initial("acceptedFiles"),
+          rejectedFiles: []
+        }, "form-reset");
       },
       restoreFocusAfterClear({ scope, refs }) {
         if (!contains(getClearTriggerEl(scope), scope.getActiveElement())) return;
         refs.get("focusFrame").request(() => getFallbackFocusEl(scope)?.focus());
       },
-      cancelFocusFrame({ refs }) {
-        refs.get("focusFrame").cancel();
+      abortTransform({ context, refs }) {
+        const controller = refs.get("transformController");
+        if (!controller) return;
+        controller.abort();
+        refs.set("transformController", null);
+        context.set("transformState", {
+          status: "idle",
+          error: null
+        });
       },
-      cancelPickerFrame({ refs }) {
+      cancelFrames({ refs }) {
+        refs.get("focusFrame").cancel();
         refs.get("pickerFrame").cancel();
+        refs.get("resetFrame").cancel();
       }
     }
   }
@@ -1067,11 +1356,11 @@ var FileUpload = class extends Component {
         this.spreadProps(itemSizeTextEl, this.api.getItemSizeTextProps({ file, type: ACCEPTED }));
         itemSizeTextEl.textContent = this.api.getFileSize(file);
       }
-      const itemDeleteTriggerEl = this.queryPart(parts2.itemDeleteTrigger, { root: itemEl });
-      if (itemDeleteTriggerEl) {
+      const itemRemoveTriggerEl = this.queryPart(parts2.itemRemoveTrigger, { root: itemEl });
+      if (itemRemoveTriggerEl) {
         this.spreadProps(
-          itemDeleteTriggerEl,
-          this.api.getItemDeleteTriggerProps({ file, type: ACCEPTED })
+          itemRemoveTriggerEl,
+          this.api.getItemRemoveTriggerProps({ file, type: ACCEPTED })
         );
       }
     }
@@ -1207,7 +1496,7 @@ var FileUpload = class extends Component {
     sizeEl.setAttribute(parts2.itemSizeText.attr, this.machine.scope.id ?? "");
     li.appendChild(sizeEl);
     const del = doc.createElement("button");
-    del.setAttribute(parts2.itemDeleteTrigger.attr, this.machine.scope.id ?? "");
+    del.setAttribute(parts2.itemRemoveTrigger.attr, this.machine.scope.id ?? "");
     del.type = "button";
     this.fillDeleteTriggerContent(del);
     li.appendChild(del);

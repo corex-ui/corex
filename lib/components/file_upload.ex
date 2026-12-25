@@ -116,7 +116,7 @@ defmodule Corex.FileUpload do
   [data-file-upload-root] {}
   [data-file-upload-trigger] {}
   [data-file-upload-dropzone] {}
-  [data-file-upload-item-delete-trigger] {}
+  [data-file-upload-item-remove-trigger] {}
   ```
 
   ```css

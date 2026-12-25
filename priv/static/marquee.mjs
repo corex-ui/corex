@@ -1,8 +1,12 @@
 import {
+  resizeObserverContentBox
+} from "./chunks/chunk-GFZUNJEL.mjs";
+import {
   idMatches,
   readPayloadId
 } from "./chunks/chunk-EAQ6WQNO.mjs";
 import {
+  AnimationFrame,
   Component,
   VanillaMachine,
   canPushEvent,
@@ -13,17 +17,18 @@ import {
   dataAttr,
   getBoolean,
   getDir,
+  getEventTarget,
   getNumber,
   getString,
   mergeWithDefault,
   partSelector
-} from "./chunks/chunk-ZEER4TUN.mjs";
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+marquee@2.0.0-next.4/node_modules/@zag-js/marquee/dist/marquee.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+marquee@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/marquee/dist/marquee.anatomy.mjs
 var anatomy = createAnatomy("marquee").parts("root", "viewport", "content", "edge", "item");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+marquee@2.0.0-next.4/node_modules/@zag-js/marquee/dist/marquee.dom.mjs
+// ../node_modules/.pnpm/@zag-js+marquee@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/marquee/dist/marquee.dom.mjs
 var dom = {
   getRootId: (ctx) => ctx.ids?.root ?? `${ctx.id}`,
   getViewportId: (ctx) => ctx.ids?.viewport ?? `${ctx.id}:viewport`,
@@ -33,7 +38,7 @@ var dom = {
   getContentEl: (ctx, index) => ctx.query(`${ctx.selector(parts.content)}[data-index="${index}"]`)
 };
 
-// ../node_modules/.pnpm/@zag-js+marquee@2.0.0-next.4/node_modules/@zag-js/marquee/dist/marquee.utils.mjs
+// ../node_modules/.pnpm/@zag-js+marquee@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/marquee/dist/marquee.utils.mjs
 var getEdgePositionStyles = (options) => {
   const { side } = options;
   switch (side) {
@@ -69,25 +74,25 @@ var getMarqueeTranslate = (options) => {
   if (side === "bottom") return "100%";
   return side === "start" && dir === "ltr" || side === "end" && dir === "rtl" ? "-100%" : "100%";
 };
-function calculateDuration(options) {
-  const { contentSize, speed, multiplier, autoFill } = options;
-  if (autoFill) return contentSize * multiplier / speed;
-  return contentSize / speed;
+function calculateDuration(contentSize, speed) {
+  return contentSize / Math.max(1e-3, speed);
 }
 
-// ../node_modules/.pnpm/@zag-js+marquee@2.0.0-next.4/node_modules/@zag-js/marquee/dist/marquee.connect.mjs
+// ../node_modules/.pnpm/@zag-js+marquee@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/marquee/dist/marquee.connect.mjs
 var defaultTranslations = { root: "Marquee content" };
 function connect(service, normalize) {
   const { scope, send, context, computed, prop } = service;
   const translations = mergeWithDefault(defaultTranslations, prop("translations"));
   const side = prop("side");
-  const paused = context.get("paused");
+  const playing = context.get("playing");
+  const paused = !playing || context.get("hovered") || context.get("focused");
   const duration = context.get("duration");
   const orientation = computed("orientation");
   const multiplier = computed("multiplier");
   const isVertical = computed("isVertical");
   function getRootState() {
     return {
+      playing,
       paused,
       orientation
     };
@@ -99,22 +104,23 @@ function connect(service, normalize) {
     };
   }
   return {
+    playing,
     paused,
     orientation,
     side,
     multiplier,
     contentCount: multiplier + 1,
+    play() {
+      send({ type: "PLAYBACK.PLAY" });
+    },
     pause() {
-      send({ type: "PAUSE" });
+      send({ type: "PLAYBACK.PAUSE" });
     },
-    resume() {
-      send({ type: "RESUME" });
-    },
-    togglePause() {
-      send({ type: "TOGGLE_PAUSE" });
+    togglePlaying() {
+      send({ type: "PLAYBACK.TOGGLE" });
     },
     restart() {
-      send({ type: "RESTART" });
+      send({ type: "ANIMATION.RESTART" });
     },
     getRootState,
     getRootProps() {
@@ -129,14 +135,15 @@ function connect(service, normalize) {
         "aria-label": translations.root,
         "data-state": rootState.paused ? "paused" : "idle",
         "data-orientation": rootState.orientation,
+        "data-playing": dataAttr(rootState.playing),
         "data-paused": dataAttr(rootState.paused),
-        onMouseEnter: prop("pauseOnInteraction") ? () => send({ type: "PAUSE" }) : void 0,
-        onMouseLeave: prop("pauseOnInteraction") ? () => send({ type: "RESUME" }) : void 0,
-        onFocusCapture: prop("pauseOnInteraction") ? (event) => {
-          if (event.target !== event.currentTarget) send({ type: "PAUSE" });
+        onMouseEnter: prop("pauseOnInteraction") ? () => send({ type: "POINTER.ENTER" }) : void 0,
+        onMouseLeave: prop("pauseOnInteraction") ? () => send({ type: "POINTER.LEAVE" }) : void 0,
+        onFocus: prop("pauseOnInteraction") ? (event) => {
+          if (getEventTarget(event) !== event.currentTarget) send({ type: "FOCUS.ENTER" });
         } : void 0,
-        onBlurCapture: prop("pauseOnInteraction") ? (event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) send({ type: "RESUME" });
+        onBlur: prop("pauseOnInteraction") ? (event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) send({ type: "FOCUS.LEAVE" });
         } : void 0,
         style: {
           display: "flex",
@@ -187,8 +194,10 @@ function connect(service, normalize) {
         "data-side": side,
         "data-reverse": prop("reverse") ? "" : void 0,
         "data-clone": dataAttr(clone),
+        "data-paused": dataAttr(contentState.paused),
         role: clone ? "presentation" : void 0,
         "aria-hidden": clone ? true : void 0,
+        inert: clone ? true : void 0,
         style: {
           display: "flex",
           flexDirection: contentState.orientation === "vertical" ? "column" : "row",
@@ -230,7 +239,7 @@ function connect(service, normalize) {
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+marquee@2.0.0-next.4/node_modules/@zag-js/marquee/dist/marquee.machine.mjs
+// ../node_modules/.pnpm/@zag-js+marquee@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/marquee/dist/marquee.machine.mjs
 var machine = createMachine({
   props({ props }) {
     return {
@@ -243,26 +252,26 @@ var machine = createMachine({
       autoFill: false,
       pauseOnInteraction: false,
       reverse: false,
-      defaultPaused: false,
+      defaultPlaying: true,
       ...props
-    };
-  },
-  refs() {
-    return {
-      dimensions: void 0,
-      initialDurationSet: false
     };
   },
   context({ prop, bindable }) {
     return {
-      paused: bindable(() => ({
-        value: prop("paused"),
-        defaultValue: prop("defaultPaused"),
-        onChange(value) {
-          prop("onPauseChange")?.({ paused: value });
+      playing: bindable(() => ({
+        value: prop("playing"),
+        defaultValue: prop("defaultPlaying"),
+        onChange(playing) {
+          prop("onPlayingChange")?.({ playing });
         }
       })),
-      duration: bindable(() => ({ defaultValue: 2e3 / Math.max(1e-3, prop("speed")) }))
+      hovered: bindable(() => ({ defaultValue: false })),
+      focused: bindable(() => ({ defaultValue: false })),
+      duration: bindable(() => ({ defaultValue: 2e3 / Math.max(1e-3, prop("speed")) })),
+      dimensions: bindable(() => ({
+        defaultValue: void 0,
+        isEqual: (a, b) => a?.rootSize === b?.rootSize && a?.contentSize === b?.contentSize
+      }))
     };
   },
   initialState() {
@@ -277,16 +286,19 @@ var machine = createMachine({
       const side = prop("side");
       return side === "top" || side === "bottom";
     },
-    multiplier: ({ refs, prop }) => {
+    multiplier: ({ context, prop }) => {
       if (!prop("autoFill")) return 1;
-      const dimensions = refs.get("dimensions");
+      const dimensions = context.get("dimensions");
       if (!dimensions) return 1;
       const { rootSize, contentSize } = dimensions;
       if (contentSize === 0) return 1;
       return contentSize < rootSize ? Math.ceil(rootSize / contentSize) : 1;
     }
   },
-  watch({ track, action, prop }) {
+  watch({ track, action, prop, context }) {
+    track([() => context.get("dimensions")?.contentSize], () => {
+      action(["recalculateDuration"]);
+    });
     track([() => prop("speed")], () => {
       action(["recalculateDuration", "restartAnimation"]);
     });
@@ -295,23 +307,39 @@ var machine = createMachine({
     });
   },
   on: {
-    PAUSE: { actions: ["setPaused"] },
-    RESUME: { actions: ["setResumed"] },
-    TOGGLE_PAUSE: { actions: ["togglePaused"] },
-    RESTART: { actions: ["restartAnimation"] }
+    "PLAYBACK.PLAY": { actions: ["play"] },
+    "PLAYBACK.PAUSE": { actions: ["pause"] },
+    "PLAYBACK.TOGGLE": { actions: ["togglePlaying"] },
+    "ANIMATION.RESTART": { actions: ["restartAnimation"] },
+    "POINTER.ENTER": { actions: ["setHovered"] },
+    "POINTER.LEAVE": { actions: ["clearHovered"] },
+    "FOCUS.ENTER": { actions: ["setFocused"] },
+    "FOCUS.LEAVE": { actions: ["clearFocused"] }
   },
   effects: ["trackDimensions"],
   states: { idle: {} },
   implementations: {
     actions: {
-      setPaused({ context }) {
-        context.set("paused", true);
+      play({ context }) {
+        context.set("playing", true);
       },
-      setResumed({ context }) {
-        context.set("paused", false);
+      pause({ context }) {
+        context.set("playing", false);
       },
-      togglePaused({ context }) {
-        context.set("paused", (prev) => !prev);
+      togglePlaying({ context }) {
+        context.set("playing", (prev) => !prev);
+      },
+      setHovered({ context }) {
+        context.set("hovered", true);
+      },
+      clearHovered({ context }) {
+        context.set("hovered", false);
+      },
+      setFocused({ context }) {
+        context.set("focused", true);
+      },
+      clearFocused({ context }) {
+        context.set("focused", false);
       },
       restartAnimation({ scope }) {
         const viewportEl = dom.getViewportEl(scope);
@@ -322,69 +350,34 @@ var machine = createMachine({
           el.style.animation = "";
         });
       },
-      recalculateDuration({ refs, computed, context, prop }) {
-        const dimensions = refs.get("dimensions");
+      recalculateDuration({ context, prop }) {
+        const dimensions = context.get("dimensions");
         if (!dimensions) return;
-        const { rootSize, contentSize } = dimensions;
-        const duration = calculateDuration({
-          rootSize,
-          contentSize,
-          speed: Math.max(1e-3, prop("speed")),
-          multiplier: computed("multiplier"),
-          autoFill: prop("autoFill")
-        });
-        context.set("duration", duration);
+        context.set("duration", calculateDuration(dimensions.contentSize, prop("speed")));
       }
     },
-    effects: { trackDimensions({ scope, refs, computed, context, prop }) {
+    effects: { trackDimensions({ scope, computed, context }) {
       const rootEl = dom.getRootEl(scope);
       const contentEl = dom.getContentEl(scope, 0);
       if (!rootEl || !contentEl) return;
-      const win = scope.getWin();
-      const measureDimensions = () => {
-        return {
-          rootSize: computed("isVertical") ? rootEl.clientHeight : rootEl.clientWidth,
-          contentSize: computed("isVertical") ? contentEl.clientHeight : contentEl.clientWidth
-        };
-      };
-      const exec = () => {
-        const { rootSize, contentSize } = measureDimensions();
-        if (rootSize > 0 && contentSize > 0) {
-          refs.set("dimensions", {
-            rootSize,
-            contentSize
-          });
-          if (!refs.get("initialDurationSet")) {
-            const duration = calculateDuration({
-              rootSize,
-              contentSize,
-              speed: Math.max(1e-3, prop("speed")),
-              multiplier: computed("multiplier"),
-              autoFill: prop("autoFill")
-            });
-            context.set("duration", duration);
-            refs.set("initialDurationSet", true);
-          }
-        }
-      };
-      let rafId = null;
-      const observer = new win.ResizeObserver(() => {
-        if (rafId !== null) return;
-        rafId = win.requestAnimationFrame(() => {
-          const { rootSize, contentSize } = measureDimensions();
-          refs.set("dimensions", {
-            rootSize,
-            contentSize
-          });
-          rafId = null;
+      const measure = () => {
+        const rootSize = computed("isVertical") ? rootEl.clientHeight : rootEl.clientWidth;
+        const contentSize = computed("isVertical") ? contentEl.clientHeight : contentEl.clientWidth;
+        if (rootSize === 0 || contentSize === 0) return;
+        context.set("dimensions", {
+          rootSize,
+          contentSize
         });
-      });
-      observer.observe(rootEl);
-      observer.observe(contentEl);
-      exec();
+      };
+      const frame = AnimationFrame.create();
+      const onResize = () => {
+        if (!frame.isActive()) frame.request(measure);
+      };
+      const stopObserving = [resizeObserverContentBox.observe(rootEl, onResize), resizeObserverContentBox.observe(contentEl, onResize)];
+      measure();
       return () => {
-        observer.disconnect();
-        if (rafId !== null) win.cancelAnimationFrame(rafId);
+        stopObserving.forEach((stop) => stop());
+        frame.cancel();
       };
     } }
   }
@@ -711,19 +704,19 @@ var MarqueeHook = createZagLiveHook({
     });
     zag.buildDom();
     dom2.add("corex:marquee:pause", () => zag.api.pause());
-    dom2.add("corex:marquee:resume", () => zag.api.resume());
-    dom2.add("corex:marquee:toggle-pause", () => zag.api.togglePause());
+    dom2.add("corex:marquee:resume", () => zag.api.play());
+    dom2.add("corex:marquee:toggle-pause", () => zag.api.togglePlaying());
     server.add("marquee_pause", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.pause();
     });
     server.add("marquee_resume", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
-      zag.api.resume();
+      zag.api.play();
     });
     server.add("marquee_toggle_pause", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
-      zag.api.togglePause();
+      zag.api.togglePlaying();
     });
     return zag;
   },

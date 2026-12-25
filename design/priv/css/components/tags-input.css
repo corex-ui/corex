@@ -129,7 +129,7 @@
  line-height: var(--text-sm--line-height);
  }
 
- .tags-input [data-tags-input-item-delete-trigger] {
+ .tags-input [data-tags-input-item-remove-trigger] {
  /* Semantic always alert; soft (default) chrome only — ignore host variant. */
  --ctl-fill: var(--color-alert);
  --ctl-fill-hover: var(--color-alert-hover);

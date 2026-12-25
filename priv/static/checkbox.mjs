@@ -1,15 +1,28 @@
 import {
+  trackPress
+} from "./chunks/chunk-3NLKE25K.mjs";
+import "./chunks/chunk-XU6KMDRB.mjs";
+import {
   isFocusVisible,
   trackFocusVisible
-} from "./chunks/chunk-KM66DJG6.mjs";
+} from "./chunks/chunk-3N7GYGVR.mjs";
 import {
   syncCheckableHiddenInput,
   syncCheckedHiddenInput
-} from "./chunks/chunk-422EUDLN.mjs";
+} from "./chunks/chunk-NLISW7U2.mjs";
+import {
+  dispatchInputCheckedEvent,
+  isInternalChangeEvent,
+  setElementChecked,
+  trackFormControl
+} from "./chunks/chunk-26SH5X2E.mjs";
 import {
   mountCheckedBinding,
   readUpdatedServerChecked
-} from "./chunks/chunk-ZGXHBDA3.mjs";
+} from "./chunks/chunk-JWFD6LO2.mjs";
+import {
+  trackRenderedParts
+} from "./chunks/chunk-GFZUNJEL.mjs";
 import {
   checkedChangePayload,
   emitResponse,
@@ -29,31 +42,36 @@ import {
   createMachine,
   createZagLiveHook,
   dataAttr,
-  dispatchInputCheckedEvent,
   getBoolean,
   getDir,
   getEventTarget,
+  getNativeEvent,
   getString,
   partSelector,
-  setElementChecked,
-  trackFormControl,
-  trackPress,
   visuallyHiddenStyle
-} from "./chunks/chunk-ZEER4TUN.mjs";
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+checkbox@2.0.0-next.4/node_modules/@zag-js/checkbox/dist/checkbox.anatomy.mjs
-var anatomy = createAnatomy("checkbox").parts("root", "label", "control", "indicator");
+// ../node_modules/.pnpm/@zag-js+checkbox@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/checkbox/dist/checkbox.anatomy.mjs
+var anatomy = createAnatomy("checkbox").parts("root", "label", "control", "indicator", "hiddenInput");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+checkbox@2.0.0-next.4/node_modules/@zag-js/checkbox/dist/checkbox.dom.mjs
+// ../node_modules/.pnpm/@zag-js+checkbox@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/checkbox/dist/checkbox.dom.mjs
 var getLabelId = (ctx) => ctx.ids?.label ?? `${ctx.id}:label`;
 var getHiddenInputId = (ctx) => ctx.ids?.hiddenInput ?? `${ctx.id}:input`;
 var getRootEl = (ctx) => ctx.query(ctx.selector(parts.root));
 var getHiddenInputEl = (ctx) => ctx.getById(getHiddenInputId(ctx));
+var getLabelEl = (ctx) => ctx.getById(getLabelId(ctx));
+var syncHiddenInput = (ctx, checked) => {
+  const inputEl = getHiddenInputEl(ctx);
+  if (!inputEl) return;
+  setElementChecked(inputEl, checked === true);
+  inputEl.indeterminate = checked === "indeterminate";
+};
 
-// ../node_modules/.pnpm/@zag-js+checkbox@2.0.0-next.4/node_modules/@zag-js/checkbox/dist/checkbox.connect.mjs
+// ../node_modules/.pnpm/@zag-js+checkbox@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/checkbox/dist/checkbox.connect.mjs
 function connect(service, normalize) {
   const { send, context, prop, computed, scope } = service;
+  const rendered = context.get("rendered");
   const disabled = computed("disabled");
   const readOnly = !!prop("readOnly");
   const required = !!prop("required");
@@ -62,7 +80,6 @@ function connect(service, normalize) {
   const focusVisible = !disabled && context.get("focusVisible");
   const checked = computed("checked");
   const indeterminate = computed("indeterminate");
-  const checkedState = context.get("checked");
   function getRootState() {
     return {
       checked,
@@ -82,7 +99,7 @@ function connect(service, normalize) {
     disabled,
     indeterminate,
     focused,
-    checkedState,
+    checkedState: context.get("checked"),
     setChecked(checked2) {
       send({
         type: "CHECKED.SET",
@@ -154,12 +171,14 @@ function connect(service, normalize) {
     getHiddenInputProps() {
       const rootState = getRootState();
       return normalize.input({
+        ...parts.hiddenInput.attrs(scope.id),
         id: getHiddenInputId(scope),
         type: "checkbox",
         required: prop("required"),
         defaultChecked: rootState.checked,
         disabled: rootState.disabled,
-        "aria-labelledby": getLabelId(scope),
+        "aria-labelledby": rendered.label ? getLabelId(scope) : prop("field")?.labelId,
+        "aria-describedby": prop("field")?.ariaDescribedby,
         "aria-invalid": rootState.invalid,
         name: prop("name"),
         form: prop("form"),
@@ -185,6 +204,7 @@ function connect(service, normalize) {
           });
         },
         onClick(event) {
+          if (isInternalChangeEvent(getNativeEvent(event))) return;
           if (readOnly) {
             event.preventDefault();
             return;
@@ -214,13 +234,17 @@ function getDataAttrs(rootState) {
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+checkbox@2.0.0-next.4/node_modules/@zag-js/checkbox/dist/checkbox.machine.mjs
+// ../node_modules/.pnpm/@zag-js+checkbox@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/checkbox/dist/checkbox.machine.mjs
 var { not } = createGuards();
 var machine = createMachine({
   props({ props }) {
     return {
       value: "on",
       ...props,
+      disabled: props.disabled || props.field?.disabled,
+      invalid: props.invalid || props.field?.invalid,
+      required: props.required || props.field?.required,
+      readOnly: props.readOnly || props.field?.readOnly,
       defaultChecked: props.defaultChecked ?? false
     };
   },
@@ -240,7 +264,8 @@ var machine = createMachine({
       focusVisible: bindable(() => ({ defaultValue: false })),
       active: bindable(() => ({ defaultValue: false })),
       focused: bindable(() => ({ defaultValue: false })),
-      hovered: bindable(() => ({ defaultValue: false }))
+      hovered: bindable(() => ({ defaultValue: false })),
+      rendered: bindable(() => ({ defaultValue: { label: true } }))
     };
   },
   entry: ["syncInputElement"],
@@ -255,17 +280,25 @@ var machine = createMachine({
   effects: [
     "trackFormControlState",
     "trackPressEvent",
-    "trackFocusVisible"
+    "trackFocusVisible",
+    "trackRenderedElements"
   ],
   on: {
     "CHECKED.TOGGLE": [{
       guard: not("isTrusted"),
       actions: ["toggleChecked", "dispatchChangeEvent"]
     }, { actions: ["toggleChecked"] }],
-    "CHECKED.SET": [{
-      guard: not("isTrusted"),
-      actions: ["setChecked", "dispatchChangeEvent"]
-    }, { actions: ["setChecked"] }],
+    "CHECKED.SET": [
+      {
+        guard: not("isTrusted"),
+        actions: ["setChecked", "dispatchChangeEvent"]
+      },
+      {
+        guard: "isControlled",
+        actions: ["setChecked", "restoreInputElement"]
+      },
+      { actions: ["setChecked"] }
+    ],
     "CONTEXT.SET": { actions: ["setContext"] }
   },
   computed: {
@@ -275,7 +308,10 @@ var machine = createMachine({
   },
   states: { ready: {} },
   implementations: {
-    guards: { isTrusted: ({ event }) => !!event.isTrusted },
+    guards: {
+      isTrusted: ({ event }) => !!event.isTrusted,
+      isControlled: ({ prop }) => prop("checked") !== void 0
+    },
     effects: {
       trackPressEvent({ context, computed, scope }) {
         if (computed("disabled")) return;
@@ -283,7 +319,6 @@ var machine = createMachine({
           pointerNode: getRootEl(scope),
           keyboardNode: getHiddenInputEl(scope),
           isValidKey: (event) => event.key === " ",
-          onPress: () => context.set("active", false),
           onPressStart: () => context.set("active", true),
           onPressEnd: () => context.set("active", false)
         });
@@ -301,17 +336,27 @@ var machine = createMachine({
             context.set("checked", context.initial("checked"));
           }
         });
+      },
+      trackRenderedElements({ context, scope }) {
+        return trackRenderedParts({
+          getContainerEl: () => getRootEl(scope),
+          getRootNode: () => scope.getRootNode(),
+          parts: { label: () => getLabelEl(scope) },
+          onChange: (rendered) => context.set("rendered", rendered)
+        });
       }
     },
     actions: {
       setContext({ context, event }) {
         for (const key in event.context) context.set(key, event.context[key]);
       },
-      syncInputElement({ context, computed, scope }) {
-        const inputEl = getHiddenInputEl(scope);
-        if (!inputEl) return;
-        setElementChecked(inputEl, computed("checked"));
-        inputEl.indeterminate = isIndeterminate(context.get("checked"));
+      syncInputElement({ context, scope }) {
+        syncHiddenInput(scope, context.get("checked"));
+      },
+      restoreInputElement({ context, scope }) {
+        queueMicrotask(() => {
+          syncHiddenInput(scope, context.get("checked"));
+        });
       },
       removeFocusIfNeeded({ context, prop }) {
         if (prop("disabled") && context.get("focused")) {

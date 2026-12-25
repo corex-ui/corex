@@ -197,11 +197,11 @@ export class FileUpload extends Component<Props, Api, Schema> {
         itemSizeTextEl.textContent = this.api.getFileSize(file);
       }
 
-      const itemDeleteTriggerEl = this.queryPart(parts.itemDeleteTrigger, { root: itemEl });
-      if (itemDeleteTriggerEl) {
+      const itemRemoveTriggerEl = this.queryPart(parts.itemRemoveTrigger, { root: itemEl });
+      if (itemRemoveTriggerEl) {
         this.spreadProps(
-          itemDeleteTriggerEl,
-          this.api.getItemDeleteTriggerProps({ file, type: ACCEPTED })
+          itemRemoveTriggerEl,
+          this.api.getItemRemoveTriggerProps({ file, type: ACCEPTED })
         );
       }
     }
@@ -364,7 +364,7 @@ export class FileUpload extends Component<Props, Api, Schema> {
     li.appendChild(sizeEl);
 
     const del = doc.createElement("button");
-    del.setAttribute(parts.itemDeleteTrigger.attr, this.machine.scope.id ?? "");
+    del.setAttribute(parts.itemRemoveTrigger.attr, this.machine.scope.id ?? "");
     del.type = "button";
     this.fillDeleteTriggerContent(del);
     li.appendChild(del);

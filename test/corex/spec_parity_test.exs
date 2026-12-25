@@ -81,23 +81,32 @@ defmodule Corex.SpecParityTest do
     end
   end
 
-  describe "documented v1 leftovers" do
-    test "toggle root no longer needs hover/focus/active ignores" do
-      stale =
-        Root.ignored_attrs()
-        |> Enum.filter(&stale_v1_attr?/1)
-        |> Enum.sort()
+  describe "documented v2 changes" do
+    test "toggle root no longer writes data-state or the v1 hover/focus attrs" do
+      known = Spec.attrs(Spec.fetch!("toggle"), "root")
 
-      assert stale == ["data-active", "data-focus", "data-focus-visible", "data-hover"]
+      # next.7 carries pressed state on `data-pressed` and dropped the v1
+      # interaction attributes entirely.
+      refute "data-state" in known
+      refute "data-hover" in known
+      refute "data-focus" in known
+      assert "data-pressed" in known
     end
 
-    test "slider track no longer needs data-readonly" do
-      stale =
-        Track.ignored_attrs()
-        |> Enum.filter(&stale_v1_attr?/1)
-        |> Enum.sort()
+    test "slider ignores data-readonly on its parts" do
+      # next.7 restored `data-readonly` on every slider part.
+      for part <- ["root", "label", "control", "track", "range", "thumb"] do
+        assert "data-readonly" in Spec.ignored_attrs("slider", part),
+               "expected slider.#{part} to ignore data-readonly"
+      end
+    end
 
-      assert "data-readonly" in stale
+    test "slider thumb exposes aria-invalid and aria-readonly" do
+      ignored = Spec.ignored_attrs("slider", "thumb")
+
+      assert "aria-invalid" in ignored
+      assert "aria-readonly" in ignored
+      assert "aria-valuenow" in ignored
     end
   end
 
@@ -113,8 +122,8 @@ defmodule Corex.SpecParityTest do
     "data-focus",
     "data-focus-visible",
     "data-active",
-    "data-readonly",
-    "data-invalid",
+    "data-state",
+    "aria-label",
     "tabIndex",
     "htmlFor"
   ]

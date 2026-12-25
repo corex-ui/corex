@@ -1,30 +1,49 @@
 import {
-  getPlacement,
-  getPlacementSide,
-  getPlacementStyles
-} from "./chunks/chunk-V4CLCILR.mjs";
+  trackPopup
+} from "./chunks/chunk-RJ7O6UZB.mjs";
+import "./chunks/chunk-6FAYS764.mjs";
+import "./chunks/chunk-5PMDW55Y.mjs";
 import {
-  getDismissReason,
+  disableTextSelection,
+  restoreTextSelection
+} from "./chunks/chunk-G37B2RO6.mjs";
+import "./chunks/chunk-XU6KMDRB.mjs";
+import "./chunks/chunk-3TTPDPDA.mjs";
+import {
+  getPlacement,
+  getPlacementDetails,
+  getPlacementStyles
+} from "./chunks/chunk-C4BQNVXY.mjs";
+import {
   getDismissableLayerAttrs,
   getDismissableLayerStyle,
-  trackDismissableElement
-} from "./chunks/chunk-QFEVWS4I.mjs";
-import "./chunks/chunk-JUMSO4NH.mjs";
-import {
-  createLiveRegion
-} from "./chunks/chunk-77CWTJH2.mjs";
+  isDismissedFromOutside
+} from "./chunks/chunk-VRGM4NDC.mjs";
+import "./chunks/chunk-6CKTKDN6.mjs";
 import {
   readPositioningOptions
-} from "./chunks/chunk-G5VWPLJK.mjs";
+} from "./chunks/chunk-FYEQT2O2.mjs";
+import {
+  createLiveRegion
+} from "./chunks/chunk-3OL2GCQZ.mjs";
+import "./chunks/chunk-NB5GAKZS.mjs";
+import "./chunks/chunk-3N7GYGVR.mjs";
 import {
   setArrayValues,
   setScalarValue
-} from "./chunks/chunk-422EUDLN.mjs";
+} from "./chunks/chunk-NLISW7U2.mjs";
+import {
+  dispatchInputValueEvent,
+  isInternalChangeEvent,
+  setElementValue,
+  trackFormControl
+} from "./chunks/chunk-26SH5X2E.mjs";
+import "./chunks/chunk-233FFHZ6.mjs";
 import {
   mountStringListBinding,
   readDatasetStringList,
   readUpdatedServerStringList
-} from "./chunks/chunk-ZGXHBDA3.mjs";
+} from "./chunks/chunk-JWFD6LO2.mjs";
 import {
   notifyChange
 } from "./chunks/chunk-EAQ6WQNO.mjs";
@@ -42,7 +61,6 @@ import {
   createMachine,
   createZagLiveHook,
   dataAttr,
-  disableTextSelection,
   getBoolean,
   getEventKey,
   getNativeEvent,
@@ -56,47 +74,12 @@ import {
   mergeWithDefault,
   partSelector,
   query,
-  queryAll,
-  restoreTextSelection,
-  setElementValue
-} from "./chunks/chunk-ZEER4TUN.mjs";
+  queryAll
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+date-picker@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-picker/dist/date-picker.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+date-picker@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/date-picker/dist/date-picker.anatomy.mjs
 var anatomy = createAnatomy("date-picker").parts("clearTrigger", "content", "control", "input", "label", "monthSelect", "nextTrigger", "positioner", "presetTrigger", "previousTrigger", "rangeText", "root", "table", "tableBody", "tableCell", "tableCellTrigger", "tableHead", "tableHeader", "tableRow", "trigger", "view", "viewControl", "viewTrigger", "yearSelect");
 var parts = anatomy.build();
-
-// ../node_modules/.pnpm/@zag-js+date-picker@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-picker/dist/date-picker.dom.mjs
-var getLabelId = (ctx, index) => ctx.ids?.label?.(index) ?? `${ctx.id}:label:${index}`;
-var getTableId = (ctx, id) => ctx.ids?.table?.(id) ?? `${ctx.id}:table:${id}`;
-var getContentId = (ctx) => ctx.ids?.content ?? `${ctx.id}:content`;
-var getCellTriggerId = (ctx, id) => ctx.ids?.cellTrigger?.(id) ?? `${ctx.id}:cell-trigger:${id}`;
-var getPreviousTriggerId = (ctx, view) => ctx.ids?.previousTrigger?.(view) ?? `${ctx.id}:previous:${view}`;
-var getNextTriggerId = (ctx, view) => ctx.ids?.nextTrigger?.(view) ?? `${ctx.id}:next:${view}`;
-var getViewTriggerId = (ctx, view) => ctx.ids?.viewTrigger?.(view) ?? `${ctx.id}:view:${view}`;
-var getInputId = (ctx, index) => ctx.ids?.input?.(index) ?? `${ctx.id}:input:${index}`;
-var getTriggerId = (ctx) => ctx.ids?.trigger ?? `${ctx.id}:trigger`;
-var getMonthSelectId = (ctx) => ctx.ids?.monthSelect ?? `${ctx.id}:month-select`;
-var getYearSelectId = (ctx) => ctx.ids?.yearSelect ?? `${ctx.id}:year-select`;
-var getFocusedCell = (ctx, view) => query(getContentEl(ctx), `[${parts.tableCellTrigger.attr}][data-view=${view}][data-focus]:not([data-outside-range])`);
-var getTriggerEl = (ctx) => ctx.query(ctx.selector(parts.trigger));
-var getContentEl = (ctx) => ctx.query(ctx.selector(parts.content));
-var getInputEls = (ctx) => queryAll(getControlEl(ctx), `[${parts.input.attr}]`);
-var getYearSelectEl = (ctx) => ctx.query(ctx.selector(parts.yearSelect));
-var getMonthSelectEl = (ctx) => ctx.query(ctx.selector(parts.monthSelect));
-var getClearTriggerEl = (ctx) => ctx.query(ctx.selector(parts.clearTrigger));
-var getPositionerEl = (ctx) => ctx.query(ctx.selector(parts.positioner));
-var getControlEl = (ctx) => ctx.query(ctx.selector(parts.control));
-var focusInputEl = (ctx) => {
-  const inputEls = getInputEls(ctx);
-  if (inputEls.length === 0) {
-    getTriggerEl(ctx)?.focus({ preventScroll: true });
-    return;
-  }
-  const lastIndexWithValue = inputEls.findLastIndex((inputEl2) => inputEl2.value !== "");
-  const inputEl = inputEls[Math.max(lastIndexWithValue, 0)];
-  inputEl?.focus({ preventScroll: true });
-  inputEl?.setSelectionRange(inputEl.value.length, inputEl.value.length);
-};
 
 // ../node_modules/.pnpm/@internationalized+date@3.12.1/node_modules/@internationalized/date/dist/private/utils.mjs
 function $09ec6a572d60460f$export$842a2cf37af977e1(amount, numerator) {
@@ -352,9 +335,6 @@ function $ad063034c8620db8$export$ea840f5a6dda8147(a, b) {
 function $ad063034c8620db8$export$dbc69fd56b53d5e(a, b) {
   return a.isEqual?.(b) ?? b.isEqual?.(a) ?? a.identifier === b.identifier;
 }
-function $ad063034c8620db8$export$629b0a497aa65267(date, timeZone) {
-  return $ad063034c8620db8$export$ea39ec197993aef0(date, $ad063034c8620db8$export$d0bdf45af03a6ea3(timeZone));
-}
 var $ad063034c8620db8$var$DAY_MAP = {
   sun: 0,
   mon: 1,
@@ -419,11 +399,6 @@ function $ad063034c8620db8$export$42c81a444fbfb5d4(date, locale, firstDayOfWeek)
   let dayOfWeek = $ad063034c8620db8$export$2061056d06d7cdf7(date, locale, firstDayOfWeek);
   return date.subtract({
     days: dayOfWeek
-  });
-}
-function $ad063034c8620db8$export$ef8b6d9133084f4e(date, locale, firstDayOfWeek) {
-  return $ad063034c8620db8$export$42c81a444fbfb5d4(date, locale, firstDayOfWeek).add({
-    days: 6
   });
 }
 var $ad063034c8620db8$var$cachedRegions = /* @__PURE__ */ new Map();
@@ -1387,7 +1362,7 @@ function $12a3c853105e5a70$var$getResolvedHourCycle(locale, options) {
   throw new Error("Unexpected hour cycle result");
 }
 
-// ../node_modules/.pnpm/@zag-js+date-utils@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-utils/dist/constrain.mjs
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/date/constrain.mjs
 function withCalendarDate(date, next) {
   return date.set({
     year: next.year,
@@ -1444,7 +1419,7 @@ function constrainValue(date, minValue, maxValue) {
   return withCalendarDate(date, constrainedDateOnly);
 }
 
-// ../node_modules/.pnpm/@zag-js+date-utils@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-utils/dist/align.mjs
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/date/align.mjs
 function alignDate(date, alignment, duration, locale, min, max) {
   switch (alignment) {
     case "start":
@@ -1456,15 +1431,26 @@ function alignDate(date, alignment, duration, locale, min, max) {
   }
 }
 
-// ../node_modules/.pnpm/@zag-js+date-utils@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-utils/dist/assertion.mjs
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/date/assertion.mjs
 function isDateEqual(dateA, dateB) {
   if (dateA == null || dateB == null) return dateA === dateB;
   if (!("hour" in dateA) && !("hour" in dateB)) return $ad063034c8620db8$export$ea39ec197993aef0(dateA, dateB);
   return $d07e34cce18680fd$export$b21e0b124e224484(dateA).compare($d07e34cce18680fd$export$b21e0b124e224484(dateB)) === 0;
 }
-function isDateUnavailable(date, isUnavailable, locale, minValue, maxValue) {
+function matchesDate(date, matchers, locale) {
+  if (!matchers) return false;
+  return (Array.isArray(matchers) ? matchers : [matchers]).some((matcher) => matchesOne(date, matcher, locale));
+}
+function matchesOne(date, matcher, locale) {
+  if (typeof matcher === "function") return matcher(date, locale);
+  const day = $d07e34cce18680fd$export$93522d1a439f3617(date);
+  if ("weekday" in matcher) return matcher.weekday.includes($ad063034c8620db8$export$2061056d06d7cdf7(day, "en-US"));
+  if ("start" in matcher) return day.compare($d07e34cce18680fd$export$93522d1a439f3617(matcher.start)) >= 0 && day.compare($d07e34cce18680fd$export$93522d1a439f3617(matcher.end)) <= 0;
+  return $ad063034c8620db8$export$ea39ec197993aef0(day, matcher);
+}
+function isDateUnavailable(date, unavailable, locale, minValue, maxValue) {
   if (!date) return false;
-  if (isUnavailable?.(date, locale)) return true;
+  if (matchesDate(date, unavailable, locale)) return true;
   return isDateOutsideRange(date, minValue, maxValue);
 }
 function isDateOutsideRange(date, startDate, endDate) {
@@ -1479,7 +1465,7 @@ function isNextRangeInvalid(endDate, minValue, maxValue) {
   return $ad063034c8620db8$export$ea39ec197993aef0(nextDate, endDate) || isDateOutsideRange(nextDate, minValue, maxValue);
 }
 
-// ../node_modules/.pnpm/@zag-js+date-utils@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-utils/dist/duration.mjs
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/date/duration.mjs
 function getUnitDuration(duration) {
   let clone = { ...duration };
   for (let key in clone) clone[key] = 1;
@@ -1492,7 +1478,7 @@ function getEndDate(startDate, duration) {
   return startDate.add(clone);
 }
 
-// ../node_modules/.pnpm/@zag-js+date-utils@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-utils/dist/get-era-format.mjs
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/date/get-era-format.mjs
 function getEraFormat(date) {
   if (!date) return void 0;
   const id = date.calendar.identifier;
@@ -1500,7 +1486,7 @@ function getEraFormat(date) {
   return "short";
 }
 
-// ../node_modules/.pnpm/@zag-js+date-utils@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-utils/dist/formatter.mjs
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/date/formatter.mjs
 function getDayFormatter(locale, timeZone, referenceDate) {
   const date = referenceDate ?? $d07e34cce18680fd$export$b21e0b124e224484($ad063034c8620db8$export$d0bdf45af03a6ea3(timeZone));
   return new $12a3c853105e5a70$export$ad991b66133851cf(locale, {
@@ -1524,7 +1510,7 @@ function getMonthFormatter(locale, timeZone, referenceDate) {
   });
 }
 
-// ../node_modules/.pnpm/@zag-js+date-utils@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-utils/dist/format.mjs
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/date/format.mjs
 function formatRange(startDate, endDate, formatter, toString, timeZone) {
   let parts3 = formatter.formatRangeToParts(startDate.toDate(timeZone), endDate.toDate(timeZone));
   let separatorIndex = -1;
@@ -1548,7 +1534,7 @@ function formatSelectedDate(startDate, endDate, locale, timeZone) {
   return formatRange(start, end, formatter, (start2, end2) => `${start2} \u2013 ${end2}`, timeZone);
 }
 
-// ../node_modules/.pnpm/@zag-js+date-utils@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-utils/dist/date-month.mjs
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/date/date-month.mjs
 var daysOfTheWeek = [
   "sun",
   "mon",
@@ -1613,48 +1599,41 @@ function getWeekDays(date, startOfWeekProp, timeZone, locale) {
 }
 function getMonthNames(locale, format = "long", referenceDate) {
   if (!referenceDate || referenceDate.calendar.identifier === "gregory" || referenceDate.calendar.identifier === "iso8601") {
-    const date = new Date(2021, 0, 1);
+    const date2 = new Date(2021, 0, 1);
     const monthNames2 = [];
     for (let i = 0; i < 12; i++) {
-      monthNames2.push(date.toLocaleString(locale, { month: format }));
-      date.setMonth(date.getMonth() + 1);
+      monthNames2.push(date2.toLocaleString(locale, { month: format }));
+      date2.setMonth(date2.getMonth() + 1);
     }
     return monthNames2;
   }
-  const monthCount = referenceDate.calendar.getMonthsInYear(referenceDate);
+  const date = $d07e34cce18680fd$export$93522d1a439f3617(referenceDate);
+  const monthCount = date.calendar.getMonthsInYear(date);
   const formatter = new $12a3c853105e5a70$export$ad991b66133851cf(locale, {
     month: format,
-    calendar: referenceDate.calendar.identifier
+    calendar: date.calendar.identifier,
+    timeZone: "UTC"
   });
   const monthNames = [];
   for (let month = 1; month <= monthCount; month++) {
-    const d = referenceDate.set({ month });
+    const d = date.set({ month });
     monthNames.push(formatter.format(d.toDate("UTC")));
   }
   return monthNames;
 }
 function getWeekOfYear(date, locale) {
   const mondayOfWeek = $ad063034c8620db8$export$42c81a444fbfb5d4(date, locale, "mon");
-  const year = mondayOfWeek.year;
-  const jan4 = mondayOfWeek.set({
+  const jan4 = mondayOfWeek.add({ days: 3 }).set({
     month: 1,
     day: 4
   });
   const week1Monday = $ad063034c8620db8$export$42c81a444fbfb5d4(jan4, locale, "mon");
   const julianMonday = mondayOfWeek.calendar.toJulianDay(mondayOfWeek);
   const julianWeek1 = week1Monday.calendar.toJulianDay(week1Monday);
-  if (julianMonday >= julianWeek1) return 1 + Math.floor((julianMonday - julianWeek1) / 7);
-  const prevJan4 = mondayOfWeek.set({
-    year: year - 1,
-    month: 1,
-    day: 4
-  });
-  const prevWeek1Monday = $ad063034c8620db8$export$42c81a444fbfb5d4(prevJan4, locale, "mon");
-  const julianPrevWeek1 = prevWeek1Monday.calendar.toJulianDay(prevWeek1Monday);
-  return 1 + Math.floor((julianMonday - julianPrevWeek1) / 7);
+  return 1 + Math.floor((julianMonday - julianWeek1) / 7);
 }
 
-// ../node_modules/.pnpm/@zag-js+date-utils@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-utils/dist/date-year.mjs
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/date/date-year.mjs
 function getYearsRange(range) {
   const years = [];
   for (let year = range.from; year <= range.to; year += 1) years.push(year);
@@ -1690,14 +1669,14 @@ function getDecadeRange(year) {
   return years;
 }
 
-// ../node_modules/.pnpm/@zag-js+date-utils@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-utils/dist/mutation.mjs
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/date/mutation.mjs
 function getTodayDate(timeZone, calendar) {
   const tod = $ad063034c8620db8$export$d0bdf45af03a6ea3(timeZone ?? $ad063034c8620db8$export$aa8b41735afcabd2());
   if (calendar) return $d07e34cce18680fd$export$b4a036af3fc0b032(tod, calendar);
   return tod;
 }
 
-// ../node_modules/.pnpm/@zag-js+date-utils@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-utils/dist/pagination.mjs
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/date/pagination.mjs
 function getAdjustedDateFn(visibleDuration, locale, minValue, maxValue) {
   return function getDate(options) {
     const { startDate, focusedDate } = options;
@@ -1773,7 +1752,7 @@ function getPreviousSection(focusedDate, startDate, larger, visibleDuration, loc
   });
 }
 
-// ../node_modules/.pnpm/@zag-js+date-utils@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-utils/dist/locale.mjs
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/date/locale.mjs
 var digitsCache = /* @__PURE__ */ new Map();
 function getLocaleDigits(locale) {
   let digits = digitsCache.get(locale);
@@ -1803,20 +1782,27 @@ function getLocaleSeparator(locale) {
   return separator;
 }
 
-// ../node_modules/.pnpm/@zag-js+date-utils@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-utils/dist/parse-date.mjs
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/date/parse-date.mjs
 var isValidYear = (year) => year != null && year.length === 4;
-var isValidMonth = (month) => month != null && parseFloat(month) <= 12;
-var isValidDay = (day) => day != null && parseFloat(day) <= 31;
+var isValidMonth = (month) => month != null && parseFloat(month) >= 1 && parseFloat(month) <= 12;
+var isValidDay = (day) => day != null && parseFloat(day) >= 1 && parseFloat(day) <= 31;
 function parseDateString(date, locale, timeZone) {
   let { year, month, day } = extract(createRegex(locale, timeZone), date) ?? {};
-  if (year != null || month != null || day != null) {
+  const hasMatch = year != null || month != null || day != null;
+  const typedDay = !!day;
+  if (hasMatch) {
     const curr = /* @__PURE__ */ new Date();
     year || (year = curr.getFullYear().toString());
     month || (month = (curr.getMonth() + 1).toString());
     day || (day = curr.getDate().toString());
   }
   if (!isValidYear(year)) year = normalizeYear(year);
-  if (isValidYear(year) && isValidMonth(month) && isValidDay(day)) return new $2aaf608024c21ca1$export$99faa760c7908e4f(+year, +month, +day);
+  if (isValidYear(year) && isValidMonth(month) && isValidDay(day)) {
+    const start = new $2aaf608024c21ca1$export$99faa760c7908e4f(+year, +month, 1);
+    const daysInMonth = start.calendar.getDaysInMonth(start);
+    if (typedDay && +day > daysInMonth) return void 0;
+    return start.set({ day: Math.min(+day, daysInMonth) });
+  }
   const time = Date.parse(date);
   if (!isNaN(time)) {
     const date2 = new Date(time);
@@ -1845,18 +1831,32 @@ function extract(pattern, str) {
   }, {});
 }
 
-// ../node_modules/.pnpm/@zag-js+date-utils@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-utils/dist/preset.mjs
-function getDateRangePreset(preset, locale, timeZone) {
+// ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/date/preset.mjs
+function getDateRangePreset(preset, locale, timeZone, startOfWeek) {
   const today = $d07e34cce18680fd$export$93522d1a439f3617($ad063034c8620db8$export$461939dd4422153(timeZone));
+  const weekStart = getStartOfWeek(today, locale, startOfWeek);
+  const lastWeekStart = weekStart.add({ weeks: -1 });
+  const lastMonth = today.add({ months: -1 });
+  const lastYear = today.add({ years: -1 });
+  const quarterStart = $ad063034c8620db8$export$a5a3b454ada2268e(today.add({ months: -((today.month - 1) % 3) }));
+  const lastQuarterStart = quarterStart.add({ months: -3 });
   switch (preset) {
     case "thisWeek":
-      return [$ad063034c8620db8$export$42c81a444fbfb5d4(today, locale), $ad063034c8620db8$export$ef8b6d9133084f4e(today, locale)];
+      return [weekStart, weekStart.add({ days: 6 })];
+    case "lastWeek":
+      return [lastWeekStart, lastWeekStart.add({ days: 6 })];
     case "thisMonth":
       return [$ad063034c8620db8$export$a5a3b454ada2268e(today), today];
+    case "lastMonth":
+      return [$ad063034c8620db8$export$a5a3b454ada2268e(lastMonth), $ad063034c8620db8$export$a2258d9c4118825c(lastMonth)];
     case "thisQuarter":
-      return [$ad063034c8620db8$export$a5a3b454ada2268e(today).add({ months: -((today.month - 1) % 3) }), today];
+      return [quarterStart, today];
+    case "lastQuarter":
+      return [lastQuarterStart, quarterStart.add({ days: -1 })];
     case "thisYear":
       return [$ad063034c8620db8$export$f91e89d3d0406102(today), today];
+    case "lastYear":
+      return [$ad063034c8620db8$export$f91e89d3d0406102(lastYear), $ad063034c8620db8$export$8b7aa55c66d5569e(lastYear)];
     case "last3Days":
       return [today.add({ days: -2 }), today];
     case "last7Days":
@@ -1867,20 +1867,45 @@ function getDateRangePreset(preset, locale, timeZone) {
       return [today.add({ days: -29 }), today];
     case "last90Days":
       return [today.add({ days: -89 }), today];
-    case "lastMonth":
-      return [$ad063034c8620db8$export$a5a3b454ada2268e(today.add({ months: -1 })), $ad063034c8620db8$export$a2258d9c4118825c(today.add({ months: -1 }))];
-    case "lastQuarter":
-      return [$ad063034c8620db8$export$a5a3b454ada2268e(today.add({ months: -((today.month - 1) % 3) - 3 })), $ad063034c8620db8$export$a2258d9c4118825c(today.add({ months: -((today.month - 1) % 3) - 1 }))];
-    case "lastWeek":
-      return [$ad063034c8620db8$export$42c81a444fbfb5d4(today, locale).add({ weeks: -1 }), $ad063034c8620db8$export$ef8b6d9133084f4e(today, locale).add({ weeks: -1 })];
-    case "lastYear":
-      return [$ad063034c8620db8$export$f91e89d3d0406102(today.add({ years: -1 })), $ad063034c8620db8$export$8b7aa55c66d5569e(today.add({ years: -1 }))];
     default:
       throw new Error(`Invalid date range preset: ${preset}`);
   }
 }
 
-// ../node_modules/.pnpm/@zag-js+date-picker@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-picker/dist/date-picker.utils.mjs
+// ../node_modules/.pnpm/@zag-js+date-picker@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/date-picker/dist/date-picker.dom.mjs
+var getLabelId = (ctx, index) => ctx.ids?.label?.(index) ?? `${ctx.id}:label:${index}`;
+var getTableId = (ctx, id) => ctx.ids?.table?.(id) ?? `${ctx.id}:table:${id}`;
+var getContentId = (ctx) => ctx.ids?.content ?? `${ctx.id}:content`;
+var getCellTriggerId = (ctx, id) => ctx.ids?.cellTrigger?.(id) ?? `${ctx.id}:cell-trigger:${id}`;
+var getPreviousTriggerId = (ctx, view) => ctx.ids?.previousTrigger?.(view) ?? `${ctx.id}:previous:${view}`;
+var getNextTriggerId = (ctx, view) => ctx.ids?.nextTrigger?.(view) ?? `${ctx.id}:next:${view}`;
+var getViewTriggerId = (ctx, view) => ctx.ids?.viewTrigger?.(view) ?? `${ctx.id}:view:${view}`;
+var getInputId = (ctx, index) => ctx.ids?.input?.(index) ?? `${ctx.id}:input:${index}`;
+var getTriggerId = (ctx) => ctx.ids?.trigger ?? `${ctx.id}:trigger`;
+var getMonthSelectId = (ctx) => ctx.ids?.monthSelect ?? `${ctx.id}:month-select`;
+var getYearSelectId = (ctx) => ctx.ids?.yearSelect ?? `${ctx.id}:year-select`;
+var getFocusedCell = (ctx, view) => query(getContentEl(ctx), `[${parts.tableCellTrigger.attr}][data-view=${view}][data-focus]:not([data-outside-range])`);
+var getTriggerEl = (ctx) => ctx.query(ctx.selector(parts.trigger));
+var getContentEl = (ctx) => ctx.query(ctx.selector(parts.content));
+var getInputEls = (ctx) => queryAll(getControlEl(ctx), `[${parts.input.attr}]`);
+var getYearSelectEl = (ctx) => ctx.query(ctx.selector(parts.yearSelect));
+var getMonthSelectEl = (ctx) => ctx.query(ctx.selector(parts.monthSelect));
+var getClearTriggerEl = (ctx) => ctx.query(ctx.selector(parts.clearTrigger));
+var getPositionerEl = (ctx) => ctx.query(ctx.selector(parts.positioner));
+var getControlEl = (ctx) => ctx.query(ctx.selector(parts.control));
+var focusInputEl = (ctx) => {
+  const inputEls = getInputEls(ctx);
+  if (inputEls.length === 0) {
+    getTriggerEl(ctx)?.focus({ preventScroll: true });
+    return;
+  }
+  const lastIndexWithValue = inputEls.findLastIndex((inputEl2) => inputEl2.value !== "");
+  const inputEl = inputEls[Math.max(lastIndexWithValue, 0)];
+  inputEl?.focus({ preventScroll: true });
+  inputEl?.setSelectionRange(inputEl.value.length, inputEl.value.length);
+};
+
+// ../node_modules/.pnpm/@zag-js+date-picker@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/date-picker/dist/date-picker.utils.mjs
 function adjustStartAndEndDate(value) {
   const [startDate, endDate] = value;
   let result;
@@ -1892,6 +1917,16 @@ function isDateWithinRange(date, value) {
   const [startDate, endDate] = value;
   if (!startDate || !endDate) return false;
   return startDate.compare(date) <= 0 && endDate.compare(date) >= 0;
+}
+function isSelectionAvailable(values, options) {
+  const { unavailable, locale, range, allowUnavailableInRange } = options;
+  if (!unavailable) return true;
+  const dates = sortDates(values);
+  if (dates.some((date) => matchesDate(date, unavailable, locale))) return false;
+  if (!range || allowUnavailableInRange || dates.length < 2) return true;
+  const [start, end] = dates;
+  for (let day = start.add({ days: 1 }); day.compare(end) < 0; day = day.add({ days: 1 })) if (matchesDate(day, unavailable, locale)) return false;
+  return true;
 }
 function sortDates(values) {
   return values.slice().filter((date) => date != null).sort((a, b) => a.compare(b));
@@ -2029,8 +2064,11 @@ var getVisibleRangeText = memo((opts) => [
     formatted: selectionMode === "range" ? `${start} - ${end}` : start
   };
 });
+function getTimeZone(prop) {
+  return prop("timeZone") ?? $ad063034c8620db8$export$aa8b41735afcabd2();
+}
 
-// ../node_modules/.pnpm/@zag-js+date-picker@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-picker/dist/date-picker.connect.mjs
+// ../node_modules/.pnpm/@zag-js+date-picker@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/date-picker/dist/date-picker.connect.mjs
 function connect(service, normalize) {
   const { state, context, prop, send, computed, scope } = service;
   const layer = context.get("layer");
@@ -2040,25 +2078,35 @@ function connect(service, normalize) {
   const focusedValue = context.get("focusedValue");
   const hoveredValue = context.get("hoveredValue");
   const hoveredRangeValue = hoveredValue ? adjustStartAndEndDate([selectedValue[0], hoveredValue]) : [];
-  const disabled = Boolean(prop("disabled"));
+  const disabled = Boolean(prop("disabled")) || context.get("fieldsetDisabled");
   const readOnly = Boolean(prop("readOnly"));
-  const invalid = Boolean(prop("invalid"));
   const interactive = computed("isInteractive");
   const empty = selectedValue.length === 0;
   const min = prop("min");
   const max = prop("max");
   const locale = prop("locale");
-  const timeZone = prop("timeZone");
+  const timeZone = getTimeZone(prop);
   const startOfWeek = prop("startOfWeek");
   const focused = state.matches("focused");
   const open = state.matches("open");
   const isRangePicker = prop("selectionMode") === "range";
   const isMultiPicker = prop("selectionMode") === "multiple";
-  const isDateUnavailableFn = prop("isDateUnavailable");
+  const unavailable = prop("unavailable");
   const maxSelectedDates = prop("maxSelectedDates");
+  function isAvailable2(values) {
+    if (prop("minView") !== "day") return true;
+    return isSelectionAvailable(values, {
+      unavailable,
+      locale,
+      range: isRangePicker,
+      allowUnavailableInRange: prop("allowUnavailableInRange")
+    });
+  }
+  const invalid = prop("invalid") ?? !isAvailable2(selectedValue);
+  const rangeStart = isRangePicker && context.get("activeIndex") === 1 ? selectedValue[0] : void 0;
   const isMaxSelected = isMultiPicker && maxSelectedDates != null && selectedValue.length >= maxSelectedDates;
   const currentPlacement = context.get("currentPlacement");
-  const currentPlacementSide = currentPlacement ? getPlacementSide(currentPlacement) : void 0;
+  const { side: currentPlacementSide, align: currentPlacementAlign } = getPlacementDetails(currentPlacement);
   const popperStyles = getPlacementStyles({
     ...prop("positioning"),
     placement: currentPlacement
@@ -2090,17 +2138,20 @@ function connect(service, normalize) {
     }));
   }
   function isUnavailable(date) {
-    return isDateUnavailable(date, isDateUnavailableFn, locale, min, max);
+    return isDateUnavailable(date, unavailable, locale, min, max);
+  }
+  function getToday() {
+    return getTodayDate(timeZone, focusedValue.calendar);
   }
   function focusMonth(month) {
-    const date = startValue ?? getTodayDate(timeZone, focusedValue.calendar);
+    const date = startValue ?? getToday();
     send({
       type: "FOCUS.SET",
       value: date.set({ month })
     });
   }
   function focusYear(year) {
-    const date = startValue ?? getTodayDate(timeZone, focusedValue.calendar);
+    const date = startValue ?? getToday();
     send({
       type: "FOCUS.SET",
       value: date.set({ year })
@@ -2167,11 +2218,16 @@ function connect(service, normalize) {
     };
     return cellState;
   }
+  const dayCellStates = /* @__PURE__ */ new Map();
+  const dayFormatter = getDayFormatter(locale, timeZone, focusedValue);
+  const todayValue = context.get("today");
   function getDayTableCellState(props) {
     const { value, disabled: disabled2, visibleRange = computed("visibleRange") } = props;
-    const formatter = getDayFormatter(locale, timeZone, focusedValue);
+    const key = `${value.calendar.identifier}|${value}|${visibleRange.start}|${!!disabled2}`;
+    const cached = dayCellStates.get(key);
+    if (cached) return cached;
     const unitDuration = getUnitDuration(computed("visibleDuration"));
-    const outsideDaySelectable = prop("outsideDaySelectable");
+    const allowOutsideDaySelection = prop("allowOutsideDaySelection");
     const end = visibleRange.start.add(unitDuration).subtract({ days: 1 });
     const isOutsideRange = isDateOutsideRange(value, visibleRange.start, end);
     const isInSelectedRange = isRangePicker && isDateWithinRange(value, selectedValue);
@@ -2184,19 +2240,20 @@ function connect(service, normalize) {
     const isSelected = selectedValue.some((date) => date != null && $ad063034c8620db8$export$ea39ec197993aef0(value, date));
     const cellState = {
       invalid: isDateOutsideRange(value, min, max),
-      disabled: disabled2 || !outsideDaySelectable && isOutsideRange || isDateOutsideRange(value, min, max) || isMaxSelected && !isSelected,
+      disabled: disabled2 || !allowOutsideDaySelection && isOutsideRange || isDateOutsideRange(value, min, max) || isMaxSelected && !isSelected,
       selected: isSelected,
-      unavailable: isDateUnavailable(value, isDateUnavailableFn, locale, min, max) && !disabled2,
+      unavailable: matchesDate(value, unavailable, locale) && !disabled2,
       outsideRange: isOutsideRange,
-      today: $ad063034c8620db8$export$629b0a497aa65267(value, timeZone),
+      today: todayValue != null && $ad063034c8620db8$export$ea39ec197993aef0(value, todayValue),
       weekend: $ad063034c8620db8$export$618d60ea299da42(value, locale),
       value,
-      valueText: formatter.format(value.toDate(timeZone)),
+      valueText: dayFormatter.format(value.toDate(timeZone)),
       get focused() {
-        return focusedValue != null && $ad063034c8620db8$export$ea39ec197993aef0(value, focusedValue) && (!cellState.outsideRange || outsideDaySelectable);
+        return focusedValue != null && $ad063034c8620db8$export$ea39ec197993aef0(value, focusedValue) && (!cellState.outsideRange || allowOutsideDaySelection);
       },
       get selectable() {
-        return !cellState.disabled && !cellState.unavailable;
+        if (cellState.disabled || cellState.unavailable) return false;
+        return !rangeStart || isAvailable2([rangeStart, value]);
       },
       inRange: isInSelectedRange || isInHoveredRange,
       firstInRange: isFirstInSelectedRange,
@@ -2205,6 +2262,7 @@ function connect(service, normalize) {
       firstInHoveredRange: isFirstInHoveredRange,
       lastInHoveredRange: isLastInHoveredRange
     };
+    dayCellStates.set(key, cellState);
     return cellState;
   }
   function getTableId$1(props) {
@@ -2224,7 +2282,8 @@ function connect(service, normalize) {
     return {
       ...getRootState(),
       placement: currentPlacement,
-      side: currentPlacementSide
+      side: currentPlacementSide,
+      align: currentPlacementAlign
     };
   }
   function getContentState() {
@@ -2234,7 +2293,17 @@ function connect(service, normalize) {
       hasNested: !!layer?.hasNested,
       inline: !!prop("inline"),
       placement: currentPlacement,
-      side: currentPlacementSide
+      side: currentPlacementSide,
+      align: currentPlacementAlign
+    };
+  }
+  function getRangeAttrs(cellState) {
+    const previewing = hoveredRangeValue.length > 0;
+    return {
+      "data-in-range": dataAttr(previewing ? cellState.inHoveredRange : cellState.inRange),
+      "data-range-start": dataAttr(previewing ? cellState.firstInHoveredRange : cellState.firstInRange),
+      "data-range-end": dataAttr(previewing ? cellState.lastInHoveredRange : cellState.lastInRange),
+      "data-in-hover-range": dataAttr(cellState.inHoveredRange)
     };
   }
   function getInputState(props = {}) {
@@ -2258,7 +2327,7 @@ function connect(service, normalize) {
     isMaxSelected,
     view: context.get("view"),
     getRangePresetValue(preset) {
-      return getDateRangePreset(preset, locale, timeZone);
+      return getDateRangePreset(preset, locale, timeZone, startOfWeek);
     },
     getWeekNumber(week) {
       const firstDay = week[0];
@@ -2299,17 +2368,19 @@ function connect(service, normalize) {
     }),
     visibleRange: computed("visibleRange"),
     selectToday() {
-      const value = constrainValue(getTodayDate(timeZone, focusedValue.calendar), min, max);
+      const value = constrainValue(getToday(), min, max);
       send({
         type: "VALUE.SET",
-        value: [value]
+        value: [value],
+        src: "script"
       });
     },
     setValue(values) {
       const computedValue = values.map((date) => constrainValue(date, min, max));
       send({
         type: "VALUE.SET",
-        value: computedValue
+        value: computedValue,
+        src: "script"
       });
     },
     setTime(time, index = 0) {
@@ -2326,14 +2397,16 @@ function connect(service, normalize) {
       values[index] = constrainValue(dateValue, min, max);
       send({
         type: "VALUE.SET",
-        value: values
+        value: values,
+        src: "script"
       });
     },
     clearValue(options = {}) {
       const { focus = true } = options;
       send({
         type: "VALUE.CLEAR",
-        focus
+        focus,
+        src: "script"
       });
     },
     setFocusedValue(value) {
@@ -2379,6 +2452,7 @@ function connect(service, normalize) {
       year: "numeric"
     }) {
       return new $12a3c853105e5a70$export$ad991b66133851cf(locale, {
+        timeZone,
         ...opts,
         calendar: value.calendar.identifier
       }).format(value.toDate(timeZone));
@@ -2455,6 +2529,7 @@ function connect(service, normalize) {
         "data-state": contentState.open ? "open" : "closed",
         "data-placement": contentState.placement,
         "data-side": contentState.side,
+        "data-align": contentState.align,
         "data-inline": dataAttr(contentState.inline),
         id: getContentId(scope),
         tabIndex: -1,
@@ -2485,7 +2560,7 @@ function connect(service, normalize) {
           const keyMap = {
             Enter() {
               if (!interactive) return;
-              if (view === "day" && isUnavailable(focusedValue)) return;
+              if (view === "day" && !getDayTableCellState({ value: focusedValue }).selectable) return;
               if (view === "month") {
                 if (!getMonthTableCellState({ value: focusedValue.month }).selectable) return;
               }
@@ -2680,7 +2755,7 @@ function connect(service, normalize) {
         "aria-label": translations.dayCell(cellState),
         "aria-disabled": ariaAttr(!cellState.selectable),
         "aria-invalid": ariaAttr(cellState.invalid),
-        "data-disabled": dataAttr(!cellState.selectable),
+        "data-disabled": dataAttr(cellState.disabled),
         "data-selectable": dataAttr(cellState.selectable),
         "data-selected": dataAttr(cellState.selected),
         "data-value": value.toString(),
@@ -2688,14 +2763,9 @@ function connect(service, normalize) {
         "data-today": dataAttr(cellState.today),
         "data-focus": dataAttr(cellState.focused),
         "data-unavailable": dataAttr(cellState.unavailable),
-        "data-range-start": dataAttr(cellState.firstInRange),
-        "data-range-end": dataAttr(cellState.lastInRange),
-        "data-in-range": dataAttr(cellState.inRange),
+        ...getRangeAttrs(cellState),
         "data-outside-range": dataAttr(cellState.outsideRange),
         "data-weekend": dataAttr(cellState.weekend),
-        "data-in-hover-range": dataAttr(cellState.inHoveredRange),
-        "data-hover-range-start": dataAttr(cellState.firstInHoveredRange),
-        "data-hover-range-end": dataAttr(cellState.lastInHoveredRange),
         onClick(event) {
           if (event.defaultPrevented) return;
           if (!interactive) return;
@@ -2755,12 +2825,7 @@ function connect(service, normalize) {
         "data-view": "month",
         "data-focus": dataAttr(cellState.focused),
         "data-outside-range": dataAttr(cellState.outsideRange),
-        "data-range-start": dataAttr(cellState.firstInRange),
-        "data-range-end": dataAttr(cellState.lastInRange),
-        "data-in-range": dataAttr(cellState.inRange),
-        "data-in-hover-range": dataAttr(cellState.inHoveredRange),
-        "data-hover-range-start": dataAttr(cellState.firstInHoveredRange),
-        "data-hover-range-end": dataAttr(cellState.lastInHoveredRange),
+        ...getRangeAttrs(cellState),
         onClick(event) {
           if (event.defaultPrevented) return;
           if (!interactive) return;
@@ -2819,12 +2884,7 @@ function connect(service, normalize) {
         "data-view": "year",
         "data-focus": dataAttr(cellState.focused),
         "data-outside-range": dataAttr(cellState.outsideRange),
-        "data-range-start": dataAttr(cellState.firstInRange),
-        "data-range-end": dataAttr(cellState.lastInRange),
-        "data-in-range": dataAttr(cellState.inRange),
-        "data-in-hover-range": dataAttr(cellState.inHoveredRange),
-        "data-hover-range-start": dataAttr(cellState.firstInHoveredRange),
-        "data-hover-range-end": dataAttr(cellState.lastInHoveredRange),
+        ...getRangeAttrs(cellState),
         onClick(event) {
           if (event.defaultPrevented) return;
           if (!interactive) return;
@@ -2900,7 +2960,10 @@ function connect(service, normalize) {
         onClick(event) {
           if (event.defaultPrevented) return;
           if (!interactive) return;
-          send({ type: "VALUE.CLEAR" });
+          send({
+            type: "VALUE.CLEAR",
+            src: "clear-trigger"
+          });
         }
       });
     },
@@ -2914,6 +2977,7 @@ function connect(service, normalize) {
         type: "button",
         "data-placement": triggerState.placement,
         "data-side": triggerState.side,
+        "data-align": triggerState.align,
         "aria-label": translations.trigger(triggerState.open),
         "aria-controls": getContentId(scope),
         "aria-expanded": triggerState.open,
@@ -2952,7 +3016,7 @@ function connect(service, normalize) {
         type: "button",
         disabled: isDisabled,
         "data-disabled": dataAttr(isDisabled),
-        "aria-label": translations.viewTrigger(view, hasNextView ? nextView : void 0),
+        "aria-description": hasNextView ? translations.viewTrigger(view, nextView) : void 0,
         onClick(event) {
           if (event.defaultPrevented) return;
           if (!interactive) return;
@@ -2978,6 +3042,8 @@ function connect(service, normalize) {
       return normalize.input({
         ...parts.input.attrs(scope.id),
         id: getInputId(scope, index),
+        "aria-labelledby": prop("field")?.labelId,
+        "aria-describedby": prop("field")?.ariaDescribedby,
         autoComplete: "off",
         autoCorrect: "off",
         spellCheck: "false",
@@ -2992,7 +3058,7 @@ function connect(service, normalize) {
         "aria-invalid": ariaAttr(inputState.invalid),
         "data-invalid": dataAttr(inputState.invalid),
         placeholder: prop("placeholder") || getInputPlaceholder(locale, translations.placeholder(locale)),
-        defaultValue: computed("valueAsString")[index],
+        defaultValue: computed("valueAsString")[index] ?? "",
         onBeforeInput(event) {
           const { data } = getNativeEvent(event);
           if (!isValidCharacter(data, separator, locale)) event.preventDefault();
@@ -3018,7 +3084,8 @@ function connect(service, normalize) {
             type: "INPUT.BLUR",
             value,
             index,
-            fixOnBlur
+            fixOnBlur,
+            src: "input-blur"
           });
         },
         onKeyDown(event) {
@@ -3026,12 +3093,12 @@ function connect(service, normalize) {
           if (!interactive) return;
           const exec = { Enter(event2) {
             if (isComposingEvent(event2)) return;
-            if (isUnavailable(focusedValue)) return;
             if (event2.currentTarget.value.trim() === "") return;
             send({
               type: "INPUT.ENTER",
               value: event2.currentTarget.value,
-              index
+              index,
+              src: "enter-key"
             });
           } }[event.key];
           if (exec) {
@@ -3040,11 +3107,13 @@ function connect(service, normalize) {
           }
         },
         onInput(event) {
+          if (isInternalChangeEvent(getNativeEvent(event))) return;
           const value = event.currentTarget.value;
           send({
             type: "INPUT.CHANGE",
             value: ensureValidCharacters(value, separator, locale),
-            index
+            index,
+            src: "input-change"
           });
         }
       });
@@ -3087,15 +3156,23 @@ function connect(service, normalize) {
       });
     },
     getPresetTriggerProps(props) {
-      const value = Array.isArray(props.value) ? props.value : getDateRangePreset(props.value, locale, timeZone);
-      const valueAsString = value.filter((item) => item != null).map((item) => item.toDate(timeZone).toDateString());
+      const value = Array.isArray(props.value) ? props.value : getDateRangePreset(props.value, locale, timeZone, startOfWeek);
+      const formatter = new $12a3c853105e5a70$export$ad991b66133851cf(locale, {
+        timeZone,
+        dateStyle: "long",
+        calendar: focusedValue.calendar.identifier
+      });
+      const valueAsString = value.filter((item) => item != null).map((item) => formatter.format(item.toDate(timeZone)));
+      const available = isAvailable2(value);
       return normalize.button({
         ...parts.presetTrigger.attrs(scope.id),
         "aria-label": translations.presetTrigger(valueAsString),
         type: "button",
+        disabled: !available || void 0,
+        "data-disabled": dataAttr(!available),
         onClick(event) {
           if (event.defaultPrevented) return;
-          if (!interactive) return;
+          if (!interactive || !available) return;
           send({
             type: "PRESET.CLICK",
             value,
@@ -3107,7 +3184,7 @@ function connect(service, normalize) {
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+date-picker@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-picker/dist/date-picker.machine.mjs
+// ../node_modules/.pnpm/@zag-js+date-picker@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/date-picker/dist/date-picker.machine.mjs
 var { and } = createGuards();
 function isDateArrayEqual(a, b) {
   if (a?.length !== b?.length) return false;
@@ -3120,14 +3197,14 @@ function getValueAsString(value, prop) {
     if (date == null) return "";
     return prop("format")(date, {
       locale: prop("locale"),
-      timeZone: prop("timeZone")
+      timeZone: getTimeZone(prop)
     });
   });
 }
 var machine = createMachine({
   props({ props }) {
     const locale = props.locale || "en-US";
-    const timeZone = props.timeZone || "UTC";
+    const timeZone = props.timeZone || $ad063034c8620db8$export$aa8b41735afcabd2();
     const selectionMode = props.selectionMode || "single";
     const numOfMonths = props.numOfMonths || 1;
     let calendar;
@@ -3150,11 +3227,10 @@ var machine = createMachine({
     return {
       locale,
       numOfMonths,
-      timeZone,
       selectionMode,
       minView,
       maxView,
-      outsideDaySelectable: false,
+      allowOutsideDaySelection: false,
       closeOnSelect: true,
       format(date, { locale: locale2, timeZone: timeZone2 }) {
         return new $12a3c853105e5a70$export$ad991b66133851cf(locale2, {
@@ -3169,6 +3245,10 @@ var machine = createMachine({
         return parseDateString(value2, locale2, timeZone2);
       },
       ...props,
+      disabled: props.disabled || props.field?.disabled,
+      invalid: props.invalid || props.field?.invalid,
+      required: props.required || props.field?.required,
+      readOnly: props.readOnly || props.field?.readOnly,
       focusedValue: typeof props.focusedValue === "undefined" ? void 0 : focusedValue,
       defaultFocusedValue: focusedValue,
       value,
@@ -3191,7 +3271,7 @@ var machine = createMachine({
       cellFocusFrame: AnimationFrame.create()
     };
   },
-  context({ prop, bindable, getContext }) {
+  context({ prop, bindable, getContext, getEvent }) {
     return {
       layer: bindable(() => ({ defaultValue: null })),
       focusedValue: bindable(() => ({
@@ -3213,6 +3293,7 @@ var machine = createMachine({
           });
         }
       })),
+      fieldsetDisabled: bindable(() => ({ defaultValue: false })),
       value: bindable(() => ({
         defaultValue: prop("defaultValue"),
         value: prop("value"),
@@ -3221,10 +3302,12 @@ var machine = createMachine({
         onChange(value) {
           const context = getContext();
           const valueAsString = getValueAsString(value, prop);
+          const reason = getEvent().src;
           prop("onValueChange")?.({
             value,
             valueAsString,
-            view: context.get("view")
+            view: context.get("view"),
+            reason
           });
         }
       })),
@@ -3242,6 +3325,10 @@ var machine = createMachine({
       })),
       hoveredValue: bindable(() => ({
         defaultValue: null,
+        isEqual: isDateEqual
+      })),
+      today: bindable(() => ({
+        defaultValue: prop("timeZone") ? getTodayDate(prop("timeZone")) : null,
         isEqual: isDateEqual
       })),
       view: bindable(() => ({
@@ -3264,7 +3351,7 @@ var machine = createMachine({
     };
   },
   computed: {
-    isInteractive: ({ prop }) => !prop("disabled") && !prop("readOnly"),
+    isInteractive: ({ prop, context }) => !prop("disabled") && !context.get("fieldsetDisabled") && !prop("readOnly"),
     visibleDuration: ({ prop }) => ({ months: prop("numOfMonths") }),
     endValue: ({ context, computed }) => getEndDate(context.get("startValue"), computed("visibleDuration")),
     visibleRange: ({ context, computed }) => ({
@@ -3276,25 +3363,22 @@ var machine = createMachine({
       startValue: context.get("startValue"),
       endValue: computed("endValue"),
       locale: prop("locale"),
-      timeZone: prop("timeZone"),
+      timeZone: getTimeZone(prop),
       selectionMode: prop("selectionMode")
     }),
     isPreviousVisibleRangeValid: ({ context, prop }) => !isPreviousRangeInvalid(context.get("startValue"), prop("min"), prop("max")),
     isNextVisibleRangeValid: ({ prop, computed }) => !isNextRangeInvalid(computed("endValue"), prop("min"), prop("max")),
     valueAsString: ({ context, prop }) => getValueAsString(context.get("value"), prop)
   },
-  effects: ["setupLiveRegion"],
+  effects: ["setupLiveRegion", "trackFormControl"],
+  entry: ["setToday"],
   exit: ["cancelFrames"],
   watch({ track, prop, context, action, computed }) {
     track([() => prop("locale")], () => {
       action(["setStartValue", "syncInputElement"]);
     });
     track([() => context.hash("focusedValue")], () => {
-      action([
-        "setStartValue",
-        "focusActiveCellIfNeeded",
-        "setHoveredValueIfKeyboard"
-      ]);
+      action(["setStartValue", "focusActiveCellIfNeeded"]);
     });
     track([() => context.hash("startValue")], () => {
       action([
@@ -3323,6 +3407,7 @@ var machine = createMachine({
     "VALUE.SET": { actions: ["setDateValue", "setFocusedDate"] },
     "VIEW.SET": { actions: ["setView"] },
     "FOCUS.SET": { actions: ["setFocusedDate"] },
+    "VALUE.RESET": { actions: ["setInitialValue", "syncInputElement"] },
     "VALUE.CLEAR": { actions: [
       "clearDateValue",
       "clearFocusedDate",
@@ -3387,7 +3472,7 @@ var machine = createMachine({
           actions: [
             "resetView",
             "focusFirstSelectedDate",
-            "focusActiveCell"
+            "setInitialFocus"
           ]
         },
         "TRIGGER.CLICK": [{
@@ -3398,7 +3483,7 @@ var machine = createMachine({
           actions: [
             "resetView",
             "focusFirstSelectedDate",
-            "focusActiveCell",
+            "setInitialFocus",
             "invokeOnOpen"
           ]
         }],
@@ -3410,7 +3495,7 @@ var machine = createMachine({
           actions: [
             "resetView",
             "focusFirstSelectedDate",
-            "focusActiveCell",
+            "setInitialFocus",
             "invokeOnOpen"
           ]
         }]
@@ -3424,7 +3509,7 @@ var machine = createMachine({
           actions: [
             "resetView",
             "focusFirstSelectedDate",
-            "focusActiveCell"
+            "setInitialFocus"
           ]
         },
         "TRIGGER.CLICK": [{
@@ -3435,7 +3520,7 @@ var machine = createMachine({
           actions: [
             "resetView",
             "focusFirstSelectedDate",
-            "focusActiveCell",
+            "setInitialFocus",
             "invokeOnOpen"
           ]
         }],
@@ -3447,7 +3532,7 @@ var machine = createMachine({
           actions: [
             "resetView",
             "focusFirstSelectedDate",
-            "focusActiveCell",
+            "setInitialFocus",
             "invokeOnOpen"
           ]
         }]
@@ -3456,7 +3541,7 @@ var machine = createMachine({
     open: {
       tags: ["open"],
       entry: ["resumeRangeSelection"],
-      effects: ["trackDismissableElement", "trackPositioning"],
+      effects: ["trackPopup", "trackPositioning"],
       exit: ["clearHoveredDate"],
       on: {
         "CONTROLLED.CLOSE": [
@@ -3611,7 +3696,8 @@ var machine = createMachine({
               "setActiveIndexToStart",
               "resetSelection",
               "setActiveIndexToEnd",
-              "focusNextDay"
+              "focusNextDay",
+              "previewFocusedDate"
             ]
           },
           {
@@ -3647,7 +3733,8 @@ var machine = createMachine({
             actions: [
               "setSelectedDate",
               "setActiveIndexToEnd",
-              "focusNextDay"
+              "focusNextDay",
+              "previewFocusedDate"
             ]
           },
           {
@@ -3673,70 +3760,70 @@ var machine = createMachine({
         "TABLE.ARROW_RIGHT": [
           {
             guard: "isMonthView",
-            actions: ["focusNextMonth"]
+            actions: ["focusNextMonth", "previewFocusedDate"]
           },
           {
             guard: "isYearView",
-            actions: ["focusNextYear"]
+            actions: ["focusNextYear", "previewFocusedDate"]
           },
-          { actions: ["focusNextDay", "setHoveredDate"] }
+          { actions: ["focusNextDay", "previewFocusedDate"] }
         ],
         "TABLE.ARROW_LEFT": [
           {
             guard: "isMonthView",
-            actions: ["focusPreviousMonth"]
+            actions: ["focusPreviousMonth", "previewFocusedDate"]
           },
           {
             guard: "isYearView",
-            actions: ["focusPreviousYear"]
+            actions: ["focusPreviousYear", "previewFocusedDate"]
           },
-          { actions: ["focusPreviousDay"] }
+          { actions: ["focusPreviousDay", "previewFocusedDate"] }
         ],
         "TABLE.ARROW_UP": [
           {
             guard: "isMonthView",
-            actions: ["focusPreviousMonthColumn"]
+            actions: ["focusPreviousMonthColumn", "previewFocusedDate"]
           },
           {
             guard: "isYearView",
-            actions: ["focusPreviousYearColumn"]
+            actions: ["focusPreviousYearColumn", "previewFocusedDate"]
           },
-          { actions: ["focusPreviousWeek"] }
+          { actions: ["focusPreviousWeek", "previewFocusedDate"] }
         ],
         "TABLE.ARROW_DOWN": [
           {
             guard: "isMonthView",
-            actions: ["focusNextMonthColumn"]
+            actions: ["focusNextMonthColumn", "previewFocusedDate"]
           },
           {
             guard: "isYearView",
-            actions: ["focusNextYearColumn"]
+            actions: ["focusNextYearColumn", "previewFocusedDate"]
           },
-          { actions: ["focusNextWeek"] }
+          { actions: ["focusNextWeek", "previewFocusedDate"] }
         ],
-        "TABLE.PAGE_UP": { actions: ["focusPreviousSection"] },
-        "TABLE.PAGE_DOWN": { actions: ["focusNextSection"] },
+        "TABLE.PAGE_UP": { actions: ["focusPreviousSection", "previewFocusedDate"] },
+        "TABLE.PAGE_DOWN": { actions: ["focusNextSection", "previewFocusedDate"] },
         "TABLE.HOME": [
           {
             guard: "isMonthView",
-            actions: ["focusFirstMonth"]
+            actions: ["focusFirstMonth", "previewFocusedDate"]
           },
           {
             guard: "isYearView",
-            actions: ["focusFirstYear"]
+            actions: ["focusFirstYear", "previewFocusedDate"]
           },
-          { actions: ["focusSectionStart"] }
+          { actions: ["focusSectionStart", "previewFocusedDate"] }
         ],
         "TABLE.END": [
           {
             guard: "isMonthView",
-            actions: ["focusLastMonth"]
+            actions: ["focusLastMonth", "previewFocusedDate"]
           },
           {
             guard: "isYearView",
-            actions: ["focusLastYear"]
+            actions: ["focusLastYear", "previewFocusedDate"]
           },
-          { actions: ["focusSectionEnd"] }
+          { actions: ["focusSectionEnd", "previewFocusedDate"] }
         ],
         "TRIGGER.CLICK": [{
           guard: "isOpenControlled",
@@ -3778,7 +3865,6 @@ var machine = createMachine({
   implementations: {
     guards: {
       isAboveMinView: ({ context, prop }) => isAboveMinView(context.get("view"), prop("minView")),
-      isDayView: ({ context, event }) => (event.view || context.get("view")) === "day",
       isMonthView: ({ context, event }) => (event.view || context.get("view")) === "month",
       isYearView: ({ context, event }) => (event.view || context.get("view")) === "year",
       isRangePicker: ({ prop }) => prop("selectionMode") === "range",
@@ -3825,39 +3911,53 @@ var machine = createMachine({
         }));
         return () => refs.get("announcer")?.destroy?.();
       },
-      trackDismissableElement({ scope, send, context, prop }) {
-        if (prop("inline")) return;
-        const getContentEl$1 = () => getContentEl(scope);
-        return trackDismissableElement(getContentEl$1, {
-          type: "popover",
-          defer: true,
-          getRootNode: scope.getRootNode,
-          onLayerChange(layer) {
-            context.set("layer", layer);
+      trackFormControl({ context, scope, send }) {
+        return trackFormControl(getInputEls(scope)[0], {
+          onFieldsetDisabledChange(disabled) {
+            context.set("fieldsetDisabled", disabled);
           },
-          exclude: [
+          onFormReset() {
+            send({
+              type: "VALUE.RESET",
+              src: "form-reset"
+            });
+          }
+        });
+      },
+      trackPopup({ scope, send, context, prop }) {
+        if (prop("inline")) return;
+        return trackPopup(() => getContentEl(scope), () => ({
+          type: "popover",
+          modal: false,
+          manageFocus: false,
+          id: scope.id,
+          parentId: prop("parentId"),
+          getRootNode: scope.getRootNode,
+          getTriggerEls: () => [
             ...getInputEls(scope),
             getTriggerEl(scope),
             getClearTriggerEl(scope)
           ],
-          onInteractOutside(event) {
-            context.set("restoreFocus", !event.detail.focusable);
-          },
-          onDismiss(event) {
+          persistentElements: prop("persistentElements"),
+          onLayerChange: (layer) => context.set("layer", layer),
+          onDismiss(details) {
+            const { reason } = details;
+            if (reason === "escape-key") {
+              send({
+                type: "TABLE.ESCAPE",
+                src: "escape-key",
+                focusVisible: true
+              });
+              return;
+            }
+            if (isDismissedFromOutside(details)) context.set("restoreFocus", !(details.focusable || details.contextmenu));
             send({
               type: "INTERACT_OUTSIDE",
-              src: getDismissReason(event)
-            });
-          },
-          onEscapeKeyDown(event) {
-            event.preventDefault();
-            send({
-              type: "TABLE.ESCAPE",
-              src: "escape-key",
-              focusVisible: true
+              src: reason,
+              focusVisible: false
             });
           }
-        });
+        }));
       }
     },
     actions: {
@@ -3878,7 +3978,7 @@ var machine = createMachine({
       announceValueText({ context, prop, refs }) {
         const value = context.get("value");
         const locale = prop("locale");
-        const timeZone = prop("timeZone");
+        const timeZone = getTimeZone(prop);
         let announceText;
         if (prop("selectionMode") === "range") {
           const [startDate, endDate] = value;
@@ -3913,7 +4013,7 @@ var machine = createMachine({
       syncInputElement({ scope, computed, refs }) {
         refs.get("syncFrame").request(() => {
           getInputEls(scope).forEach((inputEl, index) => {
-            setElementValue(inputEl, computed("valueAsString")[index] || "");
+            dispatchInputValueEvent(inputEl, { value: computed("valueAsString")[index] || "" });
           });
         });
       },
@@ -3936,10 +4036,20 @@ var machine = createMachine({
       setDateValue({ context, event, prop }) {
         if (!Array.isArray(event.value)) return;
         const value = event.value.map((date) => constrainValue(date, prop("min"), prop("max")));
+        if (!isAvailable(value, prop)) return;
         context.set("value", value);
       },
-      clearDateValue({ context }) {
+      clearDateValue({ context, event, prop }) {
+        if (prop("selectionMode") === "range" && event.index != null) {
+          const values = Array.from(context.get("value"));
+          values[event.index] = void 0;
+          context.set("value", values.some(Boolean) ? values : []);
+          return;
+        }
         context.set("value", []);
+      },
+      setInitialValue({ context }) {
+        context.set("value", context.initial("value") ?? []);
       },
       setSelectedDate(params) {
         const { context, event } = params;
@@ -3970,19 +4080,23 @@ var machine = createMachine({
           context.set("value", sortDates(values));
         }
       },
+      setToday({ context, prop }) {
+        context.set("today", getTodayDate(getTimeZone(prop), context.get("focusedValue").calendar));
+      },
       setHoveredDate({ context, event }) {
         context.set("hoveredValue", event.value);
       },
       clearHoveredDate({ context }) {
         context.set("hoveredValue", null);
       },
-      selectFocusedDate({ context, computed }) {
+      selectFocusedDate({ context, computed, prop }) {
         const values = Array.from(context.get("value"));
         const activeIndex = context.get("activeIndex");
         const existingValue = values[activeIndex];
         const newValue = context.get("focusedValue").copy();
         values[activeIndex] = preserveTime(existingValue, newValue);
-        context.set("value", adjustStartAndEndDate(values));
+        const nextValues = adjustStartAndEndDate(values);
+        if (isAvailable(nextValues, prop)) context.set("value", nextValues);
         const valueAsString = computed("valueAsString");
         context.set("inputValue", {
           index: activeIndex,
@@ -4052,7 +4166,7 @@ var machine = createMachine({
       clearFocusedDate(params) {
         const { context, prop } = params;
         const calendar = context.get("focusedValue").calendar;
-        setFocusedValue(params, getTodayDate(prop("timeZone"), calendar));
+        setFocusedValue(params, getTodayDate(getTimeZone(prop), calendar));
       },
       focusPreviousMonthColumn(params) {
         const { context, event } = params;
@@ -4104,6 +4218,15 @@ var machine = createMachine({
       resumeRangeSelection({ context, prop }) {
         if (prop("selectionMode") === "range" && context.get("value").length === 1) context.set("activeIndex", 1);
       },
+      setInitialFocus({ scope, context, event, refs, prop }) {
+        if (event.src === "input-click") return;
+        const initialFocusEl = prop("initialFocusEl");
+        refs.get("cellFocusFrame").request(() => {
+          const initialEl = typeof initialFocusEl === "function" ? initialFocusEl() : initialFocusEl;
+          if (initialEl === false) return;
+          (initialEl ?? getFocusedCell(scope, context.get("view")))?.focus({ preventScroll: true });
+        });
+      },
       focusActiveCell({ scope, context, event, refs }) {
         if (event.src === "input-click") return;
         refs.get("cellFocusFrame").request(() => {
@@ -4118,22 +4241,20 @@ var machine = createMachine({
           getFocusedCell(scope, view)?.focus({ preventScroll: true });
         });
       },
-      setHoveredValueIfKeyboard({ context, event, prop }) {
-        if (!(event.type.startsWith("TABLE.ARROW") || [
-          "TABLE.ENTER",
-          "TABLE.HOME",
-          "TABLE.END",
-          "TABLE.PAGE_UP",
-          "TABLE.PAGE_DOWN"
-        ].includes(event.type)) || prop("selectionMode") !== "range" || context.get("activeIndex") === 0) return;
-        context.set("hoveredValue", context.get("focusedValue").copy());
+      previewFocusedDate({ context, prop }) {
+        if (prop("selectionMode") !== "range" || context.get("activeIndex") !== 1) return;
+        const focusedValue = context.get("focusedValue");
+        const canEnd = isAvailable([context.get("value")[0], focusedValue], prop);
+        context.set("hoveredValue", canEnd ? focusedValue.copy() : null);
       },
-      restoreFocusToTrigger({ scope, event, refs }) {
+      restoreFocusToTrigger({ scope, event, refs, prop }) {
+        const finalFocusEl = prop("finalFocusEl");
+        if (finalFocusEl === false) return;
         const contentEl = getContentEl(scope);
         const focusOptions = getReturnFocusOptions(event);
         refs.get("focusFrame").request(() => {
           if (isFocusOutside(scope.getActiveElement(), [contentEl])) return;
-          getTriggerEl(scope)?.focus(focusOptions);
+          (finalFocusEl?.() ?? getTriggerEl(scope))?.focus(focusOptions);
         });
       },
       focusFirstInputElement({ scope, event, refs }) {
@@ -4151,11 +4272,15 @@ var machine = createMachine({
         refs.get("focusFrame").cancel();
         refs.get("cellFocusFrame").cancel();
       },
-      restoreFocusToInput({ scope, refs }) {
+      restoreFocusToInput({ scope, refs, prop }) {
+        const finalFocusEl = prop("finalFocusEl");
+        if (finalFocusEl === false) return;
         const contentEl = getContentEl(scope);
         refs.get("focusFrame").request(() => {
           if (isFocusOutside(scope.getActiveElement(), [contentEl])) return;
-          focusInputEl(scope);
+          const element = finalFocusEl?.();
+          if (element) element.focus({ preventScroll: true });
+          else focusInputEl(scope);
         });
       },
       syncMonthSelectElement({ scope, context }) {
@@ -4184,7 +4309,7 @@ var machine = createMachine({
         if (event.index == null) return;
         const date = prop("parse")(event.value, {
           locale: prop("locale"),
-          timeZone: prop("timeZone")
+          timeZone: getTimeZone(prop)
         });
         if (!date || !isValidDate(date)) return;
         setFocusedValue(params, date);
@@ -4193,7 +4318,7 @@ var machine = createMachine({
         if (event.index == null) return;
         let date = prop("parse")(event.value, {
           locale: prop("locale"),
-          timeZone: prop("timeZone")
+          timeZone: getTimeZone(prop)
         });
         if (!date || !isValidDate(date)) {
           if (event.value) date = context.get("focusedValue").copy();
@@ -4203,11 +4328,12 @@ var machine = createMachine({
         const values = Array.from(context.get("value"));
         values[event.index] = preserveTime(values[event.index], date);
         const adjustedValues = adjustStartAndEndDate(values);
-        context.set("value", adjustedValues);
-        const valueAsString = getValueAsString(adjustedValues, prop);
+        const nextValues = isAvailable(adjustedValues, prop) ? adjustedValues : context.get("value");
+        context.set("value", nextValues);
+        const valueAsString = getValueAsString(nextValues, prop);
         context.set("inputValue", {
           index: event.index,
-          value: valueAsString[event.index]
+          value: valueAsString[event.index] ?? ""
         });
       },
       resetView({ context }) {
@@ -4297,13 +4423,23 @@ function setAdjustedValue(ctx, value) {
   context.set("focusedValue", value.focusedDate);
 }
 function getReturnFocusOptions(event) {
-  return event.focusVisible ?? event.previousEvent?.focusVisible ? {
+  const focusVisible = event.focusVisible ?? event.previousEvent?.focusVisible;
+  return focusVisible == null ? { preventScroll: true } : {
     preventScroll: true,
-    focusVisible: true
-  } : { preventScroll: true };
+    focusVisible
+  };
+}
+function isAvailable(values, prop) {
+  if (prop("minView") !== "day") return true;
+  return isSelectionAvailable(values, {
+    unavailable: prop("unavailable"),
+    locale: prop("locale"),
+    range: prop("selectionMode") === "range",
+    allowUnavailableInRange: prop("allowUnavailableInRange")
+  });
 }
 
-// ../node_modules/.pnpm/@zag-js+date-picker@2.0.0-next.4_@internationalized+date@3.12.1/node_modules/@zag-js/date-picker/dist/date-picker.parse.mjs
+// ../node_modules/.pnpm/@zag-js+date-picker@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/date-picker/dist/date-picker.parse.mjs
 function parse(value) {
   if (Array.isArray(value)) return value.map((v) => parse(v));
   if (value instanceof Date) return new $2aaf608024c21ca1$export$99faa760c7908e4f(value.getFullYear(), value.getMonth() + 1, value.getDate());
@@ -4332,12 +4468,12 @@ function buildZagDatePickerTranslations(m) {
       m.viewTriggerYear
     );
   }
-  if (m.prevTriggerDay || m.prevTriggerMonth || m.prevTriggerYear) {
+  if (m.previousTriggerDay || m.previousTriggerMonth || m.previousTriggerYear) {
     t.previousTrigger = (view) => pickViewLabel(
       view,
-      m.prevTriggerDay,
-      m.prevTriggerMonth,
-      m.prevTriggerYear
+      m.previousTriggerDay,
+      m.previousTriggerMonth,
+      m.previousTriggerYear
     );
   }
   if (m.nextTriggerDay || m.nextTriggerMonth || m.nextTriggerYear) {
@@ -4577,8 +4713,8 @@ var DatePicker = class extends Component {
       const viewControl = dayView.querySelector(partSelector(parts2.viewControl));
       if (viewControl)
         this.spreadProps(viewControl, this.api.getViewControlProps({ view: "year" }));
-      const prevTrigger = dayView.querySelector(partSelector(parts2.previousTrigger));
-      if (prevTrigger) this.spreadProps(prevTrigger, this.api.getPreviousTriggerProps());
+      const previousTrigger = dayView.querySelector(partSelector(parts2.previousTrigger));
+      if (previousTrigger) this.spreadProps(previousTrigger, this.api.getPreviousTriggerProps());
       const viewTrigger = dayView.querySelector(partSelector(parts2.viewTrigger));
       if (viewTrigger) {
         this.spreadProps(viewTrigger, this.api.getViewTriggerProps());
@@ -4596,9 +4732,9 @@ var DatePicker = class extends Component {
       const viewControl = monthView.querySelector(partSelector(parts2.viewControl));
       if (viewControl)
         this.spreadProps(viewControl, this.api.getViewControlProps({ view: "month" }));
-      const prevTrigger = monthView.querySelector(partSelector(parts2.previousTrigger));
-      if (prevTrigger)
-        this.spreadProps(prevTrigger, this.api.getPreviousTriggerProps({ view: "month" }));
+      const previousTrigger = monthView.querySelector(partSelector(parts2.previousTrigger));
+      if (previousTrigger)
+        this.spreadProps(previousTrigger, this.api.getPreviousTriggerProps({ view: "month" }));
       const viewTrigger = monthView.querySelector(partSelector(parts2.viewTrigger));
       if (viewTrigger) {
         this.spreadProps(viewTrigger, this.api.getViewTriggerProps({ view: "month" }));
@@ -4614,9 +4750,9 @@ var DatePicker = class extends Component {
       const viewControl = yearView.querySelector(partSelector(parts2.viewControl));
       if (viewControl)
         this.spreadProps(viewControl, this.api.getViewControlProps({ view: "year" }));
-      const prevTrigger = yearView.querySelector(partSelector(parts2.previousTrigger));
-      if (prevTrigger)
-        this.spreadProps(prevTrigger, this.api.getPreviousTriggerProps({ view: "year" }));
+      const previousTrigger = yearView.querySelector(partSelector(parts2.previousTrigger));
+      if (previousTrigger)
+        this.spreadProps(previousTrigger, this.api.getPreviousTriggerProps({ view: "year" }));
       const decadeText = yearView.querySelector("[data-date-picker-decade]");
       if (decadeText) {
         const decade = this.api.getDecade();
@@ -4839,7 +4975,7 @@ var DatePickerHook = createZagLiveHook({
       readOnly: getBoolean(el, "readonly"),
       required: getBoolean(el, "required"),
       invalid: getBoolean(el, "invalid"),
-      outsideDaySelectable: getBoolean(el, "outsideDaySelectable"),
+      allowOutsideDaySelection: getBoolean(el, "outsideDaySelectable"),
       closeOnSelect: resolveCloseOnSelect(el),
       min: min ? tryParseDate(min, "min") : void 0,
       max: max ? tryParseDate(max, "max") : void 0,
@@ -4972,7 +5108,7 @@ var DatePickerHook = createZagLiveHook({
       readOnly: getBoolean(el, "readonly"),
       required: getBoolean(el, "required"),
       invalid: getBoolean(el, "invalid"),
-      outsideDaySelectable: getBoolean(el, "outsideDaySelectable"),
+      allowOutsideDaySelection: getBoolean(el, "outsideDaySelectable"),
       closeOnSelect: resolveCloseOnSelect(el),
       min: min ? tryParseDate(min, "min") : void 0,
       max: max ? tryParseDate(max, "max") : void 0,

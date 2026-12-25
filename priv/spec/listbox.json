@@ -5,13 +5,36 @@
   "generated": true,
   "parts": {
     "empty": {
-      "attrs": {}
+      "attrs": {
+        "aria-atomic": "state",
+        "aria-live": "state",
+        "data-listbox-empty": "props",
+        "dir": "structure",
+        "role": "structure"
+      }
     },
     "label": {
-      "attrs": {}
+      "attrs": {
+        "data-disabled": "state",
+        "data-listbox-label": "props",
+        "dir": "structure",
+        "id": "structure"
+      }
     },
     "input": {
-      "attrs": {}
+      "attrs": {
+        "aria-autocomplete": "state",
+        "aria-controls": "structure",
+        "aria-haspopup": "structure",
+        "autocomplete": "structure",
+        "autocorrect": "structure",
+        "data-disabled": "state",
+        "data-listbox-input": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "enterkeyhint": "structure",
+        "spellcheck": "structure"
+      }
     },
     "item": {
       "attrs": {}
@@ -23,22 +46,66 @@
       "attrs": {}
     },
     "itemGroup": {
-      "attrs": {}
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-disabled": "state",
+        "data-empty": "props",
+        "data-listbox-item-group": "props",
+        "data-orientation": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure"
+      }
     },
     "itemGroupLabel": {
-      "attrs": {}
+      "attrs": {
+        "data-listbox-item-group-label": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure"
+      }
     },
     "content": {
-      "attrs": {}
+      "attrs": {
+        "data-disabled": "state",
+        "data-empty": "props",
+        "data-layout": "props",
+        "data-listbox-content": "props",
+        "data-orientation": "props",
+        "dir": "structure",
+        "id": "structure"
+      }
     },
     "list": {
-      "attrs": {}
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-labelledby": "structure",
+        "data-disabled": "state",
+        "data-empty": "props",
+        "data-layout": "props",
+        "data-listbox-list": "props",
+        "data-orientation": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      }
     },
     "root": {
-      "attrs": {}
+      "attrs": {
+        "data-disabled": "state",
+        "data-listbox-root": "props",
+        "data-orientation": "props",
+        "dir": "structure"
+      }
     },
     "valueText": {
-      "attrs": {}
+      "attrs": {
+        "data-disabled": "state",
+        "data-listbox-value-text": "props",
+        "dir": "structure"
+      }
     }
   }
 }

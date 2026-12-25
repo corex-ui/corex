@@ -25,9 +25,6 @@ export class RadioGroup extends Component<Props, Api, Schema> {
     const labelEl = this.queryPart(parts.label);
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
 
-    const indicatorEl = this.queryPart(parts.indicator);
-    if (indicatorEl) this.spreadProps(indicatorEl, this.api.getIndicatorProps());
-
     this.el.querySelectorAll<HTMLElement>("[data-radio-group-item]").forEach((itemEl) => {
       const value = itemEl.dataset.value;
       if (value == null) return;
@@ -54,6 +51,12 @@ export class RadioGroup extends Component<Props, Api, Schema> {
         corexPart("radio-group", "item-hidden-input"),
         { root: itemEl }
       );
+      if (hiddenInputEl) {
+        this.spreadProps(
+          hiddenInputEl,
+          this.api.getItemHiddenInputProps({ value, disabled, invalid } as ItemProps)
+        );
+      }
       if (hiddenInputEl instanceof HTMLInputElement) {
         this.spreadProps(
           hiddenInputEl,

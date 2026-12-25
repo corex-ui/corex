@@ -32,11 +32,11 @@ defmodule Corex.SpecTest do
 
   describe "ignored_attrs/2" do
     test "returns only machine-owned attributes for the toggle root" do
+      # next.7 dropped `data-state` from toggle; `data-pressed` carries it.
       assert Spec.ignored_attrs("toggle", "root") == [
                "aria-pressed",
                "data-disabled",
-               "data-pressed",
-               "data-state"
+               "data-pressed"
              ]
     end
 

@@ -22,16 +22,16 @@ import {
   memo,
   mergeWithDefault,
   raf
-} from "./chunks/chunk-ZEER4TUN.mjs";
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+timer@2.0.0-next.4/node_modules/@zag-js/timer/dist/timer.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+timer@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/timer/dist/timer.anatomy.mjs
 var anatomy = createAnatomy("timer").parts("root", "area", "control", "item", "itemValue", "itemLabel", "actionTrigger", "separator");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+timer@2.0.0-next.4/node_modules/@zag-js/timer/dist/timer.dom.mjs
+// ../node_modules/.pnpm/@zag-js+timer@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/timer/dist/timer.dom.mjs
 var getAreaId = (ctx) => ctx.ids?.area ?? `${ctx.id}:area`;
 
-// ../node_modules/.pnpm/@zag-js+timer@2.0.0-next.4/node_modules/@zag-js/timer/dist/timer.connect.mjs
+// ../node_modules/.pnpm/@zag-js+timer@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/timer/dist/timer.connect.mjs
 var defaultTranslations = { areaLabel: (time, formattedTime) => `${time.days} days ${formattedTime.hours}:${formattedTime.minutes}:${formattedTime.seconds}` };
 var validActions = /* @__PURE__ */ new Set([
   "start",
@@ -47,7 +47,6 @@ function connect(service, normalize) {
   const paused = state.matches("paused");
   const time = computed("time");
   const formattedTime = computed("formattedTime");
-  const progressPercent = computed("progressPercent");
   function getActionTriggerState(props) {
     const { action } = props;
     if (!validActions.has(action)) throw new Error(`[zag-js] Invalid action: ${action}. Must be one of: ${Array.from(validActions).join(", ")}`);
@@ -67,7 +66,7 @@ function connect(service, normalize) {
     paused,
     time,
     formattedTime,
-    progressPercent,
+    progress: computed("progress"),
     start() {
       send({ type: "START" });
     },
@@ -140,125 +139,27 @@ function connect(service, normalize) {
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+timer@2.0.0-next.4/node_modules/@zag-js/timer/dist/timer.machine.mjs
-var machine = createMachine({
-  props({ props }) {
-    validateProps(props);
-    return {
-      interval: 1e3,
-      startMs: 0,
-      ...props
-    };
-  },
-  initialState({ prop }) {
-    return prop("autoStart") ? "running" : "idle";
-  },
-  context({ prop, bindable }) {
-    return { currentMs: bindable(() => ({ defaultValue: prop("startMs") })) };
-  },
-  watch({ track, send, prop }) {
-    track([() => prop("startMs")], () => {
-      send({ type: "RESTART" });
-    });
-  },
-  on: { RESTART: {
-    target: "running:temp",
-    actions: ["resetTime"]
-  } },
-  computed: {
-    time: ({ context }) => msToTime(context.get("currentMs")),
-    formattedTime: ({ computed }) => formatTime(computed("time")),
-    progressPercent: memo(({ context, prop }) => [
-      context.get("currentMs"),
-      prop("targetMs"),
-      prop("startMs"),
-      prop("countdown")
-    ], ([currentMs, targetMs = 0, startMs, countdown]) => {
-      const percent = countdown ? toPercent(currentMs, targetMs, startMs) : toPercent(currentMs, startMs, targetMs);
-      return clampValue(percent, 0, 1);
-    })
-  },
-  states: {
-    idle: { on: {
-      START: { target: "running" },
-      RESET: { actions: ["resetTime"] }
-    } },
-    "running:temp": {
-      effects: ["waitForNextTick"],
-      on: { CONTINUE: { target: "running" } }
-    },
-    running: {
-      effects: ["keepTicking"],
-      on: {
-        PAUSE: { target: "paused" },
-        TICK: [{
-          target: "idle",
-          guard: "hasReachedTarget",
-          actions: ["invokeOnComplete"]
-        }, { actions: ["updateTime", "invokeOnTick"] }],
-        RESET: { actions: ["resetTime"] }
-      }
-    },
-    paused: { on: {
-      RESUME: { target: "running" },
-      RESET: {
-        target: "idle",
-        actions: ["resetTime"]
-      }
-    } }
-  },
-  implementations: {
-    effects: {
-      keepTicking({ prop, send }) {
-        const interval = AnimationFrameInterval.create();
-        interval.start(prop("interval"), (deltaMs) => send({
-          type: "TICK",
-          deltaMs
-        }));
-        return interval.cancel;
-      },
-      waitForNextTick({ send }) {
-        return raf(() => send({ type: "CONTINUE" }));
-      }
-    },
-    actions: {
-      updateTime({ context, prop, event }) {
-        const sign = prop("countdown") ? -1 : 1;
-        const deltaMs = roundToInterval(event.deltaMs, prop("interval"));
-        context.set("currentMs", (prev) => {
-          const newValue = prev + sign * deltaMs;
-          let targetMs = prop("targetMs");
-          if (targetMs == null && prop("countdown")) targetMs = 0;
-          if (prop("countdown") && targetMs != null) return Math.max(newValue, targetMs);
-          else if (!prop("countdown") && targetMs != null) return Math.min(newValue, targetMs);
-          return newValue;
-        });
-      },
-      resetTime({ context, prop }) {
-        let targetMs = prop("targetMs");
-        if (targetMs == null && prop("countdown")) targetMs = 0;
-        context.set("currentMs", prop("startMs") ?? 0);
-      },
-      invokeOnTick({ context, prop, computed }) {
-        prop("onTick")?.({
-          value: context.get("currentMs"),
-          time: computed("time"),
-          formattedTime: computed("formattedTime")
-        });
-      },
-      invokeOnComplete({ prop }) {
-        prop("onComplete")?.();
-      }
-    },
-    guards: { hasReachedTarget: ({ context, prop }) => {
-      let targetMs = prop("targetMs");
-      if (targetMs == null && prop("countdown")) targetMs = 0;
-      if (targetMs == null) return false;
-      const currentMs = context.get("currentMs");
-      return prop("countdown") ? currentMs <= targetMs : currentMs >= targetMs;
-    } }
+// ../node_modules/.pnpm/@zag-js+timer@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/timer/dist/timer.utils.mjs
+function getTargetMs(prop) {
+  const targetMs = prop("targetMs");
+  if (targetMs == null && prop("countdown")) return 0;
+  return targetMs;
+}
+function getNextMs(currentMs, deltaMs, prop) {
+  const step = roundToInterval(deltaMs, prop("interval"));
+  const targetMs = getTargetMs(prop);
+  if (prop("countdown")) {
+    const next2 = currentMs - step;
+    return targetMs != null ? Math.max(next2, targetMs) : next2;
   }
-});
+  const next = currentMs + step;
+  return targetMs != null ? Math.min(next, targetMs) : next;
+}
+function hasReached(ms, prop) {
+  const targetMs = getTargetMs(prop);
+  if (targetMs == null) return false;
+  return prop("countdown") ? ms <= targetMs : ms >= targetMs;
+}
 function msToTime(ms) {
   const time = Math.max(0, ms);
   const milliseconds = time % 1e3;
@@ -307,6 +208,122 @@ function validateProps(props) {
   }
   if (countdown && targetMs == null && startMs != null && startMs <= 0) throw new Error(`[timer] Invalid countdown configuration: startMs (${startMs}) must be greater than 0 when no targetMs is provided.`);
 }
+
+// ../node_modules/.pnpm/@zag-js+timer@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/timer/dist/timer.machine.mjs
+var machine = createMachine({
+  props({ props }) {
+    validateProps(props);
+    return {
+      interval: 1e3,
+      startMs: 0,
+      ...props
+    };
+  },
+  initialState({ prop }) {
+    return prop("autoStart") ? "running" : "idle";
+  },
+  context({ prop, bindable }) {
+    return { currentMs: bindable(() => ({ defaultValue: prop("startMs") })) };
+  },
+  watch({ track, send, prop }) {
+    track([() => prop("startMs")], () => {
+      send({ type: "RESTART" });
+    });
+  },
+  on: { RESTART: {
+    target: "running:temp",
+    actions: ["resetTime"]
+  } },
+  computed: {
+    time: ({ context }) => msToTime(context.get("currentMs")),
+    formattedTime: ({ computed }) => formatTime(computed("time")),
+    progress: memo(({ context, prop }) => [
+      context.get("currentMs"),
+      prop("startMs"),
+      getTargetMs(prop)
+    ], ([currentMs, startMs, targetMs]) => {
+      if (targetMs == null) return 0;
+      return clampValue(toPercent(currentMs, startMs, targetMs), 0, 1);
+    })
+  },
+  states: {
+    idle: { on: {
+      START: [{
+        guard: "hasReachedTarget",
+        target: "running",
+        actions: ["resetTime"]
+      }, { target: "running" }],
+      RESET: { actions: ["resetTime"] }
+    } },
+    "running:temp": {
+      effects: ["waitForNextTick"],
+      on: { CONTINUE: { target: "running" } }
+    },
+    running: {
+      effects: ["keepTicking"],
+      on: {
+        PAUSE: { target: "paused" },
+        TICK: [{
+          guard: "willReachTarget",
+          target: "idle",
+          actions: [
+            "updateTime",
+            "invokeOnTick",
+            "invokeOnComplete"
+          ]
+        }, { actions: ["updateTime", "invokeOnTick"] }],
+        RESET: {
+          target: "idle",
+          actions: ["resetTime"]
+        }
+      }
+    },
+    paused: { on: {
+      RESUME: { target: "running" },
+      RESET: {
+        target: "idle",
+        actions: ["resetTime"]
+      }
+    } }
+  },
+  implementations: {
+    effects: {
+      keepTicking({ prop, send }) {
+        const interval = AnimationFrameInterval.create();
+        interval.start(prop("interval"), (deltaMs) => send({
+          type: "TICK",
+          deltaMs
+        }));
+        return interval.cancel;
+      },
+      waitForNextTick({ send }) {
+        return raf(() => send({ type: "CONTINUE" }));
+      }
+    },
+    actions: {
+      updateTime({ context, prop, event }) {
+        context.set("currentMs", getNextMs(context.get("currentMs"), event.deltaMs, prop));
+      },
+      resetTime({ context, prop }) {
+        context.set("currentMs", prop("startMs") ?? 0);
+      },
+      invokeOnTick({ context, prop, computed }) {
+        prop("onTick")?.({
+          value: context.get("currentMs"),
+          time: computed("time"),
+          formattedTime: computed("formattedTime")
+        });
+      },
+      invokeOnComplete({ prop }) {
+        prop("onComplete")?.();
+      }
+    },
+    guards: {
+      hasReachedTarget: ({ context, prop }) => hasReached(context.get("currentMs"), prop),
+      willReachTarget: ({ context, prop, event }) => hasReached(getNextMs(context.get("currentMs"), event.deltaMs, prop), prop)
+    }
+  }
+});
 
 // components/timer.ts
 function collapseStartIndex(vals) {
@@ -433,7 +450,7 @@ function machineState(api) {
   return {
     running: api.running,
     paused: api.paused,
-    progressPercent: api.progressPercent,
+    progress: api.progress,
     time: api.time,
     formattedTime: api.formattedTime
   };

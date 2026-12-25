@@ -858,10 +858,10 @@ defmodule E2eWeb.Demos.CarouselDemo do
     ~S"""
     <.carousel compound :let={ctx} item_count={2} class="carousel">
       <.carousel_root ctx={ctx}>
-        <.carousel_item_group ctx={ctx}>
+        <.carousel_viewport ctx={ctx}>
           <.carousel_item ctx={ctx} index={0}>First slide</.carousel_item>
           <.carousel_item ctx={ctx} index={1}>Second slide</.carousel_item>
-        </.carousel_item_group>
+        </.carousel_viewport>
         <.carousel_control ctx={ctx}>
           <.carousel_prev_trigger ctx={ctx}><.heroicon name="hero-arrow-left" /></.carousel_prev_trigger>
           <.carousel_indicator_group ctx={ctx}>
@@ -933,7 +933,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
     """
     <.carousel compound :let={ctx} item_count={3} class="carousel">
       <.carousel_root ctx={ctx}>
-        <.carousel_item_group ctx={ctx}>
+        <.carousel_viewport ctx={ctx}>
           <%= for {post, index} <- Enum.with_index(#{@posts_list_attr}) do %>
             <.carousel_item ctx={ctx} index={index}>
               <article>
@@ -943,7 +943,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
               </article>
             </.carousel_item>
           <% end %>
-        </.carousel_item_group>
+        </.carousel_viewport>
         <.carousel_control ctx={ctx}>
           <.carousel_prev_trigger ctx={ctx}><.heroicon name="hero-arrow-left" /></.carousel_prev_trigger>
           <.carousel_indicator_group ctx={ctx}>
@@ -964,7 +964,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
     ~H"""
     <.carousel :let={ctx} id="carousel-compound" compound item_count={3} class="carousel">
       <.carousel_root ctx={ctx}>
-        <.carousel_item_group ctx={ctx}>
+        <.carousel_viewport ctx={ctx}>
           <%= for {post, index} <- Enum.with_index(@posts) do %>
             <.carousel_item ctx={ctx} index={index}>
               <article class="flex flex-col gap-space-sm p-space-lg">
@@ -974,7 +974,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
               </article>
             </.carousel_item>
           <% end %>
-        </.carousel_item_group>
+        </.carousel_viewport>
         <.carousel_control ctx={ctx}>
           <.carousel_prev_trigger ctx={ctx}>
             <.heroicon name="hero-arrow-left" />

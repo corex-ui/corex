@@ -9,8 +9,9 @@
         "data-disabled": "state",
         "data-invalid": "state",
         "data-orientation": "props",
+        "data-readonly": "state",
+        "data-slider-root": "props",
         "dir": "structure",
-        "id": "structure",
         "style": "state"
       }
     },
@@ -19,6 +20,8 @@
         "data-disabled": "state",
         "data-invalid": "state",
         "data-orientation": "props",
+        "data-readonly": "state",
+        "data-slider-label": "props",
         "dir": "structure",
         "for": "structure",
         "id": "structure",
@@ -28,19 +31,22 @@
     "thumb": {
       "attrs": {
         "aria-disabled": "state",
-        "aria-label": "structure",
+        "aria-invalid": "state",
         "aria-labelledby": "structure",
         "aria-orientation": "structure",
+        "aria-readonly": "state",
         "aria-valuemax": "state",
         "aria-valuemin": "state",
         "aria-valuenow": "state",
         "aria-valuetext": "state",
         "data-disabled": "state",
         "data-index": "props",
+        "data-invalid": "state",
         "data-orientation": "props",
+        "data-readonly": "state",
+        "data-slider-thumb": "props",
         "dir": "structure",
         "draggable": "state",
-        "id": "structure",
         "role": "structure",
         "style": "state",
         "tabindex": "state"
@@ -51,8 +57,9 @@
         "data-disabled": "state",
         "data-invalid": "state",
         "data-orientation": "props",
-        "dir": "structure",
-        "id": "structure"
+        "data-readonly": "state",
+        "data-slider-value-text": "props",
+        "dir": "structure"
       }
     },
     "track": {
@@ -60,8 +67,9 @@
         "data-disabled": "state",
         "data-invalid": "state",
         "data-orientation": "props",
+        "data-readonly": "state",
+        "data-slider-track": "props",
         "dir": "structure",
-        "id": "structure",
         "style": "state"
       }
     },
@@ -70,8 +78,9 @@
         "data-disabled": "state",
         "data-invalid": "state",
         "data-orientation": "props",
+        "data-readonly": "state",
+        "data-slider-range": "props",
         "dir": "structure",
-        "id": "structure",
         "style": "state"
       }
     },
@@ -80,8 +89,9 @@
         "data-disabled": "state",
         "data-invalid": "state",
         "data-orientation": "props",
+        "data-readonly": "state",
+        "data-slider-control": "props",
         "dir": "structure",
-        "id": "structure",
         "style": "state"
       }
     },
@@ -89,6 +99,7 @@
       "attrs": {
         "aria-hidden": "structure",
         "data-orientation": "props",
+        "data-slider-marker-group": "props",
         "dir": "structure",
         "role": "structure",
         "style": "state"
@@ -98,9 +109,9 @@
       "attrs": {
         "data-disabled": "state",
         "data-orientation": "props",
+        "data-slider-marker": "props",
         "data-state": "state",
         "dir": "structure",
-        "id": "structure",
         "role": "structure",
         "style": "state"
       }
@@ -108,11 +119,24 @@
     "draggingIndicator": {
       "attrs": {
         "data-orientation": "props",
+        "data-slider-dragging-indicator": "props",
         "data-state": "state",
         "dir": "structure",
         "hidden": "state",
         "role": "structure",
         "style": "state"
+      }
+    },
+    "hiddenInput": {
+      "attrs": {
+        "data-slider-hidden-input": "props",
+        "disabled": "structure",
+        "form": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "name": "structure",
+        "type": "structure",
+        "value": "structure"
       }
     }
   }

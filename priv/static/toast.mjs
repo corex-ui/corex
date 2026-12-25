@@ -1,53 +1,79 @@
 import {
-  trackDismissableBranch
-} from "./chunks/chunk-QFEVWS4I.mjs";
-import "./chunks/chunk-JUMSO4NH.mjs";
+  trackDrag
+} from "./chunks/chunk-5PMDW55Y.mjs";
+import "./chunks/chunk-G37B2RO6.mjs";
+import "./chunks/chunk-XU6KMDRB.mjs";
+import {
+  trackPersistentLayer
+} from "./chunks/chunk-VRGM4NDC.mjs";
+import "./chunks/chunk-6CKTKDN6.mjs";
+import {
+  createLiveRegion
+} from "./chunks/chunk-3OL2GCQZ.mjs";
+import {
+  canScrollWithFinger
+} from "./chunks/chunk-6EUVTNTU.mjs";
+import "./chunks/chunk-NB5GAKZS.mjs";
+import "./chunks/chunk-233FFHZ6.mjs";
+import {
+  resizeObserverBorderBox
+} from "./chunks/chunk-GFZUNJEL.mjs";
 import {
   AnimationFrame,
   AnimationFrameTimeout,
   Component,
+  Timeout,
   VanillaMachine,
   addDomEvent,
+  addGlobalEvent,
   callAll,
   cloneTemplateChildren,
   compact,
   contains,
   corexPart,
   createAnatomy,
-  createGuards,
-  createMachine,
+  createSharedMutationObserver,
   createZagLiveHook,
   dataAttr,
   ensureProps,
   generateId,
   getBoolean,
   getDir,
+  getElementText,
   getEventTarget,
+  getNativeEvent,
   getNumber,
   getString,
-  getWindow,
   hasProp,
+  isEditableElement,
+  isHTMLElement,
+  isInputElement,
   mergeWithDefault,
   partSelector,
+  query,
   queryAll,
   raf,
-  resizeObserverBorderBox,
   runIfFn,
   setup,
   toPx,
   uuid,
   warn
-} from "./chunks/chunk-ZEER4TUN.mjs";
+} from "./chunks/chunk-BTA5ZNMK.mjs";
 
-// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/toast.anatomy.mjs
+// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toast/dist/toast.anatomy.mjs
 var anatomy = createAnatomy("toast").parts("group", "root", "content", "title", "description", "actionTrigger", "closeTrigger");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/toast.dom.mjs
-var getRegionId = (placement) => `toast-group-${placement}`;
+// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toast/dist/toast.dom.mjs
+var contentObserver = /* @__PURE__ */ createSharedMutationObserver({
+  childList: true,
+  subtree: true,
+  characterData: true
+});
+var getRegionId = (ctx, placement) => `toast-group:${ctx.id}:${placement}`;
 var getTitleId = (ctx) => `${ctx.id}:title`;
 var getDescriptionId = (ctx) => `${ctx.id}:description`;
-var getRegionEl = (ctx, placement) => ctx.getById(`toast-group-${placement}`);
+var getRegionEl = (ctx, placement) => ctx.getById(getRegionId(ctx, placement));
 var getToastEls = (ctx, placement) => queryAll(getRegionEl(ctx, placement), `[${parts.root.attr}]`);
 var getRootEl = (ctx) => ctx.query(ctx.selector(parts.root));
 var getContentEl = (ctx) => ctx.query(ctx.selector(parts.content));
@@ -55,27 +81,38 @@ var getTitleEl = (ctx) => ctx.query(ctx.selector(parts.title));
 var getDescriptionEl = (ctx) => ctx.query(ctx.selector(parts.description));
 function observeContent(contentEl, options) {
   const { onChange, onMutate } = options;
-  const win = getWindow(contentEl);
   const frame = AnimationFrame.create();
   const stopResizeObserver = resizeObserverBorderBox.observe(contentEl, () => frame.request(onChange));
-  const mutationObserver = new win.MutationObserver(() => {
+  const stopMutationObserver = contentObserver.observe(contentEl, () => {
     frame.cancel();
     onChange();
     onMutate?.();
   });
-  mutationObserver.observe(contentEl, {
-    childList: true,
-    subtree: true,
-    characterData: true
-  });
   return () => {
-    mutationObserver.disconnect();
+    stopMutationObserver();
     stopResizeObserver();
     frame.cancel();
   };
 }
+var isFiniteAnimation = (animation) => animation.effect?.getTiming().iterations !== Infinity;
+function waitForAnimations(getEls, onSettle) {
+  const frame = AnimationFrame.create();
+  let cancelled = false;
+  const check = () => {
+    const running = getEls().flatMap((el) => el.getAnimations?.() ?? []).filter(isFiniteAnimation);
+    if (!running.length) return onSettle();
+    Promise.allSettled(running.map((animation) => animation.finished)).then(() => {
+      if (!cancelled) frame.request(check);
+    });
+  };
+  frame.request(check);
+  return () => {
+    cancelled = true;
+    frame.cancel();
+  };
+}
 
-// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/toast.utils.mjs
+// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toast/dist/toast.utils.mjs
 var defaultTimeouts = {
   info: 5e3,
   error: 5e3,
@@ -126,10 +163,7 @@ function getGroupPlacementStyle(service, placement) {
 }
 function getPlacementStyle(service, visible) {
   const { prop, context, computed } = service;
-  const parent = prop("parent");
-  const placement = parent.computed("placement");
-  const { gap } = parent.prop("store").attrs;
-  const [side] = placement.split("-");
+  const [side] = prop("parent").computed("placement").split("-");
   const mounted = context.get("mounted");
   const height = computed("height");
   const frontmost = computed("frontmost");
@@ -139,7 +173,7 @@ function getPlacementStyle(service, visible) {
   const type = prop("type");
   const totalDuration = getToastDuration(prop("duration"), type);
   const duration = type === "loading" || !Number.isFinite(totalDuration) ? Number.MAX_SAFE_INTEGER : totalDuration;
-  const offset = computed("heightIndex") * gap + computed("heightBefore");
+  const offset = computed("offset");
   const swipeOffset = context.get("swipeOffset");
   const swipedOut = !visible ? context.get("swipeDirection") : null;
   const exiting = !visible && !swipedOut;
@@ -260,8 +294,37 @@ function setHeight(parent, item) {
     ];
   });
 }
+function getDefaultSwipeDirections(placement, dir = "ltr") {
+  const [side, align] = placement.split("-");
+  const directions = [side === "top" ? "up" : "down"];
+  if (align) {
+    const towardEnd = align === "end";
+    directions.push(towardEnd !== (dir === "rtl") ? "right" : "left");
+  }
+  return directions;
+}
+function isTwoWay(directions, direction) {
+  return (direction === "left" || direction === "right" ? ["left", "right"] : ["up", "down"]).every((each) => directions.includes(each));
+}
+function getPartText(value, el) {
+  if (typeof value === "string") return value.trim();
+  if (value == null || value === false || !el) return "";
+  return getElementText(el);
+}
+function getAnnouncement(toast, rootEl) {
+  const titleEl = query(rootEl, `[${parts.title.attr}]`);
+  const descriptionEl = query(rootEl, `[${parts.description.attr}]`);
+  return [getPartText(toast.title, titleEl), getPartText(toast.description, descriptionEl)].filter(Boolean).join(". ");
+}
+function removeHeight(parent, id) {
+  parent.context.set("heights", (prev) => {
+    if (!prev.some((i) => i.id === id)) return prev;
+    return prev.filter((i) => i.id !== id);
+  });
+}
 
-// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/toast-group.connect.mjs
+// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toast/dist/toast-group.connect.mjs
+var KEY_PREFIX_RE = /Key|Digit/g;
 function groupConnect(service, normalize) {
   const { context, prop, send, refs, computed, scope } = service;
   function getGroupState() {
@@ -284,7 +347,7 @@ function groupConnect(service, normalize) {
     getGroupProps(options = {}) {
       const { label = "Notifications" } = options;
       const { hotkey } = prop("store").attrs;
-      const hotkeyLabel = hotkey.join("+").replace(/Key/g, "").replace(/Digit/g, "");
+      const hotkeyLabel = hotkey.join("+").replace(KEY_PREFIX_RE, "");
       const { placement, side, align } = getGroupState();
       return normalize.element({
         ...parts.group.attrs(scope.id),
@@ -292,33 +355,30 @@ function groupConnect(service, normalize) {
         tabIndex: -1,
         role: "region",
         "aria-label": `${label}, ${placement} (${hotkeyLabel})`,
-        id: getRegionId(placement),
+        id: getRegionId(scope, placement),
         "data-placement": placement,
         "data-side": side,
         "data-align": align,
-        "aria-live": "polite",
-        "aria-relevant": "additions text",
-        "aria-atomic": "false",
         style: getGroupPlacementStyle(service, placement),
-        onMouseEnter() {
-          if (refs.get("ignoreMouseTimer").isActive()) return;
+        onMouseEnter(event) {
           send({
             type: "REGION.POINTER_ENTER",
-            placement
+            placement,
+            position: getPointerPosition(event)
           });
         },
-        onMouseMove() {
-          if (refs.get("ignoreMouseTimer").isActive()) return;
+        onMouseMove(event) {
           send({
             type: "REGION.POINTER_ENTER",
-            placement
+            placement,
+            position: getPointerPosition(event)
           });
         },
-        onMouseLeave() {
-          if (refs.get("ignoreMouseTimer").isActive()) return;
+        onMouseLeave(event) {
           send({
             type: "REGION.POINTER_LEAVE",
-            placement
+            placement,
+            position: getPointerPosition(event)
           });
         },
         onFocus(event) {
@@ -337,11 +397,15 @@ function groupConnect(service, normalize) {
     }
   };
 }
+var getPointerPosition = (event) => ({
+  x: event.clientX,
+  y: event.clientY
+});
 
-// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/toast-group.machine.mjs
-var { guards, createMachine: createMachine2 } = setup();
-var { and } = guards;
-var groupMachine = createMachine2({
+// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toast/dist/toast-group.machine.mjs
+var { and, createMachine } = setup();
+var ANNOUNCE_BATCH_MS = 100;
+var groupMachine = createMachine({
   props({ props }) {
     return {
       dir: "ltr",
@@ -358,7 +422,9 @@ var groupMachine = createMachine2({
       lastFocusedEl: null,
       isFocusWithin: false,
       isPointerWithin: false,
-      ignoreMouseTimer: AnimationFrame.create(),
+      isWindowBlurred: false,
+      pointerPosition: null,
+      layoutSettleCleanup: null,
       dismissableCleanup: void 0
     };
   },
@@ -371,7 +437,8 @@ var groupMachine = createMachine2({
       })),
       heights: bindable(() => ({
         defaultValue: [],
-        sync: true
+        sync: true,
+        hash: (heights) => heights.map((h) => `${h.id}:${h.height}`).join(",")
       }))
     };
   },
@@ -383,24 +450,29 @@ var groupMachine = createMachine2({
   effects: [
     "subscribeToStore",
     "subscribeToLayout",
-    "trackDocumentVisibility",
-    "trackHotKeyPress"
+    "trackPageIdle",
+    "trackHotKeyPress",
+    "announceToasts"
   ],
   watch({ track, context, action }) {
     track([() => context.hash("toasts")], () => {
       queueMicrotask(() => {
         action([
+          "removeStaleHeights",
           "collapsedIfEmpty",
-          "setDismissableBranch",
+          "trackPersistentLayer",
           "resetInteractionIfEmpty"
         ]);
       });
     });
+    track([() => context.hash("heights")], () => {
+      action(["waitForLayoutSettle"]);
+    });
   },
   exit: [
-    "clearDismissableBranch",
+    "clearPersistentLayer",
     "clearLastFocusedEl",
-    "clearMouseEventTimer"
+    "clearLayoutSettle"
   ],
   on: {
     PAUSE_ALL: { actions: ["pauseToasts"] },
@@ -420,32 +492,46 @@ var groupMachine = createMachine2({
       { actions: ["clearFocusWithin"] }
     ],
     "TOAST.DISMISS": { actions: ["moveFocusOnDismiss"] },
-    "TOAST.REMOVE": { actions: [
-      "removeToast",
-      "removeHeight",
-      "ignoreMouseEventsTemporarily"
-    ] },
+    "TOAST.REMOVE": { actions: ["removeToast", "waitForLayoutSettle"] },
     "TOAST.PAUSE": { actions: ["pauseToasts"] },
     "TOAST.SWIPE_END": { actions: ["resumeToasts"] }
   },
   states: {
     stack: { on: {
-      "REGION.POINTER_LEAVE": [{
-        guard: "isOverlapping",
-        target: "overlap",
-        actions: ["clearPointerWithin", "resumeToasts"]
-      }, { actions: ["clearPointerWithin", "resumeToasts"] }],
+      "REGION.POINTER_LEAVE": [
+        {
+          guard: "isLayoutSettling",
+          actions: ["setPointerPosition"]
+        },
+        {
+          guard: "isOverlapping",
+          target: "overlap",
+          actions: ["clearPointerWithin", "resumeToasts"]
+        },
+        { actions: ["clearPointerWithin", "resumeToasts"] }
+      ],
       "REGION.OVERLAP": { target: "overlap" },
       "REGION.FOCUS": { actions: ["setLastFocusedEl", "pauseToasts"] },
-      "REGION.POINTER_ENTER": { actions: ["setPointerWithin", "pauseToasts"] }
+      "REGION.POINTER_ENTER": { actions: [
+        "setPointerWithin",
+        "setPointerPosition",
+        "pauseToasts"
+      ] }
     } },
     overlap: { on: {
       "REGION.STACK": { target: "stack" },
       "REGION.POINTER_ENTER": {
         target: "stack",
-        actions: ["setPointerWithin", "pauseToasts"]
+        actions: [
+          "setPointerWithin",
+          "setPointerPosition",
+          "pauseToasts"
+        ]
       },
-      "REGION.POINTER_LEAVE": { actions: ["clearPointerWithin", "resumeToasts"] },
+      "REGION.POINTER_LEAVE": [{
+        guard: "isLayoutSettling",
+        actions: ["setPointerPosition"]
+      }, { actions: ["clearPointerWithin", "resumeToasts"] }],
       "REGION.FOCUS": {
         target: "stack",
         actions: ["setLastFocusedEl", "pauseToasts"]
@@ -455,9 +541,60 @@ var groupMachine = createMachine2({
   implementations: {
     guards: {
       isOverlapping: ({ computed }) => computed("overlap"),
-      isPointerOut: ({ refs }) => !refs.get("isPointerWithin")
+      isPointerOut: ({ refs }) => !refs.get("isPointerWithin"),
+      isLayoutSettling: ({ refs }) => refs.get("layoutSettleCleanup") != null
     },
     effects: {
+      announceToasts({ prop, scope }) {
+        const doc = scope.getDoc();
+        const regions = {
+          polite: createLiveRegion({
+            level: "polite",
+            document: doc
+          }),
+          assertive: createLiveRegion({
+            level: "assertive",
+            document: doc
+          })
+        };
+        const pending = {
+          polite: /* @__PURE__ */ new Map(),
+          assertive: /* @__PURE__ */ new Map()
+        };
+        const announced = /* @__PURE__ */ new Map();
+        const batch = Timeout.create();
+        const flush = () => {
+          for (const level of ["assertive", "polite"]) {
+            const texts = [];
+            pending[level].forEach((toast, id) => {
+              const text = getAnnouncement(toast, scope.getById(id));
+              if (!text || announced.get(id) === text) return;
+              announced.set(id, text);
+              texts.push(text);
+            });
+            if (texts.length) regions[level].announce(texts.join(". "));
+            pending[level].clear();
+          }
+        };
+        const unsubscribe = prop("store").subscribe((toast) => {
+          if (toast.dismiss) {
+            announced.delete(toast.id);
+            pending.polite.delete(toast.id);
+            pending.assertive.delete(toast.id);
+            return;
+          }
+          const level = toast.announce ?? (toast.type === "error" ? "assertive" : "polite");
+          pending[level === "assertive" ? "polite" : "assertive"].delete(toast.id);
+          pending[level].set(toast.id, toast);
+          if (!batch.isActive()) batch.start(ANNOUNCE_BATCH_MS, flush);
+        });
+        return () => {
+          unsubscribe();
+          batch.cancel();
+          regions.polite.destroy();
+          regions.assertive.destroy();
+        };
+      },
       subscribeToStore({ context, prop }) {
         const store = prop("store");
         context.set("toasts", store.getVisibleToasts());
@@ -485,26 +622,36 @@ var groupMachine = createMachine2({
           send({ type: stacked ? "REGION.STACK" : "REGION.OVERLAP" });
         });
       },
-      trackHotKeyPress({ prop, send }) {
+      trackHotKeyPress({ prop, send, scope }) {
         const handleKeyDown = (event) => {
           const { hotkey } = prop("store").attrs;
           if (!hotkey.every((key) => event[key] || event.code === key)) return;
           send({ type: "DOC.HOTKEY" });
         };
-        return addDomEvent(document, "keydown", handleKeyDown, { capture: true });
+        return addGlobalEvent(scope.getDoc(), "keydown", handleKeyDown, { capture: true });
       },
-      trackDocumentVisibility({ prop, send, scope }) {
+      trackPageIdle({ prop, send, scope, refs }) {
         const { pauseOnPageIdle } = prop("store").attrs;
         if (!pauseOnPageIdle) return;
         const doc = scope.getDoc();
+        const win = scope.getWin();
         if (doc.visibilityState === "hidden") send({ type: "PAUSE_ALL" });
-        return addDomEvent(doc, "visibilitychange", () => {
+        const onVisibilityChange = () => {
           send({ type: doc.visibilityState === "hidden" ? "PAUSE_ALL" : "RESUME_ALL" });
-        });
+        };
+        const onWindowBlur = () => {
+          refs.set("isWindowBlurred", true);
+          send({ type: "PAUSE_ALL" });
+        };
+        const onWindowFocus = () => {
+          refs.set("isWindowBlurred", false);
+          send({ type: "RESUME_ALL" });
+        };
+        return callAll(addGlobalEvent(doc, "visibilitychange", onVisibilityChange), addGlobalEvent(win, "blur", onWindowBlur), addGlobalEvent(win, "focus", onWindowFocus), () => refs.set("isWindowBlurred", false));
       }
     },
     actions: {
-      setDismissableBranch({ refs, context, computed, scope }) {
+      trackPersistentLayer({ refs, context, computed, scope }) {
         const toasts = context.get("toasts");
         const placement = computed("placement");
         const hasToasts = toasts.length > 0;
@@ -515,17 +662,18 @@ var groupMachine = createMachine2({
         }
         if (hasToasts && refs.get("dismissableCleanup")) return;
         const groupEl = () => getRegionEl(scope, placement);
-        const cleanup = trackDismissableBranch(groupEl, {
+        const cleanup = trackPersistentLayer(groupEl, {
           defer: true,
           getRootNode: scope.getRootNode
         });
         refs.set("dismissableCleanup", cleanup);
       },
-      clearDismissableBranch({ refs }) {
+      clearPersistentLayer({ refs }) {
         refs.get("dismissableCleanup")?.();
         refs.set("dismissableCleanup", void 0);
       },
       focusRegionEl({ scope, computed }) {
+        if (computed("count") === 0) return;
         queueMicrotask(() => {
           getRegionEl(scope, computed("placement"))?.focus();
         });
@@ -535,17 +683,22 @@ var groupMachine = createMachine2({
       },
       resumeToasts({ prop, refs, scope, event }) {
         if (event.type === "REGION.BLUR") refs.set("isFocusWithin", false);
-        if (prop("store").attrs.pauseOnPageIdle && scope.getDoc().visibilityState === "hidden" || refs.get("isPointerWithin") || refs.get("isFocusWithin")) return;
+        const hidden = scope.getDoc().visibilityState === "hidden";
+        if (prop("store").attrs.pauseOnPageIdle && (hidden || refs.get("isWindowBlurred")) || refs.get("isPointerWithin") || refs.get("isFocusWithin")) return;
         prop("store").resume();
       },
       removeToast({ prop, event }) {
         prop("store").remove(event.id);
       },
-      removeHeight({ event, context }) {
-        if (event?.id == null) return;
-        queueMicrotask(() => {
-          context.set("heights", (heights) => heights.filter((height) => height.id !== event.id));
+      removeStaleHeights({ context }) {
+        const ids = new Set(context.get("toasts").map((toast) => toast.id));
+        context.set("heights", (heights) => {
+          const next = heights.filter((height) => ids.has(height.id));
+          return next.length === heights.length ? heights : next;
         });
+      },
+      setPointerPosition({ refs, event }) {
+        if (event.position) refs.set("pointerPosition", event.position);
       },
       collapsedIfEmpty({ send, computed }) {
         if (!computed("overlap") || computed("count") > 1) return;
@@ -574,8 +727,10 @@ var groupMachine = createMachine2({
         if (computed("count") > 0) return;
         refs.set("isFocusWithin", false);
         refs.set("isPointerWithin", false);
+        refs.set("pointerPosition", null);
         refs.set("lastFocusedEl", null);
-        if (!(prop("store").attrs.pauseOnPageIdle && scope.getDoc().visibilityState === "hidden")) prop("store").resume();
+        const hidden = scope.getDoc().visibilityState === "hidden";
+        if (!(prop("store").attrs.pauseOnPageIdle && (hidden || refs.get("isWindowBlurred")))) prop("store").resume();
       },
       restoreFocusIfPointerOut({ refs }) {
         if (!refs.get("lastFocusedEl") || refs.get("isPointerWithin")) return;
@@ -602,21 +757,36 @@ var groupMachine = createMachine2({
         refs.set("lastFocusedEl", null);
         refs.set("isFocusWithin", false);
       },
-      ignoreMouseEventsTemporarily({ refs, scope, computed, send }) {
-        refs.get("ignoreMouseTimer").request(() => {
-          return addDomEvent(scope.getDoc(), "pointermove", (event) => {
-            if (!refs.get("isPointerWithin")) return;
-            const regionEl = getRegionEl(scope, computed("placement"));
-            if (contains(regionEl, getEventTarget(event))) return;
-            send({
-              type: "REGION.POINTER_LEAVE",
-              placement: computed("placement")
-            });
-          }, { once: true });
-        });
+      waitForLayoutSettle({ refs, scope, computed, send }) {
+        refs.get("layoutSettleCleanup")?.();
+        const doc = scope.getDoc();
+        const placement = computed("placement");
+        const isPointerOverRegion = () => {
+          const position = refs.get("pointerPosition");
+          if (!position) return false;
+          return contains(getRegionEl(scope, placement), doc.elementFromPoint(position.x, position.y));
+        };
+        const stop = callAll(addGlobalEvent(doc, "pointermove", (event) => {
+          refs.set("pointerPosition", {
+            x: event.clientX,
+            y: event.clientY
+          });
+        }), addGlobalEvent(doc, "pointerout", (event) => {
+          if (!event.relatedTarget) refs.set("pointerPosition", null);
+        }), waitForAnimations(() => getToastEls(scope, placement), () => {
+          stop();
+          refs.set("layoutSettleCleanup", null);
+          if (!refs.get("isPointerWithin") || isPointerOverRegion()) return;
+          send({
+            type: "REGION.POINTER_LEAVE",
+            placement
+          });
+        }));
+        refs.set("layoutSettleCleanup", stop);
       },
-      clearMouseEventTimer({ refs }) {
-        refs.get("ignoreMouseTimer").cancel();
+      clearLayoutSettle({ refs }) {
+        refs.get("layoutSettleCleanup")?.();
+        refs.set("layoutSettleCleanup", null);
       }
     }
   }
@@ -626,9 +796,166 @@ function findOpenToast(toastEls, from, step) {
   return null;
 }
 
-// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/toast.connect.mjs
+// ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/swipe/direction.mjs
+var axisOf = (direction) => direction === "left" || direction === "right" ? "x" : "y";
+var crossAxisOf = (axis) => axis === "x" ? "y" : "x";
+function directionOf(axis, value) {
+  if (axis === "x") return value > 0 ? "right" : "left";
+  return value > 0 ? "down" : "up";
+}
+function getSwipeDisplacement(direction, offset) {
+  switch (direction) {
+    case "up":
+      return -offset.y;
+    case "down":
+      return offset.y;
+    case "left":
+      return -offset.x;
+    case "right":
+      return offset.x;
+  }
+}
+
+// ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/swipe/ignore.mjs
+var IGNORE_SELECTOR = "[data-swipe-ignore],[data-no-drag]";
+function ignoresAxis(el, axis) {
+  const value = el.getAttribute("data-swipe-ignore") ?? el.getAttribute("data-no-drag");
+  return value !== "x" && value !== "y" || !axis || value === axis;
+}
+function isIgnoredElement(target, axis) {
+  if (!isHTMLElement(target)) return false;
+  let marked = target.closest(IGNORE_SELECTOR);
+  while (marked) {
+    if (ignoresAxis(marked, axis)) return true;
+    marked = marked.parentElement?.closest(IGNORE_SELECTOR) ?? null;
+  }
+  for (let el = target; el; el = el.parentElement) if (isEditableElement(el)) return true;
+  const input = target.closest("input");
+  return isInputElement(input) && (input.type === "range" || input.type === "file");
+}
+function isSwipeIgnored(event, axis) {
+  return (typeof event.composedPath === "function" ? event.composedPath() : []).some((node) => isIgnoredElement(node, axis)) || isIgnoredElement(event.target, axis);
+}
+
+// ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/swipe/release.mjs
+function isDismissSwipe(options) {
+  const { displacement, velocity, distance = 40, flickVelocity = 0.3, flickDistance = 8, pullBack = 10 } = options;
+  const furthest = options.furthest ?? displacement;
+  if (displacement <= 0) return false;
+  if (furthest - displacement >= pullBack) return false;
+  return displacement > distance || displacement > flickDistance && velocity >= flickVelocity;
+}
+
+// ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/swipe/track-swipe.mjs
+var SCROLL_CHECK_DISTANCE = 0.3;
+var CROSS_SCROLL_BIAS = 0.58;
+function trackSwipe(doc, options) {
+  const { directions, resistance = Math.sqrt, releaseOffAxis = false, canStart, target, scrollContainer } = options;
+  const allows = (direction) => directions.includes(direction);
+  const hasX = allows("left") || allows("right");
+  const hasY = allows("up") || allows("down");
+  const state = {
+    axis: hasX && hasY ? null : hasX ? "x" : "y",
+    direction: null,
+    furthest: {}
+  };
+  function decide(offset, event) {
+    const decision = canStart ? canStart(offset, event) : true;
+    if (decision !== true) return decision;
+    if (offset.x === 0 && offset.y === 0) return void 0;
+    const leading = Math.abs(offset.x) > Math.abs(offset.y) ? "x" : "y";
+    if (state.axis === null) state.axis = leading;
+    else if (leading !== state.axis) return releaseOffAxis ? false : void 0;
+    if (scrollContainer && waitsForScroll(offset, state.axis)) return void 0;
+    return true;
+  }
+  function waitsForScroll(offset, axis) {
+    const crossAxis = crossAxisOf(axis);
+    const main = offset[axis];
+    const cross = offset[crossAxis];
+    if (Math.abs(main) < SCROLL_CHECK_DISTANCE) return true;
+    if (Math.abs(cross) > Math.abs(main) * CROSS_SCROLL_BIAS) {
+      if ([directionOf(crossAxis, 1), directionOf(crossAxis, -1)].some((direction) => canScrollWithFinger(target ?? null, scrollContainer, direction))) return true;
+    }
+    return canScrollWithFinger(target ?? null, scrollContainer, directionOf(axis, main));
+  }
+  function resist(value) {
+    return Math.sign(value) * resistance(Math.abs(value));
+  }
+  function shape(offset) {
+    const x = state.axis === "x" ? offset.x : 0;
+    const y = state.axis === "y" ? offset.y : 0;
+    return {
+      x: x === 0 || allows(directionOf("x", x)) ? x : resist(x),
+      y: y === 0 || allows(directionOf("y", y)) ? y : resist(y)
+    };
+  }
+  const offsetOf = (event) => ({
+    x: event.clientX - options.startPoint.x,
+    y: event.clientY - options.startPoint.y
+  });
+  function record(offset) {
+    const axis = state.axis;
+    if (!axis) return;
+    const value = offset[axis];
+    if (!state.direction && value !== 0 && allows(directionOf(axis, value))) state.direction = directionOf(axis, value);
+    for (const direction of directions) {
+      if (axisOf(direction) !== axis) continue;
+      state.furthest[direction] = Math.max(state.furthest[direction] ?? 0, getSwipeDisplacement(direction, offset));
+    }
+  }
+  function measuredDirection() {
+    if (state.direction) return state.direction;
+    return directions.find((direction) => axisOf(direction) === state.axis) ?? null;
+  }
+  function endDirection(offset) {
+    const axis = state.axis;
+    if (axis && state.direction) {
+      const value = offset[axis];
+      if (value !== 0 && allows(directionOf(axis, value))) return directionOf(axis, value);
+    }
+    return measuredDirection();
+  }
+  return trackDrag(doc, {
+    startPoint: options.startPoint,
+    pointerId: options.pointerId,
+    threshold: options.threshold,
+    capture: options.capture,
+    cancelOnEscape: options.cancelOnEscape,
+    input: options.input,
+    canStart: decide,
+    onStart: options.onStart,
+    onMove({ offset, velocity, events, event }) {
+      for (const each of events) record(offsetOf(each));
+      const measured = measuredDirection();
+      options.onMove({
+        offset: shape(offset),
+        direction: state.direction,
+        displacement: measured ? getSwipeDisplacement(measured, offset) : 0,
+        velocity,
+        event
+      });
+    },
+    onEnd({ offset, velocity, started, cancelled, event }) {
+      if (started) record(offset);
+      const direction = started ? endDirection(offset) : null;
+      options.onEnd({
+        direction,
+        displacement: direction ? getSwipeDisplacement(direction, offset) : 0,
+        furthest: direction ? state.furthest[direction] ?? 0 : 0,
+        velocity: direction ? getSwipeDisplacement(direction, velocity) : 0,
+        offset: shape(offset),
+        started,
+        cancelled,
+        event
+      });
+    }
+  });
+}
+
+// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toast/dist/toast.connect.mjs
 var defaultTranslations = { closeTriggerLabel: "Dismiss notification" };
-var SWIPE_IGNORE_SELECTOR = 'button,a,input,textarea,select,[role="button"],[data-swipe-ignore]';
+var CONTROL_SELECTOR = 'button,a,input,textarea,select,[role="button"]';
 function connect(service, normalize) {
   const { state, send, prop, scope, context, computed } = service;
   const translations = mergeWithDefault(defaultTranslations, prop("translations"));
@@ -644,7 +971,7 @@ function connect(service, normalize) {
   const description = prop("description");
   const action = prop("action");
   const [side, align = "center"] = placement.split("-");
-  const swiping = state.matches("visible:swiping");
+  const swiping = state.matches("visible.swiping");
   const swipeDirection = context.get("swipeDirection");
   function getRootState() {
     return {
@@ -678,7 +1005,7 @@ function connect(service, normalize) {
     dismiss() {
       send({
         type: "DISMISS",
-        src: "programmatic"
+        src: "script"
       });
     },
     getRootState,
@@ -700,25 +1027,24 @@ function connect(service, normalize) {
         "data-overlap": dataAttr(!rootState.stacked),
         "data-swiping": dataAttr(rootState.swiping),
         "data-swipe-direction": rootState.swipeDirection ?? void 0,
-        role: "status",
-        "aria-atomic": "true",
+        role: "group",
         "aria-describedby": description && rendered.description ? getDescriptionId(scope) : void 0,
         "aria-labelledby": title && rendered.title ? getTitleId(scope) : void 0,
         tabIndex: 0,
         style: getPlacementStyle(service, visible),
         onKeyDown(event) {
           if (event.defaultPrevented) return;
-          if (event.key == "Escape") {
+          if (event.key == "Escape" && prop("closable")) {
             send({
               type: "DISMISS",
-              src: "keyboard"
+              src: "escape-key"
             });
             event.preventDefault();
           }
         },
         onPointerDown(event) {
           if (event.defaultPrevented || event.button !== 0) return;
-          if (getEventTarget(event)?.closest(SWIPE_IGNORE_SELECTOR)) return;
+          if (getEventTarget(event)?.closest(CONTROL_SELECTOR) || isSwipeIgnored(event)) return;
           send({
             type: "SWIPE.START",
             point: {
@@ -771,10 +1097,12 @@ function connect(service, normalize) {
         type: "button",
         onClick(event) {
           if (event.defaultPrevented) return;
-          action?.onClick?.();
+          const nativeEvent = getNativeEvent(event);
+          action?.onClick?.(nativeEvent);
+          if (nativeEvent.defaultPrevented) return;
           send({
             type: "DISMISS",
-            src: "user"
+            src: "action"
           });
         }
       });
@@ -788,7 +1116,7 @@ function connect(service, normalize) {
           if (event.defaultPrevented) return;
           send({
             type: "DISMISS",
-            src: "user"
+            src: "close-trigger"
           });
         }
       });
@@ -796,100 +1124,9 @@ function connect(service, normalize) {
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/utils/swipe.mjs
-var REVERSE_CANCEL_THRESHOLD = 10;
-var DAMPING_EXPONENT = 0.5;
-var MIN_DRAG_DISTANCE = 1;
-function getDisplacement(direction, delta) {
-  switch (direction) {
-    case "up":
-      return -delta.y;
-    case "down":
-      return delta.y;
-    case "left":
-      return -delta.x;
-    case "right":
-      return delta.x;
-  }
-}
-function getDefaultSwipeDirections(placement, dir = "ltr") {
-  const [side, align] = placement.split("-");
-  const directions = [side === "top" ? "up" : "down"];
-  if (align) {
-    const towardEnd = align === "end";
-    directions.push(towardEnd !== (dir === "rtl") ? "right" : "left");
-  }
-  return directions;
-}
-var damp = (value) => Math.sign(value) * Math.abs(value) ** DAMPING_EXPONENT;
-function createSwipeTracker(directions, start) {
-  const allows = (direction) => directions.includes(direction);
-  const horizontal = allows("left") || allows("right");
-  const vertical = allows("up") || allows("down");
-  const bidirectional = (direction) => direction === "left" || direction === "right" ? allows("left") && allows("right") : allows("up") && allows("down");
-  let origin = start;
-  let firstMove = true;
-  let dragging = false;
-  let lockedAxis = null;
-  let intended = null;
-  let delta = {
-    x: 0,
-    y: 0
-  };
-  const furthest = {};
-  function getCandidate() {
-    if ((lockedAxis ?? (Math.abs(delta.x) >= Math.abs(delta.y) ? "x" : "y")) === "x") return delta.x > 0 ? "right" : "left";
-    return delta.y > 0 ? "down" : "up";
-  }
-  return {
-    move(point) {
-      if (firstMove) {
-        origin = point;
-        firstMove = false;
-      }
-      delta = {
-        x: point.x - origin.x,
-        y: point.y - origin.y
-      };
-      if (!dragging && Math.hypot(delta.x, delta.y) >= MIN_DRAG_DISTANCE) {
-        dragging = true;
-        if (horizontal && vertical) lockedAxis = Math.abs(delta.x) > Math.abs(delta.y) ? "x" : "y";
-      }
-      if (dragging && !intended) {
-        const candidate = getCandidate();
-        if (allows(candidate)) intended = candidate;
-      }
-      for (const direction of directions) furthest[direction] = Math.max(furthest[direction] ?? 0, getDisplacement(direction, delta));
-      const x = horizontal && lockedAxis !== "y" ? delta.x : 0;
-      const y = vertical && lockedAxis !== "x" ? delta.y : 0;
-      const dampX = x > 0 && !allows("right") || x < 0 && !allows("left");
-      const dampY = y > 0 && !allows("down") || y < 0 && !allows("up");
-      return {
-        offset: {
-          x: dampX ? damp(x) : x,
-          y: dampY ? damp(y) : y
-        },
-        direction: intended
-      };
-    },
-    end() {
-      if (!dragging) return null;
-      for (const direction of directions) {
-        if (lockedAxis === "x" && (direction === "up" || direction === "down")) continue;
-        if (lockedAxis === "y" && (direction === "left" || direction === "right")) continue;
-        const displacement = getDisplacement(direction, delta);
-        if (displacement <= 40) continue;
-        if ((furthest[direction] ?? 0) - displacement >= REVERSE_CANCEL_THRESHOLD && !bidirectional(direction)) continue;
-        return direction;
-      }
-      return null;
-    }
-  };
-}
-
-// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/toast.machine.mjs
-var { not, and: and2 } = createGuards();
-var machine = createMachine({
+// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toast/dist/toast.machine.mjs
+var { not, createMachine: createMachine2, choose } = setup();
+var machine = createMachine2({
   props({ props }) {
     ensureProps(props, [
       "id",
@@ -905,7 +1142,7 @@ var machine = createMachine({
   },
   initialState({ prop }) {
     if (prop("message") === "DISMISS") return "dismissing";
-    return prop("type") === "loading" || prop("duration") === Infinity || prop("paused") ? "visible:persist" : "visible";
+    return prop("type") === "loading" || prop("duration") === Infinity || prop("paused") ? "visible.paused" : "visible.running";
   },
   context({ prop, bindable }) {
     return {
@@ -921,7 +1158,8 @@ var machine = createMachine({
         x: 0,
         y: 0
       } })),
-      swipeDirection: bindable(() => ({ defaultValue: null }))
+      swipeDirection: bindable(() => ({ defaultValue: null })),
+      layoutAtDismiss: bindable(() => ({ defaultValue: null }))
     };
   },
   refs() {
@@ -938,7 +1176,9 @@ var machine = createMachine({
       const index = toasts.findIndex((toast) => toast.id === prop("id"));
       return toasts.length - index;
     },
-    height: ({ prop }) => {
+    height: ({ prop, context }) => {
+      const layoutAtDismiss = context.get("layoutAtDismiss");
+      if (layoutAtDismiss) return layoutAtDismiss.height;
       return prop("parent").context.get("heights").find((height) => height.id === prop("id"))?.height ?? 0;
     },
     heightIndex: ({ prop }) => {
@@ -953,17 +1193,18 @@ var machine = createMachine({
         return prev + curr.height;
       }, 0);
     },
+    offset: ({ prop, context, computed }) => {
+      const layoutAtDismiss = context.get("layoutAtDismiss");
+      if (layoutAtDismiss) return layoutAtDismiss.offset;
+      const heightIndex = computed("heightIndex");
+      if (heightIndex === -1) return 0;
+      const { gap } = prop("parent").prop("store").attrs;
+      return heightIndex * gap + computed("heightBefore");
+    },
     shouldPersist: ({ prop }) => prop("type") === "loading" || prop("duration") === Infinity,
     swipeDirections: ({ prop }) => prop("swipeDirections") ?? getDefaultSwipeDirections(prop("parent").computed("placement"), prop("dir"))
   },
   watch({ track, prop, send }) {
-    track([() => prop("message")], () => {
-      const message = prop("message");
-      if (message) send({
-        type: message,
-        src: "programmatic"
-      });
-    });
     track([() => prop("paused")], () => {
       send({ type: prop("paused") ? "PAUSE" : "RESUME" });
     });
@@ -971,107 +1212,116 @@ var machine = createMachine({
       send({ type: "UPDATE" });
     });
   },
-  on: {
-    UPDATE: [{
-      guard: and2("isVisible", "shouldPause"),
-      target: "visible:persist",
-      actions: ["resetCloseTimer"]
-    }, {
-      guard: "isVisible",
-      target: "visible:updating",
-      actions: ["resetCloseTimer"]
-    }],
-    MEASURE: { actions: ["measureHeight"] }
-  },
-  entry: [
-    "setMounted",
-    "measureHeight",
-    "invokeOnVisible"
-  ],
+  entry: choose([{
+    guard: "isVisible",
+    actions: [
+      "setMounted",
+      "measureHeight",
+      "invokeOnVisible"
+    ]
+  }, { actions: ["setMounted", "invokeOnVisible"] }]),
   exit: ["cancelMountFrame"],
-  effects: ["trackContent"],
+  effects: ["trackContent", "trackStoreDismiss"],
   states: {
-    "visible:updating": {
-      tags: ["visible", "updating"],
-      effects: ["waitForNextTick"],
-      on: {
-        DISMISS: { target: "dismissing" },
-        PAUSE: { target: "visible:persist" },
-        SHOW: { target: "visible" }
-      }
-    },
-    "visible:persist": {
-      tags: ["visible", "paused"],
-      on: {
-        RESUME: {
-          guard: not("shouldPause"),
-          target: "visible",
-          actions: ["setCloseTimer"]
-        },
-        DISMISS: { target: "dismissing" },
-        "SWIPE.START": {
-          guard: "canSwipe",
-          target: "visible:swiping",
-          actions: ["setSwipeStart"]
-        }
-      }
-    },
     visible: {
       tags: ["visible"],
-      effects: ["waitForDuration"],
+      initial: "running",
       on: {
         DISMISS: { target: "dismissing" },
-        PAUSE: {
-          target: "visible:persist",
-          actions: ["syncRemainingTime"]
-        },
-        "SWIPE.START": {
-          guard: "canSwipe",
-          target: "visible:swiping",
-          actions: ["syncRemainingTime", "setSwipeStart"]
-        }
-      }
-    },
-    "visible:swiping": {
-      tags: ["visible", "paused"],
-      entry: ["pauseGroup"],
-      exit: ["resumeGroup"],
-      effects: ["trackSwipe"],
-      on: {
-        "SWIPE.MOVE": { actions: ["setSwipeOffset"] },
-        "SWIPE.END": [
-          {
-            guard: "isSwipeDismiss",
-            target: "dismissing",
-            actions: ["setSwipeDirection"]
-          },
-          {
-            guard: "shouldPause",
-            target: "visible:persist",
-            actions: ["resetSwipe"]
-          },
-          {
-            target: "visible",
-            actions: ["resetSwipe", "setCloseTimer"]
-          }
-        ],
-        "SWIPE.CANCEL": [{
+        UPDATE: [{
           guard: "shouldPause",
-          target: "visible:persist",
-          actions: ["resetSwipe"]
+          target: ".paused",
+          actions: ["resetCloseTimer"]
         }, {
-          target: "visible",
-          actions: ["resetSwipe", "setCloseTimer"]
-        }],
-        DISMISS: {
-          target: "dismissing",
-          actions: ["resetSwipe"]
+          target: ".updating",
+          actions: ["resetCloseTimer"]
+        }]
+      },
+      states: {
+        updating: {
+          tags: ["updating"],
+          effects: ["waitForNextTick"],
+          on: {
+            PAUSE: { target: "paused" },
+            SHOW: { target: "running" }
+          }
         },
-        UPDATE: { actions: ["resetCloseTimer"] }
+        running: {
+          effects: ["waitForDuration"],
+          on: {
+            PAUSE: {
+              target: "paused",
+              actions: ["syncRemainingTime"]
+            },
+            "SWIPE.START": {
+              guard: "canSwipe",
+              target: "swiping",
+              actions: ["syncRemainingTime", "setSwipeStart"]
+            }
+          }
+        },
+        paused: {
+          tags: ["paused"],
+          on: {
+            RESUME: {
+              guard: not("shouldPause"),
+              target: "running",
+              actions: ["setCloseTimer"]
+            },
+            "SWIPE.START": {
+              guard: "canSwipe",
+              target: "swiping",
+              actions: ["setSwipeStart"]
+            }
+          }
+        },
+        swiping: {
+          tags: ["paused"],
+          entry: ["pauseGroup"],
+          exit: ["resumeGroup"],
+          effects: ["trackSwipe"],
+          on: {
+            "SWIPE.MOVE": { actions: ["setSwipeOffset"] },
+            "SWIPE.END": [
+              {
+                guard: "isSwipeDismiss",
+                target: "dismissing",
+                actions: ["setSwipeDirection"]
+              },
+              {
+                guard: "shouldPause",
+                target: "paused",
+                actions: ["resetSwipe"]
+              },
+              {
+                target: "running",
+                actions: ["resetSwipe", "setCloseTimer"]
+              }
+            ],
+            "SWIPE.CANCEL": [{
+              guard: "shouldPause",
+              target: "paused",
+              actions: ["resetSwipe"]
+            }, {
+              target: "running",
+              actions: ["resetSwipe", "setCloseTimer"]
+            }],
+            DISMISS: {
+              target: "dismissing",
+              actions: ["resetSwipe"]
+            },
+            UPDATE: { actions: ["resetCloseTimer"] }
+          }
+        }
       }
     },
     dismissing: {
-      entry: ["notifyParentOfDismiss", "invokeOnDismiss"],
+      entry: [
+        "setLayoutAtDismiss",
+        "removeHeight",
+        "notifyParentOfDismiss",
+        "invokeOnDismiss"
+      ],
       effects: ["waitForRemoveDelay"],
       on: { REMOVE: {
         target: "unmounted",
@@ -1082,6 +1332,15 @@ var machine = createMachine({
   },
   implementations: {
     effects: {
+      trackStoreDismiss({ prop, send }) {
+        return prop("parent").prop("store").subscribe((toast) => {
+          if (toast.id !== prop("id") || toast.message !== "DISMISS") return;
+          send({
+            type: "DISMISS",
+            src: "script"
+          });
+        });
+      },
       waitForRemoveDelay({ prop, send }) {
         const timeout = AnimationFrameTimeout.create();
         timeout.start(prop("removeDelay"), () => send({
@@ -1095,7 +1354,7 @@ var machine = createMachine({
         const timeout = AnimationFrameTimeout.create();
         timeout.start(context.get("remainingTime"), () => send({
           type: "DISMISS",
-          src: "timer"
+          src: "timeout"
         }));
         return timeout.cancel;
       },
@@ -1139,48 +1398,40 @@ var machine = createMachine({
         const rootEl = getRootEl(scope);
         const start = refs.get("swipeStart");
         if (!rootEl || !start) return;
-        const doc = scope.getDoc();
-        const tracker = createSwipeTracker(computed("swipeDirections"), start.point);
-        try {
-          rootEl.setPointerCapture(start.pointerId);
-        } catch {
-        }
-        const isActivePointer = (event) => event.pointerId === start.pointerId;
-        const onPointerMove = (event) => {
-          if (!isActivePointer(event)) return;
-          event.preventDefault();
-          const { offset, direction } = tracker.move({
-            x: event.clientX,
-            y: event.clientY
-          });
-          send({
-            type: "SWIPE.MOVE",
-            offset,
-            direction
-          });
-        };
-        const onPointerUp = (event) => {
-          if (!isActivePointer(event)) return;
-          send({
-            type: "SWIPE.END",
-            direction: tracker.end()
-          });
-        };
-        const onPointerCancel = (event) => {
-          if (!isActivePointer(event)) return;
-          send({ type: "SWIPE.CANCEL" });
-        };
-        const onVisibilityChange = () => {
-          if (doc.visibilityState === "hidden") send({ type: "SWIPE.CANCEL" });
-        };
-        const onTouchMove = (event) => event.preventDefault();
-        return callAll(addDomEvent(doc, "pointermove", onPointerMove), addDomEvent(doc, "pointerup", onPointerUp), addDomEvent(doc, "pointercancel", onPointerCancel), addDomEvent(doc, "visibilitychange", onVisibilityChange), addDomEvent(rootEl, "touchmove", onTouchMove, { passive: false }));
+        const directions = computed("swipeDirections");
+        return callAll(trackSwipe(scope.getDoc(), {
+          startPoint: start.point,
+          pointerId: start.pointerId,
+          capture: rootEl,
+          threshold: 1,
+          directions,
+          onMove({ offset, direction }) {
+            send({
+              type: "SWIPE.MOVE",
+              offset,
+              direction
+            });
+          },
+          onEnd({ direction, displacement, furthest, velocity, cancelled }) {
+            if (cancelled) return send({ type: "SWIPE.CANCEL" });
+            send({
+              type: "SWIPE.END",
+              direction: direction != null && isDismissSwipe({
+                displacement,
+                furthest,
+                velocity,
+                pullBack: isTwoWay(directions, direction) ? Infinity : void 0
+              }) ? direction : null,
+              src: "swipe"
+            });
+          }
+        }), addDomEvent(rootEl, "touchmove", (event) => event.preventDefault(), { passive: false }));
       }
     },
     guards: {
       isVisible: ({ state }) => state.hasTag("visible"),
       shouldPause: ({ computed, prop }) => computed("shouldPersist") || !!prop("paused"),
-      canSwipe: ({ computed }) => computed("swipeDirections").length > 0,
+      canSwipe: ({ prop, computed }) => !!prop("closable") && computed("swipeDirections").length > 0,
       isSwipeDismiss: ({ event }) => event.direction != null
     },
     actions: {
@@ -1232,6 +1483,15 @@ var machine = createMachine({
           setHeight(prop("parent"), item);
         });
       },
+      setLayoutAtDismiss({ context, computed }) {
+        context.set("layoutAtDismiss", {
+          offset: computed("offset"),
+          height: computed("height")
+        });
+      },
+      removeHeight({ prop }) {
+        removeHeight(prop("parent"), prop("id"));
+      },
       setCloseTimer({ refs }) {
         refs.set("closeTimerStartTime", Date.now());
       },
@@ -1266,7 +1526,7 @@ var machine = createMachine({
         prop("parent").prop("store").dismiss(prop("id"));
         prop("onStatusChange")?.({
           status: "dismissing",
-          src: event.src
+          reason: event.src
         });
       },
       invokeOnUnmount({ prop }) {
@@ -1286,7 +1546,7 @@ function measureLayoutHeight(el) {
   return height;
 }
 
-// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/toast.store.mjs
+// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toast/dist/toast.store.mjs
 var withDefaults = (options, defaults) => {
   return {
     ...defaults,
@@ -1634,7 +1894,7 @@ var isHttpResponse = (data) => {
   return data && typeof data === "object" && "ok" in data && typeof data.ok === "boolean" && "status" in data && typeof data.status === "number";
 };
 
-// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.4/node_modules/@zag-js/toast/dist/index.mjs
+// ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toast/dist/index.mjs
 var group = {
   connect: groupConnect,
   machine: groupMachine

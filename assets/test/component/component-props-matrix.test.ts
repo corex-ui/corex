@@ -28,15 +28,17 @@ describe("date-picker translations matrix", () => {
 });
 
 describe("tags-input translations matrix", () => {
-  it.each([[{ deleteTagTriggerLabel: "Remove %{tag}" }], [{}]] as const)("buildZag %#", (map) => {
+  it.each([[{ removeTagTriggerLabel: "Remove %{tag}" }], [{}]] as const)("buildZag %#", (map) => {
     const t = buildZagTagsInputTranslations(map);
-    expect(t.deleteTagTriggerLabel?.("x")).toContain("x");
+    expect(t.removeTagTriggerLabel?.("x")).toContain("x");
   });
 
   it("resolve from dataset", () => {
     const node = document.createElement("div");
-    node.dataset.translation = JSON.stringify({ deleteTagTriggerLabel: "Del %{tag}" });
-    expect(resolveZagTagsInputTranslations(node).translations.deleteTagTriggerLabel?.("a")).toBe(
+    node.dataset.translation = JSON.stringify({
+      removeTagTriggerLabel: "Del %{tag}",
+    });
+    expect(resolveZagTagsInputTranslations(node).translations.removeTagTriggerLabel?.("a")).toBe(
       "Del a"
     );
   });
