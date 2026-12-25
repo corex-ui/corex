@@ -31,6 +31,9 @@ importers:
       '@zag-js/accordion':
         specifier: 2.0.0-next.7
         version: 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/agent':
+        specifier: 2.0.0-next.7
+        version: 2.0.0-next.7(109a5d393798a259903a5455e98f4718)
       '@zag-js/angle-slider':
         specifier: 2.0.0-next.7
         version: 2.0.0-next.7(@internationalized/date@3.12.1)
@@ -121,6 +124,9 @@ importers:
       '@zag-js/tags-input':
         specifier: 2.0.0-next.7
         version: 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/testing':
+        specifier: 2.0.0-next.7
+        version: 2.0.0-next.7(@internationalized/date@3.12.1)(vitest@5.1.0(@types/node@25.9.1)(happy-dom@21.0.4)(vite@7.3.7(@types/node@25.9.1)))
       '@zag-js/timer':
         specifier: 2.0.0-next.7
         version: 2.0.0-next.7(@internationalized/date@3.12.1)
@@ -694,6 +700,146 @@ packages:
   '@zag-js/accordion@2.0.0-next.7':
     resolution: {integrity: sha512-2A7qFdIg8K8YJZfN4FFN9IABJ9yuHzCLjHYCyjbfsNX+2K+r20uOdbTqT6SmsRIuHU0TYf6mQDDnpTjJd1M/Wg==}
 
+  '@zag-js/agent@2.0.0-next.7':
+    resolution: {integrity: sha512-Yl3sDpbmxh1EctqBKkJfNXp5myB3wsXGmcjp3e/ydoomywD5ZzOKrArNWrHqJOQJvpJgGG0DrOpdrfMkaCYPlA==}
+    peerDependencies:
+      '@zag-js/accordion': ^2.0.0-next.7
+      '@zag-js/angle-slider': ^2.0.0-next.7
+      '@zag-js/autocomplete': ^2.0.0-next.7
+      '@zag-js/carousel': ^2.0.0-next.7
+      '@zag-js/cascade-select': ^2.0.0-next.7
+      '@zag-js/checkbox': ^2.0.0-next.7
+      '@zag-js/collapsible': ^2.0.0-next.7
+      '@zag-js/color-picker': ^2.0.0-next.7
+      '@zag-js/combobox': ^2.0.0-next.7
+      '@zag-js/date-input': ^2.0.0-next.7
+      '@zag-js/date-picker': ^2.0.0-next.7
+      '@zag-js/dialog': ^2.0.0-next.7
+      '@zag-js/drawer': ^2.0.0-next.7
+      '@zag-js/editable': ^2.0.0-next.7
+      '@zag-js/file-upload': ^2.0.0-next.7
+      '@zag-js/floating-panel': ^2.0.0-next.7
+      '@zag-js/gridlist': ^2.0.0-next.7
+      '@zag-js/hover-card': ^2.0.0-next.7
+      '@zag-js/listbox': ^2.0.0-next.7
+      '@zag-js/menu': ^2.0.0-next.7
+      '@zag-js/navigation-menu': ^2.0.0-next.7
+      '@zag-js/number-input': ^2.0.0-next.7
+      '@zag-js/pagination': ^2.0.0-next.7
+      '@zag-js/password-input': ^2.0.0-next.7
+      '@zag-js/pin-input': ^2.0.0-next.7
+      '@zag-js/popover': ^2.0.0-next.7
+      '@zag-js/query-input': ^2.0.0-next.7
+      '@zag-js/radio-group': ^2.0.0-next.7
+      '@zag-js/rating-group': ^2.0.0-next.7
+      '@zag-js/scroll-picker': ^2.0.0-next.7
+      '@zag-js/segmented-control': ^2.0.0-next.7
+      '@zag-js/select': ^2.0.0-next.7
+      '@zag-js/slider': ^2.0.0-next.7
+      '@zag-js/splitter': ^2.0.0-next.7
+      '@zag-js/steps': ^2.0.0-next.7
+      '@zag-js/switch': ^2.0.0-next.7
+      '@zag-js/tabs': ^2.0.0-next.7
+      '@zag-js/tags-input': ^2.0.0-next.7
+      '@zag-js/timer': ^2.0.0-next.7
+      '@zag-js/toast': ^2.0.0-next.7
+      '@zag-js/toggle': ^2.0.0-next.7
+      '@zag-js/toggle-group': ^2.0.0-next.7
+      '@zag-js/tooltip': ^2.0.0-next.7
+      '@zag-js/tour': ^2.0.0-next.7
+      '@zag-js/tree-view': ^2.0.0-next.7
+    peerDependenciesMeta:
+      '@zag-js/accordion':
+        optional: true
+      '@zag-js/angle-slider':
+        optional: true
+      '@zag-js/autocomplete':
+        optional: true
+      '@zag-js/carousel':
+        optional: true
+      '@zag-js/cascade-select':
+        optional: true
+      '@zag-js/checkbox':
+        optional: true
+      '@zag-js/collapsible':
+        optional: true
+      '@zag-js/color-picker':
+        optional: true
+      '@zag-js/combobox':
+        optional: true
+      '@zag-js/date-input':
+        optional: true
+      '@zag-js/date-picker':
+        optional: true
+      '@zag-js/dialog':
+        optional: true
+      '@zag-js/drawer':
+        optional: true
+      '@zag-js/editable':
+        optional: true
+      '@zag-js/file-upload':
+        optional: true
+      '@zag-js/floating-panel':
+        optional: true
+      '@zag-js/gridlist':
+        optional: true
+      '@zag-js/hover-card':
+        optional: true
+      '@zag-js/listbox':
+        optional: true
+      '@zag-js/menu':
+        optional: true
+      '@zag-js/navigation-menu':
+        optional: true
+      '@zag-js/number-input':
+        optional: true
+      '@zag-js/pagination':
+        optional: true
+      '@zag-js/password-input':
+        optional: true
+      '@zag-js/pin-input':
+        optional: true
+      '@zag-js/popover':
+        optional: true
+      '@zag-js/query-input':
+        optional: true
+      '@zag-js/radio-group':
+        optional: true
+      '@zag-js/rating-group':
+        optional: true
+      '@zag-js/scroll-picker':
+        optional: true
+      '@zag-js/segmented-control':
+        optional: true
+      '@zag-js/select':
+        optional: true
+      '@zag-js/slider':
+        optional: true
+      '@zag-js/splitter':
+        optional: true
+      '@zag-js/steps':
+        optional: true
+      '@zag-js/switch':
+        optional: true
+      '@zag-js/tabs':
+        optional: true
+      '@zag-js/tags-input':
+        optional: true
+      '@zag-js/timer':
+        optional: true
+      '@zag-js/toast':
+        optional: true
+      '@zag-js/toggle':
+        optional: true
+      '@zag-js/toggle-group':
+        optional: true
+      '@zag-js/tooltip':
+        optional: true
+      '@zag-js/tour':
+        optional: true
+      '@zag-js/tree-view':
+        optional: true
+
   '@zag-js/anatomy@2.0.0-next.7':
     resolution: {integrity: sha512-pj/FRMMXawAZS7doWpxA5t2Yv3NJ1zDG1devjJgP93inwUVBdYJJAvpq/t9H5P0xMePKXtGJjRXwvCes3MODiQ==}
 
@@ -791,6 +937,23 @@ packages:
 
   '@zag-js/tags-input@2.0.0-next.7':
     resolution: {integrity: sha512-VKngoGkggCW7ZxpR1ZNOonArp87O+vq8h3JQRtMS2VanJt8vszIUrDMZ4kgL+Xu/tXiseGjGzufJMttK0gLHiw==}
+
+  '@zag-js/testing@2.0.0-next.7':
+    resolution: {integrity: sha512-FU+NSt886pUl5D3FKaTfvrmj/Qstlim1yatSg+DBAQROM3pfv45tH1Vy3MMXaAcsll3LWIDgt3mGJBc246gehA==}
+    peerDependencies:
+      '@playwright/test': '>=1.40.0'
+      '@testing-library/user-event': '>=14.0.0'
+      axe-core: '>=4.0.0'
+      vitest: '>=3.0.0'
+    peerDependenciesMeta:
+      '@playwright/test':
+        optional: true
+      '@testing-library/user-event':
+        optional: true
+      axe-core:
+        optional: true
+      vitest:
+        optional: true
 
   '@zag-js/timer@2.0.0-next.7':
     resolution: {integrity: sha512-SY0ZiSDQNIVtLkXNJMD+QGMWCx93bLl87D6fcYQIzInQo3dfa1SgilB1Q+4lU19yjgKK7HroOJGS8PRX4rnhWQ==}
@@ -1752,6 +1915,45 @@ snapshots:
     transitivePeerDependencies:
       - '@internationalized/date'
 
+  '@zag-js/agent@2.0.0-next.7(109a5d393798a259903a5455e98f4718)':
+    dependencies:
+      '@zag-js/core': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/dom-query': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/types': 2.0.0-next.7
+    optionalDependencies:
+      '@zag-js/accordion': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/angle-slider': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/carousel': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/checkbox': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/collapsible': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/color-picker': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/combobox': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/date-picker': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/dialog': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/editable': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/file-upload': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/floating-panel': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/listbox': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/menu': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/number-input': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/pagination': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/password-input': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/pin-input': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/radio-group': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/select': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/slider': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/switch': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/tabs': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/tags-input': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/timer': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/toast': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/toggle': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/toggle-group': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/tooltip': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/tree-view': 2.0.0-next.7(@internationalized/date@3.12.1)
+    transitivePeerDependencies:
+      - '@internationalized/date'
+
   '@zag-js/anatomy@2.0.0-next.7': {}
 
   '@zag-js/angle-slider@2.0.0-next.7(@internationalized/date@3.12.1)':
@@ -2058,6 +2260,16 @@ snapshots:
       '@zag-js/dom-query': 2.0.0-next.7(@internationalized/date@3.12.1)
       '@zag-js/types': 2.0.0-next.7
       '@zag-js/utils': 2.0.0-next.7(@internationalized/date@3.12.1)
+    transitivePeerDependencies:
+      - '@internationalized/date'
+
+  '@zag-js/testing@2.0.0-next.7(@internationalized/date@3.12.1)(vitest@5.1.0(@types/node@25.9.1)(happy-dom@21.0.4)(vite@7.3.7(@types/node@25.9.1)))':
+    dependencies:
+      '@zag-js/core': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/types': 2.0.0-next.7
+      '@zag-js/vanilla': 2.0.0-next.7(@internationalized/date@3.12.1)
+    optionalDependencies:
+      vitest: 5.1.0(@types/node@25.9.1)(happy-dom@21.0.4)(vite@7.3.7(@types/node@25.9.1))
     transitivePeerDependencies:
       - '@internationalized/date'
 
