@@ -52,6 +52,8 @@ defmodule Corex.GoldenSnapshotTest do
     {:select, :render_select},
     {:select_controlled_multiple, :render_select_controlled_multiple},
     {:select_grouped, :render_select_grouped},
+    {:slider, :render_slider},
+    {:slider_range, :render_slider_range},
     {:signature_pad, :render_signature_pad},
     {:switch, :render_switch},
     {:tabs, :render_tabs},

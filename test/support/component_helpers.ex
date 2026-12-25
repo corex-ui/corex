@@ -28,6 +28,7 @@ defmodule CorexTest.ComponentHelpers do
   import Corex.RadioGroup
   import Corex.Select
   import Corex.SignaturePad
+  import Corex.Slider
   import Corex.Switch
   import Corex.Tabs
   import Corex.TagsInput
@@ -649,6 +650,29 @@ defmodule CorexTest.ComponentHelpers do
     <.toggle id={@id} controlled={@controlled} pressed={@pressed}>
       Label
     </.toggle>
+    """
+  end
+
+  def render_slider(assigns) do
+    assigns =
+      assigns
+      |> assign_new(:value, fn -> 40.0 end)
+      |> assign_new(:markers, fn -> true end)
+
+    ~H"""
+    <.slider id="slider-test" value={@value} markers={@markers} marker_values={[0, 50, 100]}>
+      <:label>Volume</:label>
+    </.slider>
+    """
+  end
+
+  def render_slider_range(assigns) do
+    assigns = assign_new(assigns, :value, fn -> [20.0, 80.0] end)
+
+    ~H"""
+    <.slider id="slider-range-test" value={@value}>
+      <:label>Price</:label>
+    </.slider>
     """
   end
 

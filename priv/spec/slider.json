@@ -1,0 +1,119 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "slider",
+  "package": "@zag-js/slider",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-orientation": "props",
+        "dir": "structure",
+        "id": "structure",
+        "style": "state"
+      }
+    },
+    "label": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-orientation": "props",
+        "dir": "structure",
+        "for": "structure",
+        "id": "structure",
+        "style": "state"
+      }
+    },
+    "thumb": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-label": "structure",
+        "aria-labelledby": "structure",
+        "aria-orientation": "structure",
+        "aria-valuemax": "state",
+        "aria-valuemin": "state",
+        "aria-valuenow": "state",
+        "aria-valuetext": "state",
+        "data-disabled": "state",
+        "data-index": "props",
+        "data-orientation": "props",
+        "dir": "structure",
+        "draggable": "state",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      }
+    },
+    "valueText": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-orientation": "props",
+        "dir": "structure",
+        "id": "structure"
+      }
+    },
+    "track": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-orientation": "props",
+        "dir": "structure",
+        "id": "structure",
+        "style": "state"
+      }
+    },
+    "range": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-orientation": "props",
+        "dir": "structure",
+        "id": "structure",
+        "style": "state"
+      }
+    },
+    "control": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-orientation": "props",
+        "dir": "structure",
+        "id": "structure",
+        "style": "state"
+      }
+    },
+    "markerGroup": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-orientation": "props",
+        "dir": "structure",
+        "role": "structure",
+        "style": "state"
+      }
+    },
+    "marker": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-orientation": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "style": "state"
+      }
+    },
+    "draggingIndicator": {
+      "attrs": {
+        "data-orientation": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state",
+        "role": "structure",
+        "style": "state"
+      }
+    }
+  }
+}

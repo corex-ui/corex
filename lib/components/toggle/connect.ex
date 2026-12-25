@@ -4,11 +4,11 @@ defmodule Corex.Toggle.Connect do
 
   use Corex.Component, :connect
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "toggle",
+    parts: [root: "toggle:{{id}}", indicator: "toggle:{{id}}:indicator"]
 
   alias Corex.Toggle.Anatomy.{Indicator, Props, Root}
-
-  alias Phoenix.LiveView.JS
 
   @spec props(Props.t()) :: map()
   def props(assigns) do
@@ -48,12 +48,6 @@ defmodule Corex.Toggle.Connect do
     |> put_dir_attr_from_assigns(assigns)
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("toggle:#{assigns.id}")
-    )
-  end
-
   @spec indicator(Indicator.t()) :: map()
   def indicator(assigns) do
     state = if(assigns.pressed, do: "on", else: "off")
@@ -66,11 +60,5 @@ defmodule Corex.Toggle.Connect do
       "data-disabled" => assigns.disabled
     }
     |> put_dir_attr_from_assigns(assigns)
-  end
-
-  def ignore_indicator(assigns) do
-    JS.ignore_attributes(Indicator.ignored_attrs(),
-      to: Selectors.css_id("toggle:#{assigns.id}:indicator")
-    )
   end
 end

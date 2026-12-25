@@ -1,0 +1,25 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "toggle",
+  "package": "@zag-js/toggle",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "aria-pressed": "state",
+        "data-disabled": "state",
+        "data-pressed": "state",
+        "data-state": "state",
+        "disabled": "structure",
+        "type": "structure"
+      }
+    },
+    "indicator": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-pressed": "state",
+        "data-state": "state"
+      }
+    }
+  }
+}

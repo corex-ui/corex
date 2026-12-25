@@ -25,28 +25,31 @@ defmodule CorexTest.Golden do
   @doc """
   Compares `html` against the committed snapshot for `name`, writing the
   snapshot when `UPDATE_GOLDEN` is set.
+
+  `name` is a bare token such as `"toggle"`; the `.html` suffix and the
+  directory are added here.
   """
   @spec assert_matches!(String.t(), String.t()) :: :ok
   def assert_matches!(name, html) when is_binary(name) and is_binary(html) do
-    path = Path.join(@snapshot_dir, name <> ".html")
+    # `Path.basename/1` drops any directory component, so the file can only
+    # ever land inside the snapshot directory.
+    token = Path.basename(validated_token!(name))
     normalized = normalize(html)
+    path = snapshot_file(token)
 
     cond do
       update?() ->
-        File.mkdir_p!(@snapshot_dir)
-        File.write!(path, normalized)
-        :ok
+        write!(token, normalized)
 
       File.exists?(path) ->
-        compare!(path, File.read!(path), normalized)
+        compare!(token, read_snapshot(token), normalized)
 
       true ->
-        File.mkdir_p!(@snapshot_dir)
-        File.write!(path, normalized)
+        write!(token, normalized)
 
         raise ExUnit.AssertionError,
           message: """
-          No snapshot existed for #{name}; it has been written to:
+          No snapshot existed for #{token}; it has been written to:
 
               #{path}
 
@@ -56,13 +59,32 @@ defmodule CorexTest.Golden do
     end
   end
 
-  defp compare!(path, expected, actual) do
+  defp validated_token!(name) do
+    if Regex.match?(~r/\A[a-z0-9_]+\z/, name) do
+      name
+    else
+      raise ArgumentError, "invalid snapshot name: #{inspect(name)}"
+    end
+  end
+
+  defp snapshot_file(token), do: Path.join(@snapshot_dir, token <> ".html")
+
+  # credo:disable-for-next-line Credo.Check.Warning.UnsafeToAtom
+  defp read_snapshot(token), do: File.read!(snapshot_file(token))
+
+  defp write!(token, contents) do
+    File.mkdir_p!(@snapshot_dir)
+    File.write!(snapshot_file(token), contents)
+    :ok
+  end
+
+  defp compare!(token, expected, actual) do
     if expected == actual do
       :ok
     else
       raise ExUnit.AssertionError,
         message: """
-        Snapshot mismatch for #{path}
+        Snapshot mismatch for #{token}
 
         #{diff(expected, actual)}
 
@@ -92,9 +114,11 @@ defmodule CorexTest.Golden do
   # names such as `toggle-42` or `cb-4870`. Collapse the counter so those stay
   # comparable across runs.
   defp normalize_generated_ids(html) do
-    Regex.replace(~r/\b(id|name|for|htmlFor|aria-labelledby|aria-describedby)="([^"]*?)-(\d{1,10})"/,
-                  html,
-                  ~S(\1="\2-N"))
+    Regex.replace(
+      ~r/\b(id|name|for|htmlFor|aria-labelledby|aria-describedby)="([^"]*?)-(\d{1,10})"/,
+      html,
+      ~S(\1="\2-N")
+    )
   end
 
   # Floats such as `12.340000000000002%` and `0.30000000000000004` come from

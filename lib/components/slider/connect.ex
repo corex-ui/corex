@@ -4,7 +4,21 @@ defmodule Corex.Slider.Connect do
 
   use Corex.Component, :connect
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "slider",
+    parts: [
+      root: "slider:{{id}}",
+      label: "slider:{{id}}:label",
+      hidden_input:
+        {"slider:{{id}}:input:{{index}}", ~W(id name value disabled type dir form required)},
+      control: "slider:{{id}}:control",
+      track: "slider:{{id}}:track",
+      range: "slider:{{id}}:range",
+      thumb: "slider:{{id}}:thumb:{{index}}",
+      value_text: "slider:{{id}}:value-text",
+      marker_group: "slider:{{id}}:marker-group",
+      marker: "slider:{{id}}:marker:{{value}}"
+    ]
 
   alias Corex.FormField
 
@@ -22,8 +36,6 @@ defmodule Corex.Slider.Connect do
     Value,
     ValueText
   }
-
-  alias Phoenix.LiveView.JS
 
   defp orientation(assigns), do: Map.get(assigns, :orientation, "horizontal")
 
@@ -235,12 +247,6 @@ defmodule Corex.Slider.Connect do
     }
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("slider:#{assigns.id}")
-    )
-  end
-
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
@@ -254,12 +260,6 @@ defmodule Corex.Slider.Connect do
       "data-invalid" => presence_attr(assigns.invalid),
       "data-readonly" => presence_attr(assigns.read_only)
     }
-  end
-
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("slider:#{assigns.id}:label")
-    )
   end
 
   @spec hidden_input(HiddenInput.t()) :: map()
@@ -287,14 +287,6 @@ defmodule Corex.Slider.Connect do
   defp value_string(nil), do: nil
   defp value_string(value), do: to_string(value)
 
-  def ignore_hidden_input(assigns) do
-    index = Map.get(assigns, :index, 0)
-
-    JS.ignore_attributes(HiddenInput.ignored_attrs(),
-      to: Selectors.css_id("slider:#{assigns.id}:input:#{index}")
-    )
-  end
-
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
@@ -309,12 +301,6 @@ defmodule Corex.Slider.Connect do
     }
   end
 
-  def ignore_control(assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("slider:#{assigns.id}:control")
-    )
-  end
-
   @spec track(Track.t()) :: map()
   def track(assigns) do
     %{
@@ -327,12 +313,6 @@ defmodule Corex.Slider.Connect do
       "data-invalid" => presence_attr(assigns.invalid),
       "data-readonly" => presence_attr(assigns.read_only)
     }
-  end
-
-  def ignore_track(assigns) do
-    JS.ignore_attributes(Track.ignored_attrs(),
-      to: Selectors.css_id("slider:#{assigns.id}:track")
-    )
   end
 
   @spec range(Range.t()) :: map()
@@ -353,12 +333,6 @@ defmodule Corex.Slider.Connect do
       "data-invalid" => presence_attr(assigns.invalid),
       "data-readonly" => presence_attr(assigns.read_only)
     }
-  end
-
-  def ignore_range(assigns) do
-    JS.ignore_attributes(Range.ignored_attrs(),
-      to: Selectors.css_id("slider:#{assigns.id}:range")
-    )
   end
 
   @spec thumb(Thumb.t()) :: map()
@@ -389,14 +363,6 @@ defmodule Corex.Slider.Connect do
     |> maybe_put("tabindex", if(assigns.disabled in [nil, false], do: "0"))
   end
 
-  def ignore_thumb(assigns) do
-    index = Map.get(assigns, :index, 0)
-
-    JS.ignore_attributes(Thumb.ignored_attrs(),
-      to: Selectors.css_id("slider:#{assigns.id}:thumb:#{index}")
-    )
-  end
-
   @spec value_text(ValueText.t()) :: map()
   def value_text(assigns) do
     %{
@@ -405,12 +371,6 @@ defmodule Corex.Slider.Connect do
       "dir" => assigns.dir,
       "id" => "slider:#{assigns.id}:value-text"
     }
-  end
-
-  def ignore_value_text(assigns) do
-    JS.ignore_attributes(ValueText.ignored_attrs(),
-      to: Selectors.css_id("slider:#{assigns.id}:value-text")
-    )
   end
 
   @spec value(Value.t()) :: map()
@@ -429,12 +389,6 @@ defmodule Corex.Slider.Connect do
       "dir" => assigns.dir,
       "id" => "slider:#{assigns.id}:marker-group"
     }
-  end
-
-  def ignore_marker_group(assigns) do
-    JS.ignore_attributes(MarkerGroup.ignored_attrs(),
-      to: Selectors.css_id("slider:#{assigns.id}:marker-group")
-    )
   end
 
   @spec marker(Marker.t()) :: map()
@@ -467,11 +421,5 @@ defmodule Corex.Slider.Connect do
         "#{marker_placement_style(assigns.value, min, max, orient, thumb_alignment)}translate:var(--translate-x) var(--translate-y);#{marker_translate(orient, assigns.dir)}",
       "data-disabled" => presence_attr(assigns.disabled)
     }
-  end
-
-  def ignore_marker(assigns) do
-    JS.ignore_attributes(Marker.ignored_attrs(),
-      to: Selectors.css_id("slider:#{assigns.id}:marker:#{assigns.value}")
-    )
   end
 end
