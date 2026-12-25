@@ -1,44 +1,53 @@
 import { describe, expect, it } from "vitest";
 import { buildAnatomy, defineMachine } from "../../lib/custom-machine";
 import { createMachine } from "@zag-js/core";
+import type { Service } from "@zag-js/core";
 import { VanillaMachine } from "@zag-js/vanilla";
+import type { normalizeProps } from "@zag-js/vanilla";
 
-/**
- * A minimal Corex-owned machine, standing in for a component Zag does not
- * ship (Editable's composition is the real case).
- */
-const machine = createMachine<{
+type CustomSchema = {
   props: { id: string; open?: boolean; defaultOpen?: boolean };
   context: { open: boolean };
   state: "closed" | "open";
   event: { type: "OPEN" } | { type: "CLOSE" };
-}>({
-  props({ props }) {
-    return { defaultOpen: false, ...props };
-  },
-  initialState() {
-    return "closed";
-  },
-  context({ bindable, prop }) {
-    return { open: bindable(() => ({ defaultValue: prop("defaultOpen"), value: prop("open") })) };
-  },
+};
+
+/**
+ * A minimal Corex-owned machine, standing in for a component Zag does not
+ * ship (Editable's composition is the real case). It is written the way a user
+ * writes one: plain config, no per-callback annotations.
+ */
+const machine = createMachine<CustomSchema>({
+  props: ({ props }) => ({ defaultOpen: false, ...props }),
+  initialState: () => "closed",
+  context: ({ bindable, prop }) => ({
+    open: bindable(() => ({ defaultValue: prop("defaultOpen"), value: prop("open") })),
+  }),
   states: {
     closed: { on: { OPEN: { target: "open", actions: ["setOpen"] } } },
     open: { on: { CLOSE: { target: "closed", actions: ["setOpen"] } } },
   },
   implementations: {
     actions: {
-      setOpen({ context, event }) {
+      setOpen: ({
+        context,
+        event,
+      }: {
+        context: { set: (k: string, v: unknown) => void };
+        event: { type: string };
+      }) => {
         context.set("open", event.type === "OPEN");
       },
     },
   },
 });
 
-function connect(
-  service: { context: { get: (k: string) => unknown } },
-  normalize: { element: (p: Record<string, unknown>) => Record<string, unknown> }
-) {
+type CustomApi = {
+  readonly open: boolean;
+  getRootProps: () => Record<string, unknown>;
+};
+
+function connect(service: Service<CustomSchema>, normalize: typeof normalizeProps): CustomApi {
   return {
     get open() {
       return Boolean(service.context.get("open"));
@@ -46,15 +55,15 @@ function connect(
     getRootProps: () =>
       normalize.element({
         "data-state": service.context.get("open") ? "open" : "closed",
-      }),
+      }) as Record<string, unknown>,
   };
 }
 
 describe("buildAnatomy", () => {
   it("builds data attributes in the Corex shape", () => {
     const parts = buildAnatomy({ scope: "editable", parts: ["root", "editTrigger"] });
-    expect(parts.root.attr).toBe("data-editable-root");
-    expect(parts.editTrigger.attr).toBe("data-editable-edit-trigger");
+    expect(parts.root?.attr).toBe("data-editable-root");
+    expect(parts.editTrigger?.attr).toBe("data-editable-edit-trigger");
   });
 });
 
@@ -92,12 +101,14 @@ describe("defineMachine", () => {
   it("mounts a machine that is not a Zag package", () => {
     // The base class only needs a Machine and a connect, which is what lets a
     // Corex-owned component reuse the whole hook runtime.
-    const component = new (defineMachine({
+    const Custom = defineMachine({
       hook: "Custom",
       machine,
       connect,
       anatomy: { scope: "custom", parts: ["root"] },
-    }))(document.createElement("div"), { id: "c" });
+    });
+
+    const component = new Custom(document.createElement("div"), { id: "c" });
 
     expect(component.machine).toBeInstanceOf(VanillaMachine);
   });

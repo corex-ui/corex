@@ -43,6 +43,21 @@ export function buildAnatomy(anatomy: CustomAnatomy): Record<string, CustomAnato
   return out;
 }
 
+/** The class `defineMachine` returns: concrete, so a component can extend it. */
+export type CustomComponentClass<Props, Api, Schema extends MachineSchema> = {
+  new (
+    el: HTMLElement | null,
+    props: Props
+  ): Component<Props & Partial<Schema["props"]>, Api, Schema> & {
+    initMachine(props: Props & Partial<Schema["props"]>): VanillaMachine<Schema>;
+    initApi(): Api;
+  };
+  prototype: Component<Props & Partial<Schema["props"]>, Api, Schema> & {
+    initMachine(props: Props & Partial<Schema["props"]>): VanillaMachine<Schema>;
+    initApi(): Api;
+  };
+};
+
 /**
  * Builds a component class for a custom machine, mirroring `defineComponent`.
  *
@@ -51,9 +66,11 @@ export function buildAnatomy(anatomy: CustomAnatomy): Record<string, CustomAnato
  */
 export function defineMachine<Props extends object, Api, Schema extends MachineSchema>(
   definition: CustomMachineDefinition<Api, Schema>
-): new (el: HTMLElement | null, props: Props) => Component<Props, Api, Schema> {
-  return class extends Component<Props, Api, Schema> {
-    initMachine(props: Props): VanillaMachine<Schema> {
+): CustomComponentClass<Props, Api, Schema> {
+  type FullProps = Props & Partial<Schema["props"]>;
+
+  return class extends Component<FullProps, Api, Schema> {
+    initMachine(props: FullProps): VanillaMachine<Schema> {
       return new VanillaMachine(definition.machine, props as never);
     }
 
