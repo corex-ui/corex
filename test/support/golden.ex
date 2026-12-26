@@ -11,6 +11,7 @@ defmodule CorexTest.Golden do
 
     * `id` values that come from `System.unique_integer/1`
     * numeric float noise inside `style` declarations
+    * JSON object key order inside HTML attributes (`phx-mounted`, `data-items`)
     * whitespace between tags
 
   Regenerate with `UPDATE_GOLDEN=1 mix test test/golden`.
@@ -79,6 +80,10 @@ defmodule CorexTest.Golden do
   end
 
   defp compare!(token, expected, actual) do
+    # Snapshots on disk were written before JSON key order was canonical.
+    # Re-normalize the committed file so OTP 25 and OTP 28 compare equal.
+    expected = normalize(expected)
+
     if expected == actual do
       :ok
     else
@@ -98,13 +103,15 @@ defmodule CorexTest.Golden do
   @doc """
   Normalizes markup so a snapshot only captures what the component owns.
 
-  Strips generated ids, float noise in styles, and inter-tag whitespace.
+  Strips generated ids, float noise in styles, JSON key-order drift, and
+  inter-tag whitespace.
   """
   @spec normalize(String.t()) :: String.t()
   def normalize(html) when is_binary(html) do
     html
     |> normalize_generated_ids()
     |> normalize_style_numbers()
+    |> normalize_json_attrs()
     |> normalize_whitespace()
     |> String.trim()
     |> Kernel.<>("\n")
@@ -139,6 +146,78 @@ defmodule CorexTest.Golden do
       Float.to_string(value)
     end
   end
+
+  # `:json.encode/1` and LiveView's JS encoder walk maps in OTP-dependent
+  # order. Canonicalize object keys so the same markup snapshots on every
+  # supported toolchain.
+  defp normalize_json_attrs(html) do
+    Regex.replace(~r/="([^"]*)"/, html, fn full, value ->
+      case canonical_json_attr(value) do
+        {:ok, canonical} -> ~s(="#{canonical}")
+        :error -> full
+      end
+    end)
+  end
+
+  defp canonical_json_attr(value) do
+    unescaped = html_unescape_attr(value)
+
+    if json_container?(unescaped) do
+      case Corex.Json.decode(unescaped) do
+        {:ok, decoded} -> {:ok, decoded |> encode_canonical() |> html_escape_attr()}
+        {:error, _} -> :error
+      end
+    else
+      :error
+    end
+  end
+
+  defp json_container?(value) do
+    String.starts_with?(value, "{") or String.starts_with?(value, "[")
+  end
+
+  defp html_unescape_attr(value) do
+    value
+    |> String.replace("&quot;", "\"")
+    |> String.replace("&lt;", "<")
+    |> String.replace("&gt;", ">")
+    |> String.replace("&#39;", "'")
+    |> String.replace("&amp;", "&")
+  end
+
+  defp html_escape_attr(value) do
+    value
+    |> String.replace("&", "&amp;")
+    |> String.replace("\"", "&quot;")
+    |> String.replace("<", "&lt;")
+    |> String.replace(">", "&gt;")
+  end
+
+  defp encode_canonical(nil), do: "null"
+  defp encode_canonical(true), do: "true"
+  defp encode_canonical(false), do: "false"
+  defp encode_canonical(value) when is_integer(value), do: Integer.to_string(value)
+  defp encode_canonical(value) when is_float(value), do: Corex.Json.encode!(value)
+  defp encode_canonical(value) when is_binary(value), do: Corex.Json.encode!(value)
+
+  defp encode_canonical(list) when is_list(list) do
+    "[" <> Enum.map_join(list, ",", &encode_canonical/1) <> "]"
+  end
+
+  defp encode_canonical(map) when is_map(map) do
+    entries =
+      map
+      |> Enum.map(fn {key, value} -> {canonical_key(key), value} end)
+      |> Enum.sort_by(&elem(&1, 0))
+      |> Enum.map_join(",", fn {key, value} ->
+        encode_canonical(key) <> ":" <> encode_canonical(value)
+      end)
+
+    "{" <> entries <> "}"
+  end
+
+  defp canonical_key(key) when is_binary(key), do: key
+  defp canonical_key(key) when is_atom(key), do: Atom.to_string(key)
 
   defp normalize_whitespace(html) do
     html
