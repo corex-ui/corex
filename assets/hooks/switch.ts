@@ -3,7 +3,7 @@ import { Switch } from "../components/switch";
 import type { CheckedChangeDetails } from "@zag-js/switch";
 
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
-import { mountCheckedBinding, readUpdatedServerChecked } from "../lib/read-props";
+import { mountCheckedBinding, readUpdatedServerChecked } from "../lib/prop-bindings";
 import { createZagLiveHook } from "../lib/zag-live-hook";
 import { syncCheckedHiddenInput } from "../lib/phoenix-form-bridge";
 import {

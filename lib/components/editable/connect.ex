@@ -7,62 +7,20 @@ defmodule Corex.Editable.Connect do
   use Corex.Spec.Ignore,
     scope: "editable",
     parts: [
-      root: {"editable:{{id}}", ["id", "dir", "data-orientation"]},
-      area:
-        {"editable:{{id}}:area",
-         [
-           "id",
-           "dir",
-           "data-orientation",
-           "data-focus",
-           "data-disabled",
-           "data-placeholder-shown",
-           "style"
-         ]},
-      label:
-        {"editable:{{id}}:label",
-         [
-           "id",
-           "dir",
-           "data-orientation",
-           "for",
-           "htmlFor",
-           "data-focus",
-           "data-invalid",
-           "data-required"
-         ]},
-      input: "editable:{{id}}:input",
+      input: "{{id}}:input",
       form_value:
         {"{{id}}-value",
          ["id", "name", "value", "form", "type", "hidden", "tabindex", "aria-hidden"]},
-      preview: "editable:{{id}}:preview",
-      edit_trigger:
-        {"editable:{{id}}:edit-trigger",
-         ["id", "dir", "data-orientation", "type", "hidden", "disabled", "aria-label"]},
-      control: {"editable:{{id}}:control", ["id", "dir", "data-orientation", "data-readonly"]},
-      submit_trigger:
-        {"editable:{{id}}:submit-trigger",
-         ["id", "dir", "data-orientation", "type", "hidden", "disabled", "aria-label"]},
-      cancel_trigger:
-        {"editable:{{id}}:cancel-trigger",
-         ["id", "dir", "data-orientation", "type", "hidden", "disabled", "aria-label"]}
+      preview: "{{id}}:preview"
     ]
 
   alias Corex.FormField
 
   alias Corex.Editable.Anatomy.{
-    Area,
-    CancelTrigger,
-    Control,
-    EditTrigger,
     FormValue,
     Input,
-    Label,
     Preview,
-    Props,
-    Root,
-    SubmitTrigger,
-    Triggers
+    Props
   }
 
   defp orientation(assigns), do: Map.get(assigns, :orientation, "horizontal")
@@ -93,46 +51,6 @@ defmodule Corex.Editable.Connect do
     |> FormField.put_form_field_attrs(assigns)
   end
 
-  @spec root(Root.t()) :: map()
-  def root(assigns) do
-    %{
-      "data-editable-root" => assigns.id,
-      "dir" => assigns.dir,
-      "data-orientation" => orientation(assigns),
-      "id" => "editable:#{assigns.id}",
-      "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
-    }
-  end
-
-  @spec area(Area.t()) :: map()
-  def area(assigns) do
-    base = %{
-      "data-editable-area" => assigns.id,
-      "dir" => assigns.dir,
-      "data-orientation" => orientation(assigns),
-      "id" => "editable:#{assigns.id}:area",
-      "data-focus" => presence_attr(assigns.editing),
-      "data-placeholder-shown" => presence_attr(assigns.empty)
-    }
-
-    if assigns.auto_resize do
-      Map.put(base, "style", "display:inline-grid")
-    else
-      base
-    end
-  end
-
-  @spec label(Label.t()) :: map()
-  def label(assigns) do
-    %{
-      "data-editable-label" => assigns.id,
-      "dir" => assigns.dir,
-      "data-orientation" => orientation(assigns),
-      "id" => "editable:#{assigns.id}:label",
-      "for" => "editable:#{assigns.id}:input"
-    }
-  end
-
   @spec form_value(FormValue.t()) :: map()
   def form_value(assigns) do
     %{
@@ -154,7 +72,7 @@ defmodule Corex.Editable.Connect do
     %{
       "data-editable-input" => assigns.id,
       "disabled" => presence_attr(assigns.disabled),
-      "id" => "editable:#{assigns.id}:input",
+      "id" => "#{assigns.id}:input",
       "required" => presence_attr(assigns.required),
       "readonly" => presence_attr(assigns.read_only),
       "aria-label" => assigns.aria_label,
@@ -176,66 +94,11 @@ defmodule Corex.Editable.Connect do
       "data-editable-preview" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
-      "id" => "editable:#{assigns.id}:preview",
+      "id" => "#{assigns.id}:preview",
       "data-placeholder-shown" => presence_attr(assigns.empty),
       "aria-label" => assigns.aria_label,
       "tabindex" => "0",
       "hidden" => if(assigns.editing, do: "", else: nil)
-    }
-  end
-
-  @spec edit_trigger(EditTrigger.t()) :: map()
-  def edit_trigger(assigns) do
-    %{
-      "data-editable-edit-trigger" => assigns.id,
-      "type" => "button",
-      "dir" => assigns.dir,
-      "data-orientation" => orientation(assigns),
-      "id" => "editable:#{assigns.id}:edit-trigger",
-      "aria-label" => assigns.aria_label,
-      "hidden" => if(assigns.editing, do: "", else: nil)
-    }
-  end
-
-  @spec control(Control.t()) :: map()
-  def control(assigns) do
-    %{
-      "data-editable-control" => assigns.id,
-      "dir" => assigns.dir,
-      "data-orientation" => orientation(assigns),
-      "id" => "editable:#{assigns.id}:control",
-      "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
-    }
-  end
-
-  @spec triggers(Triggers.t()) :: map()
-  def triggers(_assigns) do
-    %{"data-editable-triggers" => ""}
-  end
-
-  @spec submit_trigger(SubmitTrigger.t()) :: map()
-  def submit_trigger(assigns) do
-    %{
-      "data-editable-submit-trigger" => assigns.id,
-      "type" => "button",
-      "dir" => assigns.dir,
-      "data-orientation" => orientation(assigns),
-      "id" => "editable:#{assigns.id}:submit-trigger",
-      "aria-label" => assigns.aria_label,
-      "hidden" => if(assigns.editing, do: nil, else: "")
-    }
-  end
-
-  @spec cancel_trigger(CancelTrigger.t()) :: map()
-  def cancel_trigger(assigns) do
-    %{
-      "data-editable-cancel-trigger" => assigns.id,
-      "type" => "button",
-      "dir" => assigns.dir,
-      "data-orientation" => orientation(assigns),
-      "id" => "editable:#{assigns.id}:cancel-trigger",
-      "aria-label" => assigns.aria_label,
-      "hidden" => if(assigns.editing, do: nil, else: "")
     }
   end
 end

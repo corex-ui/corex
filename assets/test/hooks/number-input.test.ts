@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import * as hookModule from "../../hooks/number-input";
 import { buildMachineProps } from "../../hooks/number-input";
-import { mountNumberBinding, readUpdatedServerNumber } from "../../lib/read-props";
+import { mountNumberBinding, readUpdatedServerNumber } from "../../lib/prop-bindings";
 import { el } from "../helpers/dom";
 import { expectHookModule } from "../helpers/expect-hook";
 

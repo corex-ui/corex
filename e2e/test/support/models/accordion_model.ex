@@ -148,7 +148,7 @@ defmodule E2eWeb.AccordionModel do
   def lorem_trigger_expanded?(session) do
     has?(
       session,
-      css(~S([id="accordion:api-set-value-client:trigger:lorem"][aria-expanded="true"]))
+      css(~S([id="api-set-value-client:trigger:lorem"][aria-expanded="true"]))
     )
   end
 
@@ -169,21 +169,21 @@ defmodule E2eWeb.AccordionModel do
   def trigger_expanded?(session, accordion_id, value, expected \\ "true") do
     has?(
       session,
-      css(~s([id="accordion:#{accordion_id}:trigger:#{value}"][aria-expanded="#{expected}"]))
+      css(~s([id="#{accordion_id}:trigger:#{value}"][aria-expanded="#{expected}"]))
     )
   end
 
   def trigger_aria_disabled?(session, accordion_id, value) do
     has?(
       session,
-      css(~s([id="accordion:#{accordion_id}:trigger:#{value}"][disabled]))
+      css(~s([id="#{accordion_id}:trigger:#{value}"][disabled]))
     )
   end
 
   def item_data_disabled?(session, accordion_id, value) do
     has?(
       session,
-      css(~s([id="accordion:#{accordion_id}:item:#{value}"][data-disabled]), visible: :any)
+      css(~s([id="#{accordion_id}:item:#{value}"][data-disabled]), visible: :any)
     )
   end
 
@@ -270,12 +270,12 @@ defmodule E2eWeb.AccordionModel do
 
   def trigger_id(accordion_id, value)
       when is_binary(accordion_id) and is_binary(value) do
-    "accordion:#{accordion_id}:trigger:#{value}"
+    "#{accordion_id}:trigger:#{value}"
   end
 
   def content_id(accordion_id, value)
       when is_binary(accordion_id) and is_binary(value) do
-    "accordion:#{accordion_id}:content:#{value}"
+    "#{accordion_id}:content:#{value}"
   end
 
   def focus_trigger(session, accordion_id, value)
@@ -467,7 +467,7 @@ defmodule E2eWeb.AccordionModel do
   def set_playground_disabled_item(session, value) when is_binary(value) do
     item_q =
       css(
-        ~s|[id="select:playground-disabled-items:content"] [data-select-item][data-value="#{value}"]|,
+        ~s|[id="playground-disabled-items:content"] [data-select-item][data-value="#{value}"]|,
         visible: :any
       )
 

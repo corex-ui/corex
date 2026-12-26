@@ -7,16 +7,15 @@ defmodule Corex.SignaturePad.Connect do
   use Corex.Spec.Ignore,
     scope: "signature-pad",
     parts: [
-      segment: "signature-pad:{{id}}:segment",
-      path:
-        {"signature-pad:{{id}}:path:{{index}}", ["id", "d", "style", "stroke", "fill", "opacity"]},
-      guide: "signature-pad:{{id}}:guide",
-      clear_trigger: "signature-pad:{{id}}:clear-trigger",
-      error: {"signature-pad:{{id}}:error:{{index}}", ["id", "role", "aria-live"]},
-      root: "signature-{{id}}",
-      label: "signature-label-{{id}}",
-      control: "signature-control-{{id}}",
-      hidden_input: "signature-input-{{id}}"
+      segment: "{{id}}:segment",
+      path: {"{{id}}:path:{{index}}", ["id", "d", "style", "stroke", "fill", "opacity"]},
+      guide: "{{id}}:guide",
+      clear_trigger: "{{id}}:clear-trigger",
+      error: {"{{id}}:error:{{index}}", ["id", "role", "aria-live"]},
+      root: "{{id}}",
+      label: "{{id}}:label",
+      control: "{{id}}:control",
+      hidden_input: "{{id}}:input"
     ]
 
   alias Corex.FormField
@@ -97,10 +96,10 @@ defmodule Corex.SignaturePad.Connect do
   defp maybe_put_submit_name(attrs, nil), do: attrs
   defp maybe_put_submit_name(attrs, name), do: Map.put(attrs, "data-submit-name", name)
 
-  defp zag_root_id(id), do: "signature-#{id}"
-  defp zag_label_id(id), do: "signature-label-#{id}"
-  defp zag_control_id(id), do: "signature-control-#{id}"
-  defp zag_hidden_input_id(id), do: "signature-input-#{id}"
+  defp zag_root_id(id), do: id
+  defp zag_label_id(id), do: "#{id}:label"
+  defp zag_control_id(id), do: "#{id}:control"
+  defp zag_hidden_input_id(id), do: "#{id}:input"
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
@@ -134,7 +133,7 @@ defmodule Corex.SignaturePad.Connect do
     %{
       "data-signature-pad-segment" => assigns.id,
       "dir" => assigns.dir,
-      "id" => "signature-pad:#{assigns.id}:segment"
+      "id" => "#{assigns.id}:segment"
     }
   end
 
@@ -142,7 +141,7 @@ defmodule Corex.SignaturePad.Connect do
   def path(assigns) do
     %{
       "data-signature-pad-segment-path" => assigns.id,
-      "id" => "signature-pad:#{assigns.id}:path:#{assigns.index}"
+      "id" => "#{assigns.id}:path:#{assigns.index}"
     }
   end
 
@@ -151,7 +150,7 @@ defmodule Corex.SignaturePad.Connect do
     %{
       "data-signature-pad-guide" => assigns.id,
       "dir" => assigns.dir,
-      "id" => "signature-pad:#{assigns.id}:guide"
+      "id" => "#{assigns.id}:guide"
     }
   end
 
@@ -161,7 +160,7 @@ defmodule Corex.SignaturePad.Connect do
       "data-signature-pad-clear-trigger" => assigns.id,
       "type" => "button",
       "dir" => assigns.dir,
-      "id" => "signature-pad:#{assigns.id}:clear-trigger",
+      "id" => "#{assigns.id}:clear-trigger",
       "aria-label" => assigns.aria_label || "Clear signature"
     }
 
@@ -201,7 +200,7 @@ defmodule Corex.SignaturePad.Connect do
   def error(assigns) do
     %{
       "data-signature-pad-error" => assigns.id,
-      "id" => "signature-pad:#{assigns.id}:error:#{assigns.index}"
+      "id" => "#{assigns.id}:error:#{assigns.index}"
     }
   end
 end

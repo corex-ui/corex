@@ -23,7 +23,7 @@ defmodule Corex.TooltipTest do
         )
 
       assert html =~ ~S(data-tooltip-)
-      assert html =~ ~S(id="tooltip:tip-unit:popper")
+      assert html =~ ~S(id="tooltip:tip-unit:positioner")
       assert html =~ "Hover"
       assert html =~ "Details"
       assert html =~ ~S(data-tooltip-arrow)
@@ -259,7 +259,7 @@ defmodule Corex.TooltipTest do
     test "return attrs and ignore JS" do
       base = %{id: "t", dir: "ltr", open: true, disabled: false, orientation: "vertical"}
 
-      assert Connect.positioner(base)["id"] == "tooltip:t:popper"
+      assert Connect.positioner(base)["id"] == "tooltip:t:positioner"
       assert Connect.content(base)["data-tooltip-content"] != nil
       assert Connect.arrow(base)["data-tooltip-arrow"] != nil
       assert Connect.arrow_tip(base)["data-tooltip-arrow-tip"] != nil

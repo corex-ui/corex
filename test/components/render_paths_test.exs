@@ -103,25 +103,25 @@ defmodule Corex.ComponentRenderPathsTest do
             ~H"""
             <TreeView.tree_view :let={ctx} compound id="compound-tree" items={@items}>
               <TreeView.tree_view_root ctx={ctx}>
-                <TreeView.tree_view_branch
+                <TreeView.tree_view_node_group
                   :let={branch}
                   :for={item <- ctx.items}
                   ctx={ctx}
                   item={item}
                 >
-                  <TreeView.tree_view_branch_trigger branch={branch}>
+                  <TreeView.tree_view_node branch={branch}>
                     {item.label}
-                  </TreeView.tree_view_branch_trigger>
-                  <TreeView.tree_view_branch_content branch={branch}>
-                    <TreeView.tree_view_item
+                  </TreeView.tree_view_node>
+                  <TreeView.tree_view_node_group_content branch={branch}>
+                    <TreeView.tree_view_node
                       :for={child <- item.children || []}
                       ctx={ctx}
                       item={child}
                     >
                       {child.label}
-                    </TreeView.tree_view_item>
-                  </TreeView.tree_view_branch_content>
-                </TreeView.tree_view_branch>
+                    </TreeView.tree_view_node>
+                  </TreeView.tree_view_node_group_content>
+                </TreeView.tree_view_node_group>
               </TreeView.tree_view_root>
             </TreeView.tree_view>
             """
@@ -243,7 +243,7 @@ defmodule Corex.ComponentRenderPathsTest do
               ]}
               page={1}
             >
-              <:prev_trigger>Prev</:prev_trigger>
+              <:previous_trigger>Prev</:previous_trigger>
               <:next_trigger>Next</:next_trigger>
             </Carousel.carousel>
             """
@@ -270,7 +270,7 @@ defmodule Corex.ComponentRenderPathsTest do
               <:item :let={post}>
                 <h3>{post.title}</h3>
               </:item>
-              <:prev_trigger>Prev</:prev_trigger>
+              <:previous_trigger>Prev</:previous_trigger>
               <:next_trigger>Next</:next_trigger>
             </Carousel.carousel>
             """
@@ -289,7 +289,7 @@ defmodule Corex.ComponentRenderPathsTest do
 
             ~H"""
             <Carousel.carousel id="carousel-bad" items={["/a.jpg"]}>
-              <:prev_trigger>Prev</:prev_trigger>
+              <:previous_trigger>Prev</:previous_trigger>
               <:next_trigger>Next</:next_trigger>
             </Carousel.carousel>
             """
@@ -311,7 +311,7 @@ defmodule Corex.ComponentRenderPathsTest do
                   <Carousel.carousel_item ctx={ctx} index={1}>Two</Carousel.carousel_item>
                 </Carousel.carousel_viewport>
                 <Carousel.carousel_control ctx={ctx}>
-                  <Carousel.carousel_prev_trigger ctx={ctx}>Prev</Carousel.carousel_prev_trigger>
+                  <Carousel.carousel_previous_trigger ctx={ctx}>Prev</Carousel.carousel_previous_trigger>
                   <Carousel.carousel_indicator_group ctx={ctx}>
                     <Carousel.carousel_indicator ctx={ctx} index={0} />
                     <Carousel.carousel_indicator ctx={ctx} index={1} />

@@ -2,7 +2,7 @@ import { corexPart, partSelector } from "../lib/core";
 import { AngleSlider } from "../components/angle-slider";
 import type { Props, ValueChangeDetails } from "@zag-js/angle-slider";
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
-import { mountNumberBinding, readUpdatedServerNumber } from "../lib/read-props";
+import { mountNumberBinding, readUpdatedServerNumber } from "../lib/prop-bindings";
 import { createZagLiveHook } from "../lib/zag-live-hook";
 import { notifyPhoenixFormChange } from "../lib/phoenix-form-bridge";
 import {

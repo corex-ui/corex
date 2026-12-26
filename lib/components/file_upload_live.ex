@@ -200,7 +200,7 @@ defmodule Corex.FileUploadLive do
     <div id={@id} {@rest}>
       <div
         data-file-upload-root
-        id={"file:#{@id}"}
+        id={"#{@id}"}
         dir={@dir}
         data-invalid={@invalid && ""}
       >
@@ -208,7 +208,7 @@ defmodule Corex.FileUploadLive do
           :if={@label != []}
           data-file-upload-label
           for={@upload.ref}
-          id={"file:#{@id}:label"}
+          id={"#{@id}:label"}
           dir={@dir}
         >
           {render_slot(@label)}
@@ -223,7 +223,7 @@ defmodule Corex.FileUploadLive do
             for={@upload.ref}
             phx-drop-target={@upload.ref}
             data-file-upload-dropzone
-            id={"file:#{@id}:dropzone"}
+            id={"#{@id}:dropzone"}
             dir={@dir}
           >
             <%= if @dropzone != [] do %>
@@ -235,7 +235,7 @@ defmodule Corex.FileUploadLive do
           <label
             for={@upload.ref}
             data-file-upload-trigger
-            id={"file:#{@id}:trigger"}
+            id={"#{@id}:trigger"}
             dir={@dir}
           >
             <%= if @open != [] do %>
@@ -250,7 +250,7 @@ defmodule Corex.FileUploadLive do
           data-file-upload-item-group
           data-file-type="accepted"
           data-type="accepted"
-          id={"file:#{@id}:item-group:accepted"}
+          id={"#{@id}:item-group:accepted"}
           dir={@dir}
         >
           <li

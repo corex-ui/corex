@@ -34,7 +34,16 @@
       }
     },
     "itemRemoveTrigger": {
-      "attrs": {}
+      "attrs": {
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-file-upload-item-remove-trigger": "props",
+        "data-readonly": "state",
+        "data-type": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "type": "structure"
+      }
     },
     "itemGroup": {
       "attrs": {
@@ -61,7 +70,12 @@
       }
     },
     "itemPreviewImage": {
-      "attrs": {}
+      "attrs": {
+        "alt": "structure",
+        "data-disabled": "state",
+        "data-file-upload-item-preview-image": "props",
+        "data-type": "props"
+      }
     },
     "itemSizeText": {
       "attrs": {

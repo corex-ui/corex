@@ -5,11 +5,17 @@
   "generated": true,
   "parts": {
     "cell": {
-      "attrs": {},
-      "note": "no getCellProps"
+      "attrs": {
+        "data-tree-view-cell": "props",
+        "data-value": "props",
+        "role": "structure"
+      }
     },
     "indentGuide": {
-      "attrs": {}
+      "attrs": {
+        "data-depth": "props",
+        "data-tree-view-indent-guide": "props"
+      }
     },
     "label": {
       "attrs": {
@@ -19,28 +25,97 @@
       }
     },
     "node": {
-      "attrs": {}
+      "attrs": {
+        "aria-expanded": "state",
+        "aria-level": "state",
+        "aria-posinset": "state",
+        "aria-selected": "state",
+        "aria-setsize": "state",
+        "data-branch": "props",
+        "data-depth": "props",
+        "data-focus": "state",
+        "data-path": "props",
+        "data-state": "state",
+        "data-tree-view-node": "props",
+        "data-value": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      }
     },
     "nodeCheckbox": {
-      "attrs": {}
+      "attrs": {
+        "aria-checked": "state",
+        "aria-label": "structure",
+        "data-state": "state",
+        "data-tree-view-node-checkbox": "props",
+        "role": "structure",
+        "tabindex": "state"
+      }
     },
     "nodeExpandTrigger": {
-      "attrs": {}
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-state": "state",
+        "data-tree-view-node-expand-trigger": "props",
+        "data-value": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "role": "structure",
+        "tabindex": "state"
+      }
     },
     "nodeGroup": {
-      "attrs": {}
+      "attrs": {
+        "data-depth": "props",
+        "data-path": "props",
+        "data-state": "state",
+        "data-tree-view-node-group": "props",
+        "data-value": "props",
+        "dir": "structure",
+        "style": "state"
+      }
     },
     "nodeGroupContent": {
-      "attrs": {}
+      "attrs": {
+        "data-depth": "props",
+        "data-path": "props",
+        "data-state": "state",
+        "data-tree-view-node-group-content": "props",
+        "data-value": "props",
+        "dir": "structure",
+        "hidden": "state",
+        "role": "structure"
+      }
     },
     "nodeIndicator": {
-      "attrs": {}
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-focus": "state",
+        "data-state": "state",
+        "data-tree-view-node-indicator": "props",
+        "data-type": "props",
+        "hidden": "state"
+      }
     },
     "nodeRenameInput": {
-      "attrs": {}
+      "attrs": {
+        "aria-label": "structure",
+        "data-tree-view-node-rename-input": "props",
+        "hidden": "state",
+        "id": "structure",
+        "type": "structure"
+      }
     },
     "nodeText": {
-      "attrs": {}
+      "attrs": {
+        "data-focus": "state",
+        "data-state": "state",
+        "data-tree-view-node-text": "props",
+        "dir": "structure"
+      }
     },
     "root": {
       "attrs": {

@@ -26,7 +26,7 @@ describe("Accordion", () => {
         children: [
           {
             part: "item",
-            attrs: { "data-value": "one", id: "accordion:instant-host:item:one" },
+            attrs: { "data-value": "one", id: "instant-host:item:one" },
             children: [
               { part: "item-trigger" },
               { part: "item-indicator" },
@@ -53,7 +53,7 @@ describe("Accordion", () => {
         children: [
           {
             part: "item",
-            attrs: { "data-value": "one", id: `accordion:${mode}:item:one` },
+            attrs: { "data-value": "one", id: `${mode}:item:one` },
             children: [
               { part: "item-trigger" },
               { part: "item-indicator" },

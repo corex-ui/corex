@@ -381,7 +381,7 @@ defmodule E2eWeb.Demos.MenuDemo do
 
   def api_client_js_js do
     ~S"""
-    const root = document.getElementById("menu:menu-api-js");
+    const root = document.getElementById("menu-api-js");
     document.querySelector("[data-menu-api-open]")?.addEventListener("click", () => {
       root?.dispatchEvent(new CustomEvent("corex:menu:set-open", { bubbles: false, detail: { open: true } }));
     });
@@ -393,7 +393,7 @@ defmodule E2eWeb.Demos.MenuDemo do
 
   def api_client_js_ts do
     ~S"""
-    const root: HTMLElement | null = document.getElementById("menu:menu-api-js");
+    const root: HTMLElement | null = document.getElementById("menu-api-js");
     document.querySelector("[data-menu-api-open]")?.addEventListener("click", () => {
       root?.dispatchEvent(
         new CustomEvent<{ open: boolean }>("corex:menu:set-open", { bubbles: false, detail: { open: true } })
@@ -426,7 +426,7 @@ defmodule E2eWeb.Demos.MenuDemo do
       <script :type={Phoenix.LiveView.ColocatedHook} name=".MenuApiJsDemo">
         export default {
           mounted() {
-            const root = document.getElementById("menu:menu-api-js");
+            const root = document.getElementById("menu-api-js");
             this.el.querySelector("[data-menu-api-open]")?.addEventListener("click", () => {
               root?.dispatchEvent(
                 new CustomEvent("corex:menu:set-open", { bubbles: false, detail: { open: true } })
@@ -582,7 +582,7 @@ defmodule E2eWeb.Demos.MenuDemo do
 
   def events_client_js do
     ~S"""
-    const el = document.getElementById("menu:menu-events-client");
+    const el = document.getElementById("menu-events-client");
     el?.addEventListener("menu-open-changed", (e) => console.log(e.detail));
     el?.addEventListener("menu-item-selected", (e) => console.log(e.detail));
     """
@@ -590,7 +590,7 @@ defmodule E2eWeb.Demos.MenuDemo do
 
   def events_client_ts do
     ~S"""
-    const el = document.getElementById("menu:menu-events-client");
+    const el = document.getElementById("menu-events-client");
     el?.addEventListener("menu-open-changed", (e: Event) =>
       console.log((e as CustomEvent<unknown>).detail)
     );

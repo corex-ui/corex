@@ -557,7 +557,7 @@ defmodule Corex.Menu do
 
     ~H"""
     <div
-      id={"menu:#{@id}"}
+      id={@id}
       phx-hook="Menu"
       phx-mounted={Connect.ignore_hook(@id)}
       data-loading
@@ -714,8 +714,7 @@ defmodule Corex.Menu do
   attr(:positioning, Positioning, required: true)
 
   defp menu_nested_items(assigns) do
-    base_id = String.replace_prefix(assigns.menu_id, "menu:", "")
-    nested_id = "#{base_id}:#{assigns.item.value}"
+    nested_id = "#{assigns.menu_id}:#{assigns.item.value}"
     children = List.wrap(assigns.item.children)
 
     entries =
@@ -866,7 +865,7 @@ defmodule Corex.Menu do
       has_nested: item.children != [] && item.children != nil,
       nested_menu_id:
         if(item.children != [] && item.children != nil,
-          do: "#{String.replace_prefix(menu_id, "menu:", "")}:#{item.value}",
+          do: "#{menu_id}:#{item.value}",
           else: nil
         ),
       redirect: Map.get(item, :redirect),
@@ -913,7 +912,7 @@ defmodule Corex.Menu do
   end
 
   api_doc(~S"""
-  Set menu open state from a control (`phx-click`). Targets the root with id `menu:<id>`.
+  Set menu open state from a control (`phx-click`). Targets the root with id `<id>`.
 
   ```heex
   <.action phx-click={Corex.Menu.set_open("my-menu", true)}>Open</.action>
@@ -923,7 +922,7 @@ defmodule Corex.Menu do
   ```
 
   ```javascript
-  document.querySelector('[id="menu:my-menu"]')?.dispatchEvent(
+  document.querySelector('[id="my-menu"]')?.dispatchEvent(
     new CustomEvent("corex:menu:set-open", {
       bubbles: false,
       detail: { open: true },

@@ -338,8 +338,8 @@ defmodule E2eWeb.SelectModel do
 
   defp safe_dom_token?(token), do: String.match?(token, ~r/^[a-zA-Z0-9_-]+$/) and token != ""
 
-  def trigger_id(host_dom_id), do: "select:#{host_dom_id}:trigger"
-  def content_id(host_dom_id), do: "select:#{host_dom_id}:content"
+  def trigger_id(host_dom_id), do: "#{host_dom_id}:trigger"
+  def content_id(host_dom_id), do: "#{host_dom_id}:content"
 
   def focus_trigger(session, host_dom_id) when is_binary(host_dom_id) do
     tid = trigger_id(host_dom_id)

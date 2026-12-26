@@ -155,7 +155,19 @@
       }
     },
     "triggerItem": {
-      "attrs": {}
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-expanded": "state",
+        "aria-haspopup": "structure",
+        "data-controls": "props",
+        "data-menu-item": "props",
+        "data-menu-trigger": "props",
+        "data-state": "state",
+        "data-value": "props",
+        "id": "structure",
+        "role": "structure",
+        "type": "structure"
+      }
     },
     "viewport": {
       "attrs": {

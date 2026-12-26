@@ -162,7 +162,7 @@ defmodule Corex.ComponentTranslationsTest do
         })
 
       assert t.next_trigger_label == "Next"
-      assert t.prev_trigger_label == "Previous page"
+      assert t.previous_trigger_label == "Previous page"
     end
   end
 

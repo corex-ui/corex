@@ -248,43 +248,43 @@ defmodule E2eWeb.Demos.AccordionDemo do
     <.accordion :let={ctx} compound class="accordion">
       <.accordion_root ctx={ctx}>
         <.accordion_item :let={item} ctx={ctx} value="lorem">
-          <.accordion_trigger item={item}>
+          <.accordion_item_trigger item={item}>
             Lorem ipsum dolor sit amet
             <:indicator>
-              <.accordion_indicator item={item}>
+              <.accordion_item_indicator item={item}>
                 <.heroicon name="hero-chevron-right" />
-              </.accordion_indicator>
+              </.accordion_item_indicator>
             </:indicator>
-          </.accordion_trigger>
-          <.accordion_content item={item}>
+          </.accordion_item_trigger>
+          <.accordion_item_content item={item}>
             <p>Consectetur adipiscing elit. Sed sodales ullamcorper tristique.</p>
-          </.accordion_content>
+          </.accordion_item_content>
         </.accordion_item>
         <.accordion_item :let={item} ctx={ctx} value="duis">
-          <.accordion_trigger item={item}>
+          <.accordion_item_trigger item={item}>
             Duis dictum gravida odio ac pharetra?
             <:indicator>
-              <.accordion_indicator item={item}>
+              <.accordion_item_indicator item={item}>
                 <.heroicon name="hero-chevron-right" />
-              </.accordion_indicator>
+              </.accordion_item_indicator>
             </:indicator>
-          </.accordion_trigger>
-          <.accordion_content item={item}>
+          </.accordion_item_trigger>
+          <.accordion_item_content item={item}>
             <p>Nullam eget vestibulum ligula, at interdum tellus.</p>
-          </.accordion_content>
+          </.accordion_item_content>
         </.accordion_item>
         <.accordion_item :let={item} ctx={ctx} value="donec">
-          <.accordion_trigger item={item}>
+          <.accordion_item_trigger item={item}>
             Donec condimentum ex mi
             <:indicator>
-              <.accordion_indicator item={item}>
+              <.accordion_item_indicator item={item}>
                 <.heroicon name="hero-chevron-right" />
-              </.accordion_indicator>
+              </.accordion_item_indicator>
             </:indicator>
-          </.accordion_trigger>
-          <.accordion_content item={item}>
+          </.accordion_item_trigger>
+          <.accordion_item_content item={item}>
             <p>Congue molestie ipsum gravida a. Sed ac eros luctus.</p>
-          </.accordion_content>
+          </.accordion_item_content>
         </.accordion_item>
       </.accordion_root>
     </.accordion>
@@ -296,43 +296,43 @@ defmodule E2eWeb.Demos.AccordionDemo do
     <.accordion :let={ctx} compound class="accordion">
       <.accordion_root ctx={ctx}>
         <.accordion_item :let={item} ctx={ctx} value="lorem">
-          <.accordion_trigger item={item}>
+          <.accordion_item_trigger item={item}>
             Lorem ipsum dolor sit amet
             <:indicator>
-              <.accordion_indicator item={item}>
+              <.accordion_item_indicator item={item}>
                 <.heroicon name="hero-chevron-right" />
-              </.accordion_indicator>
+              </.accordion_item_indicator>
             </:indicator>
-          </.accordion_trigger>
-          <.accordion_content item={item}>
+          </.accordion_item_trigger>
+          <.accordion_item_content item={item}>
             <p>Consectetur adipiscing elit. Sed sodales ullamcorper tristique.</p>
-          </.accordion_content>
+          </.accordion_item_content>
         </.accordion_item>
         <.accordion_item :let={item} ctx={ctx} value="duis">
-          <.accordion_trigger item={item}>
+          <.accordion_item_trigger item={item}>
             Duis dictum gravida odio ac pharetra?
             <:indicator>
-              <.accordion_indicator item={item}>
+              <.accordion_item_indicator item={item}>
                 <.heroicon name="hero-chevron-right" />
-              </.accordion_indicator>
+              </.accordion_item_indicator>
             </:indicator>
-          </.accordion_trigger>
-          <.accordion_content item={item}>
+          </.accordion_item_trigger>
+          <.accordion_item_content item={item}>
             <p>Nullam eget vestibulum ligula, at interdum tellus.</p>
-          </.accordion_content>
+          </.accordion_item_content>
         </.accordion_item>
         <.accordion_item :let={item} ctx={ctx} value="donec">
-          <.accordion_trigger item={item}>
+          <.accordion_item_trigger item={item}>
             Donec condimentum ex mi
             <:indicator>
-              <.accordion_indicator item={item}>
+              <.accordion_item_indicator item={item}>
                 <.heroicon name="hero-chevron-right" />
-              </.accordion_indicator>
+              </.accordion_item_indicator>
             </:indicator>
-          </.accordion_trigger>
-          <.accordion_content item={item}>
+          </.accordion_item_trigger>
+          <.accordion_item_content item={item}>
             <p>Congue molestie ipsum gravida a. Sed ac eros luctus.</p>
-          </.accordion_content>
+          </.accordion_item_content>
         </.accordion_item>
       </.accordion_root>
     </.accordion>

@@ -6,13 +6,13 @@ defmodule Corex.FileUpload.Connect do
   use Corex.Spec.Ignore,
     scope: "file-upload",
     parts: [
-      root: "file:{{id}}",
-      label: "file:{{id}}:label",
-      dropzone: "file:{{id}}:dropzone",
-      hidden_input: {"file:{{id}}:input", "hiddenInput"},
-      input_sentinel: {"file:{{id}}:sentinel", ["id", "type", "name", "form", "value"]},
-      trigger: "file:{{id}}:trigger",
-      item_group: "file:{{id}}:item-group:{{type}}"
+      root: "{{id}}",
+      label: "{{id}}:label",
+      dropzone: "{{id}}:dropzone",
+      hidden_input: "{{id}}:input",
+      input_sentinel: {"{{id}}:sentinel", ["id", "type", "name", "form", "value"]},
+      trigger: "{{id}}:trigger",
+      item_group: "{{id}}:item-group:{{type}}"
     ]
 
   alias Corex.FormField
@@ -28,7 +28,7 @@ defmodule Corex.FileUpload.Connect do
     Trigger
   }
 
-  defp zid(id), do: "file:#{id}"
+  defp zid(id), do: id
 
   defp maybe_put_int(map, _key, nil), do: map
 

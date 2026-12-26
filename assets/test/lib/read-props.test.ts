@@ -15,7 +15,7 @@ import {
   mountNumberListBinding,
   parseDatasetNumberList,
   readUpdatedServerNumberList,
-} from "../../lib/read-props";
+} from "../../lib/prop-bindings";
 
 describe("readStringControlledZagProps", () => {
   it("returns value when controlled", () => {

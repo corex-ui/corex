@@ -37,19 +37,41 @@
       }
     },
     "item": {
-      "attrs": {}
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-selected": "state",
+        "data-disabled": "state",
+        "data-layout": "props",
+        "data-listbox-item": "props",
+        "data-orientation": "props",
+        "data-selected": "state",
+        "data-state": "state",
+        "data-type": "props",
+        "data-value": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure"
+      }
     },
     "itemText": {
-      "attrs": {}
+      "attrs": {
+        "data-disabled": "state",
+        "data-listbox-item-text": "props",
+        "data-state": "state"
+      }
     },
     "itemIndicator": {
-      "attrs": {}
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-listbox-item-indicator": "props",
+        "data-state": "state",
+        "hidden": "state"
+      }
     },
     "itemGroup": {
       "attrs": {
         "aria-labelledby": "structure",
         "data-disabled": "state",
-        "data-empty": "props",
         "data-listbox-item-group": "props",
         "data-orientation": "props",
         "dir": "structure",
@@ -68,7 +90,6 @@
     "content": {
       "attrs": {
         "data-disabled": "state",
-        "data-empty": "props",
         "data-layout": "props",
         "data-listbox-content": "props",
         "data-orientation": "props",
@@ -81,7 +102,6 @@
         "aria-disabled": "state",
         "aria-labelledby": "structure",
         "data-disabled": "state",
-        "data-empty": "props",
         "data-layout": "props",
         "data-listbox-list": "props",
         "data-orientation": "props",

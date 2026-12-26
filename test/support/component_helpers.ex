@@ -83,7 +83,7 @@ defmodule CorexTest.ComponentHelpers do
   def render_carousel(assigns) do
     ~H"""
     <.carousel id="test-carousel"  items={[Corex.Image.new("/img1.jpg", alt: "Slide")]}>
-      <:prev_trigger>Prev</:prev_trigger>
+      <:previous_trigger>Prev</:previous_trigger>
       <:next_trigger>Next</:next_trigger>
     </.carousel>
     """
@@ -226,7 +226,7 @@ defmodule CorexTest.ComponentHelpers do
     <.date_picker id="test-date-picker">
       <:label>Date</:label>
       <:trigger>Pick date</:trigger>
-      <:prev_trigger>Prev</:prev_trigger>
+      <:previous_trigger>Prev</:previous_trigger>
       <:next_trigger>Next</:next_trigger>
     </.date_picker>
     """
@@ -289,10 +289,6 @@ defmodule CorexTest.ComponentHelpers do
 
     ~H"""
     <.editable id="test-editable" name={@name} value={@value}>
-      <:label>Label</:label>
-      <:edit_trigger>Edit</:edit_trigger>
-      <:submit_trigger>Save</:submit_trigger>
-      <:cancel_trigger>Cancel</:cancel_trigger>
     </.editable>
     """
   end
@@ -300,10 +296,6 @@ defmodule CorexTest.ComponentHelpers do
   def render_editable_with_field(assigns) do
     ~H"""
     <.editable field={@field} class="editable">
-      <:label>Label</:label>
-      <:edit_trigger>Edit</:edit_trigger>
-      <:submit_trigger>Save</:submit_trigger>
-      <:cancel_trigger>Cancel</:cancel_trigger>
     </.editable>
     """
   end
@@ -311,10 +303,6 @@ defmodule CorexTest.ComponentHelpers do
   def render_editable_with_translation(assigns) do
     ~H"""
     <.editable id="test-editable"  value="text" translation={@translation}>
-      <:label>Label</:label>
-      <:edit_trigger>Edit</:edit_trigger>
-      <:submit_trigger>Save</:submit_trigger>
-      <:cancel_trigger>Cancel</:cancel_trigger>
     </.editable>
     """
   end
@@ -322,11 +310,7 @@ defmodule CorexTest.ComponentHelpers do
   def render_editable_with_errors(assigns) do
     ~H"""
     <.editable id="test-editable"  value="text" errors={["can't be blank"]}>
-      <:label>Label</:label>
       <:error :let={msg}>{msg}</:error>
-      <:edit_trigger>Edit</:edit_trigger>
-      <:submit_trigger>Save</:submit_trigger>
-      <:cancel_trigger>Cancel</:cancel_trigger>
     </.editable>
     """
   end
@@ -696,7 +680,7 @@ defmodule CorexTest.ComponentHelpers do
 
     ~H"""
     <.pagination id="pagination-test" count={@count} page={@page} page_size={@page_size} class="pagination">
-      <:prev_trigger><span>Prev</span></:prev_trigger>
+      <:previous_trigger><span>Prev</span></:previous_trigger>
       <:next_trigger><span>Next</span></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
     </.pagination>
@@ -721,7 +705,7 @@ defmodule CorexTest.ComponentHelpers do
       to="/items"
       redirect={:patch}
     >
-      <:prev_trigger><span>Prev</span></:prev_trigger>
+      <:previous_trigger><span>Prev</span></:previous_trigger>
       <:next_trigger><span>Next</span></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
     </.pagination>

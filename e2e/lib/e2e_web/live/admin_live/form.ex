@@ -269,16 +269,6 @@ defmodule E2eWeb.AdminLive.Form do
           select_on_focus
           class="editable max-w-none"
         >
-          <:label>Title</:label>
-          <:edit_trigger>
-            <.heroicon name="hero-pencil-square" class="icon" />
-          </:edit_trigger>
-          <:submit_trigger>
-            <.heroicon name="hero-check" class="icon" />
-          </:submit_trigger>
-          <:cancel_trigger>
-            <.heroicon name="hero-x-mark" class="icon" />
-          </:cancel_trigger>
           <:error :let={msg}>
             <.heroicon name="hero-exclamation-circle" class="icon" />
             {msg}

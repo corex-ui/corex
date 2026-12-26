@@ -15,7 +15,7 @@ defmodule Corex.RadioGroup.Connect do
       item: "radio-group:{{id}}:item:{{value}}",
       item_text: "radio-group:{{id}}:item-text:{{value}}",
       item_control: "radio-group:{{id}}:item-control:{{value}}",
-      value_input: {"radio-group:{{id}}:value-input", "hiddenInput"},
+      hidden_input: "radio-group:{{id}}:value-input",
       item_hidden_input:
         {"radio-group:{{id}}:item-hidden-input:{{value}}",
          [
@@ -172,8 +172,8 @@ defmodule Corex.RadioGroup.Connect do
     }
   end
 
-  @spec value_input(ValueInput.t()) :: map()
-  def value_input(assigns) do
+  @spec hidden_input(ValueInput.t()) :: map()
+  def hidden_input(assigns) do
     orientation = Map.get(assigns, :orientation, "vertical")
 
     %{

@@ -71,7 +71,6 @@ defmodule E2eWeb.EditablePlayLive do
             checked={@controls.disabled}
             on_checked_change="control_changed"
           >
-            <:label>Disabled</:label>
           </.switch>
           <.switch
             class="switch ui-size-sm"
@@ -79,7 +78,6 @@ defmodule E2eWeb.EditablePlayLive do
             checked={@controls.read_only}
             on_checked_change="control_changed"
           >
-            <:label>Read only</:label>
           </.switch>
           <.switch
             class="switch ui-size-sm"
@@ -87,7 +85,6 @@ defmodule E2eWeb.EditablePlayLive do
             checked={@controls.invalid}
             on_checked_change="control_changed"
           >
-            <:label>Invalid</:label>
           </.switch>
         </:controls>
         <:canvas>
@@ -101,10 +98,6 @@ defmodule E2eWeb.EditablePlayLive do
             invalid={@controls.invalid}
             dir={@controls.dir}
           >
-            <:label>Name</:label>
-            <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-            <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-            <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
           </.editable>
         </:canvas>
       </.demo_playground>

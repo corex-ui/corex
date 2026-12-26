@@ -30,7 +30,7 @@ defmodule Corex.DatePickerTest do
             >
               <:label>Date</:label>
               <:trigger>Pick</:trigger>
-              <:prev_trigger>Prev</:prev_trigger>
+              <:previous_trigger>Prev</:previous_trigger>
               <:next_trigger>Next</:next_trigger>
               <:error :let={msg}>{msg}</:error>
             </DatePicker.date_picker>

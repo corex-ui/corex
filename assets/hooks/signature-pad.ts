@@ -3,7 +3,7 @@ import { SignaturePad } from "../components/signature-pad";
 import type { Props } from "@zag-js/signature-pad";
 
 import { getBoolean, getDir, getNumber, getString, canPushEvent } from "../lib/util";
-import { getJsonStringList, readFormFieldServerPaths } from "../lib/read-props";
+import { getJsonStringList, readFormFieldServerPaths } from "../lib/prop-bindings";
 import { idMatches, readPayloadId } from "../lib/respond-to";
 import { createZagLiveHook } from "../lib/zag-live-hook";
 import {

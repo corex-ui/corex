@@ -47,9 +47,6 @@ defmodule Corex.Accordion.Anatomy do
             orientation: String.t(),
             dir: String.t() | nil
           }
-
-    @ignored_attrs ["data-orientation", "dir", "id"]
-    def ignored_attrs, do: @ignored_attrs
   end
 
   defmodule Item do
@@ -77,55 +74,17 @@ defmodule Corex.Accordion.Anatomy do
             animation: String.t(),
             label: String.t() | nil
           }
-
-    @ignored_attrs ["data-state", "data-focus", "data-orientation", "dir"]
-    def ignored_attrs, do: @ignored_attrs
   end
 
   defmodule ItemTrigger do
     @moduledoc false
-
-    @ignored_attrs [
-      "aria-expanded",
-      "aria-label",
-      "disabled",
-      "aria-disabled",
-      "data-state",
-      "data-focus",
-      "data-orientation",
-      "dir"
-    ]
-    def ignored_attrs, do: @ignored_attrs
   end
 
   defmodule ItemContent do
     @moduledoc false
-
-    @ignored_attrs [
-      "hidden",
-      "style",
-      "data-state",
-      "data-disabled",
-      "data-focus",
-      "data-orientation",
-      "dir",
-      "aria-labelledby",
-      "tabindex"
-    ]
-    def ignored_attrs, do: @ignored_attrs
   end
 
   defmodule ItemIndicator do
     @moduledoc false
-
-    @ignored_attrs [
-      "aria-hidden",
-      "data-state",
-      "data-disabled",
-      "data-focus",
-      "data-orientation",
-      "dir"
-    ]
-    def ignored_attrs, do: @ignored_attrs
   end
 end

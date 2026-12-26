@@ -4,56 +4,43 @@ defmodule Corex.TreeView.Connect do
 
   use Corex.Component, [:connect, :api]
 
+  import Kernel, except: [node: 1]
+
   use Corex.Spec.Ignore,
     scope: "tree-view",
     parts: [
-      root: "tree:{{id}}:root",
-      label: "tree:{{id}}:label",
-      tree: "tree:{{id}}:tree"
+      root: "{{id}}:root",
+      label: "{{id}}:label",
+      tree: "{{id}}:tree",
+      node: "{{id}}:node:{{value}}",
+      node_group: "{{id}}:node-group:{{value}}",
+      cell: "{{id}}:cell:{{value}}",
+      node_group_content: "{{id}}:node-group-content:{{value}}",
+      node_indicator: "{{id}}:node-indicator:{{value}}",
+      node_text: "{{id}}:node-text:{{value}}",
+      indent_guide: "{{id}}:indent-guide:{{value}}"
     ]
 
   alias Corex.Animation.Height
 
   alias Corex.Connect.ItemNav
 
-  alias Corex.Selectors
-
   alias Corex.TreeView.Anatomy.{
     Branch,
-    BranchContent,
-    BranchControl,
-    BranchIndentGuide,
-    BranchIndicator,
-    BranchText,
     Item,
-    ItemIndicator,
-    ItemText,
     Label,
     Props,
     Root
   }
 
-  alias Phoenix.LiveView.JS
-
   defp depth_style(index_path) when is_list(index_path), do: "--depth: #{length(index_path)}"
   defp depth_style(_), do: "--depth: 0"
 
-  defp path_key(nil), do: "root"
-  defp path_key([]), do: "root"
-
-  defp path_key(index_path) when is_list(index_path) do
-    Enum.map_join(index_path, "-", &Integer.to_string/1)
-  end
-
-  defp tree_root_id(component_id), do: "tree:#{component_id}:root"
-  defp tree_label_id(component_id), do: "tree:#{component_id}:label"
-  defp tree_tree_id(component_id), do: "tree:#{component_id}:tree"
-
-  defp tree_branch_part_id(component_id, part, path_key),
-    do: "tree:#{component_id}:#{part}:#{path_key}"
-
-  defp tree_index_id(component_id, part, index_path),
-    do: tree_branch_part_id(component_id, part, path_key(index_path))
+  defp tree_root_id(component_id), do: "#{component_id}:root"
+  defp tree_label_id(component_id), do: "#{component_id}:label"
+  defp tree_tree_id(component_id), do: "#{component_id}:tree"
+  defp node_id(component_id, value), do: "#{component_id}:node:#{value}"
+  defp part_id(component_id, part, value), do: "#{component_id}:#{part}:#{value}"
 
   @spec props(Props.t()) :: map()
   def props(assigns) do
@@ -124,18 +111,25 @@ defmodule Corex.TreeView.Connect do
     }
   end
 
-  @spec item(Item.t()) :: map()
-  def item(assigns) do
+  @spec node(Item.t() | Branch.t()) :: map()
+  def node(assigns) do
     base = %{
       "data-tree-view-node" => assigns.id,
       "data-value" => assigns.value,
       "data-path" => encode_index_path(assigns.index_path),
       "data-disabled" => presence_attr(assigns.disabled),
       "dir" => assigns.dir,
-      "id" => tree_index_id(assigns.id, "node", assigns.index_path),
+      "id" => node_id(assigns.id, assigns.value),
       "style" => depth_style(assigns.index_path),
       "role" => "row"
     }
+
+    base =
+      if Map.has_key?(assigns, :expanded) do
+        Map.put(base, "data-state", if(assigns.expanded, do: "open", else: "closed"))
+      else
+        base
+      end
 
     base = if Map.get(assigns, :name), do: Map.put(base, "data-name", assigns.name), else: base
 
@@ -149,14 +143,8 @@ defmodule Corex.TreeView.Connect do
     if Map.get(assigns, :focused), do: Map.put(base, "data-focus", ""), else: base
   end
 
-  def ignore_item(assigns) do
-    JS.ignore_attributes(Item.ignored_attrs(),
-      to: Selectors.css_id(tree_index_id(assigns.id, "node", assigns.index_path))
-    )
-  end
-
-  @spec branch(Branch.t()) :: map()
-  def branch(assigns) do
+  @spec node_group(Branch.t()) :: map()
+  def node_group(assigns) do
     state = if assigns.expanded, do: "open", else: "closed"
 
     base = %{
@@ -167,44 +155,12 @@ defmodule Corex.TreeView.Connect do
       "data-disabled" => presence_attr(assigns.disabled),
       "dir" => assigns.dir,
       "role" => "presentation",
-      "id" => tree_index_id(assigns.id, "branch", assigns.index_path)
+      "id" => part_id(assigns.id, "node-group", assigns.value)
     }
 
     base = if Map.get(assigns, :name), do: Map.put(base, "data-name", assigns.name), else: base
     base = if Map.get(assigns, :selected), do: Map.put(base, "data-selected", ""), else: base
     if Map.get(assigns, :focused), do: Map.put(base, "data-focus", ""), else: base
-  end
-
-  def ignore_branch(assigns) do
-    JS.ignore_attributes(Branch.ignored_attrs(),
-      to: Selectors.css_id(tree_index_id(assigns.id, "branch", assigns.index_path))
-    )
-  end
-
-  @spec branch_trigger(Branch.t()) :: map()
-  def branch_trigger(assigns) do
-    state = if assigns.expanded, do: "open", else: "closed"
-
-    base = %{
-      "data-tree-view-node" => assigns.id,
-      "data-value" => assigns.value,
-      "data-path" => encode_index_path(assigns.index_path),
-      "data-state" => state,
-      "data-disabled" => presence_attr(assigns.disabled),
-      "dir" => assigns.dir,
-      "style" => depth_style(assigns.index_path),
-      "id" => tree_index_id(assigns.id, "node", assigns.index_path),
-      "role" => "row"
-    }
-
-    base = if Map.get(assigns, :selected), do: Map.put(base, "data-selected", ""), else: base
-    if Map.get(assigns, :focused), do: Map.put(base, "data-focus", ""), else: base
-  end
-
-  def ignore_branch_trigger(assigns) do
-    JS.ignore_attributes(BranchControl.ignored_attrs(),
-      to: Selectors.css_id(tree_index_id(assigns.id, "node", assigns.index_path))
-    )
   end
 
   @spec cell(Item.t() | Branch.t()) :: map()
@@ -213,20 +169,13 @@ defmodule Corex.TreeView.Connect do
       "data-tree-view-cell" => assigns.id,
       "data-value" => assigns.value,
       "role" => "gridcell",
-      "id" => tree_index_id(assigns.id, "cell", assigns.index_path)
+      "id" => part_id(assigns.id, "cell", assigns.value)
     }
   end
 
-  def ignore_cell(assigns) do
-    JS.ignore_attributes(["role"],
-      to: Selectors.css_id(tree_index_id(assigns.id, "cell", assigns.index_path))
-    )
-  end
-
-  @spec branch_content(Branch.t()) :: map()
-  def branch_content(assigns) do
+  @spec node_group_content(Branch.t()) :: map()
+  def node_group_content(assigns) do
     state = if assigns.expanded, do: "open", else: "closed"
-    pk = path_key(assigns.index_path)
     animation = Map.get(assigns, :animation, "instant")
 
     base = %{
@@ -236,7 +185,7 @@ defmodule Corex.TreeView.Connect do
       "data-state" => state,
       "dir" => assigns.dir,
       "role" => "presentation",
-      "id" => tree_branch_part_id(assigns.id, "branch-content", pk)
+      "id" => part_id(assigns.id, "node-group-content", assigns.value)
     }
 
     cond do
@@ -251,131 +200,56 @@ defmodule Corex.TreeView.Connect do
     end
   end
 
-  def ignore_branch_content(assigns) do
-    pk = path_key(assigns.index_path)
-
-    JS.ignore_attributes(BranchContent.ignored_attrs(),
-      to: Selectors.css_id(tree_branch_part_id(assigns.id, "branch-content", pk))
-    )
-  end
-
-  @spec branch_indicator(Branch.t()) :: map()
-  def branch_indicator(assigns) do
-    state = if assigns.expanded, do: "open", else: "closed"
-    pk = path_key(assigns.index_path)
-
-    %{
-      "data-tree-view-node-indicator" => assigns.id,
-      "data-value" => assigns.value,
-      "data-path" => encode_index_path(assigns.index_path),
-      "data-state" => state,
-      "data-disabled" => presence_attr(assigns.disabled),
-      "dir" => assigns.dir,
-      "id" => tree_branch_part_id(assigns.id, "branch-indicator", pk)
-    }
-  end
-
-  def ignore_branch_indicator(assigns) do
-    pk = path_key(assigns.index_path)
-
-    JS.ignore_attributes(BranchIndicator.ignored_attrs(),
-      to: Selectors.css_id(tree_branch_part_id(assigns.id, "branch-indicator", pk))
-    )
-  end
-
-  @spec branch_text(Branch.t()) :: map()
-  def branch_text(assigns) do
-    pk = path_key(assigns.index_path)
-
-    %{
-      "data-tree-view-node-text" => assigns.id,
-      "data-value" => assigns.value,
-      "data-path" => encode_index_path(assigns.index_path),
-      "dir" => assigns.dir,
-      "id" => tree_branch_part_id(assigns.id, "branch-text", pk)
-    }
-  end
-
-  def ignore_branch_text(assigns) do
-    pk = path_key(assigns.index_path)
-
-    JS.ignore_attributes(BranchText.ignored_attrs(),
-      to: Selectors.css_id(tree_branch_part_id(assigns.id, "branch-text", pk))
-    )
-  end
-
-  @spec item_text(Item.t()) :: map()
-  def item_text(assigns) do
-    pk = path_key(assigns.index_path)
-
-    %{
-      "data-tree-view-node-text" => assigns.id,
-      "data-value" => assigns.value,
-      "data-path" => encode_index_path(assigns.index_path),
-      "id" => tree_branch_part_id(assigns.id, "item-text", pk)
-    }
-  end
-
-  def ignore_item_text(assigns) do
-    pk = path_key(assigns.index_path)
-
-    JS.ignore_attributes(ItemText.ignored_attrs(),
-      to: Selectors.css_id(tree_branch_part_id(assigns.id, "item-text", pk))
-    )
-  end
-
-  @spec item_indicator(Item.t()) :: map()
-  def item_indicator(assigns) do
-    pk = path_key(assigns.index_path)
-
+  @spec node_indicator(Item.t() | Branch.t()) :: map()
+  def node_indicator(assigns) do
     base = %{
       "data-tree-view-node-indicator" => assigns.id,
       "data-value" => assigns.value,
       "data-path" => encode_index_path(assigns.index_path),
       "data-disabled" => presence_attr(assigns.disabled),
       "dir" => assigns.dir,
-      "id" => tree_branch_part_id(assigns.id, "item-indicator", pk),
+      "id" => part_id(assigns.id, "node-indicator", assigns.value),
       "aria-hidden" => "true"
     }
+
+    base =
+      if Map.has_key?(assigns, :expanded) do
+        Map.put(base, "data-state", if(assigns.expanded, do: "open", else: "closed"))
+      else
+        base
+      end
 
     base = if Map.get(assigns, :selected), do: Map.put(base, "data-selected", ""), else: base
     base = if Map.get(assigns, :focused), do: Map.put(base, "data-focus", ""), else: base
 
-    if Map.get(assigns, :selected) do
+    if Map.get(assigns, :expanded) || Map.get(assigns, :selected) do
       base
     else
-      Map.put(base, "hidden", true)
+      if Map.has_key?(assigns, :expanded), do: base, else: Map.put(base, "hidden", true)
     end
   end
 
-  def ignore_item_indicator(assigns) do
-    pk = path_key(assigns.index_path)
-
-    JS.ignore_attributes(ItemIndicator.ignored_attrs(),
-      to: Selectors.css_id(tree_branch_part_id(assigns.id, "item-indicator", pk))
-    )
+  @spec node_text(Item.t() | Branch.t()) :: map()
+  def node_text(assigns) do
+    %{
+      "data-tree-view-node-text" => assigns.id,
+      "data-value" => assigns.value,
+      "data-path" => encode_index_path(assigns.index_path),
+      "dir" => Map.get(assigns, :dir),
+      "id" => part_id(assigns.id, "node-text", assigns.value)
+    }
   end
 
-  @spec branch_indent_guide(Branch.t()) :: map()
-  def branch_indent_guide(assigns) do
-    pk = path_key(assigns.index_path)
-
+  @spec indent_guide(Branch.t()) :: map()
+  def indent_guide(assigns) do
     %{
       "data-tree-view-indent-guide" => assigns.id,
       "data-value" => assigns.value,
       "data-path" => encode_index_path(assigns.index_path),
       "dir" => assigns.dir,
       "role" => "presentation",
-      "id" => tree_branch_part_id(assigns.id, "branch-indent-guide", pk)
+      "id" => part_id(assigns.id, "indent-guide", assigns.value)
     }
-  end
-
-  def ignore_branch_indent_guide(assigns) do
-    pk = path_key(assigns.index_path)
-
-    JS.ignore_attributes(BranchIndentGuide.ignored_attrs(),
-      to: Selectors.css_id(tree_branch_part_id(assigns.id, "branch-indent-guide", pk))
-    )
   end
 
   defp encode_index_path(nil), do: nil

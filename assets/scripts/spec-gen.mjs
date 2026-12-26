@@ -36,11 +36,57 @@ Object.defineProperty(globalThis, "navigator", { value: win.navigator, configura
  * Props a machine refuses to start without. The probe only needs the machine to
  * reach a stable state so `get*Props()` can be read.
  */
-const BASE_PROPS = {
-  carousel: { count: 3, slideCount: 3, page: 0 },
-  "date-picker": { locale: "en-US" },
-  "date-input": { locale: "en-US" },
+const LIST_ITEMS = [
+  { label: "A", value: "a" },
+  { label: "B", value: "b" },
+];
+
+const TREE_ROOT = {
+  value: "ROOT",
+  name: "",
+  children: [
+    { value: "a", name: "A", children: [{ value: "a1", name: "A1" }] },
+    { value: "b", name: "B" },
+  ],
 };
+
+async function listCollection() {
+  const { createListCollection } = await import("@zag-js/collection");
+  return createListCollection({ items: LIST_ITEMS });
+}
+
+async function treeCollection() {
+  const { collection } = await import("@zag-js/tree-view");
+  return collection({
+    nodeToValue: (node) => node.value,
+    nodeToString: (node) => node.name,
+    rootNode: TREE_ROOT,
+  });
+}
+
+/**
+ * Props a machine refuses to start without. The probe only needs the machine to
+ * reach a stable state so `get*Props()` can be read.
+ */
+async function baseProps(pkg) {
+  switch (pkg) {
+    case "carousel":
+      return { count: 3, slideCount: 3, page: 0 };
+    case "date-picker":
+    case "date-input":
+      return { locale: "en-US" };
+    case "pin-input":
+      return { count: 4 };
+    case "listbox":
+    case "select":
+    case "combobox":
+      return { collection: await listCollection() };
+    case "tree-view":
+      return { collection: await treeCollection() };
+    default:
+      return {};
+  }
+}
 
 /**
  * Attributes Zag writes from machine state. The server renders these once for
@@ -111,16 +157,50 @@ function isEvent(attr) {
   return attr.startsWith("on");
 }
 
-async function probe(pkg) {
-  const mod = await import(`@zag-js/${pkg}`);
-  const { VanillaMachine, normalizeProps } = await import("@zag-js/vanilla");
-  const baseProps = BASE_PROPS[pkg] ?? {};
+function pascal(name) {
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
 
-  /**
-   * Zag drops attributes whose value is `undefined` (`dataAttr(false)`), so a
-   * single probe misses conditional attributes like `data-disabled`. Each part
-   * is read across several prop permutations and the keys are unioned.
-   */
+function resolveGetter(api, part) {
+  const candidates = [`get${pascal(part)}Props`, `getNode${pascal(part)}Props`];
+  return candidates.find((name) => typeof api[name] === "function") ?? null;
+}
+
+async function getterArgSets(pkg) {
+  const item = LIST_ITEMS[0];
+  const file = { name: "a.png", type: "image/png", size: 1 };
+  const sets = [
+    undefined,
+    { index: 0 },
+    { value: "a" },
+    { value: "a", index: 0 },
+    { index: 0, type: "expanded" },
+    { item },
+    { file },
+    { channel: "hue" },
+    { channel: "hex" },
+    { value: "#ffffff" },
+    { placement: "se" },
+    { stage: "minimized" },
+    { action: "start" },
+    { axis: "n" },
+  ];
+
+  if (pkg === "tree-view") {
+    const collection = await treeCollection();
+    const node = collection.findNode("a") ?? TREE_ROOT.children[0];
+    sets.push({ node, indexPath: [0] }, { node, indexPath: [0], type: "expanded" });
+  }
+
+  if (pkg === "date-picker") {
+    sets.push({ value: "thisMonth" });
+  }
+
+  return sets;
+}
+
+async function probeMachine(machine, connect, anatomy, pkg, props) {
+  const { VanillaMachine, normalizeProps } = await import("@zag-js/vanilla");
   const permutations = [
     {},
     { disabled: true },
@@ -135,44 +215,39 @@ async function probe(pkg) {
   ];
 
   const parts = {};
-
-  for (const name of Object.keys(mod.anatomy.build())) {
+  for (const name of Object.keys(anatomy.build())) {
     parts[name] = { attrs: {} };
   }
+
+  const argSets = await getterArgSets(pkg);
 
   for (const extra of permutations) {
     const el = document.createElement("div");
     el.id = `probe-${pkg}`;
     document.body.appendChild(el);
 
-    let machine;
+    let instance;
     try {
-      machine = new VanillaMachine(mod.machine, { id: el.id, ...baseProps, ...extra });
-      machine.start();
+      instance = new VanillaMachine(machine, { id: el.id, ...props, ...extra });
+      instance.start();
     } catch {
-      // A machine that refuses these props still contributes the parts it
-      // declared; skip the permutation rather than the whole package.
       el.remove();
       continue;
     }
-    const api = mod.connect(machine.service, normalizeProps);
 
-    for (const name of Object.keys(mod.anatomy.build())) {
-      const getter = "get" + name.charAt(0).toUpperCase() + name.slice(1) + "Props";
-      if (typeof api[getter] !== "function") {
-        parts[name].note = `no ${getter}`;
+    const api = connect(instance.service, normalizeProps);
+
+    for (const name of Object.keys(anatomy.build())) {
+      const getter = resolveGetter(api, name);
+      if (!getter) {
+        parts[name].note = `no get${pascal(name)}Props`;
         continue;
       }
-      const getterArgs = [
-        { index: 0, type: "expanded" },
-        { value: "a" },
-        { value: "a", index: 0 },
-        { index: 0 },
-      ];
-      for (const args of getterArgs) {
+
+      for (const args of argSets) {
         let raw;
         try {
-          raw = api[getter](args);
+          raw = args === undefined ? api[getter]() : api[getter](args);
         } catch {
           continue;
         }
@@ -181,9 +256,25 @@ async function probe(pkg) {
           parts[name].attrs[key] = classify(key);
         }
       }
+
+      if (pkg === "menu" && name === "triggerItem") {
+        try {
+          const child = new VanillaMachine(machine, { id: `${el.id}-child`, ...props });
+          child.start();
+          const childApi = connect(child.service, normalizeProps);
+          const raw = api.getTriggerItemProps(childApi);
+          for (const key of Object.keys(raw ?? {})) {
+            if (isEvent(key) || isPartMarker(key)) continue;
+            parts[name].attrs[key] = classify(key);
+          }
+          child.stop();
+        } catch {
+          // Nested menu APIs are optional; keep any attrs already collected.
+        }
+      }
     }
 
-    machine.stop();
+    instance.stop();
     el.remove();
   }
 
@@ -191,9 +282,41 @@ async function probe(pkg) {
     parts[name].attrs = Object.fromEntries(
       Object.entries(parts[name].attrs).sort(([a], [b]) => a.localeCompare(b))
     );
+    if (Object.keys(parts[name].attrs).length > 0) delete parts[name].note;
   }
 
   return parts;
+}
+
+async function probe(pkg) {
+  const mod = await import(`@zag-js/${pkg}`);
+  const props = await baseProps(pkg);
+
+  if (pkg === "toast") {
+    const toast = await import("@zag-js/toast");
+    const store = toast.createStore({ placement: "bottom-end" });
+    const groupParts = await probeMachine(
+      toast.group.machine,
+      toast.group.connect,
+      { build: () => ({ group: true }) },
+      pkg,
+      { store }
+    );
+
+    const { VanillaMachine } = await import("@zag-js/vanilla");
+    const group = new VanillaMachine(toast.group.machine, { id: "probe-toast-group", store });
+    group.start();
+    const toastParts = await probeMachine(toast.machine, toast.connect, mod.anatomy, pkg, {
+      type: "info",
+      parent: group.service,
+      removeDelay: 200,
+      title: "Probe",
+    });
+    group.stop();
+    return { ...toastParts, group: groupParts.group };
+  }
+
+  return probeMachine(mod.machine, mod.connect, mod.anatomy, pkg, props);
 }
 
 const PACKAGES = [
@@ -246,6 +369,14 @@ const drift = [];
 
 for (const pkg of targets) {
   const parts = await probe(pkg);
+  const emptyGetters = Object.entries(parts)
+    .filter(([, data]) => Object.keys(data.attrs ?? {}).length === 0 && !data.note)
+    .map(([name]) => name);
+  if (emptyGetters.length > 0) {
+    throw new Error(
+      `${pkg} spec probe produced no attributes for parts with getters: ${emptyGetters.join(", ")}`
+    );
+  }
   const spec = {
     $schema: "../spec.schema.json",
     scope: pkg,

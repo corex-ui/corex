@@ -16,9 +16,9 @@ defmodule Corex.DatePicker.Translation do
   | `view_trigger_year` | Switch to month view | Year view trigger |
   | `view_trigger_month` | Switch to day view | Month view trigger |
   | `view_trigger_day` | Switch to year view | Day view trigger |
-  | `prev_trigger_year` | Switch to previous decade | Prev (year view) |
-  | `prev_trigger_month` | Switch to previous year | Prev (month view) |
-  | `prev_trigger_day` | Switch to previous month | Prev (day view) |
+  | `previous_trigger_year` | Switch to previous decade | Prev (year view) |
+  | `previous_trigger_month` | Switch to previous year | Prev (month view) |
+  | `previous_trigger_day` | Switch to previous month | Prev (day view) |
   | `next_trigger_year` | Switch to next decade | Next (year view) |
   | `next_trigger_month` | Switch to next year | Next (month view) |
   | `next_trigger_day` | Switch to next month | Next (day view) |
@@ -50,9 +50,9 @@ defmodule Corex.DatePicker.Translation do
       view_trigger_year: "viewTriggerYear",
       view_trigger_month: "viewTriggerMonth",
       view_trigger_day: "viewTriggerDay",
-      prev_trigger_year: "prevTriggerYear",
-      prev_trigger_month: "prevTriggerMonth",
-      prev_trigger_day: "prevTriggerDay",
+      previous_trigger_year: "prevTriggerYear",
+      previous_trigger_month: "prevTriggerMonth",
+      previous_trigger_day: "prevTriggerDay",
       next_trigger_year: "nextTriggerYear",
       next_trigger_month: "nextTriggerMonth",
       next_trigger_day: "nextTriggerDay",
@@ -75,9 +75,9 @@ defmodule Corex.DatePicker.Translation do
       view_trigger_year: "Switch to month view",
       view_trigger_month: "Switch to day view",
       view_trigger_day: "Switch to year view",
-      prev_trigger_year: "Switch to previous decade",
-      prev_trigger_month: "Switch to previous year",
-      prev_trigger_day: "Switch to previous month",
+      previous_trigger_year: "Switch to previous decade",
+      previous_trigger_month: "Switch to previous year",
+      previous_trigger_day: "Switch to previous month",
       next_trigger_year: "Switch to next decade",
       next_trigger_month: "Switch to next year",
       next_trigger_day: "Switch to next month",

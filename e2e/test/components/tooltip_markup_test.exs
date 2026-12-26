@@ -46,7 +46,7 @@ defmodule E2eWeb.TooltipMarkupTest do
       assert html =~ ~S(data-on-trigger-value-change="tooltip_pattern_link_multi_value")
       assert html =~ ~S(id="tooltip:tooltip-pattern-profile-link-multi-tool:trigger:1")
       assert html =~ "tooltip-pattern-menu-item"
-      assert html =~ ~S(id="menu:tooltip-pattern-menu")
+      assert html =~ ~S(id="tooltip-pattern-menu")
       assert html =~ ~S(id="tooltip-pattern-menu-support")
       assert html =~ ~S(id="tooltip:tooltip-pattern-menu-support:trigger")
 

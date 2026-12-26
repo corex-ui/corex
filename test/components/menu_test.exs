@@ -15,8 +15,8 @@ defmodule Corex.MenuTest do
 
     test "renders zag-aligned positioner and item ids" do
       html = render_component(&CorexTest.ComponentHelpers.render_menu/1, [])
-      assert html =~ ~S(id="menu:test-menu:popper")
-      assert html =~ ~S(id="menu:test-menu:list")
+      assert html =~ ~S(id="test-menu:positioner")
+      assert html =~ ~S(id="test-menu:list")
       assert html =~ ~S(data-menu-list="test-menu")
       assert html =~ ~S(id="test-menu:1")
     end
@@ -260,7 +260,7 @@ defmodule Corex.MenuTest do
           %{}
         )
 
-      assert html =~ ~S(id="menu:menu-disabled:trigger")
+      assert html =~ ~S(id="menu-disabled:trigger")
       assert html =~ ~S(data-menu-trigger="menu-disabled")
       assert html =~ "disabled"
       assert html =~ ~S(aria-disabled="true")
@@ -312,7 +312,7 @@ defmodule Corex.MenuTest do
     test "returns trigger attributes when enabled" do
       assigns = %{id: "test-menu", dir: "ltr", disabled: false}
       result = Connect.trigger(assigns)
-      assert result["id"] == "menu:test-menu:trigger"
+      assert result["id"] == "test-menu:trigger"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       refute result["disabled"]
       assert result["aria-disabled"] == "false"
@@ -343,7 +343,7 @@ defmodule Corex.MenuTest do
     test "returns positioner attributes with hidden until client opens" do
       assigns = %{id: "test-menu", dir: "ltr"}
       result = Connect.positioner(assigns)
-      assert result["id"] == "menu:test-menu:popper"
+      assert result["id"] == "test-menu:positioner"
       assert result["hidden"] == "true"
     end
   end
@@ -352,7 +352,7 @@ defmodule Corex.MenuTest do
     test "returns content attributes" do
       assigns = %{id: "test-menu", dir: "ltr"}
       result = Connect.content(assigns)
-      assert result["id"] == "menu:test-menu:content"
+      assert result["id"] == "test-menu:content"
       assert result["role"] == "menu"
       assert result["hidden"] == "true"
     end

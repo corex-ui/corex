@@ -81,7 +81,7 @@ defmodule E2eWeb.DialogPatternsLive do
               modal
               close_on_interact_outside={false}
               initial_focus="patterns-dialog-alert-cancel"
-              final_focus="dialog:patterns-dialog-alert:trigger"
+              final_focus="patterns-dialog-alert:trigger"
             >
               <:trigger>Delete item</:trigger>
               <:title>Delete this item?</:title>

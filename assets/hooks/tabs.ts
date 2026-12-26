@@ -3,7 +3,11 @@ import type { ValueChangeDetails, FocusChangeDetails, Props } from "@zag-js/tabs
 import type { Orientation } from "@zag-js/types";
 
 import { getString, getDir, canPushEvent } from "../lib/util";
-import { readStringControlledZagProps, readStringControlledZagUpdate } from "../lib/read-props";
+import { bindProps, readUpdatedProps, type SpecBindings } from "../lib/prop-bindings";
+
+const VALUE_BINDINGS: SpecBindings = {
+  bindings: [{ prop: "value", attr: "value", defaultAttr: "defaultValue", kind: "string" }],
+};
 import { idMatches, readPayloadId, notifyChange } from "../lib/respond-to";
 import { createZagLiveHook } from "../lib/zag-live-hook";
 
@@ -42,7 +46,7 @@ const TabsHook = createZagLiveHook<TabsHookState, Tabs>({
 
     const tabs = new Tabs(el, {
       id: el.id,
-      ...readStringControlledZagProps(el, "value", "defaultValue"),
+      ...bindProps(el, VALUE_BINDINGS),
       ...readTabsLayoutProps(el),
       onValueChange: (details: ValueChangeDetails) => {
         notifyChange({
@@ -100,7 +104,7 @@ const TabsHook = createZagLiveHook<TabsHookState, Tabs>({
   update(hook, tabs) {
     tabs.updateProps({
       id: hook.el.id,
-      ...readStringControlledZagUpdate(hook.el, "value", "defaultValue", hook.beforeAttrs),
+      ...readUpdatedProps(hook.el, VALUE_BINDINGS, hook.beforeAttrs),
       ...readTabsLayoutProps(hook.el),
     } as Props);
   },

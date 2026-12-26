@@ -699,7 +699,7 @@ defmodule E2eWeb.Demos.DataTableDemo do
       controlled
       on_page_change="pattern_db_page"
     >
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.pagination>
     """

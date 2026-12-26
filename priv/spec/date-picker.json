@@ -101,7 +101,11 @@
       }
     },
     "presetTrigger": {
-      "attrs": {}
+      "attrs": {
+        "aria-label": "structure",
+        "data-date-picker-preset-trigger": "props",
+        "type": "structure"
+      }
     },
     "previousTrigger": {
       "attrs": {

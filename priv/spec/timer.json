@@ -43,7 +43,11 @@
       }
     },
     "actionTrigger": {
-      "attrs": {}
+      "attrs": {
+        "data-timer-action-trigger": "props",
+        "hidden": "state",
+        "type": "structure"
+      }
     },
     "separator": {
       "attrs": {

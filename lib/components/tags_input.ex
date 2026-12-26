@@ -470,7 +470,7 @@ defmodule Corex.TagsInput do
               />
             </span>
             <input
-              {Connect.mounted_main_input(%MainInput{id: @id, dir: @dir, placeholder: @placeholder_resolved})}
+              {Connect.mounted_input(%MainInput{id: @id, dir: @dir, placeholder: @placeholder_resolved})}
             />
         </div>
         <input

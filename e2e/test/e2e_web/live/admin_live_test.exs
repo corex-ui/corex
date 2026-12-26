@@ -387,7 +387,7 @@ defmodule E2eWeb.AdminLiveTest do
       refute file_upload_open =~ ~r/\bdata-invalid(?:="[^"]*")?(?=[\s>])/
       refute file_upload_open =~ ~S|data-field-used="true"|
       refute html =~ "data-file-upload-error"
-      refute html =~ ~r/id="file:admin_avatar"[\s\S]{0,4000}?can&#39;t be blank/
+      refute html =~ ~r/id="admin_avatar"[\s\S]{0,4000}?can&#39;t be blank/
     end
 
     test "stale avatar_label does not clear used empty avatar error", %{conn: conn} do

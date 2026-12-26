@@ -6,7 +6,7 @@ import {
   getJsonStringList,
   mountStringListBinding,
   readUpdatedServerStringList,
-} from "../lib/read-props";
+} from "../lib/prop-bindings";
 import {
   bindArrayFieldSubmitIntent,
   setArrayValues,

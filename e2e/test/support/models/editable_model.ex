@@ -55,18 +55,15 @@ defmodule E2eWeb.EditableModel do
 
     click(
       session,
-      css(~s|##{host_dom_id} [data-editable-edit-trigger]|, visible: :any)
+      css(~s|##{host_dom_id} [data-editable-preview]|, visible: :any)
     )
 
     session
   end
 
   def click_submit_trigger_in_host(session, host_dom_id) do
-    click(
-      session,
-      css(~s|##{host_dom_id} [data-editable-submit-trigger]|, visible: :any)
-    )
-
+    focus_input_in_host(session, host_dom_id)
+    Wallaby.Browser.send_keys(session, [:enter])
     session
   end
 

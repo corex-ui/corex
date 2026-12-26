@@ -360,7 +360,7 @@ defmodule Corex.ComboboxTest do
     test "returns root attributes" do
       assigns = %{id: "test-combobox", invalid: false, read_only: false}
       result = Connect.root(assigns)
-      assert result["id"] == "combobox:test-combobox"
+      assert result["id"] == "test-combobox"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-combobox-root"] != nil
     end
@@ -378,7 +378,7 @@ defmodule Corex.ComboboxTest do
       }
 
       result = Connect.label(assigns)
-      assert result["id"] == "combobox:test-combobox:label"
+      assert result["id"] == "test-combobox:label"
     end
   end
 
@@ -386,7 +386,7 @@ defmodule Corex.ComboboxTest do
     test "returns control attributes" do
       assigns = %{id: "test-combobox", dir: "ltr", disabled: false, invalid: false}
       result = Connect.control(assigns)
-      assert result["id"] == "combobox:test-combobox:control"
+      assert result["id"] == "test-combobox:control"
     end
   end
 
@@ -410,7 +410,7 @@ defmodule Corex.ComboboxTest do
     test "returns trigger attributes with zag-aligned id" do
       assigns = %{id: "test-combobox", dir: "ltr", disabled: false, invalid: false}
       result = Connect.trigger(assigns)
-      assert result["id"] == "combobox:test-combobox:toggle-btn"
+      assert result["id"] == "test-combobox:trigger"
     end
   end
 
@@ -418,7 +418,7 @@ defmodule Corex.ComboboxTest do
     test "returns clear trigger attributes with zag-aligned id" do
       assigns = %{id: "test-combobox", dir: "ltr", disabled: false, invalid: false}
       result = Connect.clear_trigger(assigns)
-      assert result["id"] == "combobox:test-combobox:clear-btn"
+      assert result["id"] == "test-combobox:clear-trigger"
     end
   end
 
@@ -427,7 +427,7 @@ defmodule Corex.ComboboxTest do
       assigns = %{id: "test-combobox", dir: "ltr"}
       result = Connect.positioner(assigns)
       assert result["data-combobox-positioner"] != nil
-      assert result["id"] == "combobox:test-combobox:popper"
+      assert result["id"] == "test-combobox:positioner"
     end
   end
 
@@ -435,7 +435,7 @@ defmodule Corex.ComboboxTest do
     test "returns item group attributes with zag-aligned id" do
       assigns = %{id: "test-combobox", group_id: "group-1", dir: "ltr"}
       result = Connect.item_group(assigns)
-      assert result["id"] == "combobox:test-combobox:optgroup:group-1"
+      assert result["id"] == "test-combobox:optgroup:group-1"
     end
   end
 
@@ -443,7 +443,7 @@ defmodule Corex.ComboboxTest do
     test "returns item group label attributes with zag-aligned id" do
       assigns = %{id: "test-combobox", html_for: "group-1", dir: "ltr"}
       result = Connect.item_group_label(assigns)
-      assert result["id"] == "combobox:test-combobox:optgroup-label:group-1"
+      assert result["id"] == "test-combobox:optgroup-label:group-1"
     end
   end
 
@@ -451,7 +451,7 @@ defmodule Corex.ComboboxTest do
     test "returns item attributes with zag-aligned id" do
       assigns = %{id: "test-combobox", value: "a", dir: "ltr"}
       result = Connect.item(assigns)
-      assert result["id"] == "combobox:test-combobox:option:a"
+      assert result["id"] == "test-combobox:option:a"
     end
 
     test "omits data-to for disallowed href" do

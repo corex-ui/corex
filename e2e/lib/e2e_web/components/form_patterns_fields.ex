@@ -27,16 +27,6 @@ defmodule E2eWeb.FormPatternsFields do
         class="editable relative"
         id={"#{@prefix}-title"}
       >
-        <:label>Title</:label>
-        <:edit_trigger>
-          <.heroicon name="hero-pencil-square" class="icon" />
-        </:edit_trigger>
-        <:submit_trigger>
-          <.heroicon name="hero-check" class="icon" />
-        </:submit_trigger>
-        <:cancel_trigger>
-          <.heroicon name="hero-x-mark" class="icon" />
-        </:cancel_trigger>
         <:error :let={msg} class="absolute top-0 end-0">
           <.custom_error_tip id={"#{@prefix}-title-tip"} msg={msg} />
         </:error>
@@ -291,16 +281,6 @@ defmodule E2eWeb.FormPatternsFields do
         id={"#{@prefix}-title"}
         auto_invalid
       >
-        <:label>Title</:label>
-        <:edit_trigger>
-          <.heroicon name="hero-pencil-square" class="icon" />
-        </:edit_trigger>
-        <:submit_trigger>
-          <.heroicon name="hero-check" class="icon" />
-        </:submit_trigger>
-        <:cancel_trigger>
-          <.heroicon name="hero-x-mark" class="icon" />
-        </:cancel_trigger>
         <:error :let={msg}>
           <.heroicon name="hero-exclamation-circle" class="icon" />
           {msg}

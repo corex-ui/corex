@@ -442,7 +442,7 @@ defmodule Corex.RadioGroup do
     >
       <input
         :if={@form_field}
-        {Connect.mounted_value_input(%ValueInput{id: @id, dir: @dir, orientation: @orientation})}
+        {Connect.mounted_hidden_input(%ValueInput{id: @id, dir: @dir, orientation: @orientation})}
         name={@name}
         value={@value || ""}
       />

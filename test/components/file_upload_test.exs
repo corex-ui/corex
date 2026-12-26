@@ -122,7 +122,7 @@ defmodule Corex.FileUploadTest do
     test "returns root attributes" do
       assigns = %{id: "test-up", dir: "ltr"}
       result = Connect.root(assigns)
-      assert result["id"] == "file:test-up"
+      assert result["id"] == "test-up"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-file-upload-root"] != nil
     end
@@ -132,7 +132,7 @@ defmodule Corex.FileUploadTest do
     test "returns hidden file input attributes" do
       assigns = %{id: "test-up", disabled: false, name: "user[avatar]", form: "f1"}
       result = Connect.hidden_input(assigns)
-      assert result["id"] == "file:test-up:input"
+      assert result["id"] == "test-up:input"
       assert result["type"] == "file"
       assert result["tabindex"] == -1
       assert result["aria-hidden"] == true
@@ -165,7 +165,7 @@ defmodule Corex.FileUploadTest do
       assigns = %{id: "test-up", name: "user[avatar]", form: "f1"}
       result = Connect.input_sentinel(assigns)
       assert result["type"] == "hidden"
-      assert result["id"] == "file:test-up:sentinel"
+      assert result["id"] == "test-up:sentinel"
       assert result["data-file-upload-hidden-input-sentinel"] != nil
       assert result["name"] == "user[avatar]"
       assert result["form"] == "f1"

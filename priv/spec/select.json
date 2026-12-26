@@ -94,13 +94,33 @@
       }
     },
     "item": {
-      "attrs": {}
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-selected": "state",
+        "data-disabled": "state",
+        "data-select-item": "props",
+        "data-state": "state",
+        "data-type": "props",
+        "data-value": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure"
+      }
     },
     "itemText": {
-      "attrs": {}
+      "attrs": {
+        "data-disabled": "state",
+        "data-select-item-text": "props",
+        "data-state": "state"
+      }
     },
     "itemIndicator": {
-      "attrs": {}
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-select-item-indicator": "props",
+        "data-state": "state",
+        "hidden": "state"
+      }
     },
     "itemGroup": {
       "attrs": {
@@ -174,6 +194,7 @@
     "scrollArrow": {
       "attrs": {
         "aria-hidden": "structure",
+        "data-placement": "state",
         "data-select-scroll-arrow": "props",
         "data-state": "state",
         "dir": "structure",

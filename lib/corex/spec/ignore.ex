@@ -20,10 +20,11 @@ defmodule Corex.Spec.Ignore do
         # `ignore_root/1` and `mounted_root/1` are now generated.
       end
 
-  The `:parts` option maps an Elixir function name to an id template. `{{id}}`
-  is replaced with the component id from the assigns. `{{index}}` and
-  `{{value}}` are also substituted, which covers collection parts such as
-  slider thumbs and tree-view rows.
+  The `:parts` option maps a Zag part name in snake_case to an id template.
+  `item_trigger` looks up Zag's `itemTrigger`. `{{id}}` is replaced with the
+  component id from the assigns. `{{index}}` and `{{value}}` are also
+  substituted, which covers collection parts such as slider thumbs and
+  tree-view rows.
 
   A part that Zag does not define (a Corex-only node such as the slider's
   hidden input) passes its ignore list explicitly:
@@ -34,11 +35,6 @@ defmodule Corex.Spec.Ignore do
           root: "slider:{{id}}",
           hidden_input: {"slider:{{id}}:input:{{index}}", ~w(id name value disabled type dir form required)}
         ]
-
-  When the Elixir function name does not match the Zag part, pass the Zag
-  part as a string:
-
-      trigger: {"accordion:{{id}}:trigger:{{value}}", "itemTrigger"}
   """
 
   alias Corex.Selectors
@@ -96,14 +92,6 @@ defmodule Corex.Spec.Ignore do
   defp part_spec({template, ignored}, _scope, _name)
        when is_binary(template) and is_list(ignored) do
     {template, ignored}
-  end
-
-  # Elixir function names are snake_case; Zag anatomy names are camelCase.
-  # Accordion's `trigger` function maps to Zag's `itemTrigger`, so the caller
-  # can pass the Zag part explicitly.
-  defp part_spec({template, zag_part}, scope, _name)
-       when is_binary(template) and is_binary(zag_part) do
-    {template, Spec.ignored_attrs(scope, zag_part)}
   end
 
   defp part_spec(other, scope, name) do

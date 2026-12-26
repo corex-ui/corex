@@ -5,7 +5,7 @@ import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
 import {
   readStringListControlledZagProps,
   readStringListControlledZagUpdate,
-} from "../lib/read-props";
+} from "../lib/prop-bindings";
 import {
   parseRespondTo,
   idMatches,

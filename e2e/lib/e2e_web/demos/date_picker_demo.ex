@@ -10,9 +10,9 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       <:trigger>
         <.heroicon name="hero-calendar" />
       </:trigger>
-             <:prev_trigger>
+             <:previous_trigger>
             <.heroicon name="hero-chevron-left" class="icon" />
-          </:prev_trigger>
+          </:previous_trigger>
           <:next_trigger>
             <.heroicon name="hero-chevron-right" class="icon" />
           </:next_trigger>
@@ -35,7 +35,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Select a date</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -51,7 +51,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Range</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -74,7 +74,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Range</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -91,7 +91,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Multiple</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -115,7 +115,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Multiple</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -136,7 +136,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Select a date</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -172,7 +172,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Select a date</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -257,7 +257,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Select a date</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -272,7 +272,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     <.date_picker translation={%Corex.DatePicker.Translation{open_calendar: "Select date", close_calendar: "Select date", input: "Select date"}} class="date-picker">
       <:label>Select a date</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -317,7 +317,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Select a date</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -332,7 +332,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Select a date</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -354,7 +354,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Select a date</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -376,7 +376,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Select a date</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -409,7 +409,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Select a date</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -510,7 +510,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>{@label}</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       <:error :let={msg}>
         <.heroicon name="hero-exclamation-circle" class="icon" />
@@ -577,9 +577,9 @@ defmodule E2eWeb.Demos.DatePickerDemo do
         <:trigger>
           <.heroicon name="hero-calendar" class="icon" />
         </:trigger>
-        <:prev_trigger>
+        <:previous_trigger>
           <.heroicon name="hero-chevron-left" class="icon" />
-        </:prev_trigger>
+        </:previous_trigger>
         <:next_trigger>
           <.heroicon name="hero-chevron-right" class="icon" />
         </:next_trigger>
@@ -610,9 +610,9 @@ defmodule E2eWeb.Demos.DatePickerDemo do
         <:trigger>
           <.heroicon name="hero-calendar" class="icon" />
         </:trigger>
-        <:prev_trigger>
+        <:previous_trigger>
           <.heroicon name="hero-chevron-left" class="icon" />
-        </:prev_trigger>
+        </:previous_trigger>
         <:next_trigger>
           <.heroicon name="hero-chevron-right" class="icon" />
         </:next_trigger>
@@ -661,7 +661,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Dates</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
         <:error :let={msg}>
           <.heroicon name="hero-exclamation-circle" class="icon" />
@@ -706,7 +706,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Date range</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
         <:error :let={msg}>
           <.heroicon name="hero-exclamation-circle" class="icon" />
@@ -770,9 +770,9 @@ defmodule E2eWeb.Demos.DatePickerDemo do
         <:trigger>
           <.heroicon name="hero-calendar" class="icon" />
         </:trigger>
-        <:prev_trigger>
+        <:previous_trigger>
           <.heroicon name="hero-chevron-left" class="icon" />
-        </:prev_trigger>
+        </:previous_trigger>
         <:next_trigger>
           <.heroicon name="hero-chevron-right" class="icon" />
         </:next_trigger>
@@ -914,9 +914,9 @@ defmodule E2eWeb.Demos.DatePickerDemo do
         <:trigger>
           <.heroicon name="hero-calendar" class="icon" />
         </:trigger>
-        <:prev_trigger>
+        <:previous_trigger>
           <.heroicon name="hero-chevron-left" class="icon" />
-        </:prev_trigger>
+        </:previous_trigger>
         <:next_trigger>
           <.heroicon name="hero-chevron-right" class="icon" />
         </:next_trigger>
@@ -953,7 +953,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Dates</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.action type="submit" class="button ui-accent">Submit</.action>
@@ -987,7 +987,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Date range</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.action type="submit" class="button ui-accent">Submit</.action>
@@ -1025,7 +1025,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Date</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
         <:error :let={msg}>
           <.heroicon name="hero-exclamation-circle" class="icon" />
@@ -1051,9 +1051,9 @@ defmodule E2eWeb.Demos.DatePickerDemo do
         <:trigger>
           <.heroicon name="hero-calendar" class="icon" />
         </:trigger>
-        <:prev_trigger>
+        <:previous_trigger>
           <.heroicon name="hero-chevron-left" class="icon" />
-        </:prev_trigger>
+        </:previous_trigger>
         <:next_trigger>
           <.heroicon name="hero-chevron-right" class="icon" />
         </:next_trigger>
@@ -1195,7 +1195,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Date (required)</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
         <:error :let={msg}>
           <.heroicon name="hero-exclamation-circle" class="icon" />
@@ -1286,7 +1286,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Dates</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.action type="submit" class="button ui-accent">Submit</.action>
@@ -1339,7 +1339,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Date range</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.action type="submit" class="button ui-accent">Submit</.action>
@@ -1394,7 +1394,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Dates (required)</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
         <:error :let={msg}>
           <.heroicon name="hero-exclamation-circle" class="icon" />
@@ -1474,7 +1474,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Date range (required)</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
         <:error :let={msg}>
           <.heroicon name="hero-exclamation-circle" class="icon" />
@@ -1820,7 +1820,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Date *</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
         <:error :let={msg}>
           <.heroicon name="hero-exclamation-circle" class="icon" />
@@ -1898,7 +1898,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     <.date_picker class="date-picker" value="2024-06-15">
       <:label>Subtle (default)</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     """
@@ -1909,7 +1909,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     <.date_picker id="date-picker-style-canonical" class="date-picker" value="2024-06-15">
       <:label>Subtle (default)</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -1920,37 +1920,37 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     <.date_picker class="date-picker" value="2024-06-15">
       <:label>Default</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-accent" value="2024-06-15">
       <:label>Accent</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-brand" value="2024-06-15">
       <:label>Brand</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-alert" value="2024-06-15">
       <:label>Alert</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-info" value="2024-06-15">
       <:label>Info</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-success" value="2024-06-15">
       <:label>Success</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     """
@@ -1970,7 +1970,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Default</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -1982,7 +1982,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Accent</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -1994,7 +1994,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Brand</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2006,7 +2006,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Alert</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2018,7 +2018,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Info</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2030,7 +2030,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Success</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
     </div>
@@ -2042,19 +2042,19 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     <.date_picker class="date-picker" value="2024-06-15">
       <:label>Subtle (default)</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-solid" value="2024-06-15">
       <:label>Solid</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-ghost" value="2024-06-15">
       <:label>Ghost</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
 
@@ -2067,7 +2067,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       <.date_picker id="date-picker-style-variant-subtle" class="date-picker" value="2024-06-15">
         <:label>Subtle (default)</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2077,7 +2077,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Solid</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2087,7 +2087,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Ghost</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
     </div>
@@ -2102,7 +2102,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       ~s(<.date_picker class="#{class}" value="2024-06-15">
         <:label>#{semantic.label}</:label>
         <:trigger><.heroicon name="hero-calendar" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       </.date_picker>)
     end
@@ -2129,7 +2129,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
           >
             <:label>{semantic.label}</:label>
             <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-            <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+            <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
             <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
           </.date_picker>
         </div>
@@ -2143,25 +2143,25 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     <.date_picker class="date-picker ui-size-sm" value="2024-06-15">
       <:label>SM</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-size-md" value="2024-06-15">
       <:label>MD</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-size-lg" value="2024-06-15">
       <:label>LG</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-size-xl" value="2024-06-15">
       <:label>XL</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     """
@@ -2181,7 +2181,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>SM</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2193,7 +2193,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>MD</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2205,7 +2205,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>LG</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2217,7 +2217,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>XL</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
     </div>
@@ -2229,37 +2229,37 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     <.date_picker class="date-picker ui-rounded-none" value="2024-06-15">
       <:label>None</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-rounded-sm" value="2024-06-15">
       <:label>SM</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-rounded-md" value="2024-06-15">
       <:label>MD</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-rounded-lg" value="2024-06-15">
       <:label>LG</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-rounded-xl" value="2024-06-15">
       <:label>XL</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-rounded-full" value="2024-06-15">
       <:label>Full</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     """
@@ -2279,7 +2279,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>None</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2291,7 +2291,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>SM</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2303,7 +2303,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>MD</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2315,7 +2315,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>LG</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2327,7 +2327,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>XL</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2339,7 +2339,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Full</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
     </div>
@@ -2350,7 +2350,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     """
       <:label>#{DemoScales.block_demo_label()}</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     """
   end
@@ -2403,7 +2403,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
         >
           <:label>{DemoScales.block_demo_label()}</:label>
           <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-          <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+          <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
           <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
         </.date_picker>
       </div>
@@ -2427,7 +2427,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
         >
           <:label>{DemoScales.block_demo_label()}</:label>
           <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-          <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+          <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
           <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
         </.date_picker>
       </div>

@@ -384,20 +384,67 @@ defmodule Corex.Spec.Data do
           "style" => "state",
           "tabindex" => "state"
         },
-        "channelInput" => %{},
+        "channelInput" => %{
+          "aria-invalid" => "state",
+          "aria-label" => "structure",
+          "autocomplete" => "structure",
+          "data-channel" => "props",
+          "data-color-picker-channel-input" => "props",
+          "data-disabled" => "state",
+          "data-invalid" => "state",
+          "data-readonly" => "state",
+          "dir" => "structure",
+          "disabled" => "structure",
+          "max" => "structure",
+          "min" => "structure",
+          "readonly" => "structure",
+          "spellcheck" => "structure",
+          "step" => "structure",
+          "style" => "state",
+          "type" => "structure",
+          "value" => "structure"
+        },
         "channelSlider" => %{
+          "data-channel" => "props",
           "data-color-picker-channel-slider" => "props",
           "data-orientation" => "props",
           "role" => "structure",
           "style" => "state"
         },
         "channelSliderLabel" => %{
+          "data-channel" => "props",
           "data-color-picker-channel-slider-label" => "props",
           "style" => "state"
         },
-        "channelSliderThumb" => %{},
-        "channelSliderTrack" => %{},
-        "channelSliderValueText" => %{"data-color-picker-channel-slider-value-text" => "props"},
+        "channelSliderThumb" => %{
+          "aria-disabled" => "state",
+          "aria-invalid" => "state",
+          "aria-label" => "structure",
+          "aria-orientation" => "structure",
+          "aria-valuemax" => "state",
+          "aria-valuemin" => "state",
+          "aria-valuenow" => "state",
+          "aria-valuetext" => "state",
+          "data-channel" => "props",
+          "data-color-picker-channel-slider-thumb" => "props",
+          "data-disabled" => "state",
+          "data-orientation" => "props",
+          "id" => "structure",
+          "role" => "structure",
+          "style" => "state",
+          "tabindex" => "state"
+        },
+        "channelSliderTrack" => %{
+          "data-channel" => "props",
+          "data-color-picker-channel-slider-track" => "props",
+          "data-orientation" => "props",
+          "role" => "structure",
+          "style" => "state"
+        },
+        "channelSliderValueText" => %{
+          "data-channel" => "props",
+          "data-color-picker-channel-slider-value-text" => "props"
+        },
         "content" => %{
           "aria-labelledby" => "structure",
           "data-align" => "props",
@@ -488,10 +535,31 @@ defmodule Corex.Spec.Data do
           "dir" => "structure",
           "style" => "state"
         },
-        "swatch" => %{},
+        "swatch" => %{
+          "data-color-picker-swatch" => "props",
+          "data-state" => "state",
+          "data-value" => "props",
+          "dir" => "structure",
+          "style" => "state"
+        },
         "swatchGroup" => %{"data-color-picker-swatch-group" => "props", "role" => "structure"},
-        "swatchIndicator" => %{},
-        "swatchTrigger" => %{},
+        "swatchIndicator" => %{
+          "data-color-picker-swatch-indicator" => "props",
+          "dir" => "structure",
+          "hidden" => "state"
+        },
+        "swatchTrigger" => %{
+          "aria-label" => "structure",
+          "aria-pressed" => "state",
+          "data-color-picker-swatch-trigger" => "props",
+          "data-disabled" => "state",
+          "data-state" => "state",
+          "data-value" => "props",
+          "dir" => "structure",
+          "disabled" => "structure",
+          "style" => "state",
+          "type" => "structure"
+        },
         "transparencyGrid" => %{
           "data-color-picker-transparency-grid" => "props",
           "style" => "state"
@@ -566,7 +634,6 @@ defmodule Corex.Spec.Data do
         "content" => %{
           "data-align" => "props",
           "data-combobox-content" => "props",
-          "data-empty" => "props",
           "data-placement" => "state",
           "data-side" => "props",
           "data-state" => "state",
@@ -628,11 +695,22 @@ defmodule Corex.Spec.Data do
           "type" => "structure",
           "value" => "structure"
         },
-        "item" => %{},
+        "item" => %{
+          "aria-disabled" => "state",
+          "aria-selected" => "state",
+          "data-combobox-item" => "props",
+          "data-disabled" => "state",
+          "data-state" => "state",
+          "data-type" => "props",
+          "data-value" => "props",
+          "dir" => "structure",
+          "id" => "structure",
+          "role" => "structure",
+          "tabindex" => "state"
+        },
         "itemGroup" => %{
           "aria-labelledby" => "structure",
           "data-combobox-item-group" => "props",
-          "data-empty" => "props",
           "dir" => "structure",
           "id" => "structure",
           "role" => "structure"
@@ -643,8 +721,19 @@ defmodule Corex.Spec.Data do
           "id" => "structure",
           "role" => "structure"
         },
-        "itemIndicator" => %{},
-        "itemText" => %{},
+        "itemIndicator" => %{
+          "aria-hidden" => "structure",
+          "data-combobox-item-indicator" => "props",
+          "data-state" => "state",
+          "dir" => "structure",
+          "hidden" => "state"
+        },
+        "itemText" => %{
+          "data-combobox-item-text" => "props",
+          "data-disabled" => "state",
+          "data-state" => "state",
+          "dir" => "structure"
+        },
         "label" => %{
           "data-combobox-label" => "props",
           "data-disabled" => "state",
@@ -659,7 +748,6 @@ defmodule Corex.Spec.Data do
         "list" => %{
           "aria-labelledby" => "structure",
           "data-combobox-list" => "props",
-          "data-empty" => "props",
           "id" => "structure",
           "role" => "structure",
           "tabindex" => "state"
@@ -784,7 +872,11 @@ defmodule Corex.Spec.Data do
           "dir" => "structure",
           "style" => "state"
         },
-        "presetTrigger" => %{},
+        "presetTrigger" => %{
+          "aria-label" => "structure",
+          "data-date-picker-preset-trigger" => "props",
+          "type" => "structure"
+        },
         "previousTrigger" => %{
           "aria-label" => "structure",
           "data-date-picker-previous-trigger" => "props",
@@ -1025,8 +1117,22 @@ defmodule Corex.Spec.Data do
           "data-type" => "props",
           "dir" => "structure"
         },
-        "itemPreviewImage" => %{},
-        "itemRemoveTrigger" => %{},
+        "itemPreviewImage" => %{
+          "alt" => "structure",
+          "data-disabled" => "state",
+          "data-file-upload-item-preview-image" => "props",
+          "data-type" => "props"
+        },
+        "itemRemoveTrigger" => %{
+          "aria-label" => "structure",
+          "data-disabled" => "state",
+          "data-file-upload-item-remove-trigger" => "props",
+          "data-readonly" => "state",
+          "data-type" => "props",
+          "dir" => "structure",
+          "disabled" => "structure",
+          "type" => "structure"
+        },
         "itemSizeText" => %{
           "data-disabled" => "state",
           "data-file-upload-item-size-text" => "props",
@@ -1110,8 +1216,26 @@ defmodule Corex.Spec.Data do
           "dir" => "structure",
           "style" => "state"
         },
-        "resizeTrigger" => %{},
-        "stageTrigger" => %{},
+        "resizeTrigger" => %{
+          "aria-hidden" => "structure",
+          "aria-label" => "structure",
+          "data-disabled" => "state",
+          "data-floating-panel-resize-trigger" => "props",
+          "data-placement" => "state",
+          "dir" => "structure",
+          "role" => "structure",
+          "style" => "state",
+          "tabindex" => "state"
+        },
+        "stageTrigger" => %{
+          "aria-label" => "structure",
+          "data-floating-panel-stage-trigger" => "props",
+          "data-stage" => "props",
+          "dir" => "structure",
+          "disabled" => "structure",
+          "hidden" => "state",
+          "type" => "structure"
+        },
         "title" => %{
           "data-floating-panel-title" => "props",
           "dir" => "structure",
@@ -1132,7 +1256,6 @@ defmodule Corex.Spec.Data do
       parts: %{
         "content" => %{
           "data-disabled" => "state",
-          "data-empty" => "props",
           "data-layout" => "props",
           "data-listbox-content" => "props",
           "data-orientation" => "props",
@@ -1159,11 +1282,24 @@ defmodule Corex.Spec.Data do
           "enterkeyhint" => "structure",
           "spellcheck" => "structure"
         },
-        "item" => %{},
+        "item" => %{
+          "aria-disabled" => "state",
+          "aria-selected" => "state",
+          "data-disabled" => "state",
+          "data-layout" => "props",
+          "data-listbox-item" => "props",
+          "data-orientation" => "props",
+          "data-selected" => "state",
+          "data-state" => "state",
+          "data-type" => "props",
+          "data-value" => "props",
+          "dir" => "structure",
+          "id" => "structure",
+          "role" => "structure"
+        },
         "itemGroup" => %{
           "aria-labelledby" => "structure",
           "data-disabled" => "state",
-          "data-empty" => "props",
           "data-listbox-item-group" => "props",
           "data-orientation" => "props",
           "dir" => "structure",
@@ -1176,8 +1312,17 @@ defmodule Corex.Spec.Data do
           "id" => "structure",
           "role" => "structure"
         },
-        "itemIndicator" => %{},
-        "itemText" => %{},
+        "itemIndicator" => %{
+          "aria-hidden" => "structure",
+          "data-listbox-item-indicator" => "props",
+          "data-state" => "state",
+          "hidden" => "state"
+        },
+        "itemText" => %{
+          "data-disabled" => "state",
+          "data-listbox-item-text" => "props",
+          "data-state" => "state"
+        },
         "label" => %{
           "data-disabled" => "state",
           "data-listbox-label" => "props",
@@ -1188,7 +1333,6 @@ defmodule Corex.Spec.Data do
           "aria-disabled" => "state",
           "aria-labelledby" => "structure",
           "data-disabled" => "state",
-          "data-empty" => "props",
           "data-layout" => "props",
           "data-listbox-list" => "props",
           "data-orientation" => "props",
@@ -1365,7 +1509,19 @@ defmodule Corex.Spec.Data do
           "id" => "structure",
           "type" => "structure"
         },
-        "triggerItem" => %{},
+        "triggerItem" => %{
+          "aria-controls" => "structure",
+          "aria-expanded" => "state",
+          "aria-haspopup" => "structure",
+          "data-controls" => "props",
+          "data-menu-item" => "props",
+          "data-menu-trigger" => "props",
+          "data-state" => "state",
+          "data-value" => "props",
+          "id" => "structure",
+          "role" => "structure",
+          "type" => "structure"
+        },
         "viewport" => %{
           "data-align" => "props",
           "data-menu-viewport" => "props",
@@ -1607,11 +1763,68 @@ defmodule Corex.Spec.Data do
     "pin-input" => %{
       package: "@zag-js/pin-input",
       parts: %{
-        "control" => %{},
-        "hiddenInput" => %{},
-        "input" => %{},
-        "label" => %{},
-        "root" => %{}
+        "control" => %{
+          "aria-labelledby" => "structure",
+          "data-pin-input-control" => "props",
+          "dir" => "structure",
+          "role" => "structure"
+        },
+        "hiddenInput" => %{
+          "aria-hidden" => "structure",
+          "data-pin-input-hidden-input" => "props",
+          "disabled" => "structure",
+          "form" => "structure",
+          "id" => "structure",
+          "maxlength" => "structure",
+          "minlength" => "structure",
+          "name" => "structure",
+          "pattern" => "structure",
+          "readonly" => "structure",
+          "required" => "structure",
+          "style" => "state",
+          "tabindex" => "state",
+          "type" => "structure",
+          "value" => "structure"
+        },
+        "input" => %{
+          "aria-invalid" => "state",
+          "aria-label" => "structure",
+          "autocapitalize" => "structure",
+          "autocomplete" => "structure",
+          "data-disabled" => "state",
+          "data-filled" => "props",
+          "data-index" => "props",
+          "data-invalid" => "state",
+          "data-pin-input-input" => "props",
+          "dir" => "structure",
+          "disabled" => "structure",
+          "enterkeyhint" => "structure",
+          "id" => "structure",
+          "inputmode" => "structure",
+          "readonly" => "structure",
+          "required" => "structure",
+          "tabindex" => "state",
+          "type" => "structure",
+          "value" => "structure"
+        },
+        "label" => %{
+          "data-disabled" => "state",
+          "data-invalid" => "state",
+          "data-pin-input-label" => "props",
+          "data-readonly" => "state",
+          "data-required" => "state",
+          "dir" => "structure",
+          "for" => "structure",
+          "id" => "structure"
+        },
+        "root" => %{
+          "data-disabled" => "state",
+          "data-filled" => "props",
+          "data-invalid" => "state",
+          "data-pin-input-root" => "props",
+          "data-readonly" => "state",
+          "dir" => "structure"
+        }
       }
     },
     "radio-group" => %{
@@ -1735,7 +1948,18 @@ defmodule Corex.Spec.Data do
           "spellcheck" => "structure",
           "type" => "structure"
         },
-        "item" => %{},
+        "item" => %{
+          "aria-disabled" => "state",
+          "aria-selected" => "state",
+          "data-disabled" => "state",
+          "data-select-item" => "props",
+          "data-state" => "state",
+          "data-type" => "props",
+          "data-value" => "props",
+          "dir" => "structure",
+          "id" => "structure",
+          "role" => "structure"
+        },
         "itemGroup" => %{
           "aria-labelledby" => "structure",
           "data-disabled" => "state",
@@ -1750,8 +1974,17 @@ defmodule Corex.Spec.Data do
           "id" => "structure",
           "role" => "structure"
         },
-        "itemIndicator" => %{},
-        "itemText" => %{},
+        "itemIndicator" => %{
+          "aria-hidden" => "structure",
+          "data-select-item-indicator" => "props",
+          "data-state" => "state",
+          "hidden" => "state"
+        },
+        "itemText" => %{
+          "data-disabled" => "state",
+          "data-select-item-text" => "props",
+          "data-state" => "state"
+        },
         "label" => %{
           "data-disabled" => "state",
           "data-invalid" => "state",
@@ -1785,6 +2018,7 @@ defmodule Corex.Spec.Data do
         },
         "scrollArrow" => %{
           "aria-hidden" => "structure",
+          "data-placement" => "state",
           "data-select-scroll-arrow" => "props",
           "data-state" => "state",
           "dir" => "structure",
@@ -2219,7 +2453,11 @@ defmodule Corex.Spec.Data do
     "timer" => %{
       package: "@zag-js/timer",
       parts: %{
-        "actionTrigger" => %{},
+        "actionTrigger" => %{
+          "data-timer-action-trigger" => "props",
+          "hidden" => "state",
+          "type" => "structure"
+        },
         "area" => %{
           "aria-atomic" => "state",
           "aria-label" => "structure",
@@ -2238,13 +2476,47 @@ defmodule Corex.Spec.Data do
     "toast" => %{
       package: "@zag-js/toast",
       parts: %{
-        "actionTrigger" => %{},
-        "closeTrigger" => %{},
-        "content" => %{},
-        "description" => %{},
-        "group" => %{},
-        "root" => %{},
-        "title" => %{}
+        "actionTrigger" => %{"data-toast-action-trigger" => "props", "type" => "structure"},
+        "closeTrigger" => %{
+          "aria-label" => "structure",
+          "data-toast-close-trigger" => "props",
+          "type" => "structure"
+        },
+        "content" => %{
+          "data-sibling" => "props",
+          "data-stack" => "props",
+          "data-state" => "state",
+          "data-toast-content" => "props"
+        },
+        "description" => %{"data-toast-description" => "props", "id" => "structure"},
+        "group" => %{
+          "aria-label" => "structure",
+          "data-align" => "props",
+          "data-placement" => "state",
+          "data-side" => "props",
+          "data-toast-group" => "props",
+          "dir" => "structure",
+          "id" => "structure",
+          "role" => "structure",
+          "style" => "state",
+          "tabindex" => "state"
+        },
+        "root" => %{
+          "aria-labelledby" => "structure",
+          "data-align" => "props",
+          "data-placement" => "state",
+          "data-sibling" => "props",
+          "data-side" => "props",
+          "data-stack" => "props",
+          "data-state" => "state",
+          "data-toast-root" => "props",
+          "data-type" => "props",
+          "dir" => "structure",
+          "role" => "structure",
+          "style" => "state",
+          "tabindex" => "state"
+        },
+        "title" => %{"data-toast-title" => "props", "id" => "structure"}
       }
     },
     "toggle" => %{
@@ -2347,17 +2619,90 @@ defmodule Corex.Spec.Data do
     "tree-view" => %{
       package: "@zag-js/tree-view",
       parts: %{
-        "cell" => %{},
-        "indentGuide" => %{},
+        "cell" => %{
+          "data-tree-view-cell" => "props",
+          "data-value" => "props",
+          "role" => "structure"
+        },
+        "indentGuide" => %{"data-depth" => "props", "data-tree-view-indent-guide" => "props"},
         "label" => %{"data-tree-view-label" => "props", "dir" => "structure", "id" => "structure"},
-        "node" => %{},
-        "nodeCheckbox" => %{},
-        "nodeExpandTrigger" => %{},
-        "nodeGroup" => %{},
-        "nodeGroupContent" => %{},
-        "nodeIndicator" => %{},
-        "nodeRenameInput" => %{},
-        "nodeText" => %{},
+        "node" => %{
+          "aria-expanded" => "state",
+          "aria-level" => "state",
+          "aria-posinset" => "state",
+          "aria-selected" => "state",
+          "aria-setsize" => "state",
+          "data-branch" => "props",
+          "data-depth" => "props",
+          "data-focus" => "state",
+          "data-path" => "props",
+          "data-state" => "state",
+          "data-tree-view-node" => "props",
+          "data-value" => "props",
+          "dir" => "structure",
+          "id" => "structure",
+          "role" => "structure",
+          "style" => "state",
+          "tabindex" => "state"
+        },
+        "nodeCheckbox" => %{
+          "aria-checked" => "state",
+          "aria-label" => "structure",
+          "data-state" => "state",
+          "data-tree-view-node-checkbox" => "props",
+          "role" => "structure",
+          "tabindex" => "state"
+        },
+        "nodeExpandTrigger" => %{
+          "aria-hidden" => "structure",
+          "data-state" => "state",
+          "data-tree-view-node-expand-trigger" => "props",
+          "data-value" => "props",
+          "dir" => "structure",
+          "disabled" => "structure",
+          "role" => "structure",
+          "tabindex" => "state"
+        },
+        "nodeGroup" => %{
+          "data-depth" => "props",
+          "data-path" => "props",
+          "data-state" => "state",
+          "data-tree-view-node-group" => "props",
+          "data-value" => "props",
+          "dir" => "structure",
+          "style" => "state"
+        },
+        "nodeGroupContent" => %{
+          "data-depth" => "props",
+          "data-path" => "props",
+          "data-state" => "state",
+          "data-tree-view-node-group-content" => "props",
+          "data-value" => "props",
+          "dir" => "structure",
+          "hidden" => "state",
+          "role" => "structure"
+        },
+        "nodeIndicator" => %{
+          "aria-hidden" => "structure",
+          "data-focus" => "state",
+          "data-state" => "state",
+          "data-tree-view-node-indicator" => "props",
+          "data-type" => "props",
+          "hidden" => "state"
+        },
+        "nodeRenameInput" => %{
+          "aria-label" => "structure",
+          "data-tree-view-node-rename-input" => "props",
+          "hidden" => "state",
+          "id" => "structure",
+          "type" => "structure"
+        },
+        "nodeText" => %{
+          "data-focus" => "state",
+          "data-state" => "state",
+          "data-tree-view-node-text" => "props",
+          "dir" => "structure"
+        },
         "root" => %{"data-tree-view-root" => "props", "dir" => "structure"},
         "tree" => %{
           "aria-label" => "structure",

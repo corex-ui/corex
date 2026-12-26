@@ -92,15 +92,15 @@ defmodule Corex.TreeViewTest do
     end
   end
 
-  describe "tree_view_markup_item/1 and tree_view_markup_branch/1" do
-    test "renders tree_view_markup_item" do
+  describe "tree_view_markup_node/1 and tree_view_markup_node_group/1" do
+    test "renders tree_view_markup_node" do
       html =
         render_component(
           fn assigns ->
             _ = assigns
 
             ~H"""
-            <Corex.TreeView.tree_view_markup_item item={%{id: "i1", value: "v1", index_path: [0], dir: "ltr", redirect: true, new_tab: false, selected: false, focused: false, name: "I1", disabled: false}}>Leaf</Corex.TreeView.tree_view_markup_item>
+            <Corex.TreeView.tree_view_markup_node item={%{id: "i1", value: "v1", index_path: [0], dir: "ltr", redirect: true, new_tab: false, selected: false, focused: false, name: "I1", disabled: false}}>Leaf</Corex.TreeView.tree_view_markup_node>
             """
           end,
           %{}
@@ -111,18 +111,18 @@ defmodule Corex.TreeViewTest do
       assert html =~ "data-tree-view-node-text"
     end
 
-    test "renders tree_view_markup_branch" do
+    test "renders tree_view_markup_node_group" do
       html =
         render_component(
           fn assigns ->
             _ = assigns
 
             ~H"""
-            <Corex.TreeView.tree_view_markup_branch row={%{id: "b1", value: "v1", index_path: [0], dir: "ltr", expanded: false, disabled: false, selected: false, focused: false, name: "B1"}}>
+            <Corex.TreeView.tree_view_markup_node_group row={%{id: "b1", value: "v1", index_path: [0], dir: "ltr", expanded: false, disabled: false, selected: false, focused: false, name: "B1"}}>
               <:branch>Trigger</:branch>
               <:branch_indicator>Icon</:branch_indicator>
               Content
-            </Corex.TreeView.tree_view_markup_branch>
+            </Corex.TreeView.tree_view_markup_node_group>
             """
           end,
           %{}
@@ -234,7 +234,7 @@ defmodule Corex.TreeViewTest do
     test "returns root attributes" do
       assigns = %{id: "test-tree", dir: "ltr"}
       result = Connect.root(assigns)
-      assert result["id"] == "tree:test-tree:root"
+      assert result["id"] == "test-tree:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-tree-view-root"] != nil
     end
@@ -250,7 +250,7 @@ defmodule Corex.TreeViewTest do
     test "returns label attributes" do
       assigns = %{id: "test-tree", dir: "ltr"}
       result = Connect.label(assigns)
-      assert result["id"] == "tree:test-tree:label"
+      assert result["id"] == "test-tree:label"
       assert result["data-tree-view-label"] != nil
     end
   end
@@ -259,12 +259,12 @@ defmodule Corex.TreeViewTest do
     test "returns tree attributes" do
       assigns = %{id: "test-tree", dir: "ltr"}
       result = Connect.tree(assigns)
-      assert result["id"] == "tree:test-tree:tree"
+      assert result["id"] == "test-tree:tree"
       assert result["data-tree-view-tree"] != nil
     end
   end
 
-  describe "Connect.item/1" do
+  describe "Connect.node/1" do
     test "returns item attributes" do
       assigns = %{
         id: "test-tree",
@@ -276,17 +276,17 @@ defmodule Corex.TreeViewTest do
         dir: "ltr"
       }
 
-      result = Connect.item(assigns)
-      assert result["id"] == "tree:test-tree:node:0"
+      result = Connect.node(assigns)
+      assert result["id"] == "test-tree:node:node-1"
       assert result["data-value"] == "node-1"
       assert result["style"] == "--depth: 1"
     end
 
-    test "uses index path for ids when values repeat" do
+    test "uses Zag value ids for nodes" do
       first =
-        Connect.item(%{
+        Connect.node(%{
           id: "test-tree",
-          value: "/shared",
+          value: "left",
           index_path: [0, 1],
           disabled: false,
           redirect: true,
@@ -295,9 +295,9 @@ defmodule Corex.TreeViewTest do
         })
 
       second =
-        Connect.item(%{
+        Connect.node(%{
           id: "test-tree",
-          value: "/shared",
+          value: "right",
           index_path: [1, 1],
           disabled: false,
           redirect: true,
@@ -305,8 +305,8 @@ defmodule Corex.TreeViewTest do
           dir: "ltr"
         })
 
-      assert first["id"] == "tree:test-tree:node:0-1"
-      assert second["id"] == "tree:test-tree:node:1-1"
+      assert first["id"] == "test-tree:node:left"
+      assert second["id"] == "test-tree:node:right"
       refute first["id"] == second["id"]
     end
 
@@ -322,7 +322,7 @@ defmodule Corex.TreeViewTest do
         name: "my-link"
       }
 
-      result = Connect.item(assigns)
+      result = Connect.node(assigns)
       assert result["data-name"] == "my-link"
     end
 
@@ -338,7 +338,7 @@ defmodule Corex.TreeViewTest do
         to: "javascript:alert(1)"
       }
 
-      result = Connect.item(assigns)
+      result = Connect.node(assigns)
       refute Map.has_key?(result, "data-to")
     end
 
@@ -353,7 +353,7 @@ defmodule Corex.TreeViewTest do
         dir: "ltr"
       }
 
-      result = Connect.item(assigns)
+      result = Connect.node(assigns)
       assert result["data-redirect"] == "false"
     end
 
@@ -369,7 +369,7 @@ defmodule Corex.TreeViewTest do
           dir: "ltr"
         }
 
-        result = Connect.item(assigns)
+        result = Connect.node(assigns)
         assert result["data-redirect"] == Atom.to_string(mode)
       end
     end
@@ -385,7 +385,7 @@ defmodule Corex.TreeViewTest do
         dir: "ltr"
       }
 
-      result = Connect.item(assigns)
+      result = Connect.node(assigns)
       assert Map.has_key?(result, "data-new-tab")
     end
 
@@ -401,7 +401,7 @@ defmodule Corex.TreeViewTest do
         selected: true
       }
 
-      result = Connect.item(assigns)
+      result = Connect.node(assigns)
       assert Map.has_key?(result, "data-selected")
     end
 
@@ -417,7 +417,7 @@ defmodule Corex.TreeViewTest do
         focused: true
       }
 
-      result = Connect.item(assigns)
+      result = Connect.node(assigns)
       assert Map.has_key?(result, "data-focus")
     end
 
@@ -432,12 +432,12 @@ defmodule Corex.TreeViewTest do
         dir: "ltr"
       }
 
-      result = Connect.item(assigns)
+      result = Connect.node(assigns)
       assert result["style"] == "--depth: 0"
     end
   end
 
-  describe "Connect.branch/1" do
+  describe "Connect.node_group/1" do
     test "returns branch attributes when expanded" do
       assigns = %{
         id: "test-tree",
@@ -448,7 +448,7 @@ defmodule Corex.TreeViewTest do
         dir: "ltr"
       }
 
-      result = Connect.branch(assigns)
+      result = Connect.node_group(assigns)
       assert result["data-state"] == "open"
       assert result["data-tree-view-node-group"] != nil
     end
@@ -463,7 +463,7 @@ defmodule Corex.TreeViewTest do
         dir: "ltr"
       }
 
-      result = Connect.branch(assigns)
+      result = Connect.node_group(assigns)
       assert result["data-state"] == "closed"
     end
 
@@ -478,7 +478,7 @@ defmodule Corex.TreeViewTest do
         name: "branch-link"
       }
 
-      result = Connect.branch(assigns)
+      result = Connect.node_group(assigns)
       assert result["data-name"] == "branch-link"
     end
 
@@ -493,7 +493,7 @@ defmodule Corex.TreeViewTest do
         selected: true
       }
 
-      result = Connect.branch(assigns)
+      result = Connect.node_group(assigns)
       assert Map.has_key?(result, "data-selected")
     end
 
@@ -508,12 +508,12 @@ defmodule Corex.TreeViewTest do
         focused: true
       }
 
-      result = Connect.branch(assigns)
+      result = Connect.node_group(assigns)
       assert Map.has_key?(result, "data-focus")
     end
   end
 
-  describe "Connect.branch_trigger/1" do
+  describe "Connect.node/1 for branches" do
     test "returns branch trigger attributes" do
       assigns = %{
         id: "test-tree",
@@ -524,7 +524,7 @@ defmodule Corex.TreeViewTest do
         dir: "ltr"
       }
 
-      result = Connect.branch_trigger(assigns)
+      result = Connect.node(assigns)
       assert result["data-tree-view-node"] != nil
       assert result["data-state"] == "open"
     end
@@ -540,7 +540,7 @@ defmodule Corex.TreeViewTest do
         selected: true
       }
 
-      result = Connect.branch_trigger(assigns)
+      result = Connect.node(assigns)
       assert Map.has_key?(result, "data-selected")
     end
 
@@ -555,12 +555,12 @@ defmodule Corex.TreeViewTest do
         focused: true
       }
 
-      result = Connect.branch_trigger(assigns)
+      result = Connect.node(assigns)
       assert Map.has_key?(result, "data-focus")
     end
   end
 
-  describe "Connect.branch_content/1" do
+  describe "Connect.node_group_content/1" do
     test "returns branch content when expanded" do
       assigns = %{
         id: "test-tree",
@@ -570,7 +570,7 @@ defmodule Corex.TreeViewTest do
         dir: "ltr"
       }
 
-      result = Connect.branch_content(assigns)
+      result = Connect.node_group_content(assigns)
       refute Map.has_key?(result, "hidden")
     end
 
@@ -584,11 +584,11 @@ defmodule Corex.TreeViewTest do
         animation: "instant"
       }
 
-      assert Connect.branch_content(instant)["hidden"] == ""
+      assert Connect.node_group_content(instant)["hidden"] == ""
 
       for animation <- ["js", "custom"] do
         assigns = %{instant | animation: animation}
-        result = Connect.branch_content(assigns)
+        result = Connect.node_group_content(assigns)
         refute Map.has_key?(result, "hidden")
       end
     end
@@ -602,12 +602,12 @@ defmodule Corex.TreeViewTest do
         dir: "ltr"
       }
 
-      result = Connect.branch_content(assigns)
+      result = Connect.node_group_content(assigns)
       assert Map.has_key?(result, "hidden")
     end
   end
 
-  describe "Connect.branch_indicator/1" do
+  describe "Connect.node_indicator/1" do
     test "returns branch indicator attributes" do
       assigns = %{
         id: "test-tree",
@@ -618,30 +618,30 @@ defmodule Corex.TreeViewTest do
         dir: "ltr"
       }
 
-      result = Connect.branch_indicator(assigns)
+      result = Connect.node_indicator(assigns)
       assert result["data-tree-view-node-indicator"] != nil
       assert result["data-state"] == "closed"
     end
   end
 
-  describe "Connect.branch_text/1" do
+  describe "Connect.node_text/1" do
     test "returns branch text attributes" do
       assigns = %{id: "test-tree", value: "node-1", index_path: [], dir: "ltr"}
-      result = Connect.branch_text(assigns)
+      result = Connect.node_text(assigns)
       assert result["data-tree-view-node-text"] != nil
     end
   end
 
-  describe "Connect.item_text/1" do
+  describe "Connect.node_text/1 leaves" do
     test "returns item text attributes for leaves" do
       assigns = %{id: "test-tree", value: "leaf-1", index_path: [0, 1], dir: "ltr"}
-      result = Connect.item_text(assigns)
+      result = Connect.node_text(assigns)
       assert result["data-tree-view-node-text"] != nil
       assert result["data-value"] == "leaf-1"
     end
   end
 
-  describe "Connect.item_indicator/1" do
+  describe "Connect.node_indicator/1 leaves" do
     test "returns item indicator attributes" do
       assigns = %{
         id: "test-tree",
@@ -653,15 +653,15 @@ defmodule Corex.TreeViewTest do
         focused: false
       }
 
-      result = Connect.item_indicator(assigns)
+      result = Connect.node_indicator(assigns)
       assert result["data-tree-view-node-indicator"] != nil
     end
   end
 
-  describe "Connect.branch_indent_guide/1" do
+  describe "Connect.indent_guide/1" do
     test "returns branch indent guide attributes" do
       assigns = %{id: "test-tree", value: "node-1", index_path: [0], dir: "ltr"}
-      result = Connect.branch_indent_guide(assigns)
+      result = Connect.indent_guide(assigns)
       assert result["data-tree-view-indent-guide"] != nil
     end
   end
@@ -814,7 +814,7 @@ defmodule Corex.TreeViewTest do
             ~H"""
             <TreeView.tree_view id="tv-bad-compound" compound :let={ctx} items={@items}>
               <TreeView.tree_view_root ctx={ctx}>
-                <TreeView.tree_view_item ctx={ctx} item={@missing} />
+                <TreeView.tree_view_node ctx={ctx} item={@missing} />
               </TreeView.tree_view_root>
             </TreeView.tree_view>
             """

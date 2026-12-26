@@ -273,19 +273,19 @@ defmodule E2eWeb.Demos.TreeViewDemo do
     >
       <.tree_view_root ctx={ctx}>
         <:label>Project</:label>
-        <.tree_view_branch :let={branch} :for={item <- ctx.items} ctx={ctx} item={item}>
-          <.tree_view_branch_trigger branch={branch}>
+        <.tree_view_node_group :let={branch} :for={item <- ctx.items} ctx={ctx} item={item}>
+          <.tree_view_node branch={branch}>
             {item.label}
             <:indicator>
               <.heroicon name="hero-chevron-right" />
             </:indicator>
-          </.tree_view_branch_trigger>
-          <.tree_view_branch_content branch={branch}>
-            <.tree_view_item :for={child <- item.children || []} ctx={ctx} item={child}>
+          </.tree_view_node>
+          <.tree_view_node_group_content branch={branch}>
+            <.tree_view_node :for={child <- item.children || []} ctx={ctx} item={child}>
               {child.label}
-            </.tree_view_item>
-          </.tree_view_branch_content>
-        </.tree_view_branch>
+            </.tree_view_node>
+          </.tree_view_node_group_content>
+        </.tree_view_node_group>
       </.tree_view_root>
     </.tree_view>
     """
@@ -307,20 +307,20 @@ defmodule E2eWeb.Demos.TreeViewDemo do
 
         <%= for item <- ctx.items do %>
           <%= if item.children && item.children != [] do %>
-            <.tree_view_branch :let={branch} ctx={ctx} item={item}>
-              <.tree_view_branch_trigger branch={branch}>
+            <.tree_view_node_group :let={branch} ctx={ctx} item={item}>
+              <.tree_view_node branch={branch}>
                 {String.capitalize(item.label)}
                 <:indicator><.heroicon name="hero-chevron-right" /></:indicator>
-              </.tree_view_branch_trigger>
+              </.tree_view_node>
 
-              <.tree_view_branch_content branch={branch}>
+              <.tree_view_node_group_content branch={branch}>
                 <%= for child <- item.children do %>
-                  <.tree_view_item ctx={ctx} item={child} />
+                  <.tree_view_node ctx={ctx} item={child} />
                 <% end %>
-              </.tree_view_branch_content>
-            </.tree_view_branch>
+              </.tree_view_node_group_content>
+            </.tree_view_node_group>
           <% else %>
-            <.tree_view_item ctx={ctx} item={item} />
+            <.tree_view_node ctx={ctx} item={item} />
           <% end %>
         <% end %>
       </.tree_view_root>

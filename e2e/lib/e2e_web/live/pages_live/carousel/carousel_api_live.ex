@@ -116,7 +116,7 @@ defmodule E2eWeb.CarouselApiLive do
               loop
               class="carousel"
             >
-              <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+              <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
               <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
             </.carousel>
           </:preview>

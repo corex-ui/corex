@@ -21,7 +21,7 @@ defmodule Corex.GoldenSnapshotTest do
   @components [
     {:accordion, :render_accordion},
     {:accordion_custom_slots, :render_accordion_with_custom_slots},
-    {:accordion_indicator, :render_accordion_with_indicator},
+    {:accordion_item_indicator, :render_accordion_with_indicator},
     {:action, :render_action},
     {:avatar, :render_avatar},
     {:carousel, :render_carousel},
@@ -63,7 +63,7 @@ defmodule Corex.GoldenSnapshotTest do
     {:toggle, :render_toggle},
     {:toggle_group, :render_toggle_group},
     {:tree_view, :render_tree_view},
-    {:tree_view_branch, :render_tree_view_with_branch}
+    {:tree_view_node_group, :render_tree_view_with_branch}
   ]
 
   for {name, helper} <- @components do

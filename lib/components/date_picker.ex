@@ -11,9 +11,9 @@ defmodule Corex.DatePicker do
     <:trigger>
       <.heroicon name="hero-calendar" />
     </:trigger>
-           <:prev_trigger>
+           <:previous_trigger>
           <.heroicon name="hero-chevron-left" class="icon" />
-        </:prev_trigger>
+        </:previous_trigger>
         <:next_trigger>
           <.heroicon name="hero-chevron-right" class="icon" />
         </:next_trigger>
@@ -80,9 +80,9 @@ defmodule Corex.DatePicker do
       <:trigger>
         <.heroicon name="hero-calendar" class="icon" />
       </:trigger>
-      <:prev_trigger>
+      <:previous_trigger>
         <.heroicon name="hero-chevron-left" class="icon" />
-      </:prev_trigger>
+      </:previous_trigger>
       <:next_trigger>
         <.heroicon name="hero-chevron-right" class="icon" />
       </:next_trigger>
@@ -146,9 +146,9 @@ defmodule Corex.DatePicker do
           <:trigger>
             <.heroicon name="hero-calendar" class="icon" />
           </:trigger>
-          <:prev_trigger>
+          <:previous_trigger>
             <.heroicon name="hero-chevron-left" class="icon" />
-          </:prev_trigger>
+          </:previous_trigger>
           <:next_trigger>
             <.heroicon name="hero-chevron-right" class="icon" />
           </:next_trigger>
@@ -199,7 +199,7 @@ defmodule Corex.DatePicker do
   >
     <:label>Select a date</:label>
     <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-    <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
   </.date_picker>
   ```
@@ -502,7 +502,7 @@ defmodule Corex.DatePicker do
     attr(:class, :string, required: false)
   end
 
-  slot :prev_trigger, required: false do
+  slot :previous_trigger, required: false do
     attr(:class, :string, required: false)
   end
 
@@ -684,7 +684,7 @@ defmodule Corex.DatePicker do
                   phx-mounted={Connect.ignore_view_prev(%{id: @id, view: "day"})}
                   {Connect.view_prev(%{id: @id, view: "day", dir: @dir || "ltr"})}
                 >
-                {render_slot(@prev_trigger)}
+                {render_slot(@previous_trigger)}
                 </button>
                 <button
                   phx-mounted={Connect.ignore_view_trigger(%{id: @id, view: "day"})}
@@ -713,7 +713,7 @@ defmodule Corex.DatePicker do
                   phx-mounted={Connect.ignore_view_prev(%{id: @id, view: "month"})}
                   {Connect.view_prev(%{id: @id, view: "month", dir: @dir || "ltr"})}
                 >
-                {render_slot(@prev_trigger)}
+                {render_slot(@previous_trigger)}
                 </button>
                 <button
                   phx-mounted={Connect.ignore_view_trigger(%{id: @id, view: "month"})}
@@ -737,7 +737,7 @@ defmodule Corex.DatePicker do
                   phx-mounted={Connect.ignore_view_prev(%{id: @id, view: "year"})}
                   {Connect.view_prev(%{id: @id, view: "year", dir: @dir || "ltr"})}
                 >
-                {render_slot(@prev_trigger)}
+                {render_slot(@previous_trigger)}
                 </button>
                 <span {Connect.mounted_decade(%Anatomy.Decade{id: @id, dir: @dir || "ltr"})}></span>
                 <button

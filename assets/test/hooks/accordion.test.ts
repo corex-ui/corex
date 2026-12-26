@@ -3,7 +3,7 @@ import type { CallbackRef } from "phoenix_live_view/assets/js/types/view_hook";
 import * as hookModule from "../../hooks/accordion";
 import { Accordion as AccordionHook, readAccordionLayoutProps } from "../../hooks/accordion";
 import type { Accordion as AccordionComponent } from "../../components/accordion";
-import { parseDatasetValueList } from "../../lib/read-props";
+import { parseDatasetValueList } from "../../lib/prop-bindings";
 import { el } from "../helpers/dom";
 import { hasKey } from "../helpers/matrix";
 import { expectHookModule } from "../helpers/expect-hook";
@@ -34,7 +34,7 @@ function twoItemRoot(id: string) {
       children: [
         {
           part: "item",
-          attrs: { "data-value": "lorem", id: `accordion:${id}:item:lorem` },
+          attrs: { "data-value": "lorem", id: `${id}:item:lorem` },
           children: [
             { part: "item-trigger" },
             { part: "item-indicator" },
@@ -43,7 +43,7 @@ function twoItemRoot(id: string) {
         },
         {
           part: "item",
-          attrs: { "data-value": "duis", id: `accordion:${id}:item:duis` },
+          attrs: { "data-value": "duis", id: `${id}:item:duis` },
           children: [
             { part: "item-trigger" },
             { part: "item-indicator" },
@@ -120,7 +120,7 @@ describe("Accordion hook item disabled morph", () => {
         children: [
           {
             part: "item",
-            attrs: { "data-value": "lorem", id: "accordion:acc-disable:item:lorem" },
+            attrs: { "data-value": "lorem", id: "acc-disable:item:lorem" },
             children: [
               { part: "item-trigger" },
               { part: "item-indicator" },

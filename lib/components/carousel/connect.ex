@@ -11,7 +11,7 @@ defmodule Corex.Carousel.Connect do
       control: "carousel:{{id}}:control",
       viewport: "carousel:{{id}}:viewport",
       item: "carousel:{{id}}:item:{{index}}",
-      prev_trigger: {"carousel:{{id}}:prev", "previousTrigger"},
+      previous_trigger: "carousel:{{id}}:prev",
       next_trigger: "carousel:{{id}}:next",
       indicator_group: "carousel:{{id}}:indicator-group",
       indicator: "carousel:{{id}}:indicator:{{index}}"
@@ -142,8 +142,8 @@ defmodule Corex.Carousel.Connect do
     |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  @spec prev_trigger(PrevTrigger.t()) :: map()
-  def prev_trigger(assigns) do
+  @spec previous_trigger(PrevTrigger.t()) :: map()
+  def previous_trigger(assigns) do
     base = %{
       "data-carousel-previous-trigger" => assigns.id,
       "type" => "button",

@@ -7,14 +7,10 @@ defmodule Corex.Editable do
 
   ```heex
   <.editable value="Click to edit" class="editable">
-    <:label>Name</:label>
-    <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-    <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-    <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
   </.editable>
   ```
 
-  Required slots: `:label`, `:edit_trigger`, `:submit_trigger`, `:cancel_trigger`. Preview value is managed by the component and the Editable TS hook.
+  Click the preview to edit. Enter commits and Escape cancels. Preview value is managed by the component and the Editable TS hook.
 
   ## API
 
@@ -45,10 +41,6 @@ defmodule Corex.Editable do
     class="editable"
     on_value_change="editable_changed"
   >
-    <:label>Name</:label>
-    <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-    <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-    <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
   </.editable>
   ```
 
@@ -75,14 +67,10 @@ defmodule Corex.Editable do
   ```heex
   <.form for={@form} phx-change="validate">
     <.editable field={@form[:name]} class="editable">
-      <:label>Name</:label>
       <:error :let={msg}>
         <.heroicon name="hero-exclamation-circle" class="icon" />
         {msg}
       </:error>
-      <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-      <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-      <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
     </.editable>
   </.form>
   ```
@@ -115,10 +103,6 @@ defmodule Corex.Editable do
 
   ```heex
   <.editable class="editable ui-accent ui-size-lg" value="">
-    <:label>Label</:label>
-    <:edit_trigger>Edit</:edit_trigger>
-    <:submit_trigger>Save</:submit_trigger>
-    <:cancel_trigger>Cancel</:cancel_trigger>
   </.editable>
   ```
 
@@ -176,18 +160,10 @@ defmodule Corex.Editable do
   alias Phoenix.LiveView.JS
 
   alias Corex.Editable.Anatomy.{
-    Area,
-    CancelTrigger,
-    Control,
-    EditTrigger,
     FormValue,
     Input,
-    Label,
     Preview,
-    Props,
-    Root,
-    SubmitTrigger,
-    Triggers
+    Props
   }
 
   alias Corex.Editable.Connect
@@ -234,22 +210,6 @@ defmodule Corex.Editable do
   attr(:errors, :list, default: [], doc: "List of error messages to display")
 
   attr(:rest, :global)
-
-  slot :label, required: true do
-    attr(:class, :string, required: false)
-  end
-
-  slot :edit_trigger, required: true do
-    attr(:class, :string, required: false)
-  end
-
-  slot :submit_trigger, required: true do
-    attr(:class, :string, required: false)
-  end
-
-  slot :cancel_trigger, required: true do
-    attr(:class, :string, required: false)
-  end
 
   slot :error, required: false do
     attr(:class, :string, required: false)
@@ -316,34 +276,10 @@ defmodule Corex.Editable do
         :if={@name}
         {Connect.mounted_form_value(%FormValue{id: @id, name: @name, value: @content_value, form: @form})}
       />
-      <div {Connect.mounted_root(%Root{id: @id, dir: @dir, orientation: @orientation, read_only: @read_only})}>
-      <label
-        class={Map.get(Enum.at(@label, 0), :class, nil)}
-        {Connect.mounted_label(%Label{id: @id, dir: @dir, orientation: @orientation})}
-      >
-        {render_slot(@label)}
-      </label>
-        <div {Connect.mounted_control(%Control{id: @id, dir: @dir, orientation: @orientation, read_only: @read_only})}>
-          <div {Connect.mounted_area(%Area{id: @id, dir: @dir, empty: @empty, editing: @editing, auto_resize: false, orientation: @orientation})}>
-            <input type="text" {Connect.mounted_input(%Input{id: @id, disabled: @disabled, value: @content_value, placeholder: @placeholder, name: if(@name, do: nil, else: @name), form: if(@name, do: nil, else: @form), required: @required, read_only: @read_only, editing: @editing, aria_label: @translation.input, dir: @dir, orientation: @orientation})} />
-            <span {Connect.mounted_preview(%Preview{id: @id, dir: @dir, value_text: @value_text, empty: @empty, editing: @editing, aria_label: @translation.edit, orientation: @orientation})}>
-              {@value_text}
-            </span>
-          </div>
-          <div {Connect.triggers(%Triggers{})}>
-            <button type="button" {Connect.mounted_edit_trigger(%EditTrigger{id: @id, dir: @dir, editing: @editing, aria_label: @translation.edit, orientation: @orientation})}>
-              {render_slot(@edit_trigger)}
-            </button>
-            <button type="button" {Connect.mounted_submit_trigger(%SubmitTrigger{id: @id, dir: @dir, editing: @editing, aria_label: @translation.submit, orientation: @orientation})}>
-              {render_slot(@submit_trigger)}
-            </button>
-            <button type="button" {Connect.mounted_cancel_trigger(%CancelTrigger{id: @id, dir: @dir, editing: @editing, aria_label: @translation.cancel, orientation: @orientation})}>
-              {render_slot(@cancel_trigger)}
-            </button>
-        </div>
-        </div>
-
-      </div>
+      <input type="text" {Connect.mounted_input(%Input{id: @id, disabled: @disabled, value: @content_value, placeholder: @placeholder, name: if(@name, do: nil, else: @name), form: if(@name, do: nil, else: @form), required: @required, read_only: @read_only, editing: @editing, aria_label: @translation.input, dir: @dir, orientation: @orientation})} />
+      <span {Connect.mounted_preview(%Preview{id: @id, dir: @dir, value_text: @value_text, empty: @empty, editing: @editing, aria_label: @translation.edit, orientation: @orientation})}>
+        {@value_text}
+      </span>
       <Corex.Component.Errors.field_errors scope="editable" errors={@errors} error={@error} />
     </div>
     """
@@ -359,10 +295,6 @@ defmodule Corex.Editable do
   ```heex
   <.action phx-click={Corex.Editable.set_value("my-editable", "Hello")}>Reset</.action>
   <.editable id="my-editable" class="editable" name="title" value="Hi">
-    <:label>Title</:label>
-    <:edit_trigger>Edit</:edit_trigger>
-    <:submit_trigger>Save</:submit_trigger>
-    <:cancel_trigger>Cancel</:cancel_trigger>
   </.editable>
   ```
 
@@ -394,10 +326,6 @@ defmodule Corex.Editable do
   ```heex
   <.action phx-click="reset_title" phx-value-value="Hello">Reset</.action>
   <.editable id="my-editable" class="editable" name="title" value="Hi">
-    <:label>Title</:label>
-    <:edit_trigger>Edit</:edit_trigger>
-    <:submit_trigger>Save</:submit_trigger>
-    <:cancel_trigger>Cancel</:cancel_trigger>
   </.editable>
   ```
 

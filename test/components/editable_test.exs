@@ -7,8 +7,8 @@ defmodule Corex.EditableTest do
   describe "editable/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_editable/1, [])
-      assert html =~ ~r/data-editable-/
-      assert html =~ ~r/data-editable-root/
+      assert html =~ ~r/data-editable-preview/
+      assert html =~ ~r/data-editable-input/
     end
 
     test "uses default translation when not provided" do
@@ -80,13 +80,21 @@ defmodule Corex.EditableTest do
     end
   end
 
-  describe "Connect.root/1" do
-    test "returns root attributes" do
-      assigns = %{id: "test-editable", dir: "ltr"}
-      result = Connect.root(assigns)
-      assert result["id"] == "editable:test-editable"
-      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
-      assert result["data-editable-root"] != nil
+  describe "Connect.preview/1" do
+    test "returns preview attributes" do
+      result =
+        Connect.preview(%{
+          id: "test-editable",
+          dir: "ltr",
+          value_text: "Hi",
+          empty: false,
+          editing: false,
+          aria_label: "Edit",
+          orientation: "horizontal"
+        })
+
+      assert result["id"] == "test-editable:preview"
+      assert result["data-editable-preview"] != nil
     end
   end
 
@@ -107,22 +115,6 @@ defmodule Corex.EditableTest do
       assert result["hidden"] == "true"
       assert result["tabindex"] == "-1"
       assert result["aria-hidden"] == "true"
-    end
-  end
-
-  describe "Connect.area/1" do
-    test "returns area attributes" do
-      assigns = %{
-        id: "test-editable",
-        dir: "ltr",
-        editing: false,
-        empty: false,
-        auto_resize: true
-      }
-
-      result = Connect.area(assigns)
-      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
-      assert result["data-editable-area"] != nil
     end
   end
 end

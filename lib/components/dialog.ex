@@ -267,7 +267,7 @@ defmodule Corex.Dialog do
     modal
     close_on_interact_outside={false}
     initial_focus="delete-item-alert-cancel"
-    final_focus="dialog:delete-item-alert:trigger"
+    final_focus="delete-item-alert:trigger"
   >
     <:trigger>Delete item</:trigger>
     <:title>Delete this item?</:title>
@@ -291,7 +291,7 @@ defmodule Corex.Dialog do
 
   `initial_focus` is the `id` of a focusable element inside the dialog (for example a cancel `.action`). When omitted, Zag focuses the first focusable element in the content.
 
-  `final_focus` is the `id` of the element to receive focus when the dialog closes (for example the trigger: `dialog:my-dialog:trigger`). When omitted, Zag restores focus to the element that had focus before the dialog opened.
+  `final_focus` is the `id` of the element to receive focus when the dialog closes (for example the trigger: `my-dialog:trigger`). When omitted, Zag restores focus to the element that had focus before the dialog opened.
 
   ## Style
 
@@ -443,7 +443,7 @@ defmodule Corex.Dialog do
   attr(:final_focus, :string,
     default: nil,
     doc:
-      "Id of the element to receive focus when the dialog closes (for example the trigger id `dialog:my-dialog:trigger`)"
+      "Id of the element to receive focus when the dialog closes (for example the trigger id `my-dialog:trigger`)"
   )
 
   attr(:dir, :string,

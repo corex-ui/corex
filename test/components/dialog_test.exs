@@ -49,12 +49,12 @@ defmodule Corex.DialogTest do
     test "returns trigger attributes when closed" do
       assigns = %{id: "test-dialog", dir: "ltr", open: false}
       result = Connect.trigger(assigns)
-      assert result["id"] == "dialog:test-dialog:trigger"
+      assert result["id"] == "test-dialog:trigger"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-dialog-trigger"] != nil
       assert result["aria-expanded"] == "false"
       assert result["data-state"] == "closed"
-      assert result["aria-controls"] == "dialog:test-dialog:content"
+      assert result["aria-controls"] == "test-dialog:content"
       assert result["aria-haspopup"] == "dialog"
     end
 
@@ -70,7 +70,7 @@ defmodule Corex.DialogTest do
     test "returns backdrop attributes when open (instant)" do
       assigns = %{id: "test-dialog", dir: "ltr", open: true}
       result = Connect.backdrop(assigns, "instant")
-      assert result["id"] == "dialog:test-dialog:backdrop"
+      assert result["id"] == "test-dialog:backdrop"
       assert result["data-dialog-backdrop"] != nil
       refute Map.has_key?(result, "hidden")
     end
@@ -108,7 +108,7 @@ defmodule Corex.DialogTest do
     test "returns positioner attributes when closed" do
       assigns = %{id: "test-dialog", dir: "ltr", open: false}
       result = Connect.positioner(assigns)
-      assert result["id"] == "dialog:test-dialog:positioner"
+      assert result["id"] == "test-dialog:positioner"
       assert result["data-dialog-positioner"] != nil
       assert result["data-state"] == "closed"
       refute Map.has_key?(result, "style")
@@ -128,7 +128,7 @@ defmodule Corex.DialogTest do
     test "returns content attributes when open (instant)" do
       assigns = %{id: "test-dialog", dir: "ltr", open: true, role: "dialog"}
       result = Connect.content(assigns, "instant")
-      assert result["id"] == "dialog:test-dialog:content"
+      assert result["id"] == "test-dialog:content"
       assert result["role"] == "dialog"
       assert result["data-state"] == "open"
       refute Map.has_key?(result, "hidden")
@@ -162,8 +162,8 @@ defmodule Corex.DialogTest do
       }
 
       result = Connect.content(assigns, "instant")
-      assert result["aria-labelledby"] == "dialog:test-dialog:title"
-      assert result["aria-describedby"] == "dialog:test-dialog:description"
+      assert result["aria-labelledby"] == "test-dialog:title"
+      assert result["aria-describedby"] == "test-dialog:description"
       refute Map.has_key?(result, "aria-label")
     end
 
@@ -259,12 +259,12 @@ defmodule Corex.DialogTest do
           id: "d5",
           role: "alertdialog",
           initial_focus: "cancel-btn",
-          final_focus: "dialog:d5:trigger"
+          final_focus: "d5:trigger"
         })
 
       assert m["data-role"] == "alertdialog"
       assert m["data-initial-focus"] == "cancel-btn"
-      assert m["data-final-focus"] == "dialog:d5:trigger"
+      assert m["data-final-focus"] == "d5:trigger"
     end
   end
 
@@ -272,7 +272,7 @@ defmodule Corex.DialogTest do
     test "returns title attributes" do
       assigns = %{id: "test-dialog", dir: "ltr"}
       result = Connect.title(assigns)
-      assert result["id"] == "dialog:test-dialog:title"
+      assert result["id"] == "test-dialog:title"
       assert result["data-dialog-title"] != nil
     end
   end
@@ -281,7 +281,7 @@ defmodule Corex.DialogTest do
     test "returns description attributes" do
       assigns = %{id: "test-dialog", dir: "ltr"}
       result = Connect.description(assigns)
-      assert result["id"] == "dialog:test-dialog:description"
+      assert result["id"] == "test-dialog:description"
       assert result["data-dialog-description"] != nil
     end
   end
@@ -290,7 +290,7 @@ defmodule Corex.DialogTest do
     test "returns close trigger attributes" do
       assigns = %CloseTrigger{id: "test-dialog", dir: "ltr", open: false, aria_label: "Close"}
       result = Connect.close_trigger(assigns)
-      assert result["id"] == "dialog:test-dialog:close-trigger"
+      assert result["id"] == "test-dialog:close-trigger"
       assert result["data-dialog-close-trigger"] != nil
       assert result["aria-label"] == "Close"
     end

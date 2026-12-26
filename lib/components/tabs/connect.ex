@@ -7,20 +7,20 @@ defmodule Corex.Tabs.Connect do
   use Corex.Spec.Ignore,
     scope: "tabs",
     parts: [
-      root: "tabs-{{id}}-root",
-      list: "tabs-{{id}}-list",
-      trigger: "tabs-{{id}}-trigger-{{value}}",
-      indicator: "tabs-{{id}}-indicator",
-      content: "tabs-{{id}}-content-{{value}}"
+      root: "{{id}}",
+      list: "{{id}}:list",
+      trigger: "{{id}}:trigger:{{value}}",
+      indicator: "{{id}}:indicator",
+      content: "{{id}}:content:{{value}}"
     ]
 
   alias Corex.Tabs.Anatomy.{Content, Indicator, List, Props, Root, Trigger}
 
-  defp root_id(id), do: "tabs-#{id}-root"
-  defp list_id(id), do: "tabs-#{id}-list"
-  defp trigger_id(id, value), do: "tabs-#{id}-trigger-#{value}"
-  defp content_id(id, value), do: "tabs-#{id}-content-#{value}"
-  defp indicator_id(id), do: "tabs-#{id}-indicator"
+  defp root_id(id), do: id
+  defp list_id(id), do: "#{id}:list"
+  defp trigger_id(id, value), do: "#{id}:trigger:#{value}"
+  defp content_id(id, value), do: "#{id}:content:#{value}"
+  defp indicator_id(id), do: "#{id}:indicator"
 
   @spec props(Props.t()) :: map()
   def props(assigns) do

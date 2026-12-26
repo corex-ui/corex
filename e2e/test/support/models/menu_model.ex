@@ -11,7 +11,7 @@ defmodule E2eWeb.MenuModel do
   def anatomy_section_ids, do: @anatomy_sections
 
   defp menu_hook_selector(host_dom_id),
-    do: ~s|[id="menu:#{host_dom_id}"][phx-hook="Menu"]:not([data-loading])|
+    do: ~s|[id="#{host_dom_id}"][phx-hook="Menu"]:not([data-loading])|
 
   def wait_section_menu_ready(session, section_dom_id, opts \\ []) do
     if not (String.match?(section_dom_id, ~r/^[a-zA-Z0-9_-]+$/) and
@@ -76,7 +76,7 @@ defmodule E2eWeb.MenuModel do
       click(
         session,
         css(
-          ~s|[id="menu:#{host_dom_id}"] [data-menu-trigger]|,
+          ~s|[id="#{host_dom_id}"] [data-menu-trigger]|,
           visible: :any
         )
       )
@@ -122,7 +122,7 @@ defmodule E2eWeb.MenuModel do
 
     wait_for_has(
       session,
-      css(~s|[id="menu:#{host_dom_id}:content"][data-state="open"]|, visible: :any),
+      css(~s|[id="#{host_dom_id}:content"][data-state="open"]|, visible: :any),
       opts
     )
 
@@ -179,7 +179,7 @@ defmodule E2eWeb.MenuModel do
     wait_for_has(
       session,
       css(
-        ~s|[id="menu:#{host_dom_id}"] [data-menu-item][data-value="#{value}"]|,
+        ~s|[id="#{host_dom_id}"] [data-menu-item][data-value="#{value}"]|,
         visible: :any
       ),
       timeout: timeout
@@ -188,7 +188,7 @@ defmodule E2eWeb.MenuModel do
     click(
       session,
       css(
-        ~s|[id="menu:#{host_dom_id}"] [data-menu-item][data-value="#{value}"]|,
+        ~s|[id="#{host_dom_id}"] [data-menu-item][data-value="#{value}"]|,
         visible: :any
       )
     )
@@ -215,7 +215,7 @@ defmodule E2eWeb.MenuModel do
   end
 
   defp trigger_selector(host_dom_id) do
-    ~s|[id="menu:#{host_dom_id}:trigger"]|
+    ~s|[id="#{host_dom_id}:trigger"]|
   end
 
   def assert_trigger_disabled(session, host_dom_id, opts \\ []) when is_binary(host_dom_id) do
@@ -266,7 +266,7 @@ defmodule E2eWeb.MenuModel do
   def focus_trigger(session, host_dom_id) when is_binary(host_dom_id) do
     if not safe_dom_token?(host_dom_id), do: raise(ArgumentError, "invalid menu host dom id")
 
-    tid = "menu:#{host_dom_id}:trigger"
+    tid = "#{host_dom_id}:trigger"
 
     execute_script(
       session,
@@ -289,7 +289,7 @@ defmodule E2eWeb.MenuModel do
   def content_open?(session, host_dom_id) when is_binary(host_dom_id) do
     has?(
       session,
-      css(~s|[id="menu:#{host_dom_id}:content"][data-state="open"]|, visible: :any)
+      css(~s|[id="#{host_dom_id}:content"][data-state="open"]|, visible: :any)
     )
   end
 
@@ -301,8 +301,8 @@ defmodule E2eWeb.MenuModel do
       session,
       """
       const item = document.querySelector(
-        '[id="menu:#{host_dom_id}"] [data-menu-item][data-value="#{value}"][data-highlighted], ' +
-        '[id="menu:#{host_dom_id}:content"] [data-menu-item][data-value="#{value}"][data-highlighted]'
+        '[id="#{host_dom_id}"] [data-menu-item][data-value="#{value}"][data-highlighted], ' +
+        '[id="#{host_dom_id}:content"] [data-menu-item][data-value="#{value}"][data-highlighted]'
       );
       return !!item;
       """,

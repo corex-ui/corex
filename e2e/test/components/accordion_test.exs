@@ -260,7 +260,7 @@ defmodule E2eWeb.AccordionTest do
         session
         |> Accordion.click_in_section("accordion-api-item-state-binding", "donec")
         |> Accordion.wait_for_has(
-          xpath("//*[@id='accordion:api-item-client:trigger:donec'][@aria-disabled]"),
+          xpath("//*[@id='api-item-client:trigger:donec'][@aria-disabled]"),
           timeout: 8_000
         )
     end
@@ -275,7 +275,7 @@ defmodule E2eWeb.AccordionTest do
         session
         |> Accordion.click_in_section("accordion-api-item-state-js", "donec")
         |> Accordion.wait_for_has(
-          xpath("//*[@id='accordion:api-item-client-js:trigger:donec'][@aria-disabled]"),
+          xpath("//*[@id='api-item-client-js:trigger:donec'][@aria-disabled]"),
           timeout: 8_000
         )
     end
@@ -290,7 +290,7 @@ defmodule E2eWeb.AccordionTest do
         session
         |> Accordion.click_in_section("accordion-api-item-state-server", "donec")
         |> Accordion.wait_for_has(
-          xpath("//*[@id='accordion:api-item-server:trigger:donec'][@aria-disabled]"),
+          xpath("//*[@id='api-item-server:trigger:donec'][@aria-disabled]"),
           timeout: 8_000
         )
     end
@@ -532,7 +532,7 @@ defmodule E2eWeb.AccordionTest do
         session
         |> Accordion.click_in_section(section, "Reset")
         |> assert_has(
-          css(~s|##{section} [id="accordion:patterns-dynamic:trigger:4"]|,
+          css(~s|##{section} [id="patterns-dynamic:trigger:4"]|,
             count: 0,
             visible: :any
           )

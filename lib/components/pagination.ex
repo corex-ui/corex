@@ -11,7 +11,7 @@ defmodule Corex.Pagination do
 
   ```heex
   <.pagination class="pagination" count={95} page_size={10}>
-    <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
   </.pagination>
@@ -28,7 +28,7 @@ defmodule Corex.Pagination do
     controlled
     on_page_change="pagination_controlled_changed"
   >
-    <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
   </.pagination>
@@ -64,7 +64,7 @@ defmodule Corex.Pagination do
     count={95}
     page_size={10}
     translation={%Corex.Pagination.Translation{
-      prev_trigger_label: Corex.Gettext.gettext("Previous page"),
+      previous_trigger_label: Corex.Gettext.gettext("Previous page"),
       next_trigger_label: Corex.Gettext.gettext("Next page"),
       item_label:
         Corex.Gettext.gettext("Page %{page} of %{total_pages}",
@@ -73,7 +73,7 @@ defmodule Corex.Pagination do
         )
     }}
   >
-    <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
   </.pagination>
@@ -107,7 +107,7 @@ defmodule Corex.Pagination do
   ```heex
   <.action phx-click={Corex.Pagination.set_page("pagination-api-bind", 5)} class="button ui-size-sm">5</.action>
   <.pagination id="pagination-api-bind" class="pagination" count={95} page={5} page_size={10}>
-    <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
   </.pagination>
@@ -138,7 +138,7 @@ defmodule Corex.Pagination do
 
   ```heex
   <.pagination class="pagination" count={95} page_size={10} on_page_change="pagination_page_changed">
-    <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
   </.pagination>
@@ -171,7 +171,7 @@ defmodule Corex.Pagination do
     page_size={10}
     on_page_change_client="pagination-page-changed"
   >
-    <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
   </.pagination>
@@ -202,7 +202,7 @@ defmodule Corex.Pagination do
     controlled
     on_page_change="pagination_controlled_changed"
   >
-    <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
   </.pagination>
@@ -230,7 +230,7 @@ defmodule Corex.Pagination do
     to="/posts"
     redirect={:patch}
   >
-    <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
   </.pagination>
@@ -374,7 +374,7 @@ defmodule Corex.Pagination do
   attr(:translation, Translation, default: nil, doc: "Override translatable strings")
   attr(:rest, :global)
 
-  slot :prev_trigger, required: true do
+  slot :previous_trigger, required: true do
     attr(:class, :string)
   end
 
@@ -428,48 +428,48 @@ defmodule Corex.Pagination do
               :if={!@link?}
               type="button"
               phx-mounted={
-                Connect.ignore_prev_trigger(%PrevTrigger{
+                Connect.ignore_previous_trigger(%PrevTrigger{
                   id: @id,
                   dir: @dir,
                   disabled: @prev_disabled,
-                  aria_label: @translation.prev_trigger_label,
+                  aria_label: @translation.previous_trigger_label,
                   tag: "button"
                 })
               }
-              {Connect.prev_trigger(%PrevTrigger{
+              {Connect.previous_trigger(%PrevTrigger{
                 id: @id,
                 dir: @dir,
                 disabled: @prev_disabled,
-                aria_label: @translation.prev_trigger_label,
+                aria_label: @translation.previous_trigger_label,
                 tag: "button"
               })}
             >
-              {render_slot(@prev_trigger)}
+              {render_slot(@previous_trigger)}
             </button>
             <a
               :if={@link?}
               phx-mounted={
-                Connect.ignore_prev_trigger(%PrevTrigger{
+                Connect.ignore_previous_trigger(%PrevTrigger{
                   id: @id,
                   dir: @dir,
                   disabled: @prev_disabled,
-                  aria_label: @translation.prev_trigger_label,
+                  aria_label: @translation.previous_trigger_label,
                   href: @prev_href,
                   redirect: @redirect_str,
                   tag: "link"
                 })
               }
-              {Connect.prev_trigger(%PrevTrigger{
+              {Connect.previous_trigger(%PrevTrigger{
                 id: @id,
                 dir: @dir,
                 disabled: @prev_disabled,
-                aria_label: @translation.prev_trigger_label,
+                aria_label: @translation.previous_trigger_label,
                 href: @prev_href,
                 redirect: @redirect_str,
                 tag: "link"
               })}
             >
-              {render_slot(@prev_trigger)}
+              {render_slot(@previous_trigger)}
             </a>
           </li>
           <li
@@ -677,9 +677,9 @@ defmodule Corex.Pagination do
   end
 
   defp validate_slots!(assigns) do
-    if assigns.prev_trigger == [] or assigns.next_trigger == [] or assigns.ellipsis == [] do
+    if assigns.previous_trigger == [] or assigns.next_trigger == [] or assigns.ellipsis == [] do
       raise ArgumentError,
-            "Corex.Pagination requires non-empty :prev_trigger, :next_trigger, and :ellipsis slots"
+            "Corex.Pagination requires non-empty :previous_trigger, :next_trigger, and :ellipsis slots"
     end
   end
 
@@ -689,7 +689,7 @@ defmodule Corex.Pagination do
   ```heex
   <.action phx-click={Corex.Pagination.set_page("my-pagination", 2)}>Page 2</.action>
   <.pagination id="my-pagination" class="pagination" count={95} page={1} page_size={10}>
-    <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
   </.pagination>
@@ -737,7 +737,7 @@ defmodule Corex.Pagination do
   ```heex
   <.action phx-click={Corex.Pagination.set_page_size("my-pagination", 20)}>20 per page</.action>
   <.pagination id="my-pagination" class="pagination" count={95} page={1} page_size={10}>
-    <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
   </.pagination>
@@ -780,7 +780,7 @@ defmodule Corex.Pagination do
   ```heex
   <.action phx-click={Corex.Pagination.go_to_next_page("my-pagination")}>Next</.action>
   <.pagination id="my-pagination" class="pagination" count={95} page={1} page_size={10}>
-    <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
   </.pagination>
@@ -817,7 +817,7 @@ defmodule Corex.Pagination do
   ```heex
   <.action phx-click={Corex.Pagination.go_to_prev_page("my-pagination")}>Previous</.action>
   <.pagination id="my-pagination" class="pagination" count={95} page={1} page_size={10}>
-    <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
   </.pagination>
@@ -854,7 +854,7 @@ defmodule Corex.Pagination do
   ```heex
   <.action phx-click={Corex.Pagination.go_to_first_page("my-pagination")}>First</.action>
   <.pagination id="my-pagination" class="pagination" count={95} page={1} page_size={10}>
-    <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
   </.pagination>
@@ -891,7 +891,7 @@ defmodule Corex.Pagination do
   ```heex
   <.action phx-click={Corex.Pagination.go_to_last_page("my-pagination")}>Last</.action>
   <.pagination id="my-pagination" class="pagination" count={95} page={1} page_size={10}>
-    <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
   </.pagination>

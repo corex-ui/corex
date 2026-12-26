@@ -59,9 +59,21 @@ Zag renamed these in v2. Corex follows, so the attribute name changes:
 | radio-group | `indicator` (on the root) | `hidden-input` (per item) |
 | pagination | `prev-trigger` | `previous-trigger` |
 | date-picker | `prev-trigger` | `previous-trigger` |
+| accordion | `trigger` / `content` / `indicator` | `item-trigger` / `item-content` / `item-indicator` |
+| tree-view | `branch` / `item` | `node-group` / `node` |
 
 The carousel rename also reaches the Elixir API: `carousel_item_group/1`
 becomes `carousel_viewport/1`, and the compound context yields `viewport`.
+
+Public HEEx helpers follow the same names, with no aliases:
+
+- `accordion_trigger/1` → `accordion_item_trigger/1`
+- `accordion_content/1` → `accordion_item_content/1`
+- `accordion_indicator/1` → `accordion_item_indicator/1`
+- `<:prev_trigger>` → `<:previous_trigger>`
+- `carousel_prev_trigger/1` → `carousel_previous_trigger/1`
+- `tree_view_branch/1` → `tree_view_node_group/1`
+- `tree_view_item/1` → `tree_view_node/1`
 
 ## Removed parts
 
@@ -70,26 +82,20 @@ rather than by Zag:
 
 | Component | Removed | What to use |
 | --- | --- | --- |
-| editable | `root`, `area`, `label`, `control`, `edit-trigger`, `submit-trigger`, `cancel-trigger` | Corex still renders all of these; see the Editable section |
+| editable | `root`, `area`, `label`, `control`, `edit-trigger`, `submit-trigger`, `cancel-trigger` | `preview` and `input` |
 
 ## Editable
 
 Zag v2 reduced `@zag-js/editable` to two parts, `preview` and `input`. Editing
-now starts by clicking the preview, and the machine tracks `editingValue`
-(which item is open) and `inputValue` (the text being typed) instead of a
-single `value`.
+starts by clicking the preview. Enter commits, Escape cancels, and blur follows
+Zag.
 
-Corex keeps the 0.2 API so existing templates keep working:
+0.3 drops the 0.2 trigger API:
 
-- `root`, `control`, `area`, `label`, `preview`, `input`, `edit_trigger`,
-  `submit_trigger`, and `cancel_trigger` are still rendered.
-- `value` and `default_value` still control the committed text.
+- Remove `:label`, `:edit_trigger`, `:submit_trigger`, and `:cancel_trigger`.
+- Render only the host, `preview`, and `input`.
+- `value` still controls the committed text.
 - `on_value_change` still fires on commit.
-
-What changes is the interaction: clicking the preview starts an edit, and the
-three triggers remain as an explicit alternative. `read_only` and `required`
-are still accepted but no longer reach the machine, which has no such props in
-v2.
 
 ## Controlled mode
 

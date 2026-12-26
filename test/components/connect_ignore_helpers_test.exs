@@ -91,7 +91,7 @@ defmodule Corex.ConnectIgnoreHelpersTest do
       prev = %PrevTrigger{id: "pg", dir: "ltr", disabled: false}
 
       assert %JS{} = PageConnect.ignore_root(root)
-      assert %JS{} = PageConnect.ignore_prev_trigger(prev)
+      assert %JS{} = PageConnect.ignore_previous_trigger(prev)
 
       assert %JS{} =
                PageConnect.ignore_next_trigger(%NextTrigger{id: "pg", dir: "ltr", disabled: true})
@@ -106,7 +106,7 @@ defmodule Corex.ConnectIgnoreHelpersTest do
             &TagsConnect.ignore_root/1,
             &TagsConnect.ignore_label/1,
             &TagsConnect.ignore_control/1,
-            &TagsConnect.ignore_main_input/1,
+            &TagsConnect.ignore_input/1,
             &TagsConnect.ignore_hidden_input/1,
             &TagsConnect.ignore_value_input/1
           ] do
@@ -130,15 +130,13 @@ defmodule Corex.ConnectIgnoreHelpersTest do
             &TreeConnect.ignore_root/1,
             &TreeConnect.ignore_label/1,
             &TreeConnect.ignore_tree/1,
-            &TreeConnect.ignore_item/1,
-            &TreeConnect.ignore_branch/1,
-            &TreeConnect.ignore_branch_trigger/1,
-            &TreeConnect.ignore_branch_content/1,
-            &TreeConnect.ignore_branch_indicator/1,
-            &TreeConnect.ignore_branch_text/1,
-            &TreeConnect.ignore_item_text/1,
-            &TreeConnect.ignore_item_indicator/1,
-            &TreeConnect.ignore_branch_indent_guide/1
+            &TreeConnect.ignore_node/1,
+            &TreeConnect.ignore_node_group/1,
+            &TreeConnect.ignore_node_group_content/1,
+            &TreeConnect.ignore_node_indicator/1,
+            &TreeConnect.ignore_node_text/1,
+            &TreeConnect.ignore_indent_guide/1,
+            &TreeConnect.ignore_cell/1
           ] do
         assert %JS{} = fun.(base)
       end

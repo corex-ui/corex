@@ -141,6 +141,7 @@
     },
     "channelSlider": {
       "attrs": {
+        "data-channel": "props",
         "data-color-picker-channel-slider": "props",
         "data-orientation": "props",
         "role": "structure",
@@ -149,23 +150,67 @@
     },
     "channelSliderLabel": {
       "attrs": {
+        "data-channel": "props",
         "data-color-picker-channel-slider-label": "props",
         "style": "state"
       }
     },
     "channelSliderTrack": {
-      "attrs": {}
+      "attrs": {
+        "data-channel": "props",
+        "data-color-picker-channel-slider-track": "props",
+        "data-orientation": "props",
+        "role": "structure",
+        "style": "state"
+      }
     },
     "channelSliderThumb": {
-      "attrs": {}
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-invalid": "state",
+        "aria-label": "structure",
+        "aria-orientation": "structure",
+        "aria-valuemax": "state",
+        "aria-valuemin": "state",
+        "aria-valuenow": "state",
+        "aria-valuetext": "state",
+        "data-channel": "props",
+        "data-color-picker-channel-slider-thumb": "props",
+        "data-disabled": "state",
+        "data-orientation": "props",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      }
     },
     "channelSliderValueText": {
       "attrs": {
+        "data-channel": "props",
         "data-color-picker-channel-slider-value-text": "props"
       }
     },
     "channelInput": {
-      "attrs": {}
+      "attrs": {
+        "aria-invalid": "state",
+        "aria-label": "structure",
+        "autocomplete": "structure",
+        "data-channel": "props",
+        "data-color-picker-channel-input": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "max": "structure",
+        "min": "structure",
+        "readonly": "structure",
+        "spellcheck": "structure",
+        "step": "structure",
+        "style": "state",
+        "type": "structure",
+        "value": "structure"
+      }
     },
     "transparencyGrid": {
       "attrs": {
@@ -180,13 +225,34 @@
       }
     },
     "swatchTrigger": {
-      "attrs": {}
+      "attrs": {
+        "aria-label": "structure",
+        "aria-pressed": "state",
+        "data-color-picker-swatch-trigger": "props",
+        "data-disabled": "state",
+        "data-state": "state",
+        "data-value": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "style": "state",
+        "type": "structure"
+      }
     },
     "swatchIndicator": {
-      "attrs": {}
+      "attrs": {
+        "data-color-picker-swatch-indicator": "props",
+        "dir": "structure",
+        "hidden": "state"
+      }
     },
     "swatch": {
-      "attrs": {}
+      "attrs": {
+        "data-color-picker-swatch": "props",
+        "data-state": "state",
+        "data-value": "props",
+        "dir": "structure",
+        "style": "state"
+      }
     },
     "eyeDropperTrigger": {
       "attrs": {

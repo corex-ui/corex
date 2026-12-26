@@ -56,10 +56,10 @@ describe("readDialogLayoutProps", () => {
   });
 
   it("wires finalFocusEl from data-final-focus", () => {
-    const node = el({ finalFocus: "dialog:dlg:trigger" });
+    const node = el({ finalFocus: "dlg:trigger" });
     node.id = "dlg";
     const trigger = document.createElement("button");
-    trigger.id = "dialog:dlg:trigger";
+    trigger.id = "dlg:trigger";
     node.appendChild(trigger);
 
     const props = readDialogLayoutProps(node);

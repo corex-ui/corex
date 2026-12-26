@@ -436,12 +436,6 @@ var AccordionHook = createZagLiveHook({
     });
     const accordion = new Accordion(el, {
       id: el.id,
-      ids: {
-        root: el.id,
-        item: (value) => `accordion:${el.id}:item:${value}`,
-        itemContent: (value) => `accordion:${el.id}:content:${value}`,
-        itemTrigger: (value) => `accordion:${el.id}:trigger:${value}`
-      },
       ...readStringListControlledZagProps(el, "value", "defaultValue"),
       collapsible: getBoolean(el, "collapsible"),
       multiple: getBoolean(el, "multiple"),

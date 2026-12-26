@@ -7,15 +7,15 @@ defmodule Corex.Menu.Connect do
   use Corex.Spec.Ignore,
     scope: "menu",
     parts: [
-      root: {"menu:{{id}}:root", ["data-state", "dir", "data-orientation", "id", "data-focus"]},
-      trigger: "menu:{{id}}:trigger",
-      indicator: "menu:{{id}}:indicator",
-      positioner: "menu:{{id}}:popper",
-      content: "menu:{{id}}:content",
-      list: "menu:{{id}}:list",
+      root: {"{{id}}", ["data-state", "dir", "data-orientation", "id", "data-focus"]},
+      trigger: "{{id}}:trigger",
+      indicator: "{{id}}:indicator",
+      positioner: "{{id}}:positioner",
+      content: "{{id}}:content",
+      list: "{{id}}:list",
       item: "{{id}}:{{value}}",
-      item_group_label: "menu:{{id}}:group-label:{{group_id}}",
-      item_group: "menu:{{id}}:group:{{group_id}}"
+      item_group_label: "{{id}}:group-label:{{group_id}}",
+      item_group: "{{id}}:group:{{group_id}}"
     ]
 
   alias Corex.Selectors
@@ -39,7 +39,7 @@ defmodule Corex.Menu.Connect do
 
   @spec ignore_hook(String.t()) :: JS.t()
   def ignore_hook(id) when is_binary(id) do
-    JS.ignore_attributes(["data-loading"], to: Selectors.css_id("menu:#{id}"))
+    JS.ignore_attributes(["data-loading"], to: Selectors.css_id("#{id}"))
   end
 
   @spec props(Props.t() | map()) :: map()
@@ -72,7 +72,7 @@ defmodule Corex.Menu.Connect do
       "data-menu-root" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "menu:#{assigns.id}:root"
+      "id" => assigns.id
     }
   end
 
@@ -86,7 +86,7 @@ defmodule Corex.Menu.Connect do
       "disabled" => assigns.disabled,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "menu:#{assigns.id}:trigger"
+      "id" => "#{assigns.id}:trigger"
     }
   end
 
@@ -96,7 +96,7 @@ defmodule Corex.Menu.Connect do
       "data-menu-indicator" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "menu:#{assigns.id}:indicator"
+      "id" => "#{assigns.id}:indicator"
     }
   end
 
@@ -106,7 +106,7 @@ defmodule Corex.Menu.Connect do
       "data-menu-positioner" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "menu:#{assigns.id}:popper",
+      "id" => "#{assigns.id}:positioner",
       "hidden" => "true"
     }
   end
@@ -118,7 +118,7 @@ defmodule Corex.Menu.Connect do
       "role" => "menu",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "menu:#{assigns.id}:content",
+      "id" => "#{assigns.id}:content",
       "hidden" => "true"
     }
   end
@@ -129,7 +129,7 @@ defmodule Corex.Menu.Connect do
       "data-menu-list" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "menu:#{assigns.id}:list",
+      "id" => "#{assigns.id}:list",
       "role" => "presentation"
     }
   end
@@ -167,7 +167,7 @@ defmodule Corex.Menu.Connect do
   def item_group_label(assigns) do
     %{
       "data-menu-item-group-label" => assigns.id,
-      "id" => "menu:#{assigns.id}:group-label:#{assigns.group_id}",
+      "id" => "#{assigns.id}:group-label:#{assigns.group_id}",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
     }
@@ -178,9 +178,9 @@ defmodule Corex.Menu.Connect do
     %{
       "data-menu-item-group" => assigns.id,
       "data-id" => assigns.group_id,
-      "id" => "menu:#{assigns.id}:group:#{assigns.group_id}",
+      "id" => "#{assigns.id}:group:#{assigns.group_id}",
       "role" => "group",
-      "aria-labelledby" => "menu:#{assigns.id}:group-label:#{assigns.group_id}",
+      "aria-labelledby" => "#{assigns.id}:group-label:#{assigns.group_id}",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
     }
@@ -192,7 +192,7 @@ defmodule Corex.Menu.Connect do
       "data-nested" => "menu",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "menu:#{assigns.id}"
+      "id" => "#{assigns.id}"
     }
   end
 end

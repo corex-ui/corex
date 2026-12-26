@@ -5,11 +5,16 @@ import type { Orientation } from "@zag-js/types";
 
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
 import {
+  bindProps,
   parseDatasetValueList,
   readControlledOrDefaultStringList,
-  readStringListControlledZagProps,
-  readStringListControlledZagUpdate,
-} from "../lib/read-props";
+  readUpdatedProps,
+  type SpecBindings,
+} from "../lib/prop-bindings";
+
+const VALUE_BINDINGS: SpecBindings = {
+  bindings: [{ prop: "value", attr: "value", defaultAttr: "defaultValue", kind: "stringList" }],
+};
 import {
   closestPartValue,
   isJsAnimation,
@@ -101,13 +106,7 @@ const AccordionHook = createZagLiveHook<AccordionHookState, Accordion>({
 
     const accordion = new Accordion(el, {
       id: el.id,
-      ids: {
-        root: el.id,
-        item: (value) => `accordion:${el.id}:item:${value}`,
-        itemContent: (value) => `accordion:${el.id}:content:${value}`,
-        itemTrigger: (value) => `accordion:${el.id}:trigger:${value}`,
-      },
-      ...readStringListControlledZagProps(el, "value", "defaultValue"),
+      ...bindProps(el, VALUE_BINDINGS),
       collapsible: getBoolean(el, "collapsible"),
       multiple: getBoolean(el, "multiple"),
       orientation: getString<Orientation>(el, "orientation"),
@@ -253,15 +252,13 @@ const AccordionHook = createZagLiveHook<AccordionHookState, Accordion>({
   update(hook, accordion) {
     const { el } = hook;
     const layout = readAccordionLayoutProps(el);
-    const valuePatch = readStringListControlledZagUpdate(
-      el,
-      "value",
-      "defaultValue",
-      hook.beforeAttrs
-    );
+    const valuePatch = readUpdatedProps(el, VALUE_BINDINGS, hook.beforeAttrs);
 
     if ("value" in valuePatch) {
-      const nextValue = valuePatch.value ?? [];
+      const nextValue =
+        Array.isArray(valuePatch.value) && valuePatch.value.every((v) => typeof v === "string")
+          ? valuePatch.value
+          : [];
       const prevValue = parseDatasetValueList(hook.beforeAttrs?.value);
       runHeightOpenTransition({
         el,

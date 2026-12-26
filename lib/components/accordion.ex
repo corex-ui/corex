@@ -114,7 +114,7 @@ defmodule Corex.Accordion do
 
   ### Compound
 
-  Take full structural control with the `accordion_root`, `accordion_item`, `accordion_trigger`, `accordion_content`, and `accordion_indicator` sub-components.
+  Take full structural control with the `accordion_root`, `accordion_item`, `accordion_item_trigger`, `accordion_item_content`, and `accordion_item_indicator` sub-components.
 
   #### Manual items
 
@@ -123,43 +123,43 @@ defmodule Corex.Accordion do
     id="faq" :let={ctx} compound class="accordion">
     <.accordion_root ctx={ctx}>
       <.accordion_item :let={item} ctx={ctx} value="lorem">
-        <.accordion_trigger item={item}>
+        <.accordion_item_trigger item={item}>
           Lorem ipsum dolor sit amet
           <:indicator>
-            <.accordion_indicator item={item}>
+            <.accordion_item_indicator item={item}>
               <.heroicon name="hero-chevron-right" />
-            </.accordion_indicator>
+            </.accordion_item_indicator>
           </:indicator>
-        </.accordion_trigger>
-        <.accordion_content item={item}>
+        </.accordion_item_trigger>
+        <.accordion_item_content item={item}>
           <p>Consectetur adipiscing elit. Sed sodales ullamcorper tristique.</p>
-        </.accordion_content>
+        </.accordion_item_content>
       </.accordion_item>
       <.accordion_item :let={item} ctx={ctx} value="duis">
-        <.accordion_trigger item={item}>
+        <.accordion_item_trigger item={item}>
           Duis dictum gravida odio ac pharetra?
           <:indicator>
-            <.accordion_indicator item={item}>
+            <.accordion_item_indicator item={item}>
               <.heroicon name="hero-chevron-right" />
-            </.accordion_indicator>
+            </.accordion_item_indicator>
           </:indicator>
-        </.accordion_trigger>
-        <.accordion_content item={item}>
+        </.accordion_item_trigger>
+        <.accordion_item_content item={item}>
           <p>Nullam eget vestibulum ligula, at interdum tellus.</p>
-        </.accordion_content>
+        </.accordion_item_content>
       </.accordion_item>
       <.accordion_item :let={item} ctx={ctx} value="donec">
-        <.accordion_trigger item={item}>
+        <.accordion_item_trigger item={item}>
           Donec condimentum ex mi
           <:indicator>
-            <.accordion_indicator item={item}>
+            <.accordion_item_indicator item={item}>
               <.heroicon name="hero-chevron-right" />
-            </.accordion_indicator>
+            </.accordion_item_indicator>
           </:indicator>
-        </.accordion_trigger>
-        <.accordion_content item={item}>
+        </.accordion_item_trigger>
+        <.accordion_item_content item={item}>
           <p>Congue molestie ipsum gravida a. Sed ac eros luctus.</p>
-        </.accordion_content>
+        </.accordion_item_content>
       </.accordion_item>
     </.accordion_root>
   </.accordion>
@@ -171,17 +171,17 @@ defmodule Corex.Accordion do
   <.accordion :let={ctx} compound id="faq" class="accordion">
     <.accordion_root ctx={ctx}>
       <.accordion_item :for={entry <- @items} :let={item} ctx={ctx} value={entry.value}>
-        <.accordion_trigger item={item}>
+        <.accordion_item_trigger item={item}>
           {entry.label}
           <:indicator>
-            <.accordion_indicator item={item}>
+            <.accordion_item_indicator item={item}>
               <.heroicon name="hero-chevron-right" />
-            </.accordion_indicator>
+            </.accordion_item_indicator>
           </:indicator>
-        </.accordion_trigger>
-        <.accordion_content item={item}>
+        </.accordion_item_trigger>
+        <.accordion_item_content item={item}>
           <p>{entry.content}</p>
-        </.accordion_content>
+        </.accordion_item_content>
       </.accordion_item>
     </.accordion_root>
   </.accordion>
@@ -1026,29 +1026,29 @@ defmodule Corex.Accordion do
           label={panel_source_label(panel)}
           :let={item}
         >
-          <.accordion_trigger item={item}>
+          <.accordion_item_trigger item={item}>
             {cond do
               panel.source == :slots -> render_slot(panel.trigger_slot)
               @trigger != [] -> render_slot(@trigger, panel.item_entry)
               true -> panel.item_entry.label
             end}
             <:indicator :if={accordion_panel_has_indicator?(panel, @indicator)}>
-              <.accordion_indicator item={item}>
+              <.accordion_item_indicator item={item}>
                 {if panel.source == :slots,
                   do: render_slot(panel.indicator_slot),
                   else: render_slot(@indicator, panel.item_entry)}
-              </.accordion_indicator>
+              </.accordion_item_indicator>
             </:indicator>
-          </.accordion_trigger>
+          </.accordion_item_trigger>
 
-          <.accordion_content item={item} animation={@animation}>
+          <.accordion_item_content item={item} animation={@animation}>
             {cond do
               panel.source == :slots -> render_slot(panel.content_slot)
               @content != [] -> render_slot(@content, panel.item_entry)
               true -> nil
             end}
             <p :if={panel.source == :items and @content == []}>{panel.item_entry.content}</p>
-          </.accordion_content>
+          </.accordion_item_content>
         </.accordion_item>
       </div>
     </div>
@@ -1135,7 +1135,7 @@ defmodule Corex.Accordion do
   Renders the trigger button for an accordion item.
 
   Use inside `accordion_item` with `:let={item}`, passing the yielded `item` as the `item` attr.
-  Place `accordion_indicator` inside this component's inner block if needed.
+  Place `accordion_item_indicator` inside this component's inner block if needed.
   """
 
   attr(:item, :map, required: true)
@@ -1144,10 +1144,10 @@ defmodule Corex.Accordion do
   slot(:inner_block, required: true)
   slot(:indicator, required: false)
 
-  def accordion_trigger(assigns) do
+  def accordion_item_trigger(assigns) do
     ~H"""
-    <h3>
-      <button {Connect.mounted_trigger(@item)} {@rest}>
+    <h3 {Connect.mounted_item_header(@item)}>
+      <button {Connect.mounted_item_trigger(@item)} {@rest}>
         <span data-accordion-item-text>
           {render_slot(@inner_block)}
         </span>
@@ -1161,7 +1161,7 @@ defmodule Corex.Accordion do
   @doc """
   Renders the indicator for an accordion item.
 
-  Use inside `accordion_trigger` inner block, passing the same `item` from `accordion_item`.
+  Use inside `accordion_item_trigger` inner block, passing the same `item` from `accordion_item`.
   """
 
   attr(:item, :map,
@@ -1172,9 +1172,9 @@ defmodule Corex.Accordion do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
-  def accordion_indicator(assigns) do
+  def accordion_item_indicator(assigns) do
     ~H"""
-    <span {Connect.mounted_indicator(@item)} {@rest}>
+    <span {Connect.mounted_item_indicator(@item)} {@rest}>
       {render_slot(@inner_block)}
     </span>
     """
@@ -1201,15 +1201,15 @@ defmodule Corex.Accordion do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
-  def accordion_content(assigns) do
+  def accordion_item_content(assigns) do
     animation = assigns.animation || assigns.item.animation
 
     assigns = assign(assigns, :resolved_animation, animation)
 
     ~H"""
     <div
-      phx-mounted={Connect.ignore_content(@item)}
-      {Connect.content(@item, @resolved_animation)}
+      phx-mounted={Connect.ignore_item_content(@item)}
+      {Connect.item_content(@item, @resolved_animation)}
       {@rest}
     >
       {render_slot(@inner_block)}

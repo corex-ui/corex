@@ -190,7 +190,7 @@ defmodule E2eWeb.MenuEventsLive do
                 <script :type={Phoenix.LiveView.ColocatedHook} name=".MenuEventsClient">
                   export default {
                     mounted() {
-                      const el = document.getElementById("menu:menu-events-client");
+                      const el = document.getElementById("menu-events-client");
                       if (!el) return;
                       el.addEventListener("menu-open-changed", (event) => {
                         const d = event.detail;

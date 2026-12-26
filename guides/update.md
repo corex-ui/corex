@@ -151,7 +151,7 @@ Multi-select values (select, combobox, listbox, tags, pin, date-picker ranges, a
 | toast payload / detail `groupId` | `group_id` |
 | `toggle-group_set_value` | `toggle_group_set_value` |
 | marquee push `%{marquee_id: …}` | `%{id: …}` |
-| pagination `<:prev>` / `<:next>` | `<:prev_trigger>` / `<:next_trigger>` |
+| pagination `<:prev>` / `<:next>` | `<:previous_trigger>` / `<:next_trigger>` |
 | color_picker `label="…"` | `<:label>…</:label>` |
 | `file_upload_live` `field={:name}` | `upload_name={:name}` |
 | combobox / color_picker `positioning` as `:map` | `Corex.Positioning` |

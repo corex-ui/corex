@@ -7,11 +7,12 @@ defmodule Corex.Accordion.Connect do
   use Corex.Spec.Ignore,
     scope: "accordion",
     parts: [
-      root: "accordion:{{id}}",
-      item: "accordion:{{id}}:item:{{value}}",
-      trigger: {"accordion:{{id}}:trigger:{{value}}", "itemTrigger"},
-      content: {"accordion:{{id}}:content:{{value}}", "itemContent"},
-      indicator: {"accordion:{{id}}:indicator:{{value}}", "itemIndicator"}
+      root: "{{id}}",
+      item: "{{id}}:item:{{value}}",
+      item_header: "{{id}}:header:{{value}}",
+      item_trigger: "{{id}}:trigger:{{value}}",
+      item_content: "{{id}}:content:{{value}}",
+      item_indicator: "{{id}}:indicator:{{value}}"
     ]
 
   alias Corex.Accordion.Anatomy.{Item, Props, Root}
@@ -49,22 +50,32 @@ defmodule Corex.Accordion.Connect do
     put_data_dir_attr(merged, assigns.dir)
   end
 
-  # IDs match Zag's default scheme so the JS hook does not have to pass a
-  # custom `ids` map. See @zag-js/accordion/dist/accordion.dom.mjs.
-
-  defp root_id(id), do: "accordion:#{id}"
-  defp item_id(id, value), do: "accordion:#{id}:item:#{value}"
-  defp content_id(id, value), do: "accordion:#{id}:content:#{value}"
-  defp trigger_id(id, value), do: "accordion:#{id}:trigger:#{value}"
-  defp indicator_id(id, value), do: "accordion:#{id}:indicator:#{value}"
+  defp root_id(id), do: id
+  defp item_id(id, value), do: "#{id}:item:#{value}"
+  defp header_id(id, value), do: "#{id}:header:#{value}"
+  defp content_id(id, value), do: "#{id}:content:#{value}"
+  defp trigger_id(id, value), do: "#{id}:trigger:#{value}"
+  defp indicator_id(id, value), do: "#{id}:indicator:#{value}"
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    %{
-      "data-accordion-root" => assigns.id,
+    Corex.Spec.Connect.part("accordion", :root, assigns.id, %{
       "data-orientation" => assigns.orientation,
       "id" => root_id(assigns.id)
-    }
+    })
+    |> put_dir_attr(assigns.dir)
+  end
+
+  @spec item_header(Item.t()) :: map()
+  def item_header(assigns) do
+    expanded = assigns.value in assigns.values
+
+    Corex.Spec.Connect.part("accordion", :item_header, assigns.id, %{
+      "data-orientation" => assigns.orientation,
+      "data-state" => if(expanded, do: "open", else: "closed"),
+      "data-disabled" => presence_attr(assigns.disabled),
+      "id" => header_id(assigns.id, assigns.value)
+    })
     |> put_dir_attr(assigns.dir)
   end
 
@@ -82,8 +93,8 @@ defmodule Corex.Accordion.Connect do
     |> put_dir_attr(assigns.dir)
   end
 
-  @spec trigger(Item.t()) :: map()
-  def trigger(assigns) do
+  @spec item_trigger(Item.t()) :: map()
+  def item_trigger(assigns) do
     expanded = assigns.value in assigns.values
 
     base_trigger = %{
@@ -110,8 +121,8 @@ defmodule Corex.Accordion.Connect do
     put_dir_attr(base_trigger, assigns.dir)
   end
 
-  @spec content(Item.t(), String.t()) :: map()
-  def content(assigns, animation \\ "instant") do
+  @spec item_content(Item.t(), String.t()) :: map()
+  def item_content(assigns, animation \\ "instant") do
     expanded = assigns.value in assigns.values
 
     base = %{
@@ -153,8 +164,8 @@ defmodule Corex.Accordion.Connect do
 
   defp trigger_aria_label(_), do: nil
 
-  @spec indicator(Item.t()) :: map()
-  def indicator(assigns) do
+  @spec item_indicator(Item.t()) :: map()
+  def item_indicator(assigns) do
     expanded = assigns.value in assigns.values
 
     %{

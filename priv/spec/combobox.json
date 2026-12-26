@@ -40,7 +40,6 @@
       "attrs": {
         "data-align": "props",
         "data-combobox-content": "props",
-        "data-empty": "props",
         "data-placement": "state",
         "data-side": "props",
         "data-state": "state",
@@ -88,13 +87,24 @@
       }
     },
     "item": {
-      "attrs": {}
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-selected": "state",
+        "data-combobox-item": "props",
+        "data-disabled": "state",
+        "data-state": "state",
+        "data-type": "props",
+        "data-value": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "tabindex": "state"
+      }
     },
     "itemGroup": {
       "attrs": {
         "aria-labelledby": "structure",
         "data-combobox-item-group": "props",
-        "data-empty": "props",
         "dir": "structure",
         "id": "structure",
         "role": "structure"
@@ -109,10 +119,21 @@
       }
     },
     "itemIndicator": {
-      "attrs": {}
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-combobox-item-indicator": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state"
+      }
     },
     "itemText": {
-      "attrs": {}
+      "attrs": {
+        "data-combobox-item-text": "props",
+        "data-disabled": "state",
+        "data-state": "state",
+        "dir": "structure"
+      }
     },
     "label": {
       "attrs": {
@@ -131,7 +152,6 @@
       "attrs": {
         "aria-labelledby": "structure",
         "data-combobox-list": "props",
-        "data-empty": "props",
         "id": "structure",
         "role": "structure",
         "tabindex": "state"

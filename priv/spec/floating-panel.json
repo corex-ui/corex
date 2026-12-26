@@ -59,7 +59,17 @@
       }
     },
     "resizeTrigger": {
-      "attrs": {}
+      "attrs": {
+        "aria-hidden": "structure",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-floating-panel-resize-trigger": "props",
+        "data-placement": "state",
+        "dir": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      }
     },
     "dragTrigger": {
       "attrs": {
@@ -70,7 +80,15 @@
       }
     },
     "stageTrigger": {
-      "attrs": {}
+      "attrs": {
+        "aria-label": "structure",
+        "data-floating-panel-stage-trigger": "props",
+        "data-stage": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "hidden": "state",
+        "type": "structure"
+      }
     },
     "closeTrigger": {
       "attrs": {

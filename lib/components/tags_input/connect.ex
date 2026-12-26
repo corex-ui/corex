@@ -10,9 +10,23 @@ defmodule Corex.TagsInput.Connect do
       root: "tags-input:{{id}}",
       label: "tags-input:{{id}}:label",
       control: "tags-input:{{id}}:control",
-      main_input: {"tags-input:{{id}}:input", "input"},
+      input: "tags-input:{{id}}:input",
       hidden_input: "tags-input:{{id}}:hidden-input",
-      value_input: {"tags-input:{{id}}:value-input", "hiddenInput"}
+      value_input:
+        {"tags-input:{{id}}:value-input",
+         [
+           "type",
+           "id",
+           "dir",
+           "name",
+           "form",
+           "value",
+           "defaultValue",
+           "hidden",
+           "aria-hidden",
+           "autocomplete",
+           "tabindex"
+         ]}
     ]
 
   alias Corex.Selectors
@@ -263,8 +277,8 @@ defmodule Corex.TagsInput.Connect do
     |> put_dir_attr_from_assigns(assigns)
   end
 
-  @spec main_input(MainInput.t()) :: map()
-  def main_input(assigns) do
+  @spec input(MainInput.t()) :: map()
+  def input(assigns) do
     base =
       %{
         "data-tags-input-input" => assigns.id,

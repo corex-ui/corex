@@ -27,7 +27,7 @@ import {
 import { bindArrayFieldSubmitIntent, isFormFieldUsed } from "../lib/phoenix-form-bridge";
 import { syncTagsInputFormForPhoenix } from "../lib/tags-input-form";
 import { datasetKeyChanged, type DatasetSnapshot } from "../lib/controlled-attr-snapshot";
-import { isZagValueControlled, mountTagsBinding } from "../lib/read-props";
+import { isZagValueControlled, mountTagsBinding } from "../lib/prop-bindings";
 import { createZagLiveHook } from "../lib/zag-live-hook";
 
 const parts = anatomy.build();

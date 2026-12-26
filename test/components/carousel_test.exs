@@ -32,7 +32,7 @@ defmodule Corex.CarouselTest do
               spacing="8px"
               autoplay
             >
-              <:prev_trigger>Prev</:prev_trigger>
+              <:previous_trigger>Prev</:previous_trigger>
               <:next_trigger>Next</:next_trigger>
             </Carousel.carousel>
             """

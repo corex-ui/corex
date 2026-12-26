@@ -59,7 +59,7 @@ defmodule Corex.SelectTest do
     test "returns root attributes" do
       assigns = %{id: "test-select", invalid: false, read_only: false}
       result = Connect.root(assigns)
-      assert result["id"] == "select:test-select"
+      assert result["id"] == "test-select"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-select-root"] != nil
     end
@@ -77,7 +77,7 @@ defmodule Corex.SelectTest do
       }
 
       result = Connect.label(assigns)
-      assert result["id"] == "select:test-select:label"
+      assert result["id"] == "test-select:label"
       assert result["data-select-label"] != nil
     end
   end
@@ -86,7 +86,7 @@ defmodule Corex.SelectTest do
     test "returns control attributes" do
       assigns = %{id: "test-select", dir: "ltr", disabled: false, invalid: false}
       result = Connect.control(assigns)
-      assert result["id"] == "select:test-select:control"
+      assert result["id"] == "test-select:control"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
     end
   end

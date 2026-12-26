@@ -12,7 +12,6 @@ import {
 import { collapseStartIndex, computeItemHidden } from "../../components/timer";
 import { actionClassTokens } from "../../components/toast";
 import { zagFileId, fileKeyFor } from "../../components/file-upload";
-import { tabsDomIds } from "../../components/tabs";
 import { dialogInitialAriaLabel } from "../../components/dialog";
 import { uniquePaginationTranslations, buildGetPageUrl } from "../../components/pagination";
 import { el } from "../helpers/dom";
@@ -88,14 +87,6 @@ describe("file-upload keys matrix", () => {
     const file = new File(["x"], "doc.pdf");
     Object.defineProperty(file, "size", { value: 100 });
     expect(fileKeyFor(file)).toBe(zagFileId("doc.pdf-100"));
-  });
-});
-
-describe("tabsDomIds matrix", () => {
-  it.each(["a", "profile", "settings-panel"] as const)("prefix %s", (id) => {
-    const ids = tabsDomIds(id);
-    expect(ids.root).toContain(id);
-    expect(ids.trigger("home")).toContain("home");
   });
 });
 

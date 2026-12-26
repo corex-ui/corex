@@ -278,7 +278,7 @@ defmodule Corex.RadioGroupTest do
     end
   end
 
-  describe "Connect.value_input/1" do
+  describe "Connect.hidden_input/1" do
     test "returns value input attributes" do
       assigns = %{
         id: "test-radio",
@@ -286,7 +286,7 @@ defmodule Corex.RadioGroupTest do
         orientation: "vertical"
       }
 
-      result = Connect.value_input(assigns)
+      result = Connect.hidden_input(assigns)
       assert result["id"] == "radio-group:test-radio:value-input"
       assert result["data-radio-group-value-input"] != nil
       assert result["type"] == "text"

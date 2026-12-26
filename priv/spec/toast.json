@@ -5,25 +5,68 @@
   "generated": true,
   "parts": {
     "group": {
-      "attrs": {}
+      "attrs": {
+        "aria-label": "structure",
+        "data-align": "props",
+        "data-placement": "state",
+        "data-side": "props",
+        "data-toast-group": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      }
     },
     "root": {
-      "attrs": {}
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-align": "props",
+        "data-placement": "state",
+        "data-sibling": "props",
+        "data-side": "props",
+        "data-stack": "props",
+        "data-state": "state",
+        "data-toast-root": "props",
+        "data-type": "props",
+        "dir": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      }
     },
     "content": {
-      "attrs": {}
+      "attrs": {
+        "data-sibling": "props",
+        "data-stack": "props",
+        "data-state": "state",
+        "data-toast-content": "props"
+      }
     },
     "title": {
-      "attrs": {}
+      "attrs": {
+        "data-toast-title": "props",
+        "id": "structure"
+      }
     },
     "description": {
-      "attrs": {}
+      "attrs": {
+        "data-toast-description": "props",
+        "id": "structure"
+      }
     },
     "actionTrigger": {
-      "attrs": {}
+      "attrs": {
+        "data-toast-action-trigger": "props",
+        "type": "structure"
+      }
     },
     "closeTrigger": {
-      "attrs": {}
+      "attrs": {
+        "aria-label": "structure",
+        "data-toast-close-trigger": "props",
+        "type": "structure"
+      }
     }
   }
 }

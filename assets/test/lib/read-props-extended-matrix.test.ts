@@ -6,7 +6,7 @@ import {
   readControlledOrDefaultStringList,
   readStringControlledZagProps,
   readStringListControlledZagProps,
-} from "../../lib/read-props";
+} from "../../lib/prop-bindings";
 
 describe("readStringControlledZagProps extended", () => {
   it.each([

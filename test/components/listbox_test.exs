@@ -75,7 +75,7 @@ defmodule Corex.ListboxTest do
     test "returns root attributes" do
       assigns = %{id: "test-listbox", dir: "ltr"}
       result = Connect.root(assigns)
-      assert result["id"] == "listbox:test-listbox"
+      assert result["id"] == "test-listbox"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
     end
   end
@@ -84,7 +84,7 @@ defmodule Corex.ListboxTest do
     test "returns label attributes" do
       assigns = %{id: "test-listbox", dir: "ltr"}
       result = Connect.label(assigns)
-      assert result["id"] == "listbox:test-listbox:label"
+      assert result["id"] == "test-listbox:label"
       assert result["data-listbox-label"] != nil
     end
   end
@@ -93,7 +93,7 @@ defmodule Corex.ListboxTest do
     test "returns content attributes" do
       assigns = %{id: "test-listbox", dir: "ltr"}
       result = Connect.content(assigns)
-      assert result["id"] == "listbox:test-listbox:content"
+      assert result["id"] == "test-listbox:content"
     end
   end
 
@@ -101,7 +101,7 @@ defmodule Corex.ListboxTest do
     test "returns item group attributes" do
       assigns = %{id: "test-listbox", group_id: "g1"}
       result = Connect.item_group(assigns)
-      assert result["id"] == "listbox:test-listbox:item-group:g1"
+      assert result["id"] == "test-listbox:item-group:g1"
       assert result["data-listbox-item-group"] != nil
       assert result["data-id"] == "g1"
     end
@@ -111,7 +111,7 @@ defmodule Corex.ListboxTest do
     test "returns item group label attributes" do
       assigns = %{id: "test-listbox", html_for: "g1"}
       result = Connect.item_group_label(assigns)
-      assert result["id"] == "listbox:test-listbox:item-group-label:g1"
+      assert result["id"] == "test-listbox:item-group-label:g1"
       assert result["data-listbox-item-group-label"] != nil
     end
   end
@@ -120,7 +120,7 @@ defmodule Corex.ListboxTest do
     test "returns item attributes" do
       assigns = %{id: "test-listbox", value: "opt1"}
       result = Connect.item(assigns)
-      assert result["id"] == "listbox:test-listbox:item:opt1"
+      assert result["id"] == "test-listbox:item:opt1"
       assert result["data-listbox-item"] != nil
       assert result["data-value"] == "opt1"
     end
@@ -160,14 +160,14 @@ defmodule Corex.ListboxTest do
     test "returns item text attributes" do
       assigns = %{id: "test-listbox", item: %{value: "x", label: "X"}}
       result = Connect.item_text(assigns)
-      assert result["id"] == "listbox:test-listbox:item-text:x"
+      assert result["id"] == "test-listbox:item-text:x"
       assert result["data-listbox-item-text"] != nil
     end
 
     test "uses value when item has value key" do
       assigns = %{id: "test-listbox", item: %{value: "v1", label: "L"}}
       result = Connect.item_text(assigns)
-      assert result["id"] == "listbox:test-listbox:item-text:v1"
+      assert result["id"] == "test-listbox:item-text:v1"
     end
   end
 
@@ -175,7 +175,7 @@ defmodule Corex.ListboxTest do
     test "returns item indicator attributes" do
       assigns = %{id: "test-listbox", item: %{value: "y", label: "Y"}}
       result = Connect.item_indicator(assigns)
-      assert result["id"] == "listbox:test-listbox:item-indicator:y"
+      assert result["id"] == "test-listbox:item-indicator:y"
       assert result["data-listbox-item-indicator"] != nil
     end
   end

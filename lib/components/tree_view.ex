@@ -102,7 +102,7 @@ defmodule Corex.TreeView do
 
   ### Compound
 
-  Take full structural control with `tree_view_root`, `tree_view_branch`, and `tree_view_item`. Branches and items resolve their path from `ctx.items`.
+  Take full structural control with `tree_view_root`, `tree_view_node_group`, and `tree_view_node`. Branches and items resolve their path from `ctx.items`.
 
   ```heex
   <.tree_view
@@ -122,19 +122,19 @@ defmodule Corex.TreeView do
   >
     <.tree_view_root ctx={ctx}>
       <:label>Project</:label>
-      <.tree_view_branch :let={branch} :for={item <- ctx.items} ctx={ctx} item={item}>
-        <.tree_view_branch_trigger branch={branch}>
+      <.tree_view_node_group :let={branch} :for={item <- ctx.items} ctx={ctx} item={item}>
+        <.tree_view_node branch={branch}>
           {item.label}
           <:indicator>
             <.heroicon name="hero-chevron-right" />
           </:indicator>
-        </.tree_view_branch_trigger>
-        <.tree_view_branch_content branch={branch}>
-          <.tree_view_item :for={child <- item.children || []} ctx={ctx} item={child}>
+        </.tree_view_node>
+        <.tree_view_node_group_content branch={branch}>
+          <.tree_view_node :for={child <- item.children || []} ctx={ctx} item={child}>
             {child.label}
-          </.tree_view_item>
-        </.tree_view_branch_content>
-      </.tree_view_branch>
+          </.tree_view_node>
+        </.tree_view_node_group_content>
+      </.tree_view_node_group>
     </.tree_view_root>
   </.tree_view>
   ```
@@ -432,7 +432,7 @@ defmodule Corex.TreeView do
   attr(:compound, :boolean,
     default: false,
     doc:
-      "Enable compound mode. Use with :let={ctx}, tree_view_root, and tree_view_branch / tree_view_item."
+      "Enable compound mode. Use with :let={ctx}, tree_view_root, and tree_view_node_group / tree_view_node."
   )
 
   attr(:redirect, :boolean,
@@ -664,19 +664,19 @@ defmodule Corex.TreeView do
 
     if assigns.tree_item.children && !Enum.empty?(assigns.tree_item.children) do
       ~H"""
-      <div {Connect.mounted_branch(@branch_row)}>
-        <div {Connect.mounted_branch_trigger(@branch_row)}>
+      <div {Connect.mounted_node_group(@branch_row)}>
+        <div {Connect.mounted_node(@branch_row)}>
           <div {Connect.mounted_cell(@branch_row)}>
-            <span {Connect.mounted_branch_text(@branch_row)}>
+            <span {Connect.mounted_node_text(@branch_row)}>
               {if @use_branch_slot, do: render_slot(@branch, @tree_item), else: @tree_item.label}
             </span>
-            <span {Connect.mounted_branch_indicator(@branch_row)}>
+            <span {Connect.mounted_node_indicator(@branch_row)}>
               {if @use_branch_indicator_slot, do: render_slot(@branch_indicator, @tree_item), else: nil}
             </span>
           </div>
         </div>
-        <div {Connect.mounted_branch_content(@branch_row)}>
-          <div {Connect.mounted_branch_indent_guide(@branch_row)}></div>
+        <div {Connect.mounted_node_group_content(@branch_row)}>
+          <div {Connect.mounted_indent_guide(@branch_row)}></div>
           <.tree_view_line
             :for={{child, j} <- Enum.with_index(@tree_item.children)}
             id={@id}
@@ -701,14 +701,14 @@ defmodule Corex.TreeView do
       """
     else
       ~H"""
-      <div {Connect.mounted_item(@item_row)}>
+      <div {Connect.mounted_node(@item_row)}>
         <div {Connect.mounted_cell(@item_row)}>
-          <span {Connect.mounted_item_text(@item_row)}>
+          <span {Connect.mounted_node_text(@item_row)}>
             {if @use_item_slot, do: render_slot(@item, @tree_item), else: @tree_item.label}
           </span>
           <span
             :if={@use_item_indicator_slot}
-            {Connect.mounted_item_indicator(@item_row)}
+            {Connect.mounted_node_indicator(@item_row)}
           >
             {render_slot(@item_indicator, @tree_item)}
           </span>
@@ -757,11 +757,11 @@ defmodule Corex.TreeView do
   attr(:item, :any, required: true)
   slot(:inner_block, required: true)
 
-  def tree_view_branch(assigns) do
+  def tree_view_node_group(assigns) do
     item = assigns.item
 
     if item.children == nil or item.children == [] do
-      raise ArgumentError, "tree_view_branch requires an item with children"
+      raise ArgumentError, "tree_view_node_group requires an item with children"
     end
 
     index_path = fetch_index_path!(assigns.ctx, item)
@@ -769,28 +769,34 @@ defmodule Corex.TreeView do
     assigns = assign(assigns, :branch, branch)
 
     ~H"""
-    <div {Connect.mounted_branch(@branch)}>
+    <div {Connect.mounted_node_group(@branch)}>
       {render_slot(@inner_block, @branch)}
     </div>
     """
   end
 
   @doc type: :compound
-  attr(:branch, :map, required: true)
-  slot(:inner_block, required: true)
+  attr(:branch, :map, default: nil)
+  attr(:ctx, :map, default: nil)
+  attr(:item, :any, default: nil)
+  slot(:inner_block, required: false)
 
   slot :indicator, required: false do
     attr(:class, :string, required: false)
   end
 
-  def tree_view_branch_trigger(assigns) do
+  slot :item_indicator, required: false do
+    attr(:class, :string, required: false)
+  end
+
+  def tree_view_node(%{branch: branch} = assigns) when not is_nil(branch) do
     ~H"""
-    <div {Connect.mounted_branch_trigger(@branch)}>
+    <div {Connect.mounted_node(@branch)}>
       <div {Connect.mounted_cell(@branch)}>
-        <span {Connect.mounted_branch_text(@branch)}>
+        <span {Connect.mounted_node_text(@branch)}>
           {render_slot(@inner_block)}
         </span>
-        <span {Connect.mounted_branch_indicator(@branch)}>
+        <span {Connect.mounted_node_indicator(@branch)}>
           {if @indicator != [], do: render_slot(@indicator), else: nil}
         </span>
       </div>
@@ -798,13 +804,47 @@ defmodule Corex.TreeView do
     """
   end
 
+  def tree_view_node(assigns) do
+    item = assigns.item
+
+    if item.children != nil and item.children != [] do
+      raise ArgumentError, "tree_view_node is for leaves only"
+    end
+
+    index_path = fetch_index_path!(assigns.ctx, item)
+    row = item_for_ctx(assigns.ctx, item, index_path)
+    assigns = assign(assigns, :row, row)
+
+    ~H"""
+    <div {Connect.mounted_node(@row)}>
+      <div {Connect.mounted_cell(@row)}>
+        <span {Connect.mounted_node_text(@row)}>
+          {if @inner_block != [], do: render_slot(@inner_block), else: @item.label}
+        </span>
+        <span :if={@item_indicator != []} {Connect.mounted_node_indicator(@row)}>
+          {render_slot(@item_indicator)}
+        </span>
+      </div>
+    </div>
+    """
+  end
+
   @doc type: :compound
-  attr(:branch, :map, required: true)
+  attr(:branch, :map, default: nil)
+  attr(:item, :map, default: nil)
   slot(:inner_block, required: true)
 
-  def tree_view_branch_indicator(assigns) do
+  def tree_view_node_indicator(%{branch: branch} = assigns) when not is_nil(branch) do
     ~H"""
-    <span {Connect.mounted_branch_indicator(@branch)}>
+    <span {Connect.mounted_node_indicator(@branch)}>
+      {render_slot(@inner_block)}
+    </span>
+    """
+  end
+
+  def tree_view_node_indicator(assigns) do
+    ~H"""
+    <span {Connect.mounted_node_indicator(@item)}>
       {render_slot(@inner_block)}
     </span>
     """
@@ -814,10 +854,10 @@ defmodule Corex.TreeView do
   attr(:branch, :map, required: true)
   slot(:inner_block, required: true)
 
-  def tree_view_branch_content(assigns) do
+  def tree_view_node_group_content(assigns) do
     ~H"""
-    <div {Connect.mounted_branch_content(@branch)}>
-      <div {Connect.mounted_branch_indent_guide(@branch)}></div>
+    <div {Connect.mounted_node_group_content(@branch)}>
+      <div {Connect.mounted_indent_guide(@branch)}></div>
       {render_slot(@inner_block)}
     </div>
     """
@@ -830,43 +870,6 @@ defmodule Corex.TreeView do
 
   slot :item_indicator, required: false do
     attr(:class, :string, required: false)
-  end
-
-  def tree_view_item(assigns) do
-    item = assigns.item
-
-    if item.children != nil and item.children != [] do
-      raise ArgumentError, "tree_view_item is for leaves only"
-    end
-
-    index_path = fetch_index_path!(assigns.ctx, item)
-    row = item_for_ctx(assigns.ctx, item, index_path)
-    assigns = assign(assigns, :row, row)
-
-    ~H"""
-    <div {Connect.mounted_item(@row)}>
-      <div {Connect.mounted_cell(@row)}>
-        <span {Connect.mounted_item_text(@row)}>
-          {if @inner_block != [], do: render_slot(@inner_block), else: @item.label}
-        </span>
-        <span :if={@item_indicator != []} {Connect.mounted_item_indicator(@row)}>
-          {render_slot(@item_indicator)}
-        </span>
-      </div>
-    </div>
-    """
-  end
-
-  @doc type: :compound
-  attr(:item, :map, required: true)
-  slot(:inner_block, required: true)
-
-  def tree_view_item_indicator(assigns) do
-    ~H"""
-    <span {Connect.mounted_item_indicator(@item)}>
-      {render_slot(@inner_block)}
-    </span>
-    """
   end
 
   @doc type: :component
@@ -899,15 +902,15 @@ defmodule Corex.TreeView do
   end
 
   @doc type: :component
-  @doc "Renders a tree leaf row for custom server markup or tests. Prefer compound `tree_view_item` when possible."
+  @doc "Renders a tree leaf row for custom server markup or tests. Prefer compound `tree_view_node` when possible."
   attr(:item, :map, required: true)
   slot(:inner_block, required: true)
 
-  def tree_view_markup_item(assigns) do
+  def tree_view_markup_node(assigns) do
     ~H"""
-    <div {Connect.mounted_item(@item)}>
+    <div {Connect.mounted_node(@item)}>
       <div {Connect.mounted_cell(@item)}>
-        <span {Connect.mounted_item_text(@item)}>
+        <span {Connect.mounted_node_text(@item)}>
           {render_slot(@inner_block)}
         </span>
       </div>
@@ -916,7 +919,7 @@ defmodule Corex.TreeView do
   end
 
   @doc type: :component
-  @doc "Renders a tree branch row for custom server markup or tests. Prefer compound `tree_view_branch` when possible."
+  @doc "Renders a tree branch row for custom server markup or tests. Prefer compound `tree_view_node_group` when possible."
   attr(:row, :map, required: true)
   attr(:animation, :string, default: "js")
 
@@ -930,22 +933,22 @@ defmodule Corex.TreeView do
     attr(:class, :string, required: false)
   end
 
-  def tree_view_markup_branch(assigns) do
+  def tree_view_markup_node_group(assigns) do
     branch = Branch.with_animation(assigns.row, assigns.animation)
 
     assigns = assign(assigns, :branch_connect, branch)
 
     ~H"""
-    <div {Connect.mounted_branch(@branch_connect)}>
-      <div {Connect.mounted_branch_trigger(@branch_connect)}>
+    <div {Connect.mounted_node_group(@branch_connect)}>
+      <div {Connect.mounted_node(@branch_connect)}>
         <div {Connect.mounted_cell(@branch_connect)}>
           {render_slot(@branch)}
-          <span {Connect.mounted_branch_indicator(@branch_connect)}>
+          <span {Connect.mounted_node_indicator(@branch_connect)}>
             {render_slot(@branch_indicator)}
           </span>
         </div>
       </div>
-      <div {Connect.mounted_branch_content(@branch_connect)}>
+      <div {Connect.mounted_node_group_content(@branch_connect)}>
         {render_slot(@inner_block)}
       </div>
     </div>

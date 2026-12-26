@@ -5,19 +5,76 @@
   "generated": true,
   "parts": {
     "root": {
-      "attrs": {}
+      "attrs": {
+        "data-disabled": "state",
+        "data-filled": "props",
+        "data-invalid": "state",
+        "data-pin-input-root": "props",
+        "data-readonly": "state",
+        "dir": "structure"
+      }
     },
     "label": {
-      "attrs": {}
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-pin-input-label": "props",
+        "data-readonly": "state",
+        "data-required": "state",
+        "dir": "structure",
+        "for": "structure",
+        "id": "structure"
+      }
     },
     "input": {
-      "attrs": {}
+      "attrs": {
+        "aria-invalid": "state",
+        "aria-label": "structure",
+        "autocapitalize": "structure",
+        "autocomplete": "structure",
+        "data-disabled": "state",
+        "data-filled": "props",
+        "data-index": "props",
+        "data-invalid": "state",
+        "data-pin-input-input": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "enterkeyhint": "structure",
+        "id": "structure",
+        "inputmode": "structure",
+        "readonly": "structure",
+        "required": "structure",
+        "tabindex": "state",
+        "type": "structure",
+        "value": "structure"
+      }
     },
     "control": {
-      "attrs": {}
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-pin-input-control": "props",
+        "dir": "structure",
+        "role": "structure"
+      }
     },
     "hiddenInput": {
-      "attrs": {}
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-pin-input-hidden-input": "props",
+        "disabled": "structure",
+        "form": "structure",
+        "id": "structure",
+        "maxlength": "structure",
+        "minlength": "structure",
+        "name": "structure",
+        "pattern": "structure",
+        "readonly": "structure",
+        "required": "structure",
+        "style": "state",
+        "tabindex": "state",
+        "type": "structure",
+        "value": "structure"
+      }
     }
   }
 }

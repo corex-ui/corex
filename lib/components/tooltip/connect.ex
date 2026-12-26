@@ -7,7 +7,7 @@ defmodule Corex.Tooltip.Connect do
   use Corex.Spec.Ignore,
     scope: "tooltip",
     parts: [
-      positioner: "tooltip:{{id}}:popper",
+      positioner: "tooltip:{{id}}:positioner",
       content: "tooltip:{{id}}:content",
       arrow: "tooltip:{{id}}:arrow",
       arrow_tip: "tooltip:{{id}}:arrow-tip"
@@ -94,7 +94,7 @@ defmodule Corex.Tooltip.Connect do
       "data-tooltip-positioner" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "tooltip:#{assigns.id}:popper"
+      "id" => "tooltip:#{assigns.id}:positioner"
     }
   end
 

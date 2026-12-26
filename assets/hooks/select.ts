@@ -5,7 +5,7 @@ import { Select } from "../components/select";
 import type { Props, ValueChangeDetails } from "@zag-js/select";
 
 import { getString, getBoolean, canPushEvent, getDir } from "../lib/util";
-import { readStringListControlledZagProps, readUpdatedServerStringList } from "../lib/read-props";
+import { readStringListControlledZagProps, readUpdatedServerStringList } from "../lib/prop-bindings";
 import { readPositioningOptions } from "../lib/positioning";
 import { idMatches, readPayloadId, notifyChange } from "../lib/respond-to";
 import { notifyPhoenixFormChange } from "../lib/phoenix-form-bridge";
@@ -113,29 +113,12 @@ function controlledValueMatchesServer(el: HTMLElement, values: ReadonlyArray<str
 
 export { controlledValueMatchesServer };
 
-function selectDomIds(id: string) {
-  return {
-    root: `select:${id}`,
-    label: `select:${id}:label`,
-    control: `select:${id}:control`,
-    trigger: `select:${id}:trigger`,
-    positioner: `select:${id}:positioner`,
-    content: `select:${id}:content`,
-    list: `select:${id}:list`,
-    hiddenSelect: `select:${id}:hidden-select`,
-    item: (value: string | number) => `select:${id}:item:${value}`,
-    itemGroup: (value: string | number) => `select:${id}:item-group:${value}`,
-    itemGroupLabel: (value: string | number) => `select:${id}:item-group-label:${value}`,
-  };
-}
-
 function selectLayoutProps(
   el: HTMLElement
 ): Omit<Props, "collection" | "value" | "defaultValue" | "onValueChange"> {
   const redirectOn = getBoolean(el, "redirect");
   return {
     id: el.id,
-    ids: selectDomIds(el.id),
     disabled: getBoolean(el, "disabled"),
     closeOnSelect: getBoolean(el, "closeOnSelect"),
     dir: getDir(el),

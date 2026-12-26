@@ -7,7 +7,7 @@ import type {
   FormatChangeDetails,
 } from "@zag-js/color-picker";
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
-import { mountStringBinding, readUpdatedServerString } from "../lib/read-props";
+import { mountStringBinding, readUpdatedServerString } from "../lib/prop-bindings";
 import { readPositioningOptions } from "../lib/positioning";
 import { idMatches, notifyChange, readPayloadId } from "../lib/respond-to";
 import { createZagLiveHook } from "../lib/zag-live-hook";

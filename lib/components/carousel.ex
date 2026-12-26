@@ -39,7 +39,7 @@ defmodule Corex.Carousel do
     ]}
     class="carousel"
   >
-    <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
   </.carousel>
   ```
@@ -55,7 +55,7 @@ defmodule Corex.Carousel do
         <.navigate to="#" class="link">Read more</.navigate>
       </article>
     </:item>
-    <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
   </.carousel>
   ```
@@ -70,7 +70,7 @@ defmodule Corex.Carousel do
         <.carousel_item ctx={ctx} index={1}>Second slide</.carousel_item>
       </.carousel_viewport>
       <.carousel_control ctx={ctx}>
-        <.carousel_prev_trigger ctx={ctx}><.heroicon name="hero-arrow-left" /></.carousel_prev_trigger>
+        <.carousel_previous_trigger ctx={ctx}><.heroicon name="hero-arrow-left" /></.carousel_previous_trigger>
         <.carousel_indicator_group ctx={ctx}>
           <.carousel_indicator ctx={ctx} index={0} />
           <.carousel_indicator ctx={ctx} index={1} />
@@ -123,7 +123,7 @@ defmodule Corex.Carousel do
       Corex.Image.new("/images/fall.jpg", alt: "Fall")
     ]}
   >
-    <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
   </.carousel>
   ```
@@ -156,7 +156,7 @@ defmodule Corex.Carousel do
       Corex.Image.new("/images/fall.jpg", alt: "Fall")
     ]}
   >
-    <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
   </.carousel>
   ```
@@ -214,7 +214,7 @@ defmodule Corex.Carousel do
     ]}
     class="carousel"
   >
-    <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
   </.carousel>
   <.carousel
@@ -224,7 +224,7 @@ defmodule Corex.Carousel do
     ]}
     class="carousel ui-accent"
   >
-    <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
   </.carousel>
   ```
@@ -257,7 +257,7 @@ defmodule Corex.Carousel do
     ]}
     class="carousel ui-size-sm"
   >
-    <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
   </.carousel>
   <.carousel
@@ -267,7 +267,7 @@ defmodule Corex.Carousel do
     ]}
     class="carousel ui-size-lg"
   >
-    <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
   </.carousel>
   ```
@@ -293,7 +293,7 @@ defmodule Corex.Carousel do
     ]}
     class="carousel ui-rounded-md"
   >
-    <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
   </.carousel>
   ```
@@ -368,7 +368,7 @@ defmodule Corex.Carousel do
   attr(:compound, :boolean,
     default: false,
     doc:
-      "Enable compound mode with :let={ctx} and carousel_root, carousel_viewport, carousel_item, carousel_control, carousel_prev_trigger, carousel_next_trigger, carousel_indicator_group, carousel_indicator."
+      "Enable compound mode with :let={ctx} and carousel_root, carousel_viewport, carousel_item, carousel_control, carousel_previous_trigger, carousel_next_trigger, carousel_indicator_group, carousel_indicator."
   )
 
   attr(:rest, :global)
@@ -378,7 +378,7 @@ defmodule Corex.Carousel do
     doc: "Compound mode. Use compound and :let={ctx}."
   )
 
-  slot :prev_trigger, required: false do
+  slot :previous_trigger, required: false do
     attr(:class, :string, required: false)
   end
 
@@ -485,9 +485,9 @@ defmodule Corex.Carousel do
         >
           <button
             type="button"
-            {Connect.mounted_prev_trigger(%PrevTrigger{id: @id, disabled: @prev_disabled})}
+            {Connect.mounted_previous_trigger(%PrevTrigger{id: @id, disabled: @prev_disabled})}
           >
-            {render_slot(@prev_trigger)}
+            {render_slot(@previous_trigger)}
           </button>
           <div
             {Connect.mounted_indicator_group(%IndicatorGroup{id: @id, orientation: @orientation, dir: @dir})}
@@ -605,12 +605,12 @@ defmodule Corex.Carousel do
   attr(:rest, :global)
   slot(:inner_block, required: true)
 
-  def carousel_prev_trigger(assigns) do
+  def carousel_previous_trigger(assigns) do
     pt = %PrevTrigger{id: assigns.ctx.id, disabled: assigns.ctx.prev_disabled}
     assigns = assign(assigns, :pt, pt)
 
     ~H"""
-    <button type="button" {Connect.mounted_prev_trigger(@pt)} {@rest}>
+    <button type="button" {Connect.mounted_previous_trigger(@pt)} {@rest}>
       {render_slot(@inner_block)}
     </button>
     """
@@ -699,7 +699,7 @@ defmodule Corex.Carousel do
       Corex.Image.new("/images/fall.jpg", alt: "Fall")
     ]}
   >
-    <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
   </.carousel>
   ```
@@ -727,7 +727,7 @@ defmodule Corex.Carousel do
     class="carousel"
     items={[Corex.Image.new("/images/beach.jpg", alt: "Beach")]}
   >
-    <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+    <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
     <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
   </.carousel>
   ```

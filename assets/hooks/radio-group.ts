@@ -2,7 +2,7 @@ import { corexPart, partSelector } from "../lib/core";
 import { RadioGroup } from "../components/radio-group";
 import type { Props, ValueChangeDetails } from "@zag-js/radio-group";
 import { getString, getBoolean, getDir, canPushEvent, syncInputFormAssociation } from "../lib/util";
-import { readStringControlledZagProps, readUpdatedServerString } from "../lib/read-props";
+import { readStringControlledZagProps, readUpdatedServerString } from "../lib/prop-bindings";
 import { createZagLiveHook } from "../lib/zag-live-hook";
 import {
   idMatches,

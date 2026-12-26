@@ -11,7 +11,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
   @posts_list_attr DocExamples.code_carousel_posts()
 
   @styling_carousel_triggers """
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
   """
 
@@ -58,7 +58,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
       loop
       class="carousel"
     >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -139,7 +139,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
       loop
       class="carousel"
     >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -260,7 +260,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
       loop
       class="carousel"
     >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -285,7 +285,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
       loop
       class="carousel"
     >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -340,7 +340,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
       loop
       class="carousel"
     >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -375,7 +375,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
     ~H"""
     <div class="flex flex-wrap gap-space-lg items-end justify-center">
       <.carousel id="carousel-style-default" items={gallery_images()} class="carousel w-full max-w-xs">
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -383,7 +383,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-accent w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -391,7 +391,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-brand w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -399,7 +399,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-alert w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -407,7 +407,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-info w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -415,7 +415,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-success w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
     </div>
@@ -443,7 +443,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -451,7 +451,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-solid w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
     </div>
@@ -487,7 +487,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
             items={gallery_images()}
             class={DemoScales.join_matrix_modifiers("carousel", semantic.modifier, variant.modifier) <> " w-full max-w-xs"}
           >
-            <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+            <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
             <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
           </.carousel>
         </div>
@@ -523,7 +523,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-size-sm w-full max-w-3xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -531,7 +531,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-size-md w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -539,7 +539,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-size-lg w-full max-w-md"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -547,7 +547,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-size-xl w-full max-w-lg"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
     </div>
@@ -590,7 +590,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -598,7 +598,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-rounded-none w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -606,7 +606,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-rounded-sm w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -614,7 +614,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-rounded-md w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -622,7 +622,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-rounded-lg w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -630,7 +630,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-rounded-xl w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -638,7 +638,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-rounded-full w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
     </div>
@@ -672,7 +672,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
           items={gallery_images()}
           class={DemoScales.join_modifiers("carousel", variant.modifier)}
         >
-          <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+          <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
           <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
         </.carousel>
       </div>
@@ -687,7 +687,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
       class="carousel"
       on_page_change="carousel_page_changed"
     >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -710,7 +710,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
       class="carousel"
       on_page_change_client="carousel-page-changed"
     >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -747,7 +747,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
       #{@gallery_items_attr}
       class="carousel"
     >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -760,7 +760,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
       items={gallery_images()}
       class="carousel"
     >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -773,7 +773,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
       loop
       class="carousel"
     >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -787,7 +787,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
       loop
       class="carousel"
     >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -800,7 +800,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
       orientation="vertical"
       class="carousel"
     >
-      <:prev_trigger><.heroicon name="hero-arrow-up" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-up" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-down" /></:next_trigger>
     </.carousel>
     """
@@ -814,7 +814,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
       orientation="vertical"
       class="carousel"
     >
-      <:prev_trigger><.heroicon name="hero-arrow-up" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-up" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-down" /></:next_trigger>
     </.carousel>
     """
@@ -832,7 +832,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
       ]}
       class="carousel"
     >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -848,7 +848,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
           <.navigate to="#" class="link">Read more</.navigate>
         </article>
       </:item>
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -863,7 +863,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
           <.carousel_item ctx={ctx} index={1}>Second slide</.carousel_item>
         </.carousel_viewport>
         <.carousel_control ctx={ctx}>
-          <.carousel_prev_trigger ctx={ctx}><.heroicon name="hero-arrow-left" /></.carousel_prev_trigger>
+          <.carousel_previous_trigger ctx={ctx}><.heroicon name="hero-arrow-left" /></.carousel_previous_trigger>
           <.carousel_indicator_group ctx={ctx}>
             <.carousel_indicator ctx={ctx} index={0} />
             <.carousel_indicator ctx={ctx} index={1} />
@@ -878,7 +878,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
   def images_code do
     """
     <.carousel #{@gallery_items_attr} class="carousel">
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -889,7 +889,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
 
     ~H"""
     <.carousel id="carousel-images" items={gallery_images()} class="carousel">
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -905,7 +905,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
           <.navigate to="#" class="link">Read more</.navigate>
         </article>
       </:item>
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -923,7 +923,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
           <.navigate to="#" class="link">Read more</.navigate>
         </article>
       </:item>
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -945,7 +945,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
           <% end %>
         </.carousel_viewport>
         <.carousel_control ctx={ctx}>
-          <.carousel_prev_trigger ctx={ctx}><.heroicon name="hero-arrow-left" /></.carousel_prev_trigger>
+          <.carousel_previous_trigger ctx={ctx}><.heroicon name="hero-arrow-left" /></.carousel_previous_trigger>
           <.carousel_indicator_group ctx={ctx}>
             <%= for index <- 0..2 do %>
               <.carousel_indicator ctx={ctx} index={index} />
@@ -976,9 +976,9 @@ defmodule E2eWeb.Demos.CarouselDemo do
           <% end %>
         </.carousel_viewport>
         <.carousel_control ctx={ctx}>
-          <.carousel_prev_trigger ctx={ctx}>
+          <.carousel_previous_trigger ctx={ctx}>
             <.heroicon name="hero-arrow-left" />
-          </.carousel_prev_trigger>
+          </.carousel_previous_trigger>
           <.carousel_indicator_group ctx={ctx}>
             <%= for index <- 0..(length(@posts) - 1) do %>
               <.carousel_indicator ctx={ctx} index={index} />

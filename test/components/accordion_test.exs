@@ -399,7 +399,7 @@ defmodule Corex.AccordionTest do
 
       result = Connect.root(assigns)
 
-      assert result["id"] == "accordion:test-accordion"
+      assert result["id"] == "test-accordion"
       assert result["data-orientation"] == "vertical"
       assert result["dir"] == "ltr"
     end
@@ -416,7 +416,7 @@ defmodule Corex.AccordionTest do
 
       result = Connect.root(assigns)
 
-      assert result["id"] == "accordion:test-accordion"
+      assert result["id"] == "test-accordion"
       assert result["data-orientation"] == "vertical"
     end
 
@@ -432,7 +432,7 @@ defmodule Corex.AccordionTest do
 
       result = Connect.root(assigns)
 
-      assert result["id"] == "accordion:test-accordion"
+      assert result["id"] == "test-accordion"
       assert result["data-orientation"] == "vertical"
     end
 
@@ -448,7 +448,7 @@ defmodule Corex.AccordionTest do
 
       result = Connect.root(assigns)
 
-      assert result["id"] == "accordion:test-accordion"
+      assert result["id"] == "test-accordion"
     end
 
     test "computes root context with horizontal orientation" do
@@ -496,7 +496,7 @@ defmodule Corex.AccordionTest do
 
       result = Connect.item(assigns)
 
-      assert result["id"] == "accordion:test-accordion:item:item-1"
+      assert result["id"] == "test-accordion:item:item-1"
       assert result["data-state"] == "closed"
       assert result["data-disabled"] == nil
       assert result["data-focus"] == nil
@@ -514,15 +514,15 @@ defmodule Corex.AccordionTest do
         changed: nil
       }
 
-      result = Connect.trigger(assigns)
+      result = Connect.item_trigger(assigns)
 
       assert result["data-focus"] == nil
       assert result["aria-expanded"] == "true"
       assert result["aria-disabled"] == "false"
       assert result["data-state"] == "open"
-      assert result["aria-controls"] == "accordion:test-accordion:content:item-1"
-      assert result["data-controls"] == "accordion:test-accordion:content:item-1"
-      assert result["data-ownedby"] == "accordion:test-accordion"
+      assert result["aria-controls"] == "test-accordion:content:item-1"
+      assert result["data-controls"] == "test-accordion:content:item-1"
+      assert result["data-ownedby"] == "test-accordion"
     end
 
     test "trigger marks disabled when item disabled" do
@@ -536,7 +536,7 @@ defmodule Corex.AccordionTest do
         changed: nil
       }
 
-      result = Connect.trigger(assigns)
+      result = Connect.item_trigger(assigns)
 
       assert result["aria-disabled"] == "true"
       assert result["disabled"] == true
@@ -572,7 +572,7 @@ defmodule Corex.AccordionTest do
 
       result = Connect.item(assigns)
 
-      assert result["id"] == "accordion:test-accordion:item:item-1"
+      assert result["id"] == "test-accordion:item:item-1"
     end
 
     test "generates item ID when value is provided" do
@@ -588,7 +588,7 @@ defmodule Corex.AccordionTest do
 
       result = Connect.item(assigns)
 
-      assert result["id"] == "accordion:test-accordion:item:item-1"
+      assert result["id"] == "test-accordion:item:item-1"
     end
 
     test "computes trigger data structure" do
@@ -602,7 +602,7 @@ defmodule Corex.AccordionTest do
         changed: nil
       }
 
-      trigger_attrs = Connect.trigger(assigns)
+      trigger_attrs = Connect.item_trigger(assigns)
 
       assert trigger_attrs["data-focus"] == nil
       assert trigger_attrs["aria-expanded"] == "true"
@@ -623,14 +623,14 @@ defmodule Corex.AccordionTest do
         changed: nil
       }
 
-      content_attrs = Connect.content(assigns)
+      content_attrs = Connect.item_content(assigns)
 
       assert content_attrs["data-state"] == "open"
       assert content_attrs["tabindex"] == "0"
       assert content_attrs["data-disabled"] == nil
       assert content_attrs["data-focus"] == nil
       assert content_attrs["data-orientation"] == "vertical"
-      assert content_attrs["aria-labelledby"] == "accordion:test-accordion:trigger:item-1"
+      assert content_attrs["aria-labelledby"] == "test-accordion:trigger:item-1"
       refute Map.has_key?(content_attrs, "hidden")
     end
 
@@ -645,11 +645,11 @@ defmodule Corex.AccordionTest do
         changed: nil
       }
 
-      content_attrs = Connect.content(assigns, "instant")
+      content_attrs = Connect.item_content(assigns, "instant")
 
       assert content_attrs["data-state"] == "closed"
       assert content_attrs["hidden"] == true
-      assert content_attrs["aria-labelledby"] == "accordion:test-accordion:trigger:item-1"
+      assert content_attrs["aria-labelledby"] == "test-accordion:trigger:item-1"
     end
 
     test "content closed js omits hidden for SSR parity with client stripHiddenFromProps" do
@@ -663,11 +663,11 @@ defmodule Corex.AccordionTest do
         changed: nil
       }
 
-      content_attrs = Connect.content(assigns, "js")
+      content_attrs = Connect.item_content(assigns, "js")
 
       assert content_attrs["data-state"] == "closed"
       refute Map.has_key?(content_attrs, "hidden")
-      assert content_attrs["aria-labelledby"] == "accordion:test-accordion:trigger:item-1"
+      assert content_attrs["aria-labelledby"] == "test-accordion:trigger:item-1"
     end
 
     test "content closed custom omits hidden" do
@@ -681,7 +681,7 @@ defmodule Corex.AccordionTest do
         changed: nil
       }
 
-      content_attrs = Connect.content(assigns, "custom")
+      content_attrs = Connect.item_content(assigns, "custom")
 
       assert content_attrs["data-state"] == "closed"
       refute Map.has_key?(content_attrs, "hidden")
@@ -698,7 +698,7 @@ defmodule Corex.AccordionTest do
         changed: nil
       }
 
-      indicator_attrs = Connect.indicator(assigns)
+      indicator_attrs = Connect.item_indicator(assigns)
 
       assert indicator_attrs["data-state"] == "closed"
       assert indicator_attrs["data-disabled"] == nil

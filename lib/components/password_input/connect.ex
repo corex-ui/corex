@@ -7,12 +7,12 @@ defmodule Corex.PasswordInput.Connect do
   use Corex.Spec.Ignore,
     scope: "password-input",
     parts: [
-      root: "password-input:{{id}}",
-      label: "password-input:{{id}}:label",
-      control: "password-input:{{id}}:control",
-      input: "p-input-{{id}}-input",
-      visibility_trigger: "password-input:{{id}}:visibility-trigger",
-      indicator: "password-input:{{id}}:indicator"
+      root: "{{id}}",
+      label: "{{id}}:label",
+      control: "{{id}}:control",
+      input: "{{id}}:input",
+      visibility_trigger: "{{id}}:visibility-trigger",
+      indicator: "{{id}}:indicator"
     ]
 
   alias Corex.PasswordInput.Anatomy.{
@@ -60,7 +60,7 @@ defmodule Corex.PasswordInput.Connect do
       "data-password-input-root" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns),
-      "id" => "password-input:#{assigns.id}",
+      "id" => "#{assigns.id}",
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
     }
   end
@@ -70,8 +70,8 @@ defmodule Corex.PasswordInput.Connect do
     %{
       "data-password-input-label" => assigns.id,
       "data-orientation" => orientation(assigns),
-      "id" => "password-input:#{assigns.id}:label",
-      "for" => "p-input-#{assigns.id}-input"
+      "id" => "#{assigns.id}:label",
+      "for" => "#{assigns.id}:input"
     }
   end
 
@@ -80,7 +80,7 @@ defmodule Corex.PasswordInput.Connect do
     %{
       "data-password-input-control" => assigns.id,
       "data-orientation" => orientation(assigns),
-      "id" => "password-input:#{assigns.id}:control"
+      "id" => "#{assigns.id}:control"
     }
   end
 
@@ -89,7 +89,7 @@ defmodule Corex.PasswordInput.Connect do
     base = %{
       "data-password-input-input" => assigns.id,
       "disabled" => presence_attr(assigns.disabled),
-      "id" => "p-input-#{assigns.id}-input",
+      "id" => "#{assigns.id}:input",
       "name" => Map.get(assigns, :name),
       "form" => if(Map.get(assigns, :form_field, false), do: nil, else: Map.get(assigns, :form)),
       "autocomplete" => Map.get(assigns, :auto_complete),
@@ -104,7 +104,7 @@ defmodule Corex.PasswordInput.Connect do
     %{
       "data-password-input-visibility-trigger" => assigns.id,
       "type" => "button",
-      "id" => "password-input:#{assigns.id}:visibility-trigger",
+      "id" => "#{assigns.id}:visibility-trigger",
       "data-orientation" => orientation(assigns),
       "aria-label" => assigns.aria_label
     }
@@ -114,7 +114,7 @@ defmodule Corex.PasswordInput.Connect do
   def indicator(assigns) do
     %{
       "data-password-input-indicator" => assigns.id,
-      "id" => "password-input:#{assigns.id}:indicator",
+      "id" => "#{assigns.id}:indicator",
       "data-orientation" => orientation(assigns),
       "aria-hidden" => "true",
       "data-state" => if(Map.get(assigns, :visible, false), do: "visible", else: "hidden")

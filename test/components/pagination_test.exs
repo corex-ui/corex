@@ -59,7 +59,7 @@ defmodule Corex.PaginationTest do
   describe "Connect link redirect attrs" do
     test "prev_trigger with patch redirect" do
       attrs =
-        Connect.prev_trigger(%PrevTrigger{
+        Connect.previous_trigger(%PrevTrigger{
           id: "p1",
           dir: "ltr",
           disabled: false,
@@ -75,7 +75,7 @@ defmodule Corex.PaginationTest do
 
     test "prev_trigger disabled link keeps aria-label" do
       attrs =
-        Connect.prev_trigger(%PrevTrigger{
+        Connect.previous_trigger(%PrevTrigger{
           id: "p1",
           dir: "ltr",
           disabled: true,

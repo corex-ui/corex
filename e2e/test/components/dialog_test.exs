@@ -163,7 +163,7 @@ defmodule E2eWeb.DialogTest do
     feature "alert  -  trigger receives final focus after close", %{session: session} do
       host = "patterns-dialog-alert"
       cancel_id = "patterns-dialog-alert-cancel"
-      trigger_id = "dialog:patterns-dialog-alert:trigger"
+      trigger_id = "patterns-dialog-alert:trigger"
 
       session =
         session

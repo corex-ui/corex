@@ -3,7 +3,7 @@ import type { ValueChangeDetails, Props } from "@zag-js/toggle-group";
 import type { Orientation } from "@zag-js/types";
 
 import { getString, getBoolean, getStringList, getDir, canPushEvent } from "../lib/util";
-import { readStringListControlledZagUpdate } from "../lib/read-props";
+import { readStringListControlledZagUpdate } from "../lib/prop-bindings";
 import { idMatches, notifyChange, readPayloadId } from "../lib/respond-to";
 import { createZagLiveHook } from "../lib/zag-live-hook";
 

@@ -7,14 +7,14 @@ defmodule Corex.Pagination.Translation do
   | Field | Default | Used for |
   | ----- | ------- | -------- |
   | `root_label` | Pagination | Root `aria-label` |
-  | `prev_trigger_label` | Previous page | Previous control |
+  | `previous_trigger_label` | Previous page | Previous control |
   | `next_trigger_label` | Next page | Next control |
   | `item_label` | Page %{page} of %{total_pages} | Page button `aria-label` (`%{page}`, `%{total_pages}` at runtime) |
 
   Partial override example:
 
       translation={%Corex.Pagination.Translation{
-        prev_trigger_label: Corex.Gettext.gettext("Previous page"),
+        previous_trigger_label: Corex.Gettext.gettext("Previous page"),
         next_trigger_label: Corex.Gettext.gettext("Next page")
       }}
   """
@@ -22,13 +22,13 @@ defmodule Corex.Pagination.Translation do
   use Corex.Translation,
     camel_keys: [
       root_label: "rootLabel",
-      prev_trigger_label: "prevTriggerLabel",
+      previous_trigger_label: "prevTriggerLabel",
       next_trigger_label: "nextTriggerLabel",
       item_label: "itemLabel"
     ],
     fields: [
       root_label: "Pagination",
-      prev_trigger_label: "Previous page",
+      previous_trigger_label: "Previous page",
       next_trigger_label: "Next page",
       item_label: "Page %{page} of %{total_pages}"
     ]

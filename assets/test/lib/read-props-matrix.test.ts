@@ -10,7 +10,7 @@ import {
   readStringControlledZagUpdate,
   readStringListControlledZagProps,
   readStringListControlledZagUpdate,
-} from "../../lib/read-props";
+} from "../../lib/prop-bindings";
 
 describe.each([
   [true, { controlled: true, value: "x" }, { value: "x" }],

@@ -30,26 +30,10 @@ function wireSubmenuTriggersDeep(menu: Menu): void {
   }
 }
 
-function menuMachineId(hookEl: HTMLElement): string {
-  return hookEl.id.replace(/^menu:/, "");
-}
-
-function menuDomIds(id: string) {
-  return {
-    trigger: `menu:${id}:trigger`,
-    content: `menu:${id}:content`,
-    list: `menu:${id}:list`,
-    positioner: `menu:${id}:popper`,
-    group: (groupId: string) => `menu:${id}:group:${groupId}`,
-    groupLabel: (groupId: string) => `menu:${id}:group-label:${groupId}`,
-  };
-}
-
 function menuLayoutProps(hookEl: HTMLElement) {
-  const id = menuMachineId(hookEl);
+  const id = hookEl.id;
   return {
     id,
-    ids: menuDomIds(id),
     closeOnSelect: getBoolean(hookEl, "closeOnSelect"),
     loopFocus: getBoolean(hookEl, "loopFocus"),
     typeahead: getBoolean(hookEl, "typeahead"),

@@ -8,15 +8,17 @@ defmodule Corex.Pagination.Connect do
     scope: "pagination",
     parts: [
       root: "pagination:{{id}}",
-      prev_trigger: {"pagination:{{id}}:prev", "previousTrigger"},
-      next_trigger: "pagination:{{id}}:next",
-      ssr_page_item: {"pagination:{{id}}:item:{{page}}", "item"},
-      ssr_ellipsis: {"pagination:{{id}}:ellipsis:{{index}}", "ellipsis"}
+      previous_trigger: "pagination:{{id}}:prev",
+      next_trigger: "pagination:{{id}}:next"
     ]
 
   alias Corex.Pagination.Anatomy.{NextTrigger, PrevTrigger, Props, Root, SsrEllipsis, SsrPageItem}
 
   alias Corex.Pagination.Translation, as: PaginationTranslation
+
+  alias Corex.Selectors
+
+  alias Phoenix.LiveView.JS
 
   @spec props(Props.t()) :: map()
   def props(assigns) do
@@ -80,8 +82,8 @@ defmodule Corex.Pagination.Connect do
     |> maybe_put_aria_label(root_aria_label(assigns.id, assigns.aria_label))
   end
 
-  @spec prev_trigger(PrevTrigger.t()) :: map()
-  def prev_trigger(assigns) do
+  @spec previous_trigger(PrevTrigger.t()) :: map()
+  def previous_trigger(assigns) do
     %{
       "data-pagination-previous-trigger" => assigns.id,
       "data-pagination-part" => "prev",
@@ -112,6 +114,12 @@ defmodule Corex.Pagination.Connect do
     |> maybe_put_phx_link(assigns.tag, assigns.redirect)
   end
 
+  def ignore_ssr_page_item(%SsrPageItem{} = a) do
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("pagination", "item"),
+      to: Selectors.css_id("pagination:#{a.id}:item:#{a.page}")
+    )
+  end
+
   @spec ssr_page_item(SsrPageItem.t()) :: map()
   def ssr_page_item(%SsrPageItem{} = a) do
     %{
@@ -126,6 +134,12 @@ defmodule Corex.Pagination.Connect do
     |> maybe_put_aria_label(a.aria_label)
     |> maybe_put_href(a.href)
     |> maybe_put_phx_link(a.tag, a.redirect)
+  end
+
+  def ignore_ssr_ellipsis(%SsrEllipsis{} = a) do
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("pagination", "ellipsis"),
+      to: Selectors.css_id("pagination:#{a.id}:ellipsis:#{a.index}")
+    )
   end
 
   @spec ssr_ellipsis(SsrEllipsis.t()) :: map()

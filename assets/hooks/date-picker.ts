@@ -14,7 +14,7 @@ import {
   mountStringListBinding,
   readDatasetStringList,
   readUpdatedServerStringList,
-} from "../lib/read-props";
+} from "../lib/prop-bindings";
 import { setArrayValues, setScalarValue } from "../lib/phoenix-form-bridge";
 import { readPositioningOptions } from "../lib/positioning";
 import { notifyChange } from "../lib/respond-to";

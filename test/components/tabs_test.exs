@@ -75,7 +75,7 @@ defmodule Corex.TabsTest do
     test "returns root attributes" do
       assigns = %{id: "test-tabs", dir: "ltr", orientation: "vertical"}
       result = Connect.root(assigns)
-      assert result["id"] == "tabs-test-tabs-root"
+      assert result["id"] == "test-tabs"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-tabs-root"] != nil
       assert result["data-orientation"] == "vertical"
@@ -119,7 +119,7 @@ defmodule Corex.TabsTest do
     test "returns list attributes" do
       assigns = %{id: "test-tabs", dir: "ltr", orientation: "vertical"}
       result = Connect.list(assigns)
-      assert result["id"] == "tabs-test-tabs-list"
+      assert result["id"] == "test-tabs:list"
       assert result["role"] == "tablist"
       assert result["data-orientation"] == "vertical"
     end
@@ -138,12 +138,12 @@ defmodule Corex.TabsTest do
       }
 
       result = Connect.trigger(assigns)
-      assert result["id"] == "tabs-test-tabs-trigger-tab-1"
+      assert result["id"] == "test-tabs:trigger:tab-1"
       assert result["aria-selected"] == "true"
       assert result["aria-expanded"] == "true"
-      assert result["data-controls"] == "tabs-test-tabs-content-tab-1"
-      assert result["aria-controls"] == "tabs-test-tabs-content-tab-1"
-      assert result["data-ownedby"] == "tabs-test-tabs-list"
+      assert result["data-controls"] == "test-tabs:content:tab-1"
+      assert result["aria-controls"] == "test-tabs:content:tab-1"
+      assert result["data-ownedby"] == "test-tabs:list"
     end
 
     test "returns trigger attributes when not selected" do
@@ -226,7 +226,7 @@ defmodule Corex.TabsTest do
       result = Connect.indicator(assigns)
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-tabs-item-indicator"] != nil
-      assert result["id"] == "tabs-test-tabs-indicator"
+      assert result["id"] == "test-tabs:indicator"
       assert result["data-state"] == "open"
     end
 
@@ -256,9 +256,9 @@ defmodule Corex.TabsTest do
       }
 
       result = Connect.content(assigns)
-      assert result["id"] == "tabs-test-tabs-content-tab-1"
+      assert result["id"] == "test-tabs:content:tab-1"
       assert result["role"] == "tabpanel"
-      assert result["aria-labelledby"] == "tabs-test-tabs-trigger-tab-1"
+      assert result["aria-labelledby"] == "test-tabs:trigger:tab-1"
       assert result["data-state"] == "open"
       assert result["hidden"] == false
     end

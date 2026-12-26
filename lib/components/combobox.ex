@@ -636,32 +636,32 @@ defmodule Corex.Combobox do
         <div
           :if={@submit_name}
           data-combobox-array-inputs
-          id={"combobox:#{@id}:array-inputs"}
+          id={"#{@id}:array-inputs"}
         >
           <input
             :for={{v, index} <- Enum.with_index(@value)}
             type="hidden"
-            id={"combobox:#{@id}:array-input-#{index}"}
+            id={"#{@id}:array-input-#{index}"}
             data-combobox-array-input
             name={@submit_name}
             value={v}
             phx-mounted={
               JS.ignore_attributes(["value", "name"],
-                to: Selectors.css_id("combobox:#{@id}:array-input-#{index}")
+                to: Selectors.css_id("#{@id}:array-input-#{index}")
               )
             }
           />
           <input
             :if={@value == []}
             type="hidden"
-            id={"combobox:#{@id}:array-input-empty"}
+            id={"#{@id}:array-input-empty"}
             data-combobox-array-input
             data-empty
             name={@empty_array_name}
             value=""
             phx-mounted={
               JS.ignore_attributes(["value", "name"],
-                to: Selectors.css_id("combobox:#{@id}:array-input-empty")
+                to: Selectors.css_id("#{@id}:array-input-empty")
               )
             }
           />
