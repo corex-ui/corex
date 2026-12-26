@@ -59,7 +59,7 @@ defmodule Corex.New.GenerateTest do
 
       mix_exs = File.read!("mix.exs")
       assert mix_exs =~ ~r/\{:corex_design,/
-      assert mix_exs =~ ~r/\{:corex_mcp,\s*"~> 0.2",\s*only:\s*\[:dev,\s*:test\]\}/
+      assert mix_exs =~ ~r/\{:corex_mcp,\s*"~> 0.3",\s*only:\s*\[:dev,\s*:test\]\}/
       assert File.exists?(".cursor/mcp.json")
       assert File.read!(".cursor/mcp.json") =~ "http://localhost:4000/corex/mcp"
       assert mix_exs =~ ~r/\{:usage_rules,\s*"~> 1.1",\s*only:\s*:dev\}/

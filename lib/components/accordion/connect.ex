@@ -19,6 +19,8 @@ defmodule Corex.Accordion.Connect do
 
   alias Corex.Animation.Height
 
+  alias Corex.Spec.Connect
+
   alias Corex.ValueBinding
 
   @spec props(Props.t()) :: map()
@@ -59,7 +61,7 @@ defmodule Corex.Accordion.Connect do
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    Corex.Spec.Connect.part("accordion", :root, assigns.id, %{
+    Connect.part("accordion", :root, assigns.id, %{
       "data-orientation" => assigns.orientation,
       "id" => root_id(assigns.id)
     })
@@ -70,7 +72,7 @@ defmodule Corex.Accordion.Connect do
   def item_header(assigns) do
     expanded = assigns.value in assigns.values
 
-    Corex.Spec.Connect.part("accordion", :item_header, assigns.id, %{
+    Connect.part("accordion", :item_header, assigns.id, %{
       "data-orientation" => assigns.orientation,
       "data-state" => if(expanded, do: "open", else: "closed"),
       "data-disabled" => presence_attr(assigns.disabled),

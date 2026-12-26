@@ -4,8 +4,6 @@ defmodule Corex.TreeView.Connect do
 
   use Corex.Component, [:connect, :api]
 
-  import Kernel, except: [node: 1]
-
   use Corex.Spec.Ignore,
     scope: "tree-view",
     parts: [
@@ -20,6 +18,8 @@ defmodule Corex.TreeView.Connect do
       node_text: "{{id}}:node-text:{{value}}",
       indent_guide: "{{id}}:indent-guide:{{value}}"
     ]
+
+  import Kernel, except: [node: 1]
 
   alias Corex.Animation.Height
 
