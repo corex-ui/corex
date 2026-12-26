@@ -398,7 +398,9 @@ export function readUpdatedServerNumber(
   };
 }
 
-export function mountNumberBinding(el: HTMLElement):
+export function mountNumberBinding(
+  el: HTMLElement
+):
   | { value: string | undefined; step: number | undefined; defaultValue?: never }
   | { value?: never; defaultValue: string | undefined; step: number | undefined } {
   const step = numberInputStep(el);

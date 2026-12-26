@@ -863,15 +863,6 @@ defmodule Corex.TreeView do
     """
   end
 
-  @doc type: :compound
-  attr(:ctx, :map, required: true)
-  attr(:item, :any, required: true)
-  slot(:inner_block, required: false)
-
-  slot :item_indicator, required: false do
-    attr(:class, :string, required: false)
-  end
-
   @doc type: :component
   attr(:count, :integer, default: 3)
   attr(:rest, :global)

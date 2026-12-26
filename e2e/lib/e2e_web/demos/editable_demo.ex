@@ -122,8 +122,7 @@ defmodule E2eWeb.Demos.EditableDemo do
 
     ~H"""
     <div class="flex flex-wrap gap-space-xl items-start">
-      <.editable id="editable-style-color-default" class="editable w-3xs" value="Default">
-      </.editable>
+      <.editable id="editable-style-color-default" class="editable w-3xs" value="Default"></.editable>
       <.editable id="editable-style-color-accent" class="editable w-3xs ui-accent" value="Accent">
       </.editable>
       <.editable id="editable-style-color-brand" class="editable w-3xs ui-brand" value="Brand">
@@ -249,14 +248,10 @@ defmodule E2eWeb.Demos.EditableDemo do
 
     ~H"""
     <div class="flex flex-col gap-space-lg items-start">
-      <.editable id="editable-style-sm" class="editable w-3xs ui-size-sm" value="SM">
-      </.editable>
-      <.editable id="editable-style-md" class="editable w-3xs ui-size-md" value="MD">
-      </.editable>
-      <.editable id="editable-style-lg" class="editable w-3xs ui-size-lg" value="LG">
-      </.editable>
-      <.editable id="editable-style-xl" class="editable w-3xs ui-size-xl" value="XL">
-      </.editable>
+      <.editable id="editable-style-sm" class="editable w-3xs ui-size-sm" value="SM"></.editable>
+      <.editable id="editable-style-md" class="editable w-3xs ui-size-md" value="MD"></.editable>
+      <.editable id="editable-style-lg" class="editable w-3xs ui-size-lg" value="LG"></.editable>
+      <.editable id="editable-style-xl" class="editable w-3xs ui-size-xl" value="XL"></.editable>
     </div>
     """
   end
@@ -378,8 +373,7 @@ defmodule E2eWeb.Demos.EditableDemo do
           Donec
         </.action>
       </div>
-      <.editable id="editable-api-cb" class="editable" value="Start">
-      </.editable>
+      <.editable id="editable-api-cb" class="editable" value="Start"></.editable>
     </div>
     """
   end
@@ -472,8 +466,7 @@ defmodule E2eWeb.Demos.EditableDemo do
           Donec
         </.action>
       </div>
-      <.editable id="editable-api-cjs" class="editable" value="Start">
-      </.editable>
+      <.editable id="editable-api-cjs" class="editable" value="Start"></.editable>
     </div>
     """
   end
@@ -516,8 +509,7 @@ defmodule E2eWeb.Demos.EditableDemo do
         <.action phx-click="editable_api_duis" class="button ui-size-sm">Duis</.action>
         <.action phx-click="editable_api_donec" class="button ui-size-sm">Donec</.action>
       </div>
-      <.editable id="editable-api-srv" class="editable" value="Start">
-      </.editable>
+      <.editable id="editable-api-srv" class="editable" value="Start"></.editable>
     </div>
     """
   end

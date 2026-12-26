@@ -5,7 +5,10 @@ import { Select } from "../components/select";
 import type { Props, ValueChangeDetails } from "@zag-js/select";
 
 import { getString, getBoolean, canPushEvent, getDir } from "../lib/util";
-import { readStringListControlledZagProps, readUpdatedServerStringList } from "../lib/prop-bindings";
+import {
+  readStringListControlledZagProps,
+  readUpdatedServerStringList,
+} from "../lib/prop-bindings";
 import { readPositioningOptions } from "../lib/positioning";
 import { idMatches, readPayloadId, notifyChange } from "../lib/respond-to";
 import { notifyPhoenixFormChange } from "../lib/phoenix-form-bridge";
