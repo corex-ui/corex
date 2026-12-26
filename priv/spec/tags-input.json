@@ -67,6 +67,7 @@
       "attrs": {
         "data-disabled": "state",
         "data-tags-input-item": "props",
+        "data-value": "props",
         "dir": "structure"
       }
     },
@@ -74,6 +75,7 @@
       "attrs": {
         "data-disabled": "state",
         "data-tags-input-item-preview": "props",
+        "data-value": "props",
         "dir": "structure",
         "hidden": "state",
         "id": "structure"
@@ -112,10 +114,12 @@
     },
     "hiddenInput": {
       "attrs": {
+        "data-tags-input-hidden-input": "props",
         "disabled": "structure",
         "form": "structure",
         "hidden": "state",
         "id": "structure",
+        "name": "structure",
         "readonly": "structure",
         "required": "structure",
         "type": "structure",

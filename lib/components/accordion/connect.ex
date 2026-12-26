@@ -4,13 +4,19 @@ defmodule Corex.Accordion.Connect do
 
   use Corex.Component, [:connect, :api]
 
-  alias Corex.Accordion.Anatomy.{Item, ItemContent, ItemIndicator, ItemTrigger, Props, Root}
+  use Corex.Spec.Ignore,
+    scope: "accordion",
+    parts: [
+      root: "accordion:{{id}}",
+      item: "accordion:{{id}}:item:{{value}}",
+      trigger: {"accordion:{{id}}:trigger:{{value}}", "itemTrigger"},
+      content: {"accordion:{{id}}:content:{{value}}", "itemContent"},
+      indicator: {"accordion:{{id}}:indicator:{{value}}", "itemIndicator"}
+    ]
+
+  alias Corex.Accordion.Anatomy.{Item, Props, Root}
 
   alias Corex.Animation.Height
-
-  alias Corex.Selectors
-
-  alias Phoenix.LiveView.JS
 
   alias Corex.ValueBinding
 
@@ -62,10 +68,6 @@ defmodule Corex.Accordion.Connect do
     |> put_dir_attr(assigns.dir)
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(), to: Selectors.css_id(root_id(assigns.id)))
-  end
-
   @spec item(Item.t()) :: map()
   def item(assigns) do
     %{
@@ -78,13 +80,6 @@ defmodule Corex.Accordion.Connect do
       "id" => item_id(assigns.id, assigns.value)
     }
     |> put_dir_attr(assigns.dir)
-  end
-
-  @spec ignore_item(Item.t()) :: JS.t()
-  def ignore_item(assigns) do
-    JS.ignore_attributes(Item.ignored_attrs(),
-      to: Selectors.css_id(item_id(assigns.id, assigns.value))
-    )
   end
 
   @spec trigger(Item.t()) :: map()
@@ -113,13 +108,6 @@ defmodule Corex.Accordion.Connect do
       end
 
     put_dir_attr(base_trigger, assigns.dir)
-  end
-
-  @spec ignore_trigger(Item.t()) :: JS.t()
-  def ignore_trigger(assigns) do
-    JS.ignore_attributes(ItemTrigger.ignored_attrs(),
-      to: Selectors.css_id(trigger_id(assigns.id, assigns.value))
-    )
   end
 
   @spec content(Item.t(), String.t()) :: map()
@@ -165,13 +153,6 @@ defmodule Corex.Accordion.Connect do
 
   defp trigger_aria_label(_), do: nil
 
-  @spec ignore_content(Item.t()) :: JS.t()
-  def ignore_content(assigns) do
-    JS.ignore_attributes(ItemContent.ignored_attrs(),
-      to: Selectors.css_id(content_id(assigns.id, assigns.value))
-    )
-  end
-
   @spec indicator(Item.t()) :: map()
   def indicator(assigns) do
     expanded = assigns.value in assigns.values
@@ -186,12 +167,5 @@ defmodule Corex.Accordion.Connect do
       "data-orientation" => assigns.orientation
     }
     |> put_dir_attr(assigns.dir)
-  end
-
-  @spec ignore_indicator(Item.t()) :: JS.t()
-  def ignore_indicator(assigns) do
-    JS.ignore_attributes(ItemIndicator.ignored_attrs(),
-      to: Selectors.css_id(indicator_id(assigns.id, assigns.value))
-    )
   end
 end

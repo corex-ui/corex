@@ -70,7 +70,7 @@ defmodule E2eWeb.ToggleGroupModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-toggle-group-item][data-value="#{value}"][data-state="on"]|,
+        ~s|##{host_dom_id} [data-toggle-group-item][data-value="#{value}"][data-pressed]|,
         visible: :any
       ),
       opts
@@ -83,7 +83,7 @@ defmodule E2eWeb.ToggleGroupModel do
     has?(
       session,
       css(
-        ~s|##{host_dom_id} [data-toggle-group-item][data-value="#{value}"][data-state="on"]|,
+        ~s|##{host_dom_id} [data-toggle-group-item][data-value="#{value}"][data-pressed]|,
         visible: :any
       )
     )

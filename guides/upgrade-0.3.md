@@ -108,9 +108,10 @@ on every part. Those lists drifted: they still named `data-hover`,
 `data-focus`, `data-active`, and `data-readonly` on parts where Zag v2 no
 longer writes them, which is how the accordion indicator reset bug happened.
 
-0.3 derives the lists from `priv/spec/<component>.json`, generated from the
-installed Zag package. Nothing in your application changes, but if you forked a
-component's `Connect` module, replace its `@ignored_attrs` with:
+0.3 derives the lists from `Corex.Spec.Data`, generated from the installed Zag
+package into `priv/spec/<component>.json` copies for tooling. Nothing in your
+application changes, but if you forked a component's `Connect` module, replace
+its `@ignored_attrs` with:
 
 ```elixir
 use Corex.Spec.Ignore,

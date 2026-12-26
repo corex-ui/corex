@@ -4,11 +4,17 @@ defmodule Corex.Collapsible.Connect do
 
   use Corex.Component, :connect
 
+  use Corex.Spec.Ignore,
+    scope: "collapsible",
+    parts: [
+      root: "collapsible:{{id}}",
+      trigger: "collapsible:{{id}}:trigger",
+      content: "collapsible:{{id}}:content",
+      closed_part: {"collapsible:{{id}}:closed", ["aria-hidden", "dir", "id", "data-disabled"]},
+      opened_part: {"collapsible:{{id}}:opened", ["aria-hidden", "dir", "id", "data-disabled"]}
+    ]
+
   alias Corex.Collapsible.Anatomy.{Closed, Content, Opened, Props, Root, Trigger}
-
-  alias Corex.Selectors
-
-  alias Phoenix.LiveView.JS
 
   @spec props(Props.t()) :: map()
   def props(assigns) do
@@ -36,12 +42,6 @@ defmodule Corex.Collapsible.Connect do
     }
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("collapsible:#{assigns.id}")
-    )
-  end
-
   @spec trigger(Trigger.t()) :: map()
   def trigger(assigns) do
     %{
@@ -61,12 +61,6 @@ defmodule Corex.Collapsible.Connect do
     }
   end
 
-  def ignore_trigger(assigns) do
-    JS.ignore_attributes(Trigger.ignored_attrs(),
-      to: Selectors.css_id("collapsible:#{assigns.id}:trigger")
-    )
-  end
-
   @spec content(Content.t()) :: map()
   def content(assigns) do
     %{
@@ -82,12 +76,6 @@ defmodule Corex.Collapsible.Connect do
       "aria-labelledby" => "collapsible:#{assigns.id}:trigger",
       "style" => content_style()
     }
-  end
-
-  def ignore_content(assigns) do
-    JS.ignore_attributes(Content.ignored_attrs(),
-      to: Selectors.css_id("collapsible:#{assigns.id}:content")
-    )
   end
 
   defp content_style do
@@ -106,12 +94,6 @@ defmodule Corex.Collapsible.Connect do
     }
   end
 
-  def ignore_closed_part(assigns) do
-    JS.ignore_attributes(Closed.ignored_attrs(),
-      to: Selectors.css_id("collapsible:#{assigns.id}:closed")
-    )
-  end
-
   @spec opened_part(Opened.t()) :: map()
   def opened_part(assigns) do
     %{
@@ -122,11 +104,5 @@ defmodule Corex.Collapsible.Connect do
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "data-disabled" => assigns.disabled
     }
-  end
-
-  def ignore_opened_part(assigns) do
-    JS.ignore_attributes(Opened.ignored_attrs(),
-      to: Selectors.css_id("collapsible:#{assigns.id}:opened")
-    )
   end
 end

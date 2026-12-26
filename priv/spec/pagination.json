@@ -17,6 +17,7 @@
         "aria-disabled": "state",
         "aria-label": "structure",
         "data-disabled": "state",
+        "data-index": "props",
         "data-pagination-item": "props",
         "dir": "structure",
         "id": "structure",

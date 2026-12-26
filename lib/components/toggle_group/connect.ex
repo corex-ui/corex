@@ -4,11 +4,14 @@ defmodule Corex.ToggleGroup.Connect do
 
   use Corex.Component, :connect
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "toggle-group",
+    parts: [
+      root: "toggle-group:{{id}}",
+      item: "toggle-group:{{id}}:{{value}}"
+    ]
 
   alias Corex.ToggleGroup.Anatomy.{Item, Props, Root}
-
-  alias Phoenix.LiveView.JS
 
   alias Corex.ValueBinding
 
@@ -52,16 +55,9 @@ defmodule Corex.ToggleGroup.Connect do
     end
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("toggle-group:#{assigns.id}")
-    )
-  end
-
   @spec item(Item.t()) :: map()
   def item(assigns) do
     value = assigns.value
-    data_state = if(value in assigns.values, do: "on", else: "off")
     aria_label = assigns.aria_label || value
 
     %{
@@ -72,18 +68,10 @@ defmodule Corex.ToggleGroup.Connect do
       "data-disabled" => assigns.disabled_root || assigns.disabled,
       "data-ownedby" => "toggle-group:#{assigns.id}",
       "disabled" => assigns.disabled_root || assigns.disabled,
-      "data-state" => data_state,
+      "data-pressed" => presence_attr(value in assigns.values),
       "id" => "toggle-group:#{assigns.id}:#{value}",
       "aria-label" => aria_label
     }
     |> put_dir_attr_from_assigns(assigns)
-  end
-
-  def ignore_item(assigns) do
-    value = assigns.value
-
-    JS.ignore_attributes(Item.ignored_attrs(),
-      to: Selectors.css_id("toggle-group:#{assigns.id}:#{value}")
-    )
   end
 end

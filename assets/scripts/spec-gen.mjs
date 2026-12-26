@@ -1,5 +1,5 @@
 import { Window } from "happy-dom";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -163,15 +163,23 @@ async function probe(pkg) {
         parts[name].note = `no ${getter}`;
         continue;
       }
-      let raw;
-      try {
-        raw = api[getter]({ index: 0, type: "expanded" });
-      } catch {
-        raw = {};
-      }
-      for (const key of Object.keys(raw)) {
-        if (isEvent(key) || isPartMarker(key)) continue;
-        parts[name].attrs[key] = classify(key);
+      const getterArgs = [
+        { index: 0, type: "expanded" },
+        { value: "a" },
+        { value: "a", index: 0 },
+        { index: 0 },
+      ];
+      for (const args of getterArgs) {
+        let raw;
+        try {
+          raw = api[getter](args);
+        } catch {
+          continue;
+        }
+        for (const key of Object.keys(raw ?? {})) {
+          if (isEvent(key) || isPartMarker(key)) continue;
+          parts[name].attrs[key] = classify(key);
+        }
       }
     }
 
@@ -225,14 +233,16 @@ const PACKAGES = [
   "tree-view",
 ];
 
+const check = process.argv.includes("--check");
 const only = process.argv.slice(2).filter((a) => !a.startsWith("-"));
-const targets = only.length > 0 ? only : PACKAGES;
+const targets = check || only.length === 0 ? PACKAGES : only;
 const outDir = resolve(ROOT, "priv", "spec");
 const elixirOut = resolve(ROOT, "lib", "corex", "spec", "data.ex");
 
-mkdirSync(outDir, { recursive: true });
+if (!check) mkdirSync(outDir, { recursive: true });
 
 const collected = {};
+const drift = [];
 
 for (const pkg of targets) {
   const parts = await probe(pkg);
@@ -244,9 +254,22 @@ for (const pkg of targets) {
     parts,
   };
   const out = resolve(outDir, `${pkg}.json`);
-  writeFileSync(out, `${JSON.stringify(spec, null, 2)}\n`);
+  const json = `${JSON.stringify(spec, null, 2)}\n`;
   collected[pkg] = spec;
-  console.log(`wrote ${out} (${Object.keys(parts).length} parts)`);
+
+  if (check) {
+    let current;
+    try {
+      current = readFileSync(out, "utf8");
+    } catch {
+      drift.push(`missing ${out}`);
+      continue;
+    }
+    if (current !== json) drift.push(`stale ${out}`);
+  } else {
+    writeFileSync(out, json);
+    console.log(`wrote ${out} (${Object.keys(parts).length} parts)`);
+  }
 }
 
 /**
@@ -303,5 +326,26 @@ ${entries}
 end
 `;
 
-writeFileSync(elixirOut, module);
-console.log(`wrote ${elixirOut}`);
+if (check) {
+  let current;
+  try {
+    current = readFileSync(elixirOut, "utf8");
+  } catch {
+    drift.push(`missing ${elixirOut}`);
+  }
+  if (current && current.replace(/\s+/g, "") !== module.replace(/\s+/g, "")) {
+    drift.push(`stale ${elixirOut}`);
+  }
+
+  if (drift.length > 0) {
+    console.error("Component specs are out of date with the installed Zag packages:\n");
+    for (const entry of drift) console.error(`  ${entry}`);
+    console.error("\nRegenerate with:\n\n    node assets/scripts/spec-gen.mjs\n");
+    process.exit(1);
+  }
+
+  console.log(`specs match installed Zag packages (${targets.length} components)`);
+} else {
+  writeFileSync(elixirOut, module);
+  console.log(`wrote ${elixirOut}`);
+}

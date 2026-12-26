@@ -4,6 +4,17 @@ defmodule Corex.TagsInput.Connect do
 
   use Corex.Component, [:connect, :api]
 
+  use Corex.Spec.Ignore,
+    scope: "tags-input",
+    parts: [
+      root: "tags-input:{{id}}",
+      label: "tags-input:{{id}}:label",
+      control: "tags-input:{{id}}:control",
+      main_input: {"tags-input:{{id}}:input", "input"},
+      hidden_input: "tags-input:{{id}}:hidden-input",
+      value_input: {"tags-input:{{id}}:value-input", "hiddenInput"}
+    ]
+
   alias Corex.Selectors
 
   alias Corex.TagsInput.Translation, as: TagsInputTranslation
@@ -57,7 +68,7 @@ defmodule Corex.TagsInput.Connect do
   end
 
   def ignore_ssr_item(%SsrItem{} = a) do
-    JS.ignore_attributes(SsrItem.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("tags-input", "item"),
       to: Selectors.css_id(ssr_item_row_id(a.root_id, a.index))
     )
   end
@@ -74,7 +85,7 @@ defmodule Corex.TagsInput.Connect do
   end
 
   def ignore_ssr_item_preview(%SsrItemPreview{} = a) do
-    JS.ignore_attributes(SsrItemPreview.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("tags-input", "itemPreview"),
       to: Selectors.css_id(tag_item_dom_id(a.root_id, a.value, a.index))
     )
   end
@@ -88,7 +99,7 @@ defmodule Corex.TagsInput.Connect do
   end
 
   def ignore_ssr_item_text(%SsrItemText{} = a) do
-    JS.ignore_attributes(SsrItemText.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("tags-input", "itemText"),
       to: Selectors.css_id(tag_text_dom_id(a.root_id, a.index))
     )
   end
@@ -138,7 +149,7 @@ defmodule Corex.TagsInput.Connect do
     do: Map.put(attrs, "aria-label", label)
 
   def ignore_ssr_item_input(%SsrItemInput{} = a) do
-    JS.ignore_attributes(SsrItemInput.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("tags-input", "itemInput"),
       to: Selectors.css_id(tag_input_dom_id(a.root_id, a.value, a.index))
     )
   end
@@ -234,12 +245,6 @@ defmodule Corex.TagsInput.Connect do
     |> put_dir_attr_from_assigns(assigns)
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("tags-input:#{assigns.id}")
-    )
-  end
-
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
@@ -249,12 +254,6 @@ defmodule Corex.TagsInput.Connect do
     |> put_dir_attr_from_assigns(assigns)
   end
 
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("tags-input:#{assigns.id}:label")
-    )
-  end
-
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
@@ -262,12 +261,6 @@ defmodule Corex.TagsInput.Connect do
       "id" => "tags-input:#{assigns.id}:control"
     }
     |> put_dir_attr_from_assigns(assigns)
-  end
-
-  def ignore_control(assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("tags-input:#{assigns.id}:control")
-    )
   end
 
   @spec main_input(MainInput.t()) :: map()
@@ -287,12 +280,6 @@ defmodule Corex.TagsInput.Connect do
     end
   end
 
-  def ignore_main_input(assigns) do
-    JS.ignore_attributes(MainInput.ignored_attrs(),
-      to: Selectors.css_id("tags-input:#{assigns.id}:input")
-    )
-  end
-
   @spec hidden_input(HiddenInput.t()) :: map()
   def hidden_input(assigns) do
     %{
@@ -301,12 +288,6 @@ defmodule Corex.TagsInput.Connect do
       "hidden" => true,
       "id" => "tags-input:#{assigns.id}:hidden-input"
     }
-  end
-
-  def ignore_hidden_input(assigns) do
-    JS.ignore_attributes(HiddenInput.ignored_attrs(),
-      to: Selectors.css_id("tags-input:#{assigns.id}:hidden-input")
-    )
   end
 
   @spec value_input(ValueInput.t()) :: map()
@@ -321,11 +302,5 @@ defmodule Corex.TagsInput.Connect do
       "id" => "tags-input:#{assigns.id}:value-input"
     }
     |> put_dir_attr_from_assigns(assigns)
-  end
-
-  def ignore_value_input(assigns) do
-    JS.ignore_attributes(ValueInput.ignored_attrs(),
-      to: Selectors.css_id("tags-input:#{assigns.id}:value-input")
-    )
   end
 end

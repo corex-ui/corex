@@ -4,13 +4,19 @@ defmodule Corex.Pagination.Connect do
 
   use Corex.Component, :connect
 
+  use Corex.Spec.Ignore,
+    scope: "pagination",
+    parts: [
+      root: "pagination:{{id}}",
+      prev_trigger: {"pagination:{{id}}:prev", "previousTrigger"},
+      next_trigger: "pagination:{{id}}:next",
+      ssr_page_item: {"pagination:{{id}}:item:{{page}}", "item"},
+      ssr_ellipsis: {"pagination:{{id}}:ellipsis:{{index}}", "ellipsis"}
+    ]
+
   alias Corex.Pagination.Anatomy.{NextTrigger, PrevTrigger, Props, Root, SsrEllipsis, SsrPageItem}
 
   alias Corex.Pagination.Translation, as: PaginationTranslation
-
-  alias Corex.Selectors
-
-  alias Phoenix.LiveView.JS
 
   @spec props(Props.t()) :: map()
   def props(assigns) do
@@ -74,10 +80,6 @@ defmodule Corex.Pagination.Connect do
     |> maybe_put_aria_label(root_aria_label(assigns.id, assigns.aria_label))
   end
 
-  def ignore_root(%Root{} = assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(), to: Selectors.css_id("pagination:#{assigns.id}"))
-  end
-
   @spec prev_trigger(PrevTrigger.t()) :: map()
   def prev_trigger(assigns) do
     %{
@@ -92,12 +94,6 @@ defmodule Corex.Pagination.Connect do
     |> maybe_put_disabled(assigns.disabled and assigns.tag == "button")
     |> maybe_put_href(assigns.href)
     |> maybe_put_phx_link(assigns.tag, assigns.redirect)
-  end
-
-  def ignore_prev_trigger(%PrevTrigger{} = assigns) do
-    JS.ignore_attributes(PrevTrigger.ignored_attrs(),
-      to: Selectors.css_id("pagination:#{assigns.id}:prev")
-    )
   end
 
   @spec next_trigger(NextTrigger.t()) :: map()
@@ -116,12 +112,6 @@ defmodule Corex.Pagination.Connect do
     |> maybe_put_phx_link(assigns.tag, assigns.redirect)
   end
 
-  def ignore_next_trigger(%NextTrigger{} = assigns) do
-    JS.ignore_attributes(NextTrigger.ignored_attrs(),
-      to: Selectors.css_id("pagination:#{assigns.id}:next")
-    )
-  end
-
   @spec ssr_page_item(SsrPageItem.t()) :: map()
   def ssr_page_item(%SsrPageItem{} = a) do
     %{
@@ -138,12 +128,6 @@ defmodule Corex.Pagination.Connect do
     |> maybe_put_phx_link(a.tag, a.redirect)
   end
 
-  def ignore_ssr_page_item(%SsrPageItem{} = a) do
-    JS.ignore_attributes(SsrPageItem.ignored_attrs(),
-      to: Selectors.css_id("pagination:#{a.id}:item:#{a.page}")
-    )
-  end
-
   @spec ssr_ellipsis(SsrEllipsis.t()) :: map()
   def ssr_ellipsis(%SsrEllipsis{} = a) do
     %{
@@ -151,12 +135,6 @@ defmodule Corex.Pagination.Connect do
       "id" => "pagination:#{a.id}:ellipsis:#{a.index}"
     }
     |> put_dir_attr_from_assigns(a)
-  end
-
-  def ignore_ssr_ellipsis(%SsrEllipsis{} = a) do
-    JS.ignore_attributes(SsrEllipsis.ignored_attrs(),
-      to: Selectors.css_id("pagination:#{a.id}:ellipsis:#{a.index}")
-    )
   end
 
   defp maybe_put_aria_label(attrs, nil), do: attrs

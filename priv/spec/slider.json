@@ -111,6 +111,7 @@
         "data-orientation": "props",
         "data-slider-marker": "props",
         "data-state": "state",
+        "data-value": "props",
         "dir": "structure",
         "role": "structure",
         "style": "state"

@@ -36,10 +36,10 @@ defmodule Corex.CustomMachine do
 
   ## Why a separate module
 
-  `Corex.Spec.Ignore` reads `priv/spec/<scope>.json`, which is generated from a
-  Zag package. A custom machine has no package, so its spec is written by hand
-  in the same shape and committed. `mix corex.spec.check` verifies that every
-  declared part exists in the spec.
+  `Corex.Spec.Ignore` reads `Corex.Spec.Data`, which is generated from a Zag
+  package. A custom machine has no package, so its spec is written by hand in
+  the same shape and committed. `node assets/scripts/spec-gen.mjs --check`
+  verifies that the generated Zag specs still match the installed packages.
   """
 
   @doc """

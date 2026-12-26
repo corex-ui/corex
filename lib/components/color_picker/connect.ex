@@ -4,6 +4,20 @@ defmodule Corex.ColorPicker.Connect do
 
   use Corex.Component, :connect
 
+  use Corex.Spec.Ignore,
+    scope: "color-picker",
+    parts: [
+      root: "color-picker:{{id}}",
+      label: "color-picker:{{id}}:label",
+      hidden_input: "color-picker:{{id}}:hidden-input",
+      control: "color-picker:{{id}}:control",
+      trigger: "color-picker:{{id}}:trigger",
+      transparency_grid: "color-picker:{{id}}:transparency:{{variant}}",
+      swatch_trigger: "color-picker:{{id}}:swatch-trigger:{{index}}",
+      positioner: "color-picker:{{id}}:positioner",
+      content: "color-picker:{{id}}:content"
+    ]
+
   alias Corex.Selectors
 
   alias Corex.FormField
@@ -57,12 +71,6 @@ defmodule Corex.ColorPicker.Connect do
   defp value_style(nil), do: nil
   defp value_style(value), do: "--value:#{value};"
 
-  def ignore_root(%Root{} = assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("color-picker:#{assigns.id}")
-    )
-  end
-
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
@@ -75,12 +83,6 @@ defmodule Corex.ColorPicker.Connect do
       "data-invalid" => presence_attr(assigns.invalid),
       "data-required" => presence_attr(assigns.required)
     }
-  end
-
-  def ignore_label(%Label{} = assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("color-picker:#{assigns.id}:label")
-    )
   end
 
   @spec hidden_input(HiddenInput.t()) :: map()
@@ -100,12 +102,6 @@ defmodule Corex.ColorPicker.Connect do
     end
   end
 
-  def ignore_hidden_input(%HiddenInput{} = assigns) do
-    JS.ignore_attributes(HiddenInput.ignored_attrs(),
-      to: Selectors.css_id("color-picker:#{assigns.id}:hidden-input")
-    )
-  end
-
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
@@ -116,12 +112,6 @@ defmodule Corex.ColorPicker.Connect do
       "data-invalid" => presence_attr(assigns.invalid),
       "data-state" => if(assigns.open, do: "open", else: "closed")
     }
-  end
-
-  def ignore_control(%Control{} = assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("color-picker:#{assigns.id}:control")
-    )
   end
 
   @spec trigger(Trigger.t()) :: map()
@@ -144,12 +134,6 @@ defmodule Corex.ColorPicker.Connect do
     }
   end
 
-  def ignore_trigger(%Trigger{} = assigns) do
-    JS.ignore_attributes(Trigger.ignored_attrs(),
-      to: Selectors.css_id("color-picker:#{assigns.id}:trigger")
-    )
-  end
-
   @spec transparency_grid(TransparencyGrid.t()) :: map()
   def transparency_grid(assigns) do
     size = assigns.size
@@ -161,12 +145,6 @@ defmodule Corex.ColorPicker.Connect do
       "style" =>
         "--size:#{size};width:100%;height:100%;position:absolute;background-color:#fff;background-image:#{@transparency_grid_bg};background-size:var(--size) var(--size);inset:0px;z-index:auto;pointer-events:none;"
     }
-  end
-
-  def ignore_transparency_grid(%TransparencyGrid{} = assigns) do
-    JS.ignore_attributes(TransparencyGrid.ignored_attrs(),
-      to: Selectors.css_id("color-picker:#{assigns.id}:transparency:#{assigns.variant}")
-    )
   end
 
   defp swatch_dom_id(picker_id, variant) do
@@ -197,7 +175,7 @@ defmodule Corex.ColorPicker.Connect do
   def ignore_swatch(%Swatch{} = assigns) do
     variant = Map.get(assigns, :variant) || "main"
 
-    JS.ignore_attributes(Swatch.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("color-picker", "swatch"),
       to: Selectors.css_id(swatch_dom_id(assigns.id, variant))
     )
   end
@@ -222,12 +200,6 @@ defmodule Corex.ColorPicker.Connect do
     else
       Map.put(base, "data-state", "unchecked")
     end
-  end
-
-  def ignore_swatch_trigger(%SwatchTrigger{} = assigns) do
-    JS.ignore_attributes(SwatchTrigger.ignored_attrs(),
-      to: Selectors.css_id("color-picker:#{assigns.id}:swatch-trigger:#{assigns.index}")
-    )
   end
 
   @spec preset_swatch(PresetSwatch.t()) :: map()
@@ -267,12 +239,6 @@ defmodule Corex.ColorPicker.Connect do
     }
   end
 
-  def ignore_positioner(%Positioner{} = assigns) do
-    JS.ignore_attributes(Positioner.ignored_attrs(),
-      to: Selectors.css_id("color-picker:#{assigns.id}:positioner")
-    )
-  end
-
   @spec content(Content.t()) :: map()
   def content(assigns) do
     base = %{
@@ -291,12 +257,6 @@ defmodule Corex.ColorPicker.Connect do
     end
   end
 
-  def ignore_content(%Content{} = assigns) do
-    JS.ignore_attributes(Content.ignored_attrs(),
-      to: Selectors.css_id("color-picker:#{assigns.id}:content")
-    )
-  end
-
   defp picker(pid), do: "color-picker:#{pid}"
 
   @spec area(Area.t()) :: map()
@@ -309,7 +269,7 @@ defmodule Corex.ColorPicker.Connect do
   end
 
   def ignore_area(%Area{} = assigns) do
-    JS.ignore_attributes(Area.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("color-picker", "area"),
       to: Selectors.css_id("#{picker(assigns.picker_id)}:area")
     )
   end
@@ -323,7 +283,7 @@ defmodule Corex.ColorPicker.Connect do
   end
 
   def ignore_area_background(%AreaBackground{} = assigns) do
-    JS.ignore_attributes(AreaBackground.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("color-picker", "areaBackground"),
       to: Selectors.css_id("#{picker(assigns.picker_id)}:area-background")
     )
   end
@@ -337,7 +297,7 @@ defmodule Corex.ColorPicker.Connect do
   end
 
   def ignore_area_thumb(%AreaThumb{} = assigns) do
-    JS.ignore_attributes(AreaThumb.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("color-picker", "areaThumb"),
       to: Selectors.css_id("#{picker(assigns.picker_id)}:area-thumb")
     )
   end
@@ -351,7 +311,7 @@ defmodule Corex.ColorPicker.Connect do
   end
 
   def ignore_swatch_group(%SwatchGroup{} = assigns) do
-    JS.ignore_attributes(SwatchGroup.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("color-picker", "swatchGroup"),
       to: Selectors.css_id("#{picker(assigns.picker_id)}:swatch-group")
     )
   end
@@ -374,7 +334,7 @@ defmodule Corex.ColorPicker.Connect do
   end
 
   def ignore_channel_input(%ChannelInput{} = assigns) do
-    JS.ignore_attributes(ChannelInput.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("color-picker", "channelInput"),
       to: Selectors.css_id(channel_input_dom_id(assigns.picker_id, assigns.qualifier))
     )
   end
@@ -391,7 +351,7 @@ defmodule Corex.ColorPicker.Connect do
   end
 
   def ignore_channel_slider(%ChannelSlider{} = assigns) do
-    JS.ignore_attributes(ChannelSlider.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("color-picker", "channelSlider"),
       to: Selectors.css_id(channel_slider_dom_id(assigns.picker_id, assigns.channel))
     )
   end
@@ -408,7 +368,7 @@ defmodule Corex.ColorPicker.Connect do
   end
 
   def ignore_channel_slider_track(%ChannelSliderTrack{} = assigns) do
-    JS.ignore_attributes(ChannelSliderTrack.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("color-picker", "channelSliderTrack"),
       to: Selectors.css_id(channel_slider_track_dom_id(assigns.picker_id, assigns.channel))
     )
   end
@@ -425,7 +385,7 @@ defmodule Corex.ColorPicker.Connect do
   end
 
   def ignore_channel_slider_thumb(%ChannelSliderThumb{} = assigns) do
-    JS.ignore_attributes(ChannelSliderThumb.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("color-picker", "channelSliderThumb"),
       to: Selectors.css_id(channel_slider_thumb_dom_id(assigns.picker_id, assigns.channel))
     )
   end

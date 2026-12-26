@@ -39,6 +39,7 @@
         "data-radio-group-item": "props",
         "data-readonly": "state",
         "data-state": "state",
+        "data-value": "props",
         "dir": "structure",
         "for": "structure",
         "id": "structure"

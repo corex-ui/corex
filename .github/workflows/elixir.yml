@@ -166,6 +166,9 @@ jobs:
       - name: TypeScript — Zag.js lockstep
         run: pnpm run check:zag
 
+      - name: TypeScript — component specs
+        run: pnpm run check:spec
+
       - name: TypeScript — typecheck
         run: pnpm run typecheck
 
@@ -257,6 +260,9 @@ jobs:
 
       - name: Install JavaScript dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Component specs match Zag
+        run: pnpm run check:spec
 
       - name: Vitest — hooks and components
         run: pnpm test

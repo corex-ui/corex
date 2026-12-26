@@ -8,6 +8,7 @@
       "attrs": {
         "data-disabled": "state",
         "data-editable-preview": "props",
+        "data-value": "props",
         "dir": "structure",
         "hidden": "state",
         "id": "structure",

@@ -4,7 +4,49 @@ defmodule Corex.Editable.Connect do
 
   use Corex.Component, :connect
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "editable",
+    parts: [
+      root: {"editable:{{id}}", ["id", "dir", "data-orientation"]},
+      area:
+        {"editable:{{id}}:area",
+         [
+           "id",
+           "dir",
+           "data-orientation",
+           "data-focus",
+           "data-disabled",
+           "data-placeholder-shown",
+           "style"
+         ]},
+      label:
+        {"editable:{{id}}:label",
+         [
+           "id",
+           "dir",
+           "data-orientation",
+           "for",
+           "htmlFor",
+           "data-focus",
+           "data-invalid",
+           "data-required"
+         ]},
+      input: "editable:{{id}}:input",
+      form_value:
+        {"{{id}}-value",
+         ["id", "name", "value", "form", "type", "hidden", "tabindex", "aria-hidden"]},
+      preview: "editable:{{id}}:preview",
+      edit_trigger:
+        {"editable:{{id}}:edit-trigger",
+         ["id", "dir", "data-orientation", "type", "hidden", "disabled", "aria-label"]},
+      control: {"editable:{{id}}:control", ["id", "dir", "data-orientation", "data-readonly"]},
+      submit_trigger:
+        {"editable:{{id}}:submit-trigger",
+         ["id", "dir", "data-orientation", "type", "hidden", "disabled", "aria-label"]},
+      cancel_trigger:
+        {"editable:{{id}}:cancel-trigger",
+         ["id", "dir", "data-orientation", "type", "hidden", "disabled", "aria-label"]}
+    ]
 
   alias Corex.FormField
 
@@ -23,69 +65,7 @@ defmodule Corex.Editable.Connect do
     Triggers
   }
 
-  alias Phoenix.LiveView.JS
-
   defp orientation(assigns), do: Map.get(assigns, :orientation, "horizontal")
-
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("editable:#{assigns.id}")
-    )
-  end
-
-  def ignore_area(assigns) do
-    JS.ignore_attributes(Area.ignored_attrs(),
-      to: Selectors.css_id("editable:#{assigns.id}:area")
-    )
-  end
-
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("editable:#{assigns.id}:label")
-    )
-  end
-
-  def ignore_input(assigns) do
-    JS.ignore_attributes(Input.ignored_attrs(),
-      to: Selectors.css_id("editable:#{assigns.id}:input")
-    )
-  end
-
-  def ignore_form_value(assigns) do
-    JS.ignore_attributes(FormValue.ignored_attrs(),
-      to: Selectors.css_id("#{assigns.id}-value")
-    )
-  end
-
-  def ignore_preview(assigns) do
-    JS.ignore_attributes(Preview.ignored_attrs(),
-      to: Selectors.css_id("editable:#{assigns.id}:preview")
-    )
-  end
-
-  def ignore_edit_trigger(assigns) do
-    JS.ignore_attributes(EditTrigger.ignored_attrs(),
-      to: Selectors.css_id("editable:#{assigns.id}:edit-trigger")
-    )
-  end
-
-  def ignore_control(assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("editable:#{assigns.id}:control")
-    )
-  end
-
-  def ignore_submit_trigger(assigns) do
-    JS.ignore_attributes(SubmitTrigger.ignored_attrs(),
-      to: Selectors.css_id("editable:#{assigns.id}:submit-trigger")
-    )
-  end
-
-  def ignore_cancel_trigger(assigns) do
-    JS.ignore_attributes(CancelTrigger.ignored_attrs(),
-      to: Selectors.css_id("editable:#{assigns.id}:cancel-trigger")
-    )
-  end
 
   @spec props(Props.t()) :: map()
   def props(assigns) do

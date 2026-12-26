@@ -187,8 +187,8 @@ defmodule Corex.ConnectIgnoreHelpersTest do
                })
 
       assert ToggleConnect.root(%{id: "tog", dir: "ltr", pressed: true, disabled: false})[
-               "data-state"
-             ] == "on"
+               "data-pressed"
+             ] == ""
 
       trigger = %Trigger{id: "col-t", dir: "ltr", open: true, disabled: false}
       content = %Content{id: "col-c", dir: "ltr", open: true, disabled: false}

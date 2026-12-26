@@ -4,11 +4,16 @@ defmodule Corex.Avatar.Connect do
 
   use Corex.Component, :connect
 
+  use Corex.Spec.Ignore,
+    scope: "avatar",
+    parts: [
+      root: "avatar:{{id}}",
+      image: "avatar:{{id}}:image",
+      fallback: "avatar:{{id}}:fallback",
+      skeleton: {"avatar:{{id}}:skeleton", ["id", "hidden", "data-state", "style"]}
+    ]
+
   alias Corex.Avatar.Anatomy.{Fallback, Image, Props, Root, Skeleton}
-
-  alias Corex.Selectors
-
-  alias Phoenix.LiveView.JS
 
   @spec props(Props.t()) :: map()
   def props(assigns) do
@@ -58,30 +63,6 @@ defmodule Corex.Avatar.Connect do
       "data-avatar-skeleton" => assigns.id,
       "id" => "avatar:#{assigns.id}:skeleton"
     }
-  end
-
-  def ignore_root(%Root{} = assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("avatar:#{assigns.id}")
-    )
-  end
-
-  def ignore_image(%Image{} = assigns) do
-    JS.ignore_attributes(Image.ignored_attrs(),
-      to: Selectors.css_id("avatar:#{assigns.id}:image")
-    )
-  end
-
-  def ignore_fallback(%Fallback{} = assigns) do
-    JS.ignore_attributes(Fallback.ignored_attrs(),
-      to: Selectors.css_id("avatar:#{assigns.id}:fallback")
-    )
-  end
-
-  def ignore_skeleton(%Skeleton{} = assigns) do
-    JS.ignore_attributes(Skeleton.ignored_attrs(),
-      to: Selectors.css_id("avatar:#{assigns.id}:skeleton")
-    )
   end
 
   defp drop_nil(map, key) do

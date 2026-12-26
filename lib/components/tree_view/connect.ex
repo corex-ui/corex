@@ -4,6 +4,14 @@ defmodule Corex.TreeView.Connect do
 
   use Corex.Component, [:connect, :api]
 
+  use Corex.Spec.Ignore,
+    scope: "tree-view",
+    parts: [
+      root: "tree:{{id}}:root",
+      label: "tree:{{id}}:label",
+      tree: "tree:{{id}}:tree"
+    ]
+
   alias Corex.Animation.Height
 
   alias Corex.Connect.ItemNav
@@ -22,8 +30,7 @@ defmodule Corex.TreeView.Connect do
     ItemText,
     Label,
     Props,
-    Root,
-    Tree
+    Root
   }
 
   alias Phoenix.LiveView.JS
@@ -98,12 +105,6 @@ defmodule Corex.TreeView.Connect do
     }
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id(tree_root_id(assigns.id))
-    )
-  end
-
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
@@ -111,12 +112,6 @@ defmodule Corex.TreeView.Connect do
       "dir" => assigns.dir,
       "id" => tree_label_id(assigns.id)
     }
-  end
-
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id(tree_label_id(assigns.id))
-    )
   end
 
   @spec tree(Props.t()) :: map()
@@ -127,12 +122,6 @@ defmodule Corex.TreeView.Connect do
       "id" => tree_tree_id(assigns.id),
       "role" => "treegrid"
     }
-  end
-
-  def ignore_tree(assigns) do
-    JS.ignore_attributes(Tree.ignored_attrs(),
-      to: Selectors.css_id(tree_tree_id(assigns.id))
-    )
   end
 
   @spec item(Item.t()) :: map()

@@ -4,9 +4,33 @@ defmodule Corex.Checkbox.Connect do
 
   use Corex.Component, :connect
 
-  import Corex.Checkable.Helpers, only: [visual_state: 1]
+  use Corex.Spec.Ignore,
+    scope: "checkbox",
+    parts: [
+      root: "checkbox:{{id}}",
+      hidden_input: "checkbox:{{id}}:input",
+      control: "checkbox:{{id}}:control",
+      label: "checkbox:{{id}}:label",
+      indicator: "checkbox:{{id}}:indicator",
+      indeterminate:
+        {"checkbox:{{id}}:indeterminate",
+         [
+           "hidden",
+           "data-state",
+           "dir",
+           "id",
+           "data-active",
+           "data-focus",
+           "data-focus-visible",
+           "data-hover",
+           "data-disabled",
+           "data-readonly",
+           "data-invalid",
+           "data-required"
+         ]}
+    ]
 
-  alias Corex.Selectors
+  import Corex.Checkable.Helpers, only: [visual_state: 1]
 
   alias Corex.Checkbox.Anatomy.{
     Control,
@@ -19,8 +43,6 @@ defmodule Corex.Checkbox.Connect do
   }
 
   alias Corex.Checkable.Connect, as: CheckableConnect
-
-  alias Phoenix.LiveView.JS
 
   @spec props(Props.t()) :: map()
   def props(%Props{} = assigns), do: CheckableConnect.props(assigns, "checkbox")
@@ -42,21 +64,9 @@ defmodule Corex.Checkbox.Connect do
     |> put_dir_attr(assigns.dir)
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("checkbox:#{assigns.id}")
-    )
-  end
-
   @spec hidden_input(HiddenInput.t()) :: map()
   def hidden_input(assigns) do
     CheckableConnect.hidden_input(assigns, "checkbox", input_value: "true")
-  end
-
-  def ignore_hidden_input(assigns) do
-    JS.ignore_attributes(HiddenInput.ignored_attrs(),
-      to: Selectors.css_id("checkbox:#{assigns.id}:input")
-    )
   end
 
   @spec control(Control.t()) :: map()
@@ -74,12 +84,6 @@ defmodule Corex.Checkbox.Connect do
     |> put_dir_attr(assigns.dir)
   end
 
-  def ignore_control(assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("checkbox:#{assigns.id}:control")
-    )
-  end
-
   @spec label(Label.t()) :: map()
   def label(assigns) do
     state = visual_state(assigns.checked)
@@ -92,12 +96,6 @@ defmodule Corex.Checkbox.Connect do
       "data-state" => state
     }
     |> put_dir_attr(assigns.dir)
-  end
-
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("checkbox:#{assigns.id}:label")
-    )
   end
 
   @spec indicator(Indicator.t()) :: map()
@@ -114,12 +112,6 @@ defmodule Corex.Checkbox.Connect do
     |> put_dir_attr(assigns.dir)
   end
 
-  def ignore_indicator(assigns) do
-    JS.ignore_attributes(Indicator.ignored_attrs(),
-      to: Selectors.css_id("checkbox:#{assigns.id}:indicator")
-    )
-  end
-
   @spec indeterminate(Indeterminate.t()) :: map()
   def indeterminate(assigns) do
     state = visual_state(assigns.checked)
@@ -132,11 +124,5 @@ defmodule Corex.Checkbox.Connect do
       "data-state" => state
     }
     |> put_dir_attr(assigns.dir)
-  end
-
-  def ignore_indeterminate(assigns) do
-    JS.ignore_attributes(Indeterminate.ignored_attrs(),
-      to: Selectors.css_id("checkbox:#{assigns.id}:indeterminate")
-    )
   end
 end

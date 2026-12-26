@@ -120,12 +120,12 @@ defmodule Corex.ToggleTest do
       r = Connect.root(%{id: "x", dir: "ltr", pressed: true, disabled: false})
       assert Enum.any?(Map.keys(r), &String.starts_with?(&1, "data-"))
       assert r["data-toggle-root"] != nil
-      assert r["data-state"] == "on"
+      assert r["data-pressed"] == ""
     end
 
     test "off state and disabled" do
       r = Connect.root(%{id: "x", dir: "ltr", pressed: false, disabled: true})
-      assert r["data-state"] == "off"
+      refute r["data-pressed"]
       assert r["data-disabled"] == true
     end
   end
@@ -134,10 +134,10 @@ defmodule Corex.ToggleTest do
     test "returns indicator attrs for on and off" do
       on = Connect.indicator(%{id: "x", dir: "ltr", pressed: true, disabled: false})
       assert on["data-toggle-indicator"] != nil
-      assert on["data-state"] == "on"
+      assert on["data-pressed"] == ""
 
       off = Connect.indicator(%{id: "x", dir: "ltr", pressed: false, disabled: false})
-      assert off["data-state"] == "off"
+      refute off["data-pressed"]
     end
   end
 

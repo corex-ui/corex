@@ -4,7 +4,36 @@ defmodule Corex.RadioGroup.Connect do
 
   use Corex.Component, :connect
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "radio-group",
+    parts: [
+      root: "radio-group:{{id}}",
+      label: "radio-group:{{id}}:label",
+      indicator:
+        {"radio-group:{{id}}:indicator",
+         ["data-orientation", "dir", "id", "hidden", "data-focus"]},
+      item: "radio-group:{{id}}:item:{{value}}",
+      item_text: "radio-group:{{id}}:item-text:{{value}}",
+      item_control: "radio-group:{{id}}:item-control:{{value}}",
+      value_input: {"radio-group:{{id}}:value-input", "hiddenInput"},
+      item_hidden_input:
+        {"radio-group:{{id}}:item-hidden-input:{{value}}",
+         [
+           "checked",
+           "disabled",
+           "data-value",
+           "data-disabled",
+           "data-invalid",
+           "data-orientation",
+           "dir",
+           "id",
+           "aria-checked",
+           "data-focus",
+           "data-focus-visible",
+           "data-state",
+           "tabindex"
+         ]}
+    ]
 
   alias Corex.FormField
 
@@ -19,8 +48,6 @@ defmodule Corex.RadioGroup.Connect do
     Root,
     ValueInput
   }
-
-  alias Phoenix.LiveView.JS
 
   @spec props(Props.t()) :: map()
   def props(assigns) do
@@ -80,12 +107,6 @@ defmodule Corex.RadioGroup.Connect do
     end
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("radio-group:#{assigns.id}")
-    )
-  end
-
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
@@ -94,12 +115,6 @@ defmodule Corex.RadioGroup.Connect do
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "radio-group:#{assigns.id}:label"
     }
-  end
-
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("radio-group:#{assigns.id}:label")
-    )
   end
 
   @spec indicator(Indicator.t()) :: map()
@@ -113,12 +128,6 @@ defmodule Corex.RadioGroup.Connect do
       "style" =>
         "position:absolute;width:0;height:0;overflow:hidden;clip:rect(0,0,0,0);margin:-1px;padding:0;border:0;"
     }
-  end
-
-  def ignore_indicator(assigns) do
-    JS.ignore_attributes(Indicator.ignored_attrs(),
-      to: Selectors.css_id("radio-group:#{assigns.id}:indicator")
-    )
   end
 
   @spec item(Item.t()) :: map()
@@ -135,12 +144,6 @@ defmodule Corex.RadioGroup.Connect do
     }
   end
 
-  def ignore_item(assigns) do
-    JS.ignore_attributes(Item.ignored_attrs(),
-      to: Selectors.css_id("radio-group:#{assigns.id}:item:#{assigns.value}")
-    )
-  end
-
   @spec item_text(ItemText.t()) :: map()
   def item_text(assigns) do
     %{
@@ -152,12 +155,6 @@ defmodule Corex.RadioGroup.Connect do
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "radio-group:#{assigns.id}:item-text:#{assigns.value}"
     }
-  end
-
-  def ignore_item_text(assigns) do
-    JS.ignore_attributes(ItemText.ignored_attrs(),
-      to: Selectors.css_id("radio-group:#{assigns.id}:item-text:#{assigns.value}")
-    )
   end
 
   @spec item_control(ItemControl.t()) :: map()
@@ -175,12 +172,6 @@ defmodule Corex.RadioGroup.Connect do
     }
   end
 
-  def ignore_item_control(assigns) do
-    JS.ignore_attributes(ItemControl.ignored_attrs(),
-      to: Selectors.css_id("radio-group:#{assigns.id}:item-control:#{assigns.value}")
-    )
-  end
-
   @spec value_input(ValueInput.t()) :: map()
   def value_input(assigns) do
     orientation = Map.get(assigns, :orientation, "vertical")
@@ -196,12 +187,6 @@ defmodule Corex.RadioGroup.Connect do
       "data-orientation" => orientation,
       "id" => "radio-group:#{assigns.id}:value-input"
     }
-  end
-
-  def ignore_value_input(assigns) do
-    JS.ignore_attributes(ValueInput.ignored_attrs(),
-      to: Selectors.css_id("radio-group:#{assigns.id}:value-input")
-    )
   end
 
   @spec item_hidden_input(ItemHiddenInput.t()) :: map()
@@ -222,11 +207,5 @@ defmodule Corex.RadioGroup.Connect do
       "style" => visually_hidden_style()
     }
     |> maybe_put("name", assigns.name)
-  end
-
-  def ignore_item_hidden_input(assigns) do
-    JS.ignore_attributes(ItemHiddenInput.ignored_attrs(),
-      to: Selectors.css_id("radio-group:#{assigns.id}:item-hidden-input:#{assigns.value}")
-    )
   end
 end

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/corex-ui/corex/priv/spec.schema.json",
+  "title": "Corex component spec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["scope", "package", "generated", "parts"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "scope": { "type": "string", "minLength": 1 },
+    "package": { "type": "string", "minLength": 1 },
+    "generated": { "type": "boolean" },
+    "parts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["attrs"],
+        "properties": {
+          "attrs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "enum": ["props", "state", "structure"]
+            }
+          },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

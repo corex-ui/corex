@@ -4,7 +4,16 @@ defmodule Corex.NumberInput.Connect do
 
   use Corex.Component, :connect
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "number-input",
+    parts: [
+      root: "number-input:{{id}}",
+      label: "number-input:{{id}}:label",
+      control: "number-input:{{id}}:control",
+      input: "number-input:{{id}}:input",
+      increment_trigger: "number-input:{{id}}:inc",
+      decrement_trigger: "number-input:{{id}}:dec"
+    ]
 
   alias Corex.NumberInput.Anatomy.{
     Control,
@@ -18,8 +27,6 @@ defmodule Corex.NumberInput.Connect do
   }
 
   alias Corex.FormField
-
-  alias Phoenix.LiveView.JS
 
   defp num_attr(nil), do: nil
   defp num_attr(n) when is_number(n), do: to_string(n)
@@ -51,42 +58,6 @@ defmodule Corex.NumberInput.Connect do
       "data-orientation" => orientation(assigns)
     }
     |> FormField.put_form_field_attrs(assigns)
-  end
-
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("number-input:#{assigns.id}")
-    )
-  end
-
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("number-input:#{assigns.id}:label")
-    )
-  end
-
-  def ignore_control(assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("number-input:#{assigns.id}:control")
-    )
-  end
-
-  def ignore_input(assigns) do
-    JS.ignore_attributes(Input.ignored_attrs(),
-      to: Selectors.css_id("number-input:#{assigns.id}:input")
-    )
-  end
-
-  def ignore_increment_trigger(assigns) do
-    JS.ignore_attributes(IncrementTrigger.ignored_attrs(),
-      to: Selectors.css_id("number-input:#{assigns.id}:inc")
-    )
-  end
-
-  def ignore_decrement_trigger(assigns) do
-    JS.ignore_attributes(DecrementTrigger.ignored_attrs(),
-      to: Selectors.css_id("number-input:#{assigns.id}:dec")
-    )
   end
 
   @spec root(Root.t()) :: map()

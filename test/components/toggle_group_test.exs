@@ -141,7 +141,7 @@ defmodule Corex.ToggleGroupTest do
 
       result = Connect.item(assigns)
       assert result["data-value"] == "opt-1"
-      assert result["data-state"] == "off"
+      refute result["data-pressed"]
     end
 
     test "returns item attributes when on" do
@@ -157,7 +157,7 @@ defmodule Corex.ToggleGroupTest do
       }
 
       result = Connect.item(assigns)
-      assert result["data-state"] == "on"
+      assert result["data-pressed"] == ""
     end
   end
 end

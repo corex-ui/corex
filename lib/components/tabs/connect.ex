@@ -4,11 +4,17 @@ defmodule Corex.Tabs.Connect do
 
   use Corex.Component, :connect
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "tabs",
+    parts: [
+      root: "tabs-{{id}}-root",
+      list: "tabs-{{id}}-list",
+      trigger: "tabs-{{id}}-trigger-{{value}}",
+      indicator: "tabs-{{id}}-indicator",
+      content: "tabs-{{id}}-content-{{value}}"
+    ]
 
   alias Corex.Tabs.Anatomy.{Content, Indicator, List, Props, Root, Trigger}
-
-  alias Phoenix.LiveView.JS
 
   defp root_id(id), do: "tabs-#{id}-root"
   defp list_id(id), do: "tabs-#{id}-list"
@@ -52,10 +58,6 @@ defmodule Corex.Tabs.Connect do
     |> put_dir_attr(assigns.dir)
   end
 
-  def ignore_root(%Root{} = assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(), to: Selectors.css_id(root_id(assigns.id)))
-  end
-
   @spec list(List.t()) :: map()
   def list(assigns) do
     %{
@@ -65,12 +67,6 @@ defmodule Corex.Tabs.Connect do
       "id" => list_id(assigns.id)
     }
     |> put_dir_attr(assigns.dir)
-  end
-
-  def ignore_list(%List{} = assigns) do
-    JS.ignore_attributes(List.ignored_attrs(),
-      to: Selectors.css_id(list_id(assigns.id))
-    )
   end
 
   @spec trigger(Trigger.t()) :: map()
@@ -98,12 +94,6 @@ defmodule Corex.Tabs.Connect do
     |> put_dir_attr(assigns.dir)
   end
 
-  def ignore_trigger(%Trigger{} = assigns) do
-    JS.ignore_attributes(Trigger.ignored_attrs(),
-      to: Selectors.css_id(trigger_id(assigns.id, assigns.value))
-    )
-  end
-
   @spec indicator(Indicator.t()) :: map()
   def indicator(assigns) do
     data_state = if assigns.values != [], do: "open", else: "closed"
@@ -117,12 +107,6 @@ defmodule Corex.Tabs.Connect do
       "id" => indicator_id(assigns.id)
     }
     |> put_dir_attr(assigns.dir)
-  end
-
-  def ignore_indicator(%Indicator{} = assigns) do
-    JS.ignore_attributes(Indicator.ignored_attrs(),
-      to: Selectors.css_id(indicator_id(assigns.id))
-    )
   end
 
   @spec content(Content.t()) :: map()
@@ -142,11 +126,5 @@ defmodule Corex.Tabs.Connect do
       "id" => content_id(assigns.id, assigns.value)
     }
     |> put_dir_attr(assigns.dir)
-  end
-
-  def ignore_content(%Content{} = assigns) do
-    JS.ignore_attributes(Content.ignored_attrs(),
-      to: Selectors.css_id(content_id(assigns.id, assigns.value))
-    )
   end
 end

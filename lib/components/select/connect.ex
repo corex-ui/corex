@@ -4,7 +4,55 @@ defmodule Corex.Select.Connect do
 
   use Corex.Component, :connect
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "select",
+    parts: [
+      root: "select:{{id}}",
+      label: "select:{{id}}:label",
+      control: "select:{{id}}:control",
+      trigger: "select:{{id}}:trigger",
+      positioner: "select:{{id}}:positioner",
+      list: "select:{{id}}:list",
+      content: "select:{{id}}:content",
+      hidden_select:
+        {"select:{{id}}:hidden-select",
+         [
+           "data-orientation",
+           "dir",
+           "id",
+           "multiple",
+           "name",
+           "form",
+           "aria-hidden",
+           "tabindex",
+           "disabled",
+           "data-state",
+           "data-focus",
+           "data-focus-visible"
+         ]},
+      value_input:
+        {"select:{{id}}:value-input",
+         [
+           "id",
+           "data-orientation",
+           "dir",
+           "name",
+           "form",
+           "value",
+           "type",
+           "hidden",
+           "aria-hidden",
+           "autocomplete",
+           "tabindex",
+           "data-focus",
+           "data-focus-visible"
+         ]},
+      item_group: "select:{{id}}:item-group:{{group_id}}",
+      item_group_label: "select:{{id}}:item-group-label:{{group_id}}",
+      item: "select:{{id}}:item:{{value}}",
+      item_text: "select:{{id}}:item-text:{{value}}",
+      item_indicator: "select:{{id}}:item-indicator:{{value}}"
+    ]
 
   alias Corex.Select.Anatomy.{
     Content,
@@ -29,8 +77,6 @@ defmodule Corex.Select.Connect do
   alias Corex.FormField
 
   alias Corex.ValueBinding
-
-  alias Phoenix.LiveView.JS
 
   @spec props(Props.t()) :: map()
   def props(assigns) do
@@ -96,12 +142,6 @@ defmodule Corex.Select.Connect do
     |> put_dir_attr(dir)
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("select:#{assigns.id}")
-    )
-  end
-
   @spec label(Label.t()) :: map()
   def label(assigns) do
     orientation = Map.get(assigns, :orientation, "vertical")
@@ -118,12 +158,6 @@ defmodule Corex.Select.Connect do
     }
   end
 
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("select:#{assigns.id}:label")
-    )
-  end
-
   @spec control(Control.t()) :: map()
   def control(assigns) do
     orientation = Map.get(assigns, :orientation, "vertical")
@@ -136,12 +170,6 @@ defmodule Corex.Select.Connect do
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid)
     }
-  end
-
-  def ignore_control(assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("select:#{assigns.id}:control")
-    )
   end
 
   @spec trigger(Trigger.t()) :: map()
@@ -159,12 +187,6 @@ defmodule Corex.Select.Connect do
     }
   end
 
-  def ignore_trigger(assigns) do
-    JS.ignore_attributes(Trigger.ignored_attrs(),
-      to: Selectors.css_id("select:#{assigns.id}:trigger")
-    )
-  end
-
   @spec positioner(Positioner.t()) :: map()
   def positioner(assigns) do
     orientation = Map.get(assigns, :orientation, "vertical")
@@ -177,12 +199,6 @@ defmodule Corex.Select.Connect do
         "position:fixed;isolation:isolate;width:var(--reference-width);pointer-events:none;top:0px;left:0px;transform:translate3d(0, -100vh, 0);z-index:var(--z-index);",
       "id" => "select:#{assigns.id}:positioner"
     }
-  end
-
-  def ignore_positioner(assigns) do
-    JS.ignore_attributes(Positioner.ignored_attrs(),
-      to: Selectors.css_id("select:#{assigns.id}:positioner")
-    )
   end
 
   @spec content(Content.t()) :: map()
@@ -211,18 +227,6 @@ defmodule Corex.Select.Connect do
     }
   end
 
-  def ignore_list(assigns) do
-    JS.ignore_attributes(List.ignored_attrs(),
-      to: Selectors.css_id("select:#{assigns.id}:list")
-    )
-  end
-
-  def ignore_content(assigns) do
-    JS.ignore_attributes(Content.ignored_attrs(),
-      to: Selectors.css_id("select:#{assigns.id}:content")
-    )
-  end
-
   @spec hidden_select(HiddenSelect.t()) :: map()
   def hidden_select(assigns) do
     orientation = Map.get(assigns, :orientation, "vertical")
@@ -236,12 +240,6 @@ defmodule Corex.Select.Connect do
       "tabindex" => -1,
       "style" => visually_hidden_style()
     }
-  end
-
-  def ignore_hidden_select(assigns) do
-    JS.ignore_attributes(HiddenSelect.ignored_attrs(),
-      to: Selectors.css_id("select:#{assigns.id}:hidden-select")
-    )
   end
 
   @spec value_input(ValueInput.t()) :: map()
@@ -261,12 +259,6 @@ defmodule Corex.Select.Connect do
     }
   end
 
-  def ignore_value_input(assigns) do
-    JS.ignore_attributes(ValueInput.ignored_attrs(),
-      to: Selectors.css_id("select:#{assigns.id}:value-input")
-    )
-  end
-
   @spec item_group(ItemGroup.t()) :: map()
   def item_group(assigns) do
     %{
@@ -278,12 +270,6 @@ defmodule Corex.Select.Connect do
     }
   end
 
-  def ignore_item_group(assigns) do
-    JS.ignore_attributes(ItemGroup.ignored_attrs(),
-      to: Selectors.css_id("select:#{assigns.id}:item-group:#{assigns.group_id}")
-    )
-  end
-
   @spec item_group_label(ItemGroupLabel.t()) :: map()
   def item_group_label(assigns) do
     %{
@@ -293,12 +279,6 @@ defmodule Corex.Select.Connect do
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "select:#{assigns.id}:item-group-label:#{assigns.group_id}"
     }
-  end
-
-  def ignore_item_group_label(assigns) do
-    JS.ignore_attributes(ItemGroupLabel.ignored_attrs(),
-      to: Selectors.css_id("select:#{assigns.id}:item-group-label:#{assigns.group_id}")
-    )
   end
 
   @spec item(Item.t()) :: map()
@@ -314,12 +294,6 @@ defmodule Corex.Select.Connect do
     ItemNav.put_item_nav_attrs(base, assigns)
   end
 
-  def ignore_item(assigns) do
-    JS.ignore_attributes(Item.ignored_attrs(),
-      to: Selectors.css_id("select:#{assigns.id}:item:#{assigns.value}")
-    )
-  end
-
   @spec item_text(ItemText.t()) :: map()
   def item_text(assigns) do
     %{
@@ -329,12 +303,6 @@ defmodule Corex.Select.Connect do
     }
   end
 
-  def ignore_item_text(assigns) do
-    JS.ignore_attributes(ItemText.ignored_attrs(),
-      to: Selectors.css_id("select:#{assigns.id}:item-text:#{assigns.value}")
-    )
-  end
-
   @spec item_indicator(ItemIndicator.t()) :: map()
   def item_indicator(assigns) do
     %{
@@ -342,11 +310,5 @@ defmodule Corex.Select.Connect do
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "select:#{assigns.id}:item-indicator:#{assigns.value}"
     }
-  end
-
-  def ignore_item_indicator(assigns) do
-    JS.ignore_attributes(ItemIndicator.ignored_attrs(),
-      to: Selectors.css_id("select:#{assigns.id}:item-indicator:#{assigns.value}")
-    )
   end
 end

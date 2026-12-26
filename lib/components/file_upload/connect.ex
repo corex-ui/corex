@@ -3,7 +3,17 @@ defmodule Corex.FileUpload.Connect do
   use Corex.Connect.Mounted
   use Corex.Component, :connect
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "file-upload",
+    parts: [
+      root: "file:{{id}}",
+      label: "file:{{id}}:label",
+      dropzone: "file:{{id}}:dropzone",
+      hidden_input: {"file:{{id}}:input", "hiddenInput"},
+      input_sentinel: {"file:{{id}}:sentinel", ["id", "type", "name", "form", "value"]},
+      trigger: "file:{{id}}:trigger",
+      item_group: "file:{{id}}:item-group:{{type}}"
+    ]
 
   alias Corex.FormField
 
@@ -17,8 +27,6 @@ defmodule Corex.FileUpload.Connect do
     Root,
     Trigger
   }
-
-  alias Phoenix.LiveView.JS
 
   defp zid(id), do: "file:#{id}"
 
@@ -64,44 +72,6 @@ defmodule Corex.FileUpload.Connect do
 
   defp maybe_put_submit_name(attrs, nil), do: attrs
   defp maybe_put_submit_name(attrs, name), do: Map.put(attrs, "data-submit-name", name)
-
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(), to: Selectors.css_id(zid(assigns.id)))
-  end
-
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(), to: Selectors.css_id("#{zid(assigns.id)}:label"))
-  end
-
-  def ignore_dropzone(assigns) do
-    JS.ignore_attributes(Dropzone.ignored_attrs(),
-      to: Selectors.css_id("#{zid(assigns.id)}:dropzone")
-    )
-  end
-
-  def ignore_hidden_input(assigns) do
-    JS.ignore_attributes(HiddenInput.ignored_attrs(),
-      to: Selectors.css_id("#{zid(assigns.id)}:input")
-    )
-  end
-
-  def ignore_input_sentinel(assigns) do
-    JS.ignore_attributes(InputSentinel.ignored_attrs(),
-      to: Selectors.css_id("#{zid(assigns.id)}:sentinel")
-    )
-  end
-
-  def ignore_trigger(assigns) do
-    JS.ignore_attributes(Trigger.ignored_attrs(),
-      to: Selectors.css_id("#{zid(assigns.id)}:trigger")
-    )
-  end
-
-  def ignore_item_group(assigns) do
-    JS.ignore_attributes(ItemGroup.ignored_attrs(),
-      to: Selectors.css_id("#{zid(assigns.id)}:item-group:#{assigns.type}")
-    )
-  end
 
   @spec root(Root.t()) :: map()
   def root(assigns) do

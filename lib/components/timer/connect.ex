@@ -4,6 +4,18 @@ defmodule Corex.Timer.Connect do
 
   use Corex.Component, :connect
 
+  use Corex.Spec.Ignore,
+    scope: "timer",
+    parts: [
+      root: "timer:{{id}}:root",
+      area: "timer:{{id}}:area",
+      control: "timer:{{id}}:control",
+      item: "timer:{{id}}:item:{{type}}",
+      segment: {"timer:{{id}}:segment:{{type}}", ["hidden", "id", "data-type"]},
+      item_label: "timer:{{id}}:label:{{type}}",
+      action_trigger: "timer:{{id}}:action:{{action}}"
+    ]
+
   alias Corex.Selectors
 
   alias Corex.Timer.Anatomy.{
@@ -85,12 +97,6 @@ defmodule Corex.Timer.Connect do
     }
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("timer:#{assigns.id}:root")
-    )
-  end
-
   @spec area(Area.t()) :: map()
   def area(assigns) do
     %{
@@ -101,12 +107,6 @@ defmodule Corex.Timer.Connect do
     }
   end
 
-  def ignore_area(assigns) do
-    JS.ignore_attributes(Area.ignored_attrs(),
-      to: Selectors.css_id("timer:#{assigns.id}:area")
-    )
-  end
-
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
@@ -115,12 +115,6 @@ defmodule Corex.Timer.Connect do
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
     }
-  end
-
-  def ignore_control(assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("timer:#{assigns.id}:control")
-    )
   end
 
   @spec item(Item.t()) :: map()
@@ -152,13 +146,6 @@ defmodule Corex.Timer.Connect do
     end
   end
 
-  def ignore_item(assigns) do
-    JS.ignore_attributes(
-      Item.ignored_attrs(),
-      to: Selectors.css_id("timer:#{assigns.id}:item:#{assigns.type}")
-    )
-  end
-
   @spec segment(Segment.t()) :: map()
   def segment(assigns) do
     base = %{
@@ -174,13 +161,6 @@ defmodule Corex.Timer.Connect do
     end
   end
 
-  def ignore_segment(assigns) do
-    JS.ignore_attributes(
-      Segment.ignored_attrs(),
-      to: Selectors.css_id("timer:#{assigns.id}:segment:#{assigns.type}")
-    )
-  end
-
   @spec item_label(ItemLabel.t()) :: map()
   def item_label(assigns) do
     %{
@@ -190,13 +170,6 @@ defmodule Corex.Timer.Connect do
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
     }
-  end
-
-  def ignore_item_label(assigns) do
-    JS.ignore_attributes(
-      ItemLabel.ignored_attrs(),
-      to: Selectors.css_id("timer:#{assigns.id}:label:#{assigns.type}")
-    )
   end
 
   @spec separator(Separator.t()) :: map()
@@ -217,7 +190,9 @@ defmodule Corex.Timer.Connect do
   end
 
   def ignore_separator(assigns) do
-    JS.ignore_attributes(Separator.ignored_attrs(), to: Selectors.css_id(assigns.id))
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("timer", "separator"),
+      to: Selectors.css_id(assigns.id)
+    )
   end
 
   defp action_label("start"), do: "Start"
@@ -243,12 +218,5 @@ defmodule Corex.Timer.Connect do
     else
       base
     end
-  end
-
-  def ignore_action_trigger(assigns) do
-    JS.ignore_attributes(
-      ActionTrigger.ignored_attrs(),
-      to: Selectors.css_id("timer:#{assigns.id}:action:#{assigns.action}")
-    )
   end
 end

@@ -28,6 +28,7 @@ defmodule Corex.Spec.Data do
           "data-disabled" => "state",
           "data-orientation" => "props",
           "data-state" => "state",
+          "data-value" => "props",
           "dir" => "structure",
           "hidden" => "state",
           "id" => "structure",
@@ -55,6 +56,7 @@ defmodule Corex.Spec.Data do
           "data-controls" => "props",
           "data-orientation" => "props",
           "data-state" => "state",
+          "data-value" => "props",
           "dir" => "structure",
           "disabled" => "structure",
           "id" => "structure",
@@ -101,6 +103,7 @@ defmodule Corex.Spec.Data do
           "data-angle-slider-marker" => "props",
           "data-disabled" => "state",
           "data-state" => "state",
+          "data-value" => "props",
           "dir" => "structure",
           "style" => "state"
         },
@@ -591,6 +594,7 @@ defmodule Corex.Spec.Data do
         },
         "hiddenInput" => %{
           "aria-hidden" => "structure",
+          "data-combobox-hidden-input" => "props",
           "disabled" => "structure",
           "form" => "structure",
           "id" => "structure",
@@ -930,6 +934,7 @@ defmodule Corex.Spec.Data do
           "aria-haspopup" => "structure",
           "data-dialog-trigger" => "props",
           "data-state" => "state",
+          "data-value" => "props",
           "dir" => "structure",
           "id" => "structure",
           "type" => "structure"
@@ -951,6 +956,7 @@ defmodule Corex.Spec.Data do
         "preview" => %{
           "data-disabled" => "state",
           "data-editable-preview" => "props",
+          "data-value" => "props",
           "dir" => "structure",
           "hidden" => "state",
           "id" => "structure",
@@ -1266,6 +1272,7 @@ defmodule Corex.Spec.Data do
           "data-placement" => "state",
           "data-side" => "props",
           "data-state" => "state",
+          "data-value" => "props",
           "dir" => "structure",
           "hidden" => "state",
           "id" => "structure",
@@ -1276,6 +1283,7 @@ defmodule Corex.Spec.Data do
         "contextTrigger" => %{
           "data-menu-context-trigger" => "props",
           "data-state" => "state",
+          "data-value" => "props",
           "dir" => "structure",
           "id" => "structure",
           "style" => "state"
@@ -1305,7 +1313,12 @@ defmodule Corex.Spec.Data do
           "spellcheck" => "structure",
           "type" => "structure"
         },
-        "item" => %{"data-menu-item" => "props", "id" => "structure", "role" => "structure"},
+        "item" => %{
+          "data-menu-item" => "props",
+          "data-value" => "props",
+          "id" => "structure",
+          "role" => "structure"
+        },
         "itemGroup" => %{
           "aria-labelledby" => "structure",
           "data-menu-item-group" => "props",
@@ -1347,6 +1360,7 @@ defmodule Corex.Spec.Data do
           "data-placement" => "state",
           "data-side" => "props",
           "data-state" => "state",
+          "data-value" => "props",
           "dir" => "structure",
           "id" => "structure",
           "type" => "structure"
@@ -1491,6 +1505,7 @@ defmodule Corex.Spec.Data do
           "aria-disabled" => "state",
           "aria-label" => "structure",
           "data-disabled" => "state",
+          "data-index" => "props",
           "data-pagination-item" => "props",
           "dir" => "structure",
           "id" => "structure",
@@ -1610,6 +1625,7 @@ defmodule Corex.Spec.Data do
           "data-radio-group-item" => "props",
           "data-readonly" => "state",
           "data-state" => "state",
+          "data-value" => "props",
           "dir" => "structure",
           "for" => "structure",
           "id" => "structure"
@@ -1843,7 +1859,8 @@ defmodule Corex.Spec.Data do
           "name" => "structure",
           "readonly" => "structure",
           "required" => "structure",
-          "type" => "structure"
+          "type" => "structure",
+          "value" => "structure"
         },
         "label" => %{
           "data-disabled" => "state",
@@ -1911,6 +1928,7 @@ defmodule Corex.Spec.Data do
           "data-orientation" => "props",
           "data-slider-marker" => "props",
           "data-state" => "state",
+          "data-value" => "props",
           "dir" => "structure",
           "role" => "structure",
           "style" => "state"
@@ -2050,6 +2068,7 @@ defmodule Corex.Spec.Data do
           "data-activation-direction" => "props",
           "data-orientation" => "props",
           "data-tabs-content" => "props",
+          "data-value" => "props",
           "dir" => "structure",
           "hidden" => "state",
           "id" => "structure",
@@ -2083,6 +2102,7 @@ defmodule Corex.Spec.Data do
           "data-activation-direction" => "props",
           "data-orientation" => "props",
           "data-tabs-trigger" => "props",
+          "data-value" => "props",
           "dir" => "structure",
           "id" => "structure",
           "role" => "structure",
@@ -2112,10 +2132,12 @@ defmodule Corex.Spec.Data do
           "tabindex" => "state"
         },
         "hiddenInput" => %{
+          "data-tags-input-hidden-input" => "props",
           "disabled" => "structure",
           "form" => "structure",
           "hidden" => "state",
           "id" => "structure",
+          "name" => "structure",
           "readonly" => "structure",
           "required" => "structure",
           "type" => "structure",
@@ -2139,6 +2161,7 @@ defmodule Corex.Spec.Data do
         "item" => %{
           "data-disabled" => "state",
           "data-tags-input-item" => "props",
+          "data-value" => "props",
           "dir" => "structure"
         },
         "itemInput" => %{
@@ -2154,6 +2177,7 @@ defmodule Corex.Spec.Data do
         "itemPreview" => %{
           "data-disabled" => "state",
           "data-tags-input-item-preview" => "props",
+          "data-value" => "props",
           "dir" => "structure",
           "hidden" => "state",
           "id" => "structure"
@@ -2248,7 +2272,9 @@ defmodule Corex.Spec.Data do
           "aria-pressed" => "state",
           "data-disabled" => "state",
           "data-orientation" => "props",
+          "data-pressed" => "state",
           "data-toggle-group-item" => "props",
+          "data-value" => "props",
           "dir" => "structure",
           "disabled" => "structure",
           "id" => "structure",
@@ -2286,6 +2312,7 @@ defmodule Corex.Spec.Data do
           "data-side" => "props",
           "data-state" => "state",
           "data-tooltip-content" => "props",
+          "data-value" => "props",
           "dir" => "structure",
           "hidden" => "state",
           "id" => "structure",
@@ -2302,6 +2329,7 @@ defmodule Corex.Spec.Data do
           "data-expanded" => "state",
           "data-state" => "state",
           "data-tooltip-trigger" => "props",
+          "data-value" => "props",
           "dir" => "structure",
           "id" => "structure"
         },

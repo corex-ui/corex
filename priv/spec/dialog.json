@@ -11,6 +11,7 @@
         "aria-haspopup": "structure",
         "data-dialog-trigger": "props",
         "data-state": "state",
+        "data-value": "props",
         "dir": "structure",
         "id": "structure",
         "type": "structure"

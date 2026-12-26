@@ -4,9 +4,19 @@ defmodule Corex.Dialog.Connect do
 
   use Corex.Component, :connect
 
-  alias Corex.Animation.Scale
+  use Corex.Spec.Ignore,
+    scope: "dialog",
+    parts: [
+      trigger: "dialog:{{id}}:trigger",
+      backdrop: "dialog:{{id}}:backdrop",
+      positioner: "dialog:{{id}}:positioner",
+      content: "dialog:{{id}}:content",
+      title: "dialog:{{id}}:title",
+      description: "dialog:{{id}}:description",
+      close_trigger: "dialog:{{id}}:close-trigger"
+    ]
 
-  alias Corex.Selectors
+  alias Corex.Animation.Scale
 
   alias Corex.Dialog.Anatomy.{
     Backdrop,
@@ -18,8 +28,6 @@ defmodule Corex.Dialog.Connect do
     Title,
     Trigger
   }
-
-  alias Phoenix.LiveView.JS
 
   @spec props(Props.t()) :: map()
   def props(assigns) do
@@ -69,12 +77,6 @@ defmodule Corex.Dialog.Connect do
     }
   end
 
-  def ignore_trigger(assigns) do
-    JS.ignore_attributes(Trigger.ignored_attrs(),
-      to: Selectors.css_id("dialog:#{assigns.id}:trigger")
-    )
-  end
-
   @spec backdrop(Backdrop.t(), String.t()) :: map()
   def backdrop(assigns, animation \\ "instant") do
     base = %{
@@ -91,12 +93,6 @@ defmodule Corex.Dialog.Connect do
     end
   end
 
-  def ignore_backdrop(assigns) do
-    JS.ignore_attributes(Backdrop.ignored_attrs(),
-      to: Selectors.css_id("dialog:#{assigns.id}:backdrop")
-    )
-  end
-
   @spec positioner(Positioner.t()) :: map()
   def positioner(assigns) do
     %{
@@ -105,12 +101,6 @@ defmodule Corex.Dialog.Connect do
       "dir" => Map.get(assigns, :dir),
       "id" => "dialog:#{assigns.id}:positioner"
     }
-  end
-
-  def ignore_positioner(assigns) do
-    JS.ignore_attributes(Positioner.ignored_attrs(),
-      to: Selectors.css_id("dialog:#{assigns.id}:positioner")
-    )
   end
 
   @spec content(Content.t(), String.t()) :: map()
@@ -144,12 +134,6 @@ defmodule Corex.Dialog.Connect do
     end
   end
 
-  def ignore_content(assigns) do
-    JS.ignore_attributes(Content.ignored_attrs(),
-      to: Selectors.css_id("dialog:#{assigns.id}:content")
-    )
-  end
-
   @spec title(Title.t()) :: map()
   def title(assigns) do
     %{
@@ -157,12 +141,6 @@ defmodule Corex.Dialog.Connect do
       "dir" => Map.get(assigns, :dir),
       "id" => "dialog:#{assigns.id}:title"
     }
-  end
-
-  def ignore_title(assigns) do
-    JS.ignore_attributes(Title.ignored_attrs(),
-      to: Selectors.css_id("dialog:#{assigns.id}:title")
-    )
   end
 
   @spec description(Description.t()) :: map()
@@ -174,12 +152,6 @@ defmodule Corex.Dialog.Connect do
     }
   end
 
-  def ignore_description(assigns) do
-    JS.ignore_attributes(Description.ignored_attrs(),
-      to: Selectors.css_id("dialog:#{assigns.id}:description")
-    )
-  end
-
   @spec close_trigger(CloseTrigger.t()) :: map()
   def close_trigger(assigns) do
     %{
@@ -189,11 +161,5 @@ defmodule Corex.Dialog.Connect do
       "id" => "dialog:#{assigns.id}:close-trigger",
       "aria-label" => assigns.aria_label
     }
-  end
-
-  def ignore_close_trigger(assigns) do
-    JS.ignore_attributes(CloseTrigger.ignored_attrs(),
-      to: Selectors.css_id("dialog:#{assigns.id}:close-trigger")
-    )
   end
 end

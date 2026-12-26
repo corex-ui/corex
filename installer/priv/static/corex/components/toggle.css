@@ -31,7 +31,7 @@
   }
 
   .toggle[data-toggle-dual-label]
-    [data-toggle-root][data-state="off"]
+    [data-toggle-root]:not([data-pressed])
     > span[data-pressed] {
     display: none;
   }

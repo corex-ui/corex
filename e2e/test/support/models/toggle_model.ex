@@ -149,7 +149,7 @@ defmodule E2eWeb.ToggleModel do
         )
       )
 
-    Wallaby.Element.attr(el, "data-state")
+    toggle_pressed_state(el)
   end
 
   def toggle_root_data_state_by_host_id(session, host_dom_id) when is_binary(host_dom_id) do
@@ -163,7 +163,11 @@ defmodule E2eWeb.ToggleModel do
         css(~s|##{host_dom_id} [data-toggle-root]|, visible: :any)
       )
 
-    Wallaby.Element.attr(el, "data-state")
+    toggle_pressed_state(el)
+  end
+
+  defp toggle_pressed_state(el) do
+    if Wallaby.Element.attr(el, "data-pressed") != nil, do: "on", else: "off"
   end
 
   def click_playground_disabled_switch(session) do

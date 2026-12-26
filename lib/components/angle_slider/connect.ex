@@ -4,7 +4,18 @@ defmodule Corex.AngleSlider.Connect do
 
   use Corex.Component, :connect
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "angle-slider",
+    parts: [
+      root: "angle-slider:{{id}}",
+      label: "angle-slider:{{id}}:label",
+      hidden_input: "angle-slider:{{id}}:input",
+      control: "angle-slider:{{id}}:control",
+      thumb: "angle-slider:{{id}}:thumb",
+      value_text: "angle-slider:{{id}}:value-text",
+      marker_group: "angle-slider:{{id}}:marker-group",
+      marker: "angle-slider:{{id}}:marker:{{value}}"
+    ]
 
   alias Corex.FormField
 
@@ -21,8 +32,6 @@ defmodule Corex.AngleSlider.Connect do
     Value,
     ValueText
   }
-
-  alias Phoenix.LiveView.JS
 
   defp orientation(assigns), do: Map.get(assigns, :orientation, "horizontal")
 
@@ -100,12 +109,6 @@ defmodule Corex.AngleSlider.Connect do
     }
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("angle-slider:#{assigns.id}")
-    )
-  end
-
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
@@ -118,12 +121,6 @@ defmodule Corex.AngleSlider.Connect do
       "data-invalid" => presence_attr(assigns.invalid),
       "data-readonly" => presence_attr(assigns.read_only)
     }
-  end
-
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("angle-slider:#{assigns.id}:label")
-    )
   end
 
   @spec hidden_input(HiddenInput.t()) :: map()
@@ -148,12 +145,6 @@ defmodule Corex.AngleSlider.Connect do
     end
   end
 
-  def ignore_hidden_input(assigns) do
-    JS.ignore_attributes(HiddenInput.ignored_attrs(),
-      to: Selectors.css_id("angle-slider:#{assigns.id}:input")
-    )
-  end
-
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
@@ -166,12 +157,6 @@ defmodule Corex.AngleSlider.Connect do
       "data-invalid" => presence_attr(assigns.invalid),
       "data-readonly" => presence_attr(assigns.read_only)
     }
-  end
-
-  def ignore_control(assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("angle-slider:#{assigns.id}:control")
-    )
   end
 
   @spec thumb(Thumb.t()) :: map()
@@ -194,12 +179,6 @@ defmodule Corex.AngleSlider.Connect do
     |> maybe_put("tabindex", if(assigns.disabled in [nil, false], do: "0"))
   end
 
-  def ignore_thumb(assigns) do
-    JS.ignore_attributes(Thumb.ignored_attrs(),
-      to: Selectors.css_id("angle-slider:#{assigns.id}:thumb")
-    )
-  end
-
   @spec value_text(ValueText.t()) :: map()
   def value_text(assigns) do
     %{
@@ -207,12 +186,6 @@ defmodule Corex.AngleSlider.Connect do
       "dir" => assigns.dir,
       "id" => "angle-slider:#{assigns.id}:value-text"
     }
-  end
-
-  def ignore_value_text(assigns) do
-    JS.ignore_attributes(ValueText.ignored_attrs(),
-      to: Selectors.css_id("angle-slider:#{assigns.id}:value-text")
-    )
   end
 
   @spec value(Value.t()) :: map()
@@ -238,12 +211,6 @@ defmodule Corex.AngleSlider.Connect do
     }
   end
 
-  def ignore_marker_group(assigns) do
-    JS.ignore_attributes(MarkerGroup.ignored_attrs(),
-      to: Selectors.css_id("angle-slider:#{assigns.id}:marker-group")
-    )
-  end
-
   @spec marker(Marker.t()) :: map()
   def marker(assigns) do
     slider_value = effective_angle_value(assigns.slider_value)
@@ -267,11 +234,5 @@ defmodule Corex.AngleSlider.Connect do
         "--marker-value:#{format_number(assigns.value)};--marker-display-value:#{format_number(marker_display)};rotate:calc(var(--marker-display-value) * 1deg);",
       "data-disabled" => presence_attr(assigns.disabled)
     }
-  end
-
-  def ignore_marker(assigns) do
-    JS.ignore_attributes(Marker.ignored_attrs(),
-      to: Selectors.css_id("angle-slider:#{assigns.id}:marker:#{assigns.value}")
-    )
   end
 end

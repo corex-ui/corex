@@ -77,7 +77,8 @@
         "name": "structure",
         "readonly": "structure",
         "required": "structure",
-        "type": "structure"
+        "type": "structure",
+        "value": "structure"
       }
     }
   }

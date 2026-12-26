@@ -4,7 +4,20 @@ defmodule Corex.SignaturePad.Connect do
 
   use Corex.Component, :connect
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "signature-pad",
+    parts: [
+      segment: "signature-pad:{{id}}:segment",
+      path:
+        {"signature-pad:{{id}}:path:{{index}}", ["id", "d", "style", "stroke", "fill", "opacity"]},
+      guide: "signature-pad:{{id}}:guide",
+      clear_trigger: "signature-pad:{{id}}:clear-trigger",
+      error: {"signature-pad:{{id}}:error:{{index}}", ["id", "role", "aria-live"]},
+      root: "signature-{{id}}",
+      label: "signature-label-{{id}}",
+      control: "signature-control-{{id}}",
+      hidden_input: "signature-input-{{id}}"
+    ]
 
   alias Corex.FormField
 
@@ -20,8 +33,6 @@ defmodule Corex.SignaturePad.Connect do
     Root,
     Segment
   }
-
-  alias Phoenix.LiveView.JS
 
   defp default_paths_attr(assigns) do
     paths = assigns.paths
@@ -100,12 +111,6 @@ defmodule Corex.SignaturePad.Connect do
     }
   end
 
-  def ignore_root(%Root{} = assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id(zag_root_id(assigns.id))
-    )
-  end
-
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
@@ -113,12 +118,6 @@ defmodule Corex.SignaturePad.Connect do
       "dir" => assigns.dir,
       "id" => zag_label_id(assigns.id)
     }
-  end
-
-  def ignore_label(%Label{} = assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id(zag_label_id(assigns.id))
-    )
   end
 
   @spec control(Control.t()) :: map()
@@ -130,12 +129,6 @@ defmodule Corex.SignaturePad.Connect do
     }
   end
 
-  def ignore_control(%Control{} = assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id(zag_control_id(assigns.id))
-    )
-  end
-
   @spec segment(Segment.t()) :: map()
   def segment(assigns) do
     %{
@@ -143,12 +136,6 @@ defmodule Corex.SignaturePad.Connect do
       "dir" => assigns.dir,
       "id" => "signature-pad:#{assigns.id}:segment"
     }
-  end
-
-  def ignore_segment(%Segment{} = assigns) do
-    JS.ignore_attributes(Segment.ignored_attrs(),
-      to: Selectors.css_id("signature-pad:#{assigns.id}:segment")
-    )
   end
 
   @spec path(Path.t()) :: map()
@@ -159,12 +146,6 @@ defmodule Corex.SignaturePad.Connect do
     }
   end
 
-  def ignore_path(%Path{} = assigns) do
-    JS.ignore_attributes(Path.ignored_attrs(),
-      to: Selectors.css_id("signature-pad:#{assigns.id}:path:#{assigns.index}")
-    )
-  end
-
   @spec guide(Guide.t()) :: map()
   def guide(assigns) do
     %{
@@ -172,12 +153,6 @@ defmodule Corex.SignaturePad.Connect do
       "dir" => assigns.dir,
       "id" => "signature-pad:#{assigns.id}:guide"
     }
-  end
-
-  def ignore_guide(%Guide{} = assigns) do
-    JS.ignore_attributes(Guide.ignored_attrs(),
-      to: Selectors.css_id("signature-pad:#{assigns.id}:guide")
-    )
   end
 
   @spec clear_trigger(ClearTrigger.t()) :: map()
@@ -195,12 +170,6 @@ defmodule Corex.SignaturePad.Connect do
     else
       Map.put(base, "hidden", "true")
     end
-  end
-
-  def ignore_clear_trigger(%ClearTrigger{} = assigns) do
-    JS.ignore_attributes(ClearTrigger.ignored_attrs(),
-      to: Selectors.css_id("signature-pad:#{assigns.id}:clear-trigger")
-    )
   end
 
   @spec hidden_input(HiddenInput.t()) :: map()
@@ -228,23 +197,11 @@ defmodule Corex.SignaturePad.Connect do
   defp maybe_put_input_form(attrs, nil), do: attrs
   defp maybe_put_input_form(attrs, form), do: Map.put(attrs, "form", form)
 
-  def ignore_hidden_input(%HiddenInput{} = assigns) do
-    JS.ignore_attributes(HiddenInput.ignored_attrs(),
-      to: Selectors.css_id(zag_hidden_input_id(assigns.id))
-    )
-  end
-
   @spec error(Error.t()) :: map()
   def error(assigns) do
     %{
       "data-signature-pad-error" => assigns.id,
       "id" => "signature-pad:#{assigns.id}:error:#{assigns.index}"
     }
-  end
-
-  def ignore_error(%Error{} = assigns) do
-    JS.ignore_attributes(Error.ignored_attrs(),
-      to: Selectors.css_id("signature-pad:#{assigns.id}:error:#{assigns.index}")
-    )
   end
 end

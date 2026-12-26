@@ -4,6 +4,24 @@ defmodule Corex.Combobox.Connect do
 
   use Corex.Component, [:connect, :api]
 
+  use Corex.Spec.Ignore,
+    scope: "combobox",
+    parts: [
+      root: "combobox:{{id}}",
+      label: "combobox:{{id}}:label",
+      control: "combobox:{{id}}:control",
+      input: "combobox:{{id}}:input",
+      trigger: "combobox:{{id}}:toggle-btn",
+      clear_trigger: "combobox:{{id}}:clear-btn",
+      positioner: "combobox:{{id}}:popper",
+      content: "combobox:{{id}}:content",
+      list: "combobox:{{id}}:list",
+      item_group: "combobox:{{id}}:optgroup:{{group_id}}",
+      item_group_label: "combobox:{{id}}:optgroup-label:{{html_for}}",
+      item: "combobox:{{id}}:option:{{value}}",
+      empty: "combobox:{{id}}:empty"
+    ]
+
   alias Corex.Selectors
 
   alias Corex.Combobox.Anatomy.{
@@ -137,12 +155,6 @@ defmodule Corex.Combobox.Connect do
     }
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}")
-    )
-  end
-
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
@@ -159,12 +171,6 @@ defmodule Corex.Combobox.Connect do
     }
   end
 
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:label")
-    )
-  end
-
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
@@ -175,12 +181,6 @@ defmodule Corex.Combobox.Connect do
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid)
     }
-  end
-
-  def ignore_control(assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:control")
-    )
   end
 
   @spec input(Input.t()) :: map()
@@ -205,12 +205,6 @@ defmodule Corex.Combobox.Connect do
     }
   end
 
-  def ignore_input(assigns) do
-    JS.ignore_attributes(Input.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:input")
-    )
-  end
-
   @spec trigger(Trigger.t()) :: map()
   def trigger(assigns) do
     %{
@@ -222,12 +216,6 @@ defmodule Corex.Combobox.Connect do
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid)
     }
-  end
-
-  def ignore_trigger(assigns) do
-    JS.ignore_attributes(Trigger.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:toggle-btn")
-    )
   end
 
   @spec clear_trigger(ClearTrigger.t()) :: map()
@@ -243,12 +231,6 @@ defmodule Corex.Combobox.Connect do
     }
   end
 
-  def ignore_clear_trigger(assigns) do
-    JS.ignore_attributes(ClearTrigger.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:clear-btn")
-    )
-  end
-
   @spec positioner(Positioner.t()) :: map()
   def positioner(assigns) do
     %{
@@ -258,12 +240,6 @@ defmodule Corex.Combobox.Connect do
       "style" => "display: none;",
       "id" => "combobox:#{assigns.id}:popper"
     }
-  end
-
-  def ignore_positioner(assigns) do
-    JS.ignore_attributes(Positioner.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:popper")
-    )
   end
 
   @spec content(Content.t()) :: map()
@@ -280,12 +256,6 @@ defmodule Corex.Combobox.Connect do
     }
   end
 
-  def ignore_content(assigns) do
-    JS.ignore_attributes(Content.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:content")
-    )
-  end
-
   @spec list(List.t()) :: map()
   def list(assigns) do
     %{
@@ -294,12 +264,6 @@ defmodule Corex.Combobox.Connect do
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "combobox:#{assigns.id}:list"
     }
-  end
-
-  def ignore_list(assigns) do
-    JS.ignore_attributes(List.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:list")
-    )
   end
 
   @spec item_group(ItemGroup.t()) :: map()
@@ -315,12 +279,6 @@ defmodule Corex.Combobox.Connect do
 
   def item_group_template(assigns), do: Map.drop(item_group(assigns), ["id"])
 
-  def ignore_item_group(assigns) do
-    JS.ignore_attributes(ItemGroup.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:optgroup:#{assigns.group_id}")
-    )
-  end
-
   @spec item_group_label(ItemGroupLabel.t()) :: map()
   def item_group_label(assigns) do
     %{
@@ -332,12 +290,6 @@ defmodule Corex.Combobox.Connect do
   end
 
   def item_group_label_template(assigns), do: Map.drop(item_group_label(assigns), ["id"])
-
-  def ignore_item_group_label(assigns) do
-    JS.ignore_attributes(ItemGroupLabel.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:optgroup-label:#{assigns.html_for}")
-    )
-  end
 
   @spec item(Item.t()) :: map()
   def item(assigns) do
@@ -353,12 +305,6 @@ defmodule Corex.Combobox.Connect do
   end
 
   def item_template(assigns), do: Map.drop(item(assigns), ["id"])
-
-  def ignore_item(assigns) do
-    JS.ignore_attributes(Item.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:option:#{assigns.value}")
-    )
-  end
 
   defp item_value(item) when is_map(item) do
     item
@@ -383,7 +329,7 @@ defmodule Corex.Combobox.Connect do
   def ignore_item_text(assigns) do
     val = item_value(assigns.item)
 
-    JS.ignore_attributes(ItemText.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("combobox", "itemText"),
       to: Selectors.css_id("combobox:#{assigns.id}:item-text:#{val}")
     )
   end
@@ -405,7 +351,7 @@ defmodule Corex.Combobox.Connect do
   def ignore_item_indicator(assigns) do
     val = item_value(assigns.item)
 
-    JS.ignore_attributes(ItemIndicator.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("combobox", "itemIndicator"),
       to: Selectors.css_id("combobox:#{assigns.id}:item-indicator:#{val}")
     )
   end
@@ -421,10 +367,4 @@ defmodule Corex.Combobox.Connect do
   end
 
   def empty_template(assigns), do: Map.drop(empty(assigns), ["id"])
-
-  def ignore_empty(assigns) do
-    JS.ignore_attributes(Empty.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:empty")
-    )
-  end
 end

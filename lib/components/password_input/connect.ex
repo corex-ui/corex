@@ -4,7 +4,16 @@ defmodule Corex.PasswordInput.Connect do
 
   use Corex.Component, :connect
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "password-input",
+    parts: [
+      root: "password-input:{{id}}",
+      label: "password-input:{{id}}:label",
+      control: "password-input:{{id}}:control",
+      input: "p-input-{{id}}-input",
+      visibility_trigger: "password-input:{{id}}:visibility-trigger",
+      indicator: "password-input:{{id}}:indicator"
+    ]
 
   alias Corex.PasswordInput.Anatomy.{
     Control,
@@ -17,8 +26,6 @@ defmodule Corex.PasswordInput.Connect do
   }
 
   alias Corex.FormField
-
-  alias Phoenix.LiveView.JS
 
   defp orientation(assigns), do: Map.get(assigns, :orientation, "horizontal")
 
@@ -45,42 +52,6 @@ defmodule Corex.PasswordInput.Connect do
       "data-on-visibility-change-client" => assigns.on_visibility_change_client
     }
     |> FormField.put_form_field_attrs(assigns)
-  end
-
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("password-input:#{assigns.id}")
-    )
-  end
-
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("password-input:#{assigns.id}:label")
-    )
-  end
-
-  def ignore_control(assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("password-input:#{assigns.id}:control")
-    )
-  end
-
-  def ignore_input(assigns) do
-    JS.ignore_attributes(Input.ignored_attrs(),
-      to: Selectors.css_id("p-input-#{assigns.id}-input")
-    )
-  end
-
-  def ignore_visibility_trigger(assigns) do
-    JS.ignore_attributes(VisibilityTrigger.ignored_attrs(),
-      to: Selectors.css_id("password-input:#{assigns.id}:visibility-trigger")
-    )
-  end
-
-  def ignore_indicator(assigns) do
-    JS.ignore_attributes(Indicator.ignored_attrs(),
-      to: Selectors.css_id("password-input:#{assigns.id}:indicator")
-    )
   end
 
   @spec root(Root.t()) :: map()

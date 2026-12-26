@@ -4,7 +4,23 @@ defmodule Corex.FloatingPanel.Connect do
 
   use Corex.Component, :connect
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "floating-panel",
+    parts: [
+      root:
+        {"floating-panel:{{id}}", ["data-state", "dir", "data-orientation", "id", "data-focus"]},
+      trigger: "floating-panel:{{id}}:trigger",
+      positioner: "floating-panel:{{id}}:positioner",
+      content: "floating-panel:{{id}}:content",
+      title: "floating-panel:{{id}}:title",
+      header: "floating-panel:{{id}}:header",
+      body: "floating-panel:{{id}}:body",
+      drag_trigger: "floating-panel:{{id}}:drag-trigger",
+      resize_trigger: "floating-panel:{{id}}:resize:{{axis}}",
+      close_trigger: "floating-panel:{{id}}:close",
+      control: "floating-panel:{{id}}:control",
+      stage_trigger: "floating-panel:{{id}}:stage:{{stage}}"
+    ]
 
   alias Corex.FloatingPanel.Anatomy.{
     Body,
@@ -21,8 +37,6 @@ defmodule Corex.FloatingPanel.Connect do
     Title,
     Trigger
   }
-
-  alias Phoenix.LiveView.JS
 
   defp encode_size(nil), do: nil
 
@@ -76,12 +90,6 @@ defmodule Corex.FloatingPanel.Connect do
     }
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("floating-panel:#{assigns.id}")
-    )
-  end
-
   @spec trigger(Trigger.t()) :: map()
   def trigger(assigns) do
     base = %{
@@ -95,12 +103,6 @@ defmodule Corex.FloatingPanel.Connect do
     Map.put(base, "data-state", "closed")
   end
 
-  def ignore_trigger(assigns) do
-    JS.ignore_attributes(Trigger.ignored_attrs(),
-      to: Selectors.css_id("floating-panel:#{assigns.id}:trigger")
-    )
-  end
-
   @spec positioner(Positioner.t()) :: map()
   def positioner(assigns) do
     %{
@@ -109,12 +111,6 @@ defmodule Corex.FloatingPanel.Connect do
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
       "id" => "floating-panel:#{assigns.id}:positioner"
     }
-  end
-
-  def ignore_positioner(assigns) do
-    JS.ignore_attributes(Positioner.ignored_attrs(),
-      to: Selectors.css_id("floating-panel:#{assigns.id}:positioner")
-    )
   end
 
   @spec content(Content.t()) :: map()
@@ -129,12 +125,6 @@ defmodule Corex.FloatingPanel.Connect do
     Map.merge(base, %{"data-state" => "closed", "hidden" => ""})
   end
 
-  def ignore_content(assigns) do
-    JS.ignore_attributes(Content.ignored_attrs(),
-      to: Selectors.css_id("floating-panel:#{assigns.id}:content")
-    )
-  end
-
   @spec title(Title.t()) :: map()
   def title(assigns) do
     %{
@@ -143,12 +133,6 @@ defmodule Corex.FloatingPanel.Connect do
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
       "id" => "floating-panel:#{assigns.id}:title"
     }
-  end
-
-  def ignore_title(assigns) do
-    JS.ignore_attributes(Title.ignored_attrs(),
-      to: Selectors.css_id("floating-panel:#{assigns.id}:title")
-    )
   end
 
   @spec header(Header.t()) :: map()
@@ -161,12 +145,6 @@ defmodule Corex.FloatingPanel.Connect do
     }
   end
 
-  def ignore_header(assigns) do
-    JS.ignore_attributes(Header.ignored_attrs(),
-      to: Selectors.css_id("floating-panel:#{assigns.id}:header")
-    )
-  end
-
   @spec body(Body.t()) :: map()
   def body(assigns) do
     %{
@@ -177,12 +155,6 @@ defmodule Corex.FloatingPanel.Connect do
     }
   end
 
-  def ignore_body(assigns) do
-    JS.ignore_attributes(Body.ignored_attrs(),
-      to: Selectors.css_id("floating-panel:#{assigns.id}:body")
-    )
-  end
-
   @spec drag_trigger(DragTrigger.t()) :: map()
   def drag_trigger(assigns) do
     %{
@@ -191,12 +163,6 @@ defmodule Corex.FloatingPanel.Connect do
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
       "id" => "floating-panel:#{assigns.id}:drag-trigger"
     }
-  end
-
-  def ignore_drag_trigger(assigns) do
-    JS.ignore_attributes(DragTrigger.ignored_attrs(),
-      to: Selectors.css_id("floating-panel:#{assigns.id}:drag-trigger")
-    )
   end
 
   @spec resize_trigger(ResizeTrigger.t()) :: map()
@@ -210,12 +176,6 @@ defmodule Corex.FloatingPanel.Connect do
     }
   end
 
-  def ignore_resize_trigger(assigns) do
-    JS.ignore_attributes(ResizeTrigger.ignored_attrs(),
-      to: Selectors.css_id("floating-panel:#{assigns.id}:resize:#{assigns.axis}")
-    )
-  end
-
   @spec close_trigger(CloseTrigger.t()) :: map()
   def close_trigger(assigns) do
     %{
@@ -225,12 +185,6 @@ defmodule Corex.FloatingPanel.Connect do
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
       "id" => "floating-panel:#{assigns.id}:close"
     }
-  end
-
-  def ignore_close_trigger(assigns) do
-    JS.ignore_attributes(CloseTrigger.ignored_attrs(),
-      to: Selectors.css_id("floating-panel:#{assigns.id}:close")
-    )
   end
 
   @spec control(Control.t()) :: map()
@@ -243,12 +197,6 @@ defmodule Corex.FloatingPanel.Connect do
     }
   end
 
-  def ignore_control(assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("floating-panel:#{assigns.id}:control")
-    )
-  end
-
   @spec stage_trigger(StageTrigger.t()) :: map()
   def stage_trigger(assigns) do
     %{
@@ -259,11 +207,5 @@ defmodule Corex.FloatingPanel.Connect do
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
       "id" => "floating-panel:#{assigns.id}:stage:#{assigns.stage}"
     }
-  end
-
-  def ignore_stage_trigger(assigns) do
-    JS.ignore_attributes(StageTrigger.ignored_attrs(),
-      to: Selectors.css_id("floating-panel:#{assigns.id}:stage:#{assigns.stage}")
-    )
   end
 end

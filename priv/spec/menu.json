@@ -28,6 +28,7 @@
         "data-placement": "state",
         "data-side": "props",
         "data-state": "state",
+        "data-value": "props",
         "dir": "structure",
         "hidden": "state",
         "id": "structure",
@@ -40,6 +41,7 @@
       "attrs": {
         "data-menu-context-trigger": "props",
         "data-state": "state",
+        "data-value": "props",
         "dir": "structure",
         "id": "structure",
         "style": "state"
@@ -79,6 +81,7 @@
     "item": {
       "attrs": {
         "data-menu-item": "props",
+        "data-value": "props",
         "id": "structure",
         "role": "structure"
       }
@@ -145,6 +148,7 @@
         "data-placement": "state",
         "data-side": "props",
         "data-state": "state",
+        "data-value": "props",
         "dir": "structure",
         "id": "structure",
         "type": "structure"

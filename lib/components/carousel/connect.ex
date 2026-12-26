@@ -4,6 +4,19 @@ defmodule Corex.Carousel.Connect do
 
   use Corex.Component, :connect
 
+  use Corex.Spec.Ignore,
+    scope: "carousel",
+    parts: [
+      root: "carousel:{{id}}",
+      control: "carousel:{{id}}:control",
+      viewport: "carousel:{{id}}:viewport",
+      item: "carousel:{{id}}:item:{{index}}",
+      prev_trigger: {"carousel:{{id}}:prev", "previousTrigger"},
+      next_trigger: "carousel:{{id}}:next",
+      indicator_group: "carousel:{{id}}:indicator-group",
+      indicator: "carousel:{{id}}:indicator:{{index}}"
+    ]
+
   alias Corex.Carousel.Anatomy.{
     Control,
     Indicator,
@@ -17,10 +30,6 @@ defmodule Corex.Carousel.Connect do
   }
 
   alias Corex.Dataset
-
-  alias Corex.Selectors
-
-  alias Phoenix.LiveView.JS
 
   defp slides_per_move_value(nil), do: nil
   defp slides_per_move_value("auto"), do: "auto"
@@ -81,12 +90,6 @@ defmodule Corex.Carousel.Connect do
     end
   end
 
-  def ignore_root(%Root{} = assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("carousel:#{assigns.id}")
-    )
-  end
-
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
@@ -94,12 +97,6 @@ defmodule Corex.Carousel.Connect do
       "data-orientation" => assigns.orientation || "horizontal",
       "id" => "carousel:#{assigns.id}:control"
     }
-  end
-
-  def ignore_control(%Control{} = assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("carousel:#{assigns.id}:control")
-    )
   end
 
   @spec viewport(ItemGroup.t()) :: map()
@@ -124,12 +121,6 @@ defmodule Corex.Carousel.Connect do
     |> put_dir_attr(assigns.dir)
   end
 
-  def ignore_viewport(%ItemGroup{} = assigns) do
-    JS.ignore_attributes(ItemGroup.ignored_attrs(),
-      to: Selectors.css_id("carousel:#{assigns.id}:viewport")
-    )
-  end
-
   @spec item(Item.t()) :: map()
   def item(assigns) do
     horizontal = (assigns.orientation || "horizontal") == "horizontal"
@@ -151,12 +142,6 @@ defmodule Corex.Carousel.Connect do
     |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  def ignore_item(%Item{} = assigns) do
-    JS.ignore_attributes(Item.ignored_attrs(),
-      to: Selectors.css_id("carousel:#{assigns.id}:item:#{assigns.index}")
-    )
-  end
-
   @spec prev_trigger(PrevTrigger.t()) :: map()
   def prev_trigger(assigns) do
     base = %{
@@ -171,12 +156,6 @@ defmodule Corex.Carousel.Connect do
     else
       base
     end
-  end
-
-  def ignore_prev_trigger(%PrevTrigger{} = assigns) do
-    JS.ignore_attributes(PrevTrigger.ignored_attrs(),
-      to: Selectors.css_id("carousel:#{assigns.id}:prev")
-    )
   end
 
   @spec next_trigger(NextTrigger.t()) :: map()
@@ -195,12 +174,6 @@ defmodule Corex.Carousel.Connect do
     end
   end
 
-  def ignore_next_trigger(%NextTrigger{} = assigns) do
-    JS.ignore_attributes(NextTrigger.ignored_attrs(),
-      to: Selectors.css_id("carousel:#{assigns.id}:next")
-    )
-  end
-
   @spec indicator_group(IndicatorGroup.t()) :: map()
   def indicator_group(assigns) do
     %{
@@ -209,12 +182,6 @@ defmodule Corex.Carousel.Connect do
       "id" => "carousel:#{assigns.id}:indicator-group"
     }
     |> put_dir_attr(assigns.dir)
-  end
-
-  def ignore_indicator_group(%IndicatorGroup{} = assigns) do
-    JS.ignore_attributes(IndicatorGroup.ignored_attrs(),
-      to: Selectors.css_id("carousel:#{assigns.id}:indicator-group")
-    )
   end
 
   @spec indicator(Indicator.t()) :: map()
@@ -230,11 +197,5 @@ defmodule Corex.Carousel.Connect do
       "id" => "carousel:#{assigns.id}:indicator:#{assigns.index}"
     }
     |> put_dir_attr(assigns.dir)
-  end
-
-  def ignore_indicator(%Indicator{} = assigns) do
-    JS.ignore_attributes(Indicator.ignored_attrs(),
-      to: Selectors.css_id("carousel:#{assigns.id}:indicator:#{assigns.index}")
-    )
   end
 end

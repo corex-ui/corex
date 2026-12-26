@@ -35,13 +35,11 @@ defmodule Corex.Toggle.Connect do
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    state = if(assigns.pressed, do: "on", else: "off")
-
     %{
       "data-toggle-root" => assigns.id,
       "type" => "button",
       "id" => "toggle:#{assigns.id}",
-      "data-state" => state,
+      "data-pressed" => presence_attr(assigns.pressed),
       "data-disabled" => assigns.disabled
     }
     |> put_dir_attr_from_assigns(assigns)
@@ -49,12 +47,10 @@ defmodule Corex.Toggle.Connect do
 
   @spec indicator(Indicator.t()) :: map()
   def indicator(assigns) do
-    state = if(assigns.pressed, do: "on", else: "off")
-
     %{
       "data-toggle-indicator" => assigns.id,
       "id" => "toggle:#{assigns.id}:indicator",
-      "data-state" => state,
+      "data-pressed" => presence_attr(assigns.pressed),
       "data-disabled" => assigns.disabled
     }
     |> put_dir_attr_from_assigns(assigns)

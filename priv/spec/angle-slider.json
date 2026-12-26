@@ -75,6 +75,7 @@
         "data-angle-slider-marker": "props",
         "data-disabled": "state",
         "data-state": "state",
+        "data-value": "props",
         "dir": "structure",
         "style": "state"
       }

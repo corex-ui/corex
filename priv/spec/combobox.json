@@ -205,6 +205,7 @@
     "hiddenInput": {
       "attrs": {
         "aria-hidden": "structure",
+        "data-combobox-hidden-input": "props",
         "disabled": "structure",
         "form": "structure",
         "id": "structure",

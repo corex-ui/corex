@@ -4,11 +4,18 @@ defmodule Corex.PinInput.Connect do
 
   use Corex.Component, [:connect, :api]
 
+  use Corex.Spec.Ignore,
+    scope: "pin-input",
+    parts: [
+      root: "pin-input:{{id}}",
+      label: "pin-input:{{id}}:label",
+      hidden_input: "pin-input:{{id}}:hidden-input",
+      control: "pin-input:{{id}}:control"
+    ]
+
   alias Corex.FormField
 
   alias Corex.PinInput.Anatomy.{Control, HiddenInput, Input, Label, Props, Root}
-
-  alias Corex.Selectors
 
   alias Corex.ValueBinding
 
@@ -63,34 +70,10 @@ defmodule Corex.PinInput.Connect do
   defp maybe_put_submit_name(attrs, nil), do: attrs
   defp maybe_put_submit_name(attrs, name), do: Map.put(attrs, "data-submit-name", name)
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("pin-input:#{assigns.id}")
-    )
-  end
-
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("pin-input:#{assigns.id}:label")
-    )
-  end
-
-  def ignore_hidden_input(assigns) do
-    JS.ignore_attributes(HiddenInput.ignored_attrs(),
-      to: Selectors.css_id("pin-input:#{assigns.id}:hidden-input")
-    )
-  end
-
-  def ignore_control(assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("pin-input:#{assigns.id}:control")
-    )
-  end
-
   # Apply to the mounted element itself (no :to) so ignore sticks after Zag
   # rewrites the cell id to pin-input:<id>:<index>.
   def ignore_input(_assigns) do
-    JS.ignore_attributes(Input.ignored_attrs())
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("pin-input", "input"))
   end
 
   @spec root(Root.t()) :: map()

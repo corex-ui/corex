@@ -4,6 +4,15 @@ defmodule Corex.Tooltip.Connect do
 
   use Corex.Component, :connect
 
+  use Corex.Spec.Ignore,
+    scope: "tooltip",
+    parts: [
+      positioner: "tooltip:{{id}}:popper",
+      content: "tooltip:{{id}}:content",
+      arrow: "tooltip:{{id}}:arrow",
+      arrow_tip: "tooltip:{{id}}:arrow-tip"
+    ]
+
   alias Corex.Selectors
 
   alias Corex.Tooltip.Anatomy.{Arrow, ArrowTip, Content, Positioner, Props, Trigger}
@@ -74,7 +83,7 @@ defmodule Corex.Tooltip.Connect do
     value = Map.get(assigns, :value)
     dom_id = trigger_id(assigns.id, value)
 
-    JS.ignore_attributes(Trigger.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("tooltip", "trigger"),
       to: Selectors.css_id(dom_id)
     )
   end
@@ -87,12 +96,6 @@ defmodule Corex.Tooltip.Connect do
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "tooltip:#{assigns.id}:popper"
     }
-  end
-
-  def ignore_positioner(assigns) do
-    JS.ignore_attributes(Positioner.ignored_attrs(),
-      to: Selectors.css_id("tooltip:#{assigns.id}:popper")
-    )
   end
 
   @spec content(Content.t()) :: map()
@@ -111,12 +114,6 @@ defmodule Corex.Tooltip.Connect do
     end)
   end
 
-  def ignore_content(assigns) do
-    JS.ignore_attributes(Content.ignored_attrs(),
-      to: Selectors.css_id("tooltip:#{assigns.id}:content")
-    )
-  end
-
   @spec arrow(Arrow.t()) :: map()
   def arrow(assigns) do
     %{
@@ -127,12 +124,6 @@ defmodule Corex.Tooltip.Connect do
     }
   end
 
-  def ignore_arrow(assigns) do
-    JS.ignore_attributes(Arrow.ignored_attrs(),
-      to: Selectors.css_id("tooltip:#{assigns.id}:arrow")
-    )
-  end
-
   @spec arrow_tip(ArrowTip.t()) :: map()
   def arrow_tip(assigns) do
     %{
@@ -141,12 +132,6 @@ defmodule Corex.Tooltip.Connect do
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "tooltip:#{assigns.id}:arrow-tip"
     }
-  end
-
-  def ignore_arrow_tip(assigns) do
-    JS.ignore_attributes(ArrowTip.ignored_attrs(),
-      to: Selectors.css_id("tooltip:#{assigns.id}:arrow-tip")
-    )
   end
 
   defp trigger_tabindex(assigns) do

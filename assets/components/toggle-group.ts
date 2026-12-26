@@ -29,10 +29,6 @@ export class ToggleGroup extends Component<Props, Api, Schema> {
 
       const disabled = getBoolean(itemEl, "disabled");
       this.spreadProps(itemEl, this.api.getItemProps({ value, disabled }));
-      itemEl.setAttribute(
-        "data-state",
-        this.api.getItemState({ value, disabled }).pressed ? "on" : "off"
-      );
     }
   }
 }

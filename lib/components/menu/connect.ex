@@ -4,6 +4,20 @@ defmodule Corex.Menu.Connect do
 
   use Corex.Component, :connect
 
+  use Corex.Spec.Ignore,
+    scope: "menu",
+    parts: [
+      root: {"menu:{{id}}:root", ["data-state", "dir", "data-orientation", "id", "data-focus"]},
+      trigger: "menu:{{id}}:trigger",
+      indicator: "menu:{{id}}:indicator",
+      positioner: "menu:{{id}}:popper",
+      content: "menu:{{id}}:content",
+      list: "menu:{{id}}:list",
+      item: "{{id}}:{{value}}",
+      item_group_label: "menu:{{id}}:group-label:{{group_id}}",
+      item_group: "menu:{{id}}:group:{{group_id}}"
+    ]
+
   alias Corex.Selectors
 
   alias Corex.Menu.Anatomy.{
@@ -62,12 +76,6 @@ defmodule Corex.Menu.Connect do
     }
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("menu:#{assigns.id}:root")
-    )
-  end
-
   @spec trigger(Trigger.t()) :: map()
   def trigger(assigns) do
     %{
@@ -82,12 +90,6 @@ defmodule Corex.Menu.Connect do
     }
   end
 
-  def ignore_trigger(assigns) do
-    JS.ignore_attributes(Trigger.ignored_attrs(),
-      to: Selectors.css_id("menu:#{assigns.id}:trigger")
-    )
-  end
-
   @spec indicator(Indicator.t()) :: map()
   def indicator(assigns) do
     %{
@@ -96,12 +98,6 @@ defmodule Corex.Menu.Connect do
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "menu:#{assigns.id}:indicator"
     }
-  end
-
-  def ignore_indicator(assigns) do
-    JS.ignore_attributes(Indicator.ignored_attrs(),
-      to: Selectors.css_id("menu:#{assigns.id}:indicator")
-    )
   end
 
   @spec positioner(Positioner.t()) :: map()
@@ -113,12 +109,6 @@ defmodule Corex.Menu.Connect do
       "id" => "menu:#{assigns.id}:popper",
       "hidden" => "true"
     }
-  end
-
-  def ignore_positioner(assigns) do
-    JS.ignore_attributes(Positioner.ignored_attrs(),
-      to: Selectors.css_id("menu:#{assigns.id}:popper")
-    )
   end
 
   @spec content(Content.t()) :: map()
@@ -133,12 +123,6 @@ defmodule Corex.Menu.Connect do
     }
   end
 
-  def ignore_content(assigns) do
-    JS.ignore_attributes(Content.ignored_attrs(),
-      to: Selectors.css_id("menu:#{assigns.id}:content")
-    )
-  end
-
   @spec list(List.t()) :: map()
   def list(assigns) do
     %{
@@ -148,12 +132,6 @@ defmodule Corex.Menu.Connect do
       "id" => "menu:#{assigns.id}:list",
       "role" => "presentation"
     }
-  end
-
-  def ignore_list(assigns) do
-    JS.ignore_attributes(List.ignored_attrs(),
-      to: Selectors.css_id("menu:#{assigns.id}:list")
-    )
   end
 
   @spec item(Item.t()) :: map()
@@ -172,12 +150,6 @@ defmodule Corex.Menu.Connect do
     }
 
     ItemNav.put_item_nav_attrs(base, assigns)
-  end
-
-  def ignore_item(assigns) do
-    JS.ignore_attributes(Item.ignored_attrs(),
-      to: Selectors.css_id("#{assigns.id}:#{assigns.value}")
-    )
   end
 
   @spec separator(Root.t()) :: map()
@@ -201,12 +173,6 @@ defmodule Corex.Menu.Connect do
     }
   end
 
-  def ignore_item_group_label(assigns) do
-    JS.ignore_attributes(GroupLabel.ignored_attrs(),
-      to: Selectors.css_id("menu:#{assigns.id}:group-label:#{assigns.group_id}")
-    )
-  end
-
   @spec item_group(Group.t()) :: map()
   def item_group(assigns) do
     %{
@@ -218,12 +184,6 @@ defmodule Corex.Menu.Connect do
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
     }
-  end
-
-  def ignore_item_group(assigns) do
-    JS.ignore_attributes(Group.ignored_attrs(),
-      to: Selectors.css_id("menu:#{assigns.id}:group:#{assigns.group_id}")
-    )
   end
 
   @spec nested_menu(Root.t()) :: map()

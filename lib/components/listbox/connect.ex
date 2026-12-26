@@ -4,6 +4,18 @@ defmodule Corex.Listbox.Connect do
 
   use Corex.Component, [:connect, :api]
 
+  use Corex.Spec.Ignore,
+    scope: "listbox",
+    parts: [
+      root: "listbox:{{id}}",
+      label: "listbox:{{id}}:label",
+      content: "listbox:{{id}}:content",
+      list: "listbox:{{id}}:list",
+      item_group: "listbox:{{id}}:item-group:{{group_id}}",
+      item_group_label: "listbox:{{id}}:item-group-label:{{html_for}}",
+      item: "listbox:{{id}}:item:{{value}}"
+    ]
+
   alias Corex.Selectors
 
   alias Corex.Listbox.Anatomy.{
@@ -63,12 +75,6 @@ defmodule Corex.Listbox.Connect do
     }
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("listbox:#{assigns.id}")
-    )
-  end
-
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
@@ -79,12 +85,6 @@ defmodule Corex.Listbox.Connect do
     }
   end
 
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("listbox:#{assigns.id}:label")
-    )
-  end
-
   @spec content(Content.t()) :: map()
   def content(assigns) do
     %{
@@ -93,12 +93,6 @@ defmodule Corex.Listbox.Connect do
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "listbox:#{assigns.id}:content"
     }
-  end
-
-  def ignore_content(assigns) do
-    JS.ignore_attributes(Content.ignored_attrs(),
-      to: Selectors.css_id("listbox:#{assigns.id}:content")
-    )
   end
 
   @spec list(List.t()) :: map()
@@ -113,12 +107,6 @@ defmodule Corex.Listbox.Connect do
     }
   end
 
-  def ignore_list(assigns) do
-    JS.ignore_attributes(List.ignored_attrs(),
-      to: Selectors.css_id("listbox:#{assigns.id}:list")
-    )
-  end
-
   @spec item_group(ItemGroup.t()) :: map()
   def item_group(assigns) do
     %{
@@ -130,12 +118,6 @@ defmodule Corex.Listbox.Connect do
     }
   end
 
-  def ignore_item_group(assigns) do
-    JS.ignore_attributes(ItemGroup.ignored_attrs(),
-      to: Selectors.css_id("listbox:#{assigns.id}:item-group:#{assigns.group_id}")
-    )
-  end
-
   @spec item_group_label(ItemGroupLabel.t()) :: map()
   def item_group_label(assigns) do
     %{
@@ -144,12 +126,6 @@ defmodule Corex.Listbox.Connect do
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "id" => "listbox:#{assigns.id}:item-group-label:#{assigns.html_for}"
     }
-  end
-
-  def ignore_item_group_label(assigns) do
-    JS.ignore_attributes(ItemGroupLabel.ignored_attrs(),
-      to: Selectors.css_id("listbox:#{assigns.id}:item-group-label:#{assigns.html_for}")
-    )
   end
 
   @spec item(Item.t()) :: map()
@@ -163,12 +139,6 @@ defmodule Corex.Listbox.Connect do
     }
 
     ItemNav.put_item_nav_attrs(base, assigns)
-  end
-
-  def ignore_item(assigns) do
-    JS.ignore_attributes(Item.ignored_attrs(),
-      to: Selectors.css_id("listbox:#{assigns.id}:item:#{assigns.value}")
-    )
   end
 
   defp item_value(item) when is_map(item) do
@@ -191,7 +161,7 @@ defmodule Corex.Listbox.Connect do
   def ignore_item_text(assigns) do
     val = item_value(assigns.item)
 
-    JS.ignore_attributes(ItemText.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("listbox", "itemText"),
       to: Selectors.css_id("listbox:#{assigns.id}:item-text:#{val}")
     )
   end
@@ -209,7 +179,7 @@ defmodule Corex.Listbox.Connect do
   def ignore_item_indicator(assigns) do
     val = item_value(assigns.item)
 
-    JS.ignore_attributes(ItemIndicator.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("listbox", "itemIndicator"),
       to: Selectors.css_id("listbox:#{assigns.id}:item-indicator:#{val}")
     )
   end

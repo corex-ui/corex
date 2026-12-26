@@ -34,6 +34,11 @@ defmodule Corex.Spec.Ignore do
           root: "slider:{{id}}",
           hidden_input: {"slider:{{id}}:input:{{index}}", ~w(id name value disabled type dir form required)}
         ]
+
+  When the Elixir function name does not match the Zag part, pass the Zag
+  part as a string:
+
+      trigger: {"accordion:{{id}}:trigger:{{value}}", "itemTrigger"}
   """
 
   alias Corex.Selectors
@@ -56,8 +61,8 @@ defmodule Corex.Spec.Ignore do
       for {name, spec} <- parts do
         expanded =
           case spec do
-            {template, ignored} ->
-              {Macro.expand(template, __CALLER__), Macro.expand(ignored, __CALLER__)}
+            {template, second} ->
+              {Macro.expand(template, __CALLER__), Macro.expand(second, __CALLER__)}
 
             template ->
               Macro.expand(template, __CALLER__)
@@ -84,13 +89,21 @@ defmodule Corex.Spec.Ignore do
   end
 
   defp part_spec(template, scope, name) when is_binary(template) do
-    {template, Spec.ignored_attrs(scope, to_string(name))}
+    {template, Spec.ignored_attrs(scope, zag_part(name))}
   end
 
   # Corex-only part: the caller owns the list because Zag has no anatomy for it.
   defp part_spec({template, ignored}, _scope, _name)
        when is_binary(template) and is_list(ignored) do
     {template, ignored}
+  end
+
+  # Elixir function names are snake_case; Zag anatomy names are camelCase.
+  # Accordion's `trigger` function maps to Zag's `itemTrigger`, so the caller
+  # can pass the Zag part explicitly.
+  defp part_spec({template, zag_part}, scope, _name)
+       when is_binary(template) and is_binary(zag_part) do
+    {template, Spec.ignored_attrs(scope, zag_part)}
   end
 
   defp part_spec(other, scope, name) do
@@ -101,6 +114,16 @@ defmodule Corex.Spec.Ignore do
 
     Expected a template string, or {template, ignored_attrs}.
     """
+  end
+
+  defp zag_part(name) when is_atom(name), do: zag_part(Atom.to_string(name))
+
+  defp zag_part(name) when is_binary(name) do
+    name
+    |> String.split("_")
+    |> case do
+      [first | rest] -> first <> Enum.map_join(rest, &String.capitalize/1)
+    end
   end
 
   @doc """

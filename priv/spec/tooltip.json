@@ -10,6 +10,7 @@
         "data-expanded": "state",
         "data-state": "state",
         "data-tooltip-trigger": "props",
+        "data-value": "props",
         "dir": "structure",
         "id": "structure"
       }
@@ -54,6 +55,7 @@
         "data-side": "props",
         "data-state": "state",
         "data-tooltip-content": "props",
+        "data-value": "props",
         "dir": "structure",
         "hidden": "state",
         "id": "structure",

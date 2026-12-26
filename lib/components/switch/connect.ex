@@ -4,13 +4,19 @@ defmodule Corex.Switch.Connect do
 
   use Corex.Component, :connect
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "switch",
+    parts: [
+      root: "switch:{{id}}",
+      hidden_input: "switch:{{id}}:input",
+      control: "switch:{{id}}:control",
+      thumb: "switch:{{id}}:thumb",
+      label: "switch:{{id}}:label"
+    ]
 
   alias Corex.Switch.Anatomy.{Control, HiddenInput, Label, Props, Root, Thumb}
 
   alias Corex.Checkable.Connect, as: CheckableConnect
-
-  alias Phoenix.LiveView.JS
 
   @spec props(Props.t()) :: map()
   def props(assigns) do
@@ -34,21 +40,9 @@ defmodule Corex.Switch.Connect do
     |> put_dir_attr(assigns.dir)
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("switch:#{assigns.id}")
-    )
-  end
-
   @spec hidden_input(HiddenInput.t()) :: map()
   def hidden_input(assigns) do
     CheckableConnect.hidden_input(assigns, "switch")
-  end
-
-  def ignore_hidden_input(assigns) do
-    JS.ignore_attributes(HiddenInput.ignored_attrs(),
-      to: Selectors.css_id("switch:#{assigns.id}:input")
-    )
   end
 
   @spec control(Control.t()) :: map()
@@ -66,12 +60,6 @@ defmodule Corex.Switch.Connect do
     |> put_dir_attr(assigns.dir)
   end
 
-  def ignore_control(assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("switch:#{assigns.id}:control")
-    )
-  end
-
   @spec thumb(Thumb.t()) :: map()
   def thumb(assigns) do
     state = data_state(assigns.checked, "checked", "unchecked")
@@ -87,12 +75,6 @@ defmodule Corex.Switch.Connect do
     |> put_dir_attr(assigns.dir)
   end
 
-  def ignore_thumb(assigns) do
-    JS.ignore_attributes(Thumb.ignored_attrs(),
-      to: Selectors.css_id("switch:#{assigns.id}:thumb")
-    )
-  end
-
   @spec label(Label.t()) :: map()
   def label(assigns) do
     state = data_state(assigns.checked, "checked", "unchecked")
@@ -106,11 +88,5 @@ defmodule Corex.Switch.Connect do
       "data-state" => state
     }
     |> put_dir_attr(assigns.dir)
-  end
-
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("switch:#{assigns.id}:label")
-    )
   end
 end

@@ -4,11 +4,13 @@ defmodule Corex.Toast.Connect do
 
   use Corex.Component, :connect
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "toast",
+    parts: [
+      group: "toast:{{id}}:group"
+    ]
 
   alias Corex.Toast.Anatomy.Group
-
-  alias Phoenix.LiveView.JS
 
   @spec group(Group.t()) :: map()
   def group(assigns) do
@@ -18,12 +20,5 @@ defmodule Corex.Toast.Connect do
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
     }
     |> put_dir_attr_from_assigns(assigns)
-  end
-
-  @spec ignore_group(Group.t()) :: JS.t()
-  def ignore_group(assigns) do
-    JS.ignore_attributes(Group.ignored_attrs(),
-      to: Selectors.css_id("toast:#{assigns.id}:group")
-    )
   end
 end

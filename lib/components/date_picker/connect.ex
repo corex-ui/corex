@@ -4,6 +4,18 @@ defmodule Corex.DatePicker.Connect do
 
   use Corex.Component, :connect
 
+  use Corex.Spec.Ignore,
+    scope: "date-picker",
+    parts: [
+      decade: {"datepicker:{{id}}:decade", ["id", "dir"]},
+      root: "datepicker:{{id}}",
+      label: "datepicker:{{id}}:label:0",
+      control: "datepicker:{{id}}:control",
+      trigger: "datepicker:{{id}}:trigger",
+      positioner: "datepicker:{{id}}:positioner",
+      content: "datepicker:{{id}}:content"
+    ]
+
   alias Corex.DatePicker.Anatomy.{
     Content,
     Control,
@@ -168,12 +180,6 @@ defmodule Corex.DatePicker.Connect do
     }
   end
 
-  def ignore_root(%Root{} = assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id(zag_root_id(assigns.id))
-    )
-  end
-
   @spec label(Label.t()) :: map()
   def label(assigns) do
     %{
@@ -185,12 +191,6 @@ defmodule Corex.DatePicker.Connect do
     }
   end
 
-  def ignore_label(%Label{} = assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id(zag_label_id(assigns.id))
-    )
-  end
-
   @spec control(Control.t()) :: map()
   def control(assigns) do
     %{
@@ -198,12 +198,6 @@ defmodule Corex.DatePicker.Connect do
       "dir" => assigns.dir,
       "id" => zag_control_id(assigns.id)
     }
-  end
-
-  def ignore_control(%Control{} = assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id(zag_control_id(assigns.id))
-    )
   end
 
   @spec input(Input.t() | map()) :: map()
@@ -220,7 +214,7 @@ defmodule Corex.DatePicker.Connect do
   def ignore_input(%Input{} = assigns) do
     i = input_index(assigns)
 
-    JS.ignore_attributes(Input.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("date-picker", "input"),
       to: Selectors.css_id(zag_input_id(assigns.id, i))
     )
   end
@@ -241,12 +235,6 @@ defmodule Corex.DatePicker.Connect do
       "dir" => assigns.dir,
       "id" => zag_trigger_id(assigns.id)
     }
-  end
-
-  def ignore_trigger(%Trigger{} = assigns) do
-    JS.ignore_attributes(Trigger.ignored_attrs(),
-      to: Selectors.css_id(zag_trigger_id(assigns.id))
-    )
   end
 
   @spec positioner(Positioner.t() | map()) :: map()
@@ -294,12 +282,6 @@ defmodule Corex.DatePicker.Connect do
     Enum.join(parts, "; ") <> ";"
   end
 
-  def ignore_positioner(%Positioner{} = assigns) do
-    JS.ignore_attributes(Positioner.ignored_attrs(),
-      to: Selectors.css_id(zag_positioner_id(assigns.id))
-    )
-  end
-
   @spec content(Content.t()) :: map()
   def content(assigns) do
     %{
@@ -309,12 +291,6 @@ defmodule Corex.DatePicker.Connect do
       "hidden" => true,
       "data-state" => "closed"
     }
-  end
-
-  def ignore_content(%Content{} = assigns) do
-    JS.ignore_attributes(Content.ignored_attrs(),
-      to: Selectors.css_id(zag_content_id(assigns.id))
-    )
   end
 
   @spec view_prev(%{id: String.t(), view: String.t(), dir: String.t()}) :: map()
@@ -360,7 +336,7 @@ defmodule Corex.DatePicker.Connect do
   end
 
   def ignore_view_trigger(%{id: id, view: view}) do
-    JS.ignore_attributes(ViewNav.ignored_attrs(),
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("date-picker", "viewTrigger"),
       to: Selectors.css_id(zag_view_trigger_id(id, view))
     )
   end
@@ -372,12 +348,6 @@ defmodule Corex.DatePicker.Connect do
       "dir" => assigns.dir,
       "id" => "datepicker:#{assigns.id}:decade"
     }
-  end
-
-  def ignore_decade(%Decade{} = assigns) do
-    JS.ignore_attributes(Decade.ignored_attrs(),
-      to: Selectors.css_id("datepicker:#{assigns.id}:decade")
-    )
   end
 
   defp error_dom_id(id, index), do: "datepicker:#{id}:error:#{index}"

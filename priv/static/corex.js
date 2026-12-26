@@ -54015,11 +54015,9 @@ var Corex = (() => {
           const rootEl = this.queryPart(parts229.root);
           if (!rootEl) return;
           this.spreadProps(rootEl, this.api.getRootProps());
-          rootEl.setAttribute("data-state", this.api.pressed ? "on" : "off");
           const indicatorEl = this.queryPart(parts229.indicator, { root: rootEl, direct: true });
           if (indicatorEl) {
             this.spreadProps(indicatorEl, this.api.getIndicatorProps());
-            indicatorEl.setAttribute("data-state", this.api.pressed ? "on" : "off");
           }
         }
       };
@@ -54496,10 +54494,6 @@ var Corex = (() => {
             if (!value) continue;
             const disabled = getBoolean(itemEl, "disabled");
             this.spreadProps(itemEl, this.api.getItemProps({ value, disabled }));
-            itemEl.setAttribute(
-              "data-state",
-              this.api.getItemState({ value, disabled }).pressed ? "on" : "off"
-            );
           }
         }
       };

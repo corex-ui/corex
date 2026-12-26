@@ -50,7 +50,7 @@
     display: block !important;
   }
 
-  .toggle-group [data-toggle-group-item][data-state="off"] .icon.state-on {
+  .toggle-group [data-toggle-group-item]:not([data-pressed]) .icon.state-on {
     display: none !important;
   }
 
@@ -58,7 +58,7 @@
     display: none !important;
   }
 
-  .toggle-group [data-toggle-group-item][data-state="off"] .icon.state-off {
+  .toggle-group [data-toggle-group-item]:not([data-pressed]) .icon.state-off {
     display: block !important;
   }
 }
