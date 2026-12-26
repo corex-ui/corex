@@ -1149,14 +1149,7 @@ defmodule Corex.Slider do
     if length(values) > 1, do: Corex.FormField.list_submit_name(name), else: name
   end
 
-  defp slider_hidden_input_name(%{field_used: used}, submit_name)
-       when used not in [nil, false],
-       do: submit_name
-
-  defp slider_hidden_input_name(%{value: value}, submit_name) when not is_nil(value),
-    do: submit_name
-
-  defp slider_hidden_input_name(_assigns, _submit_name), do: nil
+  defp slider_hidden_input_name(_assigns, submit_name), do: submit_name
 
   defp coerce_values(value) when is_list(value), do: Enum.map(value, &coerce_number/1)
   defp coerce_values(value), do: [coerce_number(value)]

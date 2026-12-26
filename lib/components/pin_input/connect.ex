@@ -13,7 +13,7 @@ defmodule Corex.PinInput.Connect do
       :control
     ]
 
-  alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.FormField
 
@@ -80,60 +80,50 @@ defmodule Corex.PinInput.Connect do
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    %{
-      "data-pin-input-root" => assigns.id,
+    Connect.part("pin-input", :root, assigns, %{
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
-      "id" => Spec.id("pin-input", :root, assigns),
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
-    }
+    })
   end
 
   @spec label(Label.t()) :: map()
   def label(assigns) do
-    %{
-      "data-pin-input-label" => assigns.id,
+    Connect.part("pin-input", :label, assigns, %{
       "dir" => assigns.dir,
-      "data-orientation" => orientation(assigns),
-      "id" => Spec.id("pin-input", :label, assigns)
-    }
+      "data-orientation" => orientation(assigns)
+    })
   end
 
   @spec hidden_input(HiddenInput.t()) :: map()
   def hidden_input(assigns) do
-    %{
-      "data-pin-input-hidden-input" => assigns.id,
+    Connect.part("pin-input", :hidden_input, assigns, %{
       "type" => "text",
       "hidden" => "true",
       "aria-hidden" => "true",
       "autocomplete" => "off",
       "tabindex" => "-1",
       "name" => assigns.name,
-      "value" => assigns.value,
-      "id" => Spec.id("pin-input", :hidden_input, assigns)
-    }
+      "value" => assigns.value
+    })
   end
 
   @spec control(Control.t()) :: map()
   def control(assigns) do
-    %{
-      "data-pin-input-control" => assigns.id,
+    Connect.part("pin-input", :control, assigns, %{
       "dir" => assigns.dir,
-      "data-orientation" => orientation(assigns),
-      "id" => Spec.id("pin-input", :control, assigns)
-    }
+      "data-orientation" => orientation(assigns)
+    })
   end
 
   @spec input(Input.t()) :: map()
   def input(assigns) do
-    %{
-      "data-pin-input-input" => assigns.id,
+    Connect.part("pin-input", :input, assigns, %{
       "data-index" => to_string(assigns.index),
       # Match Zag getInputId (`pin-input:<id>:<index>`) so LV morph keeps the cell.
-      "id" => Spec.id("pin-input", :input, assigns),
       "aria-label" => assigns.aria_label,
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns)
-    }
+    })
   end
 end

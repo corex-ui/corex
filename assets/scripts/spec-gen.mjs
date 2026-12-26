@@ -198,7 +198,8 @@ function templatizeId(raw) {
     .replaceAll(GROUP_TOKEN, "{{group_id}}")
     .replace(/:a(?=:|$)/g, ":{{value}}")
     .replace(/:0(?=:|-|$)/g, ":{{index}}")
-    .replace(/:(day|month|year)(?=:|$)/g, ":{{value}}");
+    .replace(/:(day|month|year)(?=:|$)/g, ":{{value}}")
+    .replace(/:(hue|hex|alpha|red|green|blue|saturation|lightness)(?=:|$)/g, ":{{channel}}");
 }
 
 function paintValue(value) {
@@ -269,6 +270,10 @@ async function probeMachine(machine, connect, anatomy, pkg, props) {
   for (const name of Object.keys(anatomy.build())) {
     parts[name] = { attrs: {}, paint: {} };
   }
+  // Form controls such as Select's hiddenSelect are Zag APIs, not anatomy parts.
+  for (const name of ["hiddenSelect", "hiddenInput"]) {
+    if (!parts[name]) parts[name] = { attrs: {}, paint: {} };
+  }
 
   const argSets = await getterArgSets(pkg);
 
@@ -288,7 +293,7 @@ async function probeMachine(machine, connect, anatomy, pkg, props) {
 
     const api = connect(instance.service, normalizeProps);
 
-    for (const name of Object.keys(anatomy.build())) {
+    for (const name of Object.keys(parts)) {
       const getter = resolveGetter(api, name);
       if (!getter) {
         parts[name].note = `no get${pascal(name)}Props`;
@@ -354,19 +359,26 @@ async function probeMachine(machine, connect, anatomy, pkg, props) {
       parts[name].id = "{{id}}:group";
     } else if (pkg === "marquee" && name === "content") {
       parts[name].id = "{{id}}:content:{{index}}";
-    } else if (
-      ["itemHeader", "itemIndicator"].includes(name) &&
-      parts[name].id &&
-      !parts[name].id.includes("{{value}}")
-    ) {
-      parts[name].id = `${parts[name].id}:{{value}}`;
     } else if (!parts[name].id || parts[name].id.includes("undefined")) {
       parts[name].id = fallbackGroupId(name) ?? fallbackId(name);
     } else {
       parts[name].id = parts[name].id.replaceAll("undefined", "{{group_id}}");
     }
+    if (
+      ["itemHeader", "itemIndicator"].includes(name) &&
+      parts[name].id &&
+      !String(parts[name].id).includes("{{value}}")
+    ) {
+      parts[name].id = `${parts[name].id}:{{value}}`;
+    }
     if (Object.keys(parts[name].paint).length === 0) delete parts[name].paint;
     if (Object.keys(parts[name].attrs).length > 0) delete parts[name].note;
+    if (
+      (name === "hiddenSelect" || name === "hiddenInput") &&
+      Object.keys(parts[name].attrs).length === 0
+    ) {
+      delete parts[name];
+    }
   }
 
   return parts;

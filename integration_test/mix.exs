@@ -44,7 +44,7 @@ defmodule Corex.Integration.MixProject do
       {:postgrex, ">= 0.22.4"},
       {:ecto_sqlite3, ">= 0.0.0"},
       {:phoenix_html, "~> 4.1"},
-      {:phoenix_live_view, "~> 1.1"},
+      {:phoenix_live_view, "~> 1.2"},
       {:dns_cluster, "~> 0.3.1"},
       {:lazy_html, ">= 0.1.0"},
       {:phoenix_live_reload, "~> 1.2"},

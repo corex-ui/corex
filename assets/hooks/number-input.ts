@@ -63,7 +63,7 @@ export function syncNumberInputValueInput(
   valueAsNumber?: number
 ): void {
   const valueInput = el.querySelector<HTMLInputElement>(
-    partSelector(corexPart("number-input", "value-input"))
+    partSelector(corexPart("number-input", "hidden-input"))
   );
   if (!valueInput) return;
   const step = getNumber(el, "step") ?? 1;
@@ -319,7 +319,7 @@ const NumberInputHook = createZagLiveHook<NumberInputHookState, NumberInput>({
     syncNumberInputValueInput(el, zag.api.formattedValue, false, zag.api.value ?? undefined);
 
     const valueInput = el.querySelector<HTMLInputElement>(
-      partSelector(corexPart("number-input", "value-input"))
+      partSelector(corexPart("number-input", "hidden-input"))
     );
     if (valueInput) {
       syncFormInput(valueInput, () => initialSubmit);

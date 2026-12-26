@@ -189,7 +189,7 @@ defmodule Corex.NumberInputTest do
       assert html =~ ~r/<input\b(?=[^>]*\bdata-number-input-input)(?=[^>]*\bvalue="1,234")[^>]*>/
 
       refute html =~
-               ~r/<input\b(?=[^>]*\bdata-number-input-value-input)(?=[^>]*\bvalue="1,234")[^>]*>/
+               ~r/<input\b(?=[^>]*\bdata-number-input-hidden-input)(?=[^>]*\bvalue="1,234")[^>]*>/
     end
 
     test "formats float value for whole step on server" do
@@ -239,7 +239,7 @@ defmodule Corex.NumberInputTest do
       assert html =~ ~S(data-default-value="99")
       refute html =~ ~S(data-value="99")
       assert html =~ ~r/name="item\[value\]"/
-      assert html =~ ~r/value="99"[^>]*data-number-input-value-input/
+      assert html =~ ~r/value="99"[^>]*data-number-input-hidden-input/
       assert html =~ ~r/<input\b[^>]*\bvalue="99"[^>]*\bdata-number-input-input/
     end
 
@@ -266,10 +266,10 @@ defmodule Corex.NumberInputTest do
         )
 
       assert html =~
-               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="item\[amount\]")(?=[^>]*\bvalue="42")[^>]*\bdata-number-input-value-input/
+               ~r/<input\b(?=[^>]*\btype="number")(?=[^>]*\bname="item\[amount\]")(?=[^>]*\bvalue="42")[^>]*\bdata-number-input-hidden-input/
 
       assert html =~
-               ~r/<input\b(?=[^>]*\bdata-number-input-value-input)[^>]*\bphx-mounted="[^"]*ignore_attrs[^"]*value/
+               ~r/<input\b(?=[^>]*\bdata-number-input-hidden-input)[^>]*\bphx-mounted="[^"]*ignore_attrs[^"]*value/
     end
 
     test "visible input renders server-side value attribute to survive morphdom patches" do

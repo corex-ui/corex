@@ -98,7 +98,7 @@ defmodule E2eWeb.Demos.PinInputDemo do
       import Ecto.Changeset
 
       embedded_schema do
-        field :pin, {:array, :string}
+        field :pin, :string
       end
 
       def changeset_validate(form, attrs \\ %{}) do
@@ -133,7 +133,7 @@ defmodule E2eWeb.Demos.PinInputDemo do
     ~S"""
     def pin_input_form_page(conn, _params) do
       phoenix_form =
-        Phoenix.Component.to_form(%{"pin" => []}, as: :pin_phoenix, id: "pin-input-form-phoenix")
+        Phoenix.Component.to_form(%{"pin" => ""}, as: :pin_phoenix, id: "pin-input-form-phoenix")
 
       render(conn, :pin_input_form_page, phoenix_form: phoenix_form)
     end
@@ -374,7 +374,7 @@ defmodule E2eWeb.Demos.PinInputDemo do
 
       def mount(_params, _session, socket) do
         phoenix_form =
-          Phoenix.Component.to_form(%{"pin" => []}, as: :pin_phoenix, id: "pin-input-live-form-phoenix")
+          Phoenix.Component.to_form(%{"pin" => ""}, as: :pin_phoenix, id: "pin-input-live-form-phoenix")
 
         {:ok, assign(socket, :phoenix_form, phoenix_form)}
       end

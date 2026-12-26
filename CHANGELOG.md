@@ -18,9 +18,11 @@ A breaking release: Corex now runs on Zag.js v2. See
 - **Editable follows Zag's v2 machine.** Editing starts by clicking the
   preview. The public parts are `preview` and `input`. Corex still accepts
   `value`, `default_value`, and `on_value_change`.
-- **Hidden inputs follow Zag.** Where Zag v2 ships a `hiddenInput` part, Corex
-  renders it through `getHiddenInputProps` instead of hand-rolling it, which
-  changes the submitted markup for checkable and value-bearing components.
+- **Hidden inputs follow Zag.** Where Zag v2 ships a `hiddenInput` or
+  `hiddenSelect` control, Corex renders that named input. Select submits
+  through Zag's hidden `<select>`. Radio group submits through Zag's per-item
+  radio inputs. Pin input submits the joined digits on Zag's hidden input.
+  `field` implies controlled state.
 - **Minimum versions.** Elixir 1.17, Phoenix LiveView 1.2.
 
 ### Added

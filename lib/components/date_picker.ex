@@ -933,10 +933,7 @@ defmodule Corex.DatePicker do
     |> assign(:array_iso_values, [])
   end
 
-  defp empty_array_name(field_used, submit_name) when field_used not in [nil, false],
-    do: submit_name
-
-  defp empty_array_name(_field_used, _submit_name), do: nil
+  defp empty_array_name(_field_used, submit_name), do: submit_name
 
   defp iso_values_for_array_submit(nil, _), do: []
 

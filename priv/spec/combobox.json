@@ -159,7 +159,7 @@
         "dir": "structure",
         "hidden": "state"
       },
-      "id": "{{id}}:item-indicator"
+      "id": "{{id}}:item-indicator:{{value}}"
     },
     "itemText": {
       "attrs": {

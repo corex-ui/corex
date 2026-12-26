@@ -14,6 +14,7 @@ defmodule Corex.Tooltip.Connect do
     ]
 
   alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.Selectors
 
@@ -91,25 +92,21 @@ defmodule Corex.Tooltip.Connect do
 
   @spec positioner(Positioner.t()) :: map()
   def positioner(assigns) do
-    %{
-      "data-tooltip-positioner" => assigns.id,
+    Connect.part("tooltip", :positioner, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("tooltip", :positioner, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   @spec content(Content.t()) :: map()
   def content(assigns) do
     closed? = assigns.open != true
 
-    %{
-      "data-tooltip-content" => assigns.id,
+    Connect.part("tooltip", :content, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "data-state" => data_state(assigns.open, "open", "closed"),
-      "id" => Spec.id("tooltip", :content, assigns)
-    }
+      "data-state" => data_state(assigns.open, "open", "closed")
+    })
     |> then(fn attrs ->
       if closed?, do: Map.put(attrs, "hidden", true), else: attrs
     end)
@@ -117,22 +114,18 @@ defmodule Corex.Tooltip.Connect do
 
   @spec arrow(Arrow.t()) :: map()
   def arrow(assigns) do
-    %{
-      "data-tooltip-arrow" => assigns.id,
+    Connect.part("tooltip", :arrow, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("tooltip", :arrow, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   @spec arrow_tip(ArrowTip.t()) :: map()
   def arrow_tip(assigns) do
-    %{
-      "data-tooltip-arrow-tip" => assigns.id,
+    Connect.part("tooltip", :arrow_tip, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("tooltip", :arrow_tip, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   defp trigger_tabindex(assigns) do

@@ -104,13 +104,19 @@ defmodule Corex.Spec do
     zag_part = zag_part(part)
     spec = fetch!(scope)
 
-    template =
+    {template, fallback?} =
       case Map.get(spec.parts, zag_part) do
-        %{id: id} when is_binary(id) -> id
-        _ -> fallback_id(zag_part)
+        %{id: id} when is_binary(id) -> {id, false}
+        _ -> {fallback_id(zag_part), true}
       end
 
-    expand_id(template, assigns, zag_part)
+    id = expand_id(template, assigns, zag_part)
+
+    if fallback? do
+      append_fallback_tokens(id, assigns)
+    else
+      id
+    end
   end
 
   @doc "First-paint structure attributes recorded for `part`."
@@ -146,6 +152,12 @@ defmodule Corex.Spec do
   defp fallback_id("root"), do: "{{id}}:root"
   defp fallback_id(part), do: "{{id}}:#{kebab(part)}"
 
+  defp append_fallback_tokens(id, assigns) do
+    Enum.reduce([:index, :value, :channel, :variant, :qualifier], id, fn key, acc ->
+      append_assign_token(acc, Map.get(assigns, key))
+    end)
+  end
+
   defp expand_id(template, assigns, part) do
     id =
       Regex.replace(~r/\{\{(\w+)\}\}/, template, fn match, key ->
@@ -170,21 +182,65 @@ defmodule Corex.Spec do
   defp maybe_append_repeat(id, _assigns, template, _part) when template == "{{id}}:root", do: id
 
   defp maybe_append_repeat(id, assigns, template, part) do
+    id =
+      id
+      |> maybe_append_channel(assigns, template)
+      |> maybe_append_variant(assigns)
+      |> maybe_append_qualifier(assigns)
+
     repeatable? =
       String.contains?(part, "item") or String.contains?(part, "Item") or
         String.contains?(part, "node") or String.contains?(part, "Node") or
-        part in ["itemHeader", "itemIndicator", "thumb"]
+        part in [
+          "itemHeader",
+          "itemIndicator",
+          "thumb",
+          "cell",
+          "indentGuide",
+          "swatch",
+          "swatchTrigger",
+          "transparencyGrid"
+        ]
 
-    if repeatable? and not templated_repeat?(template) do
+    templated? =
+      String.contains?(template, "{{index}}") or String.contains?(template, "{{value}}") or
+        String.contains?(template, "{{channel}}")
+
+    if repeatable? and not templated? do
       append_repeat_token(id, assigns, part)
     else
       id
     end
   end
 
-  defp templated_repeat?(template) do
-    String.contains?(template, "{{index}}") or String.contains?(template, "{{value}}")
+  defp maybe_append_channel(id, assigns, template) do
+    if String.contains?(template, "{{channel}}") do
+      id
+    else
+      append_assign_token(id, Map.get(assigns, :channel))
+    end
   end
+
+  defp maybe_append_variant(id, assigns) do
+    append_assign_token(id, Map.get(assigns, :variant))
+  end
+
+  defp maybe_append_qualifier(id, assigns) do
+    append_assign_token(id, Map.get(assigns, :qualifier))
+  end
+
+  defp append_assign_token(id, value)
+       when is_binary(value) or is_atom(value) or is_number(value) do
+    token = to_string(value)
+
+    if token != "" and not String.ends_with?(id, ":" <> token) do
+      id <> ":" <> token
+    else
+      id
+    end
+  end
+
+  defp append_assign_token(id, _value), do: id
 
   defp append_repeat_token(id, assigns, part) do
     case Map.fetch(assigns, :index) do

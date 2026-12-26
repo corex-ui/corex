@@ -577,8 +577,7 @@ defmodule Corex.Select do
     Positioner,
     Props,
     Root,
-    Trigger,
-    ValueInput
+    Trigger
   }
 
   alias Corex.Select.Connect
@@ -723,12 +722,6 @@ defmodule Corex.Select do
     {@connect_props}>
       <div {Connect.mounted_root(%Root{id: @id, invalid: @invalid, read_only: @read_only, orientation: @orientation, dir: @dir})}>
 
-      <input
-        {Connect.mounted_value_input(%ValueInput{id: @id, dir: @dir, orientation: @orientation})}
-        name={@value_input_name}
-        value={@value_for_hidden_input}
-      />
-
       <select
         {Connect.mounted_hidden_select(%HiddenSelect{id: @id, dir: @dir, orientation: @orientation})}
         name={@hidden_select_name}
@@ -836,14 +829,12 @@ defmodule Corex.Select do
     assigns
     |> assign(:array_form_submit, true)
     |> assign(:hidden_select_name, Corex.FormField.list_submit_name(name))
-    |> assign(:value_input_name, nil)
   end
 
   defp assign_select_submit_names(assigns) do
     assigns
     |> assign(:array_form_submit, false)
-    |> assign(:hidden_select_name, nil)
-    |> assign(:value_input_name, assigns.name)
+    |> assign(:hidden_select_name, assigns.name)
   end
 
   api_doc(~S"""

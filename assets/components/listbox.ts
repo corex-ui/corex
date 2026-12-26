@@ -92,6 +92,13 @@ export class Listbox extends Component<Props<Item>, Api, Schema> {
     const labelEl = this.queryPart(parts.label);
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
 
+    const hiddenInputs = this.el.querySelectorAll<HTMLInputElement>("[data-listbox-hidden-input]");
+    const values = this.api.value ?? [];
+    hiddenInputs.forEach((input, index) => {
+      const next = values[index] ?? "";
+      if (input.value !== next) input.value = next;
+    });
+
     const inputEl = this.queryPart(parts.input);
     if (inputEl) this.spreadProps(inputEl, this.api.getInputProps());
 

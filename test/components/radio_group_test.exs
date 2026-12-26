@@ -278,26 +278,8 @@ defmodule Corex.RadioGroupTest do
     end
   end
 
-  describe "Connect.hidden_input/1" do
-    test "returns value input attributes" do
-      assigns = %{
-        id: "test-radio",
-        dir: "ltr",
-        orientation: "vertical"
-      }
-
-      result = Connect.hidden_input(assigns)
-      assert result["id"] == "test-radio:value-input"
-      assert result["data-radio-group-value-input"] != nil
-      assert result["type"] == "text"
-      assert result["hidden"] == "true"
-      refute Map.has_key?(result, "name")
-      refute Map.has_key?(result, "form")
-    end
-  end
-
   describe "radio_group/1 form field" do
-    test "renders value-input and shows errors when field is used" do
+    test "renders Zag radio inputs and shows errors when field is used" do
       changeset =
         {%{}, %{choice: :string}}
         |> Ecto.Changeset.cast(%{"choice" => ""}, [:choice])
@@ -310,7 +292,7 @@ defmodule Corex.RadioGroupTest do
       html = render_component(&radio_group_form_field_with_errors/1, %{field: field})
 
       assert html =~
-               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="user\[choice\]")(?=[^>]*\bdata-radio-group-value-input)/
+               ~r/<input\b(?=[^>]*\btype="radio")(?=[^>]*\bname="user\[choice\]")(?=[^>]*\bdata-radio-group-hidden-input)/
 
       assert html =~ ~r/data-radio-group-error/
       assert html =~ "blank"
@@ -346,7 +328,7 @@ defmodule Corex.RadioGroupTest do
       html = render_component(&radio_group_form_field_with_errors/1, %{field: field})
 
       assert html =~
-               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="user\[choice\]")(?=[^>]*\bdata-radio-group-value-input)/
+               ~r/<input\b(?=[^>]*\btype="radio")(?=[^>]*\bname="user\[choice\]")(?=[^>]*\bdata-radio-group-hidden-input)/
 
       refute html =~ ~r/data-radio-group-error/
       refute html =~ "data-field-used"

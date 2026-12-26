@@ -133,7 +133,7 @@
         "data-menu-item-indicator": "props",
         "dir": "structure"
       },
-      "id": "{{id}}:item-indicator"
+      "id": "{{id}}:item-indicator:{{value}}"
     },
     "itemText": {
       "attrs": {

@@ -18,7 +18,7 @@ defmodule Corex.SignaturePad.Connect do
       error: {"{{id}}:error:{{index}}", ["id", "role", "aria-live"]}
     ]
 
-  alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.FormField
 
@@ -100,66 +100,52 @@ defmodule Corex.SignaturePad.Connect do
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    %{
-      "data-signature-pad-root" => assigns.id,
-      "dir" => assigns.dir,
-      "id" => Spec.id("signature-pad", :root, assigns)
-    }
+    Connect.part("signature-pad", :root, assigns, %{
+      "dir" => assigns.dir
+    })
   end
 
   @spec label(Label.t()) :: map()
   def label(assigns) do
-    %{
-      "data-signature-pad-label" => assigns.id,
-      "dir" => assigns.dir,
-      "id" => Spec.id("signature-pad", :label, assigns)
-    }
+    Connect.part("signature-pad", :label, assigns, %{
+      "dir" => assigns.dir
+    })
   end
 
   @spec control(Control.t()) :: map()
   def control(assigns) do
-    %{
-      "data-signature-pad-control" => assigns.id,
-      "dir" => assigns.dir,
-      "id" => Spec.id("signature-pad", :control, assigns)
-    }
+    Connect.part("signature-pad", :control, assigns, %{
+      "dir" => assigns.dir
+    })
   end
 
   @spec segment(Segment.t()) :: map()
   def segment(assigns) do
-    %{
-      "data-signature-pad-segment" => assigns.id,
-      "dir" => assigns.dir,
-      "id" => Spec.id("signature-pad", :segment, assigns)
-    }
+    Connect.part("signature-pad", :segment, assigns, %{
+      "dir" => assigns.dir
+    })
   end
 
   @spec path(Path.t()) :: map()
   def path(assigns) do
-    %{
-      "data-signature-pad-segment-path" => assigns.id,
-      "id" => Spec.id("signature-pad", :path, assigns)
-    }
+    Connect.part("signature-pad", :path, assigns)
   end
 
   @spec guide(Guide.t()) :: map()
   def guide(assigns) do
-    %{
-      "data-signature-pad-guide" => assigns.id,
-      "dir" => assigns.dir,
-      "id" => Spec.id("signature-pad", :guide, assigns)
-    }
+    Connect.part("signature-pad", :guide, assigns, %{
+      "dir" => assigns.dir
+    })
   end
 
   @spec clear_trigger(ClearTrigger.t()) :: map()
   def clear_trigger(assigns) do
-    base = %{
-      "data-signature-pad-clear-trigger" => assigns.id,
-      "type" => "button",
-      "dir" => assigns.dir,
-      "id" => Spec.id("signature-pad", :clear_trigger, assigns),
-      "aria-label" => assigns.aria_label || "Clear signature"
-    }
+    base =
+      Connect.part("signature-pad", :clear_trigger, assigns, %{
+        "type" => "button",
+        "dir" => assigns.dir,
+        "aria-label" => assigns.aria_label || "Clear signature"
+      })
 
     if assigns.has_paths do
       base
@@ -170,17 +156,16 @@ defmodule Corex.SignaturePad.Connect do
 
   @spec hidden_input(HiddenInput.t()) :: map()
   def hidden_input(assigns) do
-    base = %{
-      "data-signature-pad-hidden-input" => assigns.id,
-      "type" => "text",
-      "dir" => assigns.dir,
-      "id" => Spec.id("signature-pad", :hidden_input, assigns),
-      "hidden" => "true",
-      "readonly" => "true",
-      "autocomplete" => "off",
-      "tabindex" => "-1",
-      "aria-hidden" => "true"
-    }
+    base =
+      Connect.part("signature-pad", :hidden_input, assigns, %{
+        "type" => "text",
+        "dir" => assigns.dir,
+        "hidden" => "true",
+        "readonly" => "true",
+        "autocomplete" => "off",
+        "tabindex" => "-1",
+        "aria-hidden" => "true"
+      })
 
     base
     |> maybe_put_input_name(Map.get(assigns, :name))
@@ -195,9 +180,6 @@ defmodule Corex.SignaturePad.Connect do
 
   @spec error(Error.t()) :: map()
   def error(assigns) do
-    %{
-      "data-signature-pad-error" => assigns.id,
-      "id" => Spec.id("signature-pad", :error, assigns)
-    }
+    Connect.part("signature-pad", :error, assigns)
   end
 end

@@ -209,6 +209,20 @@ defmodule Corex.New.PatchesTest do
       end)
     end
 
+    test "raises phoenix_live_view to ~> 1.2" do
+      in_tmp(:patch_mix_exs_live_view, fn ->
+        File.write!("mix.exs", @stock_mix_exs)
+        Patches.patch_mix_exs(File.cwd!(), usage_rules: false)
+        body = File.read!("mix.exs")
+        assert body =~ ~s({:phoenix_live_view, "~> 1.2"})
+        refute body =~ ~s({:phoenix_live_view, "~> 1.1.0"})
+
+        Patches.patch_mix_exs(File.cwd!(), usage_rules: false)
+        body2 = File.read!("mix.exs")
+        assert length(String.split(body2, "{:phoenix_live_view,")) == 2
+      end)
+    end
+
     test "adds usage_rules dep and project helper by default" do
       in_tmp(:patch_mix_exs_usage_rules, fn ->
         File.write!("mix.exs", @stock_mix_exs)

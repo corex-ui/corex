@@ -97,11 +97,20 @@ Zag.
 - `value` still controls the committed text.
 - `on_value_change` still fires on commit.
 
+## Forms
+
+`field={@form[:x]}` copies Phoenix form field data. The submitted control is
+Zag's hidden input or hidden select. Select no longer renders a parallel
+value input. Radio group names Zag's per-item radio inputs. Pin input posts
+the joined digits on Zag's hidden input, so a pin field is a string.
+Passing `field` makes the component controlled.
+
 ## Controlled mode
 
 `controlled` now applies per bindable prop rather than per component. In
 practice the attribute and the behaviour are the same: `controlled` plus
 `value` (or `checked`, `open`, `pressed`) means the server owns the state.
+`field` sets that controlled state.
 
 What changed is coverage. Components that previously had no controlled mode
 now have it, because the binding is generated from the component spec rather

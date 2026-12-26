@@ -16,6 +16,7 @@ defmodule Corex.NumberInput.Connect do
     ]
 
   alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.NumberInput.Anatomy.{
     Control,
@@ -64,35 +65,29 @@ defmodule Corex.NumberInput.Connect do
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    %{
-      "data-number-input-root" => assigns.id,
-      "id" => Spec.id("number-input", :root, assigns),
+    Connect.part("number-input", :root, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns),
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
-    }
+    })
   end
 
   @spec label(Label.t()) :: map()
   def label(assigns) do
-    %{
-      "data-number-input-label" => assigns.id,
-      "id" => Spec.id("number-input", :label, assigns),
+    Connect.part("number-input", :label, assigns, %{
       "for" => Spec.id("number-input", :input, assigns),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns)
-    }
+    })
   end
 
   @spec control(Control.t()) :: map()
   def control(assigns) do
-    %{
-      "data-number-input-control" => assigns.id,
-      "id" => Spec.id("number-input", :control, assigns),
+    Connect.part("number-input", :control, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns),
       "role" => "group"
-    }
+    })
   end
 
   @spec trigger_group(TriggerGroup.t()) :: map()
@@ -112,21 +107,20 @@ defmodule Corex.NumberInput.Connect do
 
   @spec input(Input.t()) :: map()
   def input(assigns) do
-    base = %{
-      "data-number-input-input" => assigns.id,
-      "disabled" => presence_attr(assigns.disabled),
-      "id" => Spec.id("number-input", :input, assigns),
-      "dir" => Map.get(assigns, :dir),
-      "data-orientation" => orientation(assigns),
-      "type" => "text",
-      "inputmode" => "decimal",
-      "role" => "spinbutton",
-      "autocomplete" => "off",
-      "autocorrect" => "off",
-      "spellcheck" => "false",
-      "pattern" => "-?[0-9]*(.[0-9]+)?",
-      "required" => presence_attr(assigns.required)
-    }
+    base =
+      Connect.part("number-input", :input, assigns, %{
+        "disabled" => presence_attr(assigns.disabled),
+        "dir" => Map.get(assigns, :dir),
+        "data-orientation" => orientation(assigns),
+        "type" => "text",
+        "inputmode" => "decimal",
+        "role" => "spinbutton",
+        "autocomplete" => "off",
+        "autocorrect" => "off",
+        "spellcheck" => "false",
+        "pattern" => "-?[0-9]*(.[0-9]+)?",
+        "required" => presence_attr(assigns.required)
+      })
 
     case Map.get(assigns, :aria_label) do
       label when is_binary(label) and label != "" -> Map.put(base, "aria-label", label)
@@ -136,25 +130,21 @@ defmodule Corex.NumberInput.Connect do
 
   @spec decrement_trigger(DecrementTrigger.t()) :: map()
   def decrement_trigger(assigns) do
-    %{
-      "data-number-input-decrement-trigger" => assigns.id,
+    Connect.part("number-input", :decrement_trigger, assigns, %{
       "type" => "button",
-      "id" => Spec.id("number-input", :decrement_trigger, assigns),
       "aria-label" => assigns.aria_label,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns)
-    }
+    })
   end
 
   @spec increment_trigger(IncrementTrigger.t()) :: map()
   def increment_trigger(assigns) do
-    %{
-      "data-number-input-increment-trigger" => assigns.id,
+    Connect.part("number-input", :increment_trigger, assigns, %{
       "type" => "button",
-      "id" => Spec.id("number-input", :increment_trigger, assigns),
       "aria-label" => assigns.aria_label,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns)
-    }
+    })
   end
 end

@@ -14,7 +14,7 @@ defmodule Corex.Editable.Connect do
          ["id", "name", "value", "form", "type", "hidden", "tabindex", "aria-hidden"]}
     ]
 
-  alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.FormField
 
@@ -71,10 +71,8 @@ defmodule Corex.Editable.Connect do
 
   @spec input(Input.t()) :: map()
   def input(assigns) do
-    %{
-      "data-editable-input" => assigns.id,
+    Connect.part("editable", :input, assigns, %{
       "disabled" => presence_attr(assigns.disabled),
-      "id" => Spec.id("editable", :input, assigns),
       "required" => presence_attr(assigns.required),
       "readonly" => presence_attr(assigns.read_only),
       "aria-label" => assigns.aria_label,
@@ -82,7 +80,7 @@ defmodule Corex.Editable.Connect do
       "data-readonly" => presence_attr(assigns.read_only),
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns)
-    }
+    })
     |> maybe_put("placeholder", assigns.placeholder)
     |> maybe_put("name", assigns.name)
     |> maybe_put("form", assigns.form)
@@ -92,15 +90,13 @@ defmodule Corex.Editable.Connect do
 
   @spec preview(Preview.t()) :: map()
   def preview(assigns) do
-    %{
-      "data-editable-preview" => assigns.id,
+    Connect.part("editable", :preview, assigns, %{
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
-      "id" => Spec.id("editable", :preview, assigns),
       "data-placeholder-shown" => presence_attr(assigns.empty),
       "aria-label" => assigns.aria_label,
       "tabindex" => "0",
       "hidden" => if(assigns.editing, do: "", else: nil)
-    }
+    })
   end
 end

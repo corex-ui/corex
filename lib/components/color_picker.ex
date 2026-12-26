@@ -517,7 +517,7 @@ defmodule Corex.ColorPicker do
     >
       <div {Connect.mounted_root(%Root{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, value_style: @initial.value_rgba, dir: @dir})}>
         <label :if={@label != []} {Connect.mounted_label(%Label{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, required: @required, dir: @dir})}>{render_slot(@label)}</label>
-        <input {Connect.mounted_hidden_input(%HiddenInput{id: @id, name: @name || @id})} />
+        <input {Connect.mounted_hidden_input(%HiddenInput{id: @id, name: @name})} />
         <div {Connect.mounted_control(%Control{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, open: false})}>
           <button {Connect.mounted_trigger(%Trigger{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, open: false, value_str: @value_str, content_id: "color-picker:#{@id}:content", label_id: "color-picker:#{@id}:label", dir: @dir})}>
             <div {Connect.mounted_transparency_grid(%TransparencyGrid{id: @id, size: "10px", variant: "trigger"})}></div>

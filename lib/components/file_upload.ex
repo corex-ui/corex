@@ -542,10 +542,5 @@ defmodule Corex.FileUpload do
     LiveView.push_event(socket, "file_upload_open", %{"id" => file_upload_id})
   end
 
-  # Gate the empty-file sentinel until the field is used so sibling validates
-  # do not mark avatar used. Submit-intent JS still names it on save.
-  defp file_upload_sentinel_name(%{field_used: used} = assigns) when used not in [nil, false],
-    do: assigns.name
-
-  defp file_upload_sentinel_name(_assigns), do: nil
+  defp file_upload_sentinel_name(assigns), do: assigns.name
 end

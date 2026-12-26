@@ -1,9 +1,11 @@
 export const PHX_HAS_FOCUSED = "phx-has-focused";
 
-export function reapplyLiveViewValueInputUsage(input: HTMLInputElement) {
-  const p = input as HTMLInputElement & { phxPrivate?: Record<string, boolean> };
-  if (!p.phxPrivate) p.phxPrivate = {};
-  p.phxPrivate[PHX_HAS_FOCUSED] = true;
+/**
+ * LiveView `used_input?/1` is param-based. A real `input`/`change` on the named
+ * control is enough. Do not write LiveView private focus state.
+ */
+export function reapplyLiveViewValueInputUsage(_input: HTMLInputElement) {
+  return;
 }
 
 export type NotifyPhoenixFormChangeOptions = {

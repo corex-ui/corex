@@ -191,7 +191,7 @@ defmodule Corex.ColorPicker.Connect do
     base = %{
       "data-color-picker-swatch-trigger" => machine_id(assigns),
       "type" => "button",
-      "id" => Spec.id("color-picker", :swatch_trigger_aria_label, assigns),
+      "id" => Spec.id("color-picker", :swatch_trigger, assigns),
       "data-value" => assigns.value,
       "aria-label" => swatch_trigger_aria_label(assigns.value),
       "style" => "--color:#{assigns.value};position:relative"

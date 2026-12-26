@@ -30,6 +30,7 @@ defmodule Corex.TagsInput.Connect do
     ]
 
   alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.Selectors
 
@@ -265,39 +266,28 @@ defmodule Corex.TagsInput.Connect do
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    %{
-      "data-tags-input-root" => assigns.id,
-      "id" => Spec.id("tags-input", :root, assigns),
+    Connect.part("tags-input", :root, assigns, %{
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
-    }
+    })
     |> put_dir_attr_from_assigns(assigns)
   end
 
   @spec label(Label.t()) :: map()
   def label(assigns) do
-    %{
-      "data-tags-input-label" => assigns.id,
-      "id" => Spec.id("tags-input", :label, assigns)
-    }
+    Connect.part("tags-input", :label, assigns)
     |> put_dir_attr_from_assigns(assigns)
   end
 
   @spec control(Control.t()) :: map()
   def control(assigns) do
-    %{
-      "data-tags-input-control" => assigns.id,
-      "id" => Spec.id("tags-input", :control, assigns)
-    }
+    Connect.part("tags-input", :control, assigns)
     |> put_dir_attr_from_assigns(assigns)
   end
 
   @spec input(MainInput.t()) :: map()
   def input(assigns) do
     base =
-      %{
-        "data-tags-input-input" => assigns.id,
-        "id" => Spec.id("tags-input", :input, assigns)
-      }
+      Connect.part("tags-input", :input, assigns)
       |> put_dir_attr_from_assigns(assigns)
 
     case Map.get(assigns, :placeholder) do
@@ -310,24 +300,22 @@ defmodule Corex.TagsInput.Connect do
 
   @spec hidden_input(HiddenInput.t()) :: map()
   def hidden_input(assigns) do
-    %{
-      "data-tags-input-hidden-input" => assigns.id,
+    Connect.part("tags-input", :hidden_input, assigns, %{
       "type" => "text",
-      "hidden" => true,
-      "id" => Spec.id("tags-input", :hidden_input, assigns)
-    }
+      "hidden" => true
+    })
   end
 
   @spec value_input(ValueInput.t()) :: map()
   def value_input(assigns) do
     %{
-      "data-tags-input-value-input" => assigns.id,
       "type" => "text",
       "hidden" => "true",
       "aria-hidden" => "true",
       "autocomplete" => "off",
       "tabindex" => "-1",
-      "id" => Spec.id("tags-input", :value_input, assigns)
+      "data-tags-input-value-input" => assigns.id,
+      "id" => "#{assigns.id}:value-input"
     }
     |> put_dir_attr_from_assigns(assigns)
   end

@@ -17,6 +17,7 @@ defmodule Corex.Timer.Connect do
     ]
 
   alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.Selectors
 
@@ -91,46 +92,39 @@ defmodule Corex.Timer.Connect do
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    %{
-      "data-timer-root" => assigns.id,
-      "id" => Spec.id("timer", :root, assigns),
+    Connect.part("timer", :root, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
-    }
+    })
   end
 
   @spec area(Area.t()) :: map()
   def area(assigns) do
-    %{
-      "data-timer-area" => assigns.id,
-      "id" => Spec.id("timer", :area, assigns),
+    Connect.part("timer", :area, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
-    }
+    })
   end
 
   @spec control(Control.t()) :: map()
   def control(assigns) do
-    %{
-      "data-timer-control" => assigns.id,
-      "id" => Spec.id("timer", :control, assigns),
+    Connect.part("timer", :control, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
-    }
+    })
   end
 
   @spec item(Item.t()) :: map()
   def item(assigns) do
     value = Map.get(assigns, :value, 0)
 
-    base = %{
-      "data-timer-item" => assigns.id,
-      "data-type" => assigns.type,
-      "id" => Spec.id("timer", :item, assigns),
-      "style" => "--value:#{value};",
-      "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical")
-    }
+    base =
+      Connect.part("timer", :item, assigns, %{
+        "data-type" => assigns.type,
+        "style" => "--value:#{value};",
+        "dir" => Map.get(assigns, :dir),
+        "data-orientation" => Map.get(assigns, :orientation, "vertical")
+      })
 
     base =
       if assigns.type == "days" and value > 99 do
@@ -165,24 +159,21 @@ defmodule Corex.Timer.Connect do
 
   @spec item_label(ItemLabel.t()) :: map()
   def item_label(assigns) do
-    %{
-      "data-timer-item-label" => assigns.id,
+    Connect.part("timer", :item_label, assigns, %{
       "data-type" => assigns.type,
-      "id" => Spec.id("timer", :item_label, assigns),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
-    }
+    })
   end
 
   @spec separator(Separator.t()) :: map()
   def separator(assigns) do
-    base = %{
-      "data-timer-separator" => assigns.id,
-      "aria-hidden" => "true",
-      "id" => Spec.id("timer", :separator, assigns),
-      "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "horizontal")
-    }
+    base =
+      Connect.part("timer", :separator, assigns, %{
+        "aria-hidden" => "true",
+        "dir" => Map.get(assigns, :dir),
+        "data-orientation" => Map.get(assigns, :orientation, "horizontal")
+      })
 
     if Map.get(assigns, :hidden, false) do
       base |> Map.put("hidden", "")
@@ -205,15 +196,14 @@ defmodule Corex.Timer.Connect do
 
   @spec action_trigger(ActionTrigger.t()) :: map()
   def action_trigger(assigns) do
-    base = %{
-      "data-timer-action-trigger" => assigns.id,
-      "data-action" => assigns.action,
-      "type" => "button",
-      "aria-label" => action_label(assigns.action),
-      "id" => Spec.id("timer", :action_trigger, assigns),
-      "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical")
-    }
+    base =
+      Connect.part("timer", :action_trigger, assigns, %{
+        "data-action" => assigns.action,
+        "type" => "button",
+        "aria-label" => action_label(assigns.action),
+        "dir" => Map.get(assigns, :dir),
+        "data-orientation" => Map.get(assigns, :orientation, "vertical")
+      })
 
     if assigns.hidden do
       Map.put(base, "hidden", "")

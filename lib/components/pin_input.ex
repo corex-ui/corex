@@ -284,26 +284,7 @@ defmodule Corex.PinInput do
         <label :if={@label != []} {Connect.mounted_label(%Label{id: @id, dir: @dir, orientation: @orientation})}>
           {render_slot(@label)}
         </label>
-        <div
-          :if={@submit_name}
-          data-pin-input-array-inputs
-          id={"pin-input:#{@id}:array-inputs"}
-        >
-          <input
-            :for={{digit, index} <- Enum.with_index(@padded_digits)}
-            type="hidden"
-            id={"pin-input:#{@id}:array-input-#{index}"}
-            data-pin-input-array-input
-            name={@array_input_name}
-            value={digit}
-            phx-mounted={
-              JS.ignore_attributes(["value", "name"],
-                to: Selectors.css_id("pin-input:#{@id}:array-input-#{index}")
-              )
-            }
-          />
-        </div>
-        <input {Connect.mounted_hidden_input(%HiddenInput{id: @id, name: if(@submit_name, do: nil, else: @name), value: @value_str})} />
+        <input {Connect.mounted_hidden_input(%HiddenInput{id: @id, name: @name, value: @value_str})} />
         <div {Connect.mounted_control(%Control{id: @id, dir: @dir, orientation: @orientation})}>
           <input
             :for={i <- 0..(@count - 1)}
@@ -326,17 +307,7 @@ defmodule Corex.PinInput do
     (digits ++ List.duplicate("", missing)) |> Enum.take(count)
   end
 
-  # Defer named array inputs until the field is used or the pin is complete so
-  # sibling `phx-change` does not validate a partial pin (and steal focus).
-  defp pin_array_input_name(field_used, _digits, submit_name)
-       when field_used not in [nil, false] and is_binary(submit_name),
-       do: submit_name
-
-  defp pin_array_input_name(_field_used, digits, submit_name) when is_binary(submit_name) do
-    if Enum.all?(digits, &(String.trim(&1) != "")), do: submit_name, else: nil
-  end
-
-  defp pin_array_input_name(_field_used, _digits, _submit_name), do: nil
+  defp pin_array_input_name(_field_used, _digits, submit_name), do: submit_name
 
   defp form_field_to_pin_list(%Phoenix.HTML.FormField{} = field) do
     case field.value do

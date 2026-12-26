@@ -38,7 +38,7 @@ describe("syncTagsArrayInputsForPhoenix", () => {
     expect(inputs[1]!.value).toBe("beta");
   });
 
-  it("omits submit names on tag values when untouched", () => {
+  it("names tag value inputs even when the field is untouched", () => {
     const root = el({ submitName: "post[tags][]" });
     root.innerHTML = `
       <div data-tags-input-root>
@@ -50,12 +50,12 @@ describe("syncTagsArrayInputsForPhoenix", () => {
 
     const inputs = root.querySelectorAll<HTMLInputElement>("[data-tags-input-array-input]");
     expect(inputs).toHaveLength(2);
-    expect(inputs[0]!.name).toBe("");
+    expect(inputs[0]!.name).toBe("post[tags][]");
     expect(inputs[0]!.value).toBe("alpha");
     expect(inputs[1]!.value).toBe("beta");
   });
 
-  it("renders unnamed empty placeholder when untouched", () => {
+  it("names the empty placeholder even when the field is untouched", () => {
     const root = el({ submitName: "post[tags][]" });
     root.innerHTML = `
       <div data-tags-input-root>
@@ -68,7 +68,7 @@ describe("syncTagsArrayInputsForPhoenix", () => {
     const input = root.querySelector<HTMLInputElement>(
       "[data-tags-input-array-input][data-empty]"
     )!;
-    expect(input.name).toBe("");
+    expect(input.name).toBe("post[tags][]");
     expect(input.value).toBe("");
   });
 

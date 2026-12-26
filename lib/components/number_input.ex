@@ -315,16 +315,15 @@ defmodule Corex.NumberInput do
     >
       <input
         :if={@name}
-        id={"number-input:#{@id}:value-input"}
-        type="text"
+        id={"#{@id}:hidden-input"}
+        type="number"
         hidden
         aria-hidden="true"
-        autocomplete="off"
         tabindex="-1"
         name={@name}
         value={@submit_value || ""}
-        data-number-input-value-input
-        phx-mounted={JS.ignore_attributes(["value"], to: Selectors.css_id("number-input:#{@id}:value-input"))}
+        data-number-input-hidden-input={@id}
+        phx-mounted={JS.ignore_attributes(["value"], to: Selectors.css_id("#{@id}:hidden-input"))}
       />
       <div {Connect.mounted_root(%Root{id: @id, dir: @dir, orientation: @orientation, read_only: @read_only})}>
         <label :if={@label != []} {Connect.mounted_label(%Label{id: @id, dir: @dir, orientation: @orientation})}>

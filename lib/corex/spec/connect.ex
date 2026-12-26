@@ -27,18 +27,48 @@ defmodule Corex.Spec.Connect do
   def part(scope, part, assigns, attrs) when is_binary(scope) and is_map(assigns) do
     spec = Spec.fetch!(scope)
     zag_part = zag_part(part)
-
-    unless Map.has_key?(spec.parts, zag_part) do
-      raise ArgumentError, "Corex.Spec.Connect: #{scope} has no part #{inspect(zag_part)}"
-    end
+    id = Map.fetch!(assigns, :id)
 
     generated =
-      spec
-      |> then(fn _ -> Spec.paint(scope, zag_part) end)
-      |> Map.put(part_attr(scope, zag_part), Map.fetch!(assigns, :id))
-      |> Map.put("id", Spec.id(scope, zag_part, assigns))
+      if Map.has_key?(spec.parts, zag_part) do
+        Spec.paint(scope, zag_part)
+        |> Map.put(part_attr(scope, zag_part), id)
+        |> Map.put("id", Spec.id(scope, zag_part, assigns))
+      else
+        %{
+          part_attr(scope, zag_part) => id,
+          "id" => fallback_part_id(id, zag_part, assigns)
+        }
+      end
 
     Map.merge(generated, stringify_keys(attrs))
+  end
+
+  defp fallback_part_id(id, "root", _assigns), do: "#{id}:root"
+
+  defp fallback_part_id(id, part, assigns) do
+    Enum.reduce([:index, :value, :channel, :variant, :qualifier], "#{id}:#{kebab(part)}", fn key,
+                                                                                             acc ->
+      append_fallback_token(acc, Map.get(assigns, key))
+    end)
+  end
+
+  defp append_fallback_token(id, value) when is_binary(value) or is_number(value) do
+    token = to_string(value)
+
+    if token != "" and not String.ends_with?(id, ":" <> token) do
+      id <> ":" <> token
+    else
+      id
+    end
+  end
+
+  defp append_fallback_token(id, _value), do: id
+
+  defp kebab(part) do
+    part
+    |> String.replace(~r/([a-z0-9])([A-Z])/, "\\1-\\2")
+    |> String.downcase()
   end
 
   defp stringify_keys(attrs) do

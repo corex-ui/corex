@@ -17,7 +17,7 @@ defmodule Corex.Carousel.Connect do
       :indicator
     ]
 
-  alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.Carousel.Anatomy.{
     Control,
@@ -78,12 +78,10 @@ defmodule Corex.Carousel.Connect do
       "--slides-per-page:#{slides_per_page};--slide-spacing:#{spacing};--slide-item-size:#{slide_item_size}"
 
     base =
-      %{
-        "data-carousel-root" => assigns.id,
+      Connect.part("carousel", :root, assigns, %{
         "data-orientation" => assigns.orientation || "horizontal",
-        "id" => Spec.id("carousel", :root, assigns),
         "style" => style
-      }
+      })
       |> put_dir_attr(assigns.dir)
 
     case Map.get(assigns, :aria_label) do
@@ -94,11 +92,9 @@ defmodule Corex.Carousel.Connect do
 
   @spec control(Control.t()) :: map()
   def control(assigns) do
-    %{
-      "data-carousel-control" => assigns.id,
-      "data-orientation" => assigns.orientation || "horizontal",
-      "id" => Spec.id("carousel", :control, assigns)
-    }
+    Connect.part("carousel", :control, assigns, %{
+      "data-orientation" => assigns.orientation || "horizontal"
+    })
   end
 
   @spec viewport(ItemGroup.t()) :: map()
@@ -112,14 +108,12 @@ defmodule Corex.Carousel.Connect do
         "min-height:0;display:grid;gap:var(--slide-spacing);scroll-snap-type:y mandatory;grid-auto-flow:row;scrollbar-width:none;overscroll-behavior-y:contain;grid-auto-rows:var(--slide-item-size);overflow-y:auto"
       end
 
-    %{
-      "data-carousel-viewport" => assigns.id,
+    Connect.part("carousel", :viewport, assigns, %{
       "data-orientation" => assigns.orientation || "horizontal",
-      "id" => Spec.id("carousel", :viewport, assigns),
       "aria-live" => "polite",
       "style" => style,
       "tabindex" => "0"
-    }
+    })
     |> put_dir_attr(assigns.dir)
   end
 
@@ -131,27 +125,24 @@ defmodule Corex.Carousel.Connect do
 
     style = "flex:0 0 auto;#{size_style};scroll-snap-align:start"
 
-    %{
-      "data-carousel-item" => assigns.id,
+    Connect.part("carousel", :item, assigns, %{
       "data-index" => to_string(assigns.index),
       "data-orientation" => assigns.orientation || "horizontal",
-      "id" => Spec.id("carousel", :item, assigns),
       "role" => "group",
       "aria-roledescription" => "slide",
       "aria-label" => "#{assigns.index + 1} of #{slide_count}",
       "style" => style
-    }
+    })
     |> put_dir_attr(Map.get(assigns, :dir))
   end
 
   @spec previous_trigger(PrevTrigger.t()) :: map()
   def previous_trigger(assigns) do
-    base = %{
-      "data-carousel-previous-trigger" => assigns.id,
-      "type" => "button",
-      "aria-label" => "Previous slide",
-      "id" => Spec.id("carousel", :previous_trigger, assigns)
-    }
+    base =
+      Connect.part("carousel", :previous_trigger, assigns, %{
+        "type" => "button",
+        "aria-label" => "Previous slide"
+      })
 
     if Map.get(assigns, :disabled, false) do
       Map.put(base, "disabled", "")
@@ -162,12 +153,11 @@ defmodule Corex.Carousel.Connect do
 
   @spec next_trigger(NextTrigger.t()) :: map()
   def next_trigger(assigns) do
-    base = %{
-      "data-carousel-next-trigger" => assigns.id,
-      "type" => "button",
-      "aria-label" => "Next slide",
-      "id" => Spec.id("carousel", :next_trigger, assigns)
-    }
+    base =
+      Connect.part("carousel", :next_trigger, assigns, %{
+        "type" => "button",
+        "aria-label" => "Next slide"
+      })
 
     if Map.get(assigns, :disabled, false) do
       Map.put(base, "disabled", "")
@@ -178,11 +168,9 @@ defmodule Corex.Carousel.Connect do
 
   @spec indicator_group(IndicatorGroup.t()) :: map()
   def indicator_group(assigns) do
-    %{
-      "data-carousel-indicator-group" => assigns.id,
-      "data-orientation" => assigns.orientation || "horizontal",
-      "id" => Spec.id("carousel", :indicator_group, assigns)
-    }
+    Connect.part("carousel", :indicator_group, assigns, %{
+      "data-orientation" => assigns.orientation || "horizontal"
+    })
     |> put_dir_attr(assigns.dir)
   end
 
@@ -190,14 +178,12 @@ defmodule Corex.Carousel.Connect do
   def indicator(assigns) do
     page = Map.get(assigns, :page, 1)
 
-    %{
-      "data-carousel-indicator" => assigns.id,
+    Connect.part("carousel", :indicator, assigns, %{
       "data-index" => to_string(assigns.index),
       "data-current" => presence_attr(assigns.index + 1 == page),
       "data-orientation" => assigns.orientation || "horizontal",
-      "type" => "button",
-      "id" => Spec.id("carousel", :indicator, assigns)
-    }
+      "type" => "button"
+    })
     |> put_dir_attr(assigns.dir)
   end
 end

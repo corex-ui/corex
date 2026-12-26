@@ -77,15 +77,13 @@ defmodule Corex.Accordion.Connect do
 
   @spec item(Item.t()) :: map()
   def item(assigns) do
-    %{
-      "data-accordion-item" => assigns.id,
+    Connect.part("accordion", :item, assigns, %{
       "data-value" => assigns.value,
       "data-disabled" => presence_attr(assigns.disabled),
       "data-focus" => presence_attr(false),
       "data-orientation" => assigns.orientation,
-      "data-state" => if(assigns.value in assigns.values, do: "open", else: "closed"),
-      "id" => Spec.id("accordion", :item, assigns)
-    }
+      "data-state" => if(assigns.value in assigns.values, do: "open", else: "closed")
+    })
     |> put_dir_attr(assigns.dir)
   end
 
@@ -93,20 +91,19 @@ defmodule Corex.Accordion.Connect do
   def item_trigger(assigns) do
     expanded = assigns.value in assigns.values
 
-    base_trigger = %{
-      "data-accordion-item-trigger" => assigns.id,
-      "type" => "button",
-      "aria-expanded" => if(expanded, do: "true", else: "false"),
-      "aria-disabled" => if(assigns.disabled, do: "true", else: "false"),
-      "disabled" => assigns.disabled,
-      "data-focus" => presence_attr(false),
-      "data-orientation" => assigns.orientation,
-      "data-state" => if(expanded, do: "open", else: "closed"),
-      "id" => Spec.id("accordion", :item_trigger, assigns),
-      "data-controls" => Spec.id("accordion", :item_content, assigns),
-      "aria-controls" => Spec.id("accordion", :item_content, assigns),
-      "data-ownedby" => Spec.id("accordion", :root, assigns)
-    }
+    base_trigger =
+      Connect.part("accordion", :item_trigger, assigns, %{
+        "type" => "button",
+        "aria-expanded" => if(expanded, do: "true", else: "false"),
+        "aria-disabled" => if(assigns.disabled, do: "true", else: "false"),
+        "disabled" => assigns.disabled,
+        "data-focus" => presence_attr(false),
+        "data-orientation" => assigns.orientation,
+        "data-state" => if(expanded, do: "open", else: "closed"),
+        "data-controls" => Spec.id("accordion", :item_content, assigns),
+        "aria-controls" => Spec.id("accordion", :item_content, assigns),
+        "data-ownedby" => Spec.id("accordion", :root, assigns)
+      })
 
     base_trigger =
       case trigger_aria_label(assigns) do
@@ -121,16 +118,15 @@ defmodule Corex.Accordion.Connect do
   def item_content(assigns, animation \\ "instant") do
     expanded = assigns.value in assigns.values
 
-    base = %{
-      "data-accordion-item-content" => assigns.id,
-      "role" => "region",
-      "tabindex" => "0",
-      "data-state" => if(expanded, do: "open", else: "closed"),
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-focus" => presence_attr(false),
-      "data-orientation" => assigns.orientation,
-      "id" => Spec.id("accordion", :item_content, assigns)
-    }
+    base =
+      Connect.part("accordion", :item_content, assigns, %{
+        "role" => "region",
+        "tabindex" => "0",
+        "data-state" => if(expanded, do: "open", else: "closed"),
+        "data-disabled" => presence_attr(assigns.disabled),
+        "data-focus" => presence_attr(false),
+        "data-orientation" => assigns.orientation
+      })
 
     base = Map.put(base, "aria-labelledby", Spec.id("accordion", :item_trigger, assigns))
 
@@ -164,15 +160,13 @@ defmodule Corex.Accordion.Connect do
   def item_indicator(assigns) do
     expanded = assigns.value in assigns.values
 
-    %{
-      "id" => Spec.id("accordion", :item_indicator, assigns),
-      "data-accordion-item-indicator" => assigns.id,
+    Connect.part("accordion", :item_indicator, assigns, %{
       "aria-hidden" => "true",
       "data-state" => if(expanded, do: "open", else: "closed"),
       "data-disabled" => presence_attr(assigns.disabled),
       "data-focus" => presence_attr(false),
       "data-orientation" => assigns.orientation
-    }
+    })
     |> put_dir_attr(assigns.dir)
   end
 end

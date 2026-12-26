@@ -38,13 +38,12 @@ describe("Select", () => {
     c.destroy();
   });
 
-  it("drops hidden select name when value-input owns the form field", () => {
+  it("keeps the Zag hidden select as the named form control", () => {
     const root = document.createElement("div");
     root.id = "sel-form";
     root.dataset.name = "user[country]";
     root.innerHTML = `
-      <input data-select-value-input type="text" hidden name="user[country]" />
-      <select data-select-hidden-select>
+      <select data-select-hidden-select name="user[country]">
         <option value=""></option>
         <option value="fra">France</option>
       </select>
@@ -59,36 +58,8 @@ describe("Select", () => {
     c.init();
 
     const hiddenSelect = root.querySelector<HTMLSelectElement>("[data-select-hidden-select]")!;
-    expect(hiddenSelect.name).toBe("");
-    expect(hiddenSelect.disabled).toBe(true);
-
-    c.destroy();
-  });
-
-  it("does not overwrite value-input from api.value when controlled", () => {
-    const root = document.createElement("div");
-    root.id = "sel-controlled";
-    root.dataset.controlled = "";
-    root.dataset.name = "user[country]";
-    root.innerHTML = `
-      <input data-select-value-input type="text" hidden name="user[country]" value="fra" />
-      <select data-select-hidden-select>
-        <option value=""></option>
-        <option value="fra">France</option>
-      </select>
-      <div data-select-root></div>
-    `;
-
-    const c = new Select(root, {
-      id: "sel-controlled",
-      name: "user[country]",
-      value: [],
-      collection: collection(zagListCollectionConfig(items, false)),
-    });
-    c.init();
-
-    const valueInput = root.querySelector<HTMLInputElement>("[data-select-value-input]")!;
-    expect(valueInput.value).toBe("fra");
+    expect(hiddenSelect.name).toBe("user[country]");
+    expect(hiddenSelect.disabled).toBe(false);
 
     c.destroy();
   });

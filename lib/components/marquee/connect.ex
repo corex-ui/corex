@@ -10,6 +10,7 @@ defmodule Corex.Marquee.Connect do
 
   alias Corex.Marquee.Anatomy.{Content, Edge, Item, Props, Root, Viewport}
   alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.Selectors
 
@@ -67,17 +68,15 @@ defmodule Corex.Marquee.Connect do
     aria_label = Map.get(assigns, :aria_label) || "Marquee: #{assigns.id}"
     paused? = Map.get(assigns, :paused, false)
 
-    %{
-      "data-marquee-root" => assigns.id,
+    Connect.part("marquee", :root, assigns, %{
       "role" => "region",
       "aria-roledescription" => "marquee",
       "aria-live" => "off",
       "aria-label" => aria_label,
-      "id" => Spec.id("marquee", :root, assigns),
       "data-orientation" => orient,
       "data-state" => data_state(paused?, "paused", "idle"),
       "style" => style
-    }
+    })
     |> put_dir_attr(Map.get(assigns, :dir))
     |> maybe_put("data-paused", presence_attr(paused?))
     |> maybe_put("data-respect-reduced-motion", reduced_motion_attr(assigns))
@@ -117,13 +116,11 @@ defmodule Corex.Marquee.Connect do
         _ -> "row"
       end
 
-    %{
-      "data-marquee-viewport" => assigns.id,
+    Connect.part("marquee", :viewport, assigns, %{
       "data-orientation" => orient,
       "data-side" => assigns.side,
-      "id" => Spec.id("marquee", :viewport, assigns),
       "style" => "display:flex;#{dim}:100%;flex-direction:#{flex_dir}"
-    }
+    })
   end
 
   @spec content(Content.t() | map()) :: map()

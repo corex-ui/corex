@@ -18,6 +18,7 @@ defmodule Corex.AngleSlider.Connect do
     ]
 
   alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.FormField
 
@@ -99,41 +100,36 @@ defmodule Corex.AngleSlider.Connect do
     value = effective_angle_value(assigns.value)
     angle = "#{format_number(display_angle(value, assigns))}deg"
 
-    %{
-      "data-angle-slider-root" => assigns.id,
-      "id" => Spec.id("angle-slider", :root, assigns),
+    Connect.part("angle-slider", :root, assigns, %{
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
       "style" => "--value:#{format_number(value)};--angle:#{angle};",
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid),
       "data-readonly" => presence_attr(assigns.read_only)
-    }
+    })
   end
 
   @spec label(Label.t()) :: map()
   def label(assigns) do
-    %{
-      "data-angle-slider-label" => assigns.id,
-      "id" => Spec.id("angle-slider", :label, assigns),
+    Connect.part("angle-slider", :label, assigns, %{
       "for" => Spec.id("angle-slider", :hidden_input, assigns),
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid),
       "data-readonly" => presence_attr(assigns.read_only)
-    }
+    })
   end
 
   @spec hidden_input(HiddenInput.t()) :: map()
   def hidden_input(assigns) do
-    base = %{
-      "data-angle-slider-hidden-input" => assigns.id,
-      "type" => "hidden",
-      "disabled" => presence_attr(assigns.disabled),
-      "id" => Spec.id("angle-slider", :hidden_input, assigns),
-      "dir" => assigns.dir
-    }
+    base =
+      Connect.part("angle-slider", :hidden_input, assigns, %{
+        "type" => "hidden",
+        "disabled" => presence_attr(assigns.disabled),
+        "dir" => assigns.dir
+      })
 
     base =
       case assigns.name do
@@ -149,25 +145,21 @@ defmodule Corex.AngleSlider.Connect do
 
   @spec control(Control.t()) :: map()
   def control(assigns) do
-    %{
-      "data-angle-slider-control" => assigns.id,
+    Connect.part("angle-slider", :control, assigns, %{
       "role" => "presentation",
-      "id" => Spec.id("angle-slider", :control, assigns),
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid),
       "data-readonly" => presence_attr(assigns.read_only)
-    }
+    })
   end
 
   @spec thumb(Thumb.t()) :: map()
   def thumb(assigns) do
     value = effective_angle_value(Map.get(assigns, :value))
 
-    %{
-      "data-angle-slider-thumb" => assigns.id,
-      "id" => Spec.id("angle-slider", :thumb, assigns),
+    Connect.part("angle-slider", :thumb, assigns, %{
       "dir" => assigns.dir,
       "style" => "rotate:var(--angle);",
       "role" => "slider",
@@ -177,17 +169,15 @@ defmodule Corex.AngleSlider.Connect do
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid),
       "data-readonly" => presence_attr(assigns.read_only)
-    }
+    })
     |> maybe_put("tabindex", if(assigns.disabled in [nil, false], do: "0"))
   end
 
   @spec value_text(ValueText.t()) :: map()
   def value_text(assigns) do
-    %{
-      "data-angle-slider-value-text" => assigns.id,
-      "dir" => assigns.dir,
-      "id" => Spec.id("angle-slider", :value_text, assigns)
-    }
+    Connect.part("angle-slider", :value_text, assigns, %{
+      "dir" => assigns.dir
+    })
   end
 
   @spec value(Value.t()) :: map()
@@ -206,11 +196,9 @@ defmodule Corex.AngleSlider.Connect do
 
   @spec marker_group(MarkerGroup.t()) :: map()
   def marker_group(assigns) do
-    %{
-      "data-angle-slider-marker-group" => assigns.id,
-      "dir" => assigns.dir,
-      "id" => Spec.id("angle-slider", :marker_group, assigns)
-    }
+    Connect.part("angle-slider", :marker_group, assigns, %{
+      "dir" => assigns.dir
+    })
   end
 
   @spec marker(Marker.t()) :: map()
@@ -226,15 +214,13 @@ defmodule Corex.AngleSlider.Connect do
 
     marker_display = display_angle(assigns.value, assigns)
 
-    %{
-      "data-angle-slider-marker" => assigns.id,
+    Connect.part("angle-slider", :marker, assigns, %{
       "data-value" => format_number(assigns.value),
       "data-state" => state,
-      "id" => Spec.id("angle-slider", :marker, assigns),
       "dir" => assigns.dir,
       "style" =>
         "--marker-value:#{format_number(assigns.value)};--marker-display-value:#{format_number(marker_display)};rotate:calc(var(--marker-display-value) * 1deg);",
       "data-disabled" => presence_attr(assigns.disabled)
-    }
+    })
   end
 end

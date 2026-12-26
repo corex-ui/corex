@@ -16,6 +16,7 @@ defmodule Corex.FileUpload.Connect do
     ]
 
   alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.FormField
 
@@ -77,45 +78,37 @@ defmodule Corex.FileUpload.Connect do
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    %{
-      "data-file-upload-root" => assigns.id,
+    Connect.part("file-upload", :root, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "id" => Spec.id("file-upload", :root, assigns),
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
-    }
+    })
   end
 
   @spec label(Label.t()) :: map()
   def label(assigns) do
-    %{
-      "data-file-upload-label" => assigns.id,
+    Connect.part("file-upload", :label, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "id" => Spec.id("file-upload", :label, assigns),
       "for" => "#{zid(assigns.id)}:input"
-    }
+    })
   end
 
   @spec dropzone(Dropzone.t()) :: map()
   def dropzone(assigns) do
-    %{
-      "data-file-upload-dropzone" => assigns.id,
-      "id" => Spec.id("file-upload", :dropzone, assigns)
-    }
+    Connect.part("file-upload", :dropzone, assigns)
   end
 
   @spec hidden_input(HiddenInput.t()) :: map()
   def hidden_input(assigns) do
-    base = %{
-      "data-file-upload-hidden-input" => assigns.id,
-      "type" => "file",
-      "id" => Spec.id("file-upload", :hidden_input, assigns),
-      "tabindex" => -1,
-      "aria-hidden" => true,
-      "style" => visually_hidden_style(),
-      "disabled" => presence_attr(assigns.disabled),
-      "name" => assigns.name,
-      "form" => assigns.form
-    }
+    base =
+      Connect.part("file-upload", :hidden_input, assigns, %{
+        "type" => "file",
+        "tabindex" => -1,
+        "aria-hidden" => true,
+        "style" => visually_hidden_style(),
+        "disabled" => presence_attr(assigns.disabled),
+        "name" => assigns.name,
+        "form" => assigns.form
+      })
 
     Map.reject(base, fn {_k, v} -> is_nil(v) end)
   end
@@ -142,12 +135,10 @@ defmodule Corex.FileUpload.Connect do
 
   @spec trigger(Trigger.t()) :: map()
   def trigger(assigns) do
-    %{
-      "data-file-upload-trigger" => assigns.id,
+    Connect.part("file-upload", :trigger, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "type" => "button",
-      "id" => Spec.id("file-upload", :trigger, assigns)
-    }
+      "type" => "button"
+    })
   end
 
   @spec item_group(ItemGroup.t()) :: map()

@@ -1,8 +1,6 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, anatomy, type Props, type Api } from "@zag-js/pin-input";
 import { Component, partSelector, corexPart, type SchemaOf, withSpecIds } from "../lib/core";
-import { stripZagSubmitNames } from "../lib/form-field-array-submit";
-import { getString } from "../lib/util";
 import { syncHiddenInputValue } from "../lib/value-form-sync";
 
 type Schema = SchemaOf<typeof machine>;
@@ -34,13 +32,7 @@ export class PinInput extends Component<Props, Api, Schema> {
         (el, props) => this.spreadProps(el, props),
         this.api.getHiddenInputProps() as Record<string, unknown>
       );
-      if (getString(this.el, "submitName")) {
-        hiddenInputEl.removeAttribute("name");
-        hiddenInputEl.removeAttribute("form");
-      }
     }
-
-    stripZagSubmitNames(this.el, "pin-input", ["hidden-input", "input"]);
 
     const controlEl = this.queryPart(parts.control);
     if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());

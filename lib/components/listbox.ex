@@ -346,6 +346,8 @@ defmodule Corex.Listbox do
 
   import Corex.Api.Doc
 
+  import Corex.Component, only: [form_control_attrs: 1]
+
   alias Phoenix.LiveView
 
   alias Phoenix.LiveView.JS
@@ -368,7 +370,16 @@ defmodule Corex.Listbox do
 
   alias Corex.Selectors
 
-  attr(:id, :string, required: false, doc: "The id of the listbox")
+  form_control_attrs(
+    except: [:controlled, :disabled],
+    docs: [
+      id: "The id of the listbox",
+      name: "The name of the listbox input for form submission",
+      form: "The form id to associate the listbox with",
+      field:
+        "A form field struct retrieved from the form, for example: @form[:country]. Automatically sets id, name, value, and errors from the form field"
+    ]
+  )
 
   attr(:items, :list,
     required: true,
@@ -434,6 +445,13 @@ defmodule Corex.Listbox do
     attr(:class, :string, required: false)
   end
 
+  def listbox(%{field: %Phoenix.HTML.FormField{} = field} = assigns) do
+    assigns
+    |> Corex.FormField.assign_form_field(field)
+    |> assign(:value, listbox_field_value(field.value))
+    |> listbox()
+  end
+
   def listbox(assigns) do
     items = normalize_items(assigns.items)
     has_groups = has_groups?(items)
@@ -488,6 +506,22 @@ defmodule Corex.Listbox do
       {@connect_props}
     >
       <div {Connect.mounted_root(%Root{id: @id, dir: @dir, orientation: @orientation})}>
+        <input
+          :if={@name && @selection_mode == "single"}
+          type="hidden"
+          id={"#{@id}:hidden-input"}
+          name={@name}
+          value={List.first(@value) || ""}
+          data-listbox-hidden-input={@id}
+        />
+        <input
+          :for={v <- @value}
+          :if={@name && @selection_mode != "single"}
+          type="hidden"
+          name={Corex.FormField.list_submit_name(@name)}
+          value={v}
+          data-listbox-hidden-input={@id}
+        />
          <label {Connect.mounted_label(%Label{id: @id, dir: @dir, orientation: @orientation})}>
           {if @label != [], do: render_slot(@label), else: @aria_label}
         </label>
@@ -565,6 +599,12 @@ defmodule Corex.Listbox do
 
     put_disabled_attrs(base, entry)
   end
+
+  defp listbox_field_value(value) when is_list(value), do: coerce_string_list(value)
+
+  defp listbox_field_value(value) when is_binary(value) and value != "", do: [value]
+
+  defp listbox_field_value(_value), do: []
 
   api_doc(~S"""
   Set the listbox selection from `phx-click`. Dispatches `corex:listbox:set-value` with `detail.value` (string list, wrapped if a single scalar is passed internally).

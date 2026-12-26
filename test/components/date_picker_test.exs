@@ -145,7 +145,7 @@ defmodule Corex.DatePickerTest do
         )
 
       assert html =~ ~r/data-date-picker-array-input[^>]*data-empty/
-      refute html =~ ~r/name="user\[dates\]\[\]"[^>]*data-empty/
+      assert html =~ ~r/name="user\[dates\]\[\]"/
     end
 
     test "multiple form field names empty sentinel when field is used" do

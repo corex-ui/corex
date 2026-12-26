@@ -21,7 +21,7 @@ defmodule Corex.TreeView.Connect do
 
   import Kernel, except: [node: 1]
 
-  alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.Animation.Height
 
@@ -81,44 +81,37 @@ defmodule Corex.TreeView.Connect do
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    %{
-      "data-tree-view-root" => assigns.id,
-      "dir" => assigns.dir,
-      "id" => Spec.id("tree-view", :root, assigns)
-    }
+    Connect.part("tree-view", :root, assigns, %{
+      "dir" => assigns.dir
+    })
   end
 
   @spec label(Label.t()) :: map()
   def label(assigns) do
-    %{
-      "data-tree-view-label" => assigns.id,
-      "dir" => assigns.dir,
-      "id" => Spec.id("tree-view", :label, assigns)
-    }
+    Connect.part("tree-view", :label, assigns, %{
+      "dir" => assigns.dir
+    })
   end
 
   @spec tree(Props.t()) :: map()
   def tree(assigns) do
-    %{
-      "data-tree-view-tree" => assigns.id,
+    Connect.part("tree-view", :tree, assigns, %{
       "dir" => assigns.dir,
-      "id" => Spec.id("tree-view", :tree, assigns),
       "role" => "treegrid"
-    }
+    })
   end
 
   @spec node(Item.t() | Branch.t()) :: map()
   def node(assigns) do
-    base = %{
-      "data-tree-view-node" => assigns.id,
-      "data-value" => assigns.value,
-      "data-path" => encode_index_path(assigns.index_path),
-      "data-disabled" => presence_attr(assigns.disabled),
-      "dir" => assigns.dir,
-      "id" => Spec.id("tree-view", :node, assigns),
-      "style" => depth_style(assigns.index_path),
-      "role" => "row"
-    }
+    base =
+      Connect.part("tree-view", :node, assigns, %{
+        "data-value" => assigns.value,
+        "data-path" => encode_index_path(assigns.index_path),
+        "data-disabled" => presence_attr(assigns.disabled),
+        "dir" => assigns.dir,
+        "style" => depth_style(assigns.index_path),
+        "role" => "row"
+      })
 
     base =
       if Map.has_key?(assigns, :expanded) do
@@ -143,16 +136,15 @@ defmodule Corex.TreeView.Connect do
   def node_group(assigns) do
     state = if assigns.expanded, do: "open", else: "closed"
 
-    base = %{
-      "data-tree-view-node-group" => assigns.id,
-      "data-value" => assigns.value,
-      "data-path" => encode_index_path(assigns.index_path),
-      "data-state" => state,
-      "data-disabled" => presence_attr(assigns.disabled),
-      "dir" => assigns.dir,
-      "role" => "presentation",
-      "id" => Spec.id("tree-view", :node_group, assigns)
-    }
+    base =
+      Connect.part("tree-view", :node_group, assigns, %{
+        "data-value" => assigns.value,
+        "data-path" => encode_index_path(assigns.index_path),
+        "data-state" => state,
+        "data-disabled" => presence_attr(assigns.disabled),
+        "dir" => assigns.dir,
+        "role" => "presentation"
+      })
 
     base = if Map.get(assigns, :name), do: Map.put(base, "data-name", assigns.name), else: base
     base = if Map.get(assigns, :selected), do: Map.put(base, "data-selected", ""), else: base
@@ -161,12 +153,10 @@ defmodule Corex.TreeView.Connect do
 
   @spec cell(Item.t() | Branch.t()) :: map()
   def cell(assigns) do
-    %{
-      "data-tree-view-cell" => assigns.id,
+    Connect.part("tree-view", :cell, assigns, %{
       "data-value" => assigns.value,
-      "role" => "gridcell",
-      "id" => Spec.id("tree-view", :cell, assigns)
-    }
+      "role" => "gridcell"
+    })
   end
 
   @spec node_group_content(Branch.t()) :: map()
@@ -174,15 +164,14 @@ defmodule Corex.TreeView.Connect do
     state = if assigns.expanded, do: "open", else: "closed"
     animation = Map.get(assigns, :animation, "instant")
 
-    base = %{
-      "data-tree-view-node-group-content" => assigns.id,
-      "data-value" => assigns.value,
-      "data-path" => encode_index_path(assigns.index_path),
-      "data-state" => state,
-      "dir" => assigns.dir,
-      "role" => "presentation",
-      "id" => Spec.id("tree-view", :node_group_content, assigns)
-    }
+    base =
+      Connect.part("tree-view", :node_group_content, assigns, %{
+        "data-value" => assigns.value,
+        "data-path" => encode_index_path(assigns.index_path),
+        "data-state" => state,
+        "dir" => assigns.dir,
+        "role" => "presentation"
+      })
 
     cond do
       assigns.expanded ->
@@ -198,15 +187,14 @@ defmodule Corex.TreeView.Connect do
 
   @spec node_indicator(Item.t() | Branch.t()) :: map()
   def node_indicator(assigns) do
-    base = %{
-      "data-tree-view-node-indicator" => assigns.id,
-      "data-value" => assigns.value,
-      "data-path" => encode_index_path(assigns.index_path),
-      "data-disabled" => presence_attr(assigns.disabled),
-      "dir" => assigns.dir,
-      "id" => Spec.id("tree-view", :node_indicator, assigns),
-      "aria-hidden" => "true"
-    }
+    base =
+      Connect.part("tree-view", :node_indicator, assigns, %{
+        "data-value" => assigns.value,
+        "data-path" => encode_index_path(assigns.index_path),
+        "data-disabled" => presence_attr(assigns.disabled),
+        "dir" => assigns.dir,
+        "aria-hidden" => "true"
+      })
 
     base =
       if Map.has_key?(assigns, :expanded) do
@@ -227,25 +215,21 @@ defmodule Corex.TreeView.Connect do
 
   @spec node_text(Item.t() | Branch.t()) :: map()
   def node_text(assigns) do
-    %{
-      "data-tree-view-node-text" => assigns.id,
+    Connect.part("tree-view", :node_text, assigns, %{
       "data-value" => assigns.value,
       "data-path" => encode_index_path(assigns.index_path),
-      "dir" => Map.get(assigns, :dir),
-      "id" => Spec.id("tree-view", :node_text, assigns)
-    }
+      "dir" => Map.get(assigns, :dir)
+    })
   end
 
   @spec indent_guide(Branch.t()) :: map()
   def indent_guide(assigns) do
-    %{
-      "data-tree-view-indent-guide" => assigns.id,
+    Connect.part("tree-view", :indent_guide, assigns, %{
       "data-value" => assigns.value,
       "data-path" => encode_index_path(assigns.index_path),
       "dir" => assigns.dir,
-      "role" => "presentation",
-      "id" => Spec.id("tree-view", :indent_guide, assigns)
-    }
+      "role" => "presentation"
+    })
   end
 
   defp encode_index_path(nil), do: nil

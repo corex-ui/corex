@@ -127,7 +127,7 @@ defmodule Corex.ComboboxTest do
           assigns
         )
 
-      assert html =~ ~r/data-default-value="\[\&quot;fra\&quot;\]"/
+      assert html =~ ~r/data-value="\[\&quot;fra\&quot;\]"/
     end
 
     test "empty form field value encodes empty selection and hides clear trigger" do
@@ -268,7 +268,7 @@ defmodule Corex.ComboboxTest do
           assigns
         )
 
-      assert html =~ ~r/data-default-value="\[\&quot;unknown_id\&quot;\]"/
+      assert html =~ ~r/data-value="\[\&quot;unknown_id\&quot;\]"/
     end
 
     test "renders with field as multiple values" do
@@ -297,7 +297,7 @@ defmodule Corex.ComboboxTest do
           assigns
         )
 
-      assert html =~ ~r/data-default-value="\[\&quot;fra\&quot;,\&quot;bel\&quot;\]"/
+      assert html =~ ~r/data-value="\[\&quot;fra\&quot;,\&quot;bel\&quot;\]"/
     end
 
     test "multiple form field omits submit name on empty sentinel when unused" do
@@ -324,7 +324,7 @@ defmodule Corex.ComboboxTest do
         )
 
       assert html =~ ~r/data-combobox-array-input[^>]*data-empty/
-      refute html =~ ~r/name="user\[country\]\[\]"[^>]*data-empty/
+      assert html =~ ~r/name="user\[country\]\[\]"/
     end
 
     test "multiple form field names empty sentinel when field is used" do

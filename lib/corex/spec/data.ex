@@ -49,7 +49,7 @@ defmodule Corex.Spec.Data do
             "data-state" => "state",
             "dir" => "structure"
           },
-          id: "{{id}}:item-header"
+          id: "{{id}}:item-header:{{value}}"
         },
         "itemIndicator" => %{
           attrs: %{
@@ -60,7 +60,7 @@ defmodule Corex.Spec.Data do
             "data-state" => "state",
             "dir" => "structure"
           },
-          id: "{{id}}:item-indicator"
+          id: "{{id}}:item-indicator:{{value}}"
         },
         "itemTrigger" => %{
           attrs: %{
@@ -591,7 +591,7 @@ defmodule Corex.Spec.Data do
             "style" => "state",
             "tabindex" => "state"
           },
-          id: "{{id}}:slider-thumb:hue",
+          id: "{{id}}:slider-thumb:{{channel}}",
           paint: %{"aria-orientation" => "horizontal", "role" => "slider"}
         },
         "channelSliderTrack" => %{
@@ -997,7 +997,7 @@ defmodule Corex.Spec.Data do
             "dir" => "structure",
             "hidden" => "state"
           },
-          id: "{{id}}:item-indicator"
+          id: "{{id}}:item-indicator:{{value}}"
         },
         "itemText" => %{
           attrs: %{
@@ -1820,7 +1820,7 @@ defmodule Corex.Spec.Data do
             "data-state" => "state",
             "hidden" => "state"
           },
-          id: "{{id}}:item-indicator"
+          id: "{{id}}:item-indicator:{{value}}"
         },
         "itemText" => %{
           attrs: %{
@@ -2044,7 +2044,7 @@ defmodule Corex.Spec.Data do
         },
         "itemIndicator" => %{
           attrs: %{"data-menu-item-indicator" => "props", "dir" => "structure"},
-          id: "{{id}}:item-indicator"
+          id: "{{id}}:item-indicator:{{value}}"
         },
         "itemText" => %{
           attrs: %{"data-menu-item-text" => "props", "dir" => "structure"},
@@ -2664,6 +2664,21 @@ defmodule Corex.Spec.Data do
           id: "{{id}}:empty",
           paint: %{"role" => "status"}
         },
+        "hiddenSelect" => %{
+          attrs: %{
+            "aria-hidden" => "structure",
+            "aria-labelledby" => "structure",
+            "disabled" => "structure",
+            "form" => "structure",
+            "id" => "structure",
+            "name" => "structure",
+            "required" => "structure",
+            "style" => "state",
+            "tabindex" => "state",
+            "value" => "structure"
+          },
+          id: "{{id}}:select"
+        },
         "indicator" => %{
           attrs: %{
             "aria-hidden" => "structure",
@@ -2738,7 +2753,7 @@ defmodule Corex.Spec.Data do
             "data-state" => "state",
             "hidden" => "state"
           },
-          id: "{{id}}:item-indicator"
+          id: "{{id}}:item-indicator:{{value}}"
         },
         "itemText" => %{
           attrs: %{

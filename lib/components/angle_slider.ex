@@ -826,14 +826,7 @@ defmodule Corex.AngleSlider do
   defp normalize_angle_value(nil), do: nil
   defp normalize_angle_value(value), do: clamp_angle(value)
 
-  # Gate the form `name` until the field is used or has a bound value so Zag's
-  # visual default (0°) is not submitted on sibling `phx-change` validates.
-  defp angle_hidden_input_name(%{field_used: used} = assigns) when used not in [nil, false],
-    do: assigns.name
-
-  defp angle_hidden_input_name(%{value: value} = assigns) when not is_nil(value), do: assigns.name
-
-  defp angle_hidden_input_name(_assigns), do: nil
+  defp angle_hidden_input_name(assigns), do: assigns.name
 
   defp angle_value_to_float(value) when is_float(value), do: value
 

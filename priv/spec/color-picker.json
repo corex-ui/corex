@@ -221,7 +221,7 @@
         "aria-orientation": "horizontal",
         "role": "slider"
       },
-      "id": "{{id}}:slider-thumb:hue"
+      "id": "{{id}}:slider-thumb:{{channel}}"
     },
     "channelSliderValueText": {
       "attrs": {

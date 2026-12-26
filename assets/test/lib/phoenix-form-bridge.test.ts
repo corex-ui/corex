@@ -36,10 +36,8 @@ describe("phoenix-form-bridge re-exports", () => {
 
     markUsed(input);
     expect(
-      (input as HTMLInputElement & { phxPrivate?: Record<string, boolean> }).phxPrivate?.[
-        PHX_HAS_FOCUSED
-      ]
-    ).toBe(true);
+      (input as HTMLInputElement & { phxPrivate?: Record<string, boolean> }).phxPrivate
+    ).toBeUndefined();
 
     const changeHandler = vi.fn();
     input.addEventListener("change", changeHandler);

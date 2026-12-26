@@ -82,7 +82,7 @@
         "data-state": "state",
         "hidden": "state"
       },
-      "id": "{{id}}:item-indicator"
+      "id": "{{id}}:item-indicator:{{value}}"
     },
     "itemGroup": {
       "attrs": {

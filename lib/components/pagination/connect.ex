@@ -13,6 +13,7 @@ defmodule Corex.Pagination.Connect do
     ]
 
   alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.Pagination.Anatomy.{NextTrigger, PrevTrigger, Props, Root, SsrEllipsis, SsrPageItem}
 
@@ -76,23 +77,18 @@ defmodule Corex.Pagination.Connect do
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    %{
-      "data-pagination-root" => assigns.id,
-      "id" => Spec.id("pagination", :root, assigns)
-    }
+    Connect.part("pagination", :root, assigns)
     |> put_dir_attr_from_assigns(assigns)
     |> maybe_put_aria_label(root_aria_label(assigns.id, assigns.aria_label))
   end
 
   @spec previous_trigger(PrevTrigger.t()) :: map()
   def previous_trigger(assigns) do
-    %{
-      "data-pagination-previous-trigger" => assigns.id,
+    Connect.part("pagination", :previous_trigger, assigns, %{
       "data-pagination-part" => "prev",
       "type" => if(assigns.tag == "link", do: nil, else: "button"),
-      "role" => if(assigns.tag == "link", do: "link", else: nil),
-      "id" => Spec.id("pagination", :previous_trigger, assigns)
-    }
+      "role" => if(assigns.tag == "link", do: "link", else: nil)
+    })
     |> put_dir_attr_from_assigns(assigns)
     |> maybe_put_trigger_aria_label(assigns.aria_label, assigns.disabled, assigns.tag)
     |> maybe_put_data_disabled(assigns.disabled)
@@ -103,13 +99,11 @@ defmodule Corex.Pagination.Connect do
 
   @spec next_trigger(NextTrigger.t()) :: map()
   def next_trigger(assigns) do
-    %{
-      "data-pagination-next-trigger" => assigns.id,
+    Connect.part("pagination", :next_trigger, assigns, %{
       "data-pagination-part" => "next",
       "type" => if(assigns.tag == "link", do: nil, else: "button"),
-      "role" => if(assigns.tag == "link", do: "link", else: nil),
-      "id" => Spec.id("pagination", :next_trigger, assigns)
-    }
+      "role" => if(assigns.tag == "link", do: "link", else: nil)
+    })
     |> put_dir_attr_from_assigns(assigns)
     |> maybe_put_trigger_aria_label(assigns.aria_label, assigns.disabled, assigns.tag)
     |> maybe_put_data_disabled(assigns.disabled)

@@ -85,7 +85,7 @@ defmodule E2eWeb.NumberInputModel do
         session,
         """
         const host = document.getElementById(arguments[0]);
-        const hidden = host?.querySelector('[data-number-input-value-input]');
+        const hidden = host?.querySelector('[data-number-input-hidden-input]');
         return hidden?.value ?? "";
         """,
         [host_dom_id],
@@ -138,7 +138,7 @@ defmodule E2eWeb.NumberInputModel do
         hook.dispatchEvent(
           new CustomEvent("corex:number-input:clear-value", { bubbles: true })
         );
-        var hidden = hook.querySelector('[data-number-input-value-input]');
+        var hidden = hook.querySelector('[data-number-input-hidden-input]');
         if (hidden) {
           if (!hidden.phxPrivate) hidden.phxPrivate = {};
           hidden.phxPrivate["phx-has-focused"] = true;
@@ -160,7 +160,7 @@ defmodule E2eWeb.NumberInputModel do
         session,
         """
         const host = document.getElementById(arguments[0]);
-        const hidden = host?.querySelector('[data-number-input-value-input]');
+        const hidden = host?.querySelector('[data-number-input-hidden-input]');
         const visible = host?.querySelector('[data-number-input-input]');
         return (hidden || visible)?.value ?? "";
         """,
@@ -179,7 +179,7 @@ defmodule E2eWeb.NumberInputModel do
         session,
         """
         const section = document.querySelector(arguments[0]);
-        const hidden = section?.querySelector('[data-number-input-value-input]');
+        const hidden = section?.querySelector('[data-number-input-hidden-input]');
         const visible = section?.querySelector('[data-number-input-input]');
         return (hidden || visible)?.value ?? "";
         """,
@@ -320,7 +320,7 @@ defmodule E2eWeb.NumberInputModel do
         var form = document.getElementById(#{enc_form});
         var hook = form?.querySelector('[phx-hook="NumberInput"]');
         var visible = hook?.querySelector('[data-number-input-input]');
-        var hidden = hook?.querySelector('[data-number-input-value-input]');
+        var hidden = hook?.querySelector('[data-number-input-hidden-input]');
         if (!visible) return;
         var v = #{enc_value};
         var setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
@@ -352,7 +352,7 @@ defmodule E2eWeb.NumberInputModel do
     return (function () {
       var form = document.getElementById(#{enc_form});
       if (!form) throw new Error("assert_value_synced: form not found: " + #{enc_form});
-      var hidden = form.querySelector('input[data-number-input-value-input]');
+      var hidden = form.querySelector('input[data-number-input-hidden-input]');
       if (!hidden) throw new Error("assert_value_synced: hidden value-input not found in #" + #{enc_form});
       var fd = new FormData(form);
       var name = hidden.getAttribute("name");
@@ -421,7 +421,7 @@ defmodule E2eWeb.NumberInputModel do
           session,
           """
           var form = document.getElementById(#{enc_form});
-          var hidden = form?.querySelector('[data-number-input-value-input]');
+          var hidden = form?.querySelector('[data-number-input-hidden-input]');
           return !!(hidden?.phxPrivate && hidden.phxPrivate["phx-has-focused"]);
           """,
           [],
@@ -458,7 +458,7 @@ defmodule E2eWeb.NumberInputModel do
         session,
         """
         const form = document.getElementById(arguments[0]);
-        const input = form?.querySelector('input[data-number-input-value-input]');
+        const input = form?.querySelector('input[data-number-input-hidden-input]');
         return input?.value ?? "";
         """,
         [form_id],

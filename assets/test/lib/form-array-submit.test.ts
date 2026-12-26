@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
 import { syncArrayHiddenInputsForPhoenix } from "../../lib/form-array-submit";
-import { PHX_HAS_FOCUSED } from "../../lib/live-view-form-input";
 
 function hostWithContainer(scope = "tags-input") {
   const el = document.createElement("div");
@@ -37,15 +36,13 @@ describe("syncArrayHiddenInputsForPhoenix", () => {
     expect(inputHandler).toHaveBeenCalledTimes(1);
     expect(changeHandler).toHaveBeenCalledTimes(1);
     expect(
-      (inputs[1] as HTMLInputElement & { phxPrivate?: Record<string, boolean> }).phxPrivate?.[
-        PHX_HAS_FOCUSED
-      ]
-    ).toBe(true);
+      (inputs[1] as HTMLInputElement & { phxPrivate?: Record<string, boolean> }).phxPrivate
+    ).toBeUndefined();
 
     el.remove();
   });
 
-  it("omits name on empty sentinel when untouched", () => {
+  it("names the empty sentinel even when the field is untouched", () => {
     const { el, container } = hostWithContainer();
 
     syncArrayHiddenInputsForPhoenix(el, [], {
@@ -58,7 +55,7 @@ describe("syncArrayHiddenInputsForPhoenix", () => {
       "[data-tags-input-array-input][data-empty]"
     );
     expect(empty).not.toBeNull();
-    expect(empty?.hasAttribute("name")).toBe(false);
+    expect(empty?.getAttribute("name")).toBe("post[tags][]");
 
     el.remove();
   });
@@ -97,7 +94,7 @@ describe("syncArrayHiddenInputsForPhoenix", () => {
     el.remove();
   });
 
-  it("clears fixed-length pin names when untouched and restores them when touched", () => {
+  it("keeps fixed-length pin names even when the field is untouched", () => {
     const { el, container } = hostWithContainer("pin-input");
     el.dataset.submitName = "admin[pin][]";
 
@@ -119,7 +116,7 @@ describe("syncArrayHiddenInputsForPhoenix", () => {
 
     const untouched = container.querySelectorAll<HTMLInputElement>("[data-pin-input-array-input]");
     expect(untouched).toHaveLength(4);
-    untouched.forEach((input) => expect(input.hasAttribute("name")).toBe(false));
+    untouched.forEach((input) => expect(input.getAttribute("name")).toBe("admin[pin][]"));
 
     syncArrayHiddenInputsForPhoenix(el, ["1", "2", "", ""], {
       scope: "pin-input",

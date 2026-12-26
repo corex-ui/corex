@@ -150,7 +150,7 @@
         "data-state": "state",
         "hidden": "state"
       },
-      "id": "{{id}}:item-indicator"
+      "id": "{{id}}:item-indicator:{{value}}"
     },
     "itemGroup": {
       "attrs": {
@@ -250,6 +250,21 @@
         "hidden": "state"
       },
       "id": "{{id}}:scroll-arrow"
+    },
+    "hiddenSelect": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "aria-labelledby": "structure",
+        "disabled": "structure",
+        "form": "structure",
+        "id": "structure",
+        "name": "structure",
+        "required": "structure",
+        "style": "state",
+        "tabindex": "state",
+        "value": "structure"
+      },
+      "id": "{{id}}:select"
     }
   }
 }

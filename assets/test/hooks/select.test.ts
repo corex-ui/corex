@@ -79,7 +79,6 @@ describe("syncSelectHiddenInputForPhoenix", () => {
   it("syncs multiple form values to hidden select options when name[] is present", () => {
     const root = el({ multiple: true, hiddenSelectName: "post[tags][]" });
     root.innerHTML = `
-      <input data-select-value-input type="text" hidden name="post[tags]" />
       <select data-select-hidden-select multiple>
         <option value=""></option>
         <option value="option1">Option 1</option>
@@ -95,14 +94,19 @@ describe("syncSelectHiddenInputForPhoenix", () => {
     expect(selected).toEqual(["option1", "option2"]);
   });
 
-  it("syncs single select values to value-input synchronously", () => {
-    const root = el({ multiple: false });
-    root.innerHTML = `<input data-select-value-input type="text" hidden name="post[status]" />`;
+  it("syncs single select values to the hidden select synchronously", () => {
+    const root = el({ multiple: false, name: "post[status]" });
+    root.innerHTML = `
+      <select data-select-hidden-select name="post[status]">
+        <option value=""></option>
+        <option value="draft">Draft</option>
+      </select>
+    `;
 
     syncSelectHiddenInputForPhoenix(root, ["draft"]);
 
-    const valueInput = root.querySelector<HTMLInputElement>("[data-select-value-input]")!;
-    expect(valueInput.value).toBe("draft");
+    const hiddenSelect = root.querySelector<HTMLSelectElement>("[data-select-hidden-select]")!;
+    expect(hiddenSelect.value).toBe("draft");
   });
 });
 
@@ -126,27 +130,37 @@ describe("controlledValueMatchesServer", () => {
 });
 
 describe("syncControlledValueInputFromServer", () => {
-  it("updates value-input without dispatching change", () => {
-    const root = el({ controlled: true, value: "fra" });
-    root.innerHTML = `<input data-select-value-input type="text" hidden name="post[country]" value="" />`;
-    const valueInput = root.querySelector<HTMLInputElement>("[data-select-value-input]")!;
+  it("updates hidden select without dispatching change", () => {
+    const root = el({ controlled: true, value: "fra", name: "post[country]" });
+    root.innerHTML = `
+      <select data-select-hidden-select name="post[country]">
+        <option value=""></option>
+        <option value="fra">France</option>
+      </select>
+    `;
+    const hiddenSelect = root.querySelector<HTMLSelectElement>("[data-select-hidden-select]")!;
     const changeHandler = vi.fn();
-    valueInput.addEventListener("change", changeHandler);
+    hiddenSelect.addEventListener("change", changeHandler);
 
     syncControlledValueInputFromServer(root, ["fra"]);
 
-    expect(valueInput.value).toBe("fra");
+    expect(hiddenSelect.value).toBe("fra");
     expect(changeHandler).not.toHaveBeenCalled();
   });
 
   it("no-ops when value already matches server", () => {
-    const root = el({ controlled: true, value: "fra" });
-    root.innerHTML = `<input data-select-value-input type="text" hidden name="post[country]" value="fra" />`;
+    const root = el({ controlled: true, value: "fra", name: "post[country]" });
+    root.innerHTML = `
+      <select data-select-hidden-select name="post[country]">
+        <option value=""></option>
+        <option value="fra" selected>France</option>
+      </select>
+    `;
 
     syncControlledValueInputFromServer(root, ["fra"]);
 
-    const valueInput = root.querySelector<HTMLInputElement>("[data-select-value-input]")!;
-    expect(valueInput.value).toBe("fra");
+    const hiddenSelect = root.querySelector<HTMLSelectElement>("[data-select-hidden-select]")!;
+    expect(hiddenSelect.value).toBe("fra");
   });
 });
 

@@ -17,6 +17,7 @@ defmodule Corex.Listbox.Connect do
     ]
 
   alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.Selectors
 
@@ -69,80 +70,67 @@ defmodule Corex.Listbox.Connect do
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    %{
-      "data-listbox-root" => assigns.id,
+    Connect.part("listbox", :root, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("listbox", :root, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   @spec label(Label.t()) :: map()
   def label(assigns) do
-    %{
-      "data-listbox-label" => assigns.id,
+    Connect.part("listbox", :label, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("listbox", :label, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   @spec content(Content.t()) :: map()
   def content(assigns) do
-    %{
-      "data-listbox-content" => assigns.id,
+    Connect.part("listbox", :content, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("listbox", :content, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   @spec list(List.t()) :: map()
   def list(assigns) do
-    %{
-      "data-listbox-list" => assigns.id,
+    Connect.part("listbox", :list, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("listbox", :list, assigns),
       "role" => "listbox",
       "tabindex" => 0
-    }
+    })
   end
 
   @spec item_group(ItemGroup.t()) :: map()
   def item_group(assigns) do
-    %{
-      "data-listbox-item-group" => assigns.id,
+    Connect.part("listbox", :item_group, assigns, %{
       "data-id" => assigns.group_id,
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("listbox", :item_group, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   @spec item_group_label(ItemGroupLabel.t()) :: map()
   def item_group_label(assigns) do
-    %{
-      "data-listbox-item-group-label" => assigns.id,
+    Connect.part("listbox", :item_group_label, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("listbox", :item_group_label, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   @spec item(Item.t()) :: map()
   def item(assigns) do
     selected = Map.get(assigns, :selected, false)
 
-    base = %{
-      "data-listbox-item" => assigns.id,
-      "data-value" => assigns.value,
-      "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("listbox", :item, assigns),
-      "role" => "option",
-      "aria-selected" => if(selected, do: "true", else: "false")
-    }
+    base =
+      Connect.part("listbox", :item, assigns, %{
+        "data-value" => assigns.value,
+        "dir" => Map.get(assigns, :dir),
+        "data-orientation" => Map.get(assigns, :orientation, "vertical"),
+        "role" => "option",
+        "aria-selected" => if(selected, do: "true", else: "false")
+      })
 
     ItemNav.put_item_nav_attrs(base, assigns)
   end
@@ -157,11 +145,10 @@ defmodule Corex.Listbox.Connect do
   def item_text(assigns) do
     val = item_value(assigns.item)
 
-    %{
-      "data-listbox-item-text" => assigns.id,
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("listbox", :item_text, Map.put(assigns, :value, val))
-    }
+    Connect.part("listbox", :item_text, Map.put(assigns, :value, val), %{
+      "data-value" => val,
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   def ignore_item_text(assigns) do
@@ -176,10 +163,9 @@ defmodule Corex.Listbox.Connect do
   def item_indicator(assigns) do
     val = item_value(assigns.item)
 
-    %{
-      "data-listbox-item-indicator" => assigns.id,
-      "id" => Spec.id("listbox", :item_indicator, Map.put(assigns, :value, val))
-    }
+    Connect.part("listbox", :item_indicator, Map.put(assigns, :value, val), %{
+      "data-value" => val
+    })
   end
 
   def ignore_item_indicator(assigns) do

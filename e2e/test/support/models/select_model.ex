@@ -185,8 +185,14 @@ defmodule E2eWeb.SelectModel do
         session,
         """
         const root = document.querySelector(arguments[0]);
+        const select = root?.querySelector('[data-select-hidden-select]');
+        if (select) {
+          return Array.from(select.selectedOptions)
+            .map((option) => option.value)
+            .filter(Boolean)
+            .join(",");
+        }
         const input =
-          root?.querySelector('[data-select-value-input]') ||
           root?.querySelector('input[type="text"][hidden]') ||
           root?.querySelector('input');
         return input?.value ?? "";

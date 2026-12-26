@@ -22,7 +22,7 @@ defmodule Corex.FloatingPanel.Connect do
         {"floating-panel:{{id}}", ["data-state", "dir", "data-orientation", "id", "data-focus"]}
     ]
 
-  alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.FloatingPanel.Anatomy.{
     Body,
@@ -84,130 +84,108 @@ defmodule Corex.FloatingPanel.Connect do
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    %{
-      "data-floating-panel-root" => assigns.id,
+    Connect.part("floating-panel", :root, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => Spec.id("floating-panel", :root, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "horizontal")
+    })
   end
 
   @spec trigger(Trigger.t()) :: map()
   def trigger(assigns) do
-    base = %{
-      "data-floating-panel-trigger" => assigns.id,
-      "type" => "button",
-      "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => Spec.id("floating-panel", :trigger, assigns)
-    }
+    base =
+      Connect.part("floating-panel", :trigger, assigns, %{
+        "type" => "button",
+        "dir" => Map.get(assigns, :dir),
+        "data-orientation" => Map.get(assigns, :orientation, "horizontal")
+      })
 
     Map.put(base, "data-state", "closed")
   end
 
   @spec positioner(Positioner.t()) :: map()
   def positioner(assigns) do
-    %{
-      "data-floating-panel-positioner" => assigns.id,
+    Connect.part("floating-panel", :positioner, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => Spec.id("floating-panel", :positioner, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "horizontal")
+    })
   end
 
   @spec content(Content.t()) :: map()
   def content(assigns) do
-    base = %{
-      "data-floating-panel-content" => assigns.id,
-      "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => Spec.id("floating-panel", :content, assigns)
-    }
+    base =
+      Connect.part("floating-panel", :content, assigns, %{
+        "dir" => Map.get(assigns, :dir),
+        "data-orientation" => Map.get(assigns, :orientation, "horizontal")
+      })
 
     Map.merge(base, %{"data-state" => "closed", "hidden" => ""})
   end
 
   @spec title(Title.t()) :: map()
   def title(assigns) do
-    %{
-      "data-floating-panel-title" => assigns.id,
+    Connect.part("floating-panel", :title, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => Spec.id("floating-panel", :title, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "horizontal")
+    })
   end
 
   @spec header(Header.t()) :: map()
   def header(assigns) do
-    %{
-      "data-floating-panel-header" => assigns.id,
+    Connect.part("floating-panel", :header, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => Spec.id("floating-panel", :header, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "horizontal")
+    })
   end
 
   @spec body(Body.t()) :: map()
   def body(assigns) do
-    %{
-      "data-floating-panel-body" => assigns.id,
+    Connect.part("floating-panel", :body, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => Spec.id("floating-panel", :body, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "horizontal")
+    })
   end
 
   @spec drag_trigger(DragTrigger.t()) :: map()
   def drag_trigger(assigns) do
-    %{
-      "data-floating-panel-drag-trigger" => assigns.id,
+    Connect.part("floating-panel", :drag_trigger, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => Spec.id("floating-panel", :drag_trigger, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "horizontal")
+    })
   end
 
   @spec resize_trigger(ResizeTrigger.t()) :: map()
   def resize_trigger(assigns) do
-    %{
-      "data-floating-panel-resize-trigger" => assigns.id,
+    Connect.part("floating-panel", :resize_trigger, assigns, %{
       "data-axis" => assigns.axis,
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => Spec.id("floating-panel", :resize_trigger, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "horizontal")
+    })
   end
 
   @spec close_trigger(CloseTrigger.t()) :: map()
   def close_trigger(assigns) do
-    %{
-      "data-floating-panel-close-trigger" => assigns.id,
+    Connect.part("floating-panel", :close_trigger, assigns, %{
       "type" => "button",
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => Spec.id("floating-panel", :close_trigger, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "horizontal")
+    })
   end
 
   @spec control(Control.t()) :: map()
   def control(assigns) do
-    %{
-      "data-floating-panel-control" => assigns.id,
+    Connect.part("floating-panel", :control, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => Spec.id("floating-panel", :control, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "horizontal")
+    })
   end
 
   @spec stage_trigger(StageTrigger.t()) :: map()
   def stage_trigger(assigns) do
-    %{
-      "data-floating-panel-stage-trigger" => assigns.id,
+    Connect.part("floating-panel", :stage_trigger, assigns, %{
       "data-stage" => assigns.stage,
       "type" => "button",
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => Spec.id("floating-panel", :stage_trigger, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "horizontal")
+    })
   end
 end

@@ -15,6 +15,7 @@ defmodule Corex.Collapsible.Connect do
     ]
 
   alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.Collapsible.Anatomy.{Closed, Content, Opened, Props, Root, Trigger}
 
@@ -35,19 +36,16 @@ defmodule Corex.Collapsible.Connect do
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    %{
-      "data-collapsible-root" => assigns.id,
+    Connect.part("collapsible", :root, assigns, %{
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("collapsible", :root, assigns),
       "data-state" => data_state(assigns.open, "open", "closed")
-    }
+    })
   end
 
   @spec trigger(Trigger.t()) :: map()
   def trigger(assigns) do
-    %{
-      "data-collapsible-trigger" => assigns.id,
+    Connect.part("collapsible", :trigger, assigns, %{
       "type" => "button",
       "tabindex" => if(assigns.disabled, do: -1, else: 0),
       "aria-expanded" => if(assigns.open, do: "true", else: "false"),
@@ -57,18 +55,15 @@ defmodule Corex.Collapsible.Connect do
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "data-state" => data_state(assigns.open, "open", "closed"),
-      "id" => Spec.id("collapsible", :trigger, assigns),
       "data-controls" => Spec.id("collapsible", :content, assigns),
       "aria-controls" => Spec.id("collapsible", :content, assigns)
-    }
+    })
   end
 
   @spec content(Content.t()) :: map()
   def content(assigns) do
-    %{
-      "data-collapsible-content" => assigns.id,
+    Connect.part("collapsible", :content, assigns, %{
       "data-collapsible" => "",
-      "id" => Spec.id("collapsible", :content, assigns),
       "tabindex" => "0",
       "data-state" => data_state(assigns.open, "open", "closed"),
       "data-disabled" => assigns.disabled,
@@ -77,7 +72,7 @@ defmodule Corex.Collapsible.Connect do
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "aria-labelledby" => Spec.id("collapsible", :trigger, assigns),
       "style" => content_style()
-    }
+    })
   end
 
   defp content_style do

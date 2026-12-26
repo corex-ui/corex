@@ -470,7 +470,7 @@ defmodule E2eWeb.AdminLiveTest do
       html = render_change(form_live, "validate", %{"admin" => attrs})
 
       assert html =~
-               ~r/<input\b(?=[^>]*\bname="admin\[country\]")(?=[^>]*\bvalue="fra")[^>]*\bdata-select-value-input/
+               ~r/<select\b(?=[^>]*\bname="admin\[country\]")[^>]*\bdata-select-hidden-select/
 
       assert html =~
                ~r/<input\b(?=[^>]*\bname="admin\[currency\]")(?=[^>]*\bvalue="eur")[^>]*\bdata-combobox-hidden-input/
@@ -483,7 +483,7 @@ defmodule E2eWeb.AdminLiveTest do
       html = render(form_live)
 
       assert html =~
-               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="admin\[country\]")[^>]*\bdata-select-value-input/
+               ~r/<select\b(?=[^>]*\bname="admin\[country\]")[^>]*\bdata-select-hidden-select/
 
       assert html =~
                ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="admin\[currency\]")[^>]*\bdata-combobox-hidden-input/
@@ -493,17 +493,17 @@ defmodule E2eWeb.AdminLiveTest do
       refute html =~ ~S|name="admin[_unused_tags]"|
       refute html =~ ~S|name="admin[_unused_signature]"|
 
-      refute html =~
+      assert html =~
                ~r/<input\b(?=[^>]*\bdata-empty)(?=[^>]*\bname="admin\[tags\]\[\]")/
 
-      refute html =~
+      assert html =~
                ~r/<input\b(?=[^>]*\bdata-empty)(?=[^>]*\bname="admin\[signature\]\[\]")/
 
       refute html =~
                ~r/<input\b(?=[^>]*\btype="hidden")(?=[^>]*\bname="admin\[(country|currency)\]")/
 
       assert html =~
-               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="admin\[level\]")[^>]*\bdata-number-input-value-input/
+               ~r/<input\b(?=[^>]*\btype="number")(?=[^>]*\bname="admin\[level\]")[^>]*\bdata-number-input-hidden-input/
 
       refute html =~
                ~r/<input\b(?=[^>]*\btype="hidden")(?=[^>]*\bname="admin\[level\]")/
@@ -514,10 +514,8 @@ defmodule E2eWeb.AdminLiveTest do
       refute html =~
                ~r/<input\b(?=[^>]*\btype="hidden")(?=[^>]*\bname="admin\[title\]")/
 
-      assert html =~ ~S|data-submit-name="admin[pin][]"|
-
-      refute html =~
-               ~r/<input\b(?=[^>]*\bdata-pin-input-array-input)(?=[^>]*\bname="admin\[pin\]\[\]")/
+      assert html =~
+               ~r/<input\b(?=[^>]*\bname="admin\[pin\]")[^>]*\bdata-pin-input-hidden-input/
 
       refute html =~ "Heading angle"
       refute html =~ ~S|data-submit-name="admin[heading_angle]"|
@@ -636,7 +634,7 @@ defmodule E2eWeb.AdminLiveTest do
             "password" => "",
             "notifications" => "false",
             "role" => "",
-            "pin" => [""],
+            "pin" => "",
             "title" => "",
             "accent_color" => "",
             "heading_angle" => "",
@@ -659,7 +657,7 @@ defmodule E2eWeb.AdminLiveTest do
 
       assert html =~ "can&#39;t be blank"
       assert html =~ "data-pin-input-error"
-      assert html =~ ~S|data-submit-name="admin[pin][]"|
+      assert html =~ ~r/name="admin\[pin\]"/
     end
 
     test "invalid save re-renders with validate action and errors for used fields", %{conn: conn} do

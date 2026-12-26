@@ -15,7 +15,7 @@ defmodule Corex.PasswordInput.Connect do
       :indicator
     ]
 
-  alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.PasswordInput.Anatomy.{
     Control,
@@ -58,68 +58,58 @@ defmodule Corex.PasswordInput.Connect do
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    %{
-      "data-password-input-root" => assigns.id,
+    Connect.part("password-input", :root, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns),
-      "id" => Spec.id("password-input", :root, assigns),
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
-    }
+    })
   end
 
   @spec label(Label.t()) :: map()
   def label(assigns) do
-    %{
-      "data-password-input-label" => assigns.id,
+    Connect.part("password-input", :label, assigns, %{
       "data-orientation" => orientation(assigns),
-      "id" => Spec.id("password-input", :label, assigns),
       "for" => "#{assigns.id}:input"
-    }
+    })
   end
 
   @spec control(Control.t()) :: map()
   def control(assigns) do
-    %{
-      "data-password-input-control" => assigns.id,
-      "data-orientation" => orientation(assigns),
-      "id" => Spec.id("password-input", :control, assigns)
-    }
+    Connect.part("password-input", :control, assigns, %{
+      "data-orientation" => orientation(assigns)
+    })
   end
 
   @spec input(Input.t()) :: map()
   def input(assigns) do
-    base = %{
-      "data-password-input-input" => assigns.id,
-      "disabled" => presence_attr(assigns.disabled),
-      "id" => Spec.id("password-input", :input, assigns),
-      "name" => Map.get(assigns, :name),
-      "form" => if(Map.get(assigns, :form_field, false), do: nil, else: Map.get(assigns, :form)),
-      "autocomplete" => Map.get(assigns, :auto_complete),
-      "data-orientation" => orientation(assigns)
-    }
+    base =
+      Connect.part("password-input", :input, assigns, %{
+        "disabled" => presence_attr(assigns.disabled),
+        "name" => Map.get(assigns, :name),
+        "form" =>
+          if(Map.get(assigns, :form_field, false), do: nil, else: Map.get(assigns, :form)),
+        "autocomplete" => Map.get(assigns, :auto_complete),
+        "data-orientation" => orientation(assigns)
+      })
 
     Map.reject(base, fn {_k, v} -> is_nil(v) end)
   end
 
   @spec visibility_trigger(VisibilityTrigger.t()) :: map()
   def visibility_trigger(assigns) do
-    %{
-      "data-password-input-visibility-trigger" => assigns.id,
+    Connect.part("password-input", :visibility_trigger, assigns, %{
       "type" => "button",
-      "id" => Spec.id("password-input", :visibility_trigger, assigns),
       "data-orientation" => orientation(assigns),
       "aria-label" => assigns.aria_label
-    }
+    })
   end
 
   @spec indicator(Indicator.t()) :: map()
   def indicator(assigns) do
-    %{
-      "data-password-input-indicator" => assigns.id,
-      "id" => Spec.id("password-input", :indicator, assigns),
+    Connect.part("password-input", :indicator, assigns, %{
       "data-orientation" => orientation(assigns),
       "aria-hidden" => "true",
       "data-state" => if(Map.get(assigns, :visible, false), do: "visible", else: "hidden")
-    }
+    })
   end
 end

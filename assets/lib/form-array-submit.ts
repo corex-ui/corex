@@ -56,7 +56,7 @@ export function syncArrayInputsInPlace(
   submitName: string,
   hostEl: HTMLElement,
   values: ReadonlyArray<string>,
-  fieldTouched: boolean
+  _fieldTouched: boolean
 ): HTMLInputElement | null {
   const existing = Array.from(
     container.querySelectorAll<HTMLInputElement>(`[data-${scope}-array-input]`)
@@ -64,14 +64,7 @@ export function syncArrayInputsInPlace(
 
   if (values.length === 0) {
     existing.forEach((node) => node.remove());
-    const empty = createArrayInput(
-      scope,
-      fieldTouched ? submitName : undefined,
-      hostEl,
-      "",
-      true,
-      "empty"
-    );
+    const empty = createArrayInput(scope, submitName, hostEl, "", true, "empty");
     container.appendChild(empty);
     return empty;
   }
@@ -82,14 +75,7 @@ export function syncArrayInputsInPlace(
   let valueNodes = existing.filter((n) => !n.hasAttribute("data-empty"));
 
   while (valueNodes.length < values.length) {
-    const input = createArrayInput(
-      scope,
-      fieldTouched ? submitName : undefined,
-      hostEl,
-      "",
-      false,
-      valueNodes.length
-    );
+    const input = createArrayInput(scope, submitName, hostEl, "", false, valueNodes.length);
     container.appendChild(input);
     valueNodes = Array.from(
       container.querySelectorAll<HTMLInputElement>(`[data-${scope}-array-input]:not([data-empty])`)
@@ -105,13 +91,8 @@ export function syncArrayInputsInPlace(
   valueNodes.forEach((input, index) => {
     input.id = arrayInputId(scope, hostEl.id, index);
     input.value = values[index] ?? "";
-    if (fieldTouched) {
-      input.name = submitName;
-      associateInputWithFormIfOutside(input, hostEl);
-    } else {
-      input.removeAttribute("name");
-      input.removeAttribute("form");
-    }
+    input.name = submitName;
+    associateInputWithFormIfOutside(input, hostEl);
   });
 
   return valueNodes[valueNodes.length - 1] ?? null;

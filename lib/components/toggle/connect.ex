@@ -11,7 +11,7 @@ defmodule Corex.Toggle.Connect do
       :indicator
     ]
 
-  alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.Toggle.Anatomy.{Indicator, Props, Root}
 
@@ -40,24 +40,20 @@ defmodule Corex.Toggle.Connect do
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    %{
-      "data-toggle-root" => assigns.id,
+    Connect.part("toggle", :root, assigns, %{
       "type" => "button",
-      "id" => Spec.id("toggle", :root, assigns),
       "data-pressed" => presence_attr(assigns.pressed),
       "data-disabled" => assigns.disabled
-    }
+    })
     |> put_dir_attr_from_assigns(assigns)
   end
 
   @spec indicator(Indicator.t()) :: map()
   def indicator(assigns) do
-    %{
-      "data-toggle-indicator" => assigns.id,
-      "id" => Spec.id("toggle", :indicator, assigns),
+    Connect.part("toggle", :indicator, assigns, %{
       "data-pressed" => presence_attr(assigns.pressed),
       "data-disabled" => assigns.disabled
-    }
+    })
     |> put_dir_attr_from_assigns(assigns)
   end
 end

@@ -447,7 +447,7 @@ defmodule Corex.SignaturePad do
     assigns =
       assign(assigns,
         connect_props: connect_props,
-        empty_array_name: if(field_used, do: assigns.submit_name)
+        empty_array_name: assigns.submit_name
       )
 
     ~H"""

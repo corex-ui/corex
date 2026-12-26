@@ -348,8 +348,7 @@ defmodule Corex.RadioGroup do
     ItemText,
     Label,
     Props,
-    Root,
-    ValueInput
+    Root
   }
 
   alias Corex.RadioGroup.Connect
@@ -440,12 +439,6 @@ defmodule Corex.RadioGroup do
         on_value_change_client: @on_value_change_client
       })}
     >
-      <input
-        :if={@form_field}
-        {Connect.mounted_hidden_input(%ValueInput{id: @id, dir: @dir, orientation: @orientation})}
-        name={@name}
-        value={@value || ""}
-      />
       <div {Connect.mounted_root(%Root{id: @id, dir: @dir, orientation: @orientation, has_label: @label != [], read_only: @read_only})}>
         <div :if={@label != []} {Connect.mounted_label(%Label{id: @id, dir: @dir, orientation: @orientation})}>
           {render_slot(@label)}
@@ -469,7 +462,7 @@ defmodule Corex.RadioGroup do
             value: entry.value,
             disabled: entry.disabled,
             invalid: entry.invalid,
-            name: if(@form_field, do: nil, else: @name),
+            name: @name,
             form: @form,
             checked: @value == entry.value,
             dir: @dir,
@@ -492,6 +485,17 @@ defmodule Corex.RadioGroup do
             invalid: entry.invalid,
             checked: @value == entry.value
           })}
+          <input {Connect.mounted_item_hidden_input(%ItemHiddenInput{
+            id: @id,
+            value: entry.value,
+            disabled: entry.disabled,
+            invalid: entry.invalid,
+            name: @name,
+            form: @form,
+            checked: @value == entry.value,
+            dir: @dir,
+            orientation: @orientation
+          })} />
         </label>
       </div>
       <Corex.Component.Errors.field_errors scope="radio-group" errors={@errors} error={@error} />

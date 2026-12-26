@@ -25,7 +25,7 @@ defmodule E2eWeb.PinInputFormLive do
 
   defp assign_forms(socket) do
     phoenix_form =
-      Phoenix.Component.to_form(%{"pin" => []}, as: :pin_phoenix, id: @phoenix_form_id)
+      Phoenix.Component.to_form(%{"pin" => ""}, as: :pin_phoenix, id: @phoenix_form_id)
 
     ecto_form =
       %PinInputForm{}

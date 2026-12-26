@@ -54,8 +54,10 @@ export class NumberInput extends Component<Props, Api, Schema> {
     const incrementEl = this.queryPart(parts.incrementTrigger);
     if (incrementEl) this.spreadProps(incrementEl, this.api.getIncrementTriggerProps());
 
-    const valueInputEl = this.queryPart<HTMLInputElement>(corexPart("number-input", "value-input"));
-    if (valueInputEl instanceof HTMLInputElement) {
+    const hiddenInputEl = this.queryPart<HTMLInputElement>(
+      corexPart("number-input", "hidden-input")
+    );
+    if (hiddenInputEl instanceof HTMLInputElement) {
       const step = getNumber(this.el, "step") ?? 1;
       const submit = resolveNumberInputSubmitValue(
         this.api.value ?? undefined,
@@ -63,11 +65,11 @@ export class NumberInput extends Component<Props, Api, Schema> {
         step
       );
       syncHiddenInputValue(
-        valueInputEl,
+        hiddenInputEl,
         this.el,
         submit,
         (el, props) => this.spreadProps(el, props),
-        {}
+        this.api.getHiddenInputProps() as Record<string, unknown>
       );
     }
   }

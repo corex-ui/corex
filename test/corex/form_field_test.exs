@@ -110,6 +110,7 @@ defmodule Corex.FormFieldTest do
     result = FormField.assign_form_field(%{invalid: nil, __changed__: %{}}, field)
 
     assert result.field_used == true
+    assert result.controlled == true
     assert result.errors != []
   end
 

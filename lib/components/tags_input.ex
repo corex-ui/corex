@@ -551,10 +551,7 @@ defmodule Corex.TagsInput do
     )
   end
 
-  defp empty_array_name(field_used, submit_name) when field_used not in [nil, false],
-    do: submit_name
-
-  defp empty_array_name(_field_used, _submit_name), do: nil
+  defp empty_array_name(_field_used, submit_name), do: submit_name
 
   api_doc(~S"""
   Replace all tags from `phx-click`. Dispatches `corex:tags-input:set-value` with `detail.value` as a string list.

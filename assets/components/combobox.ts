@@ -479,6 +479,7 @@ export class Combobox extends Component<Props, Api, Schema> {
 
     const hiddenInput = this.queryPart<HTMLInputElement>(corexPart("combobox", "hidden-input"));
     if (hiddenInput) {
+      this.spreadProps(hiddenInput, this.api.getHiddenInputProps());
       const valueStr = this.hiddenInputValue();
       if (hiddenInput.value !== valueStr) hiddenInput.value = valueStr;
       if (getString(this.el, "submitName")) {
@@ -487,7 +488,7 @@ export class Combobox extends Component<Props, Api, Schema> {
       }
     }
 
-    stripZagSubmitNames(this.el, "combobox", ["hidden-input", "input"]);
+    stripZagSubmitNames(this.el, "combobox", ["input"]);
 
     const staticParts = [
       [parts.label, () => this.api.getLabelProps()],

@@ -284,7 +284,7 @@ Static demos without a changeset can pass `invalid` directly on the component.
 
 ## LiveView used-input tracking
 
-Corex form hooks sync values into named inputs and notify LiveView so `used_input?/1` and `_unused_*` omission stay correct. Use `phoenix_live_view` `~> 1.1`.
+`field={@form[:x]}` copies Phoenix form field data onto the component. The named control is Zag's hidden input or hidden select. Corex writes that control and dispatches `input`/`change` so LiveView `phx-change` and `used_input?/1` follow the params. Use `phoenix_live_view` `~> 1.2`.
 
 Pass `field={@form[:name]}` (or an explicit stable `id`) so LiveView updates keep the same input nodes across patches. Without a stable id, remounts can drop client-side used state until the next interaction. Form components raise at render time when neither `field` nor a non-empty `id` is provided (including styling demos and Hexdocs samples you copy into LiveView).
 

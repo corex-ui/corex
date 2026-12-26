@@ -75,6 +75,7 @@ defmodule Corex.FormField do
       |> assign(field: nil)
       |> assign(:form_field, true)
       |> assign(:field_used, field_used?(field))
+      |> assign(:controlled, true)
       |> assign_ids(field)
       |> assign_errors(field)
 

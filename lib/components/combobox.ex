@@ -618,10 +618,7 @@ defmodule Corex.Combobox do
     |> assign(:empty_array_name, nil)
   end
 
-  defp empty_array_name(field_used, submit_name) when field_used not in [nil, false],
-    do: submit_name
-
-  defp empty_array_name(_field_used, _submit_name), do: nil
+  defp empty_array_name(_field_used, submit_name), do: submit_name
 
   defp combobox_render(assigns, field_used) do
     assigns = prepare_combobox(assigns, field_used)
@@ -672,11 +669,11 @@ defmodule Corex.Combobox do
         aria-hidden="true"
         autocomplete="off"
         tabindex="-1"
-        id={"#{@id}-hidden-value"}
+        id={"#{@id}:hidden-input"}
         name={if(@submit_name, do: nil, else: @name)}
-        data-combobox-hidden-input
+        data-combobox-hidden-input={@id}
         value={@value_for_hidden_input}
-        phx-mounted={JS.ignore_attributes(["value"], to: Selectors.css_id("#{@id}-hidden-value"))}
+        phx-mounted={JS.ignore_attributes(["value"], to: Selectors.css_id("#{@id}:hidden-input"))}
       />
 
         <div :if={!Enum.empty?(@label)} {Connect.mounted_label(%Label{id: @id, invalid: @invalid, read_only: @read_only, required: @required, disabled: @disabled, dir: @dir, orientation: @orientation})}>
@@ -921,7 +918,7 @@ defmodule Corex.Combobox do
       items: assigns.items,
       items_json: Map.get(assigns, :items_json),
       form_field: assigns[:form_field] == true,
-      controlled: false,
+      controlled: assigns[:controlled] == true or assigns[:form_field] == true,
       placeholder: assigns.placeholder,
       value: assigns.value,
       name: assigns.name,

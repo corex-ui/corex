@@ -23,6 +23,7 @@ defmodule Corex.Combobox.Connect do
     ]
 
   alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.Selectors
 
@@ -147,48 +148,41 @@ defmodule Corex.Combobox.Connect do
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    %{
-      "data-combobox-root" => assigns.id,
+    Connect.part("combobox", :root, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("combobox", :root, assigns),
       "data-invalid" => presence_attr(assigns.invalid),
       "data-readonly" => presence_attr(assigns.read_only)
-    }
+    })
   end
 
   @spec label(Label.t()) :: map()
   def label(assigns) do
-    %{
-      "data-combobox-label" => assigns.id,
+    Connect.part("combobox", :label, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("combobox", :label, assigns),
       "htmlFor" => "#{assigns.id}:input",
       "for" => "#{assigns.id}:input",
       "data-required" => presence_attr(assigns.required),
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid),
       "data-readonly" => presence_attr(assigns.read_only)
-    }
+    })
   end
 
   @spec control(Control.t()) :: map()
   def control(assigns) do
-    %{
-      "data-combobox-control" => assigns.id,
+    Connect.part("combobox", :control, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("combobox", :control, assigns),
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid)
-    }
+    })
   end
 
   @spec input(Input.t()) :: map()
   def input(assigns) do
-    %{
-      "data-combobox-input" => assigns.id,
+    Connect.part("combobox", :input, assigns, %{
       "autoComplete" => "off",
       "autoCorrect" => "off",
       "autoCapitalize" => "off",
@@ -197,111 +191,95 @@ defmodule Corex.Combobox.Connect do
       "role" => "combobox",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("combobox", :input, assigns),
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid),
       "aria-controls" => "#{assigns.id}:content",
       "placeholder" => assigns.placeholder,
       "autoFocus" => presence_attr(assigns.auto_focus),
       "aria-expanded" => "false"
-    }
+    })
   end
 
   @spec trigger(Trigger.t()) :: map()
   def trigger(assigns) do
-    %{
-      "data-combobox-trigger" => assigns.id,
+    Connect.part("combobox", :trigger, assigns, %{
       "type" => "button",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("combobox", :trigger, assigns),
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid)
-    }
+    })
   end
 
   @spec clear_trigger(ClearTrigger.t()) :: map()
   def clear_trigger(assigns) do
-    %{
-      "data-combobox-clear-trigger" => assigns.id,
+    Connect.part("combobox", :clear_trigger, assigns, %{
       "type" => "button",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("combobox", :clear_trigger, assigns),
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid)
-    }
+    })
   end
 
   @spec positioner(Positioner.t()) :: map()
   def positioner(assigns) do
-    %{
-      "data-combobox-positioner" => assigns.id,
+    Connect.part("combobox", :positioner, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "style" => "display: none;",
-      "id" => Spec.id("combobox", :positioner, assigns)
-    }
+      "style" => "display: none;"
+    })
   end
 
   @spec content(Content.t()) :: map()
   def content(assigns) do
-    %{
-      "data-combobox-content" => assigns.id,
+    Connect.part("combobox", :content, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("combobox", :content, assigns),
       "tabindex" => -1,
       "role" => "listbox",
       "hidden" => "true",
       "aria-labelledby" => "#{assigns.id}:label"
-    }
+    })
   end
 
   @spec list(List.t()) :: map()
   def list(assigns) do
-    %{
-      "data-combobox-list" => assigns.id,
+    Connect.part("combobox", :list, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("combobox", :list, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   @spec item_group(ItemGroup.t()) :: map()
   def item_group(assigns) do
-    %{
-      "data-combobox-item-group" => assigns.id,
+    Connect.part("combobox", :item_group, assigns, %{
       "data-id" => assigns.group_id,
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("combobox", :item_group, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   def item_group_template(assigns), do: Map.drop(item_group(assigns), ["id"])
 
   @spec item_group_label(ItemGroupLabel.t()) :: map()
   def item_group_label(assigns) do
-    %{
-      "data-combobox-item-group-label" => assigns.id,
+    Connect.part("combobox", :item_group_label, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("combobox", :item_group_label, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   def item_group_label_template(assigns), do: Map.drop(item_group_label(assigns), ["id"])
 
   @spec item(Item.t()) :: map()
   def item(assigns) do
-    base = %{
-      "data-combobox-item" => assigns.id,
-      "data-value" => assigns.value,
-      "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("combobox", :item, assigns)
-    }
+    base =
+      Connect.part("combobox", :item, assigns, %{
+        "data-value" => assigns.value,
+        "dir" => Map.get(assigns, :dir),
+        "data-orientation" => Map.get(assigns, :orientation, "vertical")
+      })
 
     ItemNav.put_item_nav_attrs(base, assigns)
   end
@@ -318,12 +296,11 @@ defmodule Corex.Combobox.Connect do
   def item_text(assigns) do
     val = item_value(assigns.item)
 
-    %{
-      "data-combobox-item-text" => assigns.id,
+    Connect.part("combobox", :item_text, Map.put(assigns, :value, val), %{
+      "data-value" => val,
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("combobox", :item_text, Map.put(assigns, :value, val))
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   def item_text_template(assigns), do: Map.drop(item_text(assigns), ["id"])
@@ -340,12 +317,11 @@ defmodule Corex.Combobox.Connect do
   def item_indicator(assigns) do
     val = item_value(assigns.item)
 
-    %{
-      "data-combobox-item-indicator" => assigns.id,
+    Connect.part("combobox", :item_indicator, Map.put(assigns, :value, val), %{
+      "data-value" => val,
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("combobox", :item_indicator, Map.put(assigns, :value, val))
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   def item_indicator_template(assigns), do: Map.drop(item_indicator(assigns), ["id"])
@@ -360,12 +336,10 @@ defmodule Corex.Combobox.Connect do
 
   @spec empty(Empty.t()) :: map()
   def empty(assigns) do
-    %{
-      "data-combobox-empty" => assigns.id,
+    Connect.part("combobox", :empty, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("combobox", :empty, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   def empty_template(assigns), do: Map.drop(empty(assigns), ["id"])

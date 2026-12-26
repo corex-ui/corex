@@ -15,6 +15,7 @@ defmodule Corex.Tabs.Connect do
     ]
 
   alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.Tabs.Anatomy.{Content, Indicator, List, Props, Root, Trigger}
 
@@ -46,22 +47,18 @@ defmodule Corex.Tabs.Connect do
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    %{
-      "data-tabs-root" => assigns.id,
-      "data-orientation" => assigns.orientation,
-      "id" => Spec.id("tabs", :root, assigns)
-    }
+    Connect.part("tabs", :root, assigns, %{
+      "data-orientation" => assigns.orientation
+    })
     |> put_dir_attr(assigns.dir)
   end
 
   @spec list(List.t()) :: map()
   def list(assigns) do
-    %{
-      "data-tabs-list" => assigns.id,
+    Connect.part("tabs", :list, assigns, %{
       "role" => "tablist",
-      "data-orientation" => assigns.orientation,
-      "id" => Spec.id("tabs", :list, assigns)
-    }
+      "data-orientation" => assigns.orientation
+    })
     |> put_dir_attr(assigns.dir)
   end
 
@@ -69,8 +66,7 @@ defmodule Corex.Tabs.Connect do
   def trigger(assigns) do
     expanded = assigns.value in assigns.values
 
-    %{
-      "data-tabs-trigger" => assigns.id,
+    Connect.part("tabs", :trigger, assigns, %{
       "data-value" => assigns.value,
       "type" => "button",
       "tabindex" => if(assigns.disabled, do: -1, else: 0),
@@ -81,12 +77,11 @@ defmodule Corex.Tabs.Connect do
       "data-selected" => presence_attr(expanded),
       "disabled" => assigns.disabled,
       "data-orientation" => assigns.orientation,
-      "id" => Spec.id("tabs", :trigger, assigns),
       "data-controls" => Spec.id("tabs", :content, assigns),
       "aria-controls" => Spec.id("tabs", :content, assigns),
       "data-ownedby" => Spec.id("tabs", :list, assigns),
       "role" => "tab"
-    }
+    })
     |> put_dir_attr(assigns.dir)
   end
 
@@ -94,14 +89,12 @@ defmodule Corex.Tabs.Connect do
   def indicator(assigns) do
     data_state = if assigns.values != [], do: "open", else: "closed"
 
-    %{
-      "data-tabs-indicator" => assigns.id,
+    Connect.part("tabs", :indicator, assigns, %{
       "aria-hidden" => true,
       "data-state" => data_state,
       "data-disabled" => false,
-      "data-orientation" => assigns.orientation,
-      "id" => Spec.id("tabs", :indicator, assigns)
-    }
+      "data-orientation" => assigns.orientation
+    })
     |> put_dir_attr(assigns.dir)
   end
 
@@ -110,17 +103,15 @@ defmodule Corex.Tabs.Connect do
     expanded = assigns.value in assigns.values
     data_state = if expanded, do: "open", else: "closed"
 
-    %{
-      "data-tabs-content" => assigns.id,
+    Connect.part("tabs", :content, assigns, %{
       "role" => "tabpanel",
       "data-value" => assigns.value,
       "data-state" => data_state,
       "data-disabled" => presence_attr(assigns.disabled),
       "data-orientation" => assigns.orientation,
       "aria-labelledby" => Spec.id("tabs", :trigger, assigns),
-      "hidden" => !expanded,
-      "id" => Spec.id("tabs", :content, assigns)
-    }
+      "hidden" => !expanded
+    })
     |> put_dir_attr(assigns.dir)
   end
 end

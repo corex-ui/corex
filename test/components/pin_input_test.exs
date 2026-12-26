@@ -99,11 +99,12 @@ defmodule Corex.PinInputTest do
       assert result["data-on-value-complete-client"] == "done-client"
     end
 
-    test "form_field uses data-default-value" do
+    test "form_field uses data-value because field implies controlled" do
       result =
         Connect.props(%{
           id: "pin",
           form_field: true,
+          controlled: true,
           value: ["1"],
           count: 4,
           disabled: false,
@@ -126,10 +127,10 @@ defmodule Corex.PinInputTest do
           on_value_complete_client: nil
         })
 
-      assert result["data-controlled"] == nil
+      assert result["data-controlled"] == ""
       assert result["data-form-field"] == "true"
-      assert result["data-default-value"] == ~S(["1","","",""])
-      assert result["data-value"] == nil
+      assert result["data-value"] == ~S(["1","","",""])
+      assert result["data-default-value"] == nil
     end
 
     test "renders on_value_complete_client on host" do
@@ -227,9 +228,10 @@ defmodule Corex.PinInputTest do
 
       assert html =~ "Code"
       assert html =~ ~S(data-pin-input-)
-      assert html =~ ~r/data-default-value=/
-      refute html =~ ~r/data-controlled/
-      refute html =~ ~S(data-value=")
+      assert html =~ ~r/data-controlled/
+      assert html =~ ~S(data-value=")
+      assert html =~ ~r/name="user\[code\]"/
+      assert html =~ ~r/data-pin-input-hidden-input/
     end
 
     test "renders error part when field has visible errors" do

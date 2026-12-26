@@ -12,7 +12,6 @@ const VALUE_BINDINGS: SpecBindings = {
 };
 import { readPositioningOptions } from "../lib/positioning";
 import { idMatches, readPayloadId, notifyChange } from "../lib/respond-to";
-import { notifyPhoenixFormChange } from "../lib/phoenix-form-bridge";
 import {
   type ValueLabelItem,
   applyItems,
@@ -35,9 +34,9 @@ function selectHiddenSelectForForm(el: HTMLElement): HTMLSelectElement | null {
   );
   if (!hiddenSelect) return null;
 
-  const formArrayName = getString(el, "hiddenSelectName");
-  if (formArrayName) {
-    hiddenSelect.name = formArrayName;
+  const submitName = getString(el, "hiddenSelectName") ?? getString(el, "name");
+  if (submitName) {
+    hiddenSelect.name = submitName;
     hiddenSelect.disabled = false;
     return hiddenSelect;
   }
@@ -55,7 +54,8 @@ export function formatSelectHiddenValue(el: HTMLElement, values: ReadonlyArray<s
 
 export function syncSelectHiddenSelectForPhoenix(
   hiddenSelect: HTMLSelectElement,
-  values: ReadonlyArray<string>
+  values: ReadonlyArray<string>,
+  options: { dispatch?: boolean } = {}
 ): void {
   const valueSet = new Set(values.map(String));
 
@@ -68,6 +68,8 @@ export function syncSelectHiddenSelectForPhoenix(
     option.selected = valueSet.has(option.value);
   });
 
+  if (options.dispatch === false) return;
+
   hiddenSelect.dispatchEvent(new Event("input", { bubbles: true }));
   hiddenSelect.dispatchEvent(new Event("change", { bubbles: true }));
 }
@@ -77,17 +79,8 @@ export function syncSelectHiddenInputForPhoenix(
   values: ReadonlyArray<string>
 ): void {
   const hiddenSelect = selectHiddenSelectForForm(el);
-
-  if (hiddenSelect && getBoolean(el, "multiple")) {
-    syncSelectHiddenSelectForPhoenix(hiddenSelect, values);
-    return;
-  }
-
-  const valueInput = el.querySelector<HTMLInputElement>(
-    partSelector(corexPart("select", "value-input"))
-  );
-  if (!valueInput) return;
-  notifyPhoenixFormChange(valueInput, formatSelectHiddenValue(el, values));
+  if (!hiddenSelect) return;
+  syncSelectHiddenSelectForPhoenix(hiddenSelect, values);
 }
 
 export function syncControlledValueInputFromServer(
@@ -96,15 +89,9 @@ export function syncControlledValueInputFromServer(
 ): void {
   if (!getBoolean(el, "controlled")) return;
 
-  const valueInput = el.querySelector<HTMLInputElement>(
-    partSelector(corexPart("select", "value-input"))
-  );
-  if (!valueInput?.name) return;
-
-  const next = formatSelectHiddenValue(el, values);
-  if (valueInput.value !== next) {
-    valueInput.value = next;
-  }
+  const hiddenSelect = selectHiddenSelectForForm(el);
+  if (!hiddenSelect) return;
+  syncSelectHiddenSelectForPhoenix(hiddenSelect, values, { dispatch: false });
 }
 
 export function buildCollection(items: SelectItem[], hasGroups: boolean) {

@@ -20,12 +20,7 @@ const VALUE_BINDINGS: SpecBindings = {
     },
   ],
 };
-import {
-  bindArrayFieldSubmitIntent,
-  setArrayValues,
-  setScalarValue,
-} from "../lib/phoenix-form-bridge";
-import { isFormFieldUsed } from "../lib/form-array-submit";
+import { bindArrayFieldSubmitIntent, setScalarValue } from "../lib/phoenix-form-bridge";
 import { createZagLiveHook } from "../lib/zag-live-hook";
 import {
   notifyChange,
@@ -87,22 +82,6 @@ export function syncPinInputFormForPhoenix(
   onTouched?: () => void,
   opts: { notifyLiveView?: boolean; fieldTouched?: boolean } = {}
 ): void {
-  const submitName = getString(el, "submitName");
-  const count = getNumber(el, "count") ?? 0;
-  const fieldTouched = isFormFieldUsed(el, opts.fieldTouched === true);
-
-  if (submitName) {
-    setArrayValues(el, values, {
-      onTouched,
-      scope: "pin-input",
-      submitName,
-      fixedLength: count,
-      notifyLiveView: opts.notifyLiveView,
-      fieldTouched,
-    });
-    return;
-  }
-
   const hiddenInput = el.querySelector<HTMLInputElement>(
     partSelector(corexPart("pin-input", "hidden-input"))
   );
@@ -119,7 +98,6 @@ export function syncPinInputFormForPhoenix(
 }
 
 function zagNameForForm(el: HTMLElement): string | undefined {
-  if (getString(el, "submitName")) return undefined;
   return getString(el, "name");
 }
 
@@ -149,7 +127,7 @@ function buildMachineProps(
     mask: getBoolean(el, "mask"),
     otp: getBoolean(el, "otp"),
     name: zagNameForForm(el),
-    form: getString(el, "submitName") ? undefined : getString(el, "form"),
+    form: getString(el, "form"),
     dir: getDir(el),
     validationType: getString<"alphanumeric" | "numeric" | "alphabetic">(el, "type"),
     onValueChange: (details: ValueChangeDetails) => {
@@ -343,7 +321,7 @@ const PinInputHook = createZagLiveHook<PinInputHookState, PinInput>({
       mask: getBoolean(el, "mask"),
       otp: getBoolean(el, "otp"),
       name: zagNameForForm(el),
-      form: getString(el, "submitName") ? undefined : getString(el, "form"),
+      form: getString(el, "form"),
       dir: getDir(el),
       validationType: getString<"alphanumeric" | "numeric" | "alphabetic">(el, "type"),
       // Don't clobber in-progress entry when a sibling field re-renders the form.

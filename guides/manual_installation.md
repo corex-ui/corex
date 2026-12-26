@@ -14,7 +14,7 @@ If you are creating a new project instead, see the [Installation guide](installa
 ## Requirements
 
 - **Elixir** `~> 1.17`
-- **Phoenix** and **LiveView**
+- **Phoenix LiveView** `~> 1.2`
 - A standard **Esbuild** asset pipeline
 
 ## 1. Add the dependency

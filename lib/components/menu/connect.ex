@@ -19,6 +19,7 @@ defmodule Corex.Menu.Connect do
     ]
 
   alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.Selectors
 
@@ -70,18 +71,15 @@ defmodule Corex.Menu.Connect do
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    %{
-      "data-menu-root" => assigns.id,
+    Connect.part("menu", :root, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("menu", :root, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   @spec trigger(Trigger.t()) :: map()
   def trigger(assigns) do
-    %{
-      "data-menu-trigger" => assigns.id,
+    Connect.part("menu", :trigger, assigns, %{
       "type" => "button",
       "tabindex" => if(assigns.disabled, do: -1, else: 0),
       "aria-disabled" => if(assigns.disabled, do: "true", else: "false"),
@@ -90,69 +88,59 @@ defmodule Corex.Menu.Connect do
       "aria-controls" => Spec.id("menu", :content, assigns),
       "disabled" => assigns.disabled,
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("menu", :trigger, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   @spec indicator(Indicator.t()) :: map()
   def indicator(assigns) do
-    %{
-      "data-menu-indicator" => assigns.id,
+    Connect.part("menu", :indicator, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("menu", :indicator, assigns)
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   @spec positioner(Positioner.t()) :: map()
   def positioner(assigns) do
-    %{
-      "data-menu-positioner" => assigns.id,
+    Connect.part("menu", :positioner, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("menu", :positioner, assigns),
       "hidden" => "true"
-    }
+    })
   end
 
   @spec content(Content.t()) :: map()
   def content(assigns) do
-    %{
-      "data-menu-content" => assigns.id,
+    Connect.part("menu", :content, assigns, %{
       "role" => "menu",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("menu", :content, assigns),
       "hidden" => "true"
-    }
+    })
   end
 
   @spec list(List.t()) :: map()
   def list(assigns) do
-    %{
-      "data-menu-list" => assigns.id,
+    Connect.part("menu", :list, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("menu", :list, assigns),
       "role" => "presentation"
-    }
+    })
   end
 
   @spec item(Item.t()) :: map()
   def item(assigns) do
-    base = %{
-      "data-menu-item" => assigns.id,
-      "data-value" => assigns.value,
-      "data-disabled" => presence_attr(assigns.disabled),
-      "disabled" => assigns.disabled,
-      "role" => "menuitem",
-      "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => Spec.id("menu", :item, assigns),
-      "data-nested-menu" => assigns.nested_menu_id,
-      "data-has-nested" => presence_attr(assigns.has_nested)
-    }
+    base =
+      Connect.part("menu", :item, assigns, %{
+        "data-value" => assigns.value,
+        "data-disabled" => presence_attr(assigns.disabled),
+        "disabled" => assigns.disabled,
+        "role" => "menuitem",
+        "dir" => Map.get(assigns, :dir),
+        "data-orientation" => Map.get(assigns, :orientation, "vertical"),
+        "data-nested-menu" => assigns.nested_menu_id,
+        "data-has-nested" => presence_attr(assigns.has_nested)
+      })
 
     ItemNav.put_item_nav_attrs(base, assigns)
   end
@@ -170,25 +158,21 @@ defmodule Corex.Menu.Connect do
 
   @spec item_group_label(GroupLabel.t()) :: map()
   def item_group_label(assigns) do
-    %{
-      "data-menu-item-group-label" => assigns.id,
-      "id" => Spec.id("menu", :item_group_label, assigns),
+    Connect.part("menu", :item_group_label, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
-    }
+    })
   end
 
   @spec item_group(Group.t()) :: map()
   def item_group(assigns) do
-    %{
-      "data-menu-item-group" => assigns.id,
+    Connect.part("menu", :item_group, assigns, %{
       "data-id" => assigns.group_id,
-      "id" => Spec.id("menu", :item_group, assigns),
       "role" => "group",
       "aria-labelledby" => "#{assigns.id}:group-label:#{assigns.group_id}",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
-    }
+    })
   end
 
   @spec nested_menu(Root.t()) :: map()

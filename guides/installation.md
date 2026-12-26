@@ -18,6 +18,7 @@ With `{:corex, "~> 0.3.0"}`, patch releases stay backward compatible within 0.2.
 ## Requirements
 
 - **Elixir** `~> 1.17`
+- **Phoenix LiveView** `~> 1.2`
 
 ## Packages
 

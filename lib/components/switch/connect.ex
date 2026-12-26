@@ -15,6 +15,7 @@ defmodule Corex.Switch.Connect do
     ]
 
   alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.Switch.Anatomy.{Control, HiddenInput, Label, Props, Root, Thumb}
 
@@ -30,15 +31,13 @@ defmodule Corex.Switch.Connect do
     state = data_state(assigns.checked, "checked", "unchecked")
     orientation = Map.get(assigns, :orientation, "horizontal")
 
-    %{
-      "data-switch-root" => assigns.id,
+    Connect.part("switch", :root, assigns, %{
       "data-orientation" => orientation,
-      "id" => Spec.id("switch", :root, assigns),
       "htmlFor" => Spec.id("switch", :hidden_input, assigns),
       "for" => Spec.id("switch", :hidden_input, assigns),
       "data-state" => state,
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
-    }
+    })
     |> put_dir_attr(assigns.dir)
   end
 
@@ -52,13 +51,11 @@ defmodule Corex.Switch.Connect do
     state = data_state(assigns.checked, "checked", "unchecked")
     orientation = Map.get(assigns, :orientation, "horizontal")
 
-    %{
-      "data-switch-control" => assigns.id,
+    Connect.part("switch", :control, assigns, %{
       "data-orientation" => orientation,
       "aria-hidden" => "true",
-      "id" => Spec.id("switch", :control, assigns),
       "data-state" => state
-    }
+    })
     |> put_dir_attr(assigns.dir)
   end
 
@@ -67,13 +64,11 @@ defmodule Corex.Switch.Connect do
     state = data_state(assigns.checked, "checked", "unchecked")
     orientation = Map.get(assigns, :orientation, "horizontal")
 
-    %{
-      "data-switch-thumb" => assigns.id,
+    Connect.part("switch", :thumb, assigns, %{
       "data-orientation" => orientation,
       "aria-hidden" => "true",
-      "id" => Spec.id("switch", :thumb, assigns),
       "data-state" => state
-    }
+    })
     |> put_dir_attr(assigns.dir)
   end
 
@@ -82,13 +77,11 @@ defmodule Corex.Switch.Connect do
     state = data_state(assigns.checked, "checked", "unchecked")
     orientation = Map.get(assigns, :orientation, "horizontal")
 
-    %{
-      "data-switch-label" => assigns.id,
+    Connect.part("switch", :label, assigns, %{
       "data-orientation" => orientation,
       "aria-hidden" => "true",
-      "id" => Spec.id("switch", :label, assigns),
       "data-state" => state
-    }
+    })
     |> put_dir_attr(assigns.dir)
   end
 end

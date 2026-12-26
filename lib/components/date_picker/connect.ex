@@ -17,6 +17,7 @@ defmodule Corex.DatePicker.Connect do
     ]
 
   alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.DatePicker.Anatomy.{
     Content,
@@ -172,44 +173,37 @@ defmodule Corex.DatePicker.Connect do
 
   @spec root(Root.t()) :: map()
   def root(assigns) do
-    %{
-      "data-date-picker-root" => assigns.id,
+    Connect.part("date-picker", :root, assigns, %{
       "dir" => assigns.dir,
-      "id" => Spec.id("date-picker", :root, assigns),
       "data-state" => "closed",
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
-    }
+    })
   end
 
   @spec label(Label.t()) :: map()
   def label(assigns) do
-    %{
-      "data-date-picker-label" => assigns.id,
+    Connect.part("date-picker", :label, assigns, %{
       "dir" => assigns.dir,
-      "id" => Spec.id("date-picker", :label, assigns),
       "htmlFor" => zag_input_id(assigns.id, 0),
       "data-state" => "closed"
-    }
+    })
   end
 
   @spec control(Control.t()) :: map()
   def control(assigns) do
-    %{
-      "data-date-picker-control" => assigns.id,
-      "dir" => assigns.dir,
-      "id" => Spec.id("date-picker", :control, assigns)
-    }
+    Connect.part("date-picker", :control, assigns, %{
+      "dir" => assigns.dir
+    })
   end
 
   @spec input(Input.t() | map()) :: map()
   def input(assigns) do
     i = input_index(assigns)
 
-    %{
-      "data-date-picker-input" => assigns.id,
-      "dir" => assigns.dir,
-      "id" => Spec.id("date-picker", :input, Map.put(assigns, :index, i))
-    }
+    Connect.part("date-picker", :input, Map.put(assigns, :index, i), %{
+      "data-index" => Integer.to_string(i),
+      "dir" => assigns.dir
+    })
   end
 
   def ignore_input(%Input{} = assigns) do
@@ -231,23 +225,19 @@ defmodule Corex.DatePicker.Connect do
 
   @spec trigger(Trigger.t()) :: map()
   def trigger(assigns) do
-    %{
-      "data-date-picker-trigger" => assigns.id,
-      "dir" => assigns.dir,
-      "id" => Spec.id("date-picker", :trigger, assigns)
-    }
+    Connect.part("date-picker", :trigger, assigns, %{
+      "dir" => assigns.dir
+    })
   end
 
   @spec positioner(Positioner.t() | map()) :: map()
   def positioner(assigns) do
     positioning = positioner_positioning(assigns)
 
-    %{
-      "data-date-picker-positioner" => assigns.id,
+    Connect.part("date-picker", :positioner, assigns, %{
       "dir" => assigns.dir,
-      "id" => Spec.id("date-picker", :positioner, assigns),
       "style" => positioner_initial_floating_style(positioning)
-    }
+    })
   end
 
   defp positioner_positioning(%Positioner{positioning: p}) when not is_nil(p), do: p
@@ -285,13 +275,11 @@ defmodule Corex.DatePicker.Connect do
 
   @spec content(Content.t()) :: map()
   def content(assigns) do
-    %{
-      "data-date-picker-content" => assigns.id,
+    Connect.part("date-picker", :content, assigns, %{
       "dir" => assigns.dir,
-      "id" => Spec.id("date-picker", :content, assigns),
       "hidden" => true,
       "data-state" => "closed"
-    }
+    })
   end
 
   @spec view_prev(%{id: String.t(), view: String.t(), dir: String.t()}) :: map()
@@ -344,21 +332,16 @@ defmodule Corex.DatePicker.Connect do
 
   @spec decade(Decade.t()) :: map()
   def decade(assigns) do
-    %{
-      "data-date-picker-decade" => assigns.id,
-      "dir" => assigns.dir,
-      "id" => Spec.id("date-picker", :decade, assigns)
-    }
+    Connect.part("date-picker", :decade, assigns, %{
+      "dir" => assigns.dir
+    })
   end
 
   defp error_dom_id(id, index), do: "datepicker:#{id}:error:#{index}"
 
   @spec error(Error.t()) :: map()
   def error(assigns) do
-    %{
-      "data-date-picker-error" => assigns.id,
-      "id" => Spec.id("date-picker", :error, assigns)
-    }
+    Connect.part("date-picker", :error, assigns)
   end
 
   def ignore_error(%Error{} = assigns) do

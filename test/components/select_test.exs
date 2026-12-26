@@ -29,11 +29,11 @@ defmodule Corex.SelectTest do
       assert html =~ ~r/id="user_country:root"/
     end
 
-    test "with field from form renders defaultValue connect attrs" do
+    test "with field from form renders controlled connect attrs" do
       html = render_component(&CorexTest.ComponentHelpers.render_select_with_field/1, [])
       assert html =~ ~r/data-form-field="true"/
-      assert html =~ ~r/data-default-value="\[\&quot;fra\&quot;\]"/
-      refute html =~ ~r/id="user_country"[^>]*data-controlled=""/
+      assert html =~ ~r/data-value="\[\&quot;fra\&quot;\]"/
+      assert html =~ ~r/data-controlled=""/
     end
 
     test "uses placeholder for aria-label and placeholder span when no selection" do
@@ -405,10 +405,9 @@ defmodule Corex.SelectTest do
         )
 
       assert html =~
-               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="user\[country\]")(?=[^>]*\bvalue="fra")[^>]*\bdata-select-value-input/
+               ~r/<select\b(?=[^>]*\bname="user\[country\]")[^>]*\bdata-select-hidden-select/
 
-      assert html =~
-               ~r/<input\b(?=[^>]*\bdata-select-value-input)[^>]*\bphx-mounted="[^"]*ignore_attrs[^"]*value/
+      assert html =~ ~r/<option[^>]*selected[^>]*value="fra"/
     end
 
     test "multiple field form uses hidden select name[] and omits value-input name" do
@@ -444,7 +443,7 @@ defmodule Corex.SelectTest do
       assert html =~ ~r/name="post\[tags\]\[\]"/
       assert html =~ ~r/data-hidden-select-name="post\[tags\]\[\]"/
       assert html =~ ~r/data-select-hidden-select/
-      refute html =~ ~r/data-select-value-input[^>]*name="post\[tags\]"/
+      refute html =~ ~r/data-select-value-input/
     end
   end
 end
