@@ -34,6 +34,15 @@ export function readDialogLayoutProps(el: HTMLElement) {
 
   return {
     id: el.id,
+    ids: {
+      trigger: (value?: string) =>
+        value ? `dialog:${el.id}:trigger:${value}` : `dialog:${el.id}:trigger`,
+      positioner: `dialog:${el.id}:positioner`,
+      backdrop: `dialog:${el.id}:backdrop`,
+      content: `dialog:${el.id}:content`,
+      title: `dialog:${el.id}:title`,
+      description: `dialog:${el.id}:description`,
+    },
     role,
     modal: getBoolean(el, "modal"),
     closeOnInteractOutside: getBoolean(el, "closeOnInteractOutside"),

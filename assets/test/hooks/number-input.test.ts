@@ -27,7 +27,7 @@ describe("buildMachineProps", () => {
       initialValue: "5",
     });
     expect(props.id).toBe("ni");
-    expect(props.value).toBe("5");
+    expect(props.value).toBe(5);
     expect(props.min).toBe(0);
     expect(props.max).toBe(10);
     expect(props.formatOptions).toEqual({ useGrouping: true });
@@ -40,7 +40,7 @@ describe("buildMachineProps", () => {
       fieldTouched: false,
       initialValue: "10",
     });
-    expect(props.value).toBe("10");
+    expect(props.value).toBe(10);
   });
 
   it("uses defaultValue when uncontrolled", () => {
@@ -50,7 +50,7 @@ describe("buildMachineProps", () => {
       fieldTouched: false,
       initialValue: "2",
     });
-    expect(props.defaultValue).toBe("2");
+    expect(props.defaultValue).toBe(2);
   });
 });
 

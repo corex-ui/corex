@@ -85,7 +85,7 @@ defmodule E2eWeb.NumberInputModel do
         session,
         """
         const host = document.getElementById(arguments[0]);
-        const hidden = host?.querySelector('[data-part="value-input"]');
+        const hidden = host?.querySelector('[data-number-input-value-input]');
         return hidden?.value ?? "";
         """,
         [host_dom_id],
@@ -160,8 +160,8 @@ defmodule E2eWeb.NumberInputModel do
         session,
         """
         const host = document.getElementById(arguments[0]);
-        const hidden = host?.querySelector('[data-part="value-input"]');
-        const visible = host?.querySelector('[data-part="input"]');
+        const hidden = host?.querySelector('[data-number-input-value-input]');
+        const visible = host?.querySelector('[data-number-input-input]');
         return (hidden || visible)?.value ?? "";
         """,
         [host_dom_id],
@@ -179,8 +179,8 @@ defmodule E2eWeb.NumberInputModel do
         session,
         """
         const section = document.querySelector(arguments[0]);
-        const hidden = section?.querySelector('[data-part="value-input"]');
-        const visible = section?.querySelector('[data-part="input"]');
+        const hidden = section?.querySelector('[data-number-input-value-input]');
+        const visible = section?.querySelector('[data-number-input-input]');
         return (hidden || visible)?.value ?? "";
         """,
         ["section#" <> section_dom_id],

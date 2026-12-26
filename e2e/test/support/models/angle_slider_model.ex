@@ -42,7 +42,7 @@ defmodule E2eWeb.AngleSliderModel do
         session,
         """
         const s = document.querySelector(#{Jason.encode!("#" <> section_dom_id)});
-        const t = s && s.querySelector('[data-part="thumb"]');
+        const t = s && s.querySelector('[data-angle-slider-thumb]');
         if (t) t.focus();
         """,
         []

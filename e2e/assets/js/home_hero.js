@@ -17,8 +17,8 @@ function formatTime() {
 function eventsTbody() {
   const root = document.getElementById("hero-events-table")
   if (!root) return null
-  if (root.getAttribute("data-part") === "tbody") return root
-  return root.querySelector('[data-data-table-tbody]')
+  if (root.hasAttribute("data-data-table-tbody")) return root
+  return root.querySelector("[data-data-table-tbody]")
 }
 
 function dispatchAccordionValue(accordionEl, value) {

@@ -14,7 +14,7 @@ import "./chunks/chunk-CGXNHQNC.mjs";
 import {
   bindOpen,
   readOpenOrDefault
-} from "./chunks/chunk-7I36NYBS.mjs";
+} from "./chunks/chunk-DZOOJE2X.mjs";
 import {
   getDismissableLayerAttrs,
   getDismissableLayerStyle,
@@ -498,6 +498,14 @@ function readDialogLayoutProps(el) {
   const finalFocusId = getString(el, "finalFocus");
   return {
     id: el.id,
+    ids: {
+      trigger: (value) => value ? `dialog:${el.id}:trigger:${value}` : `dialog:${el.id}:trigger`,
+      positioner: `dialog:${el.id}:positioner`,
+      backdrop: `dialog:${el.id}:backdrop`,
+      content: `dialog:${el.id}:content`,
+      title: `dialog:${el.id}:title`,
+      description: `dialog:${el.id}:description`
+    },
     role,
     modal: getBoolean(el, "modal"),
     closeOnInteractOutside: getBoolean(el, "closeOnInteractOutside"),

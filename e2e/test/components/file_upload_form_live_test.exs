@@ -48,7 +48,7 @@ defmodule E2eWeb.FileUploadFormLiveTest do
       |> render_submit(%{"file_upload_ecto" => %{"_sent" => "1"}})
 
     assert html =~ "file-upload-live-form-ecto_attachment"
-    assert html =~ ~S|data-part="error"|
+    assert html =~ "data-file-upload-error"
     assert html =~ "can&#39;t be blank"
     refute_push_event(view, "toast_create", %{})
   end
@@ -63,7 +63,7 @@ defmodule E2eWeb.FileUploadFormLiveTest do
         "file_upload_ecto" => %{"_sent" => "1", "attachment_label" => "stale.pdf"}
       })
 
-    assert html =~ ~S|data-part="error"|
+    assert html =~ "data-file-upload-error"
     assert html =~ "can&#39;t be blank"
     refute_push_event(view, "toast_create", %{})
   end
@@ -86,7 +86,7 @@ defmodule E2eWeb.FileUploadFormLiveTest do
       |> form("#file-upload-live-form-ecto")
       |> render_submit(%{"file_upload_ecto" => %{"_sent" => "1"}})
 
-    assert html =~ ~S|data-part="error"|
+    assert html =~ "data-file-upload-error"
     assert html =~ "can&#39;t be blank"
     refute_push_event(view, "toast_create", %{})
   end

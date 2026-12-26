@@ -74,7 +74,7 @@ defmodule E2eWeb.ListboxModel do
 
     text_sel =
       css(
-        ~s|##{listbox_dom_id} [data-listbox-item][data-value="#{value}"] [data-part="item-text"]|
+        ~s|##{listbox_dom_id} [data-listbox-item][data-value="#{value}"] [data-listbox-item-text]|
       )
 
     item_sel =

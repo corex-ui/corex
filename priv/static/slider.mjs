@@ -7,7 +7,7 @@ import "./chunks/chunk-OVJO4I7W.mjs";
 import {
   bindProps,
   readUpdatedProps
-} from "./chunks/chunk-7I36NYBS.mjs";
+} from "./chunks/chunk-DZOOJE2X.mjs";
 import {
   notifyPhoenixFormChange,
   syncHiddenInputValue

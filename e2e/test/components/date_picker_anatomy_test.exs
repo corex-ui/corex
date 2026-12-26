@@ -5,7 +5,7 @@ defmodule E2eWeb.DatePickerAnatomyTest do
     conn = get(conn, "/en/date-picker/anatomy")
     html = html_response(conn, 200)
 
-    assert length(Regex.scan(~r/data-part="input"/, html)) == 4
+    assert length(Regex.scan(~r/data-date-picker-input/, html)) == 4
     assert html =~ "id=\"date-picker-anatomy-multiple\""
     assert html =~ "data-max-selected-dates=\"3\""
   end

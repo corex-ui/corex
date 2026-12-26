@@ -148,7 +148,7 @@ defmodule E2eWeb.TagsInputModel do
     click(
       session,
       css(
-        ~s|##{section_dom_id} [data-tags-input-item]:not([data-template]) [data-part="item-delete-trigger"]|,
+        ~s|##{section_dom_id} [data-tags-input-item]:not([data-template]) [data-tags-input-item-remove-trigger]|,
         at: 0,
         visible: :any
       )
@@ -172,7 +172,7 @@ defmodule E2eWeb.TagsInputModel do
     click(
       session,
       xpath(
-        "//section[@id='#{section_dom_id}']//*[@data-tags-input-item and not(@data-template)]//*[@data-part='item-text' and normalize-space(.)='#{item_text}']/ancestor::*[@data-part='item'][1]//*[@data-part='item-delete-trigger']"
+        "//section[@id='#{section_dom_id}']//*[@data-tags-input-item and not(@data-template)]//*[@data-tags-input-item-text and normalize-space(.)='#{item_text}']/ancestor::*[@data-tags-input-item][1]//*[@data-tags-input-item-remove-trigger]"
       )
     )
 
@@ -190,7 +190,7 @@ defmodule E2eWeb.TagsInputModel do
 
     q =
       css(
-        ~s|##{section_dom_id} [data-part="item-text"]|,
+        ~s|##{section_dom_id} [data-tags-input-item-text]|,
         text: text
       )
 
@@ -212,7 +212,7 @@ defmodule E2eWeb.TagsInputModel do
     refute_has(
       session,
       css(
-        ~s|##{section_dom_id} [data-part="item-text"]|,
+        ~s|##{section_dom_id} [data-tags-input-item-text]|,
         text: text
       )
     )

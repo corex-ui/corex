@@ -188,7 +188,7 @@ defmodule E2eWeb.ComboboxModel do
           const item = root.querySelector(#{Jason.encode!(item_sel)});
           if (!item) return;
           item.scrollIntoView({block: 'center'});
-          const text = item.querySelector('[data-part="item-text"]');
+          const text = item.querySelector('[data-combobox-item-text]');
           (text || item).click();
         })();
         """,
@@ -231,7 +231,7 @@ defmodule E2eWeb.ComboboxModel do
           const item = root.querySelector(#{Jason.encode!(item_sel)});
           if (!item) return;
           item.scrollIntoView({block: 'center'});
-          const text = item.querySelector('[data-part="item-text"]');
+          const text = item.querySelector('[data-combobox-item-text]');
           (text || item).click();
         })();
         """,

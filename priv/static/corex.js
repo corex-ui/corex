@@ -3538,6 +3538,31 @@ var Corex = (() => {
   function getValueChangeReason(event) {
     return event.src;
   }
+  function enabledAccordionTriggers(root) {
+    const rootPart = root.matches("[data-accordion-root]") ? root : root.querySelector("[data-accordion-root]");
+    return [...root.querySelectorAll(ITEM_TRIGGER_SELECTOR)].filter(
+      (trigger) => trigger.closest("[data-accordion-root]") === rootPart && !trigger.hasAttribute("disabled") && trigger.getAttribute("aria-disabled") !== "true"
+    );
+  }
+  function moveAccordionFocus(root, event) {
+    var _a4, _b;
+    const target = event.target;
+    if (!(target instanceof HTMLElement) || !target.matches(ITEM_TRIGGER_SELECTOR)) return;
+    const triggers = enabledAccordionTriggers(root);
+    const index = triggers.indexOf(target);
+    if (index < 0 || triggers.length === 0) return;
+    const orientation = (_a4 = root.dataset.orientation) != null ? _a4 : "vertical";
+    const nextKey = orientation === "horizontal" ? "ArrowRight" : "ArrowDown";
+    const prevKey = orientation === "horizontal" ? "ArrowLeft" : "ArrowUp";
+    let nextIndex2;
+    if (event.key === nextKey) nextIndex2 = (index + 1) % triggers.length;
+    else if (event.key === prevKey) nextIndex2 = (index - 1 + triggers.length) % triggers.length;
+    else if (event.key === "Home") nextIndex2 = 0;
+    else if (event.key === "End") nextIndex2 = triggers.length - 1;
+    else return;
+    event.preventDefault();
+    (_b = triggers[nextIndex2]) == null ? void 0 : _b.focus();
+  }
   function readAccordionLayoutProps(el) {
     return {
       id: el.id,
@@ -3547,7 +3572,7 @@ var Corex = (() => {
       dir: getDir(el)
     };
   }
-  var anatomy, parts, getItemId, getItemContentId, getItemTriggerId, getRootEl, getItemContentEls, syncHiddenUntilFound, restoreHiddenUntilFound, and, not, machine, parts2, Accordion, ITEM_CONTENT_SELECTOR, ITEM_SELECTOR, resolveAccordionValue, AccordionHook;
+  var anatomy, parts, getItemId, getItemContentId, getItemTriggerId, getRootEl, getItemContentEls, syncHiddenUntilFound, restoreHiddenUntilFound, and, not, machine, parts2, Accordion, ITEM_CONTENT_SELECTOR, ITEM_SELECTOR, ITEM_TRIGGER_SELECTOR, resolveAccordionValue, AccordionHook;
   var init_accordion = __esm({
     "../priv/static/accordion.mjs"() {
       "use strict";
@@ -3771,6 +3796,7 @@ var Corex = (() => {
       };
       ITEM_CONTENT_SELECTOR = "[data-accordion-item-content]";
       ITEM_SELECTOR = "[data-accordion-item]";
+      ITEM_TRIGGER_SELECTOR = "[data-accordion-item-trigger]";
       resolveAccordionValue = closestPartValue(ITEM_SELECTOR);
       AccordionHook = createZagLiveHook({
         key: "accordion",
@@ -3781,6 +3807,9 @@ var Corex = (() => {
           const pushEvent = hook.pushEvent.bind(hook);
           const canPush = () => canPushEvent(hook.liveSocket);
           self.lastValue = readControlledOrDefaultStringList(el, "value", "defaultValue");
+          dom2.add("keydown", (event) => {
+            moveAccordionFocus(el, event);
+          });
           const accordion = new Accordion(el, __spreadProps(__spreadValues({
             id: el.id,
             ids: {
@@ -8070,7 +8099,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-7I36NYBS.mjs
+  // ../priv/static/chunks/chunk-DZOOJE2X.mjs
   function isControlled(el, binding) {
     if (getBoolean(el, "controlled")) return true;
     return binding.formFieldSync === true && getBoolean(el, "formField");
@@ -8084,7 +8113,9 @@ var Corex = (() => {
         return (_a4 = getStringList(el, attr)) != null ? _a4 : [];
       case "number": {
         const raw = getString(el, attr);
-        return raw === void 0 ? void 0 : Number(raw);
+        if (raw === void 0 || raw.trim() === "") return null;
+        const n = Number(raw.replace(/,/g, ""));
+        return Number.isFinite(n) ? n : null;
       }
       case "numberList": {
         const raw = el.dataset[attr];
@@ -8151,8 +8182,8 @@ var Corex = (() => {
     return (raw) => formatDisplayValue(raw, step);
   }
   var z2;
-  var init_chunk_7I36NYBS = __esm({
-    "../priv/static/chunks/chunk-7I36NYBS.mjs"() {
+  var init_chunk_DZOOJE2X = __esm({
+    "../priv/static/chunks/chunk-DZOOJE2X.mjs"() {
       "use strict";
       init_chunk_SI5TSDRV();
       init_chunk_5XOOQWGS();
@@ -8563,7 +8594,7 @@ var Corex = (() => {
       "use strict";
       init_chunk_MMEKNY5T();
       init_chunk_OVJO4I7W();
-      init_chunk_7I36NYBS();
+      init_chunk_DZOOJE2X();
       init_chunk_TQP7BMWF();
       init_chunk_Z7OL3SC3();
       init_chunk_GH2BSGY6();
@@ -9344,7 +9375,7 @@ var Corex = (() => {
     "../priv/static/collapsible.mjs"() {
       "use strict";
       init_chunk_CGXNHQNC();
-      init_chunk_7I36NYBS();
+      init_chunk_DZOOJE2X();
       init_chunk_WRY7JOVA();
       init_chunk_SI5TSDRV();
       init_chunk_PQOQYG4U();
@@ -28566,6 +28597,14 @@ var Corex = (() => {
     const finalFocusId = getString(el, "finalFocus");
     return {
       id: el.id,
+      ids: {
+        trigger: (value) => value ? `dialog:${el.id}:trigger:${value}` : `dialog:${el.id}:trigger`,
+        positioner: `dialog:${el.id}:positioner`,
+        backdrop: `dialog:${el.id}:backdrop`,
+        content: `dialog:${el.id}:content`,
+        title: `dialog:${el.id}:title`,
+        description: `dialog:${el.id}:description`
+      },
       role,
       modal: getBoolean(el, "modal"),
       closeOnInteractOutside: getBoolean(el, "closeOnInteractOutside"),
@@ -28597,7 +28636,7 @@ var Corex = (() => {
       init_chunk_3TTWBTSH();
       init_chunk_XWSQJ2K6();
       init_chunk_CGXNHQNC();
-      init_chunk_7I36NYBS();
+      init_chunk_DZOOJE2X();
       init_chunk_MS556G77();
       init_chunk_QW53NIRO();
       init_chunk_IAMLXHUD();
@@ -37863,15 +37902,11 @@ var Corex = (() => {
           prop: "value",
           attr: "value",
           defaultAttr: "defaultValue",
-          kind: "string",
+          kind: "number",
           formFieldSync: true
         }
       ]
     };
-  }
-  function numberFormatters(el) {
-    var _a4;
-    return { value: numberFormat((_a4 = getNumber(el, "step")) != null ? _a4 : 1) };
   }
   function initialDisplayValue(el) {
     var _a4, _b;
@@ -37895,7 +37930,7 @@ var Corex = (() => {
     const step = (_a4 = getNumber(el, "step")) != null ? _a4 : 1;
     return __spreadProps(__spreadValues({
       id: el.id
-    }, bindProps(el, numberBindings(), { format: numberFormatters(el) })), {
+    }, bindProps(el, numberBindings())), {
       min: getNumber(el, "min"),
       max: getNumber(el, "max"),
       step,
@@ -37957,7 +37992,7 @@ var Corex = (() => {
       init_chunk_XWSQJ2K6();
       init_chunk_MMEKNY5T();
       init_chunk_OVJO4I7W();
-      init_chunk_7I36NYBS();
+      init_chunk_DZOOJE2X();
       init_chunk_744JC3ZM();
       init_chunk_4YBCP5B3();
       init_chunk_WE5UQLGX();
@@ -38883,10 +38918,8 @@ var Corex = (() => {
           if (getBoolean(el, "fieldUsed")) {
             hook.fieldTouched = true;
           }
-          const valuePatch = readUpdatedProps(el, numberBindings(), hook.beforeAttrs, {
-            format: numberFormatters(el)
-          });
-          if (valuePatch.value === "") {
+          const valuePatch = readUpdatedProps(el, numberBindings(), hook.beforeAttrs);
+          if (valuePatch.value === "" || valuePatch.value === null) {
             zag.api.clearValue();
             zag.updateProps(__spreadValues(__spreadValues({}, numberInputPropsForUpdate(el)), valuePatch.step !== void 0 ? { step: valuePatch.step } : {}));
           } else {
@@ -42889,10 +42922,26 @@ var Corex = (() => {
     var _a4;
     return formatSelectHiddenValue(el, values) === ((_a4 = getString(el, "value")) != null ? _a4 : "");
   }
+  function selectDomIds(id) {
+    return {
+      root: `select:${id}`,
+      label: `select:${id}:label`,
+      control: `select:${id}:control`,
+      trigger: `select:${id}:trigger`,
+      positioner: `select:${id}:positioner`,
+      content: `select:${id}:content`,
+      list: `select:${id}:list`,
+      hiddenSelect: `select:${id}:hidden-select`,
+      item: (value) => `select:${id}:item:${value}`,
+      itemGroup: (value) => `select:${id}:item-group:${value}`,
+      itemGroupLabel: (value) => `select:${id}:item-group-label:${value}`
+    };
+  }
   function selectLayoutProps(el) {
     const redirectOn = getBoolean(el, "redirect");
     return {
       id: el.id,
+      ids: selectDomIds(el.id),
       disabled: getBoolean(el, "disabled"),
       closeOnSelect: getBoolean(el, "closeOnSelect"),
       dir: getDir(el),
@@ -45950,7 +45999,7 @@ var Corex = (() => {
       init_chunk_IIFX4CRV();
       init_chunk_XWSQJ2K6();
       init_chunk_OVJO4I7W();
-      init_chunk_7I36NYBS();
+      init_chunk_DZOOJE2X();
       init_chunk_Z7OL3SC3();
       init_chunk_GH2BSGY6();
       init_chunk_SI5TSDRV();
@@ -53870,7 +53919,7 @@ var Corex = (() => {
   var init_toggle = __esm({
     "../priv/static/toggle.mjs"() {
       "use strict";
-      init_chunk_7I36NYBS();
+      init_chunk_DZOOJE2X();
       init_chunk_SI5TSDRV();
       init_chunk_EAQ6WQNO();
       init_chunk_5XOOQWGS();

@@ -19,8 +19,8 @@ defmodule E2eWeb.DataTableTest do
       assert html =~ "data-table-styling-page"
       assert html =~ "data-table-styling-color"
       assert html =~ "data-table-styling-size"
-      assert html =~ ~r/data-part="action-cell"/
-      assert html =~ ~r/data-part="sort-trigger"/
+      assert html =~ ~r/data-data-table-action-cell/
+      assert html =~ ~r/data-data-table-sort-trigger/
       assert html =~ "hero-pencil-square"
     end
   end
@@ -33,7 +33,7 @@ defmodule E2eWeb.DataTableTest do
       assert render(view) =~ "Click a row"
 
       view
-      |> element("#pattern-row-click-table td[data-part=cell]", "1")
+      |> element("#pattern-row-click-table td[data-data-table-cell]", "1")
       |> render_click()
 
       assert render(view) =~ "Row clicked:"
@@ -60,15 +60,14 @@ defmodule E2eWeb.DataTableTest do
     test "renders action slot", %{conn: conn} do
       {_view, html} = live_ok!(conn, ~p"/data-table/patterns")
 
-      assert html =~ ~r/data-part="actions"/
+      assert html =~ ~r/data-data-table-actions/
       assert html =~ "hero-pencil-square"
     end
 
     test "uses data-table data attributes", %{conn: conn} do
       {_view, html} = live_ok!(conn, ~p"/data-table/patterns")
 
-      assert html =~ ~r/data-scope="data-table"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-data-table-root/
     end
 
     test "keeps :empty slot markup in the DOM when rows are present; hides via data-table CSS", %{
@@ -85,7 +84,7 @@ defmodule E2eWeb.DataTableTest do
       html = html_response(conn, 200)
 
       assert html =~ "data-table-anatomy-empty-msg"
-      assert html =~ ~r/data-part="empty"/
+      assert html =~ ~r/data-data-table-empty/
     end
   end
 
@@ -108,7 +107,7 @@ defmodule E2eWeb.DataTableTest do
     test "renders action slot for stream rows", %{conn: conn} do
       {_view, html} = live_ok!(conn, ~p"/data-table/patterns")
 
-      assert html =~ ~r/data-part="actions"/
+      assert html =~ ~r/data-data-table-actions/
       assert html =~ "hero-trash"
     end
 
@@ -135,7 +134,7 @@ defmodule E2eWeb.DataTableTest do
 
       assert html =~ "pattern-db-table"
       assert html =~ "pattern-db-pagination"
-      assert html =~ ~r/data-part="sort-trigger"/
+      assert html =~ ~r/data-data-table-sort-trigger/
     end
   end
 end

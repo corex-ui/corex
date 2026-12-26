@@ -2606,10 +2606,26 @@ function buildCollection(items, hasGroups) {
 function controlledValueMatchesServer(el, values) {
   return formatSelectHiddenValue(el, values) === (getString(el, "value") ?? "");
 }
+function selectDomIds(id) {
+  return {
+    root: `select:${id}`,
+    label: `select:${id}:label`,
+    control: `select:${id}:control`,
+    trigger: `select:${id}:trigger`,
+    positioner: `select:${id}:positioner`,
+    content: `select:${id}:content`,
+    list: `select:${id}:list`,
+    hiddenSelect: `select:${id}:hidden-select`,
+    item: (value) => `select:${id}:item:${value}`,
+    itemGroup: (value) => `select:${id}:item-group:${value}`,
+    itemGroupLabel: (value) => `select:${id}:item-group-label:${value}`
+  };
+}
 function selectLayoutProps(el) {
   const redirectOn = getBoolean(el, "redirect");
   return {
     id: el.id,
+    ids: selectDomIds(el.id),
     disabled: getBoolean(el, "disabled"),
     closeOnSelect: getBoolean(el, "closeOnSelect"),
     dir: getDir(el),

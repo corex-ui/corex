@@ -24,7 +24,9 @@ function readKind(el, attr, kind) {
       return getStringList(el, attr) ?? [];
     case "number": {
       const raw = getString(el, attr);
-      return raw === void 0 ? void 0 : Number(raw);
+      if (raw === void 0 || raw.trim() === "") return null;
+      const n = Number(raw.replace(/,/g, ""));
+      return Number.isFinite(n) ? n : null;
     }
     case "numberList": {
       const raw = el.dataset[attr];

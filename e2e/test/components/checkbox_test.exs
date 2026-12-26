@@ -27,7 +27,7 @@ defmodule E2eWeb.CheckboxTest do
           sess
           |> Checkbox.click_control_in_section(section_id)
           |> Checkbox.wait_for_has(
-            css("##{section_id} [data-part='control'][data-state='checked']", visible: :any),
+            css("##{section_id} [data-checkbox-control][data-state='checked']", visible: :any),
             timeout: 8_000
           )
 

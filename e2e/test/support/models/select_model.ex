@@ -116,7 +116,7 @@ defmodule E2eWeb.SelectModel do
           const item = root.querySelector(#{Jason.encode!(item_sel)});
           if (!item) return;
           item.scrollIntoView({block: 'center'});
-          const text = item.querySelector('[data-part="item-text"]');
+          const text = item.querySelector('[data-select-item-text]');
           (text || item).click();
         })();
         """,
@@ -159,7 +159,7 @@ defmodule E2eWeb.SelectModel do
           const item = root.querySelector(#{Jason.encode!(item_sel)});
           if (!item) return;
           item.scrollIntoView({block: 'center'});
-          const text = item.querySelector('[data-part="item-text"]');
+          const text = item.querySelector('[data-select-item-text]');
           (text || item).click();
         })();
         """,
@@ -186,7 +186,7 @@ defmodule E2eWeb.SelectModel do
         """
         const root = document.querySelector(arguments[0]);
         const input =
-          root?.querySelector('[data-part="value-input"]') ||
+          root?.querySelector('[data-select-value-input]') ||
           root?.querySelector('input[type="text"][hidden]') ||
           root?.querySelector('input');
         return input?.value ?? "";
@@ -465,8 +465,11 @@ defmodule E2eWeb.SelectModel do
     tid = trigger_id(host_dom_id)
     cid = content_id(host_dom_id)
     trigger = find(session, css(~s|[id="#{tid}"]|, visible: :any))
-    controls = Wallaby.Element.attr(trigger, "aria-controls")
-    assert controls == cid
+    controls = Wallaby.Element.attr(trigger, "aria-controls") || ""
+
+    assert cid in String.split(controls),
+           "expected aria-controls to include #{cid}, got: #{inspect(controls)}"
+
     session
   end
 

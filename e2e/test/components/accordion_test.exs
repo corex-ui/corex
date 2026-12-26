@@ -78,7 +78,9 @@ defmodule E2eWeb.AccordionTest do
 
       assert has?(
                session,
-               css(~s|##{section} [data-part="item"]:first-of-type [data-part="item-indicator"]|)
+               css(
+                 ~s|##{section} [data-accordion-item]:first-of-type [data-accordion-item-indicator]|
+               )
              )
     end
 
@@ -582,7 +584,7 @@ defmodule E2eWeb.AccordionTest do
         |> Accordion.wait_root_no_loading("#accordion-animation-playground-accordion",
           timeout: 20_000
         )
-        |> click(css("#accordion-animation-duration [data-part='increment-trigger']"))
+        |> click(css("#accordion-animation-duration [data-number-input-increment-trigger]"))
         |> Accordion.wait_root_no_loading("#accordion-animation-playground-accordion")
 
       _ = Accordion.assert_first_trigger_toggles(session, "accordion-animation-playground")

@@ -208,7 +208,7 @@ defmodule E2eWeb.AccordionModel do
     click(
       session,
       css(
-        ~S|#accordion-events-server [data-accordion-item][data-value="duis"] [data-part="item-trigger"]|
+        ~S|#accordion-events-server [data-accordion-item][data-value="duis"] [data-accordion-item-trigger]|
       )
     )
 
@@ -221,7 +221,7 @@ defmodule E2eWeb.AccordionModel do
     click(
       session,
       css(
-        ~S|#accordion-events-server [data-accordion-item][data-value="lorem"] [data-part="item-trigger"]|
+        ~S|#accordion-events-server [data-accordion-item][data-value="lorem"] [data-accordion-item-trigger]|
       )
     )
 
@@ -234,7 +234,7 @@ defmodule E2eWeb.AccordionModel do
     click(
       session,
       css(
-        ~S|#accordion-events-client [data-part="item"][data-value="duis"] [data-part="item-trigger"]|
+        ~S|#accordion-events-client [data-accordion-item][data-value="duis"] [data-accordion-item-trigger]|
       )
     )
 
@@ -455,24 +455,24 @@ defmodule E2eWeb.AccordionModel do
   end
 
   def click_playground_collapsible(session) do
-    click(session, css(~S|[id^="playground-collapsible-"] [data-part="control"]|))
+    click(session, css(~S|[id^="playground-collapsible-"] [data-switch-control]|))
     session
   end
 
   def click_playground_multiple(session) do
-    click(session, css("#multiple [data-part='control']"))
+    click(session, css("#multiple [data-switch-control]"))
     session
   end
 
   def set_playground_disabled_item(session, value) when is_binary(value) do
     item_q =
       css(
-        ~s|[id="select:playground-disabled-items:content"] [data-part="item"][data-value="#{value}"]|,
+        ~s|[id="select:playground-disabled-items:content"] [data-select-item][data-value="#{value}"]|,
         visible: :any
       )
 
     session
-    |> click(css("#playground-disabled-items [data-part='trigger']"))
+    |> click(css("#playground-disabled-items [data-select-trigger]"))
     |> assert_has(item_q)
     |> click(item_q)
     |> wait(300)

@@ -68,7 +68,9 @@ function readKind(el: HTMLElement, attr: string, kind: PropKind): PropValue {
       return getStringList(el, attr) ?? [];
     case "number": {
       const raw = getString(el, attr);
-      return raw === undefined ? undefined : Number(raw);
+      if (raw === undefined || raw.trim() === "") return null;
+      const n = Number(raw.replace(/,/g, ""));
+      return Number.isFinite(n) ? n : null;
     }
     case "numberList": {
       const raw = el.dataset[attr];

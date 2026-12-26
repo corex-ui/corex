@@ -387,7 +387,32 @@ var Accordion = class extends Component {
 // hooks/accordion.ts
 var ITEM_CONTENT_SELECTOR = "[data-accordion-item-content]";
 var ITEM_SELECTOR = "[data-accordion-item]";
+var ITEM_TRIGGER_SELECTOR = "[data-accordion-item-trigger]";
 var resolveAccordionValue = closestPartValue(ITEM_SELECTOR);
+function enabledAccordionTriggers(root) {
+  const rootPart = root.matches("[data-accordion-root]") ? root : root.querySelector("[data-accordion-root]");
+  return [...root.querySelectorAll(ITEM_TRIGGER_SELECTOR)].filter(
+    (trigger) => trigger.closest("[data-accordion-root]") === rootPart && !trigger.hasAttribute("disabled") && trigger.getAttribute("aria-disabled") !== "true"
+  );
+}
+function moveAccordionFocus(root, event) {
+  const target = event.target;
+  if (!(target instanceof HTMLElement) || !target.matches(ITEM_TRIGGER_SELECTOR)) return;
+  const triggers = enabledAccordionTriggers(root);
+  const index = triggers.indexOf(target);
+  if (index < 0 || triggers.length === 0) return;
+  const orientation = root.dataset.orientation ?? "vertical";
+  const nextKey = orientation === "horizontal" ? "ArrowRight" : "ArrowDown";
+  const prevKey = orientation === "horizontal" ? "ArrowLeft" : "ArrowUp";
+  let nextIndex;
+  if (event.key === nextKey) nextIndex = (index + 1) % triggers.length;
+  else if (event.key === prevKey) nextIndex = (index - 1 + triggers.length) % triggers.length;
+  else if (event.key === "Home") nextIndex = 0;
+  else if (event.key === "End") nextIndex = triggers.length - 1;
+  else return;
+  event.preventDefault();
+  triggers[nextIndex]?.focus();
+}
 function readAccordionLayoutProps(el) {
   return {
     id: el.id,
@@ -406,6 +431,9 @@ var AccordionHook = createZagLiveHook({
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
     self.lastValue = readControlledOrDefaultStringList(el, "value", "defaultValue");
+    dom.add("keydown", (event) => {
+      moveAccordionFocus(el, event);
+    });
     const accordion = new Accordion(el, {
       id: el.id,
       ids: {

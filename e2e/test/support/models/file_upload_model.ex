@@ -201,9 +201,9 @@ defmodule E2eWeb.FileUploadModel do
       if (!host) return;
       var items = host.querySelectorAll('[data-file-upload-item]');
       for (var i = 0; i < items.length; i++) {
-        var nameEl = items[i].querySelector('[data-part="item-name"]');
+        var nameEl = items[i].querySelector('[data-file-upload-item-name]');
         if (nameEl && nameEl.textContent.trim() === arguments[1]) {
-          var del = items[i].querySelector('[data-part="item-delete-trigger"]');
+          var del = items[i].querySelector('[data-file-upload-item-remove-trigger]');
           if (del) del.click();
           break;
         }

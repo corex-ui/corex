@@ -112,15 +112,11 @@ function numberBindings(): SpecBindings {
         prop: "value",
         attr: "value",
         defaultAttr: "defaultValue",
-        kind: "string",
+        kind: "number",
         formFieldSync: true,
       },
     ],
   };
-}
-
-function numberFormatters(el: HTMLElement): Record<string, (raw: string) => string> {
-  return { value: numberFormat(getNumber(el, "step") ?? 1) };
 }
 
 function initialDisplayValue(el: HTMLElement): string {
@@ -154,7 +150,7 @@ export function buildMachineProps(
 
   return {
     id: el.id,
-    ...bindProps(el, numberBindings(), { format: numberFormatters(el) }),
+    ...bindProps(el, numberBindings()),
     min: getNumber(el, "min"),
     max: getNumber(el, "max"),
     step,
@@ -337,11 +333,9 @@ const NumberInputHook = createZagLiveHook<NumberInputHookState, NumberInput>({
       hook.fieldTouched = true;
     }
 
-    const valuePatch = readUpdatedProps(el, numberBindings(), hook.beforeAttrs, {
-      format: numberFormatters(el),
-    });
+    const valuePatch = readUpdatedProps(el, numberBindings(), hook.beforeAttrs);
 
-    if (valuePatch.value === "") {
+    if (valuePatch.value === "" || valuePatch.value === null) {
       zag.api.clearValue();
       zag.updateProps({
         ...numberInputPropsForUpdate(el),

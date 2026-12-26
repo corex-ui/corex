@@ -3,7 +3,7 @@ import "./chunks/chunk-CGXNHQNC.mjs";
 import {
   bindOpen,
   readUpdatedOpen
-} from "./chunks/chunk-7I36NYBS.mjs";
+} from "./chunks/chunk-DZOOJE2X.mjs";
 import {
   getTabbables
 } from "./chunks/chunk-WRY7JOVA.mjs";
