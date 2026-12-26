@@ -124,7 +124,8 @@ defmodule Corex.TreeView.Connect do
     %{
       "data-tree-view-tree" => assigns.id,
       "dir" => assigns.dir,
-      "id" => tree_tree_id(assigns.id)
+      "id" => tree_tree_id(assigns.id),
+      "role" => "treegrid"
     }
   end
 
@@ -143,7 +144,8 @@ defmodule Corex.TreeView.Connect do
       "data-disabled" => presence_attr(assigns.disabled),
       "dir" => assigns.dir,
       "id" => tree_index_id(assigns.id, "node", assigns.index_path),
-      "style" => depth_style(assigns.index_path)
+      "style" => depth_style(assigns.index_path),
+      "role" => "row"
     }
 
     base = if Map.get(assigns, :name), do: Map.put(base, "data-name", assigns.name), else: base
@@ -202,7 +204,8 @@ defmodule Corex.TreeView.Connect do
       "data-disabled" => presence_attr(assigns.disabled),
       "dir" => assigns.dir,
       "style" => depth_style(assigns.index_path),
-      "id" => tree_index_id(assigns.id, "node", assigns.index_path)
+      "id" => tree_index_id(assigns.id, "node", assigns.index_path),
+      "role" => "row"
     }
 
     base = if Map.get(assigns, :selected), do: Map.put(base, "data-selected", ""), else: base

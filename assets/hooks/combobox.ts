@@ -111,6 +111,24 @@ function optionalBooleanProp(el: HTMLElement, key: string): Partial<Props> {
   return { [key]: value } as Partial<Props>;
 }
 
+function comboboxDomIds(id: string) {
+  return {
+    root: `combobox:${id}`,
+    label: `combobox:${id}:label`,
+    control: `combobox:${id}:control`,
+    input: `combobox:${id}:input`,
+    trigger: `combobox:${id}:toggle-btn`,
+    clearTrigger: `combobox:${id}:clear-btn`,
+    positioner: `combobox:${id}:popper`,
+    content: `combobox:${id}:content`,
+    list: `combobox:${id}:list`,
+    hiddenInput: `${id}-hidden-value`,
+    item: (value: string) => `combobox:${id}:option:${value}`,
+    itemGroup: (groupId: string | number) => `combobox:${id}:optgroup:${groupId}`,
+    itemGroupLabel: (groupId: string | number) => `combobox:${id}:optgroup-label:${groupId}`,
+  };
+}
+
 function buildComboboxProps(
   el: HTMLElement,
   pushEvent: (name: string, payload: Record<string, unknown>) => void,
@@ -125,6 +143,7 @@ function buildComboboxProps(
 
   return {
     id: el.id,
+    ids: comboboxDomIds(el.id),
     disabled: getBoolean(el, "disabled"),
     placeholder: getString(el, "placeholder"),
     alwaysSubmitOnEnter: getBoolean(el, "alwaysSubmitOnEnter"),

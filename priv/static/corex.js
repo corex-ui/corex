@@ -16816,12 +16816,30 @@ var Corex = (() => {
     if (value === void 0) return {};
     return { [key2]: value };
   }
+  function comboboxDomIds(id) {
+    return {
+      root: `combobox:${id}`,
+      label: `combobox:${id}:label`,
+      control: `combobox:${id}:control`,
+      input: `combobox:${id}:input`,
+      trigger: `combobox:${id}:toggle-btn`,
+      clearTrigger: `combobox:${id}:clear-btn`,
+      positioner: `combobox:${id}:popper`,
+      content: `combobox:${id}:content`,
+      list: `combobox:${id}:list`,
+      hiddenInput: `${id}-hidden-value`,
+      item: (value) => `combobox:${id}:option:${value}`,
+      itemGroup: (groupId) => `combobox:${id}:optgroup:${groupId}`,
+      itemGroupLabel: (groupId) => `combobox:${id}:optgroup-label:${groupId}`
+    };
+  }
   function buildComboboxProps(el, pushEvent, canPush, liveSocket, getCombobox, markFieldTouched) {
     var _a4;
     const redirectOn = getBoolean(el, "redirect");
     const selectionBehavior = (_a4 = getString(el, "selectionBehavior")) != null ? _a4 : "replace";
     return __spreadProps(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues({
       id: el.id,
+      ids: comboboxDomIds(el.id),
       disabled: getBoolean(el, "disabled"),
       placeholder: getString(el, "placeholder"),
       alwaysSubmitOnEnter: getBoolean(el, "alwaysSubmitOnEnter"),
@@ -18751,6 +18769,10 @@ var Corex = (() => {
           for (const [part, props] of staticParts) {
             const el = this.queryPart(part);
             if (el) this.spreadProps(el, props());
+          }
+          const positionerEl = this.queryPart(parts28.positioner);
+          if (positionerEl) {
+            positionerEl.style.display = this.api.open ? "" : "none";
           }
           if (syncList) {
             this.renderItems();
@@ -29526,12 +29548,11 @@ var Corex = (() => {
           return this.getValueText((_a4 = this.api.editingValue) != null ? _a4 : "");
         }
         setValue(value) {
-          var _a4;
-          this.api.edit({ value: (_a4 = this.api.editingValue) != null ? _a4 : void 0, text: value });
+          this.api.edit({ value: "", text: value });
           this.api.commit();
         }
         render() {
-          var _a4, _b, _c;
+          var _a4, _b, _c, _d, _e;
           const editing = this.api.editing;
           const disabled = this.el.hasAttribute("data-disabled");
           const readOnly = this.el.hasAttribute("data-readonly");
@@ -29559,6 +29580,11 @@ var Corex = (() => {
           const previewEl = this.queryPart(parts211.preview);
           if (previewEl) {
             this.spreadProps(previewEl, this.api.getPreviewProps({ value: (_c = this.api.editingValue) != null ? _c : "" }));
+            const committed = this.value;
+            const placeholder = (_e = (_d = this.el.getAttribute("data-placeholder")) != null ? _d : previewEl.getAttribute("data-placeholder")) != null ? _e : "";
+            previewEl.textContent = committed === "" ? placeholder : committed;
+            if (committed === "") previewEl.setAttribute("data-placeholder-shown", "");
+            else previewEl.removeAttribute("data-placeholder-shown");
           }
           const canEdit = !disabled && !readOnly;
           const editTriggerEl = this.queryPart(corex.editTrigger);
@@ -29567,7 +29593,11 @@ var Corex = (() => {
               type: "button",
               "aria-label": "Edit",
               "data-state": editing ? "editing" : "idle",
-              hidden: !canEdit || editing ? "" : void 0
+              hidden: !canEdit || editing ? "" : void 0,
+              onClick: () => {
+                if (!canEdit) return;
+                this.api.edit({ value: "" });
+              }
             }));
           }
           const submitTriggerEl = this.queryPart(corex.submitTrigger);
@@ -29576,7 +29606,10 @@ var Corex = (() => {
               type: "button",
               "aria-label": "Save",
               "data-state": editing ? "editing" : "idle",
-              hidden: editing ? void 0 : ""
+              hidden: editing ? void 0 : "",
+              onClick: () => {
+                this.api.commit();
+              }
             }));
           }
           const cancelTriggerEl = this.queryPart(corex.cancelTrigger);
@@ -29585,7 +29618,10 @@ var Corex = (() => {
               type: "button",
               "aria-label": "Cancel",
               "data-state": editing ? "editing" : "idle",
-              hidden: editing ? void 0 : ""
+              hidden: editing ? void 0 : "",
+              onClick: () => {
+                this.api.cancel();
+              }
             }));
           }
           const formValueEl = this.el.querySelector(`#${this.el.id}-value`);
@@ -29610,7 +29646,11 @@ var Corex = (() => {
           const initialValue = (_b = (_a4 = getString(el, "value")) != null ? _a4 : getString(el, "defaultValue")) != null ? _b : "";
           hook.committed = initialValue;
           const zag = new Editable(el, __spreadProps(__spreadValues(__spreadValues(__spreadProps(__spreadValues({
-            id: el.id
+            id: el.id,
+            ids: {
+              preview: `editable:${el.id}:preview`,
+              input: `editable:${el.id}:input`
+            }
           }, controlled ? { editingValue: "" } : {}), {
             disabled: getBoolean(el, "disabled"),
             name: zagName2(el),
@@ -29656,6 +29696,10 @@ var Corex = (() => {
           }
           zag.updateProps({
             id: el.id,
+            ids: {
+              preview: `editable:${el.id}:preview`,
+              input: `editable:${el.id}:input`
+            },
             disabled: getBoolean(el, "disabled"),
             name: zagName2(el),
             form: formValueInput(el) ? void 0 : getString(el, "form"),
@@ -34018,7 +34062,7 @@ var Corex = (() => {
       spacing: getString(el, "spacing"),
       autoFill: getBoolean(el, "autoFill"),
       pauseOnInteraction: getBoolean(el, "pauseOnInteraction"),
-      defaultPaused: getBoolean(el, "defaultPaused"),
+      defaultPlaying: !getBoolean(el, "defaultPaused"),
       delay: getNumber(el, "delay"),
       loopCount: getNumber(el, "loopCount"),
       reverse: getBoolean(el, "reverse"),
@@ -34475,17 +34519,18 @@ var Corex = (() => {
           const el = hook.el;
           const pushEvent = hook.pushEvent.bind(hook);
           const zag = new Marquee(el, __spreadProps(__spreadValues({}, readMarqueeProps(el)), {
-            onPauseChange: (details) => {
+            onPlayingChange: (details) => {
+              const paused = !details.playing;
               const eventName = getString(el, "onPauseChange");
               if (eventName && canPushEvent(hook.liveSocket)) {
-                pushEvent(eventName, { id: el.id, paused: details.paused });
+                pushEvent(eventName, { id: el.id, paused });
               }
               const clientEventName = getString(el, "onPauseChangeClient");
               if (clientEventName) {
                 el.dispatchEvent(
                   new CustomEvent(clientEventName, {
                     bubbles: true,
-                    detail: { id: el.id, paused: details.paused }
+                    detail: { id: el.id, paused }
                   })
                 );
               }
@@ -35610,18 +35655,35 @@ var Corex = (() => {
       wireSubmenuTriggersDeep(child);
     }
   }
-  function syncMenuPropsFromDom(menu) {
-    const hookEl = menu.el;
-    menu.updateProps({
-      id: hookEl.id.replace(/^menu:/, ""),
+  function menuMachineId(hookEl) {
+    return hookEl.id.replace(/^menu:/, "");
+  }
+  function menuDomIds(id) {
+    return {
+      trigger: `menu:${id}:trigger`,
+      content: `menu:${id}:content`,
+      list: `menu:${id}:list`,
+      positioner: `menu:${id}:popper`,
+      group: (groupId) => `menu:${id}:group:${groupId}`,
+      groupLabel: (groupId) => `menu:${id}:group-label:${groupId}`
+    };
+  }
+  function menuLayoutProps(hookEl) {
+    const id = menuMachineId(hookEl);
+    return {
+      id,
+      ids: menuDomIds(id),
       closeOnSelect: getBoolean(hookEl, "closeOnSelect"),
       loopFocus: getBoolean(hookEl, "loopFocus"),
       typeahead: getBoolean(hookEl, "typeahead"),
-      popupType: getBoolean(hookEl, "composite") ? "menu" : "dialog",
+      popupType: "menu",
       defaultHighlightedValue: getString(hookEl, "defaultHighlightedValue"),
       dir: getDir(hookEl),
       positioning: readPositioningOptions(hookEl)
-    });
+    };
+  }
+  function syncMenuPropsFromDom(menu) {
+    menu.updateProps(menuLayoutProps(menu.el));
     for (const child of menu.children) {
       syncMenuPropsFromDom(child);
     }
@@ -37229,9 +37291,7 @@ var Corex = (() => {
           this.clearSubmenuTriggerSubscriptions();
           const contentEl = this.queryPart(parts215.content);
           if (!contentEl) return;
-          const triggerItems = contentEl.querySelectorAll(
-            '[data-scope="menu"][data-nested-menu]'
-          );
+          const triggerItems = contentEl.querySelectorAll("[data-nested-menu]");
           for (const triggerEl of triggerItems) {
             if (!this.isOwnElement(triggerEl)) continue;
             const nestedMenuId = triggerEl.dataset.nestedMenu;
@@ -37259,6 +37319,8 @@ var Corex = (() => {
           if (positionerEl && contentEl) {
             this.spreadProps(positionerEl, this.api.getPositionerProps());
             this.spreadProps(contentEl, this.api.getContentProps());
+            const listEl = this.queryPart(parts215.list);
+            if (listEl) this.spreadProps(listEl, this.api.getListProps());
             contentEl.style.pointerEvents = "auto";
             positionerEl.hidden = !this.api.open;
             const isNested = !this.queryPart(parts215.trigger);
@@ -37327,15 +37389,7 @@ var Corex = (() => {
               clientEventName: getString(el, "onSelectClient")
             });
           };
-          const menu = new Menu(el, {
-            id: el.id.replace(/^menu:/, ""),
-            closeOnSelect: getBoolean(el, "closeOnSelect"),
-            loopFocus: getBoolean(el, "loopFocus"),
-            typeahead: getBoolean(el, "typeahead"),
-            popupType: getBoolean(el, "composite") ? "menu" : "dialog",
-            defaultHighlightedValue: getString(el, "defaultHighlightedValue"),
-            dir: getDir(el),
-            positioning: readPositioningOptions(el),
+          const menu = new Menu(el, __spreadProps(__spreadValues({}, menuLayoutProps(el)), {
             onSelect: buildOnSelect(),
             onOpenChange: (details) => {
               var _a4;
@@ -37351,25 +37405,18 @@ var Corex = (() => {
                 clientEventName: getString(el, "onOpenChangeClient")
               });
             }
-          });
+          }));
           const nestedMenuElements = el.querySelectorAll(
-            '[data-scope="menu"][data-nested="menu"]'
+            '[phx-hook="Menu"][data-nested="menu"]'
           );
           const menuByHookId = /* @__PURE__ */ new Map();
           const nestedMenuInstances = [];
           nestedMenuElements.forEach((nestedEl) => {
             const hookId = nestedEl.id;
             if (!hookId) return;
-            const nestedMenu = new Menu(nestedEl, {
-              id: hookId.replace(/^menu:/, ""),
-              dir: getDir(nestedEl),
-              closeOnSelect: getBoolean(nestedEl, "closeOnSelect"),
-              loopFocus: getBoolean(nestedEl, "loopFocus"),
-              typeahead: getBoolean(nestedEl, "typeahead"),
-              popupType: getBoolean(nestedEl, "composite") ? "menu" : "dialog",
-              positioning: readPositioningOptions(nestedEl),
+            const nestedMenu = new Menu(nestedEl, __spreadProps(__spreadValues({}, menuLayoutProps(nestedEl)), {
               onSelect: buildOnSelect()
-            });
+            }));
             nestedMenu.init();
             menuByHookId.set(hookId, nestedMenu);
             nestedMenuInstances.push(nestedMenu);
@@ -39155,9 +39202,7 @@ var Corex = (() => {
     };
   }
   function adjustDeadLinkTriggerProps(props) {
-    if (props.href != null && props.href !== "") return props;
-    if (props.type === "button") return props;
-    return __spreadProps(__spreadValues({}, props), { "aria-label": void 0 });
+    return props;
   }
   function corexPaginationConnect(service, normalize2) {
     const api = connect19(service, normalize2);
@@ -53970,9 +54015,11 @@ var Corex = (() => {
           const rootEl = this.queryPart(parts229.root);
           if (!rootEl) return;
           this.spreadProps(rootEl, this.api.getRootProps());
+          rootEl.setAttribute("data-state", this.api.pressed ? "on" : "off");
           const indicatorEl = this.queryPart(parts229.indicator, { root: rootEl, direct: true });
           if (indicatorEl) {
             this.spreadProps(indicatorEl, this.api.getIndicatorProps());
+            indicatorEl.setAttribute("data-state", this.api.pressed ? "on" : "off");
           }
         }
       };
@@ -53991,7 +54038,8 @@ var Corex = (() => {
           }, bindProps(el, BINDINGS2)), {
             disabled: getBoolean(el, "disabled"),
             dir: getDir(el),
-            onPressedChange: (pressed) => {
+            onPressedChange: (details) => {
+              const pressed = details.pressed;
               notifyChange({
                 el,
                 canPushServer: canPush(),
@@ -54448,6 +54496,10 @@ var Corex = (() => {
             if (!value) continue;
             const disabled = getBoolean(itemEl, "disabled");
             this.spreadProps(itemEl, this.api.getItemProps({ value, disabled }));
+            itemEl.setAttribute(
+              "data-state",
+              this.api.getItemState({ value, disabled }).pressed ? "on" : "off"
+            );
           }
         }
       };

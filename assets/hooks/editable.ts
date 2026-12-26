@@ -111,6 +111,10 @@ const EditableHook = createZagLiveHook<EditableHookState, Editable>({
 
     const zag = new Editable(el, {
       id: el.id,
+      ids: {
+        preview: `editable:${el.id}:preview`,
+        input: `editable:${el.id}:input`,
+      },
       ...(controlled ? { editingValue: "" } : {}),
       disabled: getBoolean(el, "disabled"),
       name: zagName(el),
@@ -164,6 +168,10 @@ const EditableHook = createZagLiveHook<EditableHookState, Editable>({
 
     zag.updateProps({
       id: el.id,
+      ids: {
+        preview: `editable:${el.id}:preview`,
+        input: `editable:${el.id}:input`,
+      },
       disabled: getBoolean(el, "disabled"),
       name: zagName(el),
       form: formValueInput(el) ? undefined : getString(el, "form"),

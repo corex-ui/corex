@@ -445,9 +445,7 @@ var clampPage = (page, totalPages) => Math.min(Math.max(page, 1), totalPages);
 
 // components/pagination-connect.ts
 function adjustDeadLinkTriggerProps(props) {
-  if (props.href != null && props.href !== "") return props;
-  if (props.type === "button") return props;
-  return { ...props, "aria-label": void 0 };
+  return props;
 }
 function corexPaginationConnect(service, normalize) {
   const api = connect(service, normalize);

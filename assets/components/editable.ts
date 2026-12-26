@@ -58,7 +58,7 @@ export class Editable extends Component<Props, Api, Schema> {
   }
 
   setValue(value: string): void {
-    this.api.edit({ value: this.api.editingValue ?? undefined, text: value });
+    this.api.edit({ value: "", text: value });
     this.api.commit();
   }
 
@@ -98,6 +98,14 @@ export class Editable extends Component<Props, Api, Schema> {
     const previewEl = this.queryPart(parts.preview);
     if (previewEl) {
       this.spreadProps(previewEl, this.api.getPreviewProps({ value: this.api.editingValue ?? "" }));
+      const committed = this.value;
+      const placeholder =
+        this.el.getAttribute("data-placeholder") ??
+        previewEl.getAttribute("data-placeholder") ??
+        "";
+      previewEl.textContent = committed === "" ? placeholder : committed;
+      if (committed === "") previewEl.setAttribute("data-placeholder-shown", "");
+      else previewEl.removeAttribute("data-placeholder-shown");
     }
 
     const canEdit = !disabled && !readOnly;
@@ -110,6 +118,10 @@ export class Editable extends Component<Props, Api, Schema> {
         "aria-label": "Edit",
         "data-state": editing ? "editing" : "idle",
         hidden: !canEdit || editing ? "" : undefined,
+        onClick: () => {
+          if (!canEdit) return;
+          this.api.edit({ value: "" });
+        },
       });
     }
 
@@ -121,6 +133,9 @@ export class Editable extends Component<Props, Api, Schema> {
         "aria-label": "Save",
         "data-state": editing ? "editing" : "idle",
         hidden: editing ? undefined : "",
+        onClick: () => {
+          this.api.commit();
+        },
       });
     }
 
@@ -132,6 +147,9 @@ export class Editable extends Component<Props, Api, Schema> {
         "aria-label": "Cancel",
         "data-state": editing ? "editing" : "idle",
         hidden: editing ? undefined : "",
+        onClick: () => {
+          this.api.cancel();
+        },
       });
     }
 

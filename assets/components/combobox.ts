@@ -504,6 +504,11 @@ export class Combobox extends Component<Props, Api, Schema> {
       if (el) this.spreadProps(el, props());
     }
 
+    const positionerEl = this.queryPart<HTMLElement>(parts.positioner);
+    if (positionerEl) {
+      positionerEl.style.display = this.api.open ? "" : "none";
+    }
+
     // Rebuild list DOM only when membership requires it. Metadata-only
     // data-items updates (e.g. disabled) must not syncFlatItems — that fights
     // LiveView morph and strips custom :item slots. Filtering uses hide/show.

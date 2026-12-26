@@ -39,4 +39,5 @@
   {"lib/components/toggle_group.ex", :contract_with_opaque},
   {"lib/components/tooltip.ex", :contract_with_opaque},
   {"lib/corex/api/respond_to.ex", :contract_with_opaque},
+  {"lib/corex/optimistic.ex", :contract_with_opaque}
 ]

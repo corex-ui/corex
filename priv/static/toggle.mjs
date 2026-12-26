@@ -122,9 +122,11 @@ var Toggle = class extends Component {
     const rootEl = this.queryPart(parts2.root);
     if (!rootEl) return;
     this.spreadProps(rootEl, this.api.getRootProps());
+    rootEl.setAttribute("data-state", this.api.pressed ? "on" : "off");
     const indicatorEl = this.queryPart(parts2.indicator, { root: rootEl, direct: true });
     if (indicatorEl) {
       this.spreadProps(indicatorEl, this.api.getIndicatorProps());
+      indicatorEl.setAttribute("data-state", this.api.pressed ? "on" : "off");
     }
   }
 };
@@ -151,7 +153,8 @@ var ToggleHook = createZagLiveHook({
       ...bindProps(el, BINDINGS),
       disabled: getBoolean(el, "disabled"),
       dir: getDir(el),
-      onPressedChange: (pressed) => {
+      onPressedChange: (details) => {
+        const pressed = details.pressed;
         notifyChange({
           el,
           canPushServer: canPush(),

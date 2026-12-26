@@ -19,10 +19,12 @@ export class Toggle extends Component<Props, Api, Schema> {
     const rootEl = this.queryPart(parts.root);
     if (!rootEl) return;
     this.spreadProps(rootEl, this.api.getRootProps());
+    rootEl.setAttribute("data-state", this.api.pressed ? "on" : "off");
 
     const indicatorEl = this.queryPart(parts.indicator, { root: rootEl, direct: true });
     if (indicatorEl) {
       this.spreadProps(indicatorEl, this.api.getIndicatorProps());
+      indicatorEl.setAttribute("data-state", this.api.pressed ? "on" : "off");
     }
   }
 }

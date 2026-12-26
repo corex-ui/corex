@@ -38,7 +38,8 @@ const ToggleHook = createZagLiveHook<ToggleHookState, Toggle>({
       ...bindProps(el, BINDINGS),
       disabled: getBoolean(el, "disabled"),
       dir: getDir(el),
-      onPressedChange: (pressed: boolean) => {
+      onPressedChange: (details: { pressed: boolean }) => {
+        const pressed = details.pressed;
         notifyChange({
           el,
           canPushServer: canPush(),

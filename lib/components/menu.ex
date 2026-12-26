@@ -402,6 +402,7 @@ defmodule Corex.Menu do
     Trigger
   }
 
+  alias Corex.Menu.Anatomy.List, as: MenuList
   alias Corex.Menu.Connect
   alias Corex.Positioning
 
@@ -599,6 +600,7 @@ defmodule Corex.Menu do
 
         <div {Connect.mounted_positioner(%Positioner{id: @id, dir: @dir, orientation: @orientation})}>
           <div {Connect.mounted_content(%Content{id: @id, dir: @dir, orientation: @orientation})}>
+            <div {Connect.mounted_list(%MenuList{id: @id, dir: @dir, orientation: @orientation})}>
             <div
               :for={{:group, group_id, group_label, group_items} <- @menu_group_entries}
               {Connect.mounted_item_group(%Group{id: @id, group_id: group_id, dir: @dir, orientation: @orientation})}
@@ -686,6 +688,7 @@ defmodule Corex.Menu do
                 />
               </div>
             </div>
+            </div>
           </div>
         </div>
       </div>
@@ -756,6 +759,7 @@ defmodule Corex.Menu do
       <div {Connect.mounted_root(%Root{id: @nested_id, dir: @dir, orientation: @orientation})}>
         <div {Connect.mounted_positioner(%Positioner{id: @nested_id, dir: @dir, orientation: @orientation})}>
           <div {Connect.mounted_content(%Content{id: @nested_id, dir: @dir, orientation: @orientation})}>
+            <div {Connect.mounted_list(%MenuList{id: @nested_id, dir: @dir, orientation: @orientation})}>
             <div
               :for={{:group, group_id, group_label, group_items} <- @nested_group_entries}
               {Connect.mounted_item_group(%Group{id: @nested_id, group_id: group_id, dir: @dir, orientation: @orientation})}
@@ -842,6 +846,7 @@ defmodule Corex.Menu do
                   positioning={@positioning}
                 />
               </div>
+            </div>
             </div>
           </div>
         </div>

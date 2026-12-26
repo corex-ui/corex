@@ -162,7 +162,6 @@ defmodule Corex.Pagination.Connect do
   defp maybe_put_aria_label(attrs, nil), do: attrs
   defp maybe_put_aria_label(attrs, label), do: Map.put(attrs, "aria-label", label)
 
-  defp maybe_put_trigger_aria_label(attrs, _label, true, "link"), do: attrs
   defp maybe_put_trigger_aria_label(attrs, label, _, _), do: maybe_put_aria_label(attrs, label)
 
   defp root_aria_label(id, label) when is_binary(label) and label != "", do: "#{label} (#{id})"

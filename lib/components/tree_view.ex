@@ -877,9 +877,9 @@ defmodule Corex.TreeView do
     ~H"""
     <div {@rest}>
       <div data-tree-view-root data-loading>
-        <div data-tree-view-tree>
+        <div data-tree-view-tree role="treegrid">
           <div :for={_ <- 1..@count} data-tree-view-node-group>
-            <div data-tree-view-node>
+            <div data-tree-view-node role="row">
               <div data-tree-view-cell role="gridcell">
                 <span data-tree-view-node-text></span>
                 <span data-tree-view-node-indicator></span>
@@ -887,7 +887,7 @@ defmodule Corex.TreeView do
             </div>
             <div data-tree-view-node-group-content></div>
           </div>
-          <div data-tree-view-node>
+          <div data-tree-view-node role="row">
             <div data-tree-view-cell role="gridcell">
               <span data-tree-view-node-text></span>
             </div>

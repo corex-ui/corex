@@ -115,12 +115,12 @@ describe("applyPhoenixLinkAttrsToNavigableParts", () => {
 });
 
 describe("adjustDeadLinkTriggerProps", () => {
-  it("strips aria-label on dead link triggers without href", () => {
+  it("keeps aria-label on dead link triggers without href", () => {
     const adjusted = adjustDeadLinkTriggerProps({
       "aria-label": "Previous",
       "data-disabled": "",
     });
-    expect(adjusted["aria-label"]).toBeUndefined();
+    expect(adjusted["aria-label"]).toBe("Previous");
   });
 
   it("keeps aria-label when href is set", () => {
@@ -143,7 +143,7 @@ describe("adjustDeadLinkTriggerProps", () => {
 });
 
 describe("Pagination link trigger aria-label", () => {
-  it("omits aria-label on dead prev link on page 1", () => {
+  it("keeps aria-label on dead prev link on page 1", () => {
     const host = linkPaginationHost();
     const pagination = new Pagination(host, {
       id: "pager",
@@ -158,7 +158,7 @@ describe("Pagination link trigger aria-label", () => {
     const prev = host.querySelector<HTMLElement>("[data-pagination-previous-trigger]");
     expect(prev?.hasAttribute("data-disabled")).toBe(true);
     expect(prev?.hasAttribute("href")).toBe(false);
-    expect(prev?.hasAttribute("aria-label")).toBe(false);
+    expect(prev?.hasAttribute("aria-label")).toBe(true);
 
     pagination.destroy();
   });
@@ -186,7 +186,7 @@ describe("Pagination link trigger aria-label", () => {
     pagination.destroy();
   });
 
-  it("omits aria-label on dead next link on last page", () => {
+  it("keeps aria-label on dead next link on last page", () => {
     const host = linkPaginationHost();
     const pagination = new Pagination(host, {
       id: "pager",
@@ -201,7 +201,7 @@ describe("Pagination link trigger aria-label", () => {
     const next = host.querySelector<HTMLElement>("[data-pagination-next-trigger]");
     expect(next?.hasAttribute("data-disabled")).toBe(true);
     expect(next?.hasAttribute("href")).toBe(false);
-    expect(next?.hasAttribute("aria-label")).toBe(false);
+    expect(next?.hasAttribute("aria-label")).toBe(true);
 
     pagination.destroy();
   });

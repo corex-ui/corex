@@ -648,7 +648,7 @@ function readMarqueeProps(el) {
     spacing: getString(el, "spacing"),
     autoFill: getBoolean(el, "autoFill"),
     pauseOnInteraction: getBoolean(el, "pauseOnInteraction"),
-    defaultPaused: getBoolean(el, "defaultPaused"),
+    defaultPlaying: !getBoolean(el, "defaultPaused"),
     delay: getNumber(el, "delay"),
     loopCount: getNumber(el, "loopCount"),
     reverse: getBoolean(el, "reverse"),
@@ -662,17 +662,18 @@ var MarqueeHook = createZagLiveHook({
     const pushEvent = hook.pushEvent.bind(hook);
     const zag = new Marquee(el, {
       ...readMarqueeProps(el),
-      onPauseChange: (details) => {
+      onPlayingChange: (details) => {
+        const paused = !details.playing;
         const eventName = getString(el, "onPauseChange");
         if (eventName && canPushEvent(hook.liveSocket)) {
-          pushEvent(eventName, { id: el.id, paused: details.paused });
+          pushEvent(eventName, { id: el.id, paused });
         }
         const clientEventName = getString(el, "onPauseChangeClient");
         if (clientEventName) {
           el.dispatchEvent(
             new CustomEvent(clientEventName, {
               bubbles: true,
-              detail: { id: el.id, paused: details.paused }
+              detail: { id: el.id, paused }
             })
           );
         }

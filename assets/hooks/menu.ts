@@ -30,18 +30,38 @@ function wireSubmenuTriggersDeep(menu: Menu): void {
   }
 }
 
-function syncMenuPropsFromDom(menu: Menu): void {
-  const hookEl = menu.el;
-  menu.updateProps({
-    id: hookEl.id.replace(/^menu:/, ""),
+function menuMachineId(hookEl: HTMLElement): string {
+  return hookEl.id.replace(/^menu:/, "");
+}
+
+function menuDomIds(id: string) {
+  return {
+    trigger: `menu:${id}:trigger`,
+    content: `menu:${id}:content`,
+    list: `menu:${id}:list`,
+    positioner: `menu:${id}:popper`,
+    group: (groupId: string) => `menu:${id}:group:${groupId}`,
+    groupLabel: (groupId: string) => `menu:${id}:group-label:${groupId}`,
+  };
+}
+
+function menuLayoutProps(hookEl: HTMLElement) {
+  const id = menuMachineId(hookEl);
+  return {
+    id,
+    ids: menuDomIds(id),
     closeOnSelect: getBoolean(hookEl, "closeOnSelect"),
     loopFocus: getBoolean(hookEl, "loopFocus"),
     typeahead: getBoolean(hookEl, "typeahead"),
-    popupType: getBoolean(hookEl, "composite") ? "menu" : "dialog",
+    popupType: "menu" as const,
     defaultHighlightedValue: getString(hookEl, "defaultHighlightedValue"),
     dir: getDir(hookEl),
     positioning: readPositioningOptions(hookEl),
-  } as Props);
+  };
+}
+
+function syncMenuPropsFromDom(menu: Menu): void {
+  menu.updateProps(menuLayoutProps(menu.el) as Props);
   for (const child of menu.children) {
     syncMenuPropsFromDom(child);
   }
@@ -98,14 +118,7 @@ const MenuHook = createZagLiveHook<MenuHookState, Menu>({
     };
 
     const menu = new Menu(el, {
-      id: el.id.replace(/^menu:/, ""),
-      closeOnSelect: getBoolean(el, "closeOnSelect"),
-      loopFocus: getBoolean(el, "loopFocus"),
-      typeahead: getBoolean(el, "typeahead"),
-      popupType: getBoolean(el, "composite") ? "menu" : "dialog",
-      defaultHighlightedValue: getString(el, "defaultHighlightedValue"),
-      dir: getDir(el),
-      positioning: readPositioningOptions(el),
+      ...menuLayoutProps(el),
       onSelect: buildOnSelect(),
       onOpenChange: (details: OpenChangeDetails) => {
         notifyChange({
@@ -123,7 +136,7 @@ const MenuHook = createZagLiveHook<MenuHookState, Menu>({
     });
 
     const nestedMenuElements = el.querySelectorAll<HTMLElement>(
-      '[data-scope="menu"][data-nested="menu"]'
+      '[phx-hook="Menu"][data-nested="menu"]'
     );
 
     const menuByHookId = new Map<string, Menu>();
@@ -134,13 +147,7 @@ const MenuHook = createZagLiveHook<MenuHookState, Menu>({
       if (!hookId) return;
 
       const nestedMenu = new Menu(nestedEl, {
-        id: hookId.replace(/^menu:/, ""),
-        dir: getDir(nestedEl),
-        closeOnSelect: getBoolean(nestedEl, "closeOnSelect"),
-        loopFocus: getBoolean(nestedEl, "loopFocus"),
-        typeahead: getBoolean(nestedEl, "typeahead"),
-        popupType: getBoolean(nestedEl, "composite") ? "menu" : "dialog",
-        positioning: readPositioningOptions(nestedEl),
+        ...menuLayoutProps(nestedEl),
         onSelect: buildOnSelect(),
       });
 

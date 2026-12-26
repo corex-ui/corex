@@ -55,9 +55,7 @@ export class Menu extends Component<Props, Api, Schema> {
     const contentEl = this.queryPart(parts.content);
     if (!contentEl) return;
 
-    const triggerItems = contentEl.querySelectorAll<HTMLElement>(
-      '[data-scope="menu"][data-nested-menu]'
-    );
+    const triggerItems = contentEl.querySelectorAll<HTMLElement>("[data-nested-menu]");
 
     for (const triggerEl of triggerItems) {
       if (!this.isOwnElement(triggerEl)) continue;
@@ -108,6 +106,8 @@ export class Menu extends Component<Props, Api, Schema> {
     if (positionerEl && contentEl) {
       this.spreadProps(positionerEl, this.api.getPositionerProps());
       this.spreadProps(contentEl, this.api.getContentProps());
+      const listEl = this.queryPart(parts.list);
+      if (listEl) this.spreadProps(listEl, this.api.getListProps());
       contentEl.style.pointerEvents = "auto";
 
       positionerEl.hidden = !this.api.open;

@@ -7,9 +7,7 @@ type Normalize = typeof normalizeProps;
 export function adjustDeadLinkTriggerProps(
   props: Record<string, unknown>
 ): Record<string, unknown> {
-  if (props.href != null && props.href !== "") return props;
-  if (props.type === "button") return props;
-  return { ...props, "aria-label": undefined };
+  return props;
 }
 
 export function corexPaginationConnect(service: PaginationService, normalize: Normalize): Api {

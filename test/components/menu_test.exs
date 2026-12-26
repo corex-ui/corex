@@ -16,7 +16,9 @@ defmodule Corex.MenuTest do
     test "renders zag-aligned positioner and item ids" do
       html = render_component(&CorexTest.ComponentHelpers.render_menu/1, [])
       assert html =~ ~S(id="menu:test-menu:popper")
-      assert html =~ ~S(id="test-menu/1")
+      assert html =~ ~S(id="menu:test-menu:list")
+      assert html =~ ~S(data-menu-list="test-menu")
+      assert html =~ ~S(id="test-menu:1")
     end
 
     test "renders with grouped items" do
@@ -263,7 +265,7 @@ defmodule Corex.MenuTest do
       assert html =~ "disabled"
       assert html =~ ~S(aria-disabled="true")
       refute html =~ ~S(data-menu-trigger data-scope="menu" data-disabled)
-      assert html =~ ~S(id="menu-disabled/off")
+      assert html =~ ~S(id="menu-disabled:off")
       assert html =~ ~S(data-value="off" disabled)
       assert html =~ ~S(data-disabled="")
       assert html =~ "Off"
@@ -370,7 +372,7 @@ defmodule Corex.MenuTest do
       }
 
       result = Connect.item(assigns)
-      assert result["id"] == "test-menu/item-1"
+      assert result["id"] == "test-menu:item-1"
       assert result["data-value"] == "item-1"
       assert result["role"] == "menuitem"
       refute result["disabled"]

@@ -248,4 +248,24 @@ defmodule Corex.Menu.Anatomy do
     ]
     def ignored_attrs, do: @ignored_attrs
   end
+
+  defmodule List do
+    @moduledoc false
+    defstruct [:id, dir: "ltr", orientation: "vertical"]
+
+    @type t :: %__MODULE__{
+            id: String.t(),
+            dir: String.t(),
+            orientation: String.t()
+          }
+
+    @ignored_attrs [
+      "dir",
+      "data-orientation",
+      "id",
+      "role",
+      "aria-labelledby"
+    ]
+    def ignored_attrs, do: @ignored_attrs
+  end
 end

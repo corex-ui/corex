@@ -2658,9 +2658,7 @@ var Menu = class extends Component {
     this.clearSubmenuTriggerSubscriptions();
     const contentEl = this.queryPart(parts2.content);
     if (!contentEl) return;
-    const triggerItems = contentEl.querySelectorAll(
-      '[data-scope="menu"][data-nested-menu]'
-    );
+    const triggerItems = contentEl.querySelectorAll("[data-nested-menu]");
     for (const triggerEl of triggerItems) {
       if (!this.isOwnElement(triggerEl)) continue;
       const nestedMenuId = triggerEl.dataset.nestedMenu;
@@ -2702,6 +2700,8 @@ var Menu = class extends Component {
     if (positionerEl && contentEl) {
       this.spreadProps(positionerEl, this.api.getPositionerProps());
       this.spreadProps(contentEl, this.api.getContentProps());
+      const listEl = this.queryPart(parts2.list);
+      if (listEl) this.spreadProps(listEl, this.api.getListProps());
       contentEl.style.pointerEvents = "auto";
       positionerEl.hidden = !this.api.open;
       const isNested = !this.queryPart(parts2.trigger);
@@ -2761,18 +2761,35 @@ function wireSubmenuTriggersDeep(menu) {
     wireSubmenuTriggersDeep(child);
   }
 }
-function syncMenuPropsFromDom(menu) {
-  const hookEl = menu.el;
-  menu.updateProps({
-    id: hookEl.id.replace(/^menu:/, ""),
+function menuMachineId(hookEl) {
+  return hookEl.id.replace(/^menu:/, "");
+}
+function menuDomIds(id) {
+  return {
+    trigger: `menu:${id}:trigger`,
+    content: `menu:${id}:content`,
+    list: `menu:${id}:list`,
+    positioner: `menu:${id}:popper`,
+    group: (groupId) => `menu:${id}:group:${groupId}`,
+    groupLabel: (groupId) => `menu:${id}:group-label:${groupId}`
+  };
+}
+function menuLayoutProps(hookEl) {
+  const id = menuMachineId(hookEl);
+  return {
+    id,
+    ids: menuDomIds(id),
     closeOnSelect: getBoolean(hookEl, "closeOnSelect"),
     loopFocus: getBoolean(hookEl, "loopFocus"),
     typeahead: getBoolean(hookEl, "typeahead"),
-    popupType: getBoolean(hookEl, "composite") ? "menu" : "dialog",
+    popupType: "menu",
     defaultHighlightedValue: getString(hookEl, "defaultHighlightedValue"),
     dir: getDir(hookEl),
     positioning: readPositioningOptions(hookEl)
-  });
+  };
+}
+function syncMenuPropsFromDom(menu) {
+  menu.updateProps(menuLayoutProps(menu.el));
   for (const child of menu.children) {
     syncMenuPropsFromDom(child);
   }
@@ -2820,14 +2837,7 @@ var MenuHook = createZagLiveHook({
       });
     };
     const menu = new Menu(el, {
-      id: el.id.replace(/^menu:/, ""),
-      closeOnSelect: getBoolean(el, "closeOnSelect"),
-      loopFocus: getBoolean(el, "loopFocus"),
-      typeahead: getBoolean(el, "typeahead"),
-      popupType: getBoolean(el, "composite") ? "menu" : "dialog",
-      defaultHighlightedValue: getString(el, "defaultHighlightedValue"),
-      dir: getDir(el),
-      positioning: readPositioningOptions(el),
+      ...menuLayoutProps(el),
       onSelect: buildOnSelect(),
       onOpenChange: (details) => {
         notifyChange({
@@ -2844,7 +2854,7 @@ var MenuHook = createZagLiveHook({
       }
     });
     const nestedMenuElements = el.querySelectorAll(
-      '[data-scope="menu"][data-nested="menu"]'
+      '[phx-hook="Menu"][data-nested="menu"]'
     );
     const menuByHookId = /* @__PURE__ */ new Map();
     const nestedMenuInstances = [];
@@ -2852,13 +2862,7 @@ var MenuHook = createZagLiveHook({
       const hookId = nestedEl.id;
       if (!hookId) return;
       const nestedMenu = new Menu(nestedEl, {
-        id: hookId.replace(/^menu:/, ""),
-        dir: getDir(nestedEl),
-        closeOnSelect: getBoolean(nestedEl, "closeOnSelect"),
-        loopFocus: getBoolean(nestedEl, "loopFocus"),
-        typeahead: getBoolean(nestedEl, "typeahead"),
-        popupType: getBoolean(nestedEl, "composite") ? "menu" : "dialog",
-        positioning: readPositioningOptions(nestedEl),
+        ...menuLayoutProps(nestedEl),
         onSelect: buildOnSelect()
       });
       nestedMenu.init();

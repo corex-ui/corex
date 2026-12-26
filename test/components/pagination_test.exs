@@ -73,7 +73,7 @@ defmodule Corex.PaginationTest do
       assert attrs["data-phx-link-state"] == "push"
     end
 
-    test "prev_trigger disabled link omits aria-label" do
+    test "prev_trigger disabled link keeps aria-label" do
       attrs =
         Connect.prev_trigger(%PrevTrigger{
           id: "p1",
@@ -85,11 +85,11 @@ defmodule Corex.PaginationTest do
           tag: "link"
         })
 
-      refute Map.has_key?(attrs, "aria-label")
+      assert attrs["aria-label"] == "Previous"
       assert attrs["data-disabled"] == ""
     end
 
-    test "next_trigger disabled link omits aria-label" do
+    test "next_trigger disabled link keeps aria-label" do
       attrs =
         Connect.next_trigger(%NextTrigger{
           id: "p1",
@@ -101,7 +101,7 @@ defmodule Corex.PaginationTest do
           tag: "link"
         })
 
-      refute Map.has_key?(attrs, "aria-label")
+      assert attrs["aria-label"] == "Next"
       assert attrs["data-disabled"] == ""
     end
 

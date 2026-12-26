@@ -12,6 +12,7 @@ defmodule Corex.Menu.Connect do
     GroupLabel,
     Indicator,
     Item,
+    List,
     Positioner,
     Props,
     Root,
@@ -138,6 +139,23 @@ defmodule Corex.Menu.Connect do
     )
   end
 
+  @spec list(List.t()) :: map()
+  def list(assigns) do
+    %{
+      "data-menu-list" => assigns.id,
+      "dir" => Map.get(assigns, :dir),
+      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
+      "id" => "menu:#{assigns.id}:list",
+      "role" => "presentation"
+    }
+  end
+
+  def ignore_list(assigns) do
+    JS.ignore_attributes(List.ignored_attrs(),
+      to: Selectors.css_id("menu:#{assigns.id}:list")
+    )
+  end
+
   @spec item(Item.t()) :: map()
   def item(assigns) do
     base = %{
@@ -148,7 +166,7 @@ defmodule Corex.Menu.Connect do
       "role" => "menuitem",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}/#{assigns.value}",
+      "id" => "#{assigns.id}:#{assigns.value}",
       "data-nested-menu" => assigns.nested_menu_id,
       "data-has-nested" => presence_attr(assigns.has_nested)
     }
@@ -158,7 +176,7 @@ defmodule Corex.Menu.Connect do
 
   def ignore_item(assigns) do
     JS.ignore_attributes(Item.ignored_attrs(),
-      to: Selectors.css_id("#{assigns.id}/#{assigns.value}")
+      to: Selectors.css_id("#{assigns.id}:#{assigns.value}")
     )
   end
 

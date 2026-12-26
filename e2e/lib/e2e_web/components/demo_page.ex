@@ -390,8 +390,7 @@ defmodule E2eWeb.DemoPage do
   attr(:class, :string, default: "flex flex-col gap-space-lg items-start w-full")
 
   attr(:tabs_class, :string,
-    default:
-      "tabs w-full max-w-none [&>[data-tabs-root]>[data-tabs-list]]:place-self-end"
+    default: "tabs w-full max-w-none [&>[data-tabs-root]>[data-tabs-list]]:place-self-end"
   )
 
   attr(:tabs_shell_class, :string, default: "w-full")

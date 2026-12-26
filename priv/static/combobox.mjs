@@ -2841,6 +2841,10 @@ var Combobox = class extends Component {
       const el = this.queryPart(part);
       if (el) this.spreadProps(el, props());
     }
+    const positionerEl = this.queryPart(parts2.positioner);
+    if (positionerEl) {
+      positionerEl.style.display = this.api.open ? "" : "none";
+    }
     if (syncList) {
       this.renderItems();
     }
@@ -2903,11 +2907,29 @@ function optionalBooleanProp(el, key) {
   if (value === void 0) return {};
   return { [key]: value };
 }
+function comboboxDomIds(id) {
+  return {
+    root: `combobox:${id}`,
+    label: `combobox:${id}:label`,
+    control: `combobox:${id}:control`,
+    input: `combobox:${id}:input`,
+    trigger: `combobox:${id}:toggle-btn`,
+    clearTrigger: `combobox:${id}:clear-btn`,
+    positioner: `combobox:${id}:popper`,
+    content: `combobox:${id}:content`,
+    list: `combobox:${id}:list`,
+    hiddenInput: `${id}-hidden-value`,
+    item: (value) => `combobox:${id}:option:${value}`,
+    itemGroup: (groupId) => `combobox:${id}:optgroup:${groupId}`,
+    itemGroupLabel: (groupId) => `combobox:${id}:optgroup-label:${groupId}`
+  };
+}
 function buildComboboxProps(el, pushEvent, canPush, liveSocket, getCombobox, markFieldTouched) {
   const redirectOn = getBoolean(el, "redirect");
   const selectionBehavior = getString(el, "selectionBehavior") ?? "replace";
   return {
     id: el.id,
+    ids: comboboxDomIds(el.id),
     disabled: getBoolean(el, "disabled"),
     placeholder: getString(el, "placeholder"),
     alwaysSubmitOnEnter: getBoolean(el, "alwaysSubmitOnEnter"),

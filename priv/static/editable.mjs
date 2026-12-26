@@ -494,7 +494,7 @@ var Editable = class extends Component {
     return this.getValueText(this.api.editingValue ?? "");
   }
   setValue(value) {
-    this.api.edit({ value: this.api.editingValue ?? void 0, text: value });
+    this.api.edit({ value: "", text: value });
     this.api.commit();
   }
   render() {
@@ -525,6 +525,11 @@ var Editable = class extends Component {
     const previewEl = this.queryPart(parts2.preview);
     if (previewEl) {
       this.spreadProps(previewEl, this.api.getPreviewProps({ value: this.api.editingValue ?? "" }));
+      const committed = this.value;
+      const placeholder = this.el.getAttribute("data-placeholder") ?? previewEl.getAttribute("data-placeholder") ?? "";
+      previewEl.textContent = committed === "" ? placeholder : committed;
+      if (committed === "") previewEl.setAttribute("data-placeholder-shown", "");
+      else previewEl.removeAttribute("data-placeholder-shown");
     }
     const canEdit = !disabled && !readOnly;
     const editTriggerEl = this.queryPart(corex.editTrigger);
@@ -534,7 +539,11 @@ var Editable = class extends Component {
         type: "button",
         "aria-label": "Edit",
         "data-state": editing ? "editing" : "idle",
-        hidden: !canEdit || editing ? "" : void 0
+        hidden: !canEdit || editing ? "" : void 0,
+        onClick: () => {
+          if (!canEdit) return;
+          this.api.edit({ value: "" });
+        }
       });
     }
     const submitTriggerEl = this.queryPart(corex.submitTrigger);
@@ -544,7 +553,10 @@ var Editable = class extends Component {
         type: "button",
         "aria-label": "Save",
         "data-state": editing ? "editing" : "idle",
-        hidden: editing ? void 0 : ""
+        hidden: editing ? void 0 : "",
+        onClick: () => {
+          this.api.commit();
+        }
       });
     }
     const cancelTriggerEl = this.queryPart(corex.cancelTrigger);
@@ -554,7 +566,10 @@ var Editable = class extends Component {
         type: "button",
         "aria-label": "Cancel",
         "data-state": editing ? "editing" : "idle",
-        hidden: editing ? void 0 : ""
+        hidden: editing ? void 0 : "",
+        onClick: () => {
+          this.api.cancel();
+        }
       });
     }
     const formValueEl = this.el.querySelector(`#${this.el.id}-value`);
@@ -629,6 +644,10 @@ var EditableHook = createZagLiveHook({
     hook.committed = initialValue;
     const zag = new Editable(el, {
       id: el.id,
+      ids: {
+        preview: `editable:${el.id}:preview`,
+        input: `editable:${el.id}:input`
+      },
       ...controlled ? { editingValue: "" } : {},
       disabled: getBoolean(el, "disabled"),
       name: zagName(el),
@@ -669,6 +688,10 @@ var EditableHook = createZagLiveHook({
     }
     zag.updateProps({
       id: el.id,
+      ids: {
+        preview: `editable:${el.id}:preview`,
+        input: `editable:${el.id}:input`
+      },
       disabled: getBoolean(el, "disabled"),
       name: zagName(el),
       form: formValueInput(el) ? void 0 : getString(el, "form"),

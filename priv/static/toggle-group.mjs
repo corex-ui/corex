@@ -417,6 +417,10 @@ var ToggleGroup = class extends Component {
       if (!value) continue;
       const disabled = getBoolean(itemEl, "disabled");
       this.spreadProps(itemEl, this.api.getItemProps({ value, disabled }));
+      itemEl.setAttribute(
+        "data-state",
+        this.api.getItemState({ value, disabled }).pressed ? "on" : "off"
+      );
     }
   }
 };
