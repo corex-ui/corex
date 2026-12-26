@@ -159,13 +159,6 @@ defmodule Corex.Editable do
   alias Phoenix.LiveView
   alias Phoenix.LiveView.JS
 
-  alias Corex.Editable.Anatomy.{
-    FormValue,
-    Input,
-    Preview,
-    Props
-  }
-
   alias Corex.Editable.Connect
   alias Corex.Editable.Translation
   alias Corex.Selectors
@@ -251,7 +244,7 @@ defmodule Corex.Editable do
       phx-hook="Editable"
       {Corex.Hook.loading()}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         form_field: @form_field,
         field_used: @field_used,
@@ -272,12 +265,8 @@ defmodule Corex.Editable do
         on_value_change_client: @on_value_change_client
       })}
     >
-      <input
-        :if={@name}
-        {Connect.mounted_form_value(%FormValue{id: @id, name: @name, value: @content_value, form: @form})}
-      />
-      <input type="text" {Connect.mounted_input(%Input{id: @id, disabled: @disabled, value: @content_value, placeholder: @placeholder, name: if(@name, do: nil, else: @name), form: if(@name, do: nil, else: @form), required: @required, read_only: @read_only, editing: @editing, aria_label: @translation.input, dir: @dir, orientation: @orientation})} />
-      <span {Connect.mounted_preview(%Preview{id: @id, dir: @dir, value_text: @value_text, empty: @empty, editing: @editing, aria_label: @translation.edit, orientation: @orientation})}>
+      <input type="text" {Connect.mounted_input(%{id: @id, disabled: @disabled, value: @content_value, placeholder: @placeholder, name: @name, form: @form, required: @required, read_only: @read_only, editing: @editing, aria_label: @translation.input, dir: @dir, orientation: @orientation})} />
+      <span {Connect.mounted_preview(%{id: @id, dir: @dir, value_text: @value_text, empty: @empty, editing: @editing, aria_label: @translation.edit, orientation: @orientation})}>
         {@value_text}
       </span>
       <Corex.Component.Errors.field_errors scope="editable" errors={@errors} error={@error} />

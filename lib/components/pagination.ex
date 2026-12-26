@@ -315,8 +315,6 @@ defmodule Corex.Pagination do
   use Phoenix.Component
 
   import Corex.Api.Doc
-
-  alias Corex.Pagination.Anatomy.{NextTrigger, PrevTrigger, Props, Root, SsrEllipsis, SsrPageItem}
   alias Corex.Pagination.Connect
   alias Corex.Pagination.Translation
   alias Corex.Pagination.Utils
@@ -397,7 +395,7 @@ defmodule Corex.Pagination do
       phx-hook="Pagination"
       {Corex.Hook.loading()}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         count: @count,
         page: @page,
@@ -420,7 +418,7 @@ defmodule Corex.Pagination do
       })}
     >
       <nav
-        {Connect.mounted_root(%Root{id: @id, dir: @dir, aria_label: @translation.root_label})}
+        {Connect.mounted_root(%{id: @id, dir: @dir, aria_label: @translation.root_label})}
       >
         <ul>
           <li>
@@ -428,7 +426,7 @@ defmodule Corex.Pagination do
               :if={!@link?}
               type="button"
               phx-mounted={
-                Connect.ignore_previous_trigger(%PrevTrigger{
+                Connect.ignore_previous_trigger(%{
                   id: @id,
                   dir: @dir,
                   disabled: @prev_disabled,
@@ -436,7 +434,7 @@ defmodule Corex.Pagination do
                   tag: "button"
                 })
               }
-              {Connect.previous_trigger(%PrevTrigger{
+              {Connect.previous_trigger(%{
                 id: @id,
                 dir: @dir,
                 disabled: @prev_disabled,
@@ -449,7 +447,7 @@ defmodule Corex.Pagination do
             <a
               :if={@link?}
               phx-mounted={
-                Connect.ignore_previous_trigger(%PrevTrigger{
+                Connect.ignore_previous_trigger(%{
                   id: @id,
                   dir: @dir,
                   disabled: @prev_disabled,
@@ -459,7 +457,7 @@ defmodule Corex.Pagination do
                   tag: "link"
                 })
               }
-              {Connect.previous_trigger(%PrevTrigger{
+              {Connect.previous_trigger(%{
                 id: @id,
                 dir: @dir,
                 disabled: @prev_disabled,
@@ -491,7 +489,7 @@ defmodule Corex.Pagination do
             </a>
             <span
               :if={entry.type == :ellipsis}
-              {Connect.mounted_ssr_ellipsis(%SsrEllipsis{id: @id, dir: @dir, index: index})}
+              {Connect.mounted_ssr_ellipsis(%{id: @id, dir: @dir, index: index})}
             >
               {render_slot(@ellipsis)}
             </span>
@@ -501,7 +499,7 @@ defmodule Corex.Pagination do
               :if={!@link?}
               type="button"
               phx-mounted={
-                Connect.ignore_next_trigger(%NextTrigger{
+                Connect.ignore_next_trigger(%{
                   id: @id,
                   dir: @dir,
                   disabled: @next_disabled,
@@ -509,7 +507,7 @@ defmodule Corex.Pagination do
                   tag: "button"
                 })
               }
-              {Connect.next_trigger(%NextTrigger{
+              {Connect.next_trigger(%{
                 id: @id,
                 dir: @dir,
                 disabled: @next_disabled,
@@ -522,7 +520,7 @@ defmodule Corex.Pagination do
             <a
               :if={@link?}
               phx-mounted={
-                Connect.ignore_next_trigger(%NextTrigger{
+                Connect.ignore_next_trigger(%{
                   id: @id,
                   dir: @dir,
                   disabled: @next_disabled,
@@ -532,7 +530,7 @@ defmodule Corex.Pagination do
                   tag: "link"
                 })
               }
-              {Connect.next_trigger(%NextTrigger{
+              {Connect.next_trigger(%{
                 id: @id,
                 dir: @dir,
                 disabled: @next_disabled,
@@ -662,7 +660,7 @@ defmodule Corex.Pagination do
             ctx.page_size
           )
 
-    %SsrPageItem{
+    %{
       id: ctx.id,
       dir: ctx.dir,
       page: ctx.page_value,

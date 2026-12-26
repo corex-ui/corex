@@ -20,17 +20,6 @@ defmodule Corex.FileUpload.Connect do
 
   alias Corex.FormField
 
-  alias Corex.FileUpload.Anatomy.{
-    Dropzone,
-    HiddenInput,
-    InputSentinel,
-    ItemGroup,
-    Label,
-    Props,
-    Root,
-    Trigger
-  }
-
   defp zid(id), do: id
 
   defp maybe_put_int(map, _key, nil), do: map
@@ -41,33 +30,33 @@ defmodule Corex.FileUpload.Connect do
 
   defp maybe_put_int(map, _key, _value), do: map
 
-  @spec props(Props.t()) :: map()
+  @spec props(map()) :: map()
   def props(assigns) do
     %{
-      "id" => assigns.id,
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-invalid" => presence_attr(assigns.invalid),
-      "data-readonly" => presence_attr(assigns.read_only),
-      "data-required" => presence_attr(assigns.required),
-      "data-name" => assigns.name,
-      "data-form" => assigns.form,
+      "id" => Map.get(assigns, :id),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "data-readonly" => presence_attr(Map.get(assigns, :read_only)),
+      "data-required" => presence_attr(Map.get(assigns, :required)),
+      "data-name" => Map.get(assigns, :name),
+      "data-form" => Map.get(assigns, :form),
       "data-dir" => Map.get(assigns, :dir),
-      "data-max-files" => Integer.to_string(assigns.max_files),
-      "data-allow-drop" => if(assigns.allow_drop, do: "true", else: "false"),
+      "data-max-files" => Integer.to_string(Map.get(assigns, :max_files)),
+      "data-allow-drop" => if(Map.get(assigns, :allow_drop), do: "true", else: "false"),
       "data-prevent-document-drop" =>
-        if(assigns.prevent_document_drop, do: "true", else: "false"),
-      "data-accept" => assigns.accept,
-      "data-directory" => presence_attr(assigns.directory),
-      "data-on-file-change" => assigns.on_file_change,
-      "data-on-file-change-client" => assigns.on_file_change_client,
-      "data-on-file-accept" => assigns.on_file_accept,
-      "data-on-file-accept-client" => assigns.on_file_accept_client,
-      "data-on-file-reject" => assigns.on_file_reject,
-      "data-on-file-reject-client" => assigns.on_file_reject_client,
-      "data-translation-dropzone" => assigns.dropzone
+        if(Map.get(assigns, :prevent_document_drop), do: "true", else: "false"),
+      "data-accept" => Map.get(assigns, :accept),
+      "data-directory" => presence_attr(Map.get(assigns, :directory)),
+      "data-on-file-change" => Map.get(assigns, :on_file_change),
+      "data-on-file-change-client" => Map.get(assigns, :on_file_change_client),
+      "data-on-file-accept" => Map.get(assigns, :on_file_accept),
+      "data-on-file-accept-client" => Map.get(assigns, :on_file_accept_client),
+      "data-on-file-reject" => Map.get(assigns, :on_file_reject),
+      "data-on-file-reject-client" => Map.get(assigns, :on_file_reject_client),
+      "data-translation-dropzone" => Map.get(assigns, :dropzone)
     }
-    |> maybe_put_int("data-max-file-size", assigns.max_file_size)
-    |> maybe_put_int("data-min-file-size", assigns.min_file_size)
+    |> maybe_put_int("data-max-file-size", Map.get(assigns, :max_file_size))
+    |> maybe_put_int("data-min-file-size", Map.get(assigns, :min_file_size))
     |> maybe_put_submit_name(Map.get(assigns, :submit_name))
     |> Map.reject(fn {_k, v} -> is_nil(v) end)
     |> FormField.put_form_field_attrs(assigns)
@@ -76,7 +65,7 @@ defmodule Corex.FileUpload.Connect do
   defp maybe_put_submit_name(attrs, nil), do: attrs
   defp maybe_put_submit_name(attrs, name), do: Map.put(attrs, "data-submit-name", name)
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
     Connect.part("file-upload", :root, assigns, %{
       "dir" => Map.get(assigns, :dir),
@@ -84,20 +73,20 @@ defmodule Corex.FileUpload.Connect do
     })
   end
 
-  @spec label(Label.t()) :: map()
+  @spec label(map()) :: map()
   def label(assigns) do
     Connect.part("file-upload", :label, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "for" => "#{zid(assigns.id)}:input"
+      "for" => "#{zid(Map.get(assigns, :id))}:input"
     })
   end
 
-  @spec dropzone(Dropzone.t()) :: map()
+  @spec dropzone(map()) :: map()
   def dropzone(assigns) do
     Connect.part("file-upload", :dropzone, assigns)
   end
 
-  @spec hidden_input(HiddenInput.t()) :: map()
+  @spec hidden_input(map()) :: map()
   def hidden_input(assigns) do
     base =
       Connect.part("file-upload", :hidden_input, assigns, %{
@@ -105,27 +94,27 @@ defmodule Corex.FileUpload.Connect do
         "tabindex" => -1,
         "aria-hidden" => true,
         "style" => visually_hidden_style(),
-        "disabled" => presence_attr(assigns.disabled),
-        "name" => assigns.name,
-        "form" => assigns.form
+        "disabled" => presence_attr(Map.get(assigns, :disabled)),
+        "name" => Map.get(assigns, :name),
+        "form" => Map.get(assigns, :form)
       })
 
     Map.reject(base, fn {_k, v} -> is_nil(v) end)
   end
 
-  @spec input_sentinel(InputSentinel.t()) :: map()
+  @spec input_sentinel(map()) :: map()
   def input_sentinel(assigns) do
     base = %{
       "type" => "hidden",
-      "form" => assigns.form,
+      "form" => Map.get(assigns, :form),
       "value" => "",
-      "id" => "#{assigns.id}:sentinel",
-      "data-file-upload-hidden-input-sentinel" => assigns.id,
+      "id" => "#{Map.get(assigns, :id)}:sentinel",
+      "data-file-upload-hidden-input-sentinel" => Map.get(assigns, :id),
       "data-corex-file-upload-sentinel" => ""
     }
 
     base =
-      case assigns.name do
+      case Map.get(assigns, :name) do
         name when is_binary(name) and name != "" -> Map.put(base, "name", name)
         _ -> base
       end
@@ -133,7 +122,7 @@ defmodule Corex.FileUpload.Connect do
     Map.reject(base, fn {_k, v} -> is_nil(v) end)
   end
 
-  @spec trigger(Trigger.t()) :: map()
+  @spec trigger(map()) :: map()
   def trigger(assigns) do
     Connect.part("file-upload", :trigger, assigns, %{
       "dir" => Map.get(assigns, :dir),
@@ -141,17 +130,17 @@ defmodule Corex.FileUpload.Connect do
     })
   end
 
-  @spec item_group(ItemGroup.t()) :: map()
+  @spec item_group(map()) :: map()
   def item_group(assigns) do
     %{
-      "data-file-upload-item-group" => assigns.id,
-      "data-file-type" => assigns.type,
-      "data-type" => assigns.type,
+      "data-file-upload-item-group" => Map.get(assigns, :id),
+      "data-file-type" => Map.get(assigns, :type),
+      "data-type" => Map.get(assigns, :type),
       "id" =>
         Spec.id(
           "file-upload",
           :item_group,
-          Map.put(assigns, :group_id, assigns.type || "accepted")
+          Map.put(assigns, :group_id, Map.get(assigns, :type) || "accepted")
         ),
       "dir" => Map.get(assigns, :dir),
       "data-disabled" => presence_attr(Map.get(assigns, :disabled, false))

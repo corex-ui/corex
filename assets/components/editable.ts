@@ -56,10 +56,13 @@ export class Editable extends Component<Props, Api, Schema> {
       else previewEl.removeAttribute("data-placeholder-shown");
     }
 
-    const formValueEl = this.el.querySelector<HTMLInputElement>(`#${this.el.id}-value`);
-    if (formValueEl) {
-      formValueEl.value = this.value;
-      syncInputFormAssociation(formValueEl, this.el);
+    if (inputEl instanceof HTMLInputElement) {
+      const hidden = inputEl.hidden || inputEl.hasAttribute("hidden");
+      if (!this.api.editing || hidden) {
+        const committed = this.value;
+        if (inputEl.value !== committed) inputEl.value = committed;
+      }
+      syncInputFormAssociation(inputEl, this.el);
     }
   }
 }

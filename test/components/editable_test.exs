@@ -41,13 +41,12 @@ defmodule Corex.EditableTest do
           value: "Hello"
         })
 
-      assert html =~ ~r/id="test-editable-value"/
+      assert html =~ ~r/data-editable-input/
       assert html =~ ~r/name="title"/
-      assert html =~ ~r/data-editable-form-value/
-      refute html =~ ~r/data-editable-input[^>]*name=/
+      refute html =~ ~r/data-editable-form-value/
     end
 
-    test "renders form-value hidden input for form field" do
+    test "names the Zag input for form field" do
       form =
         Phoenix.Component.to_form(%{"text" => "Hi"},
           as: :editable_phoenix,
@@ -59,7 +58,7 @@ defmodule Corex.EditableTest do
           field: form[:text]
         })
 
-      assert html =~ ~r/id="editable-form-phoenix_text-value"/
+      assert html =~ ~r/data-editable-input/
       assert html =~ ~r/name="editable_phoenix\[text\]"/
       assert html =~ ~r/value="Hi"/
     end
@@ -95,26 +94,6 @@ defmodule Corex.EditableTest do
 
       assert result["id"] == "test-editable:preview"
       assert result["data-editable-preview"] != nil
-    end
-  end
-
-  describe "Connect.form_value/1" do
-    test "returns form submit attributes as visually hidden text" do
-      result =
-        Connect.form_value(%Corex.Editable.Anatomy.FormValue{
-          id: "my-editable",
-          name: "user[title]",
-          value: "Hi",
-          form: nil
-        })
-
-      assert result["id"] == "my-editable-value"
-      assert result["name"] == "user[title]"
-      assert result["value"] == "Hi"
-      assert result["type"] == "text"
-      assert result["hidden"] == "true"
-      assert result["tabindex"] == "-1"
-      assert result["aria-hidden"] == "true"
     end
   end
 end

@@ -21,54 +21,41 @@ defmodule Corex.Listbox.Connect do
 
   alias Corex.Selectors
 
-  alias Corex.Listbox.Anatomy.{
-    Content,
-    Item,
-    ItemGroup,
-    ItemGroupLabel,
-    ItemIndicator,
-    ItemText,
-    Label,
-    List,
-    Props,
-    Root
-  }
-
   alias Corex.Connect.ItemNav
 
   alias Phoenix.LiveView.JS
 
   alias Corex.ValueBinding
 
-  @spec props(Props.t()) :: map()
+  @spec props(map()) :: map()
   def props(assigns) do
-    vlist = (assigns.value || []) |> coerce_string_list()
-    {value_str, default_value_str} = ValueBinding.list_pair(vlist, assigns.controlled)
+    vlist = (Map.get(assigns, :value) || []) |> coerce_string_list()
+    {value_str, default_value_str} = ValueBinding.list_pair(vlist, Map.get(assigns, :controlled))
 
     items_json =
-      Map.get(assigns, :items_json) || Corex.Dataset.encode_json(assigns.items)
+      Map.get(assigns, :items_json) || Corex.Dataset.encode_json(Map.get(assigns, :items))
 
     %{
-      "id" => assigns.id,
+      "id" => Map.get(assigns, :id),
       "data-items" => items_json,
       "data-value" => value_str,
       "data-default-value" => default_value_str,
-      "data-controlled" => presence_attr(assigns.controlled),
-      "data-disabled" => presence_attr(assigns.disabled),
+      "data-controlled" => presence_attr(Map.get(assigns, :controlled)),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
       "data-dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "data-loop-focus" => presence_attr(assigns.loop_focus),
-      "data-selection-mode" => assigns.selection_mode,
-      "data-select-on-highlight" => presence_attr(assigns.select_on_highlight),
-      "data-deselectable" => presence_attr(assigns.deselectable),
-      "data-typeahead" => presence_attr(assigns.typeahead),
-      "data-on-value-change" => assigns.on_value_change,
-      "data-on-value-change-client" => assigns.on_value_change_client,
-      "data-redirect" => presence_attr(assigns.redirect)
+      "data-loop-focus" => presence_attr(Map.get(assigns, :loop_focus)),
+      "data-selection-mode" => Map.get(assigns, :selection_mode),
+      "data-select-on-highlight" => presence_attr(Map.get(assigns, :select_on_highlight)),
+      "data-deselectable" => presence_attr(Map.get(assigns, :deselectable)),
+      "data-typeahead" => presence_attr(Map.get(assigns, :typeahead)),
+      "data-on-value-change" => Map.get(assigns, :on_value_change),
+      "data-on-value-change-client" => Map.get(assigns, :on_value_change_client),
+      "data-redirect" => presence_attr(Map.get(assigns, :redirect))
     }
   end
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
     Connect.part("listbox", :root, assigns, %{
       "dir" => Map.get(assigns, :dir),
@@ -76,7 +63,7 @@ defmodule Corex.Listbox.Connect do
     })
   end
 
-  @spec label(Label.t()) :: map()
+  @spec label(map()) :: map()
   def label(assigns) do
     Connect.part("listbox", :label, assigns, %{
       "dir" => Map.get(assigns, :dir),
@@ -84,7 +71,7 @@ defmodule Corex.Listbox.Connect do
     })
   end
 
-  @spec content(Content.t()) :: map()
+  @spec content(map()) :: map()
   def content(assigns) do
     Connect.part("listbox", :content, assigns, %{
       "dir" => Map.get(assigns, :dir),
@@ -92,7 +79,7 @@ defmodule Corex.Listbox.Connect do
     })
   end
 
-  @spec list(List.t()) :: map()
+  @spec list(map()) :: map()
   def list(assigns) do
     Connect.part("listbox", :list, assigns, %{
       "dir" => Map.get(assigns, :dir),
@@ -102,16 +89,16 @@ defmodule Corex.Listbox.Connect do
     })
   end
 
-  @spec item_group(ItemGroup.t()) :: map()
+  @spec item_group(map()) :: map()
   def item_group(assigns) do
     Connect.part("listbox", :item_group, assigns, %{
-      "data-id" => assigns.group_id,
+      "data-id" => Map.get(assigns, :group_id),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
     })
   end
 
-  @spec item_group_label(ItemGroupLabel.t()) :: map()
+  @spec item_group_label(map()) :: map()
   def item_group_label(assigns) do
     Connect.part("listbox", :item_group_label, assigns, %{
       "dir" => Map.get(assigns, :dir),
@@ -119,13 +106,13 @@ defmodule Corex.Listbox.Connect do
     })
   end
 
-  @spec item(Item.t()) :: map()
+  @spec item(map()) :: map()
   def item(assigns) do
     selected = Map.get(assigns, :selected, false)
 
     base =
       Connect.part("listbox", :item, assigns, %{
-        "data-value" => assigns.value,
+        "data-value" => Map.get(assigns, :value),
         "dir" => Map.get(assigns, :dir),
         "data-orientation" => Map.get(assigns, :orientation, "vertical"),
         "role" => "option",
@@ -141,9 +128,9 @@ defmodule Corex.Listbox.Connect do
     |> then(fn m -> Map.get(m, "value") || "" end)
   end
 
-  @spec item_text(ItemText.t()) :: map()
+  @spec item_text(map()) :: map()
   def item_text(assigns) do
-    val = item_value(assigns.item)
+    val = item_value(Map.get(assigns, :item))
 
     Connect.part("listbox", :item_text, Map.put(assigns, :value, val), %{
       "data-value" => val,
@@ -152,16 +139,16 @@ defmodule Corex.Listbox.Connect do
   end
 
   def ignore_item_text(assigns) do
-    val = item_value(assigns.item)
+    val = item_value(Map.get(assigns, :item))
 
     JS.ignore_attributes(Corex.Spec.ignored_attrs("listbox", "itemText"),
       to: Selectors.css_id(Spec.id("listbox", :item_text, Map.put(assigns, :value, val)))
     )
   end
 
-  @spec item_indicator(ItemIndicator.t()) :: map()
+  @spec item_indicator(map()) :: map()
   def item_indicator(assigns) do
-    val = item_value(assigns.item)
+    val = item_value(Map.get(assigns, :item))
 
     Connect.part("listbox", :item_indicator, Map.put(assigns, :value, val), %{
       "data-value" => val
@@ -169,7 +156,7 @@ defmodule Corex.Listbox.Connect do
   end
 
   def ignore_item_indicator(assigns) do
-    val = item_value(assigns.item)
+    val = item_value(Map.get(assigns, :item))
 
     JS.ignore_attributes(Corex.Spec.ignored_attrs("listbox", "itemIndicator"),
       to: Selectors.css_id(Spec.id("listbox", :item_indicator, Map.put(assigns, :value, val)))

@@ -220,7 +220,7 @@ defmodule Corex.Select do
   %{"post" => %{"tags" => ["option1", "option2"]}}
   ```
 
-  Pair with `field :tags, {:array, :string}` in your schema. Single-select forms still submit one scalar through the hidden `value-input`.
+  Pair with `field :tags, {:array, :string}` in your schema. Single-select forms still submit one scalar through Zag's hidden select.
 
   ```heex
   <.select
@@ -563,23 +563,6 @@ defmodule Corex.Select do
 
   import Corex.Component, only: [form_control_attrs: 1]
 
-  alias Corex.Select.Anatomy.{
-    Content,
-    Control,
-    HiddenSelect,
-    Item,
-    ItemGroup,
-    ItemGroupLabel,
-    ItemIndicator,
-    ItemText,
-    Label,
-    List,
-    Positioner,
-    Props,
-    Root,
-    Trigger
-  }
-
   alias Corex.Select.Connect
 
   alias Corex.Select.Translation
@@ -720,57 +703,57 @@ defmodule Corex.Select do
     {Corex.Hook.loading()}
     {@rest}
     {@connect_props}>
-      <div {Connect.mounted_root(%Root{id: @id, invalid: @invalid, read_only: @read_only, orientation: @orientation, dir: @dir})}>
+      <div {Connect.mounted_root(%{id: @id, invalid: @invalid, read_only: @read_only, orientation: @orientation, dir: @dir})}>
 
       <select
-        {Connect.mounted_hidden_select(%HiddenSelect{id: @id, dir: @dir, orientation: @orientation})}
+        {Connect.mounted_hidden_select(%{id: @id, dir: @dir, orientation: @orientation})}
         name={@hidden_select_name}
         multiple={@multiple}
       >
         {Phoenix.HTML.Form.options_for_select(@options_with_prompt, @selected_for_options)}
       </select>
 
-        <div :if={!Enum.empty?(@label)} class={Map.get(Enum.at(@label, 0), :class, nil)} {Connect.mounted_label(%Label{id: @id, invalid: @invalid, read_only: @read_only, required: @required, disabled: @disabled, dir: @dir, orientation: @orientation})}>
+        <div :if={!Enum.empty?(@label)} class={Map.get(Enum.at(@label, 0), :class, nil)} {Connect.mounted_label(%{id: @id, invalid: @invalid, read_only: @read_only, required: @required, disabled: @disabled, dir: @dir, orientation: @orientation})}>
           {render_slot(@label)}
         </div>
-        <div {Connect.mounted_control(%Control{id: @id, invalid: @invalid, dir: @dir, disabled: @disabled, orientation: @orientation})}>
-          <button {Connect.mounted_trigger(%Trigger{id: @id, invalid: @invalid, dir: @dir, disabled: @disabled, orientation: @orientation})} :if={!Enum.empty?(@trigger)} aria-label={@selected_label}>
-            <span {Connect.mounted_item_text(%ItemText{id: @id, value: "value-label", orientation: @orientation})}>
+        <div {Connect.mounted_control(%{id: @id, invalid: @invalid, dir: @dir, disabled: @disabled, orientation: @orientation})}>
+          <button {Connect.mounted_trigger(%{id: @id, invalid: @invalid, dir: @dir, disabled: @disabled, orientation: @orientation})} :if={!Enum.empty?(@trigger)} aria-label={@selected_label}>
+            <span {Connect.mounted_item_text(%{id: @id, value: "value-label", orientation: @orientation})}>
               {@selected_label}
             </span>
             {render_slot(@trigger)}
           </button>
         </div>
         <Corex.Component.Errors.field_errors scope="select" errors={@errors} error={@error} />
-        <div {Connect.mounted_positioner(%Positioner{id: @id, dir: @dir, orientation: @orientation})}>
-          <div {Connect.mounted_content(%Content{id: @id, dir: @dir, orientation: @orientation})}>
-            <ul {Connect.mounted_list(%List{id: @id, dir: @dir, orientation: @orientation})}>
-            <li :if={@has_groups} :for={{group, group_items} <- @grouped_items} {Connect.mounted_item_group(%ItemGroup{id: @id, group_id: group || "default", dir: @dir, orientation: @orientation})}>
-              <div :if={group} {Connect.mounted_item_group_label(%ItemGroupLabel{id: @id, group_id: group, dir: @dir, orientation: @orientation})}>
+        <div {Connect.mounted_positioner(%{id: @id, dir: @dir, orientation: @orientation})}>
+          <div {Connect.mounted_content(%{id: @id, dir: @dir, orientation: @orientation})}>
+            <ul {Connect.mounted_list(%{id: @id, dir: @dir, orientation: @orientation})}>
+            <li :if={@has_groups} :for={{group, group_items} <- @grouped_items} {Connect.mounted_item_group(%{id: @id, group_id: group || "default", dir: @dir, orientation: @orientation})}>
+              <div :if={group} {Connect.mounted_item_group_label(%{id: @id, group_id: group, dir: @dir, orientation: @orientation})}>
                 {group}
               </div>
               <ul>
-                <li :for={item <- group_items} phx-mounted={Connect.ignore_item(%Item{id: @id, value: to_string(Map.fetch!(item, :value)), dir: @dir, orientation: @orientation})} {Connect.item(%Item{id: @id, value: to_string(Map.fetch!(item, :value)), dir: @dir, orientation: @orientation, to: Map.get(item, :to), redirect: Map.get(item, :redirect), new_tab: Map.get(item, :new_tab, false)})}>
-                  <span :if={!Enum.empty?(@item)} {Connect.mounted_item_text(%ItemText{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
+                <li :for={item <- group_items} phx-mounted={Connect.ignore_item(%{id: @id, value: to_string(Map.fetch!(item, :value)), dir: @dir, orientation: @orientation})} {Connect.item(%{id: @id, value: to_string(Map.fetch!(item, :value)), dir: @dir, orientation: @orientation, to: Map.get(item, :to), redirect: Map.get(item, :redirect), new_tab: Map.get(item, :new_tab, false)})}>
+                  <span :if={!Enum.empty?(@item)} {Connect.mounted_item_text(%{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
                     {render_slot(@item, item)}
                   </span>
-                  <span :if={Enum.empty?(@item)} {Connect.mounted_item_text(%ItemText{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
+                  <span :if={Enum.empty?(@item)} {Connect.mounted_item_text(%{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
                     {item.label}
                   </span>
-                  <span :if={!Enum.empty?(@item_indicator)} {Connect.mounted_item_indicator(%ItemIndicator{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
+                  <span :if={!Enum.empty?(@item_indicator)} {Connect.mounted_item_indicator(%{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
                     {render_slot(@item_indicator)}
                   </span>
                 </li>
               </ul>
             </li>
-            <li :if={!@has_groups} :for={item <- @items} phx-mounted={Connect.ignore_item(%Item{id: @id, value: to_string(Map.fetch!(item, :value)), dir: @dir, orientation: @orientation})} {Connect.item(%Item{id: @id, value: to_string(Map.fetch!(item, :value)), dir: @dir, orientation: @orientation, to: Map.get(item, :to), redirect: Map.get(item, :redirect), new_tab: Map.get(item, :new_tab, false)})}>
-              <span :if={!Enum.empty?(@item)} {Connect.mounted_item_text(%ItemText{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
+            <li :if={!@has_groups} :for={item <- @items} phx-mounted={Connect.ignore_item(%{id: @id, value: to_string(Map.fetch!(item, :value)), dir: @dir, orientation: @orientation})} {Connect.item(%{id: @id, value: to_string(Map.fetch!(item, :value)), dir: @dir, orientation: @orientation, to: Map.get(item, :to), redirect: Map.get(item, :redirect), new_tab: Map.get(item, :new_tab, false)})}>
+              <span :if={!Enum.empty?(@item)} {Connect.mounted_item_text(%{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
                 {render_slot(@item, item)}
               </span>
-              <span :if={Enum.empty?(@item)} {Connect.mounted_item_text(%ItemText{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
+              <span :if={Enum.empty?(@item)} {Connect.mounted_item_text(%{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
                 {item.label}
               </span>
-              <span :if={!Enum.empty?(@item_indicator)} {Connect.mounted_item_indicator(%ItemIndicator{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
+              <span :if={!Enum.empty?(@item_indicator)} {Connect.mounted_item_indicator(%{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
                 {render_slot(@item_indicator)}
               </span>
             </li>
@@ -966,7 +949,7 @@ defmodule Corex.Select do
   defp group_to_options({group, items}), do: [{group, Enum.map(items, &{&1.label, &1.value})}]
 
   defp select_connect_props(assigns) do
-    props = %Props{
+    props = %{
       id: assigns.id,
       items: Map.get(assigns, :sorted_items) || assigns.items,
       items_json: Map.get(assigns, :items_json),

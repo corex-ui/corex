@@ -3,7 +3,6 @@ defmodule Corex.DialogTest do
 
   alias Corex.Animation.Scale
   alias Corex.Dialog
-  alias Corex.Dialog.Anatomy.{CloseTrigger, Props}
   alias Corex.Dialog.Connect
   alias Corex.Dialog.Translation, as: DialogTranslation
 
@@ -207,7 +206,7 @@ defmodule Corex.DialogTest do
       anim = %Scale{duration: 0.5, scale_start: 0.9, scale_end: 1.0}
 
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "d1",
           animation: "js",
           animation_options: anim
@@ -221,7 +220,7 @@ defmodule Corex.DialogTest do
 
     test "does not merge animation_options when animation is not js" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "d2",
           animation: "custom",
           animation_options: %Scale{duration: 0.9, scale_start: 0.5, scale_end: 1.0}
@@ -233,7 +232,7 @@ defmodule Corex.DialogTest do
 
     test "embeds default dialog accessible name for client-side Zag props" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "d3",
           animation: "instant",
           label: DialogTranslation.resolve(nil).label
@@ -244,7 +243,7 @@ defmodule Corex.DialogTest do
 
     test "honours label in props when set" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "d4",
           animation: "instant",
           label: "Custom"
@@ -255,7 +254,7 @@ defmodule Corex.DialogTest do
 
     test "emits role and initial_focus data attributes" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "d5",
           role: "alertdialog",
           initial_focus: "cancel-btn",
@@ -288,7 +287,7 @@ defmodule Corex.DialogTest do
 
   describe "Connect.close_trigger/1" do
     test "returns close trigger attributes" do
-      assigns = %CloseTrigger{id: "test-dialog", dir: "ltr", open: false, aria_label: "Close"}
+      assigns = %{id: "test-dialog", dir: "ltr", open: false, aria_label: "Close"}
       result = Connect.close_trigger(assigns)
       assert result["id"] == "test-dialog:close-trigger"
       assert result["data-dialog-close-trigger"] != nil

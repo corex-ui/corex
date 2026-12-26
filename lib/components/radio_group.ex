@@ -340,17 +340,6 @@ defmodule Corex.RadioGroup do
 
   alias Phoenix.LiveView.JS
 
-  alias Corex.RadioGroup.Anatomy.{
-    Indicator,
-    Item,
-    ItemControl,
-    ItemHiddenInput,
-    ItemText,
-    Label,
-    Props,
-    Root
-  }
-
   alias Corex.RadioGroup.Connect
 
   alias Corex.Selectors
@@ -422,7 +411,7 @@ defmodule Corex.RadioGroup do
       phx-hook="RadioGroup"
       {Corex.Hook.loading()}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         form_field: @form_field,
         value: @value,
@@ -439,12 +428,12 @@ defmodule Corex.RadioGroup do
         on_value_change_client: @on_value_change_client
       })}
     >
-      <div {Connect.mounted_root(%Root{id: @id, dir: @dir, orientation: @orientation, has_label: @label != [], read_only: @read_only})}>
-        <div :if={@label != []} {Connect.mounted_label(%Label{id: @id, dir: @dir, orientation: @orientation})}>
+      <div {Connect.mounted_root(%{id: @id, dir: @dir, orientation: @orientation, has_label: @label != [], read_only: @read_only})}>
+        <div :if={@label != []} {Connect.mounted_label(%{id: @id, dir: @dir, orientation: @orientation})}>
           {render_slot(@label)}
         </div>
-        <div {Connect.mounted_indicator(%Indicator{id: @id, dir: @dir, orientation: @orientation})} />
-        <label :if={@item == []} :for={entry <- @items} {Connect.mounted_item(%Item{
+        <div {Connect.mounted_indicator(%{id: @id, dir: @dir, orientation: @orientation})} />
+        <label :if={@item == []} :for={entry <- @items} {Connect.mounted_item(%{
           id: @id,
           value: entry.value,
           disabled: entry.disabled,
@@ -453,11 +442,11 @@ defmodule Corex.RadioGroup do
           dir: @dir,
           orientation: @orientation
         })}>
-          <span {Connect.mounted_item_text(%ItemText{id: @id, value: entry.value, disabled: entry.disabled, invalid: entry.invalid, dir: @dir, orientation: @orientation})}>{entry.label}</span>
-          <div {Connect.mounted_item_control(%ItemControl{id: @id, value: entry.value, disabled: entry.disabled, invalid: entry.invalid, checked: @value == entry.value, dir: @dir, orientation: @orientation})}>
+          <span {Connect.mounted_item_text(%{id: @id, value: entry.value, disabled: entry.disabled, invalid: entry.invalid, dir: @dir, orientation: @orientation})}>{entry.label}</span>
+          <div {Connect.mounted_item_control(%{id: @id, value: entry.value, disabled: entry.disabled, invalid: entry.invalid, checked: @value == entry.value, dir: @dir, orientation: @orientation})}>
             {render_slot(@item_control)}
           </div>
-          <input {Connect.mounted_item_hidden_input(%ItemHiddenInput{
+          <input {Connect.mounted_item_hidden_input(%{
             id: @id,
             value: entry.value,
             disabled: entry.disabled,
@@ -469,7 +458,7 @@ defmodule Corex.RadioGroup do
             orientation: @orientation
           })} />
         </label>
-        <label :if={@item != []} :for={{entry, item_slot} <- Enum.zip(@items, @item || [])} {Connect.mounted_item(%Item{
+        <label :if={@item != []} :for={{entry, item_slot} <- Enum.zip(@items, @item || [])} {Connect.mounted_item(%{
           id: @id,
           value: entry.value,
           disabled: entry.disabled,
@@ -485,7 +474,7 @@ defmodule Corex.RadioGroup do
             invalid: entry.invalid,
             checked: @value == entry.value
           })}
-          <input {Connect.mounted_item_hidden_input(%ItemHiddenInput{
+          <input {Connect.mounted_item_hidden_input(%{
             id: @id,
             value: entry.value,
             disabled: entry.disabled,

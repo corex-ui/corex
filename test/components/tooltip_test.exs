@@ -3,8 +3,6 @@ defmodule Corex.TooltipTest do
 
   import Phoenix.Component
   import Corex.Tooltip, only: [tooltip: 1]
-
-  alias Corex.Tooltip.Anatomy.Props
   alias Corex.Tooltip.Connect
 
   describe "tooltip/1" do
@@ -134,7 +132,7 @@ defmodule Corex.TooltipTest do
   describe "Connect.props/1" do
     test "maps props to data attributes" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "id1",
           positioning: %Corex.Positioning{placement: "top-start"},
           on_open_change: "evt"
@@ -147,7 +145,7 @@ defmodule Corex.TooltipTest do
 
     test "maps on_trigger_value_change to data attribute" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "id1",
           positioning: %Corex.Positioning{},
           on_trigger_value_change: "tooltip_trigger"
@@ -158,7 +156,7 @@ defmodule Corex.TooltipTest do
 
     test "maps on_trigger_value_change_client to data attribute" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "id1",
           positioning: %Corex.Positioning{},
           on_trigger_value_change_client: "tooltip_trigger_client"
@@ -169,7 +167,7 @@ defmodule Corex.TooltipTest do
 
     test "maps delays and close flags" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "id1",
           positioning: %Corex.Positioning{},
           open_delay: 100,

@@ -412,8 +412,6 @@ defmodule Corex.TreeView do
   use Phoenix.Component
 
   use Corex.Api.Imports, to: Corex.TreeView.Api
-
-  alias Corex.TreeView.Anatomy.{Branch, Item, Label, Props, Root}
   alias Corex.TreeView.Connect
 
   @doc """
@@ -567,7 +565,7 @@ defmodule Corex.TreeView do
       phx-hook="TreeView"
       {Corex.Hook.loading()}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         tree: @tree,
         tree_json: @tree_json,
@@ -587,15 +585,15 @@ defmodule Corex.TreeView do
     >
       {if @compound do render_slot(@inner_block, @ctx) end}
 
-      <div :if={not @compound} {Connect.mounted_root(%Root{id: @id, dir: @dir})}>
+      <div :if={not @compound} {Connect.mounted_root(%{id: @id, dir: @dir})}>
         <div
           :if={@label != []}
           class={Map.get(List.first(@label), :class, nil)}
-          {Connect.mounted_label(%Label{id: @id, dir: @dir})}
+          {Connect.mounted_label(%{id: @id, dir: @dir})}
         >
           {render_slot(@label)}
         </div>
-        <div {Connect.mounted_tree(%Props{id: @id, dir: @dir})}>
+        <div {Connect.mounted_tree(%{id: @id, dir: @dir})}>
           <.tree_view_line
             :for={{item, i} <- Enum.with_index(@items)}
             id={@id}
@@ -728,8 +726,8 @@ defmodule Corex.TreeView do
   end
 
   def tree_view_root(assigns) do
-    root = %Root{id: assigns.ctx.id, dir: assigns.ctx.dir}
-    label = %Label{id: assigns.ctx.id, dir: assigns.ctx.dir}
+    root = %{id: assigns.ctx.id, dir: assigns.ctx.dir}
+    label = %{id: assigns.ctx.id, dir: assigns.ctx.dir}
 
     assigns =
       assigns
@@ -745,7 +743,7 @@ defmodule Corex.TreeView do
       >
         {render_slot(@label)}
       </h3>
-      <div {Connect.mounted_tree(%Props{id: @ctx.id, dir: @ctx.dir})}>
+      <div {Connect.mounted_tree(%{id: @ctx.id, dir: @ctx.dir})}>
         {render_slot(@inner_block)}
       </div>
     </div>
@@ -925,7 +923,7 @@ defmodule Corex.TreeView do
   end
 
   def tree_view_markup_node_group(assigns) do
-    branch = Branch.with_animation(assigns.row, assigns.animation)
+    branch = Map.put(assigns.row, :animation, assigns.animation)
 
     assigns = assign(assigns, :branch_connect, branch)
 
@@ -1151,7 +1149,7 @@ defmodule Corex.TreeView do
     expanded = tree_item.value in List.wrap(assigns.expanded_value)
     selected = tree_item.value in List.wrap(assigns.value)
 
-    %Branch{
+    %{
       id: assigns.id,
       value: tree_item.value,
       index_path: index_path,
@@ -1168,7 +1166,7 @@ defmodule Corex.TreeView do
   defp build_item_for_line(assigns, tree_item, index_path) do
     selected = tree_item.value in List.wrap(assigns.value)
 
-    %Item{
+    %{
       id: assigns.id,
       value: tree_item.value,
       to: tree_item.to,
@@ -1187,7 +1185,7 @@ defmodule Corex.TreeView do
     expanded = tree_item.value in List.wrap(ctx.expanded_value)
     selected = tree_item.value in List.wrap(ctx.value)
 
-    %Branch{
+    %{
       id: ctx.id,
       value: tree_item.value,
       index_path: index_path,
@@ -1204,7 +1202,7 @@ defmodule Corex.TreeView do
   defp item_for_ctx(ctx, tree_item, index_path) do
     selected = tree_item.value in List.wrap(ctx.value)
 
-    %Item{
+    %{
       id: ctx.id,
       value: tree_item.value,
       to: tree_item.to,

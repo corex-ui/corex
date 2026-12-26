@@ -11,22 +11,7 @@ defmodule Corex.TagsInput.Connect do
       :label,
       :control,
       :input,
-      :hidden_input,
-      value_input:
-        {"tags-input:{{id}}:value-input",
-         [
-           "type",
-           "id",
-           "dir",
-           "name",
-           "form",
-           "value",
-           "defaultValue",
-           "hidden",
-           "aria-hidden",
-           "autocomplete",
-           "tabindex"
-         ]}
+      :hidden_input
     ]
 
   alias Corex.Spec
@@ -37,21 +22,6 @@ defmodule Corex.TagsInput.Connect do
   alias Corex.TagsInput.Translation, as: TagsInputTranslation
 
   alias Corex.FormField
-
-  alias Corex.TagsInput.Anatomy.{
-    Control,
-    HiddenInput,
-    Label,
-    MainInput,
-    Props,
-    Root,
-    SsrItem,
-    SsrItemInput,
-    SsrItemPreview,
-    SsrItemRemoveTrigger,
-    SsrItemText,
-    ValueInput
-  }
 
   alias Phoenix.LiveView.JS
 
@@ -73,8 +43,8 @@ defmodule Corex.TagsInput.Connect do
   defp put_item_data_disabled(attrs, false), do: attrs
   defp put_item_data_disabled(attrs, true), do: Map.put(attrs, "data-disabled", "")
 
-  @spec ssr_item(SsrItem.t()) :: map()
-  def ssr_item(%SsrItem{} = a) do
+  @spec ssr_item(map()) :: map()
+  def ssr_item(a) do
     %{
       "data-tags-input-item" => a.root_id,
       "data-value" => a.value,
@@ -84,14 +54,14 @@ defmodule Corex.TagsInput.Connect do
     |> put_item_data_disabled(a.disabled)
   end
 
-  def ignore_ssr_item(%SsrItem{} = a) do
+  def ignore_ssr_item(a) do
     JS.ignore_attributes(Corex.Spec.ignored_attrs("tags-input", "item"),
       to: Selectors.css_id(ssr_item_row_id(a.root_id, a.index))
     )
   end
 
-  @spec ssr_item_preview(SsrItemPreview.t()) :: map()
-  def ssr_item_preview(%SsrItemPreview{} = a) do
+  @spec ssr_item_preview(map()) :: map()
+  def ssr_item_preview(a) do
     %{
       "data-tags-input-item-preview" => a.root_id,
       "id" =>
@@ -102,14 +72,14 @@ defmodule Corex.TagsInput.Connect do
     |> put_item_data_disabled(a.disabled)
   end
 
-  def ignore_ssr_item_preview(%SsrItemPreview{} = a) do
+  def ignore_ssr_item_preview(a) do
     JS.ignore_attributes(Corex.Spec.ignored_attrs("tags-input", "itemPreview"),
       to: Selectors.css_id(tag_item_dom_id(a.root_id, a.value, a.index))
     )
   end
 
-  @spec ssr_item_text(SsrItemText.t()) :: map()
-  def ssr_item_text(%SsrItemText{} = a) do
+  @spec ssr_item_text(map()) :: map()
+  def ssr_item_text(a) do
     %{
       "data-tags-input-item-text" => a.root_id,
       "id" =>
@@ -121,14 +91,14 @@ defmodule Corex.TagsInput.Connect do
     }
   end
 
-  def ignore_ssr_item_text(%SsrItemText{} = a) do
+  def ignore_ssr_item_text(a) do
     JS.ignore_attributes(Corex.Spec.ignored_attrs("tags-input", "itemText"),
       to: Selectors.css_id(tag_text_dom_id(a.root_id, a.index))
     )
   end
 
-  @spec ssr_item_remove_trigger(SsrItemRemoveTrigger.t()) :: map()
-  def ssr_item_remove_trigger(%SsrItemRemoveTrigger{} = a) do
+  @spec ssr_item_remove_trigger(map()) :: map()
+  def ssr_item_remove_trigger(a) do
     base =
       %{
         "data-tags-input-item-remove-trigger" => a.root_id,
@@ -149,14 +119,14 @@ defmodule Corex.TagsInput.Connect do
     if a.disabled, do: Map.put(base, "disabled", true), else: base
   end
 
-  def ignore_ssr_item_remove_trigger(%SsrItemRemoveTrigger{} = a) do
-    JS.ignore_attributes(SsrItemRemoveTrigger.ignored_attrs(),
+  def ignore_ssr_item_remove_trigger(a) do
+    JS.ignore_attributes(Corex.Spec.ignored_attrs("tags-input", "itemRemoveTrigger"),
       to: Selectors.css_id(tag_delete_dom_id(a.root_id, a.value, a.index))
     )
   end
 
-  @spec ssr_item_input(SsrItemInput.t()) :: map()
-  def ssr_item_input(%SsrItemInput{} = a) do
+  @spec ssr_item_input(map()) :: map()
+  def ssr_item_input(a) do
     base =
       %{
         "data-tags-input-item-input" => a.root_id,
@@ -177,7 +147,7 @@ defmodule Corex.TagsInput.Connect do
   defp maybe_put_aria_label(attrs, label) when is_binary(label),
     do: Map.put(attrs, "aria-label", label)
 
-  def ignore_ssr_item_input(%SsrItemInput{} = a) do
+  def ignore_ssr_item_input(a) do
     JS.ignore_attributes(Corex.Spec.ignored_attrs("tags-input", "itemInput"),
       to: Selectors.css_id(tag_input_dom_id(a.root_id, a.value, a.index))
     )
@@ -185,17 +155,17 @@ defmodule Corex.TagsInput.Connect do
 
   defp tags_json(tags) when is_list(tags), do: Corex.Dataset.encode_json(coerce_string_list(tags))
 
-  @spec props(Props.t()) :: map()
+  @spec props(map()) :: map()
   def props(assigns) do
-    value = coerce_string_list(assigns.value)
+    value = coerce_string_list(Map.get(assigns, :value))
 
     assigns
     |> base_hook_props(value)
     |> maybe_put("data-submit-name", Map.get(assigns, :submit_name))
-    |> put_data_max(assigns.max)
-    |> put_data_delimiter(assigns.delimiter)
-    |> put_data_blur_behavior(assigns.blur_behavior)
-    |> put_data_editable(assigns.editable)
+    |> put_data_max(Map.get(assigns, :max))
+    |> put_data_delimiter(Map.get(assigns, :delimiter))
+    |> put_data_blur_behavior(Map.get(assigns, :blur_behavior))
+    |> put_data_editable(Map.get(assigns, :editable))
     |> put_data_dir_attr_from_assigns(assigns)
     |> Map.put("data-translation", translation_json(assigns))
     |> FormField.put_form_field_attrs(assigns)
@@ -207,24 +177,24 @@ defmodule Corex.TagsInput.Connect do
     %{
       "data-tags" => nil,
       "data-default-tags" => encoded,
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-readonly" => presence_attr(assigns.read_only),
-      "data-invalid" => presence_attr(assigns.invalid),
-      "data-required" => presence_attr(assigns.required),
-      "data-name" => assigns.name,
-      "data-form" => assigns.form,
-      "data-add-on-paste" => presence_attr(assigns.add_on_paste),
-      "data-allow-duplicates" => presence_attr(assigns.allow_duplicates),
-      "data-allow-overflow" => presence_attr(assigns.allow_overflow),
-      "data-auto-focus" => presence_attr(assigns.auto_focus),
-      "data-on-value-change" => assigns.on_value_change,
-      "data-on-value-change-client" => assigns.on_value_change_client,
-      "data-on-input-value-change" => assigns.on_input_value_change,
-      "data-on-input-value-change-client" => assigns.on_input_value_change_client,
-      "data-on-highlight-change" => assigns.on_highlight_change,
-      "data-on-highlight-change-client" => assigns.on_highlight_change_client,
-      "data-on-value-invalid" => assigns.on_value_invalid,
-      "data-on-value-invalid-client" => assigns.on_value_invalid_client
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-readonly" => presence_attr(Map.get(assigns, :read_only)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "data-required" => presence_attr(Map.get(assigns, :required)),
+      "data-name" => Map.get(assigns, :name),
+      "data-form" => Map.get(assigns, :form),
+      "data-add-on-paste" => presence_attr(Map.get(assigns, :add_on_paste)),
+      "data-allow-duplicates" => presence_attr(Map.get(assigns, :allow_duplicates)),
+      "data-allow-overflow" => presence_attr(Map.get(assigns, :allow_overflow)),
+      "data-auto-focus" => presence_attr(Map.get(assigns, :auto_focus)),
+      "data-on-value-change" => Map.get(assigns, :on_value_change),
+      "data-on-value-change-client" => Map.get(assigns, :on_value_change_client),
+      "data-on-input-value-change" => Map.get(assigns, :on_input_value_change),
+      "data-on-input-value-change-client" => Map.get(assigns, :on_input_value_change_client),
+      "data-on-highlight-change" => Map.get(assigns, :on_highlight_change),
+      "data-on-highlight-change-client" => Map.get(assigns, :on_highlight_change_client),
+      "data-on-value-invalid" => Map.get(assigns, :on_value_invalid),
+      "data-on-value-invalid-client" => Map.get(assigns, :on_value_invalid_client)
     }
   end
 
@@ -264,7 +234,7 @@ defmodule Corex.TagsInput.Connect do
     end
   end
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
     Connect.part("tags-input", :root, assigns, %{
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
@@ -272,19 +242,19 @@ defmodule Corex.TagsInput.Connect do
     |> put_dir_attr_from_assigns(assigns)
   end
 
-  @spec label(Label.t()) :: map()
+  @spec label(map()) :: map()
   def label(assigns) do
     Connect.part("tags-input", :label, assigns)
     |> put_dir_attr_from_assigns(assigns)
   end
 
-  @spec control(Control.t()) :: map()
+  @spec control(map()) :: map()
   def control(assigns) do
     Connect.part("tags-input", :control, assigns)
     |> put_dir_attr_from_assigns(assigns)
   end
 
-  @spec input(MainInput.t()) :: map()
+  @spec input(map()) :: map()
   def input(assigns) do
     base =
       Connect.part("tags-input", :input, assigns)
@@ -298,25 +268,11 @@ defmodule Corex.TagsInput.Connect do
     end
   end
 
-  @spec hidden_input(HiddenInput.t()) :: map()
+  @spec hidden_input(map()) :: map()
   def hidden_input(assigns) do
     Connect.part("tags-input", :hidden_input, assigns, %{
       "type" => "text",
       "hidden" => true
     })
-  end
-
-  @spec value_input(ValueInput.t()) :: map()
-  def value_input(assigns) do
-    %{
-      "type" => "text",
-      "hidden" => "true",
-      "aria-hidden" => "true",
-      "autocomplete" => "off",
-      "tabindex" => "-1",
-      "data-tags-input-value-input" => assigns.id,
-      "id" => "#{assigns.id}:value-input"
-    }
-    |> put_dir_attr_from_assigns(assigns)
   end
 end

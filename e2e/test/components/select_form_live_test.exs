@@ -132,6 +132,6 @@ defmodule E2eWeb.SelectFormLiveTest do
     refute invalid_html =~ ~r/id="select-live-form-ecto-invalid_country"[^>]*data-invalid=""/
 
     assert invalid_html =~
-             ~r/id="select-live-form-ecto-invalid_country"[^>]*data-default-value="\[&quot;fra&quot;\]"/
+             ~r/id="select-live-form-ecto-invalid_country"[^>]*data-value="\[&quot;fra&quot;\]"/
   end
 end

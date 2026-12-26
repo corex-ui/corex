@@ -234,16 +234,6 @@ defmodule Corex.PasswordInput do
 
   import Corex.Api.Doc
 
-  alias Corex.PasswordInput.Anatomy.{
-    Control,
-    Indicator,
-    Input,
-    Label,
-    Props,
-    Root,
-    VisibilityTrigger
-  }
-
   alias Corex.PasswordInput.Connect
   alias Corex.PasswordInput.Translation
   alias Corex.Selectors
@@ -322,7 +312,7 @@ defmodule Corex.PasswordInput do
       {Corex.Hook.loading()}
       data-no-icon={if @visible_indicator == [] or @hidden_indicator == [], do: "", else: nil}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         form_field: @form_field,
         value: @value,
@@ -341,14 +331,14 @@ defmodule Corex.PasswordInput do
         on_visibility_change_client: @on_visibility_change_client
       })}
     >
-      <div {Connect.mounted_root(%Root{id: @id, dir: @dir, orientation: @orientation, read_only: @read_only})}>
-        <label :if={@label != []} {Connect.mounted_label(%Label{id: @id, orientation: @orientation})}>
+      <div {Connect.mounted_root(%{id: @id, dir: @dir, orientation: @orientation, read_only: @read_only})}>
+        <label :if={@label != []} {Connect.mounted_label(%{id: @id, orientation: @orientation})}>
           {render_slot(@label)}
         </label>
-        <div {Connect.mounted_control(%Control{id: @id, orientation: @orientation})}>
+        <div {Connect.mounted_control(%{id: @id, orientation: @orientation})}>
           <input
             type="password"
-            phx-mounted={Connect.ignore_input(%Input{
+            phx-mounted={Connect.ignore_input(%{
               id: @id,
               disabled: @disabled,
               name: @name,
@@ -356,7 +346,7 @@ defmodule Corex.PasswordInput do
               auto_complete: @auto_complete,
               orientation: @orientation
             })}
-            {Connect.input(%Input{
+            {Connect.input(%{
               id: @id,
               disabled: @disabled,
               name: @name,
@@ -370,9 +360,9 @@ defmodule Corex.PasswordInput do
           <button
             :if={@visible_indicator != [] and @hidden_indicator != []}
             type="button"
-            {Connect.mounted_visibility_trigger(%VisibilityTrigger{id: @id, aria_label: @translation.toggle_visibility, orientation: @orientation})}
+            {Connect.mounted_visibility_trigger(%{id: @id, aria_label: @translation.toggle_visibility, orientation: @orientation})}
           >
-            <span {Connect.mounted_indicator(%Indicator{id: @id, visible: @visible, orientation: @orientation})}>
+            <span {Connect.mounted_indicator(%{id: @id, visible: @visible, orientation: @orientation})}>
               <span data-visible="" aria-hidden="true">{render_slot(@visible_indicator)}</span>
               <span data-hidden="" aria-hidden="true">{render_slot(@hidden_indicator)}</span>
             </span>

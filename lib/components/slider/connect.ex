@@ -24,21 +24,6 @@ defmodule Corex.Slider.Connect do
 
   alias Corex.FormField
 
-  alias Corex.Slider.Anatomy.{
-    Control,
-    HiddenInput,
-    Label,
-    Marker,
-    MarkerGroup,
-    Props,
-    Range,
-    Root,
-    Thumb,
-    Track,
-    Value,
-    ValueText
-  }
-
   defp orientation(assigns), do: Map.get(assigns, :orientation, "horizontal")
 
   @spec format_number(number()) :: String.t()
@@ -176,41 +161,41 @@ defmodule Corex.Slider.Connect do
     "#{placement}:var(--slider-thumb-offset-#{index});transform:var(--slider-thumb-transform);position:absolute;"
   end
 
-  @spec props(Props.t()) :: map()
+  @spec props(map()) :: map()
   def props(assigns) do
-    values = effective_values(assigns.value)
+    values = effective_values(Map.get(assigns, :value))
     formatted = encode_number_list(values)
     value_dataset = FormField.default_value_dataset(assigns, formatted)
 
     %{
-      "id" => assigns.id,
+      "id" => Map.get(assigns, :id),
       "data-default-value" => value_dataset,
       "data-value" => nil,
-      "data-min" => format_number(assigns.min),
-      "data-max" => format_number(assigns.max),
-      "data-step" => format_number(assigns.step),
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-readonly" => presence_attr(assigns.read_only),
-      "data-invalid" => presence_attr(assigns.invalid),
-      "data-required" => presence_attr(assigns.required),
+      "data-min" => format_number(Map.get(assigns, :min, 0)),
+      "data-max" => format_number(Map.get(assigns, :max, 100)),
+      "data-step" => format_number(Map.get(assigns, :step, 1)),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-readonly" => presence_attr(Map.get(assigns, :read_only)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "data-required" => presence_attr(Map.get(assigns, :required)),
       "data-range" => presence_attr(length(values) > 1),
-      "data-name" => assigns.name,
-      "data-form" => assigns.form,
-      "data-dir" => assigns.dir,
-      "data-orientation" => assigns.orientation,
-      "data-origin" => assigns.origin,
-      "data-on-value-change" => assigns.on_value_change,
-      "data-on-value-change-client" => assigns.on_value_change_client,
-      "data-on-value-change-end" => assigns.on_value_change_end,
-      "data-on-value-change-end-client" => assigns.on_value_change_end_client
+      "data-name" => Map.get(assigns, :name),
+      "data-form" => Map.get(assigns, :form),
+      "data-dir" => Map.get(assigns, :dir),
+      "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
+      "data-origin" => Map.get(assigns, :origin, "start"),
+      "data-on-value-change" => Map.get(assigns, :on_value_change),
+      "data-on-value-change-client" => Map.get(assigns, :on_value_change_client),
+      "data-on-value-change-end" => Map.get(assigns, :on_value_change_end),
+      "data-on-value-change-end-client" => Map.get(assigns, :on_value_change_end_client)
     }
-    |> maybe_put("data-large-step", format_optional_number(assigns.large_step))
-    |> maybe_put("data-thumb-alignment", assigns.thumb_alignment)
+    |> maybe_put("data-large-step", format_optional_number(Map.get(assigns, :large_step)))
+    |> maybe_put("data-thumb-alignment", Map.get(assigns, :thumb_alignment))
     |> maybe_put(
       "data-min-steps-between-thumbs",
-      format_optional_number(assigns.min_steps_between_thumbs)
+      format_optional_number(Map.get(assigns, :min_steps_between_thumbs))
     )
-    |> maybe_put("data-thumb-collision-behavior", assigns.thumb_collision_behavior)
+    |> maybe_put("data-thumb-collision-behavior", Map.get(assigns, :thumb_collision_behavior))
     |> maybe_put_submit_name(Map.get(assigns, :submit_name))
     |> FormField.put_form_field_attrs(assigns)
   end
@@ -218,9 +203,9 @@ defmodule Corex.Slider.Connect do
   defp maybe_put_submit_name(attrs, nil), do: attrs
   defp maybe_put_submit_name(attrs, name), do: Map.put(attrs, "data-submit-name", name)
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
-    values = effective_values(assigns.value)
+    values = effective_values(Map.get(assigns, :value))
     min = Map.get(assigns, :min, 0)
     max = Map.get(assigns, :max, 100)
     origin = Map.get(assigns, :origin, "start")
@@ -228,7 +213,7 @@ defmodule Corex.Slider.Connect do
     thumb_alignment = Map.get(assigns, :thumb_alignment)
 
     Connect.part("slider", :root, assigns, %{
-      "dir" => assigns.dir,
+      "dir" => Map.get(assigns, :dir),
       "data-orientation" => orient,
       "style" =>
         root_style(
@@ -240,38 +225,38 @@ defmodule Corex.Slider.Connect do
           Map.get(assigns, :dir),
           thumb_alignment
         ),
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-invalid" => presence_attr(assigns.invalid),
-      "data-readonly" => presence_attr(assigns.read_only)
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "data-readonly" => presence_attr(Map.get(assigns, :read_only))
     })
   end
 
-  @spec label(Label.t()) :: map()
+  @spec label(map()) :: map()
   def label(assigns) do
     Connect.part("slider", :label, assigns, %{
       "for" => Spec.id("slider", :hidden_input, Map.put(assigns, :index, 0)),
-      "dir" => assigns.dir,
+      "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns),
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-invalid" => presence_attr(assigns.invalid),
-      "data-readonly" => presence_attr(assigns.read_only)
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "data-readonly" => presence_attr(Map.get(assigns, :read_only))
     })
   end
 
-  @spec hidden_input(HiddenInput.t()) :: map()
+  @spec hidden_input(map()) :: map()
   def hidden_input(assigns) do
     index = Map.get(assigns, :index, 0)
 
     Connect.part("slider", :hidden_input, assigns, %{
       "data-index" => Integer.to_string(index),
       "type" => "hidden",
-      "disabled" => presence_attr(assigns.disabled),
-      "dir" => assigns.dir
+      "disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "dir" => Map.get(assigns, :dir)
     })
-    |> maybe_put("name", nonempty_string(assigns.name))
+    |> maybe_put("name", nonempty_string(Map.get(assigns, :name)))
     |> maybe_put("form", nonempty_string(Map.get(assigns, :form)))
     |> maybe_put("required", presence_attr(Map.get(assigns, :required)))
-    |> maybe_put("value", value_string(assigns.value))
+    |> maybe_put("value", value_string(Map.get(assigns, :value)))
   end
 
   defp nonempty_string(value) when is_binary(value) and value != "", do: value
@@ -280,46 +265,46 @@ defmodule Corex.Slider.Connect do
   defp value_string(nil), do: nil
   defp value_string(value), do: to_string(value)
 
-  @spec control(Control.t()) :: map()
+  @spec control(map()) :: map()
   def control(assigns) do
     Connect.part("slider", :control, assigns, %{
-      "dir" => assigns.dir,
+      "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns),
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-invalid" => presence_attr(assigns.invalid),
-      "data-readonly" => presence_attr(assigns.read_only)
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "data-readonly" => presence_attr(Map.get(assigns, :read_only))
     })
   end
 
-  @spec track(Track.t()) :: map()
+  @spec track(map()) :: map()
   def track(assigns) do
     Connect.part("slider", :track, assigns, %{
-      "dir" => assigns.dir,
+      "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns),
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-invalid" => presence_attr(assigns.invalid),
-      "data-readonly" => presence_attr(assigns.read_only)
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "data-readonly" => presence_attr(Map.get(assigns, :read_only))
     })
   end
 
-  @spec range(Range.t()) :: map()
+  @spec range(map()) :: map()
   def range(assigns) do
-    values = effective_values(assigns.value)
+    values = effective_values(Map.get(assigns, :value))
     min = Map.get(assigns, :min, 0)
     max = Map.get(assigns, :max, 100)
     origin = Map.get(assigns, :origin, "start")
 
     Connect.part("slider", :range, assigns, %{
-      "dir" => assigns.dir,
+      "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns),
       "style" => range_style(values, min, max, origin),
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-invalid" => presence_attr(assigns.invalid),
-      "data-readonly" => presence_attr(assigns.read_only)
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "data-readonly" => presence_attr(Map.get(assigns, :read_only))
     })
   end
 
-  @spec thumb(Thumb.t()) :: map()
+  @spec thumb(map()) :: map()
   def thumb(assigns) do
     index = Map.get(assigns, :index, 0)
     orient = orientation(assigns)
@@ -330,44 +315,44 @@ defmodule Corex.Slider.Connect do
 
     Connect.part("slider", :thumb, assigns, %{
       "data-index" => Integer.to_string(index),
-      "dir" => assigns.dir,
+      "dir" => Map.get(assigns, :dir),
       "data-orientation" => orient,
       "role" => "slider",
       "aria-valuemin" => format_number(min),
       "aria-valuemax" => format_number(max),
       "aria-valuenow" => format_number(value),
       "style" => thumb_style(index, orient),
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-invalid" => presence_attr(assigns.invalid),
-      "data-readonly" => presence_attr(assigns.read_only)
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "data-readonly" => presence_attr(Map.get(assigns, :read_only))
     })
-    |> maybe_put("tabindex", if(assigns.disabled in [nil, false], do: "0"))
+    |> maybe_put("tabindex", if(Map.get(assigns, :disabled) in [nil, false], do: "0"))
   end
 
-  @spec value_text(ValueText.t()) :: map()
+  @spec value_text(map()) :: map()
   def value_text(assigns) do
     Connect.part("slider", :value_text, assigns, %{
-      "dir" => assigns.dir
+      "dir" => Map.get(assigns, :dir)
     })
   end
 
-  @spec value(Value.t()) :: map()
+  @spec value(map()) :: map()
   def value(_assigns) do
     %{
       "data-slider-value" => ""
     }
   end
 
-  @spec marker_group(MarkerGroup.t()) :: map()
+  @spec marker_group(map()) :: map()
   def marker_group(assigns) do
     Connect.part("slider", :marker_group, assigns, %{
-      "dir" => assigns.dir
+      "dir" => Map.get(assigns, :dir)
     })
   end
 
-  @spec marker(Marker.t()) :: map()
+  @spec marker(map()) :: map()
   def marker(assigns) do
-    values = effective_values(assigns.slider_value)
+    values = effective_values(Map.get(assigns, :slider_value))
     {lo, hi} = Enum.min_max(values)
     min = Map.get(assigns, :min, 0)
     max = Map.get(assigns, :max, 100)
@@ -379,18 +364,18 @@ defmodule Corex.Slider.Connect do
     # as in-between vs out.
     state =
       cond do
-        assigns.value < lo -> "under-value"
-        assigns.value > hi -> "over-value"
+        Map.get(assigns, :value) < lo -> "under-value"
+        Map.get(assigns, :value) > hi -> "over-value"
         true -> "at-value"
       end
 
     Connect.part("slider", :marker, assigns, %{
-      "data-value" => format_number(assigns.value),
+      "data-value" => format_number(Map.get(assigns, :value)),
       "data-state" => state,
-      "dir" => assigns.dir,
+      "dir" => Map.get(assigns, :dir),
       "style" =>
-        "#{marker_placement_style(assigns.value, min, max, orient, thumb_alignment)}translate:var(--translate-x) var(--translate-y);#{marker_translate(orient, assigns.dir)}",
-      "data-disabled" => presence_attr(assigns.disabled)
+        "#{marker_placement_style(Map.get(assigns, :value), min, max, orient, thumb_alignment)}translate:var(--translate-x) var(--translate-y);#{marker_translate(orient, Map.get(assigns, :dir))}",
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled))
     })
   end
 end

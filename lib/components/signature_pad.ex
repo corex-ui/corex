@@ -282,19 +282,6 @@ defmodule Corex.SignaturePad do
 
   alias Corex.Selectors
 
-  alias Corex.SignaturePad.Anatomy.{
-    ClearTrigger,
-    Control,
-    Error,
-    Guide,
-    HiddenInput,
-    Label,
-    Path,
-    Props,
-    Root,
-    Segment
-  }
-
   alias Corex.SignaturePad.Connect
   alias Phoenix.LiveView
   alias Phoenix.LiveView.JS
@@ -409,6 +396,7 @@ defmodule Corex.SignaturePad do
     assigns
     |> Corex.FormField.assign_form_field(field)
     |> assign(:paths, paths_value)
+    |> assign(:list_submit, list_submit?(field))
     |> signature_pad_render(true, Phoenix.Component.used_input?(field))
   end
 
@@ -421,10 +409,11 @@ defmodule Corex.SignaturePad do
       assigns
       |> Corex.FormField.require_id!("Corex component (signature-pad)")
       |> then(fn a -> assign(a, :paths, paths_from_paths_attr(a[:paths])) end)
-      |> Corex.FormField.assign_list_submit()
+      |> assign_new(:list_submit, fn -> false end)
+      |> assign_signature_submit()
 
     connect_props =
-      Connect.props(%Props{
+      Connect.props(%{
         id: assigns.id,
         form_field: form_field,
         field_used: field_used,
@@ -458,7 +447,7 @@ defmodule Corex.SignaturePad do
       {@rest}
       {@connect_props}
     >
-      <div {Connect.mounted_root(%Root{id: @id, dir: @dir})}>
+      <div {Connect.mounted_root(%{id: @id, dir: @dir})}>
         <div
           :if={@submit_name}
           data-signature-pad-array-inputs
@@ -494,21 +483,21 @@ defmodule Corex.SignaturePad do
         </div>
         <label
           :if={@label != []}
-          {Connect.mounted_label(%Label{id: @id, dir: @dir})}
+          {Connect.mounted_label(%{id: @id, dir: @dir})}
         >
           {render_slot(@label)}
         </label>
-        <div {Connect.mounted_control(%Control{id: @id, dir: @dir})}>
-          <svg {Connect.mounted_segment(%Segment{id: @id, dir: @dir})} fill={@drawing_fill}>
+        <div {Connect.mounted_control(%{id: @id, dir: @dir})}>
+          <svg {Connect.mounted_segment(%{id: @id, dir: @dir})} fill={@drawing_fill}>
             <path
               :for={{path, idx} <- Enum.with_index(@paths)}
-              {Connect.mounted_path(%Path{id: @id, index: idx})}
+              {Connect.mounted_path(%{id: @id, index: idx})}
               d={path}
             />
           </svg>
           <button
             :if={@clear_trigger != []}
-            {Connect.mounted_clear_trigger(%ClearTrigger{
+            {Connect.mounted_clear_trigger(%{
               id: @id,
               dir: @dir,
               has_paths: has_paths?(@paths),
@@ -520,19 +509,19 @@ defmodule Corex.SignaturePad do
           >
             {render_slot(@clear_trigger)}
           </button>
-          <div {Connect.mounted_guide(%Guide{id: @id, dir: @dir})} />
+          <div {Connect.mounted_guide(%{id: @id, dir: @dir})} />
         </div>
         <input
           value={if(@submit_name, do: "", else: hidden_input_value(@paths))}
-          phx-mounted={Connect.ignore_hidden_input(%HiddenInput{id: @id, dir: @dir, name: @name, form: @form})}
-          {Connect.hidden_input(%HiddenInput{id: @id, dir: @dir, name: if(@submit_name, do: nil, else: @name), form: @form})}
+          phx-mounted={Connect.ignore_hidden_input(%{id: @id, dir: @dir, name: @name, form: @form})}
+          {Connect.hidden_input(%{id: @id, dir: @dir, name: if(@submit_name, do: nil, else: @name), form: @form})}
         />
       </div>
       <div
       :if={!Enum.empty?(@errors)}
       :for={{msg, idx} <- Enum.with_index(@errors)}
       class={Map.get(Enum.at(@error, 0), :class)}
-      {Connect.mounted_error(%Error{id: @id, index: idx})}
+      {Connect.mounted_error(%{id: @id, index: idx})}
     >
       {render_slot(@error, msg)}
     </div>
@@ -607,6 +596,36 @@ defmodule Corex.SignaturePad do
 
   defp hidden_input_value([]), do: ""
   defp hidden_input_value(paths) when is_list(paths), do: Enum.join(paths, "\n")
+
+  defp assign_signature_submit(assigns) do
+    if list_submit?(assigns) do
+      Corex.FormField.assign_list_submit(assigns)
+    else
+      assign(assigns, :submit_name, nil)
+    end
+  end
+
+  defp list_submit?(%Phoenix.HTML.FormField{} = field) do
+    is_list(field.value) or list_name?(field.name) or array_schema_field?(field)
+  end
+
+  defp list_submit?(assigns) when is_map(assigns) do
+    Map.get(assigns, :list_submit, false) or list_name?(Map.get(assigns, :name))
+  end
+
+  defp array_schema_field?(%Phoenix.HTML.FormField{form: form, field: field_name}) do
+    schema_module = schema_module(form.source)
+
+    is_atom(schema_module) and function_exported?(schema_module, :__schema__, 2) and
+      match?({:array, _}, schema_module.__schema__(:type, field_name))
+  end
+
+  defp schema_module(%{data: %{__struct__: module}}), do: module
+  defp schema_module(%{__struct__: module}), do: module
+  defp schema_module(_), do: nil
+
+  defp list_name?(name) when is_binary(name), do: String.ends_with?(name, "[]")
+  defp list_name?(_), do: false
 
   defp path_d_strings(s) when is_binary(s) do
     s

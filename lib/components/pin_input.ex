@@ -146,8 +146,6 @@ defmodule Corex.PinInput do
 
   import Corex.Component, only: [form_control_attrs: 0]
 
-  alias Corex.PinInput.Anatomy.{Control, HiddenInput, Input, Label, Props, Root}
-
   alias Corex.PinInput.Connect
 
   alias Corex.PinInput.Translation
@@ -230,20 +228,9 @@ defmodule Corex.PinInput do
     assigns =
       assigns
       |> assign(:value_str, Enum.join(assigns.value))
-      |> Corex.FormField.assign_list_submit()
-
-    padded_digits = padded_pin_digits(assigns.value, assigns.count)
-
-    assigns =
-      assigns
-      |> assign(:padded_digits, padded_digits)
-      |> assign(
-        :array_input_name,
-        pin_array_input_name(assigns.field_used, padded_digits, assigns.submit_name)
-      )
       |> assign(
         :connect_props,
-        Connect.props(%Props{
+        Connect.props(%{
           id: assigns.id,
           form_field: assigns.form_field,
           field_used: assigns.field_used,
@@ -267,8 +254,7 @@ defmodule Corex.PinInput do
           on_value_change: assigns.on_value_change,
           on_value_change_client: assigns.on_value_change_client,
           on_value_complete: assigns.on_value_complete,
-          on_value_complete_client: assigns.on_value_complete_client,
-          submit_name: assigns.submit_name
+          on_value_complete_client: assigns.on_value_complete_client
         })
       )
 
@@ -280,19 +266,19 @@ defmodule Corex.PinInput do
       {@rest}
       {@connect_props}
     >
-      <div {Connect.mounted_root(%Root{id: @id, dir: @dir, orientation: @orientation, read_only: @read_only})}>
-        <label :if={@label != []} {Connect.mounted_label(%Label{id: @id, dir: @dir, orientation: @orientation})}>
+      <div {Connect.mounted_root(%{id: @id, dir: @dir, orientation: @orientation, read_only: @read_only})}>
+        <label :if={@label != []} {Connect.mounted_label(%{id: @id, dir: @dir, orientation: @orientation})}>
           {render_slot(@label)}
         </label>
-        <input {Connect.mounted_hidden_input(%HiddenInput{id: @id, name: @name, value: @value_str})} />
-        <div {Connect.mounted_control(%Control{id: @id, dir: @dir, orientation: @orientation})}>
+        <input {Connect.mounted_hidden_input(%{id: @id, name: @name, value: @value_str})} />
+        <div {Connect.mounted_control(%{id: @id, dir: @dir, orientation: @orientation})}>
           <input
             :for={i <- 0..(@count - 1)}
             type="text"
             inputmode={@type}
             maxlength="1"
             autocomplete={if(@otp, do: "one-time-code", else: "off")}
-            {Connect.mounted_input(%Input{id: @id, index: i, aria_label: Corex.Gettext.gettext(@translation.digit, digit: i + 1), dir: @dir, orientation: @orientation})}
+            {Connect.mounted_input(%{id: @id, index: i, aria_label: Corex.Gettext.gettext(@translation.digit, digit: i + 1), dir: @dir, orientation: @orientation})}
           />
         </div>
       </div>
@@ -300,14 +286,6 @@ defmodule Corex.PinInput do
     </div>
     """
   end
-
-  defp padded_pin_digits(value, count) when is_list(value) do
-    digits = Enum.map(value, &to_string/1)
-    missing = max(0, count - length(digits))
-    (digits ++ List.duplicate("", missing)) |> Enum.take(count)
-  end
-
-  defp pin_array_input_name(_field_used, _digits, submit_name), do: submit_name
 
   defp form_field_to_pin_list(%Phoenix.HTML.FormField{} = field) do
     case field.value do

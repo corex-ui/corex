@@ -172,17 +172,6 @@ defmodule Corex.FileUpload do
 
   import Corex.Api.Doc
 
-  alias Corex.FileUpload.Anatomy.{
-    Dropzone,
-    HiddenInput,
-    InputSentinel,
-    ItemGroup,
-    Label,
-    Props,
-    Root,
-    Trigger
-  }
-
   alias Corex.FileUpload.Connect
   alias Corex.FileUpload.Translation
   alias Corex.Selectors
@@ -344,7 +333,7 @@ defmodule Corex.FileUpload do
       phx-hook="FileUpload"
       {Corex.Hook.loading()}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         form_field: @form_field,
         field_used: @field_used,
@@ -378,37 +367,37 @@ defmodule Corex.FileUpload do
       >
         {render_slot(@close)}
       </template>
-      <div {Connect.mounted_root(%Root{id: @id, dir: @dir, read_only: @read_only})}>
-        <label :if={@label != []} {Connect.mounted_label(%Label{id: @id, dir: @dir})}>
+      <div {Connect.mounted_root(%{id: @id, dir: @dir, read_only: @read_only})}>
+        <label :if={@label != []} {Connect.mounted_label(%{id: @id, dir: @dir})}>
           {render_slot(@label)}
         </label>
         <div data-file-upload-region>
           <input
             :if={@name}
             phx-mounted={
-              Connect.ignore_input_sentinel(%InputSentinel{id: @id, name: @sentinel_name, form: @form})
+              Connect.ignore_input_sentinel(%{id: @id, name: @sentinel_name, form: @form})
             }
-            {Connect.input_sentinel(%InputSentinel{id: @id, name: @sentinel_name, form: @form})}
+            {Connect.input_sentinel(%{id: @id, name: @sentinel_name, form: @form})}
           />
           <input
             phx-mounted={
-              Connect.ignore_hidden_input(%HiddenInput{
+              Connect.ignore_hidden_input(%{
                 id: @id,
                 disabled: @disabled,
                 name: @name,
                 form: @form
               })
             }
-            {Connect.hidden_input(%HiddenInput{id: @id, disabled: @disabled, name: @name, form: @form})}
+            {Connect.hidden_input(%{id: @id, disabled: @disabled, name: @name, form: @form})}
           />
-          <div {Connect.mounted_dropzone(%Dropzone{id: @id})}>
+          <div {Connect.mounted_dropzone(%{id: @id})}>
             <%= if @dropzone != [] do %>
               {render_slot(@dropzone)}
             <% else %>
               <span>{@translation.dropzone}</span>
             <% end %>
           </div>
-          <button {Connect.mounted_trigger(%Trigger{id: @id, dir: @dir})}>
+          <button {Connect.mounted_trigger(%{id: @id, dir: @dir})}>
             <%= if @open != [] do %>
               {render_slot(@open)}
             <% else %>
@@ -419,14 +408,14 @@ defmodule Corex.FileUpload do
         <ul
           phx-update="ignore"
           phx-mounted={
-            Connect.ignore_item_group(%ItemGroup{
+            Connect.ignore_item_group(%{
               id: @id,
               type: "accepted",
               dir: @dir,
               disabled: @disabled
             })
           }
-          {Connect.item_group(%ItemGroup{id: @id, type: "accepted", dir: @dir, disabled: @disabled})}
+          {Connect.item_group(%{id: @id, type: "accepted", dir: @dir, disabled: @disabled})}
         >
         </ul>
       </div>

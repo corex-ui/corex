@@ -389,20 +389,6 @@ defmodule Corex.Menu do
   use Corex.Api.Imports, to: Corex.Menu.Api
 
   import Corex.Api.Doc
-
-  alias Corex.Menu.Anatomy.{
-    Content,
-    Group,
-    GroupLabel,
-    Indicator,
-    Item,
-    Positioner,
-    Props,
-    Root,
-    Trigger
-  }
-
-  alias Corex.Menu.Anatomy.List, as: MenuList
   alias Corex.Menu.Connect
   alias Corex.Positioning
 
@@ -562,7 +548,7 @@ defmodule Corex.Menu do
       phx-mounted={Connect.ignore_hook(@id)}
       data-loading
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         close_on_select: @close_on_select,
         loop_focus: @loop_focus,
@@ -580,8 +566,8 @@ defmodule Corex.Menu do
         positioning: @positioning
       })}
     >
-      <div {Connect.mounted_root(%Root{id: @id, dir: @dir, orientation: @orientation})}>
-        <button phx-mounted={Connect.ignore_trigger(%Trigger{id: @id, disabled: @disabled, dir: @dir, orientation: @orientation})} {Connect.trigger(%Trigger{
+      <div {Connect.mounted_root(%{id: @id, dir: @dir, orientation: @orientation})}>
+        <button phx-mounted={Connect.ignore_trigger(%{id: @id, disabled: @disabled, dir: @dir, orientation: @orientation})} {Connect.trigger(%{
           id: @id,
           disabled: @disabled,
           dir: @dir,
@@ -592,21 +578,21 @@ defmodule Corex.Menu do
           </span>
           <span
             :if={@indicator != []}
-            {Connect.mounted_indicator(%Indicator{id: @id, dir: @dir, orientation: @orientation})}
+            {Connect.mounted_indicator(%{id: @id, dir: @dir, orientation: @orientation})}
           >
             {render_slot(@indicator)}
           </span>
         </button>
 
-        <div {Connect.mounted_positioner(%Positioner{id: @id, dir: @dir, orientation: @orientation})}>
-          <div {Connect.mounted_content(%Content{id: @id, dir: @dir, orientation: @orientation})}>
-            <div {Connect.mounted_list(%MenuList{id: @id, dir: @dir, orientation: @orientation})}>
+        <div {Connect.mounted_positioner(%{id: @id, dir: @dir, orientation: @orientation})}>
+          <div {Connect.mounted_content(%{id: @id, dir: @dir, orientation: @orientation})}>
+            <div {Connect.mounted_list(%{id: @id, dir: @dir, orientation: @orientation})}>
             <div
               :for={{:group, group_id, group_label, group_items} <- @menu_group_entries}
-              {Connect.mounted_item_group(%Group{id: @id, group_id: group_id, dir: @dir, orientation: @orientation})}
+              {Connect.mounted_item_group(%{id: @id, group_id: group_id, dir: @dir, orientation: @orientation})}
             >
               <div
-                {Connect.mounted_item_group_label(%GroupLabel{id: @id, group_id: group_id, dir: @dir, orientation: @orientation})}
+                {Connect.mounted_item_group_label(%{id: @id, group_id: group_id, dir: @dir, orientation: @orientation})}
               >
                 {group_label}
               </div>
@@ -736,8 +722,8 @@ defmodule Corex.Menu do
       phx-hook="Menu"
       phx-mounted={Connect.ignore_hook(@nested_id)}
       data-loading
-      {Connect.nested_menu(%Root{id: @nested_id, dir: @dir, orientation: @orientation})}
-      {Connect.props(%Props{
+      {Connect.nested_menu(%{id: @nested_id, dir: @dir, orientation: @orientation})}
+      {Connect.props(%{
         id: @nested_id,
         close_on_select: @close_on_select,
         loop_focus: @loop_focus,
@@ -755,16 +741,16 @@ defmodule Corex.Menu do
         positioning: @positioning
       })}
     >
-      <div {Connect.mounted_root(%Root{id: @nested_id, dir: @dir, orientation: @orientation})}>
-        <div {Connect.mounted_positioner(%Positioner{id: @nested_id, dir: @dir, orientation: @orientation})}>
-          <div {Connect.mounted_content(%Content{id: @nested_id, dir: @dir, orientation: @orientation})}>
-            <div {Connect.mounted_list(%MenuList{id: @nested_id, dir: @dir, orientation: @orientation})}>
+      <div {Connect.mounted_root(%{id: @nested_id, dir: @dir, orientation: @orientation})}>
+        <div {Connect.mounted_positioner(%{id: @nested_id, dir: @dir, orientation: @orientation})}>
+          <div {Connect.mounted_content(%{id: @nested_id, dir: @dir, orientation: @orientation})}>
+            <div {Connect.mounted_list(%{id: @nested_id, dir: @dir, orientation: @orientation})}>
             <div
               :for={{:group, group_id, group_label, group_items} <- @nested_group_entries}
-              {Connect.mounted_item_group(%Group{id: @nested_id, group_id: group_id, dir: @dir, orientation: @orientation})}
+              {Connect.mounted_item_group(%{id: @nested_id, group_id: group_id, dir: @dir, orientation: @orientation})}
             >
               <div
-                {Connect.mounted_item_group_label(%GroupLabel{id: @nested_id, group_id: group_id, dir: @dir, orientation: @orientation})}
+                {Connect.mounted_item_group_label(%{id: @nested_id, group_id: group_id, dir: @dir, orientation: @orientation})}
               >
                 {group_label}
               </div>
@@ -855,7 +841,7 @@ defmodule Corex.Menu do
   end
 
   defp menu_item_struct(menu_id, dir, orientation, item) do
-    %Item{
+    %{
       id: menu_id,
       value: item.value,
       to: Map.get(item, :to),

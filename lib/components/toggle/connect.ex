@@ -13,18 +13,18 @@ defmodule Corex.Toggle.Connect do
 
   alias Corex.Spec.Connect
 
-  alias Corex.Toggle.Anatomy.{Indicator, Props, Root}
-
-  @spec props(Props.t()) :: map()
+  @spec props(map()) :: map()
   def props(assigns) do
     %{
-      "id" => assigns.id,
-      "data-controlled" => presence_attr(assigns.controlled),
-      "data-pressed" => pressed_controlled_attr(assigns.controlled, assigns.pressed),
-      "data-default-pressed" => pressed_default_attr(assigns.controlled, assigns.pressed),
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-on-pressed-change" => assigns.on_pressed_change,
-      "data-on-pressed-change-client" => assigns.on_pressed_change_client
+      "id" => Map.get(assigns, :id),
+      "data-controlled" => presence_attr(Map.get(assigns, :controlled)),
+      "data-pressed" =>
+        pressed_controlled_attr(Map.get(assigns, :controlled), Map.get(assigns, :pressed)),
+      "data-default-pressed" =>
+        pressed_default_attr(Map.get(assigns, :controlled), Map.get(assigns, :pressed)),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-on-pressed-change" => Map.get(assigns, :on_pressed_change),
+      "data-on-pressed-change-client" => Map.get(assigns, :on_pressed_change_client)
     }
     |> put_data_dir_attr_from_assigns(assigns)
   end
@@ -38,21 +38,21 @@ defmodule Corex.Toggle.Connect do
     if pressed, do: "true", else: nil
   end
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
     Connect.part("toggle", :root, assigns, %{
       "type" => "button",
-      "data-pressed" => presence_attr(assigns.pressed),
-      "data-disabled" => assigns.disabled
+      "data-pressed" => presence_attr(Map.get(assigns, :pressed)),
+      "data-disabled" => Map.get(assigns, :disabled)
     })
     |> put_dir_attr_from_assigns(assigns)
   end
 
-  @spec indicator(Indicator.t()) :: map()
+  @spec indicator(map()) :: map()
   def indicator(assigns) do
     Connect.part("toggle", :indicator, assigns, %{
-      "data-pressed" => presence_attr(assigns.pressed),
-      "data-disabled" => assigns.disabled
+      "data-pressed" => presence_attr(Map.get(assigns, :pressed)),
+      "data-disabled" => Map.get(assigns, :disabled)
     })
     |> put_dir_attr_from_assigns(assigns)
   end

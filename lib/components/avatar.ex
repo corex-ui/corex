@@ -191,8 +191,6 @@ defmodule Corex.Avatar do
 
   import Corex.Api.Doc
 
-  alias Corex.Avatar.Anatomy.{Fallback, Image, Props, Root, Skeleton}
-
   alias Corex.Avatar.Connect
 
   alias Corex.Selectors
@@ -265,7 +263,7 @@ defmodule Corex.Avatar do
       data-src={@src}
       {Corex.Hook.loading()}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         dir: @dir,
         on_status_change: @on_status_change,
@@ -273,22 +271,22 @@ defmodule Corex.Avatar do
       })}
     >
       <div
-        {Connect.mounted_root(%Root{id: @id, dir: @dir})}
+        {Connect.mounted_root(%{id: @id, dir: @dir})}
       >
         <span
-          {Connect.mounted_fallback(%Fallback{id: @id, dir: @dir})}
+          {Connect.mounted_fallback(%{id: @id, dir: @dir})}
         >
           {if @value != [], do: render_slot(@value, @src), else: render_slot(@fallback)}
         </span>
         <img
           :if={@src}
-          phx-mounted={Connect.ignore_image(%Image{id: @id, src: @src, dir: @dir})}
+          phx-mounted={Connect.ignore_image(%{id: @id, src: @src, dir: @dir})}
           alt={@alt}
-          {Connect.image(%Image{id: @id, src: @src, dir: @dir})}
+          {Connect.image(%{id: @id, src: @src, dir: @dir})}
         />
         <span
           :if={@src}
-          {Connect.mounted_skeleton(%Skeleton{id: @id})}
+          {Connect.mounted_skeleton(%{id: @id})}
         />
       </div>
     </div>

@@ -35,24 +35,14 @@ defmodule Corex.Checkbox.Connect do
   alias Corex.Spec
   alias Corex.Spec.Connect
 
-  alias Corex.Checkbox.Anatomy.{
-    Control,
-    HiddenInput,
-    Indeterminate,
-    Indicator,
-    Label,
-    Props,
-    Root
-  }
-
   alias Corex.Checkable.Connect, as: CheckableConnect
 
-  @spec props(Props.t()) :: map()
-  def props(%Props{} = assigns), do: CheckableConnect.props(assigns, "checkbox")
+  @spec props(map()) :: map()
+  def props(assigns), do: CheckableConnect.props(assigns, "checkbox")
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
-    state = visual_state(assigns.checked)
+    state = visual_state(Map.get(assigns, :checked))
     orientation = Map.get(assigns, :orientation, "horizontal")
 
     Connect.part("checkbox", :root, assigns, %{
@@ -62,17 +52,17 @@ defmodule Corex.Checkbox.Connect do
       "data-state" => state,
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
     })
-    |> put_dir_attr(assigns.dir)
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  @spec hidden_input(HiddenInput.t()) :: map()
+  @spec hidden_input(map()) :: map()
   def hidden_input(assigns) do
     CheckableConnect.hidden_input(assigns, "checkbox", input_value: "true")
   end
 
-  @spec control(Control.t()) :: map()
+  @spec control(map()) :: map()
   def control(assigns) do
-    state = visual_state(assigns.checked)
+    state = visual_state(Map.get(assigns, :checked))
     orientation = Map.get(assigns, :orientation, "horizontal")
 
     Connect.part("checkbox", :control, assigns, %{
@@ -80,42 +70,42 @@ defmodule Corex.Checkbox.Connect do
       "aria-hidden" => "true",
       "data-state" => state
     })
-    |> put_dir_attr(assigns.dir)
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  @spec label(Label.t()) :: map()
+  @spec label(map()) :: map()
   def label(assigns) do
-    state = visual_state(assigns.checked)
+    state = visual_state(Map.get(assigns, :checked))
     orientation = Map.get(assigns, :orientation, "horizontal")
 
     Connect.part("checkbox", :label, assigns, %{
       "data-orientation" => orientation,
       "data-state" => state
     })
-    |> put_dir_attr(assigns.dir)
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  @spec indicator(Indicator.t()) :: map()
+  @spec indicator(map()) :: map()
   def indicator(assigns) do
-    state = visual_state(assigns.checked)
+    state = visual_state(Map.get(assigns, :checked))
     orientation = Map.get(assigns, :orientation, "horizontal")
 
     Connect.part("checkbox", :indicator, assigns, %{
       "data-orientation" => orientation,
       "data-state" => state
     })
-    |> put_dir_attr(assigns.dir)
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  @spec indeterminate(Indeterminate.t()) :: map()
+  @spec indeterminate(map()) :: map()
   def indeterminate(assigns) do
-    state = visual_state(assigns.checked)
+    state = visual_state(Map.get(assigns, :checked))
     orientation = Map.get(assigns, :orientation, "horizontal")
 
     Connect.part("checkbox", :indeterminate, assigns, %{
       "data-orientation" => orientation,
       "data-state" => state
     })
-    |> put_dir_attr(assigns.dir)
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 end

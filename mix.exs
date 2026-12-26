@@ -397,9 +397,6 @@ defmodule Corex.MixProject do
         Corex.Animation.Scale,
         Corex.Animation.Height
       ],
-      Anatomy: [
-        Corex.Marquee.Anatomy.Content
-      ],
       DataTable: [
         Corex.DataTable.Sort,
         Corex.DataTable.Selection

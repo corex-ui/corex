@@ -99,11 +99,15 @@ Zag.
 
 ## Forms
 
-`field={@form[:x]}` copies Phoenix form field data. The submitted control is
-Zag's hidden input or hidden select. Select no longer renders a parallel
-value input. Radio group names Zag's per-item radio inputs. Pin input posts
-the joined digits on Zag's hidden input, so a pin field is a string.
-Passing `field` makes the component controlled.
+`field={@form[:x]}` copies Phoenix form field data. Scalar fields submit
+through Zag's hidden input or hidden select. Select no longer renders a
+parallel value input. Radio group names Zag's per-item radio inputs. Pin
+input posts the joined digits on Zag's hidden input, so a pin field is a
+string. Editable names Zag's input. Date picker single keeps one named
+Corex value input. List fields (`{:array, ...}`) still post `name[]` for
+tags, multiple combobox, date-picker multiple/range, and array signature.
+A string signature field posts Zag's hidden input. Passing `field` makes
+the component controlled.
 
 ## Controlled mode
 

@@ -207,7 +207,6 @@ defmodule Corex.Toggle do
   import Corex.Api.Doc
 
   alias Corex.Selectors
-  alias Corex.Toggle.Anatomy.{Indicator, Props, Root}
   alias Corex.Toggle.Connect
   alias Phoenix.LiveView
   alias Phoenix.LiveView.JS
@@ -251,7 +250,7 @@ defmodule Corex.Toggle do
       phx-hook="Toggle"
       {Corex.Hook.loading()}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         controlled: @controlled,
         pressed: @pressed,
@@ -262,12 +261,12 @@ defmodule Corex.Toggle do
       })}
     >
       <button
-        {Connect.mounted_root(%Root{id: @id, dir: @dir, pressed: @pressed, disabled: @disabled})}
+        {Connect.mounted_root(%{id: @id, dir: @dir, pressed: @pressed, disabled: @disabled})}
       >
         <span
           :if={@indicator != []}
           class={Map.get(Enum.at(@indicator, 0), :class)}
-          {Connect.mounted_indicator(%Indicator{id: @id, dir: @dir, pressed: @pressed, disabled: @disabled})}
+          {Connect.mounted_indicator(%{id: @id, dir: @dir, pressed: @pressed, disabled: @disabled})}
         >
           {render_slot(@indicator)}
         </span>

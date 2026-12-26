@@ -3,7 +3,6 @@ defmodule Corex.AccordionTest do
   import Phoenix.Component
 
   alias Corex.Accordion
-  alias Corex.Accordion.Anatomy.Props
   alias Corex.Accordion.Connect
 
   describe "accordion/1" do
@@ -344,12 +343,12 @@ defmodule Corex.AccordionTest do
 
   describe "Connect.props/1" do
     test "maps multiple and collapsible to data attributes" do
-      props_false = %Props{id: "a", multiple: false, collapsible: false, value: []}
+      props_false = %{id: "a", multiple: false, collapsible: false, value: []}
       m = Connect.props(props_false)
       assert m["data-multiple"] == nil
       assert m["data-collapsible"] == nil
 
-      props_true = %Props{id: "b", multiple: true, collapsible: true, value: ["item-0"]}
+      props_true = %{id: "b", multiple: true, collapsible: true, value: ["item-0"]}
       m2 = Connect.props(props_true)
       assert m2["data-multiple"] == ""
       assert m2["data-collapsible"] == ""
@@ -357,7 +356,7 @@ defmodule Corex.AccordionTest do
 
     test "includes event attribute names when set" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "c",
           value: [],
           on_value_change: "v",
@@ -374,7 +373,7 @@ defmodule Corex.AccordionTest do
 
     test "does not merge animation_options when animation is not js" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "d",
           value: [],
           animation: "custom",

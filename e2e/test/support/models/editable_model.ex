@@ -190,9 +190,9 @@ defmodule E2eWeb.EditableModel do
       session,
       """
       (function () {
-        const hidden = document.getElementById(#{host_json} + "-value");
+        const hidden = document.querySelector("#" + CSS.escape(#{host_json}) + " [data-editable-input]");
         if (!hidden) {
-          throw new Error("missing hidden form input #" + #{host_json} + "-value");
+          throw new Error("missing editable input for #" + #{host_json});
         }
         if (hidden.value !== #{expected_json}) {
           throw new Error(
@@ -215,10 +215,10 @@ defmodule E2eWeb.EditableModel do
       session,
       """
       (function () {
-        const hidden = document.getElementById(#{host_json} + "-value");
+        const hidden = document.querySelector("#" + CSS.escape(#{host_json}) + " [data-editable-input]");
         const form = hidden?.closest("form");
         if (!form || !hidden) {
-          throw new Error("missing form or hidden input for " + #{host_json});
+          throw new Error("missing form or editable input for " + #{host_json});
         }
         const sent = String(new FormData(form).get(hidden.getAttribute("name")));
         if (sent !== #{expected_json}) {

@@ -302,7 +302,6 @@ defmodule Corex.DatePicker do
   use Corex.Component, :form
 
   import Corex.Api.Doc
-  alias Corex.DatePicker.Anatomy
   alias Corex.DatePicker.Connect
   alias Corex.DatePicker.Translation, as: DatePickerTranslation
   alias Corex.Selectors
@@ -525,7 +524,7 @@ defmodule Corex.DatePicker do
     assign(
       assigns,
       :connect_props,
-      Connect.props(%Anatomy.Props{
+      Connect.props(%{
         id: assigns.id,
         form_field: assigns.form_field,
         field_used: assigns.field_used,
@@ -585,14 +584,14 @@ defmodule Corex.DatePicker do
       {@rest}
       {@connect_props}
     >
-      <div {Connect.mounted_root(%Anatomy.Root{id: @id, dir: @dir, read_only: @read_only})}>
+      <div {Connect.mounted_root(%{id: @id, dir: @dir, read_only: @read_only})}>
         <label
           :if={@label != []}
-          {Connect.mounted_label(%Anatomy.Label{id: @id, dir: @dir})}
+          {Connect.mounted_label(%{id: @id, dir: @dir})}
         >
           {render_slot(@label)}
         </label>
-        <div {Connect.mounted_control(%Anatomy.Control{id: @id, dir: @dir})}>
+        <div {Connect.mounted_control(%{id: @id, dir: @dir})}>
           <div
             :if={@array_form_submit}
             data-date-picker-array-inputs
@@ -641,26 +640,26 @@ defmodule Corex.DatePicker do
             <div data-date-picker-control-inputs data-range>
               <span data-date-picker-range-label id={"#{@id}-range-start-label"}>{@translation.range_start}</span>
               <input
-                {Connect.mounted_input(%Anatomy.Input{id: @id, dir: @dir, index: 0})}
+                {Connect.mounted_input(%{id: @id, dir: @dir, index: 0})}
                 aria-labelledby={@id <> "-range-start-label"}
                 aria-label={@translation.input}
               />
               <span data-date-picker-range-label id={"#{@id}-range-end-label"}>{@translation.range_end}</span>
               <input
-                {Connect.mounted_input(%Anatomy.Input{id: @id, dir: @dir, index: 1})}
+                {Connect.mounted_input(%{id: @id, dir: @dir, index: 1})}
                 aria-labelledby={@id <> "-range-end-label"}
                 aria-label={@translation.input}
               />
             </div>
           <% else %>
             <input
-              {Connect.mounted_input(%Anatomy.Input{id: @id, dir: @dir, index: 0})}
+              {Connect.mounted_input(%{id: @id, dir: @dir, index: 0})}
               aria-label={@translation.input}
             />
           <% end %>
           <button
             :if={@trigger != []}
-            {Connect.mounted_trigger(%Anatomy.Trigger{id: @id, dir: @dir})}
+            {Connect.mounted_trigger(%{id: @id, dir: @dir})}
             aria-label={@translation.open_calendar}
           >
             {render_slot(@trigger)}
@@ -670,14 +669,14 @@ defmodule Corex.DatePicker do
           :if={@error != []}
           :for={{msg, idx} <- Enum.with_index(@errors)}
           class={Map.get(Enum.at(@error, 0), :class)}
-          {Connect.mounted_error(%Anatomy.Error{id: @id, index: idx})}
+          {Connect.mounted_error(%{id: @id, index: idx})}
         >
           {render_slot(@error, msg)}
         </div>
         <div
-          {Connect.mounted_positioner(%Anatomy.Positioner{id: @id, dir: @dir, positioning: @positioning})}
+          {Connect.mounted_positioner(%{id: @id, dir: @dir, positioning: @positioning})}
         >
-          <div {Connect.mounted_content(%Anatomy.Content{id: @id, dir: @dir})}>
+          <div {Connect.mounted_content(%{id: @id, dir: @dir})}>
             <div id={@id <> "-day-view"} data-date-picker-day-view hidden>
               <div data-date-picker-view-control data-view="day">
                 <button
@@ -739,7 +738,7 @@ defmodule Corex.DatePicker do
                 >
                 {render_slot(@previous_trigger)}
                 </button>
-                <span {Connect.mounted_decade(%Anatomy.Decade{id: @id, dir: @dir || "ltr"})}></span>
+                <span {Connect.mounted_decade(%{id: @id, dir: @dir || "ltr"})}></span>
                 <button
                   phx-mounted={Connect.ignore_view_next(%{id: @id, view: "year"})}
                   {Connect.view_next(%{id: @id, view: "year", dir: @dir || "ltr"})}

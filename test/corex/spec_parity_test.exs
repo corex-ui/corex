@@ -20,13 +20,13 @@ defmodule Corex.SpecParityTest do
   @pairs [
     {"toggle", nil, "root"},
     {"toggle", nil, "indicator"},
-    {"slider", Corex.Slider.Anatomy.Root, "root"},
-    {"slider", Corex.Slider.Anatomy.Label, "label"},
-    {"slider", Corex.Slider.Anatomy.Control, "control"},
-    {"slider", Corex.Slider.Anatomy.Track, "track"},
-    {"slider", Corex.Slider.Anatomy.Range, "range"},
-    {"slider", Corex.Slider.Anatomy.Thumb, "thumb"},
-    {"slider", Corex.Slider.Anatomy.ValueText, "value-text"}
+    {"slider", nil, "root"},
+    {"slider", nil, "label"},
+    {"slider", nil, "control"},
+    {"slider", nil, "track"},
+    {"slider", nil, "range"},
+    {"slider", nil, "thumb"},
+    {"slider", nil, "value-text"}
   ]
 
   for {scope, _module, part} <- @pairs do

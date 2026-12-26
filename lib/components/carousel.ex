@@ -309,18 +309,6 @@ defmodule Corex.Carousel do
 
   import Corex.Api.Doc
 
-  alias Corex.Carousel.Anatomy.{
-    Control,
-    Indicator,
-    IndicatorGroup,
-    Item,
-    ItemGroup,
-    NextTrigger,
-    PrevTrigger,
-    Props,
-    Root
-  }
-
   alias Corex.Carousel.Connect
   alias Corex.Carousel.Utils
 
@@ -438,7 +426,7 @@ defmodule Corex.Carousel do
       {Corex.Hook.loading()}
       data-slide-count={@slide_count}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         slide_count: @slide_count,
         page: @page,
@@ -463,14 +451,14 @@ defmodule Corex.Carousel do
         render_slot(@inner_block, @ctx)
       end}
       <div :if={not @compound}
-        {Connect.mounted_root(%Root{id: @id, dir: @dir, orientation: @orientation, slides_per_page: @slides_per_page, spacing: @spacing, aria_label: @aria_label})}
+        {Connect.mounted_root(%{id: @id, dir: @dir, orientation: @orientation, slides_per_page: @slides_per_page, spacing: @spacing, aria_label: @aria_label})}
       >
         <div
-          {Connect.mounted_viewport(%ItemGroup{id: @id, orientation: @orientation, dir: @dir})}
+          {Connect.mounted_viewport(%{id: @id, orientation: @orientation, dir: @dir})}
         >
           <div
             :for={{item, i} <- Enum.with_index(@items)}
-            {Connect.mounted_item(%Item{id: @id, index: i, orientation: @orientation, slide_count: @slide_count})}
+            {Connect.mounted_item(%{id: @id, index: i, orientation: @orientation, slide_count: @slide_count})}
             data-index={i}
           >
             <%= if @has_item_slot do %>
@@ -481,28 +469,28 @@ defmodule Corex.Carousel do
           </div>
         </div>
         <div
-          {Connect.mounted_control(%Control{id: @id, orientation: @orientation})}
+          {Connect.mounted_control(%{id: @id, orientation: @orientation})}
         >
           <button
             type="button"
-            {Connect.mounted_previous_trigger(%PrevTrigger{id: @id, disabled: @prev_disabled})}
+            {Connect.mounted_previous_trigger(%{id: @id, disabled: @prev_disabled})}
           >
             {render_slot(@previous_trigger)}
           </button>
           <div
-            {Connect.mounted_indicator_group(%IndicatorGroup{id: @id, orientation: @orientation, dir: @dir})}
+            {Connect.mounted_indicator_group(%{id: @id, orientation: @orientation, dir: @dir})}
           >
             <button
               :for={i <- 0..(max(0, @total_pages - 1))}
               type="button"
-              {Connect.mounted_indicator(%Indicator{id: @id, index: i, orientation: @orientation, dir: @dir, page: @page})}
+              {Connect.mounted_indicator(%{id: @id, index: i, orientation: @orientation, dir: @dir, page: @page})}
               data-index={i}
               aria-label={"Go to page #{i + 1}"}
             ></button>
           </div>
           <button
             type="button"
-            {Connect.mounted_next_trigger(%NextTrigger{id: @id, disabled: @next_disabled})}
+            {Connect.mounted_next_trigger(%{id: @id, disabled: @next_disabled})}
           >
             {render_slot(@next_trigger)}
           </button>
@@ -518,7 +506,7 @@ defmodule Corex.Carousel do
   slot(:inner_block, required: true)
 
   def carousel_root(assigns) do
-    root = %Root{
+    root = %{
       id: assigns.ctx.id,
       dir: assigns.ctx.dir,
       orientation: assigns.ctx.orientation,
@@ -542,7 +530,7 @@ defmodule Corex.Carousel do
   slot(:inner_block, required: true)
 
   def carousel_viewport(assigns) do
-    ig = %ItemGroup{
+    ig = %{
       id: assigns.ctx.id,
       orientation: assigns.ctx.orientation,
       dir: assigns.ctx.dir
@@ -564,7 +552,7 @@ defmodule Corex.Carousel do
   slot(:inner_block, required: true)
 
   def carousel_item(assigns) do
-    item = %Item{
+    item = %{
       id: assigns.ctx.id,
       index: assigns.index,
       orientation: assigns.ctx.orientation,
@@ -590,7 +578,7 @@ defmodule Corex.Carousel do
   slot(:inner_block, required: true)
 
   def carousel_control(assigns) do
-    ctl = %Control{id: assigns.ctx.id, orientation: assigns.ctx.orientation}
+    ctl = %{id: assigns.ctx.id, orientation: assigns.ctx.orientation}
     assigns = assign(assigns, :ctl, ctl)
 
     ~H"""
@@ -606,7 +594,7 @@ defmodule Corex.Carousel do
   slot(:inner_block, required: true)
 
   def carousel_previous_trigger(assigns) do
-    pt = %PrevTrigger{id: assigns.ctx.id, disabled: assigns.ctx.prev_disabled}
+    pt = %{id: assigns.ctx.id, disabled: assigns.ctx.prev_disabled}
     assigns = assign(assigns, :pt, pt)
 
     ~H"""
@@ -622,7 +610,7 @@ defmodule Corex.Carousel do
   slot(:inner_block, required: true)
 
   def carousel_next_trigger(assigns) do
-    nt = %NextTrigger{id: assigns.ctx.id, disabled: assigns.ctx.next_disabled}
+    nt = %{id: assigns.ctx.id, disabled: assigns.ctx.next_disabled}
     assigns = assign(assigns, :nt, nt)
 
     ~H"""
@@ -638,7 +626,7 @@ defmodule Corex.Carousel do
   slot(:inner_block, required: true)
 
   def carousel_indicator_group(assigns) do
-    g = %IndicatorGroup{
+    g = %{
       id: assigns.ctx.id,
       orientation: assigns.ctx.orientation,
       dir: assigns.ctx.dir
@@ -660,7 +648,7 @@ defmodule Corex.Carousel do
   slot(:inner_block, required: false)
 
   def carousel_indicator(assigns) do
-    ind = %Indicator{
+    ind = %{
       id: assigns.ctx.id,
       index: assigns.index,
       orientation: assigns.ctx.orientation,

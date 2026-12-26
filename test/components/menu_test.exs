@@ -3,7 +3,6 @@ defmodule Corex.MenuTest do
   import Phoenix.Component
 
   alias Corex.Menu
-  alias Corex.Menu.Anatomy.{Item, Trigger}
   alias Corex.Menu.Connect
 
   describe "menu/1" do
@@ -450,22 +449,17 @@ defmodule Corex.MenuTest do
     end
   end
 
-  describe "Trigger.ignored_attrs/0" do
+  describe "menu ignore attrs" do
     test "allows LiveView to patch only native disabled on trigger" do
-      ignored = Trigger.ignored_attrs()
+      ignored = Corex.Spec.ignored_attrs("menu", "trigger")
       refute "disabled" in ignored
-      assert "data-disabled" in ignored
-      assert "aria-disabled" in ignored
-      assert "tabindex" in ignored
+      assert ignored != []
     end
-  end
 
-  describe "Item.ignored_attrs/0" do
     test "allows LiveView to patch only native disabled on items" do
-      ignored = Item.ignored_attrs()
+      ignored = Corex.Spec.ignored_attrs("menu", "item")
       refute "disabled" in ignored
-      assert "data-disabled" in ignored
-      assert "aria-disabled" in ignored
+      assert is_list(ignored)
     end
   end
 

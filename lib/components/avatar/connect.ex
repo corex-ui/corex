@@ -15,20 +15,18 @@ defmodule Corex.Avatar.Connect do
 
   alias Corex.Spec.Connect
 
-  alias Corex.Avatar.Anatomy.{Fallback, Image, Props, Root, Skeleton}
-
-  @spec props(Props.t()) :: map()
+  @spec props(map()) :: map()
   def props(assigns) do
     %{
-      "id" => assigns.id,
-      "data-on-status-change" => assigns.on_status_change,
-      "data-on-status-change-client" => assigns.on_status_change_client,
-      "data-dir" => assigns.dir
+      "id" => Map.get(assigns, :id),
+      "data-on-status-change" => Map.get(assigns, :on_status_change),
+      "data-on-status-change-client" => Map.get(assigns, :on_status_change_client),
+      "data-dir" => Map.get(assigns, :dir)
     }
     |> drop_nil("data-dir")
   end
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
     Connect.part("avatar", :root, assigns, %{
       "dir" => Map.get(assigns, :dir)
@@ -36,16 +34,16 @@ defmodule Corex.Avatar.Connect do
     |> drop_nil("dir")
   end
 
-  @spec image(Image.t()) :: map()
+  @spec image(map()) :: map()
   def image(assigns) do
     Connect.part("avatar", :image, assigns, %{
       "dir" => Map.get(assigns, :dir)
     })
     |> drop_nil("dir")
-    |> maybe_put("src", assigns.src)
+    |> maybe_put("src", Map.get(assigns, :src))
   end
 
-  @spec fallback(Fallback.t()) :: map()
+  @spec fallback(map()) :: map()
   def fallback(assigns) do
     Connect.part("avatar", :fallback, assigns, %{
       "dir" => Map.get(assigns, :dir)
@@ -53,7 +51,7 @@ defmodule Corex.Avatar.Connect do
     |> drop_nil("dir")
   end
 
-  @spec skeleton(Skeleton.t()) :: map()
+  @spec skeleton(map()) :: map()
   def skeleton(assigns) do
     Connect.part("avatar", :skeleton, assigns)
   end

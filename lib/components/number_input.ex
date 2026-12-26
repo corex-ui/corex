@@ -197,17 +197,6 @@ defmodule Corex.NumberInput do
 
   alias Phoenix.HTML.Form
 
-  alias Corex.NumberInput.Anatomy.{
-    Control,
-    DecrementTrigger,
-    IncrementTrigger,
-    Input,
-    Label,
-    Props,
-    Root,
-    TriggerGroup
-  }
-
   alias Corex.NumberInput.Connect
 
   alias Corex.NumberInput.Format
@@ -292,7 +281,7 @@ defmodule Corex.NumberInput do
       id={@id}
       phx-hook="NumberInput"
       {Corex.Hook.loading()}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         form_field: @form_field,
         value: @value,
@@ -325,14 +314,14 @@ defmodule Corex.NumberInput do
         data-number-input-hidden-input={@id}
         phx-mounted={JS.ignore_attributes(["value"], to: Selectors.css_id("#{@id}:hidden-input"))}
       />
-      <div {Connect.mounted_root(%Root{id: @id, dir: @dir, orientation: @orientation, read_only: @read_only})}>
-        <label :if={@label != []} {Connect.mounted_label(%Label{id: @id, dir: @dir, orientation: @orientation})}>
+      <div {Connect.mounted_root(%{id: @id, dir: @dir, orientation: @orientation, read_only: @read_only})}>
+        <label :if={@label != []} {Connect.mounted_label(%{id: @id, dir: @dir, orientation: @orientation})}>
           {render_slot(@label)}
         </label>
-        <div {Connect.mounted_control(%Control{id: @id, dir: @dir, orientation: @orientation})}>
+        <div {Connect.mounted_control(%{id: @id, dir: @dir, orientation: @orientation})}>
           <input
             value={@display_value || ""}
-            {Connect.mounted_input(%Input{
+            {Connect.mounted_input(%{
               id: @id,
               disabled: @disabled,
               required: @required,
@@ -344,12 +333,12 @@ defmodule Corex.NumberInput do
           <div
             :if={@increment_trigger != [] and @decrement_trigger != []}
             phx-update="ignore"
-            {Connect.trigger_group(%TriggerGroup{id: @id, dir: @dir, orientation: @orientation})}
+            {Connect.trigger_group(%{id: @id, dir: @dir, orientation: @orientation})}
           >
-            <button type="button" {Connect.mounted_increment_trigger(%IncrementTrigger{id: @id, aria_label: @translation.increase, dir: @dir, orientation: @orientation})}>
+            <button type="button" {Connect.mounted_increment_trigger(%{id: @id, aria_label: @translation.increase, dir: @dir, orientation: @orientation})}>
               {render_slot(@increment_trigger)}
             </button>
-            <button type="button" {Connect.mounted_decrement_trigger(%DecrementTrigger{id: @id, aria_label: @translation.decrease, dir: @dir, orientation: @orientation})}>
+            <button type="button" {Connect.mounted_decrement_trigger(%{id: @id, aria_label: @translation.decrease, dir: @dir, orientation: @orientation})}>
               {render_slot(@decrement_trigger)}
             </button>
           </div>

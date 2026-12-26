@@ -186,20 +186,6 @@ defmodule Corex.AngleSlider do
 
   import Corex.Api.Doc
 
-  alias Corex.AngleSlider.Anatomy.{
-    Control,
-    HiddenInput,
-    Label,
-    Marker,
-    MarkerGroup,
-    Props,
-    Root,
-    Text,
-    Thumb,
-    Value,
-    ValueText
-  }
-
   alias Corex.AngleSlider.Connect
 
   alias Corex.Selectors
@@ -331,7 +317,7 @@ defmodule Corex.AngleSlider do
       phx-hook="AngleSlider"
       {Corex.Hook.loading()}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         form_field: @form_field,
         field_used: @field_used,
@@ -355,46 +341,46 @@ defmodule Corex.AngleSlider do
 
       <div
         :if={not @compound}
-        {Connect.mounted_root(%Root{id: @id, dir: @dir, value: @value, disabled: @disabled, read_only: @read_only, invalid: @invalid, orientation: @orientation})}
+        {Connect.mounted_root(%{id: @id, dir: @dir, value: @value, disabled: @disabled, read_only: @read_only, invalid: @invalid, orientation: @orientation})}
       >
         <div
           :if={@label != []}
-          {Connect.mounted_label(%Label{id: @id, dir: @dir, disabled: @disabled, read_only: @read_only, invalid: @invalid, orientation: @orientation})}
+          {Connect.mounted_label(%{id: @id, dir: @dir, disabled: @disabled, read_only: @read_only, invalid: @invalid, orientation: @orientation})}
         >
           {render_slot(@label)}
         </div>
         <div
-          {Connect.mounted_control(%Control{id: @id, dir: @dir, disabled: @disabled, read_only: @read_only, invalid: @invalid, orientation: @orientation})}
+          {Connect.mounted_control(%{id: @id, dir: @dir, disabled: @disabled, read_only: @read_only, invalid: @invalid, orientation: @orientation})}
         >
           <div
-            {Connect.mounted_thumb(%Thumb{id: @id, dir: @dir, value: @value, disabled: @disabled, read_only: @read_only, invalid: @invalid, orientation: @orientation})}
+            {Connect.mounted_thumb(%{id: @id, dir: @dir, value: @value, disabled: @disabled, read_only: @read_only, invalid: @invalid, orientation: @orientation})}
             title="Thumb"
             />
           <div
             :if={@marker_values != []}
-            {Connect.mounted_marker_group(%MarkerGroup{id: @id, dir: @dir, orientation: @orientation})}
+            {Connect.mounted_marker_group(%{id: @id, dir: @dir, orientation: @orientation})}
           >
             <div
               :for={val <- @marker_values}
-              {Connect.mounted_marker(%Marker{id: @id, value: val, slider_value: @value, disabled: @disabled, dir: @dir, orientation: @orientation})}
+              {Connect.mounted_marker(%{id: @id, value: val, slider_value: @value, disabled: @disabled, dir: @dir, orientation: @orientation})}
             />
           </div>
         </div>
         <div
-          {Connect.mounted_value_text(%ValueText{id: @id, dir: @dir, value: @value, orientation: @orientation})}
+          {Connect.mounted_value_text(%{id: @id, dir: @dir, value: @value, orientation: @orientation})}
         >
           {render_slot(@value_text, value_text_string(@value, @value_text_as))}
           <span
             :if={@value_text != []}
             class={Map.get(Enum.at(@value_text, 0), :class, nil)}
-            {Connect.value(%Value{})}
+            {Connect.value(%{})}
           >
             {value_text_string(@value, @value_text_as)}
           </span>
-          <span :if={@value_text == []} {Connect.value(%Value{})}>{value_text_string(@value, @value_text_as)}</span>
+          <span :if={@value_text == []} {Connect.value(%{})}>{value_text_string(@value, @value_text_as)}</span>
         </div>
         <input
-          {Connect.mounted_hidden_input(%HiddenInput{id: @id, name: @hidden_name, value: @value, disabled: @disabled, dir: @dir, orientation: @orientation})}
+          {Connect.mounted_hidden_input(%{id: @id, name: @hidden_name, value: @value, disabled: @disabled, dir: @dir, orientation: @orientation})}
         />
       </div>
 
@@ -414,7 +400,7 @@ defmodule Corex.AngleSlider do
 
   def angle_slider_root(assigns) do
     root =
-      %Root{
+      %{
         id: assigns.ctx.id,
         dir: assigns.ctx.dir,
         orientation: assigns.ctx.orientation,
@@ -440,7 +426,7 @@ defmodule Corex.AngleSlider do
 
   def angle_slider_label(assigns) do
     label =
-      %Label{
+      %{
         id: assigns.ctx.id,
         dir: assigns.ctx.dir,
         orientation: assigns.ctx.orientation,
@@ -465,7 +451,7 @@ defmodule Corex.AngleSlider do
 
   def angle_slider_control(assigns) do
     control =
-      %Control{
+      %{
         id: assigns.ctx.id,
         dir: assigns.ctx.dir,
         orientation: assigns.ctx.orientation,
@@ -489,7 +475,7 @@ defmodule Corex.AngleSlider do
 
   def angle_slider_thumb(assigns) do
     thumb =
-      %Thumb{
+      %{
         id: assigns.ctx.id,
         dir: assigns.ctx.dir,
         value: assigns.ctx.value,
@@ -515,7 +501,7 @@ defmodule Corex.AngleSlider do
   end
 
   def angle_slider_value_text(assigns) do
-    value_text_props = %ValueText{
+    value_text_props = %{
       id: assigns.ctx.id,
       dir: assigns.ctx.dir,
       value: assigns.ctx.value,
@@ -551,7 +537,7 @@ defmodule Corex.AngleSlider do
 
   def angle_slider_value(assigns) do
     ~H"""
-    <span {Connect.value(%Value{})} {@rest}>
+    <span {Connect.value(%{})} {@rest}>
       {render_slot(@inner_block)}
     </span>
     """
@@ -563,7 +549,7 @@ defmodule Corex.AngleSlider do
 
   def angle_slider_text(assigns) do
     ~H"""
-    <span {Connect.text(%Text{})} {@rest}>
+    <span {Connect.text(%{})} {@rest}>
       {render_slot(@inner_block)}
     </span>
     """
@@ -575,7 +561,7 @@ defmodule Corex.AngleSlider do
   slot(:inner_block, required: false)
 
   def angle_slider_marker_group(assigns) do
-    marker_group = %MarkerGroup{
+    marker_group = %{
       id: assigns.ctx.id,
       dir: assigns.ctx.dir,
       orientation: assigns.ctx.orientation
@@ -598,7 +584,7 @@ defmodule Corex.AngleSlider do
 
   def angle_slider_marker(assigns) do
     marker =
-      %Marker{
+      %{
         id: assigns.ctx.id,
         value: assigns.value,
         slider_value: assigns.ctx.value,
@@ -620,7 +606,7 @@ defmodule Corex.AngleSlider do
 
   def angle_slider_hidden_input(assigns) do
     hidden_input =
-      %HiddenInput{
+      %{
         id: assigns.ctx.id,
         name: assigns.ctx.name,
         value: assigns.ctx.value,

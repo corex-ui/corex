@@ -95,7 +95,7 @@ defmodule Corex.ClipboardTest do
 
   describe "Connect.props/1" do
     test "sets default value and omits controlled keys" do
-      assigns = %Corex.Clipboard.Anatomy.Props{
+      assigns = %{
         id: "x",
         value: "hello",
         timeout: nil,

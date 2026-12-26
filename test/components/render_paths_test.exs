@@ -15,9 +15,7 @@ defmodule Corex.ComponentRenderPathsTest do
     TreeView
   }
 
-  alias Corex.PinInput.Anatomy.{Control, HiddenInput, Input, Label, Root}
   alias Corex.PinInput.Connect, as: PinConnect
-  alias Corex.Timer.Anatomy.{ActionTrigger, Item, ItemLabel, Segment, Separator}
   alias Corex.Timer.Connect, as: TimerConnect
 
   describe "tabs compound and skeleton" do
@@ -138,18 +136,18 @@ defmodule Corex.ComponentRenderPathsTest do
     test "item, segment, separator, and action_trigger attrs" do
       id = "timer-paths"
 
-      item = TimerConnect.item(%Item{id: id, type: "seconds", value: 5, hidden: true})
+      item = TimerConnect.item(%{id: id, type: "seconds", value: 5, hidden: true})
       assert item["hidden"] == ""
       assert item["style"] =~ "5"
 
-      segment = TimerConnect.segment(%Segment{id: id, type: "minutes", hidden: true})
+      segment = TimerConnect.segment(%{id: id, type: "minutes", hidden: true})
       assert segment["hidden"] == ""
 
-      sep = TimerConnect.separator(%Separator{id: "timer:#{id}:sep", hidden: true})
+      sep = TimerConnect.separator(%{id: "timer:#{id}:sep", hidden: true})
       assert sep["hidden"] == ""
 
       trigger =
-        TimerConnect.action_trigger(%ActionTrigger{
+        TimerConnect.action_trigger(%{
           id: id,
           action: "start",
           hidden: true,
@@ -158,22 +156,22 @@ defmodule Corex.ComponentRenderPathsTest do
 
       assert trigger["hidden"] == ""
 
-      label = TimerConnect.item_label(%ItemLabel{id: id, type: "hours"})
+      label = TimerConnect.item_label(%{id: id, type: "hours"})
       assert label["data-timer-item-label"]
 
-      assert %Phoenix.LiveView.JS{} = TimerConnect.ignore_item(%Item{id: id, type: "seconds"})
+      assert %Phoenix.LiveView.JS{} = TimerConnect.ignore_item(%{id: id, type: "seconds"})
 
       assert %Phoenix.LiveView.JS{} =
-               TimerConnect.ignore_segment(%Segment{id: id, type: "minutes"})
+               TimerConnect.ignore_segment(%{id: id, type: "minutes"})
 
       assert %Phoenix.LiveView.JS{} =
-               TimerConnect.ignore_separator(%Separator{id: "timer:#{id}:sep"})
+               TimerConnect.ignore_separator(%{id: "timer:#{id}:sep"})
 
       assert %Phoenix.LiveView.JS{} =
-               TimerConnect.ignore_item_label(%ItemLabel{id: id, type: "hours"})
+               TimerConnect.ignore_item_label(%{id: id, type: "hours"})
 
       assert %Phoenix.LiveView.JS{} =
-               TimerConnect.ignore_action_trigger(%ActionTrigger{id: id, action: "pause"})
+               TimerConnect.ignore_action_trigger(%{id: id, action: "pause"})
     end
   end
 
@@ -639,25 +637,25 @@ defmodule Corex.ComponentRenderPathsTest do
     test "pin connect helpers" do
       id = "pin-connect"
 
-      assert PinConnect.root(%Root{id: id})["data-pin-input-root"]
-      assert PinConnect.label(%Label{id: id})["id"] =~ "label"
+      assert PinConnect.root(%{id: id})["data-pin-input-root"]
+      assert PinConnect.label(%{id: id})["id"] =~ "label"
 
-      assert PinConnect.hidden_input(%HiddenInput{id: id, name: "pin", value: "1"})["value"] ==
+      assert PinConnect.hidden_input(%{id: id, name: "pin", value: "1"})["value"] ==
                "1"
 
-      assert PinConnect.control(%Control{id: id})["data-pin-input-control"]
-      assert PinConnect.input(%Input{id: id, index: 0, aria_label: "Digit 1"})["id"] =~ "0"
+      assert PinConnect.control(%{id: id})["data-pin-input-control"]
+      assert PinConnect.input(%{id: id, index: 0, aria_label: "Digit 1"})["id"] =~ "0"
 
-      assert %Phoenix.LiveView.JS{} = PinConnect.ignore_root(%Root{id: id})
-      assert %Phoenix.LiveView.JS{} = PinConnect.ignore_label(%Label{id: id})
-
-      assert %Phoenix.LiveView.JS{} =
-               PinConnect.ignore_hidden_input(%HiddenInput{id: id, name: "pin", value: ""})
-
-      assert %Phoenix.LiveView.JS{} = PinConnect.ignore_control(%Control{id: id})
+      assert %Phoenix.LiveView.JS{} = PinConnect.ignore_root(%{id: id})
+      assert %Phoenix.LiveView.JS{} = PinConnect.ignore_label(%{id: id})
 
       assert %Phoenix.LiveView.JS{} =
-               PinConnect.ignore_input(%Input{id: id, index: 0, aria_label: "Digit 1"})
+               PinConnect.ignore_hidden_input(%{id: id, name: "pin", value: ""})
+
+      assert %Phoenix.LiveView.JS{} = PinConnect.ignore_control(%{id: id})
+
+      assert %Phoenix.LiveView.JS{} =
+               PinConnect.ignore_input(%{id: id, index: 0, aria_label: "Digit 1"})
     end
   end
 end

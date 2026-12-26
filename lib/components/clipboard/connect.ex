@@ -37,84 +37,86 @@ defmodule Corex.Clipboard.Connect do
     ]
 
   alias Corex.Spec.Connect
-
-  alias Corex.Clipboard.Anatomy.{Control, Copied, Copy, Input, Label, Props, Root, Trigger}
-  @spec props(Props.t()) :: map()
+  @spec props(map()) :: map()
   def props(assigns) do
     %{
-      "id" => assigns.id,
-      "data-default-value" => assigns.value || "",
-      "data-timeout" => if(assigns.timeout, do: Integer.to_string(assigns.timeout), else: nil),
-      "data-dir" => assigns.dir,
+      "id" => Map.get(assigns, :id),
+      "data-default-value" => Map.get(assigns, :value) || "",
+      "data-timeout" =>
+        if(Map.get(assigns, :timeout),
+          do: Integer.to_string(Map.get(assigns, :timeout)),
+          else: nil
+        ),
+      "data-dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "data-on-copy" => assigns.on_copy,
-      "data-on-copy-client" => assigns.on_copy_client,
-      "data-trigger-aria-label" => assigns.trigger_aria_label,
-      "data-input-aria-label" => assigns.input_aria_label
+      "data-on-copy" => Map.get(assigns, :on_copy),
+      "data-on-copy-client" => Map.get(assigns, :on_copy_client),
+      "data-trigger-aria-label" => Map.get(assigns, :trigger_aria_label),
+      "data-input-aria-label" => Map.get(assigns, :input_aria_label)
     }
   end
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
     Connect.part("clipboard", :root, assigns, %{
-      "dir" => assigns.dir,
+      "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal")
     })
   end
 
-  @spec label(Label.t()) :: map()
+  @spec label(map()) :: map()
   def label(assigns) do
     Connect.part("clipboard", :label, assigns, %{
-      "dir" => assigns.dir,
+      "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal")
     })
   end
 
-  @spec control(Control.t()) :: map()
+  @spec control(map()) :: map()
   def control(assigns) do
     Connect.part("clipboard", :control, assigns, %{
-      "dir" => assigns.dir,
+      "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal")
     })
   end
 
-  @spec input(Input.t()) :: map()
+  @spec input(map()) :: map()
   def input(assigns) do
     Connect.part("clipboard", :input, assigns, %{
       "type" => "text",
       "readonly" => "",
-      "dir" => assigns.dir,
+      "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "value" => assigns.value || ""
+      "value" => Map.get(assigns, :value) || ""
     })
   end
 
-  @spec trigger(Trigger.t()) :: map()
+  @spec trigger(map()) :: map()
   def trigger(assigns) do
     Connect.part("clipboard", :trigger, assigns, %{
       "type" => "button",
-      "dir" => assigns.dir,
+      "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal")
     })
   end
 
-  @spec copy_part(Copy.t()) :: map()
+  @spec copy_part(map()) :: map()
   def copy_part(assigns) do
     %{
-      "data-clipboard-copy" => assigns.id,
-      "dir" => assigns.dir,
+      "data-clipboard-copy" => Map.get(assigns, :id),
+      "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "#{assigns.id}:copy"
+      "id" => "#{Map.get(assigns, :id)}:copy"
     }
   end
 
-  @spec copied_part(Copied.t()) :: map()
+  @spec copied_part(map()) :: map()
   def copied_part(assigns) do
     %{
-      "data-clipboard-copied" => assigns.id,
-      "dir" => assigns.dir,
+      "data-clipboard-copied" => Map.get(assigns, :id),
+      "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "#{assigns.id}:copied"
+      "id" => "#{Map.get(assigns, :id)}:copied"
     }
   end
 end

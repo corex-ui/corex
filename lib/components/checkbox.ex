@@ -542,16 +542,6 @@ defmodule Corex.Checkbox do
 
   alias Corex.Checkable.Helpers, as: CheckableHelpers
 
-  alias Corex.Checkbox.Anatomy.{
-    Control,
-    HiddenInput,
-    Indeterminate,
-    Indicator,
-    Label,
-    Props,
-    Root
-  }
-
   alias Corex.Checkbox.Connect
 
   alias Phoenix.HTML.Form
@@ -713,7 +703,7 @@ defmodule Corex.Checkbox do
   end
 
   defp assign_checkbox_part_attrs(assigns) do
-    root = %Root{
+    root = %{
       id: assigns.id,
       dir: assigns.dir,
       checked: assigns.checked,
@@ -721,7 +711,7 @@ defmodule Corex.Checkbox do
       read_only: assigns.read_only
     }
 
-    hidden = %HiddenInput{
+    hidden = %{
       id: assigns.id,
       name: assigns.name,
       checked: assigns.checked,
@@ -732,35 +722,35 @@ defmodule Corex.Checkbox do
       controlled: assigns.controlled
     }
 
-    control = %Control{
+    control = %{
       id: assigns.id,
       dir: assigns.dir,
       checked: assigns.checked,
       orientation: assigns.orientation
     }
 
-    indicator = %Indicator{
+    indicator = %{
       id: assigns.id,
       dir: assigns.dir,
       checked: assigns.checked,
       orientation: assigns.orientation
     }
 
-    indeterminate = %Indeterminate{
+    indeterminate = %{
       id: assigns.id,
       dir: assigns.dir,
       checked: assigns.checked,
       orientation: assigns.orientation
     }
 
-    label = %Label{
+    label = %{
       id: assigns.id,
       dir: assigns.dir,
       checked: assigns.checked,
       orientation: assigns.orientation
     }
 
-    props = %Props{
+    props = %{
       id: assigns.id,
       controlled: assigns.controlled,
       checked: assigns.checked,

@@ -3,7 +3,6 @@ defmodule Corex.AngleSliderTest do
   import Phoenix.Component
 
   alias Corex.AngleSlider
-  alias Corex.AngleSlider.Anatomy.Props
   alias Corex.AngleSlider.Connect
 
   describe "angle_slider/1" do
@@ -167,7 +166,7 @@ defmodule Corex.AngleSliderTest do
   describe "Connect.props/1" do
     test "maps flags and step to default value dataset" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "s",
           step: 15,
           disabled: true,

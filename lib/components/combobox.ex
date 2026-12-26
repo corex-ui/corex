@@ -316,25 +316,6 @@ defmodule Corex.Combobox do
 
   alias Phoenix.LiveView.JS
 
-  alias Corex.Combobox.Anatomy.{
-    ClearTrigger,
-    Content,
-    Control,
-    Empty,
-    Input,
-    Item,
-    ItemGroup,
-    ItemGroupLabel,
-    ItemIndicator,
-    ItemText,
-    Label,
-    List,
-    Positioner,
-    Props,
-    Root,
-    Trigger
-  }
-
   alias Corex.Combobox.Connect
   alias Corex.Combobox.Translation
   alias Corex.Selectors
@@ -629,7 +610,7 @@ defmodule Corex.Combobox do
     {Corex.Hook.loading()}
     {@rest}
     {@hook_attrs}>
-      <div {Connect.mounted_root(%Root{id: @id, invalid: @invalid, read_only: @read_only, orientation: @orientation, dir: @dir})}>
+      <div {Connect.mounted_root(%{id: @id, invalid: @invalid, read_only: @read_only, orientation: @orientation, dir: @dir})}>
         <div
           :if={@submit_name}
           data-combobox-array-inputs
@@ -676,53 +657,53 @@ defmodule Corex.Combobox do
         phx-mounted={JS.ignore_attributes(["value"], to: Selectors.css_id("#{@id}:hidden-input"))}
       />
 
-        <div :if={!Enum.empty?(@label)} {Connect.mounted_label(%Label{id: @id, invalid: @invalid, read_only: @read_only, required: @required, disabled: @disabled, dir: @dir, orientation: @orientation})}>
+        <div :if={!Enum.empty?(@label)} {Connect.mounted_label(%{id: @id, invalid: @invalid, read_only: @read_only, required: @required, disabled: @disabled, dir: @dir, orientation: @orientation})}>
           {render_slot(@label)}
         </div>
-        <div {Connect.mounted_control(%Control{id: @id, invalid: @invalid, dir: @dir, disabled: @disabled, orientation: @orientation})}>
-          <input value={@selected_label || ""} {Connect.mounted_input(%Input{id: @id, value: @value, selected_label: @selected_label, form: nil, invalid: @invalid, dir: @dir, disabled: @disabled, required: @required, placeholder: @placeholder, name: nil, auto_focus: @auto_focus, orientation: @orientation})} />
-          <button :if={!Enum.empty?(@clear_trigger)} hidden={Enum.empty?(@value)} {Connect.mounted_clear_trigger(%ClearTrigger{id: @id, dir: @dir, disabled: @disabled, invalid: @invalid, orientation: @orientation})} aria-label={@translation.clear_selection}>
+        <div {Connect.mounted_control(%{id: @id, invalid: @invalid, dir: @dir, disabled: @disabled, orientation: @orientation})}>
+          <input value={@selected_label || ""} {Connect.mounted_input(%{id: @id, value: @value, selected_label: @selected_label, form: nil, invalid: @invalid, dir: @dir, disabled: @disabled, required: @required, placeholder: @placeholder, name: nil, auto_focus: @auto_focus, orientation: @orientation})} />
+          <button :if={!Enum.empty?(@clear_trigger)} hidden={Enum.empty?(@value)} {Connect.mounted_clear_trigger(%{id: @id, dir: @dir, disabled: @disabled, invalid: @invalid, orientation: @orientation})} aria-label={@translation.clear_selection}>
             {render_slot(@clear_trigger)}
           </button>
-          <button {Connect.mounted_trigger(%Trigger{id: @id, dir: @dir, disabled: @disabled, invalid: @invalid, orientation: @orientation})} aria-label={@translation.trigger}>
+          <button {Connect.mounted_trigger(%{id: @id, dir: @dir, disabled: @disabled, invalid: @invalid, orientation: @orientation})} aria-label={@translation.trigger}>
             {render_slot(@trigger)}
           </button>
         </div>
 
-        <div {Connect.mounted_positioner(%Positioner{id: @id, dir: @dir, orientation: @orientation})}>
-          <div {Connect.mounted_content(%Content{id: @id, dir: @dir, orientation: @orientation})}>
-            <ul {Connect.mounted_list(%List{id: @id, dir: @dir, orientation: @orientation})}>
-              <li :if={@items == []} {Connect.mounted_empty(%Empty{id: @id, dir: @dir, orientation: @orientation})}>
+        <div {Connect.mounted_positioner(%{id: @id, dir: @dir, orientation: @orientation})}>
+          <div {Connect.mounted_content(%{id: @id, dir: @dir, orientation: @orientation})}>
+            <ul {Connect.mounted_list(%{id: @id, dir: @dir, orientation: @orientation})}>
+              <li :if={@items == []} {Connect.mounted_empty(%{id: @id, dir: @dir, orientation: @orientation})}>
                 {if Enum.empty?(@empty), do: @empty_text, else: render_slot(@empty)}
               </li>
 
-              <li :if={@has_groups} :for={{group_id, group_items} <- @grouped_items} {Connect.mounted_item_group(%ItemGroup{id: @id, group_id: group_id, dir: @dir, orientation: @orientation})}>
-                <div {Connect.mounted_item_group_label(%ItemGroupLabel{id: @id, html_for: group_id, dir: @dir, orientation: @orientation})}>
+              <li :if={@has_groups} :for={{group_id, group_items} <- @grouped_items} {Connect.mounted_item_group(%{id: @id, group_id: group_id, dir: @dir, orientation: @orientation})}>
+                <div {Connect.mounted_item_group_label(%{id: @id, html_for: group_id, dir: @dir, orientation: @orientation})}>
                   {group_id}
                 </div>
                 <ul>
-                  <li :for={entry <- group_items} phx-mounted={Connect.ignore_item(%Item{id: @id, item: entry, value: entry_value(entry), dir: @dir, orientation: @orientation})} {item_attrs(@id, entry, @dir, @orientation)}>
-                    <span :if={Enum.empty?(@item)} {Connect.mounted_item_text(%ItemText{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
+                  <li :for={entry <- group_items} phx-mounted={Connect.ignore_item(%{id: @id, item: entry, value: entry_value(entry), dir: @dir, orientation: @orientation})} {item_attrs(@id, entry, @dir, @orientation)}>
+                    <span :if={Enum.empty?(@item)} {Connect.mounted_item_text(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
                       {entry.label}
                     </span>
-                    <span :if={!Enum.empty?(@item)} {Connect.mounted_item_text(%ItemText{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
+                    <span :if={!Enum.empty?(@item)} {Connect.mounted_item_text(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
                       {render_slot(@item, entry)}
                     </span>
-                    <span :if={!Enum.empty?(@item_indicator)} {Connect.mounted_item_indicator(%ItemIndicator{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
+                    <span :if={!Enum.empty?(@item_indicator)} {Connect.mounted_item_indicator(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
                       {render_slot(@item_indicator)}
                     </span>
                   </li>
                 </ul>
               </li>
 
-              <li :for={entry <- if(@has_groups, do: [], else: @items)} phx-mounted={Connect.ignore_item(%Item{id: @id, item: entry, value: entry_value(entry), dir: @dir, orientation: @orientation})} {item_attrs(@id, entry, @dir, @orientation)}>
-                <span :if={Enum.empty?(@item)} {Connect.mounted_item_text(%ItemText{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
+              <li :for={entry <- if(@has_groups, do: [], else: @items)} phx-mounted={Connect.ignore_item(%{id: @id, item: entry, value: entry_value(entry), dir: @dir, orientation: @orientation})} {item_attrs(@id, entry, @dir, @orientation)}>
+                <span :if={Enum.empty?(@item)} {Connect.mounted_item_text(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
                   {entry.label}
                 </span>
-                <span :if={!Enum.empty?(@item)} {Connect.mounted_item_text(%ItemText{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
+                <span :if={!Enum.empty?(@item)} {Connect.mounted_item_text(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
                   {render_slot(@item, entry)}
                 </span>
-                <span :if={!Enum.empty?(@item_indicator)} {Connect.mounted_item_indicator(%ItemIndicator{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
+                <span :if={!Enum.empty?(@item_indicator)} {Connect.mounted_item_indicator(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
                   {render_slot(@item_indicator)}
                 </span>
               </li>
@@ -736,19 +717,19 @@ defmodule Corex.Combobox do
           {if Enum.empty?(@empty), do: @empty_text, else: render_slot(@empty)}
         </li>
 
-        <li :if={@has_groups} :for={{group_id, group_items} <- @grouped_items} {Connect.item_group_template(%ItemGroup{id: @id, group_id: group_id, dir: @dir, orientation: @orientation})} data-template="true">
-          <div {Connect.item_group_label_template(%ItemGroupLabel{id: @id, html_for: group_id, dir: @dir, orientation: @orientation})}>
+        <li :if={@has_groups} :for={{group_id, group_items} <- @grouped_items} {Connect.item_group_template(%{id: @id, group_id: group_id, dir: @dir, orientation: @orientation})} data-template="true">
+          <div {Connect.item_group_label_template(%{id: @id, html_for: group_id, dir: @dir, orientation: @orientation})}>
             {group_id}
           </div>
           <ul>
             <li :for={entry <- group_items} {item_attrs_template(@id, entry, @dir, @orientation)} data-template="true">
-              <span :if={Enum.empty?(@item)} {Connect.item_text_template(%ItemText{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
+              <span :if={Enum.empty?(@item)} {Connect.item_text_template(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
                 {entry.label}
               </span>
-              <span :if={!Enum.empty?(@item)} {Connect.item_text_template(%ItemText{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
+              <span :if={!Enum.empty?(@item)} {Connect.item_text_template(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
                 {render_slot(@item, entry)}
               </span>
-              <span :if={!Enum.empty?(@item_indicator)} {Connect.item_indicator_template(%ItemIndicator{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
+              <span :if={!Enum.empty?(@item_indicator)} {Connect.item_indicator_template(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
                 {render_slot(@item_indicator)}
               </span>
             </li>
@@ -756,13 +737,13 @@ defmodule Corex.Combobox do
         </li>
 
         <li :for={entry <- if(@has_groups, do: [], else: @items)} {item_attrs_template(@id, entry, @dir, @orientation)} data-template="true">
-          <span :if={Enum.empty?(@item)} {Connect.item_text_template(%ItemText{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
+          <span :if={Enum.empty?(@item)} {Connect.item_text_template(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
             {entry.label}
           </span>
-          <span :if={!Enum.empty?(@item)} {Connect.item_text_template(%ItemText{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
+          <span :if={!Enum.empty?(@item)} {Connect.item_text_template(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
             {render_slot(@item, entry)}
           </span>
-          <span :if={!Enum.empty?(@item_indicator)} {Connect.item_indicator_template(%ItemIndicator{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
+          <span :if={!Enum.empty?(@item_indicator)} {Connect.item_indicator_template(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
             {render_slot(@item_indicator)}
           </span>
         </li>
@@ -773,7 +754,7 @@ defmodule Corex.Combobox do
 
   defp item_attrs(id, entry, dir, orientation) do
     base =
-      Connect.item(%Item{
+      Connect.item(%{
         id: id,
         item: entry,
         value: entry_value(entry),
@@ -789,7 +770,7 @@ defmodule Corex.Combobox do
 
   defp item_attrs_template(id, entry, dir, orientation) do
     base =
-      Connect.item_template(%Item{
+      Connect.item_template(%{
         id: id,
         item: entry,
         value: entry_value(entry),
@@ -913,7 +894,7 @@ defmodule Corex.Combobox do
   defdelegate set_open(socket, combobox_id, open), to: Api
 
   defp combobox_connect_props(assigns) do
-    props = %Props{
+    props = %{
       id: assigns.id,
       items: assigns.items,
       items_json: Map.get(assigns, :items_json),

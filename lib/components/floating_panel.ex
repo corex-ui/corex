@@ -129,22 +129,6 @@ defmodule Corex.FloatingPanel do
 
   import Corex.Api.Doc
 
-  alias Corex.FloatingPanel.Anatomy.{
-    Body,
-    CloseTrigger,
-    Content,
-    Control,
-    DragTrigger,
-    Header,
-    Positioner,
-    Props,
-    ResizeTrigger,
-    Root,
-    StageTrigger,
-    Title,
-    Trigger
-  }
-
   alias Corex.FloatingPanel.Connect
   alias Corex.FloatingPanel.Translation
   alias Corex.Point
@@ -266,7 +250,7 @@ defmodule Corex.FloatingPanel do
       {Corex.Hook.loading()}
       {@rest}
       {Positioning.to_dataset(@positioning)}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         draggable: @draggable,
         resizable: @resizable,
@@ -292,43 +276,43 @@ defmodule Corex.FloatingPanel do
         on_stage_change_client: @on_stage_change_client
       })}
     >
-      <div {Connect.mounted_root(%Root{id: @id, dir: @dir, orientation: @orientation})}>
+      <div {Connect.mounted_root(%{id: @id, dir: @dir, orientation: @orientation})}>
         <button
           type="button"
           class={Map.get(@trigger_entry || %{}, :class)}
-          {Connect.mounted_trigger(%Trigger{id: @id, dir: @dir, orientation: @orientation})}
+          {Connect.mounted_trigger(%{id: @id, dir: @dir, orientation: @orientation})}
         >
           {render_slot(@trigger_entry)}
         </button>
-        <div {Connect.mounted_positioner(%Positioner{id: @id, dir: @dir, orientation: @orientation})}>
-          <div {Connect.mounted_content(%Content{id: @id, dir: @dir, orientation: @orientation})}>
-            <div {Connect.mounted_drag_trigger(%DragTrigger{id: @id, dir: @dir, orientation: @orientation})}>
-              <div {Connect.mounted_header(%Header{id: @id, dir: @dir, orientation: @orientation})}>
-                <div {Connect.mounted_title(%Title{id: @id, dir: @dir, orientation: @orientation})} class={Map.get(Enum.at(@title, 0), :class)}>
+        <div {Connect.mounted_positioner(%{id: @id, dir: @dir, orientation: @orientation})}>
+          <div {Connect.mounted_content(%{id: @id, dir: @dir, orientation: @orientation})}>
+            <div {Connect.mounted_drag_trigger(%{id: @id, dir: @dir, orientation: @orientation})}>
+              <div {Connect.mounted_header(%{id: @id, dir: @dir, orientation: @orientation})}>
+                <div {Connect.mounted_title(%{id: @id, dir: @dir, orientation: @orientation})} class={Map.get(Enum.at(@title, 0), :class)}>
                   {render_slot(@title)}
                 </div>
-                <div {Connect.mounted_control(%Control{id: @id, dir: @dir, orientation: @orientation})}>
-                  <button :if={@minimize_trigger != []} type="button" {Connect.mounted_stage_trigger(%StageTrigger{id: @id, stage: "minimized", dir: @dir, orientation: @orientation})} aria-label={@translation.minimize}>
+                <div {Connect.mounted_control(%{id: @id, dir: @dir, orientation: @orientation})}>
+                  <button :if={@minimize_trigger != []} type="button" {Connect.mounted_stage_trigger(%{id: @id, stage: "minimized", dir: @dir, orientation: @orientation})} aria-label={@translation.minimize}>
                     {render_slot(@minimize_trigger)}
                   </button>
-                  <button :if={@maximize_trigger != []} type="button" {Connect.mounted_stage_trigger(%StageTrigger{id: @id, stage: "maximized", dir: @dir, orientation: @orientation})} aria-label={@translation.maximize}>
+                  <button :if={@maximize_trigger != []} type="button" {Connect.mounted_stage_trigger(%{id: @id, stage: "maximized", dir: @dir, orientation: @orientation})} aria-label={@translation.maximize}>
                     {render_slot(@maximize_trigger)}
                   </button>
-                  <button :if={@default_trigger != []} type="button" {Connect.mounted_stage_trigger(%StageTrigger{id: @id, stage: "default", dir: @dir, orientation: @orientation})} aria-label={@translation.restore}>
+                  <button :if={@default_trigger != []} type="button" {Connect.mounted_stage_trigger(%{id: @id, stage: "default", dir: @dir, orientation: @orientation})} aria-label={@translation.restore}>
                     {render_slot(@default_trigger)}
                   </button>
-                  <button type="button" {Connect.mounted_close_trigger(%CloseTrigger{id: @id, dir: @dir, orientation: @orientation})} aria-label={@translation.close}>
+                  <button type="button" {Connect.mounted_close_trigger(%{id: @id, dir: @dir, orientation: @orientation})} aria-label={@translation.close}>
                     {render_slot(@close_trigger)}
                   </button>
                 </div>
               </div>
             </div>
-            <div {Connect.mounted_body(%Body{id: @id, dir: @dir, orientation: @orientation})}>
+            <div {Connect.mounted_body(%{id: @id, dir: @dir, orientation: @orientation})}>
               {render_slot(@content)}
             </div>
             <div
               :for={axis <- @resize_axes}
-              {Connect.mounted_resize_trigger(%ResizeTrigger{id: @id, axis: axis, dir: @dir, orientation: @orientation})}
+              {Connect.mounted_resize_trigger(%{id: @id, axis: axis, dir: @dir, orientation: @orientation})}
             />
           </div>
         </div>

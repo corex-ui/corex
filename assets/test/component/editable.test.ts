@@ -12,16 +12,16 @@ describe("Editable", () => {
     c.destroy();
   });
 
-  it("syncs form-value hidden input from api value", () => {
+  it("syncs the named Zag input from the committed value", () => {
     const el = editableTree();
-    const hidden = document.createElement("input");
-    hidden.type = "hidden";
-    hidden.id = `${el.id}-value`;
-    hidden.setAttribute("data-editable-form-value", "");
-    el.appendChild(hidden);
+    const placeholder = el.querySelector("[data-editable-input]");
+    const input = document.createElement("input");
+    input.setAttribute("data-editable-input", el.id);
+    input.hidden = true;
+    placeholder?.replaceWith(input);
     const c = new Editable(el, { id: el.id, getValueText: () => "Saved" });
     c.init();
-    expect(hidden.value).toBe("Saved");
+    expect(input.value).toBe("Saved");
     c.destroy();
   });
 });

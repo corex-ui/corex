@@ -131,7 +131,6 @@ defmodule Corex.Toast do
 
   alias Corex.Flash
   alias Corex.Selectors
-  alias Corex.Toast.Anatomy.Group
   alias Corex.Toast.Connect
   alias Corex.Toast.Payload, as: ToastPayload
   alias Corex.Toast.Translation
@@ -273,7 +272,7 @@ defmodule Corex.Toast do
       {@rest}
     >
       <div
-        {Connect.mounted_group(%Group{id: @id})}
+        {Connect.mounted_group(%{id: @id})}
       >
       </div>
       <div :if={@loading != []} id={"#{@id}-loading-icon"} data-loading-icon-template style="display: none;">

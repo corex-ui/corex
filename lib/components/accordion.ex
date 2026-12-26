@@ -734,8 +734,6 @@ defmodule Corex.Accordion do
 
   import Corex.Api.Doc
 
-  alias Corex.Accordion.Anatomy.{Item, Props, Root}
-
   alias Corex.Accordion.Connect
 
   @doc """
@@ -995,7 +993,7 @@ defmodule Corex.Accordion do
       id={@id}
       phx-hook="Accordion"
       {Corex.Hook.loading()}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         controlled: @controlled,
         value: @value,
@@ -1016,7 +1014,7 @@ defmodule Corex.Accordion do
     {if @compound do render_slot(@inner_block, @ctx) end}
 
     <div :if={not @compound}
-        {Connect.mounted_root(%Root{id: @id, orientation: @orientation, dir: @dir})}
+        {Connect.mounted_root(%{id: @id, orientation: @orientation, dir: @dir})}
         >
         <.accordion_item
           :for={panel <- @panels}
@@ -1072,7 +1070,7 @@ defmodule Corex.Accordion do
   slot(:inner_block, required: true)
 
   def accordion_root(assigns) do
-    root = %Root{
+    root = %{
       id: assigns.ctx.id,
       orientation: assigns.ctx.orientation,
       dir: assigns.ctx.dir
@@ -1094,7 +1092,7 @@ defmodule Corex.Accordion do
   @doc """
   Renders an accordion item. Use inside `accordion` compound mode with `:let={ctx}`.
 
-  Yields the `%Item{}` struct via `:let` for use in child parts.
+  Yields the `%{}` struct via `:let` for use in child parts.
   """
 
   @doc type: :compound
@@ -1110,7 +1108,7 @@ defmodule Corex.Accordion do
   slot(:inner_block, required: false)
 
   def accordion_item(assigns) do
-    item = %Item{
+    item = %{
       id: assigns.ctx.id,
       value: assigns.value,
       disabled: assigns.disabled,

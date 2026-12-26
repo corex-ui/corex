@@ -23,19 +23,6 @@ defmodule Corex.Menu.Connect do
 
   alias Corex.Selectors
 
-  alias Corex.Menu.Anatomy.{
-    Content,
-    Group,
-    GroupLabel,
-    Indicator,
-    Item,
-    List,
-    Positioner,
-    Props,
-    Root,
-    Trigger
-  }
-
   alias Corex.Connect.ItemNav
 
   alias Phoenix.LiveView.JS
@@ -45,31 +32,31 @@ defmodule Corex.Menu.Connect do
     JS.ignore_attributes(["data-loading"], to: Selectors.css_id("#{id}"))
   end
 
-  @spec props(Props.t() | map()) :: map()
+  @spec props(map() | map()) :: map()
   def props(assigns) do
     positioning = Map.get(assigns, :positioning, %Corex.Positioning{})
 
     base = %{
-      "id" => assigns.id,
-      "data-close-on-select" => presence_attr(assigns.close_on_select),
-      "data-loop-focus" => presence_attr(assigns.loop_focus),
-      "data-typeahead" => presence_attr(assigns.typeahead),
-      "data-composite" => presence_attr(assigns.composite),
-      "data-default-highlighted-value" => assigns.value,
+      "id" => Map.get(assigns, :id),
+      "data-close-on-select" => presence_attr(Map.get(assigns, :close_on_select)),
+      "data-loop-focus" => presence_attr(Map.get(assigns, :loop_focus)),
+      "data-typeahead" => presence_attr(Map.get(assigns, :typeahead)),
+      "data-composite" => presence_attr(Map.get(assigns, :composite)),
+      "data-default-highlighted-value" => Map.get(assigns, :value),
       "data-dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "data-aria-label" => assigns.aria_label,
-      "data-on-select" => assigns.on_select,
-      "data-on-select-client" => assigns.on_select_client,
-      "data-redirect" => presence_attr(assigns.redirect),
-      "data-on-open-change" => assigns.on_open_change,
-      "data-on-open-change-client" => assigns.on_open_change_client
+      "data-aria-label" => Map.get(assigns, :aria_label),
+      "data-on-select" => Map.get(assigns, :on_select),
+      "data-on-select-client" => Map.get(assigns, :on_select_client),
+      "data-redirect" => presence_attr(Map.get(assigns, :redirect)),
+      "data-on-open-change" => Map.get(assigns, :on_open_change),
+      "data-on-open-change-client" => Map.get(assigns, :on_open_change_client)
     }
 
     Map.merge(base, Corex.Positioning.to_dataset(positioning))
   end
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
     Connect.part("menu", :root, assigns, %{
       "dir" => Map.get(assigns, :dir),
@@ -77,22 +64,22 @@ defmodule Corex.Menu.Connect do
     })
   end
 
-  @spec trigger(Trigger.t()) :: map()
+  @spec trigger(map()) :: map()
   def trigger(assigns) do
     Connect.part("menu", :trigger, assigns, %{
       "type" => "button",
-      "tabindex" => if(assigns.disabled, do: -1, else: 0),
-      "aria-disabled" => if(assigns.disabled, do: "true", else: "false"),
+      "tabindex" => if(Map.get(assigns, :disabled), do: -1, else: 0),
+      "aria-disabled" => if(Map.get(assigns, :disabled), do: "true", else: "false"),
       "aria-haspopup" => "menu",
       "aria-expanded" => "false",
       "aria-controls" => Spec.id("menu", :content, assigns),
-      "disabled" => assigns.disabled,
+      "disabled" => Map.get(assigns, :disabled),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
     })
   end
 
-  @spec indicator(Indicator.t()) :: map()
+  @spec indicator(map()) :: map()
   def indicator(assigns) do
     Connect.part("menu", :indicator, assigns, %{
       "dir" => Map.get(assigns, :dir),
@@ -100,7 +87,7 @@ defmodule Corex.Menu.Connect do
     })
   end
 
-  @spec positioner(Positioner.t()) :: map()
+  @spec positioner(map()) :: map()
   def positioner(assigns) do
     Connect.part("menu", :positioner, assigns, %{
       "dir" => Map.get(assigns, :dir),
@@ -109,7 +96,7 @@ defmodule Corex.Menu.Connect do
     })
   end
 
-  @spec content(Content.t()) :: map()
+  @spec content(map()) :: map()
   def content(assigns) do
     Connect.part("menu", :content, assigns, %{
       "role" => "menu",
@@ -119,7 +106,7 @@ defmodule Corex.Menu.Connect do
     })
   end
 
-  @spec list(List.t()) :: map()
+  @spec list(map()) :: map()
   def list(assigns) do
     Connect.part("menu", :list, assigns, %{
       "dir" => Map.get(assigns, :dir),
@@ -128,24 +115,24 @@ defmodule Corex.Menu.Connect do
     })
   end
 
-  @spec item(Item.t()) :: map()
+  @spec item(map()) :: map()
   def item(assigns) do
     base =
       Connect.part("menu", :item, assigns, %{
-        "data-value" => assigns.value,
-        "data-disabled" => presence_attr(assigns.disabled),
-        "disabled" => assigns.disabled,
+        "data-value" => Map.get(assigns, :value),
+        "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+        "disabled" => Map.get(assigns, :disabled),
         "role" => "menuitem",
         "dir" => Map.get(assigns, :dir),
         "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-        "data-nested-menu" => assigns.nested_menu_id,
-        "data-has-nested" => presence_attr(assigns.has_nested)
+        "data-nested-menu" => Map.get(assigns, :nested_menu_id),
+        "data-has-nested" => presence_attr(Map.get(assigns, :has_nested))
       })
 
     ItemNav.put_item_nav_attrs(base, assigns)
   end
 
-  @spec separator(Root.t()) :: map()
+  @spec separator(map()) :: map()
   def separator(assigns) do
     %{
       "data-menu-separator" => Map.get(assigns, :id, ""),
@@ -156,7 +143,7 @@ defmodule Corex.Menu.Connect do
     }
   end
 
-  @spec item_group_label(GroupLabel.t()) :: map()
+  @spec item_group_label(map()) :: map()
   def item_group_label(assigns) do
     Connect.part("menu", :item_group_label, assigns, %{
       "dir" => Map.get(assigns, :dir),
@@ -164,18 +151,18 @@ defmodule Corex.Menu.Connect do
     })
   end
 
-  @spec item_group(Group.t()) :: map()
+  @spec item_group(map()) :: map()
   def item_group(assigns) do
     Connect.part("menu", :item_group, assigns, %{
-      "data-id" => assigns.group_id,
+      "data-id" => Map.get(assigns, :group_id),
       "role" => "group",
-      "aria-labelledby" => "#{assigns.id}:group-label:#{assigns.group_id}",
+      "aria-labelledby" => "#{Map.get(assigns, :id)}:group-label:#{Map.get(assigns, :group_id)}",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
     })
   end
 
-  @spec nested_menu(Root.t()) :: map()
+  @spec nested_menu(map()) :: map()
   def nested_menu(assigns) do
     %{
       "data-nested" => "menu",

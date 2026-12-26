@@ -304,6 +304,7 @@ export class DatePicker extends Component<Props, Api, Schema> {
     for (let i = 0; i < inputs.length; i += 1) {
       const inputEl = inputs[i]!;
       this.spreadProps(inputEl, this.api.getInputProps({ index: i }));
+      inputEl.removeAttribute("name");
       if (inputEl.getAttribute("value") !== inputEl.value) {
         inputEl.setAttribute("value", inputEl.value);
       }

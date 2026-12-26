@@ -17,101 +17,99 @@ defmodule Corex.Tabs.Connect do
   alias Corex.Spec
   alias Corex.Spec.Connect
 
-  alias Corex.Tabs.Anatomy.{Content, Indicator, List, Props, Root, Trigger}
-
-  @spec props(Props.t()) :: map()
+  @spec props(map()) :: map()
   def props(assigns) do
     %{
-      "id" => assigns.id,
+      "id" => Map.get(assigns, :id),
       "data-default-value" =>
-        if assigns.controlled do
+        if Map.get(assigns, :controlled) do
           nil
         else
-          assigns.value
+          Map.get(assigns, :value)
         end,
       "data-value" =>
-        if assigns.controlled do
-          assigns.value
+        if Map.get(assigns, :controlled) do
+          Map.get(assigns, :value)
         else
           nil
         end,
-      "data-controlled" => presence_attr(assigns.controlled),
-      "data-orientation" => assigns.orientation,
-      "data-on-value-change" => assigns.on_value_change,
-      "data-on-value-change-client" => assigns.on_value_change_client,
-      "data-on-focus-change" => assigns.on_focus_change,
-      "data-on-focus-change-client" => assigns.on_focus_change_client
+      "data-controlled" => presence_attr(Map.get(assigns, :controlled)),
+      "data-orientation" => Map.get(assigns, :orientation),
+      "data-on-value-change" => Map.get(assigns, :on_value_change),
+      "data-on-value-change-client" => Map.get(assigns, :on_value_change_client),
+      "data-on-focus-change" => Map.get(assigns, :on_focus_change),
+      "data-on-focus-change-client" => Map.get(assigns, :on_focus_change_client)
     }
-    |> put_data_dir_attr(assigns.dir)
+    |> put_data_dir_attr(Map.get(assigns, :dir))
   end
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
     Connect.part("tabs", :root, assigns, %{
-      "data-orientation" => assigns.orientation
+      "data-orientation" => Map.get(assigns, :orientation)
     })
-    |> put_dir_attr(assigns.dir)
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  @spec list(List.t()) :: map()
+  @spec list(map()) :: map()
   def list(assigns) do
     Connect.part("tabs", :list, assigns, %{
       "role" => "tablist",
-      "data-orientation" => assigns.orientation
+      "data-orientation" => Map.get(assigns, :orientation)
     })
-    |> put_dir_attr(assigns.dir)
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  @spec trigger(Trigger.t()) :: map()
+  @spec trigger(map()) :: map()
   def trigger(assigns) do
-    expanded = assigns.value in assigns.values
+    expanded = Map.get(assigns, :value) in Map.get(assigns, :values)
 
     Connect.part("tabs", :trigger, assigns, %{
-      "data-value" => assigns.value,
+      "data-value" => Map.get(assigns, :value),
       "type" => "button",
-      "tabindex" => if(assigns.disabled, do: -1, else: 0),
+      "tabindex" => if(Map.get(assigns, :disabled), do: -1, else: 0),
       "aria-expanded" => if(expanded, do: "true", else: "false"),
       "aria-selected" => if(expanded, do: "true", else: "false"),
-      "aria-disabled" => if(assigns.disabled, do: "true", else: "false"),
-      "data-disabled" => presence_attr(assigns.disabled),
+      "aria-disabled" => if(Map.get(assigns, :disabled), do: "true", else: "false"),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
       "data-selected" => presence_attr(expanded),
-      "disabled" => assigns.disabled,
-      "data-orientation" => assigns.orientation,
+      "disabled" => Map.get(assigns, :disabled),
+      "data-orientation" => Map.get(assigns, :orientation),
       "data-controls" => Spec.id("tabs", :content, assigns),
       "aria-controls" => Spec.id("tabs", :content, assigns),
       "data-ownedby" => Spec.id("tabs", :list, assigns),
       "role" => "tab"
     })
-    |> put_dir_attr(assigns.dir)
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  @spec indicator(Indicator.t()) :: map()
+  @spec indicator(map()) :: map()
   def indicator(assigns) do
-    data_state = if assigns.values != [], do: "open", else: "closed"
+    data_state = if Map.get(assigns, :values) != [], do: "open", else: "closed"
 
     Connect.part("tabs", :indicator, assigns, %{
       "aria-hidden" => true,
       "data-state" => data_state,
       "data-disabled" => false,
-      "data-orientation" => assigns.orientation
+      "data-orientation" => Map.get(assigns, :orientation)
     })
-    |> put_dir_attr(assigns.dir)
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  @spec content(Content.t()) :: map()
+  @spec content(map()) :: map()
   def content(assigns) do
-    expanded = assigns.value in assigns.values
+    expanded = Map.get(assigns, :value) in Map.get(assigns, :values)
     data_state = if expanded, do: "open", else: "closed"
 
     Connect.part("tabs", :content, assigns, %{
       "role" => "tabpanel",
-      "data-value" => assigns.value,
+      "data-value" => Map.get(assigns, :value),
       "data-state" => data_state,
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-orientation" => assigns.orientation,
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-orientation" => Map.get(assigns, :orientation),
       "aria-labelledby" => Spec.id("tabs", :trigger, assigns),
       "hidden" => !expanded
     })
-    |> put_dir_attr(assigns.dir)
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 end

@@ -509,7 +509,7 @@ defmodule E2eWeb.AdminLiveTest do
                ~r/<input\b(?=[^>]*\btype="hidden")(?=[^>]*\bname="admin\[level\]")/
 
       assert html =~
-               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="admin\[title\]")[^>]*\bdata-editable-form-value/
+               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="admin\[title\]")[^>]*\bdata-editable-input/
 
       refute html =~
                ~r/<input\b(?=[^>]*\btype="hidden")(?=[^>]*\bname="admin\[title\]")/

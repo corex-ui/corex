@@ -185,7 +185,6 @@ defmodule Corex.Tooltip do
 
   alias Corex.Positioning
   alias Corex.Selectors
-  alias Corex.Tooltip.Anatomy.{Arrow, ArrowTip, Content, Positioner, Props, Trigger}
   alias Corex.Tooltip.Connect
   alias Phoenix.LiveView
   alias Phoenix.LiveView.JS
@@ -322,7 +321,7 @@ defmodule Corex.Tooltip do
       phx-hook="Tooltip"
       {Corex.Hook.loading()}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         positioning: @positioning,
         disabled: @disabled,
@@ -358,17 +357,17 @@ defmodule Corex.Tooltip do
           </button>
         <% end %>
       <% end %>
-      <div {Connect.mounted_positioner(%Positioner{id: @id, dir: @dir, orientation: @orientation})}>
+      <div {Connect.mounted_positioner(%{id: @id, dir: @dir, orientation: @orientation})}>
         <div
           :if={@show_arrow}
-          {Connect.mounted_arrow(%Arrow{id: @id, dir: @dir, orientation: @orientation})}
+          {Connect.mounted_arrow(%{id: @id, dir: @dir, orientation: @orientation})}
         >
-          <div {Connect.mounted_arrow_tip(%ArrowTip{id: @id, dir: @dir, orientation: @orientation})}>
+          <div {Connect.mounted_arrow_tip(%{id: @id, dir: @dir, orientation: @orientation})}>
           </div>
         </div>
         <div
           class={Map.get(Enum.at(@content, 0), :class, nil)}
-          {Connect.mounted_content(%Content{id: @id, dir: @dir, open: false, orientation: @orientation})}
+          {Connect.mounted_content(%{id: @id, dir: @dir, open: false, orientation: @orientation})}
         >
           {render_slot(Enum.at(@content, 0), @slot_assigns)}
         </div>
@@ -437,7 +436,7 @@ defmodule Corex.Tooltip do
   end
 
   defp trigger_connect_assigns(id, dir, orientation, disabled, trigger_tag, trigger_slot) do
-    %Trigger{
+    %{
       id: id,
       dir: dir,
       open: false,

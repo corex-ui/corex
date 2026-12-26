@@ -18,17 +18,6 @@ defmodule Corex.NumberInput.Connect do
   alias Corex.Spec
   alias Corex.Spec.Connect
 
-  alias Corex.NumberInput.Anatomy.{
-    Control,
-    DecrementTrigger,
-    IncrementTrigger,
-    Input,
-    Label,
-    Props,
-    Root,
-    TriggerGroup
-  }
-
   alias Corex.FormField
 
   defp num_attr(nil), do: nil
@@ -39,31 +28,31 @@ defmodule Corex.NumberInput.Connect do
   defp value_str(nil), do: nil
   defp value_str(v), do: to_string(v)
 
-  @spec props(Props.t()) :: map()
+  @spec props(map()) :: map()
   def props(assigns) do
-    value_dataset = FormField.default_value_dataset(assigns, value_str(assigns.value))
+    value_dataset = FormField.default_value_dataset(assigns, value_str(Map.get(assigns, :value)))
 
     %{
-      "id" => assigns.id,
+      "id" => Map.get(assigns, :id),
       "data-value" => nil,
       "data-default-value" => value_dataset,
-      "data-min" => num_attr(assigns.min),
-      "data-max" => num_attr(assigns.max),
-      "data-step" => num_attr(assigns.step),
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-readonly" => presence_attr(assigns.read_only),
-      "data-invalid" => presence_attr(assigns.invalid),
-      "data-required" => presence_attr(assigns.required),
-      "data-allow-mouse-wheel" => presence_attr(assigns.allow_mouse_wheel),
-      "data-on-value-change" => assigns.on_value_change,
-      "data-on-value-change-client" => assigns.on_value_change_client,
+      "data-min" => num_attr(Map.get(assigns, :min)),
+      "data-max" => num_attr(Map.get(assigns, :max)),
+      "data-step" => num_attr(Map.get(assigns, :step)),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-readonly" => presence_attr(Map.get(assigns, :read_only)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "data-required" => presence_attr(Map.get(assigns, :required)),
+      "data-allow-mouse-wheel" => presence_attr(Map.get(assigns, :allow_mouse_wheel)),
+      "data-on-value-change" => Map.get(assigns, :on_value_change),
+      "data-on-value-change-client" => Map.get(assigns, :on_value_change_client),
       "data-dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns)
     }
     |> FormField.put_form_field_attrs(assigns)
   end
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
     Connect.part("number-input", :root, assigns, %{
       "dir" => Map.get(assigns, :dir),
@@ -72,7 +61,7 @@ defmodule Corex.NumberInput.Connect do
     })
   end
 
-  @spec label(Label.t()) :: map()
+  @spec label(map()) :: map()
   def label(assigns) do
     Connect.part("number-input", :label, assigns, %{
       "for" => Spec.id("number-input", :input, assigns),
@@ -81,7 +70,7 @@ defmodule Corex.NumberInput.Connect do
     })
   end
 
-  @spec control(Control.t()) :: map()
+  @spec control(map()) :: map()
   def control(assigns) do
     Connect.part("number-input", :control, assigns, %{
       "dir" => Map.get(assigns, :dir),
@@ -90,10 +79,10 @@ defmodule Corex.NumberInput.Connect do
     })
   end
 
-  @spec trigger_group(TriggerGroup.t()) :: map()
+  @spec trigger_group(map()) :: map()
   def trigger_group(assigns) do
     %{
-      "data-number-input-trigger-group" => assigns.id,
+      "data-number-input-trigger-group" => Map.get(assigns, :id),
       "id" =>
         case Map.get(assigns, :id) do
           id when is_binary(id) and id != "" -> "number-input:#{id}:trigger-group"
@@ -105,11 +94,11 @@ defmodule Corex.NumberInput.Connect do
     |> Map.reject(fn {_k, v} -> is_nil(v) end)
   end
 
-  @spec input(Input.t()) :: map()
+  @spec input(map()) :: map()
   def input(assigns) do
     base =
       Connect.part("number-input", :input, assigns, %{
-        "disabled" => presence_attr(assigns.disabled),
+        "disabled" => presence_attr(Map.get(assigns, :disabled)),
         "dir" => Map.get(assigns, :dir),
         "data-orientation" => orientation(assigns),
         "type" => "text",
@@ -119,7 +108,7 @@ defmodule Corex.NumberInput.Connect do
         "autocorrect" => "off",
         "spellcheck" => "false",
         "pattern" => "-?[0-9]*(.[0-9]+)?",
-        "required" => presence_attr(assigns.required)
+        "required" => presence_attr(Map.get(assigns, :required))
       })
 
     case Map.get(assigns, :aria_label) do
@@ -128,21 +117,21 @@ defmodule Corex.NumberInput.Connect do
     end
   end
 
-  @spec decrement_trigger(DecrementTrigger.t()) :: map()
+  @spec decrement_trigger(map()) :: map()
   def decrement_trigger(assigns) do
     Connect.part("number-input", :decrement_trigger, assigns, %{
       "type" => "button",
-      "aria-label" => assigns.aria_label,
+      "aria-label" => Map.get(assigns, :aria_label),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns)
     })
   end
 
-  @spec increment_trigger(IncrementTrigger.t()) :: map()
+  @spec increment_trigger(map()) :: map()
   def increment_trigger(assigns) do
     Connect.part("number-input", :increment_trigger, assigns, %{
       "type" => "button",
-      "aria-label" => assigns.aria_label,
+      "aria-label" => Map.get(assigns, :aria_label),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns)
     })

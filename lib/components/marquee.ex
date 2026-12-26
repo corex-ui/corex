@@ -145,8 +145,6 @@ defmodule Corex.Marquee do
   use Phoenix.Component
 
   import Corex.Api.Doc
-
-  alias Corex.Marquee.Anatomy.{Item, Props}
   alias Corex.Marquee.Connect
   alias Corex.Selectors
   alias Phoenix.LiveView
@@ -235,7 +233,7 @@ defmodule Corex.Marquee do
       |> assign(:orientation, orient)
       |> assign(:dir, dir)
 
-    connect_props = %Props{
+    connect_props = %{
       id: assigns.id,
       aria_label: assigns.aria_label,
       duration: assigns.duration,
@@ -272,12 +270,12 @@ defmodule Corex.Marquee do
       {Connect.props(@connect_props)}
     >
       <div data-marquee-ssr-preview={@id} data-orientation={@orientation} aria-hidden="true">
-        <div :for={item <- @items} {Connect.item(%Item{orientation: @orientation, dir: @dir})}>
+        <div :for={item <- @items} {Connect.item(%{orientation: @orientation, dir: @dir})}>
           {render_slot(@item, item)}
         </div>
       </div>
       <template data-marquee-items-template={@id} style="display:none" aria-hidden="true">
-        <div :for={item <- @items} {Connect.item(%Item{orientation: @orientation, dir: @dir})}>
+        <div :for={item <- @items} {Connect.item(%{orientation: @orientation, dir: @dir})}>
           {render_slot(@item, item)}
         </div>
       </template>

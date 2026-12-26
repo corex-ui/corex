@@ -209,8 +209,6 @@ defmodule Corex.Tabs do
 
   alias Corex.Selectors
 
-  alias Corex.Tabs.Anatomy.{Content, Indicator, List, Props, Root, Trigger}
-
   alias Corex.Tabs.Connect
 
   alias Phoenix.LiveView
@@ -349,7 +347,7 @@ defmodule Corex.Tabs do
 
     ~H"""
     <div id={@id} phx-hook="Tabs" {Corex.Hook.loading()}{@rest}
-    {Connect.props(%Props{
+    {Connect.props(%{
       id: @id,
       controlled: @controlled,
       value: @value,
@@ -366,10 +364,10 @@ defmodule Corex.Tabs do
         render_slot(@inner_block, @ctx)
       end}
       <div :if={not @compound}
-        {Connect.mounted_root(%Root{id: @id, orientation: @orientation, dir: @dir})}
+        {Connect.mounted_root(%{id: @id, orientation: @orientation, dir: @dir})}
       >
         <div
-          {Connect.mounted_list(%List{id: @id, orientation: @orientation, dir: @dir})}
+          {Connect.mounted_list(%{id: @id, orientation: @orientation, dir: @dir})}
         >
           <button
             :for={panel <- @panels}
@@ -385,7 +383,7 @@ defmodule Corex.Tabs do
         </div>
         <span
           :if={@indicator}
-          {Connect.mounted_indicator(%Indicator{
+          {Connect.mounted_indicator(%{
             id: @id,
             values: @values,
             orientation: @orientation,
@@ -467,7 +465,7 @@ defmodule Corex.Tabs do
   end
 
   defp tabs_panel_trigger(panel, id, values, orientation, dir) do
-    %Trigger{
+    %{
       id: id,
       value: panel.value,
       disabled: panel.disabled,
@@ -479,7 +477,7 @@ defmodule Corex.Tabs do
   end
 
   defp tabs_panel_content(panel, id, values, orientation, dir) do
-    %Content{
+    %{
       id: id,
       value: panel.value,
       disabled: panel.disabled,
@@ -496,7 +494,7 @@ defmodule Corex.Tabs do
   slot(:inner_block, required: true)
 
   def tabs_root(assigns) do
-    root = %Root{
+    root = %{
       id: assigns.ctx.id,
       orientation: assigns.ctx.orientation,
       dir: assigns.ctx.dir
@@ -517,7 +515,7 @@ defmodule Corex.Tabs do
   slot(:inner_block, required: true)
 
   def tabs_list(assigns) do
-    list = %List{
+    list = %{
       id: assigns.ctx.id,
       orientation: assigns.ctx.orientation,
       dir: assigns.ctx.dir
@@ -540,7 +538,7 @@ defmodule Corex.Tabs do
   slot(:inner_block, required: true)
 
   def tabs_trigger(assigns) do
-    trigger = %Trigger{
+    trigger = %{
       id: assigns.ctx.id,
       value: assigns.value,
       disabled: assigns.disabled,
@@ -569,7 +567,7 @@ defmodule Corex.Tabs do
   slot(:inner_block, required: false)
 
   def tabs_indicator(assigns) do
-    indicator = %Indicator{
+    indicator = %{
       id: assigns.ctx.id,
       values: assigns.ctx.values,
       orientation: assigns.ctx.orientation,
@@ -593,7 +591,7 @@ defmodule Corex.Tabs do
   slot(:inner_block, required: true)
 
   def tabs_content(assigns) do
-    content = %Content{
+    content = %{
       id: assigns.ctx.id,
       value: assigns.value,
       disabled: assigns.disabled,

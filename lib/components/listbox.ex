@@ -352,20 +352,6 @@ defmodule Corex.Listbox do
 
   alias Phoenix.LiveView.JS
 
-  alias Corex.Listbox.Anatomy.List, as: ListPart
-
-  alias Corex.Listbox.Anatomy.{
-    Content,
-    Item,
-    ItemGroup,
-    ItemGroupLabel,
-    ItemIndicator,
-    ItemText,
-    Label,
-    Props,
-    Root
-  }
-
   alias Corex.Listbox.Connect
 
   alias Corex.Selectors
@@ -477,7 +463,7 @@ defmodule Corex.Listbox do
       assign(
         assigns,
         :connect_props,
-        Connect.props(%Props{
+        Connect.props(%{
           id: assigns.id,
           items: items,
           items_json: items_json,
@@ -505,7 +491,7 @@ defmodule Corex.Listbox do
       {@rest}
       {@connect_props}
     >
-      <div {Connect.mounted_root(%Root{id: @id, dir: @dir, orientation: @orientation})}>
+      <div {Connect.mounted_root(%{id: @id, dir: @dir, orientation: @orientation})}>
         <input
           :if={@name && @selection_mode == "single"}
           type="hidden"
@@ -522,18 +508,18 @@ defmodule Corex.Listbox do
           value={v}
           data-listbox-hidden-input={@id}
         />
-         <label {Connect.mounted_label(%Label{id: @id, dir: @dir, orientation: @orientation})}>
+         <label {Connect.mounted_label(%{id: @id, dir: @dir, orientation: @orientation})}>
           {if @label != [], do: render_slot(@label), else: @aria_label}
         </label>
-        <div phx-mounted={Connect.ignore_content(%Content{id: @id, dir: @dir, orientation: @orientation})} {content_attrs(@id, @dir, @orientation)}>
-          <div phx-mounted={Connect.ignore_list(%ListPart{id: @id, dir: @dir, orientation: @orientation})} {list_attrs(@id, @dir, @orientation, @label != [] || @aria_label != nil)}>
+        <div phx-mounted={Connect.ignore_content(%{id: @id, dir: @dir, orientation: @orientation})} {content_attrs(@id, @dir, @orientation)}>
+          <div phx-mounted={Connect.ignore_list(%{id: @id, dir: @dir, orientation: @orientation})} {list_attrs(@id, @dir, @orientation, @label != [] || @aria_label != nil)}>
           <div :if={@items == [] && @empty != []} data-listbox-empty>
             {render_slot(@empty)}
           </div>
-          <div :for={{group_id, group_entries} <- @grouped_items} {Connect.mounted_item_group(%ItemGroup{id: @id, group_id: group_id, dir: @dir, orientation: @orientation})}>
-            <div {Connect.mounted_item_group_label(%ItemGroupLabel{id: @id, html_for: group_id, dir: @dir, orientation: @orientation})}>{group_id}</div>
-            <div :for={entry <- group_entries} phx-mounted={Connect.ignore_item(%Item{id: @id, item: entry, value: entry_value(entry), dir: @dir, orientation: @orientation})} {item_attrs(@id, entry, @dir, @orientation)}>
-              <span {Connect.mounted_item_text(%ItemText{id: @id, item: entry, orientation: @orientation})}>
+          <div :for={{group_id, group_entries} <- @grouped_items} {Connect.mounted_item_group(%{id: @id, group_id: group_id, dir: @dir, orientation: @orientation})}>
+            <div {Connect.mounted_item_group_label(%{id: @id, html_for: group_id, dir: @dir, orientation: @orientation})}>{group_id}</div>
+            <div :for={entry <- group_entries} phx-mounted={Connect.ignore_item(%{id: @id, item: entry, value: entry_value(entry), dir: @dir, orientation: @orientation})} {item_attrs(@id, entry, @dir, @orientation)}>
+              <span {Connect.mounted_item_text(%{id: @id, item: entry, orientation: @orientation})}>
                 <%= if @item == [] do %>
                   {entry[:label]}
                 <% else %>
@@ -541,15 +527,15 @@ defmodule Corex.Listbox do
                 <% end %>
               </span>
               <span
-                {Connect.mounted_item_indicator(%ItemIndicator{id: @id, item: entry, dir: @dir, orientation: @orientation})}
+                {Connect.mounted_item_indicator(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}
                 hidden={!entry_selected?(entry, @value)}
               >
                 {if @item_indicator != [], do: render_slot(@item_indicator), else: nil}
               </span>
             </div>
           </div>
-          <div :for={entry <- if(@has_groups, do: [], else: @items)} phx-mounted={Connect.ignore_item(%Item{id: @id, item: entry, value: entry_value(entry), dir: @dir, orientation: @orientation})} {item_attrs(@id, entry, @dir, @orientation)}>
-            <span {Connect.mounted_item_text(%ItemText{id: @id, item: entry, orientation: @orientation})}>
+          <div :for={entry <- if(@has_groups, do: [], else: @items)} phx-mounted={Connect.ignore_item(%{id: @id, item: entry, value: entry_value(entry), dir: @dir, orientation: @orientation})} {item_attrs(@id, entry, @dir, @orientation)}>
+            <span {Connect.mounted_item_text(%{id: @id, item: entry, orientation: @orientation})}>
               <%= if @item == [] do %>
                 {entry[:label]}
               <% else %>
@@ -557,7 +543,7 @@ defmodule Corex.Listbox do
               <% end %>
             </span>
             <span
-              {Connect.mounted_item_indicator(%ItemIndicator{id: @id, item: entry, dir: @dir, orientation: @orientation})}
+              {Connect.mounted_item_indicator(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}
               hidden={!entry_selected?(entry, @value)}
             >
               {if @item_indicator != [], do: render_slot(@item_indicator), else: nil}
@@ -571,12 +557,12 @@ defmodule Corex.Listbox do
   end
 
   defp content_attrs(id, dir, orientation) do
-    Connect.content(%Content{id: id, dir: dir, orientation: orientation})
+    Connect.content(%{id: id, dir: dir, orientation: orientation})
     |> Map.put("data-layout", "list")
   end
 
   defp list_attrs(id, dir, orientation, has_label) do
-    Connect.list(%ListPart{id: id, dir: dir, orientation: orientation})
+    Connect.list(%{id: id, dir: dir, orientation: orientation})
     |> then(fn attrs ->
       if has_label,
         do: Map.put(attrs, "aria-labelledby", Corex.Spec.id("listbox", :label, %{id: id})),
@@ -586,7 +572,7 @@ defmodule Corex.Listbox do
 
   defp item_attrs(id, entry, dir, orientation) do
     base =
-      Connect.item(%Item{
+      Connect.item(%{
         id: id,
         item: entry,
         value: entry_value(entry),

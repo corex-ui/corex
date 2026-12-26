@@ -2,7 +2,6 @@ defmodule Corex.PasswordInputTest do
   use CorexTest.ComponentCase, async: true
 
   alias Corex.PasswordInput
-  alias Corex.PasswordInput.Anatomy.VisibilityTrigger
   alias Corex.PasswordInput.Connect
 
   describe "password_input/1" do
@@ -95,7 +94,7 @@ defmodule Corex.PasswordInputTest do
 
   describe "Connect.visibility_trigger/1" do
     test "returns visibility trigger attributes without dir" do
-      assigns = %VisibilityTrigger{
+      assigns = %{
         id: "test-password-input",
         aria_label: "Toggle password visibility"
       }

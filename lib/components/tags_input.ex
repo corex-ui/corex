@@ -207,20 +207,6 @@ defmodule Corex.TagsInput do
 
   alias Corex.Selectors
 
-  alias Corex.TagsInput.Anatomy.{
-    Control,
-    HiddenInput,
-    Label,
-    MainInput,
-    Props,
-    Root,
-    SsrItem,
-    SsrItemInput,
-    SsrItemPreview,
-    SsrItemRemoveTrigger,
-    SsrItemText
-  }
-
   alias Corex.TagsInput.Connect
 
   alias Corex.TagsInput.Translation, as: TagsInputTranslation
@@ -335,7 +321,7 @@ defmodule Corex.TagsInput do
       {@connect_props}
     >
       <div
-        {Connect.mounted_root(%Root{id: @id, dir: @dir, read_only: @read_only})}
+        {Connect.mounted_root(%{id: @id, dir: @dir, read_only: @read_only})}
       >
         <div
           :if={@submit_name}
@@ -373,15 +359,15 @@ defmodule Corex.TagsInput do
         <label
           :if={@label != []}
           class={Map.get(Enum.at(@label, 0), :class)}
-          {Connect.mounted_label(%Label{id: @id, dir: @dir})}
+          {Connect.mounted_label(%{id: @id, dir: @dir})}
         >
           {render_slot(@label)}
         </label>
-        <div {Connect.mounted_control(%Control{id: @id, dir: @dir})}>
+        <div {Connect.mounted_control(%{id: @id, dir: @dir})}>
             <span
               :for={{tag, index} <- Enum.with_index(@value_list)}
               phx-mounted={
-                Connect.ignore_ssr_item(%SsrItem{
+                Connect.ignore_ssr_item(%{
                   root_id: @id,
                   dir: @dir,
                   value: tag,
@@ -389,7 +375,7 @@ defmodule Corex.TagsInput do
                   disabled: @disabled
                 })
               }
-              {Connect.ssr_item(%SsrItem{
+              {Connect.ssr_item(%{
                 root_id: @id,
                 dir: @dir,
                 value: tag,
@@ -399,7 +385,7 @@ defmodule Corex.TagsInput do
             >
               <div
                 phx-mounted={
-                  Connect.ignore_ssr_item_preview(%SsrItemPreview{
+                  Connect.ignore_ssr_item_preview(%{
                     root_id: @id,
                     dir: @dir,
                     value: tag,
@@ -407,7 +393,7 @@ defmodule Corex.TagsInput do
                     disabled: @disabled
                   })
                 }
-                {Connect.ssr_item_preview(%SsrItemPreview{
+                {Connect.ssr_item_preview(%{
                   root_id: @id,
                   dir: @dir,
                   value: tag,
@@ -417,14 +403,14 @@ defmodule Corex.TagsInput do
               >
                 <span
                   phx-mounted={
-                    Connect.ignore_ssr_item_text(%SsrItemText{root_id: @id, index: index})
+                    Connect.ignore_ssr_item_text(%{root_id: @id, index: index})
                   }
-                  {Connect.ssr_item_text(%SsrItemText{root_id: @id, index: index})}
+                  {Connect.ssr_item_text(%{root_id: @id, index: index})}
                 >{tag}</span>
                 <button
                   phx-update="ignore"
                   phx-mounted={
-                    Connect.ignore_ssr_item_remove_trigger(%SsrItemRemoveTrigger{
+                    Connect.ignore_ssr_item_remove_trigger(%{
                       root_id: @id,
                       dir: @dir,
                       value: tag,
@@ -432,7 +418,7 @@ defmodule Corex.TagsInput do
                       disabled: @disabled
                     })
                   }
-                  {Connect.ssr_item_remove_trigger(%SsrItemRemoveTrigger{
+                  {Connect.ssr_item_remove_trigger(%{
                     root_id: @id,
                     dir: @dir,
                     value: tag,
@@ -450,7 +436,7 @@ defmodule Corex.TagsInput do
               </div>
               <input
                 phx-mounted={
-                  Connect.ignore_ssr_item_input(%SsrItemInput{
+                  Connect.ignore_ssr_item_input(%{
                     root_id: @id,
                     dir: @dir,
                     value: tag,
@@ -458,7 +444,7 @@ defmodule Corex.TagsInput do
                     disabled: @disabled
                   })
                 }
-                {Connect.ssr_item_input(%SsrItemInput{
+                {Connect.ssr_item_input(%{
                   root_id: @id,
                   dir: @dir,
                   value: tag,
@@ -470,12 +456,12 @@ defmodule Corex.TagsInput do
               />
             </span>
             <input
-              {Connect.mounted_input(%MainInput{id: @id, dir: @dir, placeholder: @placeholder_resolved})}
+              {Connect.mounted_input(%{id: @id, dir: @dir, placeholder: @placeholder_resolved})}
             />
         </div>
         <input
           :if={@name}
-          {Connect.mounted_hidden_input(%HiddenInput{id: @id})}
+          {Connect.mounted_hidden_input(%{id: @id})}
         />
       </div>
       <Corex.Component.Errors.field_errors scope="tags-input" errors={@errors} error={@error} />
@@ -513,7 +499,7 @@ defmodule Corex.TagsInput do
       |> Corex.FormField.assign_list_submit()
 
     connect_props =
-      Connect.props(%Props{
+      Connect.props(%{
         id: assigns.id,
         form_field: form_field,
         field_used: field_used,

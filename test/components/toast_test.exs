@@ -1,8 +1,6 @@
 defmodule Corex.ToastTest do
   use CorexTest.ComponentCase, async: true
   import Phoenix.Component
-
-  alias Corex.Toast.Anatomy.Group
   alias Corex.Toast.Connect
   alias Corex.Toast.Payload
   alias Phoenix.LiveView.JS
@@ -489,14 +487,14 @@ defmodule Corex.ToastTest do
 
   describe "Connect.group/1 and Connect.ignore_group/1" do
     test "group maps anatomy attrs" do
-      m = Connect.group(%Group{id: "g1"})
+      m = Connect.group(%{id: "g1"})
       assert m["id"] == "g1:group"
       assert Enum.any?(Map.keys(m), &String.starts_with?(&1, "data-"))
       assert m["data-toast-group"] != nil
     end
 
     test "ignore_group returns JS" do
-      js = Connect.ignore_group(%Group{id: "g1"})
+      js = Connect.ignore_group(%{id: "g1"})
       assert %Phoenix.LiveView.JS{} = js
     end
   end

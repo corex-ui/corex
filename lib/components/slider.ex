@@ -206,21 +206,6 @@ defmodule Corex.Slider do
 
   import Corex.Api.Doc
 
-  alias Corex.Slider.Anatomy.{
-    Control,
-    HiddenInput,
-    Label,
-    Marker,
-    MarkerGroup,
-    Props,
-    Range,
-    Root,
-    Thumb,
-    Track,
-    Value,
-    ValueText
-  }
-
   alias Corex.Slider.Connect
 
   alias Corex.Selectors
@@ -387,7 +372,7 @@ defmodule Corex.Slider do
       phx-hook="Slider"
       {Corex.Hook.loading()}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         form_field: @form_field,
         field_used: @field_used,
@@ -419,7 +404,7 @@ defmodule Corex.Slider do
 
       <div
         :if={not @compound}
-        {Connect.mounted_root(%Root{
+        {Connect.mounted_root(%{
           id: @id,
           dir: @dir,
           value: @display_value,
@@ -435,7 +420,7 @@ defmodule Corex.Slider do
       >
         <div
           :if={@label != []}
-          {Connect.mounted_label(%Label{
+          {Connect.mounted_label(%{
             id: @id,
             dir: @dir,
             disabled: @disabled,
@@ -447,7 +432,7 @@ defmodule Corex.Slider do
           {render_slot(@label)}
         </div>
         <div
-          {Connect.mounted_control(%Control{
+          {Connect.mounted_control(%{
             id: @id,
             dir: @dir,
             disabled: @disabled,
@@ -457,7 +442,7 @@ defmodule Corex.Slider do
           })}
         >
           <div
-            {Connect.mounted_track(%Track{
+            {Connect.mounted_track(%{
               id: @id,
               dir: @dir,
               disabled: @disabled,
@@ -467,7 +452,7 @@ defmodule Corex.Slider do
             })}
           >
             <div
-              {Connect.mounted_range(%Range{
+              {Connect.mounted_range(%{
                 id: @id,
                 dir: @dir,
                 value: @display_value,
@@ -483,7 +468,7 @@ defmodule Corex.Slider do
           </div>
           <div
             :for={{thumb_value, index} <- Enum.with_index(@display_value)}
-            {Connect.mounted_thumb(%Thumb{
+            {Connect.mounted_thumb(%{
               id: @id,
               dir: @dir,
               index: index,
@@ -498,7 +483,7 @@ defmodule Corex.Slider do
             title="Thumb"
           >
             <input
-              {Connect.mounted_hidden_input(%HiddenInput{
+              {Connect.mounted_hidden_input(%{
                 id: @id,
                 name: @hidden_name,
                 value: thumb_value,
@@ -514,11 +499,11 @@ defmodule Corex.Slider do
         </div>
         <div
           :if={@marker_values != []}
-          {Connect.mounted_marker_group(%MarkerGroup{id: @id, dir: @dir, orientation: @orientation})}
+          {Connect.mounted_marker_group(%{id: @id, dir: @dir, orientation: @orientation})}
         >
           <div
             :for={val <- @marker_values}
-            {Connect.mounted_marker(%Marker{
+            {Connect.mounted_marker(%{
               id: @id,
               value: val,
               slider_value: @display_value,
@@ -532,7 +517,7 @@ defmodule Corex.Slider do
           />
         </div>
         <div
-          {Connect.mounted_value_text(%ValueText{
+          {Connect.mounted_value_text(%{
             id: @id,
             dir: @dir,
             value: @display_value,
@@ -543,11 +528,11 @@ defmodule Corex.Slider do
           <span
             :if={@value_text != []}
             class={Map.get(Enum.at(@value_text, 0), :class, nil)}
-            {Connect.value(%Value{})}
+            {Connect.value(%{})}
           >
             {Connect.value_text_string(@display_value)}
           </span>
-          <span :if={@value_text == []} {Connect.value(%Value{})}>
+          <span :if={@value_text == []} {Connect.value(%{})}>
             {Connect.value_text_string(@display_value)}
           </span>
         </div>
@@ -569,7 +554,7 @@ defmodule Corex.Slider do
 
   def slider_root(assigns) do
     root =
-      %Root{
+      %{
         id: assigns.ctx.id,
         dir: assigns.ctx.dir,
         orientation: assigns.ctx.orientation,
@@ -599,7 +584,7 @@ defmodule Corex.Slider do
 
   def slider_label(assigns) do
     label =
-      %Label{
+      %{
         id: assigns.ctx.id,
         dir: assigns.ctx.dir,
         orientation: assigns.ctx.orientation,
@@ -624,7 +609,7 @@ defmodule Corex.Slider do
 
   def slider_control(assigns) do
     control =
-      %Control{
+      %{
         id: assigns.ctx.id,
         dir: assigns.ctx.dir,
         orientation: assigns.ctx.orientation,
@@ -649,7 +634,7 @@ defmodule Corex.Slider do
 
   def slider_track(assigns) do
     track =
-      %Track{
+      %{
         id: assigns.ctx.id,
         dir: assigns.ctx.dir,
         orientation: assigns.ctx.orientation,
@@ -673,7 +658,7 @@ defmodule Corex.Slider do
 
   def slider_range(assigns) do
     range =
-      %Range{
+      %{
         id: assigns.ctx.id,
         dir: assigns.ctx.dir,
         orientation: assigns.ctx.orientation,
@@ -704,7 +689,7 @@ defmodule Corex.Slider do
     thumb_value = Enum.at(values, assigns.index) || 0
 
     thumb =
-      %Thumb{
+      %{
         id: assigns.ctx.id,
         dir: assigns.ctx.dir,
         orientation: assigns.ctx.orientation,
@@ -735,7 +720,7 @@ defmodule Corex.Slider do
   end
 
   def slider_value_text(assigns) do
-    value_text_props = %ValueText{
+    value_text_props = %{
       id: assigns.ctx.id,
       dir: assigns.ctx.dir,
       value: assigns.ctx.value,
@@ -768,7 +753,7 @@ defmodule Corex.Slider do
 
   def slider_value(assigns) do
     ~H"""
-    <span {Connect.value(%Value{})} {@rest}>
+    <span {Connect.value(%{})} {@rest}>
       {render_slot(@inner_block)}
     </span>
     """
@@ -780,7 +765,7 @@ defmodule Corex.Slider do
   slot(:inner_block, required: false)
 
   def slider_marker_group(assigns) do
-    marker_group = %MarkerGroup{
+    marker_group = %{
       id: assigns.ctx.id,
       dir: assigns.ctx.dir,
       orientation: assigns.ctx.orientation
@@ -803,7 +788,7 @@ defmodule Corex.Slider do
 
   def slider_marker(assigns) do
     marker =
-      %Marker{
+      %{
         id: assigns.ctx.id,
         value: assigns.value,
         slider_value: List.wrap(assigns.ctx.value),
@@ -832,7 +817,7 @@ defmodule Corex.Slider do
     thumb_value = Enum.at(values, assigns.index) || 0
 
     hidden_input =
-      %HiddenInput{
+      %{
         id: assigns.ctx.id,
         name: assigns.ctx.name,
         value: thumb_value,

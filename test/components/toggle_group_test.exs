@@ -57,7 +57,7 @@ defmodule Corex.ToggleGroupTest do
   describe "Connect.props/1" do
     test "returns correct value encoding for controlled and uncontrolled" do
       # uncontrolled with value
-      assigns_unc = %Corex.ToggleGroup.Anatomy.Props{
+      assigns_unc = %{
         id: "t1",
         value: ["a", "b"],
         controlled: false,
@@ -79,7 +79,7 @@ defmodule Corex.ToggleGroupTest do
       assert props_unc["data-loop-focus"] == ""
 
       # controlled with value
-      assigns_ctrl = %Corex.ToggleGroup.Anatomy.Props{
+      assigns_ctrl = %{
         id: "t2",
         value: ["c"],
         controlled: true,

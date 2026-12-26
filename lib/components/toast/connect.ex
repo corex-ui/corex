@@ -10,17 +10,13 @@ defmodule Corex.Toast.Connect do
       :group
     ]
 
-  alias Corex.Spec
+  alias Corex.Spec.Connect
 
-  alias Corex.Toast.Anatomy.Group
-
-  @spec group(Group.t()) :: map()
+  @spec group(map()) :: map()
   def group(assigns) do
-    %{
-      "data-toast-group" => assigns.id,
-      "id" => Spec.id("toast", :group, assigns),
+    Connect.part("toast", :group, assigns, %{
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
-    }
+    })
     |> put_dir_attr_from_assigns(assigns)
   end
 end

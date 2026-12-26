@@ -18,7 +18,7 @@ export function dataDefaultValue(el: HTMLElement): string {
 }
 
 function formValueInput(el: HTMLElement): HTMLInputElement | null {
-  return el.querySelector<HTMLInputElement>(`#${el.id}-value`);
+  return el.querySelector<HTMLInputElement>("[data-editable-input]");
 }
 
 function syncEditableFormValue(
@@ -26,18 +26,9 @@ function syncEditableFormValue(
   value: string,
   options: NotifyPhoenixFormChangeOptions = {}
 ): void {
-  const hidden = formValueInput(el);
-  if (hidden) {
-    setScalarValue(hidden, value, options);
-    return;
-  }
-
-  const inputEl = el.querySelector("[data-editable-input]") as {
-    value: string;
-    dispatchEvent: (e: Event) => boolean;
-  } | null;
+  const inputEl = formValueInput(el);
   if (inputEl) {
-    setScalarValue(inputEl as HTMLInputElement, value, options);
+    setScalarValue(inputEl, value, options);
   }
 }
 
@@ -81,7 +72,6 @@ function bindFormSubmitSync(el: HTMLElement, hook: EditableHookState): () => voi
 }
 
 function zagName(el: HTMLElement): string | undefined {
-  if (formValueInput(el)) return undefined;
   return getString(el, "name");
 }
 
@@ -114,7 +104,7 @@ const EditableHook = createZagLiveHook<EditableHookState, Editable>({
       ...(controlled ? { editingValue: "" } : {}),
       disabled: getBoolean(el, "disabled"),
       name: zagName(el),
-      form: formValueInput(el) ? undefined : getString(el, "form"),
+      form: getString(el, "form"),
       dir: getDir(el),
       ...(placeholder !== undefined ? { placeholder } : {}),
       ...(activationMode !== undefined ? { activationMode } : {}),
@@ -166,7 +156,7 @@ const EditableHook = createZagLiveHook<EditableHookState, Editable>({
       id: el.id,
       disabled: getBoolean(el, "disabled"),
       name: zagName(el),
-      form: formValueInput(el) ? undefined : getString(el, "form"),
+      form: getString(el, "form"),
       dir: getDir(el),
     } as Partial<Props>);
   },

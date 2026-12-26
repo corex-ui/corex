@@ -414,29 +414,6 @@ defmodule Corex.ColorPicker do
 
   alias Corex.ColorPicker.Translation
 
-  alias Corex.ColorPicker.Anatomy.{
-    Area,
-    AreaBackground,
-    AreaThumb,
-    ChannelInput,
-    ChannelSlider,
-    ChannelSliderThumb,
-    ChannelSliderTrack,
-    Content,
-    Control,
-    HiddenInput,
-    Label,
-    Positioner,
-    PresetSwatch,
-    Props,
-    Root,
-    Swatch,
-    SwatchGroup,
-    SwatchTrigger,
-    TransparencyGrid,
-    Trigger
-  }
-
   alias Corex.ColorPicker.Connect
   alias Corex.ColorPicker.Initial
   alias Phoenix.LiveView
@@ -515,14 +492,14 @@ defmodule Corex.ColorPicker do
       {@connect_props}
       data-presets={@presets_json}
     >
-      <div {Connect.mounted_root(%Root{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, value_style: @initial.value_rgba, dir: @dir})}>
-        <label :if={@label != []} {Connect.mounted_label(%Label{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, required: @required, dir: @dir})}>{render_slot(@label)}</label>
-        <input {Connect.mounted_hidden_input(%HiddenInput{id: @id, name: @name})} />
-        <div {Connect.mounted_control(%Control{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, open: false})}>
-          <button {Connect.mounted_trigger(%Trigger{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, open: false, value_str: @value_str, content_id: "color-picker:#{@id}:content", label_id: "color-picker:#{@id}:label", dir: @dir})}>
-            <div {Connect.mounted_transparency_grid(%TransparencyGrid{id: @id, size: "10px", variant: "trigger"})}></div>
+      <div {Connect.mounted_root(%{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, value_style: @initial.value_rgba, dir: @dir})}>
+        <label :if={@label != []} {Connect.mounted_label(%{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, required: @required, dir: @dir})}>{render_slot(@label)}</label>
+        <input {Connect.mounted_hidden_input(%{id: @id, name: @name})} />
+        <div {Connect.mounted_control(%{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, open: false})}>
+          <button {Connect.mounted_trigger(%{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, open: false, value_str: @value_str, content_id: "color-picker:#{@id}:content", label_id: "color-picker:#{@id}:label", dir: @dir})}>
+            <div {Connect.mounted_transparency_grid(%{id: @id, size: "10px", variant: "trigger"})}></div>
             <div
-              {Connect.mounted_swatch(%Swatch{
+              {Connect.mounted_swatch(%{
                 id: @id,
                 color: @initial.value_rgba,
                 value: @initial.hex_value,
@@ -532,46 +509,46 @@ defmodule Corex.ColorPicker do
             ></div>
           </button>
           <input
-            phx-mounted={Connect.ignore_channel_input(%ChannelInput{
+            phx-mounted={Connect.ignore_channel_input(%{
               picker_id: @id,
               channel: "hex",
               qualifier: "control"
             })}
-            {Connect.channel_input(%ChannelInput{picker_id: @id, channel: "hex", qualifier: "control"}, %{
+            {Connect.channel_input(%{picker_id: @id, channel: "hex", qualifier: "control"}, %{
               "name" => "channel-input-hex",
               "value" => @initial.hex_value,
               "aria-label" => @translation.hex
             })}
           />
           <input
-            phx-mounted={Connect.ignore_channel_input(%ChannelInput{
+            phx-mounted={Connect.ignore_channel_input(%{
               picker_id: @id,
               channel: "alpha",
               qualifier: "control-alpha"
             })}
-            {Connect.channel_input(%ChannelInput{picker_id: @id, channel: "alpha", qualifier: "control-alpha"}, %{
+            {Connect.channel_input(%{picker_id: @id, channel: "alpha", qualifier: "control-alpha"}, %{
               "name" => "channel-input-alpha",
               "value" => @initial.alpha_value,
               "aria-label" => @translation.alpha
             })}
           />
         </div>
-        <div {Connect.mounted_positioner(%Positioner{id: @id, dir: @dir})}>
-          <div {Connect.mounted_content(%Content{id: @id, open: false, dir: @dir})}>
-            <div {Connect.mounted_area(%Area{picker_id: @id, dir: @dir})}>
-              <div {Connect.mounted_area_background(%AreaBackground{picker_id: @id})}></div>
-              <div {Connect.mounted_area_thumb(%AreaThumb{picker_id: @id})}></div>
+        <div {Connect.mounted_positioner(%{id: @id, dir: @dir})}>
+          <div {Connect.mounted_content(%{id: @id, open: false, dir: @dir})}>
+            <div {Connect.mounted_area(%{picker_id: @id, dir: @dir})}>
+              <div {Connect.mounted_area_background(%{picker_id: @id})}></div>
+              <div {Connect.mounted_area_thumb(%{picker_id: @id})}></div>
             </div>
             <div data-color-picker-pickers>
               <div data-color-picker-sliders>
-                <div {Connect.mounted_channel_slider(%ChannelSlider{picker_id: @id, channel: "hue"})}>
-                  <div {Connect.mounted_channel_slider_track(%ChannelSliderTrack{picker_id: @id, channel: "hue"})}></div>
-                  <div {Connect.mounted_channel_slider_thumb(%ChannelSliderThumb{picker_id: @id, channel: "hue"})}></div>
+                <div {Connect.mounted_channel_slider(%{picker_id: @id, channel: "hue"})}>
+                  <div {Connect.mounted_channel_slider_track(%{picker_id: @id, channel: "hue"})}></div>
+                  <div {Connect.mounted_channel_slider_thumb(%{picker_id: @id, channel: "hue"})}></div>
                 </div>
-                <div {Connect.mounted_channel_slider(%ChannelSlider{picker_id: @id, channel: "alpha"})}>
-                  <div {Connect.mounted_transparency_grid(%TransparencyGrid{id: @id, size: "12px", variant: "alpha"})}></div>
-                  <div {Connect.mounted_channel_slider_track(%ChannelSliderTrack{picker_id: @id, channel: "alpha"})}></div>
-                  <div {Connect.mounted_channel_slider_thumb(%ChannelSliderThumb{picker_id: @id, channel: "alpha"})}></div>
+                <div {Connect.mounted_channel_slider(%{picker_id: @id, channel: "alpha"})}>
+                  <div {Connect.mounted_transparency_grid(%{id: @id, size: "12px", variant: "alpha"})}></div>
+                  <div {Connect.mounted_channel_slider_track(%{picker_id: @id, channel: "alpha"})}></div>
+                  <div {Connect.mounted_channel_slider_thumb(%{picker_id: @id, channel: "alpha"})}></div>
                 </div>
               </div>
             </div>
@@ -579,8 +556,8 @@ defmodule Corex.ColorPicker do
               <div data-color-picker-input-group>
                 <span>R</span>
                 <input
-                  phx-mounted={Connect.ignore_channel_input(%ChannelInput{picker_id: @id, channel: "red", qualifier: "panel-red"})}
-                  {Connect.channel_input(%ChannelInput{picker_id: @id, channel: "red", qualifier: "panel-red"}, %{
+                  phx-mounted={Connect.ignore_channel_input(%{picker_id: @id, channel: "red", qualifier: "panel-red"})}
+                  {Connect.channel_input(%{picker_id: @id, channel: "red", qualifier: "panel-red"}, %{
                     "name" => "channel-red",
                     "value" => @initial.red_value
                   })}
@@ -589,8 +566,8 @@ defmodule Corex.ColorPicker do
               <div data-color-picker-input-group>
                 <span>G</span>
                 <input
-                  phx-mounted={Connect.ignore_channel_input(%ChannelInput{picker_id: @id, channel: "green", qualifier: "panel-green"})}
-                  {Connect.channel_input(%ChannelInput{picker_id: @id, channel: "green", qualifier: "panel-green"}, %{
+                  phx-mounted={Connect.ignore_channel_input(%{picker_id: @id, channel: "green", qualifier: "panel-green"})}
+                  {Connect.channel_input(%{picker_id: @id, channel: "green", qualifier: "panel-green"}, %{
                     "name" => "channel-green",
                     "value" => @initial.green_value
                   })}
@@ -599,8 +576,8 @@ defmodule Corex.ColorPicker do
               <div data-color-picker-input-group>
                 <span>B</span>
                 <input
-                  phx-mounted={Connect.ignore_channel_input(%ChannelInput{picker_id: @id, channel: "blue", qualifier: "panel-blue"})}
-                  {Connect.channel_input(%ChannelInput{picker_id: @id, channel: "blue", qualifier: "panel-blue"}, %{
+                  phx-mounted={Connect.ignore_channel_input(%{picker_id: @id, channel: "blue", qualifier: "panel-blue"})}
+                  {Connect.channel_input(%{picker_id: @id, channel: "blue", qualifier: "panel-blue"}, %{
                     "name" => "channel-blue",
                     "value" => @initial.blue_value
                   })}
@@ -609,27 +586,27 @@ defmodule Corex.ColorPicker do
               <div data-color-picker-input-group>
                 <span>A</span>
                 <input
-                  phx-mounted={Connect.ignore_channel_input(%ChannelInput{picker_id: @id, channel: "alpha", qualifier: "panel-alpha"})}
-                  {Connect.channel_input(%ChannelInput{picker_id: @id, channel: "alpha", qualifier: "panel-alpha"}, %{
+                  phx-mounted={Connect.ignore_channel_input(%{picker_id: @id, channel: "alpha", qualifier: "panel-alpha"})}
+                  {Connect.channel_input(%{picker_id: @id, channel: "alpha", qualifier: "panel-alpha"}, %{
                     "name" => "channel-alpha",
                     "value" => @initial.alpha_value
                   })}
                 />
               </div>
             </div>
-            <div {Connect.mounted_swatch_group(%SwatchGroup{picker_id: @id})}>
+            <div {Connect.mounted_swatch_group(%{picker_id: @id})}>
               <button
                 :for={{preset, pidx} <- Enum.with_index(@presets)}
-                {Connect.mounted_swatch_trigger(%SwatchTrigger{
+                {Connect.mounted_swatch_trigger(%{
                   id: @id,
                   value: normalize_preset_value(preset),
                   checked: preset_checked?(preset, @initial.hex_value),
                   index: pidx
                 })}
               >
-                <div {Connect.mounted_transparency_grid(%TransparencyGrid{id: @id, size: "var(--spacing-mini)", variant: "preset-#{pidx}"})}></div>
+                <div {Connect.mounted_transparency_grid(%{id: @id, size: "var(--spacing-mini)", variant: "preset-#{pidx}"})}></div>
                 <div
-                  {Connect.mounted_preset_swatch(%PresetSwatch{
+                  {Connect.mounted_preset_swatch(%{
                     id: @id,
                     color: preset_color(preset),
                     value: normalize_preset_value(preset),
@@ -664,7 +641,7 @@ defmodule Corex.ColorPicker do
     value_str = initial.hex_value || fallback_value_str(assigns)
 
     connect_props =
-      Connect.props(%Props{
+      Connect.props(%{
         id: assigns.id,
         form_field: assigns.form_field,
         value: assigns.value,

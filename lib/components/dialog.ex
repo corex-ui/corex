@@ -369,17 +369,6 @@ defmodule Corex.Dialog do
 
   import Corex.Api.Doc
 
-  alias Corex.Dialog.Anatomy.{
-    Backdrop,
-    CloseTrigger,
-    Content,
-    Description,
-    Positioner,
-    Props,
-    Title,
-    Trigger
-  }
-
   alias Corex.Api.RespondTo
   alias Corex.Dialog.Connect
   alias Corex.Dialog.Translation
@@ -518,10 +507,10 @@ defmodule Corex.Dialog do
 
     assigns =
       assigns
-      |> assign(:trigger_struct, %Trigger{id: id, dir: dir, open: open})
-      |> assign(:backdrop_struct, %Backdrop{id: id, dir: dir, open: open})
-      |> assign(:positioner_struct, %Positioner{id: id, dir: dir, open: open})
-      |> assign(:content_struct, %Content{
+      |> assign(:trigger_struct, %{id: id, dir: dir, open: open})
+      |> assign(:backdrop_struct, %{id: id, dir: dir, open: open})
+      |> assign(:positioner_struct, %{id: id, dir: dir, open: open})
+      |> assign(:content_struct, %{
         id: id,
         dir: dir,
         open: open,
@@ -530,9 +519,9 @@ defmodule Corex.Dialog do
         has_description: assigns.description != [],
         label: translation.label
       })
-      |> assign(:title_struct, %Title{id: id, dir: dir, open: open})
-      |> assign(:description_struct, %Description{id: id, dir: dir, open: open})
-      |> assign(:close_trigger_struct, %CloseTrigger{
+      |> assign(:title_struct, %{id: id, dir: dir, open: open})
+      |> assign(:description_struct, %{id: id, dir: dir, open: open})
+      |> assign(:close_trigger_struct, %{
         id: id,
         dir: dir,
         open: open,
@@ -546,7 +535,7 @@ defmodule Corex.Dialog do
       phx-hook="Dialog"
       {Corex.Hook.loading()}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         controlled: @controlled,
         open: @open,
@@ -619,7 +608,7 @@ defmodule Corex.Dialog do
 
   def dialog_title(assigns) do
     assigns =
-      assign(assigns, :title_struct, %Title{id: assigns.id, dir: assigns.dir, open: false})
+      assign(assigns, :title_struct, %{id: assigns.id, dir: assigns.dir, open: false})
 
     ~H"""
     <h2
@@ -640,7 +629,7 @@ defmodule Corex.Dialog do
 
   def dialog_description(assigns) do
     assigns =
-      assign(assigns, :description_struct, %Description{
+      assign(assigns, :description_struct, %{
         id: assigns.id,
         dir: assigns.dir,
         open: false
@@ -668,7 +657,7 @@ defmodule Corex.Dialog do
     translation = Translation.resolve(Map.get(assigns, :translation))
 
     assigns =
-      assign(assigns, :close_trigger_struct, %CloseTrigger{
+      assign(assigns, :close_trigger_struct, %{
         id: assigns.id,
         dir: assigns.dir,
         open: false,

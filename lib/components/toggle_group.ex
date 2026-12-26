@@ -222,7 +222,6 @@ defmodule Corex.ToggleGroup do
   import Corex.Api.Doc
 
   alias Corex.Selectors
-  alias Corex.ToggleGroup.Anatomy.{Item, Props, Root}
   alias Corex.ToggleGroup.Connect
   alias Phoenix.LiveView
   alias Phoenix.LiveView.JS
@@ -312,7 +311,7 @@ defmodule Corex.ToggleGroup do
 
     ~H"""
     <div id={@id} phx-hook="ToggleGroup" {Corex.Hook.loading()}{@rest}
-    {Connect.props(%Props{
+    {Connect.props(%{
       id: @id,
       controlled: @controlled,
       value: @value,
@@ -329,9 +328,9 @@ defmodule Corex.ToggleGroup do
       <span :if={@label != []} id={@label_id} class={Map.get(Enum.at(@label, 0), :class)}>
         {render_slot(@label)}
       </span>
-      <div {Connect.mounted_root(%Root{id: @id, disabled: @disabled, orientation: @orientation, dir: @dir, aria_labelledby: @label_id})}>
+      <div {Connect.mounted_root(%{id: @id, disabled: @disabled, orientation: @orientation, dir: @dir, aria_labelledby: @label_id})}>
         <button :for={{item_entry, index} <- Enum.with_index(@item)}
-        {Connect.mounted_item(%Item{
+        {Connect.mounted_item(%{
           id: @id,
           value: Map.get(item_entry, :value, "item-#{index}"),
           disabled: Map.get(item_entry, :disabled, false),

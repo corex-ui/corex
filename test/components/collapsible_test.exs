@@ -2,7 +2,6 @@ defmodule Corex.CollapsibleTest do
   use CorexTest.ComponentCase, async: true
 
   alias Corex.Collapsible
-  alias Corex.Collapsible.Anatomy.{Closed, Opened}
   alias Corex.Collapsible.Connect
 
   describe "collapsible/1" do
@@ -198,7 +197,7 @@ defmodule Corex.CollapsibleTest do
 
   describe "Connect.closed_part/1" do
     test "returns closed surface attributes" do
-      assigns = %Closed{id: "x", dir: "ltr", disabled: false, orientation: "vertical"}
+      assigns = %{id: "x", dir: "ltr", disabled: false, orientation: "vertical"}
       result = Connect.closed_part(assigns)
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-collapsible-closed"] != nil
@@ -209,7 +208,7 @@ defmodule Corex.CollapsibleTest do
 
   describe "Connect.opened_part/1" do
     test "returns opened surface attributes" do
-      assigns = %Opened{id: "x", dir: "rtl", disabled: true, orientation: "horizontal"}
+      assigns = %{id: "x", dir: "rtl", disabled: true, orientation: "horizontal"}
       result = Connect.opened_part(assigns)
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-collapsible-opened"] != nil

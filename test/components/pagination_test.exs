@@ -2,7 +2,6 @@ defmodule Corex.PaginationTest do
   use CorexTest.ComponentCase, async: true
 
   alias Corex.Pagination
-  alias Corex.Pagination.Anatomy.{NextTrigger, PrevTrigger, SsrPageItem}
   alias Corex.Pagination.Connect
 
   describe "pagination/1" do
@@ -59,7 +58,7 @@ defmodule Corex.PaginationTest do
   describe "Connect link redirect attrs" do
     test "prev_trigger with patch redirect" do
       attrs =
-        Connect.previous_trigger(%PrevTrigger{
+        Connect.previous_trigger(%{
           id: "p1",
           dir: "ltr",
           disabled: false,
@@ -75,7 +74,7 @@ defmodule Corex.PaginationTest do
 
     test "prev_trigger disabled link keeps aria-label" do
       attrs =
-        Connect.previous_trigger(%PrevTrigger{
+        Connect.previous_trigger(%{
           id: "p1",
           dir: "ltr",
           disabled: true,
@@ -91,7 +90,7 @@ defmodule Corex.PaginationTest do
 
     test "next_trigger disabled link keeps aria-label" do
       attrs =
-        Connect.next_trigger(%NextTrigger{
+        Connect.next_trigger(%{
           id: "p1",
           dir: "ltr",
           disabled: true,
@@ -107,7 +106,7 @@ defmodule Corex.PaginationTest do
 
     test "root aria-label is unique per id" do
       attrs =
-        Connect.root(%Corex.Pagination.Anatomy.Root{
+        Connect.root(%{
           id: "results",
           dir: "ltr",
           aria_label: "Pagination"
@@ -118,7 +117,7 @@ defmodule Corex.PaginationTest do
 
     test "next_trigger with navigate redirect" do
       attrs =
-        Connect.next_trigger(%NextTrigger{
+        Connect.next_trigger(%{
           id: "p1",
           dir: "ltr",
           disabled: false,
@@ -134,7 +133,7 @@ defmodule Corex.PaginationTest do
 
     test "ssr_page_item with href redirect has no phx-link" do
       attrs =
-        Connect.ssr_page_item(%SsrPageItem{
+        Connect.ssr_page_item(%{
           id: "p1",
           dir: "ltr",
           page: 2,
@@ -153,7 +152,7 @@ defmodule Corex.PaginationTest do
   describe "Connect.props/1" do
     test "controlled page uses data-page not data-default-page" do
       props =
-        Connect.props(%Corex.Pagination.Anatomy.Props{
+        Connect.props(%{
           id: "p1",
           count: 100,
           page: 2,
@@ -170,7 +169,7 @@ defmodule Corex.PaginationTest do
 
     test "uncontrolled page uses data-default-page" do
       props =
-        Connect.props(%Corex.Pagination.Anatomy.Props{
+        Connect.props(%{
           id: "p1",
           count: 100,
           page: 2,
@@ -186,7 +185,7 @@ defmodule Corex.PaginationTest do
 
     test "controlled page size uses data-page-size" do
       props =
-        Connect.props(%Corex.Pagination.Anatomy.Props{
+        Connect.props(%{
           id: "p1",
           count: 100,
           page: 1,
@@ -203,7 +202,7 @@ defmodule Corex.PaginationTest do
 
     test "omits data-to for disallowed base URL" do
       props =
-        Connect.props(%Corex.Pagination.Anatomy.Props{
+        Connect.props(%{
           id: "p1",
           count: 100,
           type: "link",
@@ -215,7 +214,7 @@ defmodule Corex.PaginationTest do
 
     test "includes data-to for allowed base URL" do
       props =
-        Connect.props(%Corex.Pagination.Anatomy.Props{
+        Connect.props(%{
           id: "p1",
           count: 100,
           type: "link",

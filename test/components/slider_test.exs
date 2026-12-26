@@ -3,7 +3,6 @@ defmodule Corex.SliderTest do
   import Phoenix.Component
 
   alias Corex.Slider
-  alias Corex.Slider.Anatomy.Props
   alias Corex.Slider.Connect
 
   describe "slider/1" do
@@ -269,7 +268,7 @@ defmodule Corex.SliderTest do
   describe "Connect.props/1" do
     test "maps flags and step to default value dataset" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "s",
           step: 5,
           disabled: true,
@@ -296,7 +295,7 @@ defmodule Corex.SliderTest do
 
     test "sets data-range for multi-thumb values" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "s",
           value: [20, 80],
           min: 0,

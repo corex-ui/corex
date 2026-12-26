@@ -194,8 +194,6 @@ defmodule Corex.Switch do
 
   alias Corex.Selectors
 
-  alias Corex.Switch.Anatomy.{Control, HiddenInput, Label, Props, Root, Thumb}
-
   alias Corex.Switch.Connect
 
   alias Phoenix.HTML.Form
@@ -302,7 +300,7 @@ defmodule Corex.Switch do
       phx-hook="Switch"
       {Corex.Hook.loading()}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         controlled: @controlled,
         form_field: @form_field,
@@ -323,33 +321,33 @@ defmodule Corex.Switch do
     >
       <input type="hidden" name={@name} value="false" disabled={@disabled} />
 
-      <label {Connect.mounted_root(%Root{id: @id, dir: @dir, checked: @checked, orientation: @orientation, read_only: @read_only})}>
+      <label {Connect.mounted_root(%{id: @id, dir: @dir, checked: @checked, orientation: @orientation, read_only: @read_only})}>
         <input
-          {Connect.mounted_hidden_input(%HiddenInput{id: @id, name: @name, checked: @checked, disabled: @disabled, required: @required, invalid: @invalid, value: @value, controlled: @controlled})}
+          {Connect.mounted_hidden_input(%{id: @id, name: @name, checked: @checked, disabled: @disabled, required: @required, invalid: @invalid, value: @value, controlled: @controlled})}
         />
         <span
           :for={label <- @label}
           :if={Map.get(label, :position, :post) == :pre}
           class={Map.get(label, :class, nil)}
-          {Connect.mounted_label(%Label{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}
+          {Connect.mounted_label(%{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}
         >
           {render_slot(@label)}
         </span>
-        <span {Connect.mounted_control(%Control{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}>
-          <span {Connect.mounted_thumb(%Thumb{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}></span>
+        <span {Connect.mounted_control(%{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}>
+          <span {Connect.mounted_thumb(%{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}></span>
         </span>
         <span
           :for={label <- @label}
           :if={Map.get(label, :position, :post) == :post}
           class={Map.get(label, :class, nil)}
-          {Connect.mounted_label(%Label{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}
+          {Connect.mounted_label(%{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}
         >
           {render_slot(@label)}
         </span>
         <span
           :if={@label == [] and @aria_label}
           style={Corex.Attrs.visually_hidden_style()}
-          {Connect.mounted_label(%Label{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}
+          {Connect.mounted_label(%{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}
         >
           {@aria_label}
         </span>

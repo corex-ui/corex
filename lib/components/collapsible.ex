@@ -274,7 +274,6 @@ defmodule Corex.Collapsible do
   import Corex.Api.Doc
 
   alias Corex.Api.RespondTo
-  alias Corex.Collapsible.Anatomy.{Closed, Content, Opened, Props, Root, Trigger}
   alias Corex.Collapsible.Connect
 
   @doc """
@@ -380,14 +379,14 @@ defmodule Corex.Collapsible do
       orientation: assigns.orientation
     }
 
-    closed_part = %Closed{
+    closed_part = %{
       id: assigns.id,
       dir: assigns.dir,
       disabled: assigns.disabled,
       orientation: assigns.orientation
     }
 
-    opened_part = %Opened{
+    opened_part = %{
       id: assigns.id,
       dir: assigns.dir,
       disabled: assigns.disabled,
@@ -406,7 +405,7 @@ defmodule Corex.Collapsible do
       phx-hook="Collapsible"
       {Corex.Hook.loading()}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         controlled: @controlled,
         open: @open,
@@ -420,9 +419,9 @@ defmodule Corex.Collapsible do
       {if @compound, do: render_slot(@inner_block, @ctx)}
       <div
         :if={not @compound}
-        {Connect.mounted_root(%Root{id: @id, dir: @dir, open: @open, orientation: @orientation})}
+        {Connect.mounted_root(%{id: @id, dir: @dir, open: @open, orientation: @orientation})}
       >
-        <button {Connect.mounted_trigger(%Trigger{id: @id, dir: @dir, open: @open, disabled: @disabled, orientation: @orientation})}>
+        <button {Connect.mounted_trigger(%{id: @id, dir: @dir, open: @open, disabled: @disabled, orientation: @orientation})}>
           {render_slot(@trigger, @slot_assigns)}
           <span
             :if={@closed != []}
@@ -439,7 +438,7 @@ defmodule Corex.Collapsible do
             {render_slot(@opened, @slot_assigns)}
           </span>
         </button>
-        <div {Connect.mounted_content(%Content{id: @id, dir: @dir, open: @open, disabled: @disabled, orientation: @orientation})}>
+        <div {Connect.mounted_content(%{id: @id, dir: @dir, open: @open, disabled: @disabled, orientation: @orientation})}>
           {render_slot(@content, @slot_assigns)}
         </div>
       </div>
@@ -456,7 +455,7 @@ defmodule Corex.Collapsible do
   def collapsible_root(assigns) do
     ~H"""
     <div
-      {Connect.mounted_root(%Root{
+      {Connect.mounted_root(%{
         id: @ctx.id,
         dir: @ctx.dir,
         open: @ctx.open,
@@ -478,7 +477,7 @@ defmodule Corex.Collapsible do
   def collapsible_trigger(assigns) do
     ~H"""
     <button
-      {Connect.mounted_trigger(%Trigger{
+      {Connect.mounted_trigger(%{
         id: @ctx.id,
         dir: @ctx.dir,
         open: @ctx.open,
@@ -501,7 +500,7 @@ defmodule Corex.Collapsible do
   def collapsible_content(assigns) do
     ~H"""
     <div
-      {Connect.mounted_content(%Content{
+      {Connect.mounted_content(%{
         id: @ctx.id,
         dir: @ctx.dir,
         open: @ctx.open,

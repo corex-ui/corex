@@ -22,21 +22,8 @@ defmodule Corex.SignaturePad.Connect do
 
   alias Corex.FormField
 
-  alias Corex.SignaturePad.Anatomy.{
-    ClearTrigger,
-    Control,
-    Error,
-    Guide,
-    HiddenInput,
-    Label,
-    Path,
-    Props,
-    Root,
-    Segment
-  }
-
   defp default_paths_attr(assigns) do
-    paths = assigns.paths
+    paths = Map.get(assigns, :paths)
 
     encoded =
       case paths do
@@ -57,33 +44,40 @@ defmodule Corex.SignaturePad.Connect do
     %{"data-default-paths" => encoded}
   end
 
-  @spec props(Props.t()) :: map()
+  @spec props(map()) :: map()
   def props(assigns) do
     base_attrs = %{
-      "id" => assigns.id,
-      "data-drawing-fill" => assigns.drawing_fill,
-      "data-drawing-size" => Integer.to_string(assigns.drawing_size),
-      "data-drawing-simulate-pressure" => presence_attr(assigns.drawing_simulate_pressure),
-      "data-dir" => assigns.dir,
-      "data-on-draw-end" => assigns.on_draw_end,
-      "data-on-draw-end-client" => assigns.on_draw_end_client,
-      "data-invalid" => presence_attr(assigns.invalid)
+      "id" => Map.get(assigns, :id),
+      "data-drawing-fill" => Map.get(assigns, :drawing_fill),
+      "data-drawing-size" => Integer.to_string(Map.get(assigns, :drawing_size)),
+      "data-drawing-simulate-pressure" =>
+        presence_attr(Map.get(assigns, :drawing_simulate_pressure)),
+      "data-dir" => Map.get(assigns, :dir),
+      "data-on-draw-end" => Map.get(assigns, :on_draw_end),
+      "data-on-draw-end-client" => Map.get(assigns, :on_draw_end_client),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid))
     }
 
     paths_attrs = default_paths_attr(assigns)
 
-    smooth = assigns.drawing_smoothing
-    thin = if(assigns.drawing_thinning != nil, do: assigns.drawing_thinning, else: 0.7)
-    stream = assigns.drawing_streamline
+    smooth = Map.get(assigns, :drawing_smoothing)
+
+    thin =
+      if(Map.get(assigns, :drawing_thinning) != nil,
+        do: Map.get(assigns, :drawing_thinning),
+        else: 0.7
+      )
+
+    stream = Map.get(assigns, :drawing_streamline)
 
     base_attrs
     |> Map.merge(paths_attrs)
-    |> maybe_put_name(assigns.name)
+    |> maybe_put_name(Map.get(assigns, :name))
     |> maybe_put_submit_name(Map.get(assigns, :submit_name))
     |> Map.put("data-drawing-smoothing", to_string(smooth))
     |> Map.put("data-drawing-thinning", to_string(thin))
     |> Map.put("data-drawing-streamline", to_string(stream))
-    |> maybe_put_drawing_easing(assigns.drawing_easing)
+    |> maybe_put_drawing_easing(Map.get(assigns, :drawing_easing))
     |> FormField.put_form_field_attrs(assigns)
   end
 
@@ -98,68 +92,68 @@ defmodule Corex.SignaturePad.Connect do
   defp maybe_put_submit_name(attrs, nil), do: attrs
   defp maybe_put_submit_name(attrs, name), do: Map.put(attrs, "data-submit-name", name)
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
     Connect.part("signature-pad", :root, assigns, %{
-      "dir" => assigns.dir
+      "dir" => Map.get(assigns, :dir)
     })
   end
 
-  @spec label(Label.t()) :: map()
+  @spec label(map()) :: map()
   def label(assigns) do
     Connect.part("signature-pad", :label, assigns, %{
-      "dir" => assigns.dir
+      "dir" => Map.get(assigns, :dir)
     })
   end
 
-  @spec control(Control.t()) :: map()
+  @spec control(map()) :: map()
   def control(assigns) do
     Connect.part("signature-pad", :control, assigns, %{
-      "dir" => assigns.dir
+      "dir" => Map.get(assigns, :dir)
     })
   end
 
-  @spec segment(Segment.t()) :: map()
+  @spec segment(map()) :: map()
   def segment(assigns) do
     Connect.part("signature-pad", :segment, assigns, %{
-      "dir" => assigns.dir
+      "dir" => Map.get(assigns, :dir)
     })
   end
 
-  @spec path(Path.t()) :: map()
+  @spec path(map()) :: map()
   def path(assigns) do
     Connect.part("signature-pad", :path, assigns)
   end
 
-  @spec guide(Guide.t()) :: map()
+  @spec guide(map()) :: map()
   def guide(assigns) do
     Connect.part("signature-pad", :guide, assigns, %{
-      "dir" => assigns.dir
+      "dir" => Map.get(assigns, :dir)
     })
   end
 
-  @spec clear_trigger(ClearTrigger.t()) :: map()
+  @spec clear_trigger(map()) :: map()
   def clear_trigger(assigns) do
     base =
       Connect.part("signature-pad", :clear_trigger, assigns, %{
         "type" => "button",
-        "dir" => assigns.dir,
-        "aria-label" => assigns.aria_label || "Clear signature"
+        "dir" => Map.get(assigns, :dir),
+        "aria-label" => Map.get(assigns, :aria_label) || "Clear signature"
       })
 
-    if assigns.has_paths do
+    if Map.get(assigns, :has_paths) do
       base
     else
       Map.put(base, "hidden", "true")
     end
   end
 
-  @spec hidden_input(HiddenInput.t()) :: map()
+  @spec hidden_input(map()) :: map()
   def hidden_input(assigns) do
     base =
       Connect.part("signature-pad", :hidden_input, assigns, %{
         "type" => "text",
-        "dir" => assigns.dir,
+        "dir" => Map.get(assigns, :dir),
         "hidden" => "true",
         "readonly" => "true",
         "autocomplete" => "off",
@@ -178,7 +172,7 @@ defmodule Corex.SignaturePad.Connect do
   defp maybe_put_input_form(attrs, nil), do: attrs
   defp maybe_put_input_form(attrs, form), do: Map.put(attrs, "form", form)
 
-  @spec error(Error.t()) :: map()
+  @spec error(map()) :: map()
   def error(assigns) do
     Connect.part("signature-pad", :error, assigns)
   end

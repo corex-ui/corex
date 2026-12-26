@@ -474,19 +474,8 @@ defmodule Corex.ColorPickerTest do
   end
 
   describe "Connect ignore helpers" do
-    alias Corex.ColorPicker.Anatomy.{
-      Area,
-      Content,
-      Control,
-      Label,
-      Positioner,
-      Root,
-      Swatch,
-      TransparencyGrid
-    }
-
     test "returns JS for ignore_* functions" do
-      root = %Root{
+      root = %{
         id: "cp",
         disabled: false,
         invalid: false,
@@ -498,7 +487,7 @@ defmodule Corex.ColorPickerTest do
       assert %Phoenix.LiveView.JS{} = Connect.ignore_root(root)
 
       assert %Phoenix.LiveView.JS{} =
-               Connect.ignore_label(%Label{
+               Connect.ignore_label(%{
                  id: "cp",
                  disabled: false,
                  invalid: false,
@@ -508,7 +497,7 @@ defmodule Corex.ColorPickerTest do
                })
 
       assert %Phoenix.LiveView.JS{} =
-               Connect.ignore_control(%Control{
+               Connect.ignore_control(%{
                  id: "cp",
                  disabled: false,
                  invalid: false,
@@ -516,18 +505,18 @@ defmodule Corex.ColorPickerTest do
                  open: false
                })
 
-      assert %Phoenix.LiveView.JS{} = Connect.ignore_positioner(%Positioner{id: "cp", dir: "ltr"})
+      assert %Phoenix.LiveView.JS{} = Connect.ignore_positioner(%{id: "cp", dir: "ltr"})
 
       assert %Phoenix.LiveView.JS{} =
-               Connect.ignore_content(%Content{id: "cp", open: false, dir: "ltr"})
+               Connect.ignore_content(%{id: "cp", open: false, dir: "ltr"})
 
-      assert %Phoenix.LiveView.JS{} = Connect.ignore_area(%Area{picker_id: "cp", dir: "ltr"})
-
-      assert %Phoenix.LiveView.JS{} =
-               Connect.ignore_transparency_grid(%TransparencyGrid{id: "cp", size: "12px"})
+      assert %Phoenix.LiveView.JS{} = Connect.ignore_area(%{picker_id: "cp", dir: "ltr"})
 
       assert %Phoenix.LiveView.JS{} =
-               Connect.ignore_swatch(%Swatch{
+               Connect.ignore_transparency_grid(%{id: "cp", size: "12px"})
+
+      assert %Phoenix.LiveView.JS{} =
+               Connect.ignore_swatch(%{
                  id: "cp",
                  color: "#fff",
                  value: "#fff",

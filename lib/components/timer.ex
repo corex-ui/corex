@@ -205,18 +205,6 @@ defmodule Corex.Timer do
 
   import Corex.Api.Doc
 
-  alias Corex.Timer.Anatomy.{
-    ActionTrigger,
-    Area,
-    Control,
-    Item,
-    ItemLabel,
-    Props,
-    Root,
-    Segment,
-    Separator
-  }
-
   alias Corex.Selectors
 
   alias Corex.Timer.Connect
@@ -371,14 +359,14 @@ defmodule Corex.Timer do
 
   defp assign_part_structs(%{id: id, dir: dir, orientation: orientation} = assigns) do
     assigns
-    |> assign(:root_struct, %Root{id: id, dir: dir, orientation: orientation})
-    |> assign(:area_struct, %Area{id: id, dir: dir, orientation: orientation})
-    |> assign(:control_struct, %Control{id: id, dir: dir, orientation: orientation})
+    |> assign(:root_struct, %{id: id, dir: dir, orientation: orientation})
+    |> assign(:area_struct, %{id: id, dir: dir, orientation: orientation})
+    |> assign(:control_struct, %{id: id, dir: dir, orientation: orientation})
   end
 
   defp assign_action_triggers(assigns) do
     Enum.reduce(@action_triggers, assigns, fn {key, action, visibility}, acc ->
-      assign(acc, key, %ActionTrigger{
+      assign(acc, key, %{
         id: assigns.id,
         action: action,
         hidden: trigger_hidden?(visibility, assigns.running),
@@ -408,9 +396,9 @@ defmodule Corex.Timer do
           <%= for {part, i} <- Enum.with_index([:days, :hours, :minutes, :seconds]) do %>
             <% hv = Enum.at(@visibility_hidden, i) %>
             <% ls = label_slot(assigns, part) %>
-            <% segment_struct = %Segment{id: @id, type: to_string(part), hidden: hv} %>
-            <% item_struct = %Item{id: @id, type: to_string(part), value: Map.fetch!(@time_values, part), dir: @dir, orientation: @orientation, hidden: hv} %>
-            <% item_label_struct = %ItemLabel{id: @id, type: to_string(part), dir: @dir, orientation: @orientation} %>
+            <% segment_struct = %{id: @id, type: to_string(part), hidden: hv} %>
+            <% item_struct = %{id: @id, type: to_string(part), value: Map.fetch!(@time_values, part), dir: @dir, orientation: @orientation, hidden: hv} %>
+            <% item_label_struct = %{id: @id, type: to_string(part), dir: @dir, orientation: @orientation} %>
             <div
               {Connect.mounted_segment(segment_struct)}
             >
@@ -427,7 +415,7 @@ defmodule Corex.Timer do
               <% end %>
             </div>
             <%= if i < 3 and @separator != [] do %>
-              <% separator_struct = %Separator{id: "timer:#{@id}:sep:#{i}", dir: @dir, orientation: @orientation, hidden: hv} %>
+              <% separator_struct = %{id: "timer:#{@id}:sep:#{i}", dir: @dir, orientation: @orientation, hidden: hv} %>
               <div
                 {Connect.mounted_separator(separator_struct)}
               >
@@ -480,7 +468,7 @@ defmodule Corex.Timer do
   defp label_slot(assigns, :seconds), do: assigns.second_label
 
   defp props_struct(assigns, segments) do
-    %Props{
+    %{
       id: assigns.id,
       countdown: assigns.countdown,
       start_ms: assigns.start_ms,
@@ -801,25 +789,25 @@ defmodule Corex.Timer do
   def timer_skeleton(assigns) do
     ~H"""
     <div id={@id} {@rest}>
-      <div {Connect.root(%Root{id: @id, dir: "ltr", orientation: "horizontal"})}>
-        <div {Connect.area(%Area{id: @id, dir: "ltr", orientation: "horizontal"})}>
-          <div {Connect.segment(%Segment{id: @id, type: "days", hidden: false})}>
-            <div {Connect.item(%Item{id: @id, type: "days", value: 0, dir: "ltr", orientation: "horizontal", hidden: false})}></div>
+      <div {Connect.root(%{id: @id, dir: "ltr", orientation: "horizontal"})}>
+        <div {Connect.area(%{id: @id, dir: "ltr", orientation: "horizontal"})}>
+          <div {Connect.segment(%{id: @id, type: "days", hidden: false})}>
+            <div {Connect.item(%{id: @id, type: "days", value: 0, dir: "ltr", orientation: "horizontal", hidden: false})}></div>
           </div>
-          <div {Connect.separator(%Separator{id: "timer:#{@id}:sep:0", dir: "ltr", orientation: "horizontal"})}>:</div>
-          <div {Connect.segment(%Segment{id: @id, type: "hours", hidden: false})}>
-            <div {Connect.item(%Item{id: @id, type: "hours", value: 0, dir: "ltr", orientation: "horizontal", hidden: false})}></div>
+          <div {Connect.separator(%{id: "timer:#{@id}:sep:0", dir: "ltr", orientation: "horizontal"})}>:</div>
+          <div {Connect.segment(%{id: @id, type: "hours", hidden: false})}>
+            <div {Connect.item(%{id: @id, type: "hours", value: 0, dir: "ltr", orientation: "horizontal", hidden: false})}></div>
           </div>
-          <div {Connect.separator(%Separator{id: "timer:#{@id}:sep:1", dir: "ltr", orientation: "horizontal"})}>:</div>
-          <div {Connect.segment(%Segment{id: @id, type: "minutes", hidden: false})}>
-            <div {Connect.item(%Item{id: @id, type: "minutes", value: 0, dir: "ltr", orientation: "horizontal", hidden: false})}></div>
+          <div {Connect.separator(%{id: "timer:#{@id}:sep:1", dir: "ltr", orientation: "horizontal"})}>:</div>
+          <div {Connect.segment(%{id: @id, type: "minutes", hidden: false})}>
+            <div {Connect.item(%{id: @id, type: "minutes", value: 0, dir: "ltr", orientation: "horizontal", hidden: false})}></div>
           </div>
-          <div {Connect.separator(%Separator{id: "timer:#{@id}:sep:2", dir: "ltr", orientation: "horizontal"})}>:</div>
-          <div {Connect.segment(%Segment{id: @id, type: "seconds", hidden: false})}>
-            <div {Connect.item(%Item{id: @id, type: "seconds", value: 0, dir: "ltr", orientation: "horizontal", hidden: false})}></div>
+          <div {Connect.separator(%{id: "timer:#{@id}:sep:2", dir: "ltr", orientation: "horizontal"})}>:</div>
+          <div {Connect.segment(%{id: @id, type: "seconds", hidden: false})}>
+            <div {Connect.item(%{id: @id, type: "seconds", value: 0, dir: "ltr", orientation: "horizontal", hidden: false})}></div>
           </div>
         </div>
-        <div {Connect.control(%Control{id: @id, dir: "ltr", orientation: "horizontal"})}>
+        <div {Connect.control(%{id: @id, dir: "ltr", orientation: "horizontal"})}>
           <div data-timer-action-trigger aria-hidden="true"></div>
           <div data-timer-action-trigger aria-hidden="true"></div>
           <div data-timer-action-trigger aria-hidden="true"></div>

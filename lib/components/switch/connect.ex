@@ -17,18 +17,16 @@ defmodule Corex.Switch.Connect do
   alias Corex.Spec
   alias Corex.Spec.Connect
 
-  alias Corex.Switch.Anatomy.{Control, HiddenInput, Label, Props, Root, Thumb}
-
   alias Corex.Checkable.Connect, as: CheckableConnect
 
-  @spec props(Props.t()) :: map()
+  @spec props(map()) :: map()
   def props(assigns) do
     CheckableConnect.props(assigns, "switch")
   end
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
-    state = data_state(assigns.checked, "checked", "unchecked")
+    state = data_state(Map.get(assigns, :checked), "checked", "unchecked")
     orientation = Map.get(assigns, :orientation, "horizontal")
 
     Connect.part("switch", :root, assigns, %{
@@ -38,17 +36,17 @@ defmodule Corex.Switch.Connect do
       "data-state" => state,
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
     })
-    |> put_dir_attr(assigns.dir)
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  @spec hidden_input(HiddenInput.t()) :: map()
+  @spec hidden_input(map()) :: map()
   def hidden_input(assigns) do
     CheckableConnect.hidden_input(assigns, "switch")
   end
 
-  @spec control(Control.t()) :: map()
+  @spec control(map()) :: map()
   def control(assigns) do
-    state = data_state(assigns.checked, "checked", "unchecked")
+    state = data_state(Map.get(assigns, :checked), "checked", "unchecked")
     orientation = Map.get(assigns, :orientation, "horizontal")
 
     Connect.part("switch", :control, assigns, %{
@@ -56,12 +54,12 @@ defmodule Corex.Switch.Connect do
       "aria-hidden" => "true",
       "data-state" => state
     })
-    |> put_dir_attr(assigns.dir)
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  @spec thumb(Thumb.t()) :: map()
+  @spec thumb(map()) :: map()
   def thumb(assigns) do
-    state = data_state(assigns.checked, "checked", "unchecked")
+    state = data_state(Map.get(assigns, :checked), "checked", "unchecked")
     orientation = Map.get(assigns, :orientation, "horizontal")
 
     Connect.part("switch", :thumb, assigns, %{
@@ -69,12 +67,12 @@ defmodule Corex.Switch.Connect do
       "aria-hidden" => "true",
       "data-state" => state
     })
-    |> put_dir_attr(assigns.dir)
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  @spec label(Label.t()) :: map()
+  @spec label(map()) :: map()
   def label(assigns) do
-    state = data_state(assigns.checked, "checked", "unchecked")
+    state = data_state(Map.get(assigns, :checked), "checked", "unchecked")
     orientation = Map.get(assigns, :orientation, "horizontal")
 
     Connect.part("switch", :label, assigns, %{
@@ -82,6 +80,6 @@ defmodule Corex.Switch.Connect do
       "aria-hidden" => "true",
       "data-state" => state
     })
-    |> put_dir_attr(assigns.dir)
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 end

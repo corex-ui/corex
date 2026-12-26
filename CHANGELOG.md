@@ -22,7 +22,10 @@ A breaking release: Corex now runs on Zag.js v2. See
   `hiddenSelect` control, Corex renders that named input. Select submits
   through Zag's hidden `<select>`. Radio group submits through Zag's per-item
   radio inputs. Pin input submits the joined digits on Zag's hidden input.
+  Editable names Zag's input. List fields keep Phoenix `name[]` inputs.
   `field` implies controlled state.
+- **Anatomy structs are gone.** Connect and HEEx pass maps. Part ids, paint,
+  and ignore lists come from `Corex.Spec`.
 - **Minimum versions.** Elixir 1.17, Phoenix LiveView 1.2.
 
 ### Added

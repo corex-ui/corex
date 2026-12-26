@@ -38,58 +38,46 @@ defmodule Corex.RadioGroup.Connect do
 
   alias Corex.FormField
 
-  alias Corex.RadioGroup.Anatomy.{
-    Indicator,
-    Item,
-    ItemControl,
-    ItemHiddenInput,
-    ItemText,
-    Label,
-    Props,
-    Root,
-    ValueInput
-  }
-
-  @spec props(Props.t()) :: map()
+  @spec props(map()) :: map()
   def props(assigns) do
     form_field = Map.get(assigns, :form_field, false)
     controlled = Map.get(assigns, :controlled, false)
-    value_dataset = FormField.dataset_default_string(assigns.value)
+    value_dataset = FormField.dataset_default_string(Map.get(assigns, :value))
 
     default_value_str =
       if form_field do
         value_dataset
       else
-        assigns.value
+        Map.get(assigns, :value)
       end
 
     {value_str, default_value_str} =
       if controlled do
-        Corex.ValueBinding.controlled_string_value(true, assigns.value)
+        Corex.ValueBinding.controlled_string_value(true, Map.get(assigns, :value))
       else
         {nil, default_value_str}
       end
 
     %{
-      "id" => assigns.id,
+      "id" => Map.get(assigns, :id),
       "data-value" => value_str,
       "data-default-value" => default_value_str,
       "data-controlled" => presence_attr(controlled),
-      "data-name" => assigns.name,
-      "data-form" => assigns.form,
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-invalid" => presence_attr(assigns.invalid),
-      "data-required" => presence_attr(assigns.required),
-      "data-readonly" => presence_attr(assigns.read_only),
+      "data-name" => Map.get(assigns, :name),
+      "data-form" => Map.get(assigns, :form),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "data-required" => presence_attr(Map.get(assigns, :required)),
+      "data-readonly" => presence_attr(Map.get(assigns, :read_only)),
       "data-dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "data-on-value-change" => assigns.on_value_change,
-      "data-on-value-change-client" => assigns.on_value_change_client
+      "data-on-value-change" => Map.get(assigns, :on_value_change),
+      "data-on-value-change-client" => Map.get(assigns, :on_value_change_client)
     }
     |> FormField.put_form_field_attrs(assigns)
   end
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
     base =
       Connect.part("radio-group", :root, assigns, %{
@@ -100,14 +88,14 @@ defmodule Corex.RadioGroup.Connect do
         "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
       })
 
-    if assigns.has_label do
+    if Map.get(assigns, :has_label) do
       Map.put(base, "aria-labelledby", Spec.id("radio-group", :label, assigns))
     else
       base
     end
   end
 
-  @spec label(Label.t()) :: map()
+  @spec label(map()) :: map()
   def label(assigns) do
     Connect.part("radio-group", :label, assigns, %{
       "dir" => Map.get(assigns, :dir),
@@ -115,7 +103,7 @@ defmodule Corex.RadioGroup.Connect do
     })
   end
 
-  @spec indicator(Indicator.t()) :: map()
+  @spec indicator(map()) :: map()
   def indicator(assigns) do
     Connect.part("radio-group", :indicator, assigns, %{
       "dir" => Map.get(assigns, :dir),
@@ -126,74 +114,57 @@ defmodule Corex.RadioGroup.Connect do
     })
   end
 
-  @spec item(Item.t()) :: map()
+  @spec item(map()) :: map()
   def item(assigns) do
     Connect.part("radio-group", :item, assigns, %{
-      "data-value" => assigns.value,
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-invalid" => presence_attr(assigns.invalid),
-      "data-state" => if(assigns.checked, do: "checked", else: "unchecked"),
+      "data-value" => Map.get(assigns, :value),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "data-state" => if(Map.get(assigns, :checked), do: "checked", else: "unchecked"),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
     })
   end
 
-  @spec item_text(ItemText.t()) :: map()
+  @spec item_text(map()) :: map()
   def item_text(assigns) do
     Connect.part("radio-group", :item_text, assigns, %{
-      "data-value" => assigns.value,
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-invalid" => presence_attr(assigns.invalid),
+      "data-value" => Map.get(assigns, :value),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
     })
   end
 
-  @spec item_control(ItemControl.t()) :: map()
+  @spec item_control(map()) :: map()
   def item_control(assigns) do
     Connect.part("radio-group", :item_control, assigns, %{
       "aria-hidden" => "true",
-      "data-value" => assigns.value,
-      "data-state" => if(assigns.checked, do: "checked", else: "unchecked"),
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-invalid" => presence_attr(assigns.invalid),
+      "data-value" => Map.get(assigns, :value),
+      "data-state" => if(Map.get(assigns, :checked), do: "checked", else: "unchecked"),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
     })
   end
 
-  @spec hidden_input(ValueInput.t()) :: map()
-  def hidden_input(assigns) do
-    orientation = Map.get(assigns, :orientation, "vertical")
-
-    %{
-      "type" => "text",
-      "hidden" => "true",
-      "aria-hidden" => "true",
-      "autocomplete" => "off",
-      "tabindex" => "-1",
-      "data-radio-group-value-input" => assigns.id,
-      "dir" => assigns.dir,
-      "data-orientation" => orientation,
-      "id" => "#{assigns.id}:value-input"
-    }
-  end
-
-  @spec item_hidden_input(ItemHiddenInput.t()) :: map()
+  @spec item_hidden_input(map()) :: map()
   def item_hidden_input(assigns) do
     Connect.part("radio-group", :hidden_input, assigns, %{
       "type" => "radio",
-      "form" => assigns.form,
-      "value" => assigns.value,
-      "checked" => presence_attr(assigns.checked),
-      "disabled" => presence_attr(assigns.disabled),
-      "data-value" => assigns.value,
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-invalid" => presence_attr(assigns.invalid),
+      "form" => Map.get(assigns, :form),
+      "value" => Map.get(assigns, :value),
+      "checked" => presence_attr(Map.get(assigns, :checked)),
+      "disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-value" => Map.get(assigns, :value),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "style" => visually_hidden_style()
     })
-    |> maybe_put("name", assigns.name)
+    |> maybe_put("name", Map.get(assigns, :name))
   end
 end

@@ -64,7 +64,7 @@ defmodule Corex.MarqueeTest do
 
   describe "Connect.props/1" do
     test "returns full props with events" do
-      assigns = %Corex.Marquee.Anatomy.Props{
+      assigns = %{
         id: "test",
         side: "top",
         duration: 20,

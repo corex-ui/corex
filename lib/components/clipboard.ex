@@ -160,8 +160,6 @@ defmodule Corex.Clipboard do
   use Phoenix.Component
 
   import Corex.Api.Doc
-
-  alias Corex.Clipboard.Anatomy.{Control, Copied, Copy, Input, Label, Props, Root, Trigger}
   alias Corex.Clipboard.Connect
   alias Corex.Selectors
   alias Phoenix.LiveView
@@ -272,7 +270,7 @@ defmodule Corex.Clipboard do
       phx-hook="Clipboard"
       {Corex.Hook.loading()}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         value: @value,
         timeout: @timeout,
@@ -284,35 +282,35 @@ defmodule Corex.Clipboard do
         input_aria_label: @input_aria_label
       })}
     >
-      <div {Connect.mounted_root(%Root{id: @id, dir: @dir, orientation: @orientation})} class={@root_class}>
+      <div {Connect.mounted_root(%{id: @id, dir: @dir, orientation: @orientation})} class={@root_class}>
         <label
           :for={label <- @label}
-          {Connect.mounted_label(%Label{id: @id, dir: @dir, orientation: @orientation})}
+          {Connect.mounted_label(%{id: @id, dir: @dir, orientation: @orientation})}
           class={Map.get(label, :class, nil)}
         >
           {render_slot(label)}
         </label>
-        <div {Connect.mounted_control(%Control{id: @id, dir: @dir, orientation: @orientation})} class={@control_class}>
+        <div {Connect.mounted_control(%{id: @id, dir: @dir, orientation: @orientation})} class={@control_class}>
           <input
             :if={@input}
             class={@input_class}
-            {Connect.mounted_input(%Input{id: @id, dir: @dir, value: @value, orientation: @orientation})}
+            {Connect.mounted_input(%{id: @id, dir: @dir, value: @value, orientation: @orientation})}
             aria-label="Text to copy"
           />
           <button
-            {Connect.mounted_trigger(%Trigger{id: @id, dir: @dir, orientation: @orientation})}
+            {Connect.mounted_trigger(%{id: @id, dir: @dir, orientation: @orientation})}
             aria-label="Copy"
             class={@trigger_button_class}
           >
             <span
               :if={@copy != []}
-              {Connect.mounted_copy_part(%Copy{id: @id, dir: @dir, orientation: @orientation})}
+              {Connect.mounted_copy_part(%{id: @id, dir: @dir, orientation: @orientation})}
             >
               {render_slot(@copy)}
             </span>
             <span
               :if={@copied != []}
-              {Connect.mounted_copied_part(%Copied{id: @id, dir: @dir, orientation: @orientation})}
+              {Connect.mounted_copied_part(%{id: @id, dir: @dir, orientation: @orientation})}
             >
               {render_slot(@copied)}
             </span>
