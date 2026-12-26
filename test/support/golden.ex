@@ -12,6 +12,7 @@ defmodule CorexTest.Golden do
     * `id` values that come from `System.unique_integer/1`
     * numeric float noise inside `style` declarations
     * JSON object key order inside HTML attributes (`phx-mounted`, `data-items`)
+    * HTML attribute order on each opening tag
     * whitespace between tags
 
   Regenerate with `UPDATE_GOLDEN=1 mix test test/golden`.
@@ -80,8 +81,9 @@ defmodule CorexTest.Golden do
   end
 
   defp compare!(token, expected, actual) do
-    # Snapshots on disk were written before JSON key order was canonical.
-    # Re-normalize the committed file so OTP 25 and OTP 28 compare equal.
+    # Snapshots on disk were written before JSON key and HTML attribute order
+    # were canonical. Re-normalize the committed file so OTP 25 and OTP 28
+    # compare equal.
     expected = normalize(expected)
 
     if expected == actual do
@@ -103,8 +105,8 @@ defmodule CorexTest.Golden do
   @doc """
   Normalizes markup so a snapshot only captures what the component owns.
 
-  Strips generated ids, float noise in styles, JSON key-order drift, and
-  inter-tag whitespace.
+  Strips generated ids, float noise in styles, JSON key-order drift, HTML
+  attribute-order drift, and inter-tag whitespace.
   """
   @spec normalize(String.t()) :: String.t()
   def normalize(html) when is_binary(html) do
@@ -112,6 +114,7 @@ defmodule CorexTest.Golden do
     |> normalize_generated_ids()
     |> normalize_style_numbers()
     |> normalize_json_attrs()
+    |> normalize_attr_order()
     |> normalize_whitespace()
     |> String.trim()
     |> Kernel.<>("\n")
@@ -218,6 +221,64 @@ defmodule CorexTest.Golden do
 
   defp canonical_key(key) when is_binary(key), do: key
   defp canonical_key(key) when is_atom(key), do: Atom.to_string(key)
+
+  # Connect prop maps spread onto host nodes in OTP-dependent order. Attribute
+  # order is not part of the DOM contract, so snapshots sort by name.
+  defp normalize_attr_order(html) do
+    Regex.replace(~r/<([A-Za-z][\w:.-]*)([^>]*)>/, html, &rewrite_open_tag/3)
+  end
+
+  defp rewrite_open_tag(full, tag, rest) do
+    case split_attrs(rest) do
+      {:ok, attrs, slash?} -> render_open_tag(tag, attrs, slash?)
+      :error -> full
+    end
+  end
+
+  defp render_open_tag(tag, attrs, slash?) do
+    rendered = attrs |> Enum.sort_by(&elem(&1, 0)) |> Enum.map_join("", &render_attr/1)
+    close = if slash?, do: " /", else: ""
+    "<#{tag}#{rendered}#{close}>"
+  end
+
+  defp split_attrs(rest) do
+    trimmed = String.trim(rest)
+
+    {slash?, body} =
+      if String.ends_with?(trimmed, "/") do
+        {true, trimmed |> String.trim_trailing("/") |> String.trim()}
+      else
+        {false, trimmed}
+      end
+
+    parse_attr_list(body, [])
+    |> case do
+      {:ok, attrs} -> {:ok, attrs, slash?}
+      :error -> :error
+    end
+  end
+
+  defp parse_attr_list(rest, acc) do
+    case String.trim_leading(rest) do
+      "" ->
+        {:ok, Enum.reverse(acc)}
+
+      rest ->
+        case Regex.run(~r/\A([^\s=]+)(?:="([^"]*)")?(?:\s+|\z)/, rest) do
+          [match, name] ->
+            parse_attr_list(String.replace_prefix(rest, match, ""), [{name, :boolean} | acc])
+
+          [match, name, value] ->
+            parse_attr_list(String.replace_prefix(rest, match, ""), [{name, value} | acc])
+
+          _ ->
+            :error
+        end
+    end
+  end
+
+  defp render_attr({name, :boolean}), do: " #{name}"
+  defp render_attr({name, value}), do: ~s( #{name}="#{value}")
 
   defp normalize_whitespace(html) do
     html

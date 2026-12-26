@@ -12,4 +12,14 @@ defmodule Corex.GoldenNormalizeTest do
 
     assert Golden.normalize(otp28) == Golden.normalize(otp25)
   end
+
+  test "HTML attribute order on host nodes does not affect snapshots" do
+    otp28 =
+      ~S(<div id="test-combobox" phx-hook="Combobox" data-loading data-multiple="" data-position-placement="bottom" data-placeholder="Select"></div>)
+
+    otp25 =
+      ~S(<div data-placeholder="Select" data-position-placement="bottom" id="test-combobox" data-multiple="" phx-hook="Combobox" data-loading></div>)
+
+    assert Golden.normalize(otp28) == Golden.normalize(otp25)
+  end
 end
