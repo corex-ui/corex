@@ -429,8 +429,7 @@ defmodule E2eWeb.Demos.FloatingPanelDemo do
         <p>
           <code class="text-sm">{"size={%{width: 380, height: 220}}"}</code>
           maps to Zag <code class="text-sm">defaultSize</code>; optional
-          <code class="text-sm">min_size</code>
-          constrains resize.
+          <code class="text-sm">min_size</code> constrains resize.
         </p>
       </:content>
     </.floating_panel>
