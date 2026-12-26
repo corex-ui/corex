@@ -1,7 +1,7 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, type Api, anatomy, type Props } from "@zag-js/timer";
 import type { ItemProps, ActionTriggerProps, Time } from "@zag-js/timer";
-import { Component, type SchemaOf } from "../lib/core";
+import { Component, type SchemaOf, withSpecIds } from "../lib/core";
 import { getStringList } from "../lib/util";
 
 export function collapseStartIndex(vals: number[]): number {
@@ -82,7 +82,7 @@ const parts = anatomy.build();
 
 export class Timer extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("timer", props));
   }
 
   initApi(): Api {

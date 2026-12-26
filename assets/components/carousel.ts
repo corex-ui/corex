@@ -1,7 +1,7 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, type Props, anatomy, type Api } from "@zag-js/carousel";
 import type { ItemProps, IndicatorProps } from "@zag-js/carousel";
-import { Component, type SchemaOf } from "../lib/core";
+import { Component, type SchemaOf, withSpecIds } from "../lib/core";
 
 type Schema = SchemaOf<typeof machine>;
 
@@ -9,7 +9,7 @@ const parts = anatomy.build();
 
 export class Carousel extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("carousel", props));
   }
 
   initApi(): Api {

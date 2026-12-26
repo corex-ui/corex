@@ -7,11 +7,11 @@ Self-hosted read-only MCP via the **`corex_mcp`** Hex package. **Dev and test on
 ## Dependency
 
 ```elixir
-{:corex, "~> 0.2"},
-{:corex_mcp, "~> 0.2", only: [:dev, :test]}
+{:corex, "~> 0.3"},
+{:corex_mcp, "~> 0.3", only: [:dev, :test]}
 ```
 
-Optional: `{:corex_design, "~> 0.2", runtime: false}` for design tools and richer `get_component` fields.
+Optional: `{:corex_design, "~> 0.3", runtime: false}` for design tools and richer `get_component` fields.
 ## Phoenix mount
 
 After `Plug.Static`, before code reloader in `endpoint.ex`:
@@ -87,7 +87,7 @@ Prompts: `corex_form`, `corex_controlled`, `corex_style`.
 | Issue | Fix |
 |-------|-----|
 | Connection refused | Start the host (`mix phx.server` on 4000, or Tableau MCP Bandit on 4004); check which MCP server URL your client uses |
-| Tools empty / module missing | Add `{:corex_mcp, "~> 0.2", only: [:dev, :test]}` and `plug Corex.MCP` |
+| Tools empty / module missing | Add `{:corex_mcp, "~> 0.3", only: [:dev, :test]}` and `plug Corex.MCP` |
 | Design tools error | Add `corex_design` and rebuild |
 | Stale metadata | Restart server after Corex upgrade |
 | Verbose logging | `config :corex_mcp, debug: true` in dev |

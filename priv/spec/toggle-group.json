@@ -13,7 +13,11 @@
         "role": "structure",
         "style": "state",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "group"
+      },
+      "id": "{{id}}:root"
     },
     "item": {
       "attrs": {
@@ -28,7 +32,11 @@
         "id": "structure",
         "tabindex": "state",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:{{value}}"
     }
   }
 }

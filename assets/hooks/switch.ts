@@ -3,7 +3,19 @@ import { Switch } from "../components/switch";
 import type { CheckedChangeDetails } from "@zag-js/switch";
 
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
-import { mountCheckedBinding, readUpdatedServerChecked } from "../lib/prop-bindings";
+import { bindProps, readUpdatedProps, type SpecBindings } from "../lib/prop-bindings";
+
+const BINDINGS: SpecBindings = {
+  bindings: [
+    {
+      prop: "checked",
+      attr: "checked",
+      defaultAttr: "defaultChecked",
+      kind: "checked",
+      formFieldSync: true,
+    },
+  ],
+};
 import { createZagLiveHook } from "../lib/zag-live-hook";
 import { syncCheckedHiddenInput } from "../lib/phoenix-form-bridge";
 import {
@@ -29,13 +41,7 @@ const SwitchHook = createZagLiveHook<SwitchHookState, Switch>({
     const canPush = () => canPushEvent(hook.liveSocket);
     const switchComponent = new Switch(el, {
       id: el.id,
-      ...(() => {
-        const binding = mountCheckedBinding(el);
-        if ("checked" in binding) {
-          return { checked: binding.checked === true };
-        }
-        return { defaultChecked: binding.defaultChecked === true };
-      })(),
+      ...bindProps(el, BINDINGS),
       disabled: getBoolean(el, "disabled"),
       name: getString(el, "name"),
       form: getString(el, "form"),
@@ -115,11 +121,11 @@ const SwitchHook = createZagLiveHook<SwitchHookState, Switch>({
   },
 
   update(hook, switchComponent) {
-    const checkedPatch = readUpdatedServerChecked(hook.el, hook.beforeAttrs);
+    const checkedPatch = readUpdatedProps(hook.el, BINDINGS, hook.beforeAttrs);
 
     switchComponent.updateProps({
       id: hook.el.id,
-      ...("checked" in checkedPatch ? { checked: checkedPatch.checked === true } : {}),
+      ...checkedPatch,
       disabled: getBoolean(hook.el, "disabled"),
       name: getString(hook.el, "name"),
       form: getString(hook.el, "form"),

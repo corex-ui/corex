@@ -141,7 +141,7 @@ defmodule Corex.RadioGroupTest do
     test "returns root attributes without label" do
       assigns = %{id: "test-radio", dir: "ltr", orientation: "vertical", has_label: false}
       result = Connect.root(assigns)
-      assert result["id"] == "radio-group:test-radio"
+      assert result["id"] == "test-radio:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-radio-group-root"] != nil
       assert result["role"] == "radiogroup"
@@ -152,7 +152,7 @@ defmodule Corex.RadioGroupTest do
     test "includes aria-labelledby when has_label is true" do
       assigns = %{id: "test-radio", dir: "ltr", orientation: "vertical", has_label: true}
       result = Connect.root(assigns)
-      assert result["aria-labelledby"] == "radio-group:test-radio:label"
+      assert result["aria-labelledby"] == "test-radio:label"
     end
 
     test "computes root with horizontal orientation" do
@@ -166,7 +166,7 @@ defmodule Corex.RadioGroupTest do
     test "returns label attributes" do
       assigns = %{id: "test-radio", dir: "ltr"}
       result = Connect.label(assigns)
-      assert result["id"] == "radio-group:test-radio:label"
+      assert result["id"] == "test-radio:label"
       assert result["data-radio-group-label"] != nil
     end
   end
@@ -175,7 +175,7 @@ defmodule Corex.RadioGroupTest do
     test "returns indicator attributes" do
       assigns = %{id: "test-radio", dir: "ltr"}
       result = Connect.indicator(assigns)
-      assert result["id"] == "radio-group:test-radio:indicator"
+      assert result["id"] == "test-radio:indicator"
       assert result["data-radio-group-indicator"] != nil
       assert result["hidden"] == ""
     end
@@ -192,7 +192,7 @@ defmodule Corex.RadioGroupTest do
       }
 
       result = Connect.item(assigns)
-      assert result["id"] == "radio-group:test-radio:item:opt-1"
+      assert result["id"] == "test-radio:radio:opt-1"
       assert result["data-value"] == "opt-1"
       assert result["data-state"] == "unchecked"
     end
@@ -222,7 +222,7 @@ defmodule Corex.RadioGroupTest do
       }
 
       result = Connect.item_control(assigns)
-      assert result["id"] == "radio-group:test-radio:item-control:opt-1"
+      assert result["id"] == "test-radio:item-control:opt-1"
       assert result["data-value"] == "opt-1"
     end
   end
@@ -237,7 +237,7 @@ defmodule Corex.RadioGroupTest do
       }
 
       result = Connect.item_text(assigns)
-      assert result["id"] == "radio-group:test-radio:item-text:opt-1"
+      assert result["id"] == "test-radio:radio-label:opt-1"
       assert result["data-radio-group-item-text"] != nil
       assert result["data-value"] == "opt-1"
     end
@@ -256,7 +256,7 @@ defmodule Corex.RadioGroupTest do
       }
 
       result = Connect.item_hidden_input(assigns)
-      assert result["id"] == "radio-group:test-radio:item-hidden-input:opt-1"
+      assert result["id"] == "test-radio:radio-input:opt-1"
       assert result["type"] == "radio"
       assert result["value"] == "opt-1"
       assert result["name"] == "choice"
@@ -287,7 +287,7 @@ defmodule Corex.RadioGroupTest do
       }
 
       result = Connect.hidden_input(assigns)
-      assert result["id"] == "radio-group:test-radio:value-input"
+      assert result["id"] == "test-radio:value-input"
       assert result["data-radio-group-value-input"] != nil
       assert result["type"] == "text"
       assert result["hidden"] == "true"

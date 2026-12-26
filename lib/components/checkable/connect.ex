@@ -60,14 +60,14 @@ defmodule Corex.Checkable.Connect do
     input_value = Keyword.get(opts, :input_value, assigns.value)
 
     %{
-      "id" => "#{scope}:#{assigns.id}:input",
+      "id" => Corex.Spec.id(scope, :hidden_input, assigns),
       "type" => "checkbox",
       "checked" => native_checked(assigns.checked),
       "value" => input_value,
       "name" => assigns.name,
       "required" => presence_attr(assigns.required),
       "disabled" => presence_attr(assigns.disabled),
-      "aria-labelledby" => "#{scope}:#{assigns.id}:label",
+      "aria-labelledby" => Corex.Spec.id(scope, :label, assigns),
       "aria-invalid" => if(assigns.invalid, do: "true", else: "false"),
       "style" => visually_hidden_style()
     }

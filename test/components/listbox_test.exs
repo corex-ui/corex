@@ -281,7 +281,7 @@ defmodule Corex.ListboxTest do
         )
 
       assert html =~ "Countries"
-      assert html =~ ~S(aria-labelledby="listbox:lb-aria:label")
+      assert html =~ ~S(aria-labelledby="lb-aria:label")
     end
 
     test "renders ungrouped items without custom item slot" do

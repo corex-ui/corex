@@ -22,7 +22,15 @@ import {
   canPushEvent,
   getBooleanValue,
 } from "../lib/util";
-import { mountStringListBinding, readUpdatedServerStringList } from "../lib/prop-bindings";
+import { bindProps, readUpdatedProps, type SpecBindings } from "../lib/prop-bindings";
+
+const VALUE_BINDINGS: SpecBindings = {
+  bindings: [{ prop: "value", attr: "value", defaultAttr: "defaultValue", kind: "stringList" }],
+};
+
+export function comboboxValueBinding(el: HTMLElement) {
+  return bindProps(el, VALUE_BINDINGS);
+}
 import { idMatches, readPayloadId, notifyChange } from "../lib/respond-to";
 import { readPositioningOptions } from "../lib/positioning";
 import { markUsed, setArrayValues, syncFormInput } from "../lib/phoenix-form-bridge";
@@ -78,8 +86,6 @@ function reapplyComboboxHiddenInputUsage(el: HTMLElement): void {
   );
   if (hidden) markUsed(hidden);
 }
-
-export { mountStringListBinding as comboboxValueBinding };
 
 export function selectedItemLabel(items: ReadonlyArray<unknown>): string {
   const first = items?.[0] as { label?: unknown } | undefined;
@@ -284,7 +290,7 @@ const ComboboxHook = createZagLiveHook<ComboboxHookState, Combobox>({
         () => comboboxRef,
         markFieldTouched
       ),
-      ...mountStringListBinding(el),
+      ...bindProps(el, VALUE_BINDINGS),
     } as Props;
 
     const combobox = new Combobox(el, props, allItems, hasGroups);
@@ -322,7 +328,7 @@ const ComboboxHook = createZagLiveHook<ComboboxHookState, Combobox>({
 
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
-    const valuePatch = readUpdatedServerStringList(hook.el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(hook.el, VALUE_BINDINGS, hook.beforeAttrs);
 
     const propsApplied = combobox.updateProps(
       {

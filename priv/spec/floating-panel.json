@@ -12,14 +12,19 @@
         "dir": "structure",
         "disabled": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:trigger"
     },
     "positioner": {
       "attrs": {
         "data-floating-panel-positioner": "props",
         "dir": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:positioner"
     },
     "content": {
       "attrs": {
@@ -34,7 +39,11 @@
         "role": "structure",
         "style": "state",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "dialog"
+      },
+      "id": "{{id}}:content"
     },
     "header": {
       "attrs": {
@@ -42,21 +51,24 @@
         "data-floating-panel-header": "props",
         "data-topmost": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:header"
     },
     "body": {
       "attrs": {
         "data-floating-panel-body": "props",
         "dir": "structure",
         "hidden": "state"
-      }
+      },
+      "id": "{{id}}:body"
     },
     "title": {
       "attrs": {
         "data-floating-panel-title": "props",
         "dir": "structure",
         "id": "structure"
-      }
+      },
+      "id": "{{id}}:title"
     },
     "resizeTrigger": {
       "attrs": {
@@ -69,7 +81,11 @@
         "role": "structure",
         "style": "state",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "button"
+      },
+      "id": "{{id}}:resize-trigger"
     },
     "dragTrigger": {
       "attrs": {
@@ -77,7 +93,8 @@
         "data-floating-panel-drag-trigger": "props",
         "dir": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:drag-trigger"
     },
     "stageTrigger": {
       "attrs": {
@@ -88,7 +105,11 @@
         "disabled": "structure",
         "hidden": "state",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:stage-trigger"
     },
     "closeTrigger": {
       "attrs": {
@@ -97,7 +118,11 @@
         "dir": "structure",
         "disabled": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:close-trigger"
     },
     "control": {
       "attrs": {
@@ -105,7 +130,8 @@
         "data-floating-panel-control": "props",
         "data-stage": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:control"
     }
   }
 }

@@ -1,7 +1,7 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { machine, type Props, anatomy, type Api } from "@zag-js/pagination";
 import type { IntlTranslations } from "@zag-js/pagination";
-import { Component, type SchemaOf } from "../lib/core";
+import { Component, type SchemaOf, withSpecIds } from "../lib/core";
 import { corexPaginationConnect } from "./pagination-connect";
 import { isAllowedRedirectDestination } from "../lib/redirect";
 import { cloneTemplateChildren, getString } from "../lib/util";
@@ -12,7 +12,7 @@ const parts = anatomy.build();
 
 export class Pagination extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("pagination", props));
   }
 
   initApi(): Api {

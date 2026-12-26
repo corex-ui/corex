@@ -12,7 +12,8 @@
         "data-readonly": "state",
         "dir": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:root"
     },
     "label": {
       "attrs": {
@@ -23,7 +24,8 @@
         "dir": "structure",
         "for": "structure",
         "id": "structure"
-      }
+      },
+      "id": "{{id}}:label"
     },
     "thumb": {
       "attrs": {
@@ -41,13 +43,18 @@
         "role": "structure",
         "style": "state",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "slider"
+      },
+      "id": "{{id}}:thumb"
     },
     "valueText": {
       "attrs": {
         "data-angle-slider-value-text": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:value-text"
     },
     "control": {
       "attrs": {
@@ -58,17 +65,23 @@
         "dir": "structure",
         "role": "structure",
         "style": "state"
-      }
+      },
+      "paint": {
+        "role": "presentation"
+      },
+      "id": "{{id}}:control"
     },
     "track": {
       "attrs": {},
-      "note": "no getTrackProps"
+      "note": "no getTrackProps",
+      "id": "{{id}}:track"
     },
     "markerGroup": {
       "attrs": {
         "data-angle-slider-marker-group": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:marker-group"
     },
     "marker": {
       "attrs": {
@@ -78,7 +91,8 @@
         "data-value": "props",
         "dir": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:marker"
     },
     "hiddenInput": {
       "attrs": {
@@ -89,7 +103,11 @@
         "name": "structure",
         "type": "structure",
         "value": "structure"
-      }
+      },
+      "paint": {
+        "type": "hidden"
+      },
+      "id": "{{id}}:input"
     }
   }
 }

@@ -11,7 +11,11 @@
         "data-listbox-empty": "props",
         "dir": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "role": "status"
+      },
+      "id": "{{id}}:empty"
     },
     "label": {
       "attrs": {
@@ -19,7 +23,8 @@
         "data-listbox-label": "props",
         "dir": "structure",
         "id": "structure"
-      }
+      },
+      "id": "{{id}}:label"
     },
     "input": {
       "attrs": {
@@ -34,7 +39,11 @@
         "disabled": "structure",
         "enterkeyhint": "structure",
         "spellcheck": "structure"
-      }
+      },
+      "paint": {
+        "aria-haspopup": "listbox"
+      },
+      "id": "{{id}}:input"
     },
     "item": {
       "attrs": {
@@ -51,14 +60,20 @@
         "dir": "structure",
         "id": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "aria-selected": "false",
+        "role": "option"
+      },
+      "id": "{{id}}:item:{{value}}"
     },
     "itemText": {
       "attrs": {
         "data-disabled": "state",
         "data-listbox-item-text": "props",
         "data-state": "state"
-      }
+      },
+      "id": "{{id}}:item-text"
     },
     "itemIndicator": {
       "attrs": {
@@ -66,7 +81,8 @@
         "data-listbox-item-indicator": "props",
         "data-state": "state",
         "hidden": "state"
-      }
+      },
+      "id": "{{id}}:item-indicator"
     },
     "itemGroup": {
       "attrs": {
@@ -77,7 +93,11 @@
         "dir": "structure",
         "id": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "role": "group"
+      },
+      "id": "{{id}}:item-group:{{group_id}}"
     },
     "itemGroupLabel": {
       "attrs": {
@@ -85,7 +105,11 @@
         "dir": "structure",
         "id": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "role": "presentation"
+      },
+      "id": "{{id}}:item-group-label:{{group_id}}"
     },
     "content": {
       "attrs": {
@@ -95,7 +119,8 @@
         "data-orientation": "props",
         "dir": "structure",
         "id": "structure"
-      }
+      },
+      "id": "{{id}}:content"
     },
     "list": {
       "attrs": {
@@ -110,7 +135,11 @@
         "role": "structure",
         "style": "state",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "listbox"
+      },
+      "id": "{{id}}:list"
     },
     "root": {
       "attrs": {
@@ -118,14 +147,16 @@
         "data-listbox-root": "props",
         "data-orientation": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:root"
     },
     "valueText": {
       "attrs": {
         "data-disabled": "state",
         "data-listbox-value-text": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:value-text"
     }
   }
 }

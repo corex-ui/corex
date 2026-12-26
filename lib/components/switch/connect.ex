@@ -7,12 +7,14 @@ defmodule Corex.Switch.Connect do
   use Corex.Spec.Ignore,
     scope: "switch",
     parts: [
-      root: "switch:{{id}}",
-      hidden_input: "switch:{{id}}:input",
-      control: "switch:{{id}}:control",
-      thumb: "switch:{{id}}:thumb",
-      label: "switch:{{id}}:label"
+      :root,
+      :hidden_input,
+      :control,
+      :thumb,
+      :label
     ]
+
+  alias Corex.Spec
 
   alias Corex.Switch.Anatomy.{Control, HiddenInput, Label, Props, Root, Thumb}
 
@@ -31,9 +33,9 @@ defmodule Corex.Switch.Connect do
     %{
       "data-switch-root" => assigns.id,
       "data-orientation" => orientation,
-      "id" => "switch:#{assigns.id}",
-      "htmlFor" => "switch:#{assigns.id}:input",
-      "for" => "switch:#{assigns.id}:input",
+      "id" => Spec.id("switch", :root, assigns),
+      "htmlFor" => Spec.id("switch", :hidden_input, assigns),
+      "for" => Spec.id("switch", :hidden_input, assigns),
       "data-state" => state,
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
     }
@@ -54,7 +56,7 @@ defmodule Corex.Switch.Connect do
       "data-switch-control" => assigns.id,
       "data-orientation" => orientation,
       "aria-hidden" => "true",
-      "id" => "switch:#{assigns.id}:control",
+      "id" => Spec.id("switch", :control, assigns),
       "data-state" => state
     }
     |> put_dir_attr(assigns.dir)
@@ -69,7 +71,7 @@ defmodule Corex.Switch.Connect do
       "data-switch-thumb" => assigns.id,
       "data-orientation" => orientation,
       "aria-hidden" => "true",
-      "id" => "switch:#{assigns.id}:thumb",
+      "id" => Spec.id("switch", :thumb, assigns),
       "data-state" => state
     }
     |> put_dir_attr(assigns.dir)
@@ -84,7 +86,7 @@ defmodule Corex.Switch.Connect do
       "data-switch-label" => assigns.id,
       "data-orientation" => orientation,
       "aria-hidden" => "true",
-      "id" => "switch:#{assigns.id}:label",
+      "id" => Spec.id("switch", :label, assigns),
       "data-state" => state
     }
     |> put_dir_attr(assigns.dir)

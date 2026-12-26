@@ -14,7 +14,8 @@
         "data-switch-root": "props",
         "dir": "structure",
         "for": "structure"
-      }
+      },
+      "id": "{{id}}:root"
     },
     "label": {
       "attrs": {
@@ -26,7 +27,8 @@
         "data-switch-label": "props",
         "dir": "structure",
         "id": "structure"
-      }
+      },
+      "id": "{{id}}:label"
     },
     "control": {
       "attrs": {
@@ -38,7 +40,8 @@
         "data-state": "state",
         "data-switch-control": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:control"
     },
     "thumb": {
       "attrs": {
@@ -50,7 +53,8 @@
         "data-state": "state",
         "data-switch-thumb": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:thumb"
     },
     "hiddenInput": {
       "attrs": {
@@ -67,7 +71,12 @@
         "style": "state",
         "type": "structure",
         "value": "structure"
-      }
+      },
+      "paint": {
+        "role": "switch",
+        "type": "checkbox"
+      },
+      "id": "{{id}}:input"
     }
   }
 }

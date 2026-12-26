@@ -7,11 +7,11 @@ defmodule Corex.TagsInput.Connect do
   use Corex.Spec.Ignore,
     scope: "tags-input",
     parts: [
-      root: "tags-input:{{id}}",
-      label: "tags-input:{{id}}:label",
-      control: "tags-input:{{id}}:control",
-      input: "tags-input:{{id}}:input",
-      hidden_input: "tags-input:{{id}}:hidden-input",
+      :root,
+      :label,
+      :control,
+      :input,
+      :hidden_input,
       value_input:
         {"tags-input:{{id}}:value-input",
          [
@@ -28,6 +28,8 @@ defmodule Corex.TagsInput.Connect do
            "tabindex"
          ]}
     ]
+
+  alias Corex.Spec
 
   alias Corex.Selectors
 
@@ -75,7 +77,7 @@ defmodule Corex.TagsInput.Connect do
     %{
       "data-tags-input-item" => a.root_id,
       "data-value" => a.value,
-      "id" => ssr_item_row_id(a.root_id, a.index)
+      "id" => Spec.id("tags-input", :item, %{id: a.root_id, value: a.value, index: a.index})
     }
     |> put_dir_attr_from_assigns(a)
     |> put_item_data_disabled(a.disabled)
@@ -91,7 +93,8 @@ defmodule Corex.TagsInput.Connect do
   def ssr_item_preview(%SsrItemPreview{} = a) do
     %{
       "data-tags-input-item-preview" => a.root_id,
-      "id" => tag_item_dom_id(a.root_id, a.value, a.index),
+      "id" =>
+        Spec.id("tags-input", :item_preview, %{id: a.root_id, value: a.value, index: a.index}),
       "data-value" => a.value
     }
     |> put_dir_attr_from_assigns(a)
@@ -108,7 +111,12 @@ defmodule Corex.TagsInput.Connect do
   def ssr_item_text(%SsrItemText{} = a) do
     %{
       "data-tags-input-item-text" => a.root_id,
-      "id" => tag_text_dom_id(a.root_id, a.index)
+      "id" =>
+        Spec.id("tags-input", :item_text, %{
+          id: a.root_id,
+          value: Map.get(a, :value),
+          index: a.index
+        })
     }
   end
 
@@ -124,7 +132,12 @@ defmodule Corex.TagsInput.Connect do
       %{
         "data-tags-input-item-remove-trigger" => a.root_id,
         "type" => "button",
-        "id" => tag_delete_dom_id(a.root_id, a.value, a.index),
+        "id" =>
+          Spec.id("tags-input", :item_remove_trigger, %{
+            id: a.root_id,
+            value: a.value,
+            index: a.index
+          }),
         "tabindex" => "-1",
         "aria-disabled" => if(a.disabled, do: "true", else: "false"),
         "aria-label" => a.aria_label
@@ -147,7 +160,8 @@ defmodule Corex.TagsInput.Connect do
       %{
         "data-tags-input-item-input" => a.root_id,
         "type" => "text",
-        "id" => tag_input_dom_id(a.root_id, a.value, a.index),
+        "id" =>
+          Spec.id("tags-input", :item_input, %{id: a.root_id, value: a.value, index: a.index}),
         "tabindex" => "-1",
         "hidden" => true
       }
@@ -253,7 +267,7 @@ defmodule Corex.TagsInput.Connect do
   def root(assigns) do
     %{
       "data-tags-input-root" => assigns.id,
-      "id" => "tags-input:#{assigns.id}",
+      "id" => Spec.id("tags-input", :root, assigns),
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
     }
     |> put_dir_attr_from_assigns(assigns)
@@ -263,7 +277,7 @@ defmodule Corex.TagsInput.Connect do
   def label(assigns) do
     %{
       "data-tags-input-label" => assigns.id,
-      "id" => "tags-input:#{assigns.id}:label"
+      "id" => Spec.id("tags-input", :label, assigns)
     }
     |> put_dir_attr_from_assigns(assigns)
   end
@@ -272,7 +286,7 @@ defmodule Corex.TagsInput.Connect do
   def control(assigns) do
     %{
       "data-tags-input-control" => assigns.id,
-      "id" => "tags-input:#{assigns.id}:control"
+      "id" => Spec.id("tags-input", :control, assigns)
     }
     |> put_dir_attr_from_assigns(assigns)
   end
@@ -282,7 +296,7 @@ defmodule Corex.TagsInput.Connect do
     base =
       %{
         "data-tags-input-input" => assigns.id,
-        "id" => "tags-input:#{assigns.id}:input"
+        "id" => Spec.id("tags-input", :input, assigns)
       }
       |> put_dir_attr_from_assigns(assigns)
 
@@ -300,7 +314,7 @@ defmodule Corex.TagsInput.Connect do
       "data-tags-input-hidden-input" => assigns.id,
       "type" => "text",
       "hidden" => true,
-      "id" => "tags-input:#{assigns.id}:hidden-input"
+      "id" => Spec.id("tags-input", :hidden_input, assigns)
     }
   end
 
@@ -313,7 +327,7 @@ defmodule Corex.TagsInput.Connect do
       "aria-hidden" => "true",
       "autocomplete" => "off",
       "tabindex" => "-1",
-      "id" => "tags-input:#{assigns.id}:value-input"
+      "id" => Spec.id("tags-input", :value_input, assigns)
     }
     |> put_dir_attr_from_assigns(assigns)
   end

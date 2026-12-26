@@ -1,6 +1,6 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, anatomy, type Props, type Api } from "@zag-js/toggle";
-import { Component, type SchemaOf } from "../lib/core";
+import { Component, type SchemaOf, withSpecIds } from "../lib/core";
 
 type Schema = SchemaOf<typeof machine>;
 
@@ -8,7 +8,7 @@ const parts = anatomy.build();
 
 export class Toggle extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("toggle", props));
   }
 
   initApi(): Api {

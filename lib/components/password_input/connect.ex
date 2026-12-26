@@ -7,13 +7,15 @@ defmodule Corex.PasswordInput.Connect do
   use Corex.Spec.Ignore,
     scope: "password-input",
     parts: [
-      root: "{{id}}:root",
-      label: "{{id}}:label",
-      control: "{{id}}:control",
-      input: "{{id}}:input",
-      visibility_trigger: "{{id}}:visibility-trigger",
-      indicator: "{{id}}:indicator"
+      :root,
+      :label,
+      :control,
+      :input,
+      :visibility_trigger,
+      :indicator
     ]
+
+  alias Corex.Spec
 
   alias Corex.PasswordInput.Anatomy.{
     Control,
@@ -60,7 +62,7 @@ defmodule Corex.PasswordInput.Connect do
       "data-password-input-root" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns),
-      "id" => "#{assigns.id}:root",
+      "id" => Spec.id("password-input", :root, assigns),
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
     }
   end
@@ -70,7 +72,7 @@ defmodule Corex.PasswordInput.Connect do
     %{
       "data-password-input-label" => assigns.id,
       "data-orientation" => orientation(assigns),
-      "id" => "#{assigns.id}:label",
+      "id" => Spec.id("password-input", :label, assigns),
       "for" => "#{assigns.id}:input"
     }
   end
@@ -80,7 +82,7 @@ defmodule Corex.PasswordInput.Connect do
     %{
       "data-password-input-control" => assigns.id,
       "data-orientation" => orientation(assigns),
-      "id" => "#{assigns.id}:control"
+      "id" => Spec.id("password-input", :control, assigns)
     }
   end
 
@@ -89,7 +91,7 @@ defmodule Corex.PasswordInput.Connect do
     base = %{
       "data-password-input-input" => assigns.id,
       "disabled" => presence_attr(assigns.disabled),
-      "id" => "#{assigns.id}:input",
+      "id" => Spec.id("password-input", :input, assigns),
       "name" => Map.get(assigns, :name),
       "form" => if(Map.get(assigns, :form_field, false), do: nil, else: Map.get(assigns, :form)),
       "autocomplete" => Map.get(assigns, :auto_complete),
@@ -104,7 +106,7 @@ defmodule Corex.PasswordInput.Connect do
     %{
       "data-password-input-visibility-trigger" => assigns.id,
       "type" => "button",
-      "id" => "#{assigns.id}:visibility-trigger",
+      "id" => Spec.id("password-input", :visibility_trigger, assigns),
       "data-orientation" => orientation(assigns),
       "aria-label" => assigns.aria_label
     }
@@ -114,7 +116,7 @@ defmodule Corex.PasswordInput.Connect do
   def indicator(assigns) do
     %{
       "data-password-input-indicator" => assigns.id,
-      "id" => "#{assigns.id}:indicator",
+      "id" => Spec.id("password-input", :indicator, assigns),
       "data-orientation" => orientation(assigns),
       "aria-hidden" => "true",
       "data-state" => if(Map.get(assigns, :visible, false), do: "visible", else: "hidden")

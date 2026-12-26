@@ -7,8 +7,10 @@ defmodule Corex.Toast.Connect do
   use Corex.Spec.Ignore,
     scope: "toast",
     parts: [
-      group: "toast:{{id}}:group"
+      :group
     ]
+
+  alias Corex.Spec
 
   alias Corex.Toast.Anatomy.Group
 
@@ -16,7 +18,7 @@ defmodule Corex.Toast.Connect do
   def group(assigns) do
     %{
       "data-toast-group" => assigns.id,
-      "id" => "toast:#{assigns.id}:group",
+      "id" => Spec.id("toast", :group, assigns),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
     }
     |> put_dir_attr_from_assigns(assigns)

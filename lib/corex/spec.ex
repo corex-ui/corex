@@ -2,9 +2,9 @@ defmodule Corex.Spec do
   @moduledoc """
   Reads the generated component specs.
 
-  A spec records, for each Zag part, which attributes the machine owns. That
-  ownership decides what the server may write and what it must leave alone
-  after the hook has run.
+  A spec records, for each Zag part, which attributes the machine owns, the
+  default id template, and first-paint structure values. Ownership decides what
+  the server may write and what it must leave alone after the hook has run.
 
   ## Ownership classes
 
@@ -25,7 +25,11 @@ defmodule Corex.Spec do
   alias Corex.Spec.Data
 
   @type ownership :: :props | :state | :structure
-  @type part_spec :: %{optional(String.t()) => String.t()}
+  @type part_spec :: %{
+          attrs: %{optional(String.t()) => String.t()},
+          id: String.t(),
+          paint: %{optional(String.t()) => String.t()}
+        }
   @type t :: %{scope: String.t(), package: String.t(), parts: %{String.t() => part_spec()}}
 
   @doc "The scopes that have a generated spec."
@@ -73,8 +77,7 @@ defmodule Corex.Spec do
   @spec attrs_by_class(t(), String.t(), ownership()) :: [String.t()]
   def attrs_by_class(spec, part, class) do
     spec
-    |> Map.fetch!(:parts)
-    |> Map.get(part, %{})
+    |> part_attrs(part)
     |> Enum.filter(fn {_attr, value} -> value == Atom.to_string(class) end)
     |> Enum.map(fn {attr, _value} -> attr end)
     |> Enum.sort()
@@ -84,9 +87,182 @@ defmodule Corex.Spec do
   @spec attrs(t(), String.t()) :: [String.t()]
   def attrs(spec, part) do
     spec
-    |> Map.fetch!(:parts)
-    |> Map.get(part, %{})
+    |> part_attrs(part)
     |> Map.keys()
     |> Enum.sort()
+  end
+
+  @doc """
+  Returns the DOM id for `part` of `scope`.
+
+  The LiveView host keeps `assigns.id`. Every Zag root is `{id}:root` so it
+  cannot collide with that host. Other parts follow the generated Zag template.
+  """
+  @spec id(String.t() | atom(), String.t() | atom(), map()) :: String.t()
+  def id(scope, part, assigns) when is_map(assigns) do
+    scope = to_string(scope)
+    zag_part = zag_part(part)
+    spec = fetch!(scope)
+
+    template =
+      case Map.get(spec.parts, zag_part) do
+        %{id: id} when is_binary(id) -> id
+        _ -> fallback_id(zag_part)
+      end
+
+    expand_id(template, assigns, zag_part)
+  end
+
+  @doc "First-paint structure attributes recorded for `part`."
+  @spec paint(String.t() | atom(), String.t() | atom()) :: map()
+  def paint(scope, part) do
+    spec = fetch!(scope)
+
+    case Map.get(spec.parts, zag_part(part)) do
+      %{paint: paint} when is_map(paint) -> paint
+      _ -> %{}
+    end
+  end
+
+  @doc "The generated id template for `part`, or the Corex fallback."
+  @spec id_template(String.t() | atom(), String.t() | atom()) :: String.t()
+  def id_template(scope, part) do
+    spec = fetch!(scope)
+    zag_part = zag_part(part)
+
+    case Map.get(spec.parts, zag_part) do
+      %{id: id} when is_binary(id) -> id
+      _ -> fallback_id(zag_part)
+    end
+  end
+
+  defp part_attrs(spec, part) do
+    case Map.get(spec.parts, zag_part(part), %{}) do
+      %{attrs: attrs} when is_map(attrs) -> attrs
+      attrs when is_map(attrs) -> attrs
+    end
+  end
+
+  defp fallback_id("root"), do: "{{id}}:root"
+  defp fallback_id(part), do: "{{id}}:#{kebab(part)}"
+
+  defp expand_id(template, assigns, part) do
+    id =
+      Regex.replace(~r/\{\{(\w+)\}\}/, template, fn match, key ->
+        case fetch_assign(assigns, key) do
+          {:ok, nil} ->
+            raise ArgumentError,
+                  "Corex.Spec.id: #{match} is nil for #{inspect(template)}"
+
+          {:ok, value} ->
+            to_string(value)
+
+          :error ->
+            raise ArgumentError,
+                  "Corex.Spec.id: unknown placeholder #{match} in #{inspect(template)}"
+        end
+      end)
+
+    id
+    |> maybe_append_repeat(assigns, template, part)
+  end
+
+  defp maybe_append_repeat(id, _assigns, template, _part) when template == "{{id}}:root", do: id
+
+  defp maybe_append_repeat(id, assigns, template, part) do
+    repeatable? =
+      String.contains?(part, "item") or String.contains?(part, "Item") or
+        String.contains?(part, "node") or String.contains?(part, "Node") or
+        part in ["itemHeader", "itemIndicator", "thumb"]
+
+    if repeatable? and not templated_repeat?(template) do
+      append_repeat_token(id, assigns, part)
+    else
+      id
+    end
+  end
+
+  defp templated_repeat?(template) do
+    String.contains?(template, "{{index}}") or String.contains?(template, "{{value}}")
+  end
+
+  defp append_repeat_token(id, assigns, part) do
+    case Map.fetch(assigns, :index) do
+      {:ok, index} when not is_nil(index) ->
+        id <> ":" <> to_string(index)
+
+      _ when part == "thumb" ->
+        id
+
+      _ ->
+        case Map.fetch(assigns, :value) do
+          {:ok, value} when is_binary(value) or is_number(value) -> id <> ":" <> to_string(value)
+          _ -> id
+        end
+    end
+  end
+
+  defp fetch_assign(assigns, "id") do
+    Enum.find_value([:id, :picker_id, :root_id], :error, fn key ->
+      case Map.fetch(assigns, key) do
+        {:ok, value} -> {:ok, value}
+        :error -> nil
+      end
+    end)
+  end
+
+  defp fetch_assign(assigns, "group_id") do
+    Enum.find_value([:group_id, :html_for, :value, :type], {:ok, "accepted"}, fn key ->
+      case Map.fetch(assigns, key) do
+        {:ok, value} when not is_nil(value) -> {:ok, value}
+        _ -> nil
+      end
+    end)
+  end
+
+  defp fetch_assign(assigns, "index") do
+    case Map.fetch(assigns, :index) do
+      {:ok, value} -> {:ok, value}
+      :error -> {:ok, 0}
+    end
+  end
+
+  defp fetch_assign(assigns, "value") do
+    case Map.fetch(assigns, :value) do
+      {:ok, value} when not is_nil(value) ->
+        {:ok, value}
+
+      _ ->
+        case Map.fetch(assigns, :view) do
+          {:ok, value} when not is_nil(value) -> {:ok, value}
+          _ -> {:ok, ""}
+        end
+    end
+  end
+
+  defp fetch_assign(assigns, key) do
+    Map.fetch(assigns, String.to_existing_atom(key))
+  rescue
+    ArgumentError -> :error
+  end
+
+  defp zag_part(part) when is_atom(part), do: zag_part(Atom.to_string(part))
+
+  defp zag_part(part) when is_binary(part) do
+    if String.contains?(part, "_") do
+      part
+      |> String.split("_")
+      |> case do
+        [first | rest] -> first <> Enum.map_join(rest, &String.capitalize/1)
+      end
+    else
+      part
+    end
+  end
+
+  defp kebab(part) do
+    part
+    |> String.replace(~r/([a-z0-9])([A-Z])/, "\\1-\\2")
+    |> String.downcase()
   end
 end

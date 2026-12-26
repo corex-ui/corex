@@ -15,7 +15,13 @@
         "dir": "structure",
         "id": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "aria-expanded": "false",
+        "aria-haspopup": "dialog",
+        "type": "button"
+      },
+      "id": "{{id}}:trigger"
     },
     "backdrop": {
       "attrs": {
@@ -24,14 +30,16 @@
         "dir": "structure",
         "hidden": "state",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:backdrop"
     },
     "positioner": {
       "attrs": {
         "data-dialog-positioner": "props",
         "dir": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:positioner"
     },
     "content": {
       "attrs": {
@@ -47,28 +55,38 @@
         "role": "structure",
         "style": "state",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "dialog"
+      },
+      "id": "{{id}}:content"
     },
     "title": {
       "attrs": {
         "data-dialog-title": "props",
         "dir": "structure",
         "id": "structure"
-      }
+      },
+      "id": "{{id}}:title"
     },
     "description": {
       "attrs": {
         "data-dialog-description": "props",
         "dir": "structure",
         "id": "structure"
-      }
+      },
+      "id": "{{id}}:description"
     },
     "closeTrigger": {
       "attrs": {
         "data-dialog-close-trigger": "props",
         "dir": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:close-trigger"
     }
   }
 }

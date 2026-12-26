@@ -200,7 +200,7 @@ defmodule Corex.SliderTest do
           read_only: false
         })
 
-      assert result["id"] == "slider:test-slider"
+      assert result["id"] == "test-slider:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-slider-root"] != nil
     end
@@ -260,9 +260,9 @@ defmodule Corex.SliderTest do
           read_only: false
         })
 
-      assert result["id"] == "slider:test-slider:label"
+      assert result["id"] == "test-slider:label"
       assert result["data-slider-label"] != nil
-      assert result["for"] == "slider:test-slider:input:0"
+      assert result["for"] == "test-slider:input:0"
     end
   end
 
@@ -320,11 +320,11 @@ defmodule Corex.SliderTest do
 
       c = Connect.control(base)
       assert c["data-slider-control"] != nil
-      assert c["id"] == "slider:x:control"
+      assert c["id"] == "x:control"
 
       t = Connect.thumb(Map.merge(base, %{index: 0, value: 30, min: 0, max: 100}))
       assert t["data-slider-thumb"] != nil
-      assert t["id"] == "slider:x:thumb:0"
+      assert t["id"] == "x:thumb:0"
       assert t["data-index"] == "0"
       assert t["role"] == "slider"
       assert t["aria-valuemin"] == "0"
@@ -349,7 +349,7 @@ defmodule Corex.SliderTest do
       assert m["type"] == "hidden"
       assert m["name"] == "volume"
       assert m["value"] == "45"
-      assert m["id"] == "slider:x:input:0"
+      assert m["id"] == "x:input:0"
     end
   end
 
@@ -360,7 +360,7 @@ defmodule Corex.SliderTest do
 
       mg = Connect.marker_group(%{id: "x", dir: "ltr", orientation: "horizontal"})
       assert mg["data-slider-marker-group"] != nil
-      assert mg["id"] == "slider:x:marker-group"
+      assert mg["id"] == "x:marker-group"
     end
   end
 

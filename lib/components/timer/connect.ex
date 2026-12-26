@@ -7,14 +7,16 @@ defmodule Corex.Timer.Connect do
   use Corex.Spec.Ignore,
     scope: "timer",
     parts: [
-      root: "timer:{{id}}:root",
-      area: "timer:{{id}}:area",
-      control: "timer:{{id}}:control",
-      item: "timer:{{id}}:item:{{type}}",
-      segment: {"timer:{{id}}:segment:{{type}}", ["hidden", "id", "data-type"]},
-      item_label: "timer:{{id}}:label:{{type}}",
-      action_trigger: "timer:{{id}}:action:{{action}}"
+      :root,
+      :area,
+      :control,
+      :item,
+      :item_label,
+      :action_trigger,
+      segment: {"timer:{{id}}:segment:{{type}}", ["hidden", "id", "data-type"]}
     ]
+
+  alias Corex.Spec
 
   alias Corex.Selectors
 
@@ -91,7 +93,7 @@ defmodule Corex.Timer.Connect do
   def root(assigns) do
     %{
       "data-timer-root" => assigns.id,
-      "id" => "timer:#{assigns.id}:root",
+      "id" => Spec.id("timer", :root, assigns),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
     }
@@ -101,7 +103,7 @@ defmodule Corex.Timer.Connect do
   def area(assigns) do
     %{
       "data-timer-area" => assigns.id,
-      "id" => "timer:#{assigns.id}:area",
+      "id" => Spec.id("timer", :area, assigns),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
     }
@@ -111,7 +113,7 @@ defmodule Corex.Timer.Connect do
   def control(assigns) do
     %{
       "data-timer-control" => assigns.id,
-      "id" => "timer:#{assigns.id}:control",
+      "id" => Spec.id("timer", :control, assigns),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
     }
@@ -124,7 +126,7 @@ defmodule Corex.Timer.Connect do
     base = %{
       "data-timer-item" => assigns.id,
       "data-type" => assigns.type,
-      "id" => "timer:#{assigns.id}:item:#{assigns.type}",
+      "id" => Spec.id("timer", :item, assigns),
       "style" => "--value:#{value};",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
@@ -150,7 +152,7 @@ defmodule Corex.Timer.Connect do
   def segment(assigns) do
     base = %{
       "data-timer-segment" => "",
-      "id" => "timer:#{assigns.id}:segment:#{assigns.type}",
+      "id" => Spec.id("timer", :segment, assigns),
       "data-type" => assigns.type
     }
 
@@ -166,7 +168,7 @@ defmodule Corex.Timer.Connect do
     %{
       "data-timer-item-label" => assigns.id,
       "data-type" => assigns.type,
-      "id" => "timer:#{assigns.id}:label:#{assigns.type}",
+      "id" => Spec.id("timer", :item_label, assigns),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
     }
@@ -177,7 +179,7 @@ defmodule Corex.Timer.Connect do
     base = %{
       "data-timer-separator" => assigns.id,
       "aria-hidden" => "true",
-      "id" => assigns.id,
+      "id" => Spec.id("timer", :separator, assigns),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal")
     }
@@ -208,7 +210,7 @@ defmodule Corex.Timer.Connect do
       "data-action" => assigns.action,
       "type" => "button",
       "aria-label" => action_label(assigns.action),
-      "id" => "timer:#{assigns.id}:action:#{assigns.action}",
+      "id" => Spec.id("timer", :action_trigger, assigns),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical")
     }

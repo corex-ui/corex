@@ -2,7 +2,19 @@ import { corexPart, partSelector } from "../lib/core";
 import { AngleSlider } from "../components/angle-slider";
 import type { Props, ValueChangeDetails } from "@zag-js/angle-slider";
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
-import { mountNumberBinding, readUpdatedServerNumber } from "../lib/prop-bindings";
+import { bindProps, readUpdatedProps, type SpecBindings } from "../lib/prop-bindings";
+
+const VALUE_BINDINGS: SpecBindings = {
+  bindings: [
+    {
+      prop: "value",
+      attr: "value",
+      defaultAttr: "defaultValue",
+      kind: "number",
+      formFieldSync: true,
+    },
+  ],
+};
 import { createZagLiveHook } from "../lib/zag-live-hook";
 import { notifyPhoenixFormChange } from "../lib/phoenix-form-bridge";
 import {
@@ -94,7 +106,7 @@ const AngleSliderHook = createZagLiveHook<AngleSliderHookState, AngleSlider>({
 
     const zag = new AngleSlider(el, {
       id: el.id,
-      ...mountNumberBinding(el),
+      ...bindProps(el, VALUE_BINDINGS),
       disabled: getBoolean(el, "disabled"),
       readOnly: getBoolean(el, "readonly"),
       invalid: getBoolean(el, "invalid"),
@@ -185,7 +197,7 @@ const AngleSliderHook = createZagLiveHook<AngleSliderHookState, AngleSlider>({
 
   update(hook, zag) {
     const el = hook.el;
-    const valuePatch = readUpdatedServerNumber(el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, VALUE_BINDINGS, hook.beforeAttrs);
     if (getBoolean(el, "fieldUsed")) {
       hook.fieldTouched = true;
     }

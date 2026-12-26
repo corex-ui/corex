@@ -235,7 +235,7 @@ defmodule Corex.MCP.Tools.Design do
     |> build_modifier_vocabulary([], [], [], [], [])
     |> Map.put(
       :note,
-      "Step ladders come from corex_design. Add {:corex_design, \"~> 0.2\", runtime: false} to mix.exs to get the real vocabulary."
+      "Step ladders come from corex_design. Add {:corex_design, \"~> 0.3\", runtime: false} to mix.exs to get the real vocabulary."
     )
   end
 
@@ -399,7 +399,7 @@ defmodule Corex.MCP.Tools.Design do
     %{
       intent: "Wire Corex Design CSS into a Phoenix or Tableau app.",
       steps: [
-        "Add {:corex_design, \"~> 0.2\", runtime: false} to mix.exs",
+        "Add {:corex_design, \"~> 0.3\", runtime: false} to mix.exs",
         "Configure config :corex_design (output, default_theme, default_mode, components, optional accessibility)",
         "Add corex.design.build to assets.build / assets.deploy",
         "Import in assets/css/app.css (Phoenix) or assets/css/site.css (Tableau): @import \"../corex/corex.css\"; and @source \"../corex\";",

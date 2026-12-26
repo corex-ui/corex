@@ -56,7 +56,7 @@ defmodule Corex.CarouselTest do
       }
 
       result = Connect.root(assigns)
-      assert result["id"] == "carousel:test-carousel"
+      assert result["id"] == "test-carousel:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-carousel-root"] != nil
       assert result["data-orientation"] == "horizontal"
@@ -109,7 +109,7 @@ defmodule Corex.CarouselTest do
     test "returns control attributes" do
       assigns = %{id: "test-carousel", orientation: "horizontal"}
       result = Connect.control(assigns)
-      assert result["id"] == "carousel:test-carousel:control"
+      assert result["id"] == "test-carousel:control"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-carousel-control"] != nil
     end
@@ -119,7 +119,7 @@ defmodule Corex.CarouselTest do
     test "returns item group attributes for horizontal" do
       assigns = %{id: "test-carousel", orientation: "horizontal", dir: "ltr"}
       result = Connect.viewport(assigns)
-      assert result["id"] == "carousel:test-carousel:viewport"
+      assert result["id"] == "test-carousel:viewport"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
     end
   end

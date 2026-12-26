@@ -1,6 +1,6 @@
 import { connect, machine, type Props, type Api, anatomy } from "@zag-js/signature-pad";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf, corexPart, withHostRootIds } from "../lib/core";
+import { Component, type SchemaOf, corexPart, withSpecIds } from "../lib/core";
 import { stripZagSubmitNames } from "../lib/form-field-array-submit";
 import { getDir, getString } from "../lib/util";
 
@@ -15,7 +15,7 @@ export class SignaturePad extends Component<Props, Api, Schema> {
 
   initMachine(props: Props): VanillaMachine<Schema> {
     this.name = (props as Props & { name?: string }).name;
-    return new VanillaMachine(machine, withHostRootIds(props));
+    return new VanillaMachine(machine, withSpecIds("signature-pad", props));
   }
 
   setName(name: string) {

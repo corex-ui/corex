@@ -13,7 +13,8 @@
         "data-slider-root": "props",
         "dir": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:root"
     },
     "label": {
       "attrs": {
@@ -26,7 +27,8 @@
         "for": "structure",
         "id": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:label"
     },
     "thumb": {
       "attrs": {
@@ -50,7 +52,12 @@
         "role": "structure",
         "style": "state",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "aria-orientation": "horizontal",
+        "role": "slider"
+      },
+      "id": "{{id}}:thumb"
     },
     "valueText": {
       "attrs": {
@@ -60,7 +67,8 @@
         "data-readonly": "state",
         "data-slider-value-text": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:value-text"
     },
     "track": {
       "attrs": {
@@ -71,7 +79,8 @@
         "data-slider-track": "props",
         "dir": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:track"
     },
     "range": {
       "attrs": {
@@ -82,7 +91,8 @@
         "data-slider-range": "props",
         "dir": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:range"
     },
     "control": {
       "attrs": {
@@ -93,7 +103,8 @@
         "data-slider-control": "props",
         "dir": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:control"
     },
     "markerGroup": {
       "attrs": {
@@ -103,7 +114,11 @@
         "dir": "structure",
         "role": "structure",
         "style": "state"
-      }
+      },
+      "paint": {
+        "role": "presentation"
+      },
+      "id": "{{id}}:marker-group"
     },
     "marker": {
       "attrs": {
@@ -115,7 +130,11 @@
         "dir": "structure",
         "role": "structure",
         "style": "state"
-      }
+      },
+      "paint": {
+        "role": "presentation"
+      },
+      "id": "{{id}}:marker"
     },
     "draggingIndicator": {
       "attrs": {
@@ -126,7 +145,11 @@
         "hidden": "state",
         "role": "structure",
         "style": "state"
-      }
+      },
+      "paint": {
+        "role": "presentation"
+      },
+      "id": "{{id}}:dragging-indicator"
     },
     "hiddenInput": {
       "attrs": {
@@ -138,7 +161,11 @@
         "name": "structure",
         "type": "structure",
         "value": "structure"
-      }
+      },
+      "paint": {
+        "type": "text"
+      },
+      "id": "{{id}}:input:{{index}}"
     }
   }
 }

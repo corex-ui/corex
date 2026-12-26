@@ -50,7 +50,7 @@ defmodule Corex.ComponentRenderPathsTest do
 
       assert html =~ "Tab A"
       assert html =~ "Panel A"
-      assert html =~ ~S(data-tabs-item-indicator)
+      assert html =~ ~S(data-tabs-indicator)
     end
 
     test "tabs_skeleton renders loading parts" do
@@ -646,7 +646,7 @@ defmodule Corex.ComponentRenderPathsTest do
                "1"
 
       assert PinConnect.control(%Control{id: id})["data-pin-input-control"]
-      assert PinConnect.input(%Input{id: id, index: 0, aria_label: "Digit 1"})["id"] =~ "input"
+      assert PinConnect.input(%Input{id: id, index: 0, aria_label: "Digit 1"})["id"] =~ "0"
 
       assert %Phoenix.LiveView.JS{} = PinConnect.ignore_root(%Root{id: id})
       assert %Phoenix.LiveView.JS{} = PinConnect.ignore_label(%Label{id: id})

@@ -91,11 +91,11 @@ defmodule Corex.SwitchTest do
     test "returns root attributes" do
       assigns = %{id: "test-switch", dir: "ltr", checked: false}
       result = Connect.root(assigns)
-      assert result["id"] == "switch:test-switch"
+      assert result["id"] == "test-switch:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-switch-root"] != nil
       assert result["data-state"] == "unchecked"
-      assert result["htmlFor"] == "switch:test-switch:input"
+      assert result["htmlFor"] == "test-switch:input"
     end
 
     test "data-state is checked when checked is true" do
@@ -125,7 +125,7 @@ defmodule Corex.SwitchTest do
       }
 
       result = Connect.hidden_input(assigns)
-      assert result["id"] == "switch:test-switch:input"
+      assert result["id"] == "test-switch:input"
       assert result["type"] == "checkbox"
       assert result["name"] == "notifications"
       assert result["value"] == "true"
@@ -169,7 +169,7 @@ defmodule Corex.SwitchTest do
     test "returns control attributes when unchecked" do
       assigns = %{id: "test-switch", dir: "ltr", checked: false}
       result = Connect.control(assigns)
-      assert result["id"] == "switch:test-switch:control"
+      assert result["id"] == "test-switch:control"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-switch-control"] != nil
       assert result["data-state"] == "unchecked"
@@ -186,7 +186,7 @@ defmodule Corex.SwitchTest do
     test "returns thumb attributes" do
       assigns = %{id: "test-switch", dir: "ltr", checked: false}
       result = Connect.thumb(assigns)
-      assert result["id"] == "switch:test-switch:thumb"
+      assert result["id"] == "test-switch:thumb"
       assert result["data-switch-thumb"] != nil
     end
   end
@@ -195,7 +195,7 @@ defmodule Corex.SwitchTest do
     test "returns label attributes" do
       assigns = %{id: "test-switch", dir: "ltr", checked: false}
       result = Connect.label(assigns)
-      assert result["id"] == "switch:test-switch:label"
+      assert result["id"] == "test-switch:label"
       assert result["data-switch-label"] != nil
     end
   end

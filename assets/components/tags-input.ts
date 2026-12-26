@@ -1,6 +1,6 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, type Props, anatomy, type Api } from "@zag-js/tags-input";
-import { Component, corexPart, type SchemaOf } from "../lib/core";
+import { Component, corexPart, type SchemaOf, withSpecIds } from "../lib/core";
 import { getString, templatesContentRoot } from "../lib/util";
 type ZagTagsInputTranslations = NonNullable<Props["translations"]>;
 
@@ -81,7 +81,7 @@ const parts = anatomy.build();
 
 export class TagsInput extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("tags-input", props));
   }
 
   initApi(): Api {

@@ -1,6 +1,6 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, anatomy, type Props, type Api } from "@zag-js/pin-input";
-import { Component, partSelector, corexPart, type SchemaOf } from "../lib/core";
+import { Component, partSelector, corexPart, type SchemaOf, withSpecIds } from "../lib/core";
 import { stripZagSubmitNames } from "../lib/form-field-array-submit";
 import { getString } from "../lib/util";
 import { syncHiddenInputValue } from "../lib/value-form-sync";
@@ -11,7 +11,7 @@ const parts = anatomy.build();
 
 export class PinInput extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("pin-input", props));
   }
 
   initApi(): Api {

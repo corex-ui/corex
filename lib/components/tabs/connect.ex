@@ -7,20 +7,16 @@ defmodule Corex.Tabs.Connect do
   use Corex.Spec.Ignore,
     scope: "tabs",
     parts: [
-      root: "{{id}}:root",
-      list: "{{id}}:list",
-      trigger: "{{id}}:trigger:{{value}}",
-      indicator: "{{id}}:indicator",
-      content: "{{id}}:content:{{value}}"
+      :root,
+      :list,
+      :trigger,
+      :indicator,
+      :content
     ]
 
-  alias Corex.Tabs.Anatomy.{Content, Indicator, List, Props, Root, Trigger}
+  alias Corex.Spec
 
-  defp root_id(id), do: "#{id}:root"
-  defp list_id(id), do: "#{id}:list"
-  defp trigger_id(id, value), do: "#{id}:trigger:#{value}"
-  defp content_id(id, value), do: "#{id}:content:#{value}"
-  defp indicator_id(id), do: "#{id}:indicator"
+  alias Corex.Tabs.Anatomy.{Content, Indicator, List, Props, Root, Trigger}
 
   @spec props(Props.t()) :: map()
   def props(assigns) do
@@ -53,7 +49,7 @@ defmodule Corex.Tabs.Connect do
     %{
       "data-tabs-root" => assigns.id,
       "data-orientation" => assigns.orientation,
-      "id" => root_id(assigns.id)
+      "id" => Spec.id("tabs", :root, assigns)
     }
     |> put_dir_attr(assigns.dir)
   end
@@ -64,7 +60,7 @@ defmodule Corex.Tabs.Connect do
       "data-tabs-list" => assigns.id,
       "role" => "tablist",
       "data-orientation" => assigns.orientation,
-      "id" => list_id(assigns.id)
+      "id" => Spec.id("tabs", :list, assigns)
     }
     |> put_dir_attr(assigns.dir)
   end
@@ -85,10 +81,10 @@ defmodule Corex.Tabs.Connect do
       "data-selected" => presence_attr(expanded),
       "disabled" => assigns.disabled,
       "data-orientation" => assigns.orientation,
-      "id" => trigger_id(assigns.id, assigns.value),
-      "data-controls" => content_id(assigns.id, assigns.value),
-      "aria-controls" => content_id(assigns.id, assigns.value),
-      "data-ownedby" => list_id(assigns.id),
+      "id" => Spec.id("tabs", :trigger, assigns),
+      "data-controls" => Spec.id("tabs", :content, assigns),
+      "aria-controls" => Spec.id("tabs", :content, assigns),
+      "data-ownedby" => Spec.id("tabs", :list, assigns),
       "role" => "tab"
     }
     |> put_dir_attr(assigns.dir)
@@ -99,12 +95,12 @@ defmodule Corex.Tabs.Connect do
     data_state = if assigns.values != [], do: "open", else: "closed"
 
     %{
-      "data-tabs-item-indicator" => assigns.id,
+      "data-tabs-indicator" => assigns.id,
       "aria-hidden" => true,
       "data-state" => data_state,
       "data-disabled" => false,
       "data-orientation" => assigns.orientation,
-      "id" => indicator_id(assigns.id)
+      "id" => Spec.id("tabs", :indicator, assigns)
     }
     |> put_dir_attr(assigns.dir)
   end
@@ -121,9 +117,9 @@ defmodule Corex.Tabs.Connect do
       "data-state" => data_state,
       "data-disabled" => presence_attr(assigns.disabled),
       "data-orientation" => assigns.orientation,
-      "aria-labelledby" => trigger_id(assigns.id, assigns.value),
+      "aria-labelledby" => Spec.id("tabs", :trigger, assigns),
       "hidden" => !expanded,
-      "id" => content_id(assigns.id, assigns.value)
+      "id" => Spec.id("tabs", :content, assigns)
     }
     |> put_dir_attr(assigns.dir)
   end

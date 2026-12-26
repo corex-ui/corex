@@ -1,6 +1,6 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, anatomy, type Props, type Api } from "@zag-js/angle-slider";
-import { Component, corexPart, type SchemaOf } from "../lib/core";
+import { Component, corexPart, type SchemaOf, withSpecIds } from "../lib/core";
 import { syncHiddenInputValue } from "../lib/value-form-sync";
 
 type Schema = SchemaOf<typeof machine>;
@@ -9,7 +9,7 @@ const parts = anatomy.build();
 
 export class AngleSlider extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("angle-slider", props));
   }
 
   initApi(): Api {

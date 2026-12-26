@@ -7,7 +7,7 @@ import {
   type Props,
   type Api,
 } from "@zag-js/file-upload";
-import { Component, partSelector, corexPart, withHostRootIds, type SchemaOf } from "../lib/core";
+import { Component, partSelector, corexPart, withSpecIds, type SchemaOf } from "../lib/core";
 
 const ACCEPTED: ItemType = "accepted";
 
@@ -98,7 +98,7 @@ const parts = anatomy.build();
 
 export class FileUpload extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, withHostRootIds(props));
+    return new VanillaMachine(machine, withSpecIds("file-upload", props));
   }
 
   initApi(): Api {

@@ -59,9 +59,9 @@ defmodule Corex.New.Tableau.TemplatesTest do
       select toggle toggle-group
     )a,
     corex_js_import: "corex",
-    corex_dep_source: "\"~> 0.2.0\"",
-    corex_design_dep_source: "\"~> 0.2\", runtime: false",
-    corex_mcp_dep_source: "\"~> 0.2.0\", only: [:dev, :test]"
+    corex_dep_source: "\"~> 0.3.0\"",
+    corex_design_dep_source: "\"~> 0.3\", runtime: false",
+    corex_mcp_dep_source: "\"~> 0.3.0\", only: [:dev, :test]"
   ]
 
   @lang_assigns Keyword.merge(@base_assigns,

@@ -79,7 +79,7 @@ defmodule Corex.ClipboardTest do
     test "returns root attributes" do
       assigns = %{id: "test-clipboard", dir: "ltr"}
       result = Connect.root(assigns)
-      assert result["id"] == "clipboard:test-clipboard"
+      assert result["id"] == "test-clipboard:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
     end
   end
@@ -88,7 +88,7 @@ defmodule Corex.ClipboardTest do
     test "returns input attributes" do
       assigns = %{id: "test-clipboard", dir: "ltr", value: "copy-me"}
       result = Connect.input(assigns)
-      assert result["id"] == "clipboard:test-clipboard:input"
+      assert result["id"] == "test-clipboard:input"
       assert result["value"] == "copy-me"
     end
   end
@@ -119,7 +119,7 @@ defmodule Corex.ClipboardTest do
       assigns = %{id: "t", dir: "ltr", orientation: "horizontal"}
       result = Connect.copy_part(assigns)
       assert result["data-clipboard-copy"] != nil
-      assert result["id"] == "clipboard:t:copy"
+      assert result["id"] == "t:copy"
     end
   end
 
@@ -128,7 +128,7 @@ defmodule Corex.ClipboardTest do
       assigns = %{id: "t", dir: "ltr", orientation: "horizontal"}
       result = Connect.copied_part(assigns)
       assert result["data-clipboard-copied"] != nil
-      assert result["id"] == "clipboard:t:copied"
+      assert result["id"] == "t:copied"
     end
   end
 end

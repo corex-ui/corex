@@ -7,7 +7,8 @@
     "root": {
       "attrs": {
         "data-timer-root": "props"
-      }
+      },
+      "id": "{{id}}:root"
     },
     "area": {
       "attrs": {
@@ -16,44 +17,57 @@
         "data-timer-area": "props",
         "id": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "role": "timer"
+      },
+      "id": "{{id}}:area"
     },
     "control": {
       "attrs": {
         "data-timer-control": "props"
-      }
+      },
+      "id": "{{id}}:control"
     },
     "item": {
       "attrs": {
         "data-timer-item": "props",
         "data-type": "props",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:item"
     },
     "itemValue": {
       "attrs": {
         "data-timer-item-value": "props",
         "data-type": "props"
-      }
+      },
+      "id": "{{id}}:item-value"
     },
     "itemLabel": {
       "attrs": {
         "data-timer-item-label": "props",
         "data-type": "props"
-      }
+      },
+      "id": "{{id}}:item-label"
     },
     "actionTrigger": {
       "attrs": {
         "data-timer-action-trigger": "props",
         "hidden": "state",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:action-trigger"
     },
     "separator": {
       "attrs": {
         "aria-hidden": "structure",
         "data-timer-separator": "props"
-      }
+      },
+      "id": "{{id}}:separator"
     }
   }
 }

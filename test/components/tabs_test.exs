@@ -225,7 +225,7 @@ defmodule Corex.TabsTest do
 
       result = Connect.indicator(assigns)
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
-      assert result["data-tabs-item-indicator"] != nil
+      assert result["data-tabs-indicator"] != nil
       assert result["id"] == "test-tabs:indicator"
       assert result["data-state"] == "open"
     end

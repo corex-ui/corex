@@ -7,19 +7,21 @@ defmodule Corex.TreeView.Connect do
   use Corex.Spec.Ignore,
     scope: "tree-view",
     parts: [
-      root: "{{id}}:root",
-      label: "{{id}}:label",
-      tree: "{{id}}:tree",
-      node: "{{id}}:node:{{value}}",
-      node_group: "{{id}}:node-group:{{value}}",
-      cell: "{{id}}:cell:{{value}}",
-      node_group_content: "{{id}}:node-group-content:{{value}}",
-      node_indicator: "{{id}}:node-indicator:{{value}}",
-      node_text: "{{id}}:node-text:{{value}}",
-      indent_guide: "{{id}}:indent-guide:{{value}}"
+      :root,
+      :label,
+      :tree,
+      :node,
+      :node_group,
+      :cell,
+      :node_group_content,
+      :node_indicator,
+      :node_text,
+      :indent_guide
     ]
 
   import Kernel, except: [node: 1]
+
+  alias Corex.Spec
 
   alias Corex.Animation.Height
 
@@ -35,12 +37,6 @@ defmodule Corex.TreeView.Connect do
 
   defp depth_style(index_path) when is_list(index_path), do: "--depth: #{length(index_path)}"
   defp depth_style(_), do: "--depth: 0"
-
-  defp tree_root_id(component_id), do: "#{component_id}:root"
-  defp tree_label_id(component_id), do: "#{component_id}:label"
-  defp tree_tree_id(component_id), do: "#{component_id}:tree"
-  defp node_id(component_id, value), do: "#{component_id}:node:#{value}"
-  defp part_id(component_id, part, value), do: "#{component_id}:#{part}:#{value}"
 
   @spec props(Props.t()) :: map()
   def props(assigns) do
@@ -88,7 +84,7 @@ defmodule Corex.TreeView.Connect do
     %{
       "data-tree-view-root" => assigns.id,
       "dir" => assigns.dir,
-      "id" => tree_root_id(assigns.id)
+      "id" => Spec.id("tree-view", :root, assigns)
     }
   end
 
@@ -97,7 +93,7 @@ defmodule Corex.TreeView.Connect do
     %{
       "data-tree-view-label" => assigns.id,
       "dir" => assigns.dir,
-      "id" => tree_label_id(assigns.id)
+      "id" => Spec.id("tree-view", :label, assigns)
     }
   end
 
@@ -106,7 +102,7 @@ defmodule Corex.TreeView.Connect do
     %{
       "data-tree-view-tree" => assigns.id,
       "dir" => assigns.dir,
-      "id" => tree_tree_id(assigns.id),
+      "id" => Spec.id("tree-view", :tree, assigns),
       "role" => "treegrid"
     }
   end
@@ -119,7 +115,7 @@ defmodule Corex.TreeView.Connect do
       "data-path" => encode_index_path(assigns.index_path),
       "data-disabled" => presence_attr(assigns.disabled),
       "dir" => assigns.dir,
-      "id" => node_id(assigns.id, assigns.value),
+      "id" => Spec.id("tree-view", :node, assigns),
       "style" => depth_style(assigns.index_path),
       "role" => "row"
     }
@@ -155,7 +151,7 @@ defmodule Corex.TreeView.Connect do
       "data-disabled" => presence_attr(assigns.disabled),
       "dir" => assigns.dir,
       "role" => "presentation",
-      "id" => part_id(assigns.id, "node-group", assigns.value)
+      "id" => Spec.id("tree-view", :node_group, assigns)
     }
 
     base = if Map.get(assigns, :name), do: Map.put(base, "data-name", assigns.name), else: base
@@ -169,7 +165,7 @@ defmodule Corex.TreeView.Connect do
       "data-tree-view-cell" => assigns.id,
       "data-value" => assigns.value,
       "role" => "gridcell",
-      "id" => part_id(assigns.id, "cell", assigns.value)
+      "id" => Spec.id("tree-view", :cell, assigns)
     }
   end
 
@@ -185,7 +181,7 @@ defmodule Corex.TreeView.Connect do
       "data-state" => state,
       "dir" => assigns.dir,
       "role" => "presentation",
-      "id" => part_id(assigns.id, "node-group-content", assigns.value)
+      "id" => Spec.id("tree-view", :node_group_content, assigns)
     }
 
     cond do
@@ -208,7 +204,7 @@ defmodule Corex.TreeView.Connect do
       "data-path" => encode_index_path(assigns.index_path),
       "data-disabled" => presence_attr(assigns.disabled),
       "dir" => assigns.dir,
-      "id" => part_id(assigns.id, "node-indicator", assigns.value),
+      "id" => Spec.id("tree-view", :node_indicator, assigns),
       "aria-hidden" => "true"
     }
 
@@ -236,7 +232,7 @@ defmodule Corex.TreeView.Connect do
       "data-value" => assigns.value,
       "data-path" => encode_index_path(assigns.index_path),
       "dir" => Map.get(assigns, :dir),
-      "id" => part_id(assigns.id, "node-text", assigns.value)
+      "id" => Spec.id("tree-view", :node_text, assigns)
     }
   end
 
@@ -248,7 +244,7 @@ defmodule Corex.TreeView.Connect do
       "data-path" => encode_index_path(assigns.index_path),
       "dir" => assigns.dir,
       "role" => "presentation",
-      "id" => part_id(assigns.id, "indent-guide", assigns.value)
+      "id" => Spec.id("tree-view", :indent_guide, assigns)
     }
   end
 

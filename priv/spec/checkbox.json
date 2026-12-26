@@ -14,7 +14,8 @@
         "data-state": "state",
         "dir": "structure",
         "for": "structure"
-      }
+      },
+      "id": "{{id}}:root"
     },
     "label": {
       "attrs": {
@@ -26,7 +27,8 @@
         "data-state": "state",
         "dir": "structure",
         "id": "structure"
-      }
+      },
+      "id": "{{id}}:label"
     },
     "control": {
       "attrs": {
@@ -38,7 +40,8 @@
         "data-required": "state",
         "data-state": "state",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:control"
     },
     "indicator": {
       "attrs": {
@@ -50,7 +53,8 @@
         "data-state": "state",
         "dir": "structure",
         "hidden": "state"
-      }
+      },
+      "id": "{{id}}:indicator"
     },
     "hiddenInput": {
       "attrs": {
@@ -66,7 +70,11 @@
         "style": "state",
         "type": "structure",
         "value": "structure"
-      }
+      },
+      "paint": {
+        "type": "checkbox"
+      },
+      "id": "{{id}}:input"
     }
   }
 }

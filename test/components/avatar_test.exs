@@ -32,7 +32,7 @@ defmodule Corex.AvatarTest do
     test "returns root attributes" do
       assigns = %{id: "test-avatar"}
       result = Connect.root(assigns)
-      assert result["id"] == "avatar:test-avatar"
+      assert result["id"] == "test-avatar:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-avatar-root"] != nil
     end
@@ -42,7 +42,7 @@ defmodule Corex.AvatarTest do
     test "returns image attributes with src" do
       assigns = %{id: "test-avatar", src: "https://example.com/avatar.png"}
       result = Connect.image(assigns)
-      assert result["id"] == "avatar:test-avatar:image"
+      assert result["id"] == "test-avatar:image"
       assert result["data-avatar-image"] != nil
       assert result["src"] == "https://example.com/avatar.png"
     end
@@ -58,7 +58,7 @@ defmodule Corex.AvatarTest do
     test "returns fallback attributes" do
       assigns = %{id: "test-avatar"}
       result = Connect.fallback(assigns)
-      assert result["id"] == "avatar:test-avatar:fallback"
+      assert result["id"] == "test-avatar:fallback"
       assert result["data-avatar-fallback"] != nil
     end
   end
@@ -67,7 +67,7 @@ defmodule Corex.AvatarTest do
     test "returns skeleton attributes" do
       assigns = %{id: "test-avatar"}
       result = Connect.skeleton(assigns)
-      assert result["id"] == "avatar:test-avatar:skeleton"
+      assert result["id"] == "test-avatar:skeleton"
       assert result["data-avatar-skeleton"] != nil
     end
   end

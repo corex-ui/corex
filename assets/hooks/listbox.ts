@@ -2,10 +2,11 @@ import type { HookInterface } from "phoenix_live_view/assets/js/types/view_hook"
 import { Listbox } from "../components/listbox";
 import type { Props, ValueChangeDetails } from "@zag-js/listbox";
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
-import {
-  readStringListControlledZagProps,
-  readStringListControlledZagUpdate,
-} from "../lib/prop-bindings";
+import { bindProps, readUpdatedProps, type SpecBindings } from "../lib/prop-bindings";
+
+const VALUE_BINDINGS: SpecBindings = {
+  bindings: [{ prop: "value", attr: "value", defaultAttr: "defaultValue", kind: "stringList" }],
+};
 import {
   parseRespondTo,
   idMatches,
@@ -83,7 +84,7 @@ const ListboxHook = createZagLiveHook<ListboxHookState, Listbox>({
     const zag = new Listbox(el, {
       ...listboxZagPropsBase(el, hook.liveSocket, pushEvent),
       collection: buildCollection(allItems, hasGroups),
-      ...readStringListControlledZagProps(el, "value", "defaultValue"),
+      ...bindProps(el, VALUE_BINDINGS),
     } as Props<ListboxItem>);
     applyItems(zag, allItems, hasGroups);
 
@@ -124,7 +125,7 @@ const ListboxHook = createZagLiveHook<ListboxHookState, Listbox>({
       {
         ...listboxZagPropsBase(hook.el, hook.liveSocket, hook.pushEvent.bind(hook)),
         collection: zag.getCollection(),
-        ...readStringListControlledZagUpdate(hook.el, "value", "defaultValue", hook.beforeAttrs),
+        ...readUpdatedProps(hook.el, VALUE_BINDINGS, hook.beforeAttrs),
       } as Partial<Props<ListboxItem>>,
       { force: itemsChanged }
     );

@@ -41,7 +41,7 @@ defmodule Corex.ToggleGroupTest do
     test "returns root attributes" do
       assigns = %{id: "test-toggle", dir: "ltr", orientation: "horizontal", disabled: false}
       result = Connect.root(assigns)
-      assert result["id"] == "toggle-group:test-toggle"
+      assert result["id"] == "test-toggle:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-toggle-group-root"] != nil
       assert result["data-orientation"] == "horizontal"

@@ -24,9 +24,9 @@ Never enable in production. Upgrading from 0.1.x: [Updating Corex](https://hexdo
 ```elixir
 def deps do
   [
-    {:corex, "~> 0.2"},
-    {:corex_design, "~> 0.2", runtime: false},
-    {:corex_mcp, "~> 0.2", only: [:dev, :test]}
+    {:corex, "~> 0.3"},
+    {:corex_design, "~> 0.3", runtime: false},
+    {:corex_mcp, "~> 0.3", only: [:dev, :test]}
   ]
 end
 ```

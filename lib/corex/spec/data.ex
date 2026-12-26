@@ -6,8 +6,8 @@ defmodule Corex.Spec.Data do
 
       node assets/scripts/spec-gen.mjs
 
-  Each entry maps a Zag part to the ownership class of every attribute the
-  machine writes. See `Corex.Spec` for what the classes mean.
+  Each entry maps a Zag part to attribute ownership, the default id template,
+  and first-paint structure values. See `Corex.Spec` for what the classes mean.
   """
 
   @specs %{
@@ -15,57 +15,77 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/accordion",
       parts: %{
         "item" => %{
-          "data-accordion-item" => "props",
-          "data-disabled" => "state",
-          "data-orientation" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "data-accordion-item" => "props",
+            "data-disabled" => "state",
+            "data-orientation" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:item:{{value}}"
         },
         "itemContent" => %{
-          "aria-labelledby" => "structure",
-          "data-accordion-item-content" => "props",
-          "data-disabled" => "state",
-          "data-orientation" => "props",
-          "data-state" => "state",
-          "data-value" => "props",
-          "dir" => "structure",
-          "hidden" => "state",
-          "id" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "aria-labelledby" => "structure",
+            "data-accordion-item-content" => "props",
+            "data-disabled" => "state",
+            "data-orientation" => "props",
+            "data-state" => "state",
+            "data-value" => "props",
+            "dir" => "structure",
+            "hidden" => "state",
+            "id" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:content:{{value}}",
+          paint: %{"role" => "region"}
         },
         "itemHeader" => %{
-          "data-accordion-item-header" => "props",
-          "data-disabled" => "state",
-          "data-orientation" => "props",
-          "data-state" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "data-accordion-item-header" => "props",
+            "data-disabled" => "state",
+            "data-orientation" => "props",
+            "data-state" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:item-header"
         },
         "itemIndicator" => %{
-          "aria-hidden" => "structure",
-          "data-accordion-item-indicator" => "props",
-          "data-disabled" => "state",
-          "data-orientation" => "props",
-          "data-state" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-accordion-item-indicator" => "props",
+            "data-disabled" => "state",
+            "data-orientation" => "props",
+            "data-state" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:item-indicator"
         },
         "itemTrigger" => %{
-          "aria-controls" => "structure",
-          "aria-expanded" => "state",
-          "data-accordion-item-trigger" => "props",
-          "data-controls" => "props",
-          "data-orientation" => "props",
-          "data-state" => "state",
-          "data-value" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "id" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-controls" => "structure",
+            "aria-expanded" => "state",
+            "data-accordion-item-trigger" => "props",
+            "data-controls" => "props",
+            "data-orientation" => "props",
+            "data-state" => "state",
+            "data-value" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "id" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:trigger:{{value}}",
+          paint: %{"aria-expanded" => "false", "type" => "button"}
         },
         "root" => %{
-          "data-accordion-root" => "props",
-          "data-orientation" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-accordion-root" => "props",
+            "data-orientation" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:root"
         }
       }
     },
@@ -73,159 +93,231 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/angle-slider",
       parts: %{
         "control" => %{
-          "data-angle-slider-control" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "dir" => "structure",
-          "role" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-angle-slider-control" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "dir" => "structure",
+            "role" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:control",
+          paint: %{"role" => "presentation"}
         },
         "hiddenInput" => %{
-          "data-angle-slider-hidden-input" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "id" => "structure",
-          "name" => "structure",
-          "type" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "data-angle-slider-hidden-input" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "id" => "structure",
+            "name" => "structure",
+            "type" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:input",
+          paint: %{"type" => "hidden"}
         },
         "label" => %{
-          "data-angle-slider-label" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "dir" => "structure",
-          "for" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "data-angle-slider-label" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "dir" => "structure",
+            "for" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:label"
         },
         "marker" => %{
-          "data-angle-slider-marker" => "props",
-          "data-disabled" => "state",
-          "data-state" => "state",
-          "data-value" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-angle-slider-marker" => "props",
+            "data-disabled" => "state",
+            "data-state" => "state",
+            "data-value" => "props",
+            "dir" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:marker"
         },
-        "markerGroup" => %{"data-angle-slider-marker-group" => "props", "dir" => "structure"},
+        "markerGroup" => %{
+          attrs: %{"data-angle-slider-marker-group" => "props", "dir" => "structure"},
+          id: "{{id}}:marker-group"
+        },
         "root" => %{
-          "data-angle-slider-root" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-angle-slider-root" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "dir" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:root"
         },
         "thumb" => %{
-          "aria-label" => "structure",
-          "aria-labelledby" => "structure",
-          "aria-valuemax" => "state",
-          "aria-valuemin" => "state",
-          "aria-valuenow" => "state",
-          "data-angle-slider-thumb" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure",
-          "style" => "state",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-label" => "structure",
+            "aria-labelledby" => "structure",
+            "aria-valuemax" => "state",
+            "aria-valuemin" => "state",
+            "aria-valuenow" => "state",
+            "data-angle-slider-thumb" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure",
+            "style" => "state",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:thumb",
+          paint: %{"role" => "slider"}
         },
-        "track" => %{},
-        "valueText" => %{"data-angle-slider-value-text" => "props", "dir" => "structure"}
+        "track" => %{attrs: %{}, id: "{{id}}:track"},
+        "valueText" => %{
+          attrs: %{"data-angle-slider-value-text" => "props", "dir" => "structure"},
+          id: "{{id}}:value-text"
+        }
       }
     },
     "avatar" => %{
       package: "@zag-js/avatar",
       parts: %{
         "fallback" => %{
-          "data-avatar-fallback" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "hidden" => "state"
+          attrs: %{
+            "data-avatar-fallback" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "hidden" => "state"
+          },
+          id: "{{id}}:fallback"
         },
         "image" => %{
-          "data-avatar-image" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "hidden" => "state"
+          attrs: %{
+            "data-avatar-image" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "hidden" => "state"
+          },
+          id: "{{id}}:image"
         },
-        "root" => %{"data-avatar-root" => "props", "data-status" => "props", "dir" => "structure"}
+        "root" => %{
+          attrs: %{"data-avatar-root" => "props", "data-status" => "props", "dir" => "structure"},
+          id: "{{id}}:root"
+        }
       }
     },
     "carousel" => %{
       package: "@zag-js/carousel",
       parts: %{
         "autoplayTrigger" => %{
-          "aria-label" => "structure",
-          "data-carousel-autoplay-trigger" => "props",
-          "data-orientation" => "props",
-          "type" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-carousel-autoplay-trigger" => "props",
+            "data-orientation" => "props",
+            "type" => "structure"
+          },
+          id: "{{id}}:autoplay-trigger",
+          paint: %{"type" => "button"}
         },
-        "control" => %{"data-carousel-control" => "props", "data-orientation" => "props"},
+        "control" => %{
+          attrs: %{"data-carousel-control" => "props", "data-orientation" => "props"},
+          id: "{{id}}:control"
+        },
         "indicator" => %{
-          "aria-label" => "structure",
-          "data-carousel-indicator" => "props",
-          "data-current" => "state",
-          "data-index" => "props",
-          "data-orientation" => "props",
-          "dir" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-carousel-indicator" => "props",
+            "data-current" => "state",
+            "data-index" => "props",
+            "data-orientation" => "props",
+            "dir" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:indicator",
+          paint: %{"type" => "button"}
         },
         "indicatorGroup" => %{
-          "data-carousel-indicator-group" => "props",
-          "data-orientation" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-carousel-indicator-group" => "props",
+            "data-orientation" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:indicator-group"
         },
         "item" => %{
-          "aria-hidden" => "structure",
-          "aria-label" => "structure",
-          "aria-roledescription" => "state",
-          "data-carousel-item" => "props",
-          "data-index" => "props",
-          "data-orientation" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure",
-          "style" => "state"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "aria-label" => "structure",
+            "aria-roledescription" => "state",
+            "data-carousel-item" => "props",
+            "data-index" => "props",
+            "data-orientation" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:item:{{index}}",
+          paint: %{"role" => "group"}
         },
         "nextTrigger" => %{
-          "aria-controls" => "structure",
-          "aria-label" => "structure",
-          "data-carousel-next-trigger" => "props",
-          "data-orientation" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "id" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-controls" => "structure",
+            "aria-label" => "structure",
+            "data-carousel-next-trigger" => "props",
+            "data-orientation" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "id" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:next-trigger",
+          paint: %{"type" => "button"}
         },
         "previousTrigger" => %{
-          "aria-controls" => "structure",
-          "aria-label" => "structure",
-          "data-carousel-previous-trigger" => "props",
-          "data-orientation" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "id" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-controls" => "structure",
+            "aria-label" => "structure",
+            "data-carousel-previous-trigger" => "props",
+            "data-orientation" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "id" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:previous-trigger",
+          paint: %{"type" => "button"}
         },
-        "progressText" => %{"data-carousel-progress-text" => "props"},
+        "progressText" => %{
+          attrs: %{"data-carousel-progress-text" => "props"},
+          id: "{{id}}:progress-text"
+        },
         "root" => %{
-          "aria-roledescription" => "state",
-          "data-carousel-root" => "props",
-          "data-orientation" => "props",
-          "dir" => "structure",
-          "role" => "structure",
-          "style" => "state"
+          attrs: %{
+            "aria-roledescription" => "state",
+            "data-carousel-root" => "props",
+            "data-orientation" => "props",
+            "dir" => "structure",
+            "role" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:root",
+          paint: %{"role" => "region"}
         },
         "viewport" => %{
-          "aria-live" => "state",
-          "data-carousel-viewport" => "props",
-          "data-orientation" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "style" => "state"
+          attrs: %{
+            "aria-live" => "state",
+            "data-carousel-viewport" => "props",
+            "data-orientation" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:viewport"
         }
       }
     },
@@ -233,79 +325,108 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/checkbox",
       parts: %{
         "control" => %{
-          "aria-hidden" => "structure",
-          "data-checkbox-control" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-required" => "state",
-          "data-state" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-checkbox-control" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-required" => "state",
+            "data-state" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:control"
         },
         "hiddenInput" => %{
-          "aria-invalid" => "state",
-          "aria-labelledby" => "structure",
-          "checked" => "structure",
-          "data-checkbox-hidden-input" => "props",
-          "disabled" => "structure",
-          "form" => "structure",
-          "id" => "structure",
-          "name" => "structure",
-          "required" => "structure",
-          "style" => "state",
-          "type" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "aria-invalid" => "state",
+            "aria-labelledby" => "structure",
+            "checked" => "structure",
+            "data-checkbox-hidden-input" => "props",
+            "disabled" => "structure",
+            "form" => "structure",
+            "id" => "structure",
+            "name" => "structure",
+            "required" => "structure",
+            "style" => "state",
+            "type" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:input",
+          paint: %{"type" => "checkbox"}
         },
         "indicator" => %{
-          "data-checkbox-indicator" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-required" => "state",
-          "data-state" => "state",
-          "dir" => "structure",
-          "hidden" => "state"
+          attrs: %{
+            "data-checkbox-indicator" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-required" => "state",
+            "data-state" => "state",
+            "dir" => "structure",
+            "hidden" => "state"
+          },
+          id: "{{id}}:indicator"
         },
         "label" => %{
-          "data-checkbox-label" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-required" => "state",
-          "data-state" => "state",
-          "dir" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "data-checkbox-label" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-required" => "state",
+            "data-state" => "state",
+            "dir" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:label"
         },
         "root" => %{
-          "data-checkbox-root" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-required" => "state",
-          "data-state" => "state",
-          "dir" => "structure",
-          "for" => "structure"
+          attrs: %{
+            "data-checkbox-root" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-required" => "state",
+            "data-state" => "state",
+            "dir" => "structure",
+            "for" => "structure"
+          },
+          id: "{{id}}:root"
         }
       }
     },
     "clipboard" => %{
       package: "@zag-js/clipboard",
       parts: %{
-        "control" => %{"data-clipboard-control" => "props"},
-        "indicator" => %{"data-clipboard-indicator" => "props", "hidden" => "state"},
-        "input" => %{
-          "data-clipboard-input" => "props",
-          "data-readonly" => "state",
-          "id" => "structure",
-          "readonly" => "structure",
-          "value" => "structure"
+        "control" => %{attrs: %{"data-clipboard-control" => "props"}, id: "{{id}}:control"},
+        "indicator" => %{
+          attrs: %{"data-clipboard-indicator" => "props", "hidden" => "state"},
+          id: "{{id}}:indicator"
         },
-        "label" => %{"data-clipboard-label" => "props", "for" => "structure", "id" => "structure"},
-        "root" => %{"data-clipboard-root" => "props"},
+        "input" => %{
+          attrs: %{
+            "data-clipboard-input" => "props",
+            "data-readonly" => "state",
+            "id" => "structure",
+            "readonly" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:input"
+        },
+        "label" => %{
+          attrs: %{"data-clipboard-label" => "props", "for" => "structure", "id" => "structure"},
+          id: "{{id}}:label"
+        },
+        "root" => %{attrs: %{"data-clipboard-root" => "props"}, id: "{{id}}:root"},
         "trigger" => %{
-          "aria-label" => "structure",
-          "data-clipboard-trigger" => "props",
-          "type" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-clipboard-trigger" => "props",
+            "type" => "structure"
+          },
+          id: "{{id}}:trigger",
+          paint: %{"type" => "button"}
         }
       }
     },
@@ -313,37 +434,50 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/collapsible",
       parts: %{
         "content" => %{
-          "data-collapsible" => "props",
-          "data-collapsible-content" => "props",
-          "data-disabled" => "state",
-          "data-state" => "state",
-          "dir" => "structure",
-          "hidden" => "state",
-          "id" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-collapsible" => "props",
+            "data-collapsible-content" => "props",
+            "data-disabled" => "state",
+            "data-state" => "state",
+            "dir" => "structure",
+            "hidden" => "state",
+            "id" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:content"
         },
         "indicator" => %{
-          "data-collapsible-indicator" => "props",
-          "data-disabled" => "state",
-          "data-state" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "data-collapsible-indicator" => "props",
+            "data-disabled" => "state",
+            "data-state" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:indicator"
         },
         "root" => %{
-          "data-collapsible-root" => "props",
-          "data-disabled" => "state",
-          "data-state" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "data-collapsible-root" => "props",
+            "data-disabled" => "state",
+            "data-state" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:root"
         },
         "trigger" => %{
-          "aria-controls" => "structure",
-          "aria-expanded" => "state",
-          "data-collapsible-trigger" => "props",
-          "data-disabled" => "state",
-          "data-state" => "state",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "id" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-controls" => "structure",
+            "aria-expanded" => "state",
+            "data-collapsible-trigger" => "props",
+            "data-disabled" => "state",
+            "data-state" => "state",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "id" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:trigger",
+          paint: %{"aria-expanded" => "false", "type" => "button"}
         }
       }
     },
@@ -351,243 +485,331 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/color-picker",
       parts: %{
         "area" => %{
-          "data-color-picker-area" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "role" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-color-picker-area" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "role" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:area",
+          paint: %{"role" => "group"}
         },
         "areaBackground" => %{
-          "data-color-picker-area-background" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "style" => "state"
+          attrs: %{
+            "data-color-picker-area-background" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "style" => "state"
+          },
+          id: "{{id}}:area-background"
         },
         "areaThumb" => %{
-          "aria-disabled" => "state",
-          "aria-invalid" => "state",
-          "aria-label" => "structure",
-          "aria-roledescription" => "state",
-          "aria-valuemax" => "state",
-          "aria-valuemin" => "state",
-          "aria-valuenow" => "state",
-          "aria-valuetext" => "state",
-          "data-color-picker-area-thumb" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure",
-          "style" => "state",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-disabled" => "state",
+            "aria-invalid" => "state",
+            "aria-label" => "structure",
+            "aria-roledescription" => "state",
+            "aria-valuemax" => "state",
+            "aria-valuemin" => "state",
+            "aria-valuenow" => "state",
+            "aria-valuetext" => "state",
+            "data-color-picker-area-thumb" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure",
+            "style" => "state",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:area-thumb",
+          paint: %{"role" => "slider"}
         },
         "channelInput" => %{
-          "aria-invalid" => "state",
-          "aria-label" => "structure",
-          "autocomplete" => "structure",
-          "data-channel" => "props",
-          "data-color-picker-channel-input" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "max" => "structure",
-          "min" => "structure",
-          "readonly" => "structure",
-          "spellcheck" => "structure",
-          "step" => "structure",
-          "style" => "state",
-          "type" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "aria-invalid" => "state",
+            "aria-label" => "structure",
+            "autocomplete" => "structure",
+            "data-channel" => "props",
+            "data-color-picker-channel-input" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "max" => "structure",
+            "min" => "structure",
+            "readonly" => "structure",
+            "spellcheck" => "structure",
+            "step" => "structure",
+            "style" => "state",
+            "type" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:channel-input",
+          paint: %{"type" => "number"}
         },
         "channelSlider" => %{
-          "data-channel" => "props",
-          "data-color-picker-channel-slider" => "props",
-          "data-orientation" => "props",
-          "role" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-channel" => "props",
+            "data-color-picker-channel-slider" => "props",
+            "data-orientation" => "props",
+            "role" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:channel-slider",
+          paint: %{"role" => "presentation"}
         },
         "channelSliderLabel" => %{
-          "data-channel" => "props",
-          "data-color-picker-channel-slider-label" => "props",
-          "style" => "state"
+          attrs: %{
+            "data-channel" => "props",
+            "data-color-picker-channel-slider-label" => "props",
+            "style" => "state"
+          },
+          id: "{{id}}:channel-slider-label"
         },
         "channelSliderThumb" => %{
-          "aria-disabled" => "state",
-          "aria-invalid" => "state",
-          "aria-label" => "structure",
-          "aria-orientation" => "structure",
-          "aria-valuemax" => "state",
-          "aria-valuemin" => "state",
-          "aria-valuenow" => "state",
-          "aria-valuetext" => "state",
-          "data-channel" => "props",
-          "data-color-picker-channel-slider-thumb" => "props",
-          "data-disabled" => "state",
-          "data-orientation" => "props",
-          "id" => "structure",
-          "role" => "structure",
-          "style" => "state",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-disabled" => "state",
+            "aria-invalid" => "state",
+            "aria-label" => "structure",
+            "aria-orientation" => "structure",
+            "aria-valuemax" => "state",
+            "aria-valuemin" => "state",
+            "aria-valuenow" => "state",
+            "aria-valuetext" => "state",
+            "data-channel" => "props",
+            "data-color-picker-channel-slider-thumb" => "props",
+            "data-disabled" => "state",
+            "data-orientation" => "props",
+            "id" => "structure",
+            "role" => "structure",
+            "style" => "state",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:slider-thumb:hue",
+          paint: %{"aria-orientation" => "horizontal", "role" => "slider"}
         },
         "channelSliderTrack" => %{
-          "data-channel" => "props",
-          "data-color-picker-channel-slider-track" => "props",
-          "data-orientation" => "props",
-          "role" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-channel" => "props",
+            "data-color-picker-channel-slider-track" => "props",
+            "data-orientation" => "props",
+            "role" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:channel-slider-track",
+          paint: %{"role" => "group"}
         },
         "channelSliderValueText" => %{
-          "data-channel" => "props",
-          "data-color-picker-channel-slider-value-text" => "props"
+          attrs: %{
+            "data-channel" => "props",
+            "data-color-picker-channel-slider-value-text" => "props"
+          },
+          id: "{{id}}:channel-slider-value-text"
         },
         "content" => %{
-          "aria-labelledby" => "structure",
-          "data-align" => "props",
-          "data-color-picker-content" => "props",
-          "data-placement" => "state",
-          "data-side" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "hidden" => "state",
-          "id" => "structure",
-          "role" => "structure",
-          "style" => "state",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-labelledby" => "structure",
+            "data-align" => "props",
+            "data-color-picker-content" => "props",
+            "data-placement" => "state",
+            "data-side" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "hidden" => "state",
+            "id" => "structure",
+            "role" => "structure",
+            "style" => "state",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:content",
+          paint: %{"role" => "dialog"}
         },
         "control" => %{
-          "data-color-picker-control" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-state" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "data-color-picker-control" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-state" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:control"
         },
         "eyeDropperTrigger" => %{
-          "aria-label" => "structure",
-          "data-color-picker-eye-dropper-trigger" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-unsupported" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-color-picker-eye-dropper-trigger" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-unsupported" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:eye-dropper-trigger",
+          paint: %{"type" => "button"}
         },
         "formatSelect" => %{
-          "aria-label" => "structure",
-          "data-color-picker-format-select" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-color-picker-format-select" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:format-select"
         },
         "formatTrigger" => %{
-          "aria-label" => "structure",
-          "data-color-picker-format-trigger" => "props",
-          "dir" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-color-picker-format-trigger" => "props",
+            "dir" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:format-trigger",
+          paint: %{"type" => "button"}
         },
         "gamutOverlay" => %{
-          "aria-hidden" => "structure",
-          "data-color-picker-gamut-overlay" => "props",
-          "data-state" => "state",
-          "preserveAspectRatio" => "structure",
-          "style" => "state",
-          "viewBox" => "structure",
-          "xmlns" => "structure"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-color-picker-gamut-overlay" => "props",
+            "data-state" => "state",
+            "preserveAspectRatio" => "structure",
+            "style" => "state",
+            "viewBox" => "structure",
+            "xmlns" => "structure"
+          },
+          id: "{{id}}:gamut-overlay"
         },
         "hiddenInput" => %{
-          "data-color-picker-hidden-input" => "props",
-          "disabled" => "structure",
-          "id" => "structure",
-          "name" => "structure",
-          "readonly" => "structure",
-          "required" => "structure",
-          "style" => "state",
-          "tabindex" => "state",
-          "type" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "data-color-picker-hidden-input" => "props",
+            "disabled" => "structure",
+            "id" => "structure",
+            "name" => "structure",
+            "readonly" => "structure",
+            "required" => "structure",
+            "style" => "state",
+            "tabindex" => "state",
+            "type" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:hidden-input",
+          paint: %{"type" => "text"}
         },
         "label" => %{
-          "data-color-picker-label" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-required" => "state",
-          "dir" => "structure",
-          "for" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "data-color-picker-label" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-required" => "state",
+            "dir" => "structure",
+            "for" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:label"
         },
         "positioner" => %{
-          "data-color-picker-positioner" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-color-picker-positioner" => "props",
+            "dir" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:positioner"
         },
         "root" => %{
-          "data-color-picker-root" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-color-picker-root" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "dir" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:root"
         },
         "swatch" => %{
-          "data-color-picker-swatch" => "props",
-          "data-state" => "state",
-          "data-value" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-color-picker-swatch" => "props",
+            "data-state" => "state",
+            "data-value" => "props",
+            "dir" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:swatch"
         },
-        "swatchGroup" => %{"data-color-picker-swatch-group" => "props", "role" => "structure"},
+        "swatchGroup" => %{
+          attrs: %{"data-color-picker-swatch-group" => "props", "role" => "structure"},
+          id: "{{id}}:swatch-group",
+          paint: %{"role" => "group"}
+        },
         "swatchIndicator" => %{
-          "data-color-picker-swatch-indicator" => "props",
-          "dir" => "structure",
-          "hidden" => "state"
+          attrs: %{
+            "data-color-picker-swatch-indicator" => "props",
+            "dir" => "structure",
+            "hidden" => "state"
+          },
+          id: "{{id}}:swatch-indicator"
         },
         "swatchTrigger" => %{
-          "aria-label" => "structure",
-          "aria-pressed" => "state",
-          "data-color-picker-swatch-trigger" => "props",
-          "data-disabled" => "state",
-          "data-state" => "state",
-          "data-value" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "style" => "state",
-          "type" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "aria-pressed" => "state",
+            "data-color-picker-swatch-trigger" => "props",
+            "data-disabled" => "state",
+            "data-state" => "state",
+            "data-value" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "style" => "state",
+            "type" => "structure"
+          },
+          id: "{{id}}:swatch-trigger",
+          paint: %{"type" => "button"}
         },
         "transparencyGrid" => %{
-          "data-color-picker-transparency-grid" => "props",
-          "style" => "state"
+          attrs: %{"data-color-picker-transparency-grid" => "props", "style" => "state"},
+          id: "{{id}}:transparency-grid"
         },
         "trigger" => %{
-          "aria-controls" => "structure",
-          "aria-expanded" => "state",
-          "aria-haspopup" => "structure",
-          "aria-label" => "structure",
-          "aria-labelledby" => "structure",
-          "data-align" => "props",
-          "data-color-picker-trigger" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-placement" => "state",
-          "data-readonly" => "state",
-          "data-side" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "id" => "structure",
-          "style" => "state",
-          "type" => "structure"
+          attrs: %{
+            "aria-controls" => "structure",
+            "aria-expanded" => "state",
+            "aria-haspopup" => "structure",
+            "aria-label" => "structure",
+            "aria-labelledby" => "structure",
+            "data-align" => "props",
+            "data-color-picker-trigger" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-placement" => "state",
+            "data-readonly" => "state",
+            "data-side" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "id" => "structure",
+            "style" => "state",
+            "type" => "structure"
+          },
+          id: "{{id}}:trigger",
+          paint: %{"aria-expanded" => "false", "aria-haspopup" => "dialog", "type" => "button"}
         },
         "valueText" => %{
-          "data-color-picker-value-text" => "props",
-          "data-disabled" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "data-color-picker-value-text" => "props",
+            "data-disabled" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:value-text"
         }
       }
     },
@@ -595,197 +817,270 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/combobox",
       parts: %{
         "chip" => %{
-          "aria-disabled" => "state",
-          "data-combobox-chip" => "props",
-          "data-disabled" => "state",
-          "data-value" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-disabled" => "state",
+            "data-combobox-chip" => "props",
+            "data-disabled" => "state",
+            "data-value" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:chip:"
         },
         "chipGroup" => %{
-          "aria-labelledby" => "structure",
-          "data-combobox-chip-group" => "props",
-          "data-disabled" => "state",
-          "dir" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "aria-labelledby" => "structure",
+            "data-combobox-chip-group" => "props",
+            "data-disabled" => "state",
+            "dir" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:chip-group",
+          paint: %{"role" => "toolbar"}
         },
         "chipRemoveTrigger" => %{
-          "aria-label" => "structure",
-          "data-combobox-chip-remove-trigger" => "props",
-          "data-disabled" => "state",
-          "data-value" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "tabindex" => "state",
-          "type" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-combobox-chip-remove-trigger" => "props",
+            "data-disabled" => "state",
+            "data-value" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "tabindex" => "state",
+            "type" => "structure"
+          },
+          id: "{{id}}:chip-remove-trigger",
+          paint: %{"type" => "button"}
         },
         "clearTrigger" => %{
-          "aria-controls" => "structure",
-          "aria-label" => "structure",
-          "data-combobox-clear-trigger" => "props",
-          "data-invalid" => "state",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "hidden" => "state",
-          "tabindex" => "state",
-          "type" => "structure"
+          attrs: %{
+            "aria-controls" => "structure",
+            "aria-label" => "structure",
+            "data-combobox-clear-trigger" => "props",
+            "data-invalid" => "state",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "hidden" => "state",
+            "tabindex" => "state",
+            "type" => "structure"
+          },
+          id: "{{id}}:clear-trigger",
+          paint: %{"type" => "button"}
         },
         "content" => %{
-          "data-align" => "props",
-          "data-combobox-content" => "props",
-          "data-placement" => "state",
-          "data-side" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "hidden" => "state",
-          "id" => "structure",
-          "role" => "structure",
-          "style" => "state",
-          "tabindex" => "state"
+          attrs: %{
+            "data-align" => "props",
+            "data-combobox-content" => "props",
+            "data-placement" => "state",
+            "data-side" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "hidden" => "state",
+            "id" => "structure",
+            "role" => "structure",
+            "style" => "state",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:content",
+          paint: %{"role" => "presentation"}
         },
         "control" => %{
-          "data-combobox-control" => "props",
-          "data-disabled" => "state",
-          "data-focus" => "state",
-          "data-invalid" => "state",
-          "data-state" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "data-combobox-control" => "props",
+            "data-disabled" => "state",
+            "data-focus" => "state",
+            "data-invalid" => "state",
+            "data-state" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:control"
         },
         "empty" => %{
-          "aria-atomic" => "state",
-          "aria-live" => "state",
-          "data-combobox-empty" => "props",
-          "dir" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "aria-atomic" => "state",
+            "aria-live" => "state",
+            "data-combobox-empty" => "props",
+            "dir" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:empty",
+          paint: %{"role" => "status"}
         },
         "hiddenInput" => %{
-          "aria-hidden" => "structure",
-          "data-combobox-hidden-input" => "props",
-          "disabled" => "structure",
-          "form" => "structure",
-          "id" => "structure",
-          "name" => "structure",
-          "required" => "structure",
-          "style" => "state",
-          "tabindex" => "state",
-          "type" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-combobox-hidden-input" => "props",
+            "disabled" => "structure",
+            "form" => "structure",
+            "id" => "structure",
+            "name" => "structure",
+            "required" => "structure",
+            "style" => "state",
+            "tabindex" => "state",
+            "type" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:hidden-input",
+          paint: %{"type" => "text"}
         },
         "input" => %{
-          "aria-autocomplete" => "state",
-          "aria-controls" => "structure",
-          "aria-expanded" => "state",
-          "aria-invalid" => "state",
-          "aria-required" => "state",
-          "autocapitalize" => "structure",
-          "autocomplete" => "structure",
-          "autocorrect" => "structure",
-          "data-combobox-input" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-state" => "state",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "id" => "structure",
-          "readonly" => "structure",
-          "role" => "structure",
-          "spellcheck" => "structure",
-          "type" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "aria-autocomplete" => "state",
+            "aria-controls" => "structure",
+            "aria-expanded" => "state",
+            "aria-invalid" => "state",
+            "aria-required" => "state",
+            "autocapitalize" => "structure",
+            "autocomplete" => "structure",
+            "autocorrect" => "structure",
+            "data-combobox-input" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-state" => "state",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "id" => "structure",
+            "readonly" => "structure",
+            "role" => "structure",
+            "spellcheck" => "structure",
+            "type" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:input",
+          paint: %{"aria-expanded" => "false", "role" => "combobox", "type" => "text"}
         },
         "item" => %{
-          "aria-disabled" => "state",
-          "aria-selected" => "state",
-          "data-combobox-item" => "props",
-          "data-disabled" => "state",
-          "data-state" => "state",
-          "data-type" => "props",
-          "data-value" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-disabled" => "state",
+            "aria-selected" => "state",
+            "data-combobox-item" => "props",
+            "data-disabled" => "state",
+            "data-state" => "state",
+            "data-type" => "props",
+            "data-value" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:option:{{value}}",
+          paint: %{"aria-selected" => "false", "role" => "option"}
         },
         "itemGroup" => %{
-          "aria-labelledby" => "structure",
-          "data-combobox-item-group" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "aria-labelledby" => "structure",
+            "data-combobox-item-group" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:optgroup:{{group_id}}",
+          paint: %{"role" => "group"}
         },
         "itemGroupLabel" => %{
-          "data-combobox-item-group-label" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "data-combobox-item-group-label" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:optgroup-label:{{group_id}}",
+          paint: %{"role" => "presentation"}
         },
         "itemIndicator" => %{
-          "aria-hidden" => "structure",
-          "data-combobox-item-indicator" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "hidden" => "state"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-combobox-item-indicator" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "hidden" => "state"
+          },
+          id: "{{id}}:item-indicator"
         },
         "itemText" => %{
-          "data-combobox-item-text" => "props",
-          "data-disabled" => "state",
-          "data-state" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "data-combobox-item-text" => "props",
+            "data-disabled" => "state",
+            "data-state" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:item-text"
         },
         "label" => %{
-          "data-combobox-label" => "props",
-          "data-disabled" => "state",
-          "data-focus" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-required" => "state",
-          "dir" => "structure",
-          "for" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "data-combobox-label" => "props",
+            "data-disabled" => "state",
+            "data-focus" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-required" => "state",
+            "dir" => "structure",
+            "for" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:label"
         },
         "list" => %{
-          "aria-labelledby" => "structure",
-          "data-combobox-list" => "props",
-          "id" => "structure",
-          "role" => "structure",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-labelledby" => "structure",
+            "data-combobox-list" => "props",
+            "id" => "structure",
+            "role" => "structure",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:list",
+          paint: %{"role" => "listbox"}
         },
         "positioner" => %{
-          "data-combobox-positioner" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-combobox-positioner" => "props",
+            "dir" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:positioner"
         },
         "root" => %{
-          "data-combobox-root" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-state" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "data-combobox-root" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-state" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:root"
         },
         "separator" => %{
-          "aria-orientation" => "structure",
-          "data-combobox-separator" => "props",
-          "dir" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "aria-orientation" => "structure",
+            "data-combobox-separator" => "props",
+            "dir" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:separator",
+          paint: %{"aria-orientation" => "horizontal", "role" => "separator"}
         },
         "trigger" => %{
-          "aria-controls" => "structure",
-          "aria-expanded" => "state",
-          "aria-haspopup" => "structure",
-          "aria-label" => "structure",
-          "data-combobox-trigger" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-state" => "state",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "id" => "structure",
-          "tabindex" => "state",
-          "type" => "structure"
+          attrs: %{
+            "aria-controls" => "structure",
+            "aria-expanded" => "state",
+            "aria-haspopup" => "structure",
+            "aria-label" => "structure",
+            "data-combobox-trigger" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-state" => "state",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "id" => "structure",
+            "tabindex" => "state",
+            "type" => "structure"
+          },
+          id: "{{id}}:trigger",
+          paint: %{"aria-expanded" => "false", "aria-haspopup" => "listbox", "type" => "button"}
         }
       }
     },
@@ -793,190 +1088,264 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/date-picker",
       parts: %{
         "clearTrigger" => %{
-          "aria-label" => "structure",
-          "data-date-picker-clear-trigger" => "props",
-          "dir" => "structure",
-          "hidden" => "state",
-          "type" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-date-picker-clear-trigger" => "props",
+            "dir" => "structure",
+            "hidden" => "state",
+            "type" => "structure"
+          },
+          id: "{{id}}:clear-trigger",
+          paint: %{"type" => "button"}
         },
         "content" => %{
-          "aria-label" => "structure",
-          "data-align" => "props",
-          "data-date-picker-content" => "props",
-          "data-placement" => "state",
-          "data-side" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "hidden" => "state",
-          "id" => "structure",
-          "role" => "structure",
-          "style" => "state",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-align" => "props",
+            "data-date-picker-content" => "props",
+            "data-placement" => "state",
+            "data-side" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "hidden" => "state",
+            "id" => "structure",
+            "role" => "structure",
+            "style" => "state",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:content",
+          paint: %{"role" => "application"}
         },
         "control" => %{
-          "data-date-picker-control" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-placeholder-shown" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-date-picker-control" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-placeholder-shown" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:control"
         },
         "input" => %{
-          "aria-invalid" => "state",
-          "autocomplete" => "structure",
-          "autocorrect" => "structure",
-          "data-date-picker-input" => "props",
-          "data-index" => "props",
-          "data-invalid" => "state",
-          "data-placeholder-shown" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "id" => "structure",
-          "name" => "structure",
-          "placeholder" => "structure",
-          "readonly" => "structure",
-          "required" => "structure",
-          "spellcheck" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "aria-invalid" => "state",
+            "autocomplete" => "structure",
+            "autocorrect" => "structure",
+            "data-date-picker-input" => "props",
+            "data-index" => "props",
+            "data-invalid" => "state",
+            "data-placeholder-shown" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "id" => "structure",
+            "name" => "structure",
+            "placeholder" => "structure",
+            "readonly" => "structure",
+            "required" => "structure",
+            "spellcheck" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:input:{{index}}"
         },
         "label" => %{
-          "data-date-picker-label" => "props",
-          "data-disabled" => "state",
-          "data-index" => "props",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-state" => "state",
-          "dir" => "structure",
-          "for" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "data-date-picker-label" => "props",
+            "data-disabled" => "state",
+            "data-index" => "props",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-state" => "state",
+            "dir" => "structure",
+            "for" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:label:{{index}}"
         },
         "monthSelect" => %{
-          "aria-label" => "structure",
-          "data-date-picker-month-select" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "id" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-date-picker-month-select" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "id" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:month-select"
         },
         "nextTrigger" => %{
-          "aria-label" => "structure",
-          "data-date-picker-next-trigger" => "props",
-          "data-disabled" => "state",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "id" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-date-picker-next-trigger" => "props",
+            "data-disabled" => "state",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "id" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:next:{{value}}",
+          paint: %{"type" => "button"}
         },
         "positioner" => %{
-          "data-date-picker-positioner" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-date-picker-positioner" => "props",
+            "dir" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:positioner"
         },
         "presetTrigger" => %{
-          "aria-label" => "structure",
-          "data-date-picker-preset-trigger" => "props",
-          "type" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-date-picker-preset-trigger" => "props",
+            "type" => "structure"
+          },
+          id: "{{id}}:preset-trigger",
+          paint: %{"type" => "button"}
         },
         "previousTrigger" => %{
-          "aria-label" => "structure",
-          "data-date-picker-previous-trigger" => "props",
-          "data-disabled" => "state",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "id" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-date-picker-previous-trigger" => "props",
+            "data-disabled" => "state",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "id" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:previous:{{value}}",
+          paint: %{"type" => "button"}
         },
-        "rangeText" => %{"data-date-picker-range-text" => "props", "dir" => "structure"},
+        "rangeText" => %{
+          attrs: %{"data-date-picker-range-text" => "props", "dir" => "structure"},
+          id: "{{id}}:range-text"
+        },
         "root" => %{
-          "data-date-picker-root" => "props",
-          "data-disabled" => "state",
-          "data-empty" => "props",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-state" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "data-date-picker-root" => "props",
+            "data-disabled" => "state",
+            "data-empty" => "props",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-state" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:root"
         },
         "table" => %{
-          "aria-disabled" => "state",
-          "aria-label" => "structure",
-          "aria-readonly" => "state",
-          "data-columns" => "props",
-          "data-date-picker-table" => "props",
-          "data-view" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-disabled" => "state",
+            "aria-label" => "structure",
+            "aria-readonly" => "state",
+            "data-columns" => "props",
+            "data-date-picker-table" => "props",
+            "data-view" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:table:{{value}}",
+          paint: %{"role" => "grid"}
         },
         "tableBody" => %{
-          "data-date-picker-table-body" => "props",
-          "data-disabled" => "state",
-          "data-view" => "props"
+          attrs: %{
+            "data-date-picker-table-body" => "props",
+            "data-disabled" => "state",
+            "data-view" => "props"
+          },
+          id: "{{id}}:table-body"
         },
-        "tableCell" => %{},
-        "tableCellTrigger" => %{},
+        "tableCell" => %{attrs: %{}, id: "{{id}}:table-cell"},
+        "tableCellTrigger" => %{attrs: %{}, id: "{{id}}:table-cell-trigger"},
         "tableHead" => %{
-          "aria-hidden" => "structure",
-          "data-date-picker-table-head" => "props",
-          "data-disabled" => "state",
-          "data-view" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-date-picker-table-head" => "props",
+            "data-disabled" => "state",
+            "data-view" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:table-head"
         },
         "tableHeader" => %{
-          "data-date-picker-table-header" => "props",
-          "data-disabled" => "state",
-          "data-view" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-date-picker-table-header" => "props",
+            "data-disabled" => "state",
+            "data-view" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:table-header"
         },
         "tableRow" => %{
-          "aria-disabled" => "state",
-          "data-date-picker-table-row" => "props",
-          "data-disabled" => "state",
-          "data-view" => "props"
+          attrs: %{
+            "aria-disabled" => "state",
+            "data-date-picker-table-row" => "props",
+            "data-disabled" => "state",
+            "data-view" => "props"
+          },
+          id: "{{id}}:table-row"
         },
         "trigger" => %{
-          "aria-controls" => "structure",
-          "aria-expanded" => "state",
-          "aria-haspopup" => "structure",
-          "aria-label" => "structure",
-          "data-align" => "props",
-          "data-date-picker-trigger" => "props",
-          "data-placeholder-shown" => "props",
-          "data-placement" => "state",
-          "data-side" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "id" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-controls" => "structure",
+            "aria-expanded" => "state",
+            "aria-haspopup" => "structure",
+            "aria-label" => "structure",
+            "data-align" => "props",
+            "data-date-picker-trigger" => "props",
+            "data-placeholder-shown" => "props",
+            "data-placement" => "state",
+            "data-side" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "id" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:trigger",
+          paint: %{"aria-expanded" => "false", "aria-haspopup" => "grid", "type" => "button"}
         },
         "view" => %{
-          "data-date-picker-view" => "props",
-          "data-view" => "props",
-          "hidden" => "state"
+          attrs: %{
+            "data-date-picker-view" => "props",
+            "data-view" => "props",
+            "hidden" => "state"
+          },
+          id: "{{id}}:view"
         },
         "viewControl" => %{
-          "data-date-picker-view-control" => "props",
-          "data-view" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-date-picker-view-control" => "props",
+            "data-view" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:view-control"
         },
         "viewTrigger" => %{
-          "aria-description" => "state",
-          "data-date-picker-view-trigger" => "props",
-          "data-disabled" => "state",
-          "data-view" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "id" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-description" => "state",
+            "data-date-picker-view-trigger" => "props",
+            "data-disabled" => "state",
+            "data-view" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "id" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:view:{{value}}",
+          paint: %{"type" => "button"}
         },
         "yearSelect" => %{
-          "aria-label" => "structure",
-          "data-date-picker-year-select" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "id" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-date-picker-year-select" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "id" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:year-select"
         }
       }
     },
@@ -984,52 +1353,72 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/dialog",
       parts: %{
         "backdrop" => %{
-          "data-dialog-backdrop" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "hidden" => "state",
-          "style" => "state"
+          attrs: %{
+            "data-dialog-backdrop" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "hidden" => "state",
+            "style" => "state"
+          },
+          id: "{{id}}:backdrop"
         },
         "closeTrigger" => %{
-          "data-dialog-close-trigger" => "props",
-          "dir" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "data-dialog-close-trigger" => "props",
+            "dir" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:close-trigger",
+          paint: %{"type" => "button"}
         },
         "content" => %{
-          "aria-describedby" => "structure",
-          "aria-label" => "structure",
-          "aria-labelledby" => "structure",
-          "aria-modal" => "state",
-          "data-dialog-content" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "hidden" => "state",
-          "id" => "structure",
-          "role" => "structure",
-          "style" => "state",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-describedby" => "structure",
+            "aria-label" => "structure",
+            "aria-labelledby" => "structure",
+            "aria-modal" => "state",
+            "data-dialog-content" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "hidden" => "state",
+            "id" => "structure",
+            "role" => "structure",
+            "style" => "state",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:content",
+          paint: %{"role" => "dialog"}
         },
         "description" => %{
-          "data-dialog-description" => "props",
-          "dir" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "data-dialog-description" => "props",
+            "dir" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:description"
         },
         "positioner" => %{
-          "data-dialog-positioner" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{"data-dialog-positioner" => "props", "dir" => "structure", "style" => "state"},
+          id: "{{id}}:positioner"
         },
-        "title" => %{"data-dialog-title" => "props", "dir" => "structure", "id" => "structure"},
+        "title" => %{
+          attrs: %{"data-dialog-title" => "props", "dir" => "structure", "id" => "structure"},
+          id: "{{id}}:title"
+        },
         "trigger" => %{
-          "aria-controls" => "structure",
-          "aria-expanded" => "state",
-          "aria-haspopup" => "structure",
-          "data-dialog-trigger" => "props",
-          "data-state" => "state",
-          "data-value" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-controls" => "structure",
+            "aria-expanded" => "state",
+            "aria-haspopup" => "structure",
+            "data-dialog-trigger" => "props",
+            "data-state" => "state",
+            "data-value" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:trigger",
+          paint: %{"aria-expanded" => "false", "aria-haspopup" => "dialog", "type" => "button"}
         }
       }
     },
@@ -1037,23 +1426,30 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/editable",
       parts: %{
         "input" => %{
-          "data-disabled" => "state",
-          "data-editable-input" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "hidden" => "state",
-          "id" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-editable-input" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "hidden" => "state",
+            "id" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:input"
         },
         "preview" => %{
-          "data-disabled" => "state",
-          "data-editable-preview" => "props",
-          "data-value" => "props",
-          "dir" => "structure",
-          "hidden" => "state",
-          "id" => "structure",
-          "role" => "structure",
-          "tabindex" => "state"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-editable-preview" => "props",
+            "data-value" => "props",
+            "dir" => "structure",
+            "hidden" => "state",
+            "id" => "structure",
+            "role" => "structure",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:preview",
+          paint: %{"role" => "button"}
         }
       }
     },
@@ -1061,107 +1457,151 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/file-upload",
       parts: %{
         "clearTrigger" => %{
-          "data-disabled" => "state",
-          "data-file-upload-clear-trigger" => "props",
-          "data-readonly" => "state",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "hidden" => "state",
-          "type" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-file-upload-clear-trigger" => "props",
+            "data-readonly" => "state",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "hidden" => "state",
+            "type" => "structure"
+          },
+          id: "{{id}}:clear-trigger",
+          paint: %{"type" => "button"}
         },
         "dropzone" => %{
-          "aria-disabled" => "state",
-          "aria-label" => "structure",
-          "data-disabled" => "state",
-          "data-file-upload-dropzone" => "props",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "dir" => "structure",
-          "role" => "structure",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-disabled" => "state",
+            "aria-label" => "structure",
+            "data-disabled" => "state",
+            "data-file-upload-dropzone" => "props",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "dir" => "structure",
+            "role" => "structure",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:dropzone",
+          paint: %{"role" => "button"}
         },
         "hiddenInput" => %{
-          "aria-hidden" => "structure",
-          "data-file-upload-hidden-input" => "props",
-          "disabled" => "structure",
-          "form" => "structure",
-          "id" => "structure",
-          "multiple" => "structure",
-          "name" => "structure",
-          "required" => "structure",
-          "style" => "state",
-          "tabindex" => "state",
-          "type" => "structure"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-file-upload-hidden-input" => "props",
+            "disabled" => "structure",
+            "form" => "structure",
+            "id" => "structure",
+            "multiple" => "structure",
+            "name" => "structure",
+            "required" => "structure",
+            "style" => "state",
+            "tabindex" => "state",
+            "type" => "structure"
+          },
+          id: "{{id}}:input",
+          paint: %{"type" => "file"}
         },
         "item" => %{
-          "data-disabled" => "state",
-          "data-file-upload-item" => "props",
-          "data-type" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-file-upload-item" => "props",
+            "data-type" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:item"
         },
         "itemGroup" => %{
-          "data-disabled" => "state",
-          "data-file-upload-item-group" => "props",
-          "data-type" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-file-upload-item-group" => "props",
+            "data-type" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:item-group:{{group_id}}"
         },
         "itemName" => %{
-          "data-disabled" => "state",
-          "data-file-upload-item-name" => "props",
-          "data-type" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-file-upload-item-name" => "props",
+            "data-type" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:item-name"
         },
         "itemPreview" => %{
-          "data-disabled" => "state",
-          "data-file-upload-item-preview" => "props",
-          "data-type" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-file-upload-item-preview" => "props",
+            "data-type" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:item-preview"
         },
         "itemPreviewImage" => %{
-          "alt" => "structure",
-          "data-disabled" => "state",
-          "data-file-upload-item-preview-image" => "props",
-          "data-type" => "props"
+          attrs: %{
+            "alt" => "structure",
+            "data-disabled" => "state",
+            "data-file-upload-item-preview-image" => "props",
+            "data-type" => "props"
+          },
+          id: "{{id}}:item-preview-image"
         },
         "itemRemoveTrigger" => %{
-          "aria-label" => "structure",
-          "data-disabled" => "state",
-          "data-file-upload-item-remove-trigger" => "props",
-          "data-readonly" => "state",
-          "data-type" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-disabled" => "state",
+            "data-file-upload-item-remove-trigger" => "props",
+            "data-readonly" => "state",
+            "data-type" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:item-remove-trigger",
+          paint: %{"type" => "button"}
         },
         "itemSizeText" => %{
-          "data-disabled" => "state",
-          "data-file-upload-item-size-text" => "props",
-          "data-type" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-file-upload-item-size-text" => "props",
+            "data-type" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:item-size-text"
         },
         "label" => %{
-          "data-disabled" => "state",
-          "data-file-upload-label" => "props",
-          "data-invalid" => "state",
-          "data-required" => "state",
-          "dir" => "structure",
-          "for" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-file-upload-label" => "props",
+            "data-invalid" => "state",
+            "data-required" => "state",
+            "dir" => "structure",
+            "for" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:label"
         },
         "root" => %{
-          "data-disabled" => "state",
-          "data-file-upload-root" => "props",
-          "data-readonly" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-file-upload-root" => "props",
+            "data-readonly" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:root"
         },
         "trigger" => %{
-          "data-disabled" => "state",
-          "data-file-upload-trigger" => "props",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-file-upload-trigger" => "props",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:trigger",
+          paint: %{"type" => "button"}
         }
       }
     },
@@ -1169,85 +1609,123 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/floating-panel",
       parts: %{
         "body" => %{
-          "data-floating-panel-body" => "props",
-          "dir" => "structure",
-          "hidden" => "state"
+          attrs: %{
+            "data-floating-panel-body" => "props",
+            "dir" => "structure",
+            "hidden" => "state"
+          },
+          id: "{{id}}:body"
         },
         "closeTrigger" => %{
-          "aria-label" => "structure",
-          "data-floating-panel-close-trigger" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-floating-panel-close-trigger" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:close-trigger",
+          paint: %{"type" => "button"}
         },
         "content" => %{
-          "aria-labelledby" => "structure",
-          "data-behind" => "props",
-          "data-floating-panel-content" => "props",
-          "data-state" => "state",
-          "data-topmost" => "props",
-          "dir" => "structure",
-          "hidden" => "state",
-          "id" => "structure",
-          "role" => "structure",
-          "style" => "state",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-labelledby" => "structure",
+            "data-behind" => "props",
+            "data-floating-panel-content" => "props",
+            "data-state" => "state",
+            "data-topmost" => "props",
+            "dir" => "structure",
+            "hidden" => "state",
+            "id" => "structure",
+            "role" => "structure",
+            "style" => "state",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:content",
+          paint: %{"role" => "dialog"}
         },
         "control" => %{
-          "data-disabled" => "state",
-          "data-floating-panel-control" => "props",
-          "data-stage" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-floating-panel-control" => "props",
+            "data-stage" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:control"
         },
         "dragTrigger" => %{
-          "data-disabled" => "state",
-          "data-floating-panel-drag-trigger" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-floating-panel-drag-trigger" => "props",
+            "dir" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:drag-trigger"
         },
         "header" => %{
-          "data-behind" => "props",
-          "data-floating-panel-header" => "props",
-          "data-topmost" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-behind" => "props",
+            "data-floating-panel-header" => "props",
+            "data-topmost" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:header"
         },
         "positioner" => %{
-          "data-floating-panel-positioner" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-floating-panel-positioner" => "props",
+            "dir" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:positioner"
         },
         "resizeTrigger" => %{
-          "aria-hidden" => "structure",
-          "aria-label" => "structure",
-          "data-disabled" => "state",
-          "data-floating-panel-resize-trigger" => "props",
-          "data-placement" => "state",
-          "dir" => "structure",
-          "role" => "structure",
-          "style" => "state",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "aria-label" => "structure",
+            "data-disabled" => "state",
+            "data-floating-panel-resize-trigger" => "props",
+            "data-placement" => "state",
+            "dir" => "structure",
+            "role" => "structure",
+            "style" => "state",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:resize-trigger",
+          paint: %{"role" => "button"}
         },
         "stageTrigger" => %{
-          "aria-label" => "structure",
-          "data-floating-panel-stage-trigger" => "props",
-          "data-stage" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "hidden" => "state",
-          "type" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-floating-panel-stage-trigger" => "props",
+            "data-stage" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "hidden" => "state",
+            "type" => "structure"
+          },
+          id: "{{id}}:stage-trigger",
+          paint: %{"type" => "button"}
         },
         "title" => %{
-          "data-floating-panel-title" => "props",
-          "dir" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "data-floating-panel-title" => "props",
+            "dir" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:title"
         },
         "trigger" => %{
-          "aria-controls" => "structure",
-          "data-floating-panel-trigger" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-controls" => "structure",
+            "data-floating-panel-trigger" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:trigger",
+          paint: %{"type" => "button"}
         }
       }
     },
@@ -1255,103 +1733,145 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/listbox",
       parts: %{
         "content" => %{
-          "data-disabled" => "state",
-          "data-layout" => "props",
-          "data-listbox-content" => "props",
-          "data-orientation" => "props",
-          "dir" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-layout" => "props",
+            "data-listbox-content" => "props",
+            "data-orientation" => "props",
+            "dir" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:content"
         },
         "empty" => %{
-          "aria-atomic" => "state",
-          "aria-live" => "state",
-          "data-listbox-empty" => "props",
-          "dir" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "aria-atomic" => "state",
+            "aria-live" => "state",
+            "data-listbox-empty" => "props",
+            "dir" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:empty",
+          paint: %{"role" => "status"}
         },
         "input" => %{
-          "aria-autocomplete" => "state",
-          "aria-controls" => "structure",
-          "aria-haspopup" => "structure",
-          "autocomplete" => "structure",
-          "autocorrect" => "structure",
-          "data-disabled" => "state",
-          "data-listbox-input" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "enterkeyhint" => "structure",
-          "spellcheck" => "structure"
+          attrs: %{
+            "aria-autocomplete" => "state",
+            "aria-controls" => "structure",
+            "aria-haspopup" => "structure",
+            "autocomplete" => "structure",
+            "autocorrect" => "structure",
+            "data-disabled" => "state",
+            "data-listbox-input" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "enterkeyhint" => "structure",
+            "spellcheck" => "structure"
+          },
+          id: "{{id}}:input",
+          paint: %{"aria-haspopup" => "listbox"}
         },
         "item" => %{
-          "aria-disabled" => "state",
-          "aria-selected" => "state",
-          "data-disabled" => "state",
-          "data-layout" => "props",
-          "data-listbox-item" => "props",
-          "data-orientation" => "props",
-          "data-selected" => "state",
-          "data-state" => "state",
-          "data-type" => "props",
-          "data-value" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "aria-disabled" => "state",
+            "aria-selected" => "state",
+            "data-disabled" => "state",
+            "data-layout" => "props",
+            "data-listbox-item" => "props",
+            "data-orientation" => "props",
+            "data-selected" => "state",
+            "data-state" => "state",
+            "data-type" => "props",
+            "data-value" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:item:{{value}}",
+          paint: %{"aria-selected" => "false", "role" => "option"}
         },
         "itemGroup" => %{
-          "aria-labelledby" => "structure",
-          "data-disabled" => "state",
-          "data-listbox-item-group" => "props",
-          "data-orientation" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "aria-labelledby" => "structure",
+            "data-disabled" => "state",
+            "data-listbox-item-group" => "props",
+            "data-orientation" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:item-group:{{group_id}}",
+          paint: %{"role" => "group"}
         },
         "itemGroupLabel" => %{
-          "data-listbox-item-group-label" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "data-listbox-item-group-label" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:item-group-label:{{group_id}}",
+          paint: %{"role" => "presentation"}
         },
         "itemIndicator" => %{
-          "aria-hidden" => "structure",
-          "data-listbox-item-indicator" => "props",
-          "data-state" => "state",
-          "hidden" => "state"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-listbox-item-indicator" => "props",
+            "data-state" => "state",
+            "hidden" => "state"
+          },
+          id: "{{id}}:item-indicator"
         },
         "itemText" => %{
-          "data-disabled" => "state",
-          "data-listbox-item-text" => "props",
-          "data-state" => "state"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-listbox-item-text" => "props",
+            "data-state" => "state"
+          },
+          id: "{{id}}:item-text"
         },
         "label" => %{
-          "data-disabled" => "state",
-          "data-listbox-label" => "props",
-          "dir" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-listbox-label" => "props",
+            "dir" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:label"
         },
         "list" => %{
-          "aria-disabled" => "state",
-          "aria-labelledby" => "structure",
-          "data-disabled" => "state",
-          "data-layout" => "props",
-          "data-listbox-list" => "props",
-          "data-orientation" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure",
-          "style" => "state",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-disabled" => "state",
+            "aria-labelledby" => "structure",
+            "data-disabled" => "state",
+            "data-layout" => "props",
+            "data-listbox-list" => "props",
+            "data-orientation" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure",
+            "style" => "state",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:list",
+          paint: %{"role" => "listbox"}
         },
         "root" => %{
-          "data-disabled" => "state",
-          "data-listbox-root" => "props",
-          "data-orientation" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-listbox-root" => "props",
+            "data-orientation" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:root"
         },
         "valueText" => %{
-          "data-disabled" => "state",
-          "data-listbox-value-text" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-listbox-value-text" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:value-text"
         }
       }
     },
@@ -1359,38 +1879,54 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/marquee",
       parts: %{
         "content" => %{
-          "data-index" => "props",
-          "data-marquee-content" => "props",
-          "data-orientation" => "props",
-          "data-side" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-index" => "props",
+            "data-marquee-content" => "props",
+            "data-orientation" => "props",
+            "data-side" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:content:{{index}}"
         },
         "edge" => %{
-          "data-marquee-edge" => "props",
-          "data-orientation" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-marquee-edge" => "props",
+            "data-orientation" => "props",
+            "dir" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:edge"
         },
-        "item" => %{"data-marquee-item" => "props", "dir" => "structure", "style" => "state"},
+        "item" => %{
+          attrs: %{"data-marquee-item" => "props", "dir" => "structure", "style" => "state"},
+          id: "{{id}}:item"
+        },
         "root" => %{
-          "aria-label" => "structure",
-          "aria-live" => "state",
-          "aria-roledescription" => "state",
-          "data-marquee-root" => "props",
-          "data-orientation" => "props",
-          "data-playing" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "role" => "structure",
-          "style" => "state"
+          attrs: %{
+            "aria-label" => "structure",
+            "aria-live" => "state",
+            "aria-roledescription" => "state",
+            "data-marquee-root" => "props",
+            "data-orientation" => "props",
+            "data-playing" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "role" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:root",
+          paint: %{"role" => "region"}
         },
         "viewport" => %{
-          "data-marquee-viewport" => "props",
-          "data-orientation" => "props",
-          "data-side" => "props",
-          "style" => "state"
+          attrs: %{
+            "data-marquee-viewport" => "props",
+            "data-orientation" => "props",
+            "data-side" => "props",
+            "style" => "state"
+          },
+          id: "{{id}}:viewport"
         }
       }
     },
@@ -1398,138 +1934,192 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/menu",
       parts: %{
         "arrow" => %{
-          "data-menu-arrow" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-menu-arrow" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:arrow"
         },
         "arrowTip" => %{
-          "data-menu-arrow-tip" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{"data-menu-arrow-tip" => "props", "dir" => "structure", "style" => "state"},
+          id: "{{id}}:arrow-tip"
         },
         "content" => %{
-          "aria-label" => "structure",
-          "aria-labelledby" => "structure",
-          "data-align" => "props",
-          "data-menu-content" => "props",
-          "data-placement" => "state",
-          "data-side" => "props",
-          "data-state" => "state",
-          "data-value" => "props",
-          "dir" => "structure",
-          "hidden" => "state",
-          "id" => "structure",
-          "role" => "structure",
-          "style" => "state",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-label" => "structure",
+            "aria-labelledby" => "structure",
+            "data-align" => "props",
+            "data-menu-content" => "props",
+            "data-placement" => "state",
+            "data-side" => "props",
+            "data-state" => "state",
+            "data-value" => "props",
+            "dir" => "structure",
+            "hidden" => "state",
+            "id" => "structure",
+            "role" => "structure",
+            "style" => "state",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:content",
+          paint: %{"role" => "menu"}
         },
         "contextTrigger" => %{
-          "data-menu-context-trigger" => "props",
-          "data-state" => "state",
-          "data-value" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-menu-context-trigger" => "props",
+            "data-state" => "state",
+            "data-value" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:ctx-trigger"
         },
         "empty" => %{
-          "aria-atomic" => "state",
-          "aria-live" => "state",
-          "data-menu-empty" => "props",
-          "dir" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "aria-atomic" => "state",
+            "aria-live" => "state",
+            "data-menu-empty" => "props",
+            "dir" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:empty",
+          paint: %{"role" => "status"}
         },
         "indicator" => %{
-          "data-menu-indicator" => "props",
-          "data-state" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "data-menu-indicator" => "props",
+            "data-state" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:indicator"
         },
         "input" => %{
-          "aria-autocomplete" => "state",
-          "aria-controls" => "structure",
-          "autocomplete" => "structure",
-          "autocorrect" => "structure",
-          "data-highlighted" => "state",
-          "data-menu-input" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure",
-          "spellcheck" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-autocomplete" => "state",
+            "aria-controls" => "structure",
+            "autocomplete" => "structure",
+            "autocorrect" => "structure",
+            "data-highlighted" => "state",
+            "data-menu-input" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure",
+            "spellcheck" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:input",
+          paint: %{"role" => "searchbox", "type" => "text"}
         },
         "item" => %{
-          "data-menu-item" => "props",
-          "data-value" => "props",
-          "id" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "data-menu-item" => "props",
+            "data-value" => "props",
+            "id" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:{{value}}",
+          paint: %{"role" => "menuitem"}
         },
         "itemGroup" => %{
-          "aria-labelledby" => "structure",
-          "data-menu-item-group" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "aria-labelledby" => "structure",
+            "data-menu-item-group" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:group:{{group_id}}",
+          paint: %{"role" => "group"}
         },
         "itemGroupLabel" => %{
-          "data-menu-item-group-label" => "props",
-          "dir" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "data-menu-item-group-label" => "props",
+            "dir" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:group-label:{{group_id}}"
         },
-        "itemIndicator" => %{"data-menu-item-indicator" => "props", "dir" => "structure"},
-        "itemText" => %{"data-menu-item-text" => "props", "dir" => "structure"},
+        "itemIndicator" => %{
+          attrs: %{"data-menu-item-indicator" => "props", "dir" => "structure"},
+          id: "{{id}}:item-indicator"
+        },
+        "itemText" => %{
+          attrs: %{"data-menu-item-text" => "props", "dir" => "structure"},
+          id: "{{id}}:item-text"
+        },
         "list" => %{
-          "data-menu-list" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "data-menu-list" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:list",
+          paint: %{"role" => "presentation"}
         },
         "positioner" => %{
-          "data-menu-positioner" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{"data-menu-positioner" => "props", "dir" => "structure", "style" => "state"},
+          id: "{{id}}:positioner"
         },
         "separator" => %{
-          "aria-orientation" => "structure",
-          "data-menu-separator" => "props",
-          "dir" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "aria-orientation" => "structure",
+            "data-menu-separator" => "props",
+            "dir" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:separator",
+          paint: %{"aria-orientation" => "horizontal", "role" => "separator"}
         },
         "trigger" => %{
-          "aria-controls" => "structure",
-          "aria-expanded" => "state",
-          "aria-haspopup" => "structure",
-          "data-align" => "props",
-          "data-controls" => "props",
-          "data-menu-trigger" => "props",
-          "data-placement" => "state",
-          "data-side" => "props",
-          "data-state" => "state",
-          "data-value" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-controls" => "structure",
+            "aria-expanded" => "state",
+            "aria-haspopup" => "structure",
+            "data-align" => "props",
+            "data-controls" => "props",
+            "data-menu-trigger" => "props",
+            "data-placement" => "state",
+            "data-side" => "props",
+            "data-state" => "state",
+            "data-value" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:trigger",
+          paint: %{"aria-expanded" => "false", "aria-haspopup" => "menu", "type" => "button"}
         },
         "triggerItem" => %{
-          "aria-controls" => "structure",
-          "aria-expanded" => "state",
-          "aria-haspopup" => "structure",
-          "data-controls" => "props",
-          "data-menu-item" => "props",
-          "data-menu-trigger" => "props",
-          "data-state" => "state",
-          "data-value" => "props",
-          "id" => "structure",
-          "role" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-controls" => "structure",
+            "aria-expanded" => "state",
+            "aria-haspopup" => "structure",
+            "data-controls" => "props",
+            "data-menu-item" => "props",
+            "data-menu-trigger" => "props",
+            "data-state" => "state",
+            "data-value" => "props",
+            "id" => "structure",
+            "role" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:trigger-item"
         },
         "viewport" => %{
-          "data-align" => "props",
-          "data-menu-viewport" => "props",
-          "data-side" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "hidden" => "state",
-          "style" => "state"
+          attrs: %{
+            "data-align" => "props",
+            "data-menu-viewport" => "props",
+            "data-side" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "hidden" => "state",
+            "style" => "state"
+          },
+          id: "{{id}}:viewport"
         }
       }
     },
@@ -1537,106 +2127,142 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/number-input",
       parts: %{
         "control" => %{
-          "aria-disabled" => "state",
-          "aria-invalid" => "state",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-number-input-control" => "props",
-          "data-readonly" => "state",
-          "dir" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "aria-disabled" => "state",
+            "aria-invalid" => "state",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-number-input-control" => "props",
+            "data-readonly" => "state",
+            "dir" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:control",
+          paint: %{"role" => "group"}
         },
         "decrementTrigger" => %{
-          "aria-controls" => "structure",
-          "aria-label" => "structure",
-          "data-disabled" => "state",
-          "data-number-input-decrement-trigger" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "style" => "state",
-          "tabindex" => "state",
-          "type" => "structure"
+          attrs: %{
+            "aria-controls" => "structure",
+            "aria-label" => "structure",
+            "data-disabled" => "state",
+            "data-number-input-decrement-trigger" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "style" => "state",
+            "tabindex" => "state",
+            "type" => "structure"
+          },
+          id: "{{id}}:decrement-trigger",
+          paint: %{"type" => "button"}
         },
         "hiddenInput" => %{
-          "aria-hidden" => "structure",
-          "data-number-input-hidden-input" => "props",
-          "disabled" => "structure",
-          "form" => "structure",
-          "id" => "structure",
-          "name" => "structure",
-          "readonly" => "structure",
-          "required" => "structure",
-          "step" => "structure",
-          "style" => "state",
-          "tabindex" => "state",
-          "type" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-number-input-hidden-input" => "props",
+            "disabled" => "structure",
+            "form" => "structure",
+            "id" => "structure",
+            "name" => "structure",
+            "readonly" => "structure",
+            "required" => "structure",
+            "step" => "structure",
+            "style" => "state",
+            "tabindex" => "state",
+            "type" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:hidden-input",
+          paint: %{"type" => "number"}
         },
         "incrementTrigger" => %{
-          "aria-controls" => "structure",
-          "aria-label" => "structure",
-          "data-disabled" => "state",
-          "data-number-input-increment-trigger" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "style" => "state",
-          "tabindex" => "state",
-          "type" => "structure"
+          attrs: %{
+            "aria-controls" => "structure",
+            "aria-label" => "structure",
+            "data-disabled" => "state",
+            "data-number-input-increment-trigger" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "style" => "state",
+            "tabindex" => "state",
+            "type" => "structure"
+          },
+          id: "{{id}}:increment-trigger",
+          paint: %{"type" => "button"}
         },
         "input" => %{
-          "aria-invalid" => "state",
-          "aria-roledescription" => "state",
-          "autocomplete" => "structure",
-          "autocorrect" => "structure",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-number-input-input" => "props",
-          "data-readonly" => "state",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "id" => "structure",
-          "inputmode" => "structure",
-          "pattern" => "structure",
-          "readonly" => "structure",
-          "required" => "structure",
-          "spellcheck" => "structure",
-          "type" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "aria-invalid" => "state",
+            "aria-roledescription" => "state",
+            "autocomplete" => "structure",
+            "autocorrect" => "structure",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-number-input-input" => "props",
+            "data-readonly" => "state",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "id" => "structure",
+            "inputmode" => "structure",
+            "pattern" => "structure",
+            "readonly" => "structure",
+            "required" => "structure",
+            "spellcheck" => "structure",
+            "type" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:input",
+          paint: %{"type" => "text"}
         },
         "label" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-number-input-label" => "props",
-          "data-readonly" => "state",
-          "data-required" => "state",
-          "dir" => "structure",
-          "for" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-number-input-label" => "props",
+            "data-readonly" => "state",
+            "data-required" => "state",
+            "dir" => "structure",
+            "for" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:label"
         },
         "root" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-number-input-root" => "props",
-          "data-readonly" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-number-input-root" => "props",
+            "data-readonly" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:root"
         },
         "scrubber" => %{
-          "data-disabled" => "state",
-          "data-number-input-scrubber" => "props",
-          "dir" => "structure",
-          "role" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-number-input-scrubber" => "props",
+            "dir" => "structure",
+            "role" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:scrubber",
+          paint: %{"role" => "presentation"}
         },
         "scrubberCursor" => %{
-          "data-number-input-scrubber-cursor" => "props",
-          "hidden" => "state",
-          "style" => "state"
+          attrs: %{
+            "data-number-input-scrubber-cursor" => "props",
+            "hidden" => "state",
+            "style" => "state"
+          },
+          id: "{{id}}:scrubber-cursor"
         },
         "valueText" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-number-input-value-text" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-number-input-value-text" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:value-text"
         }
       }
     },
@@ -1644,58 +2270,84 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/pagination",
       parts: %{
         "ellipsis" => %{
-          "aria-hidden" => "structure",
-          "data-index" => "props",
-          "data-pagination-ellipsis" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-index" => "props",
+            "data-pagination-ellipsis" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:ellipsis"
         },
         "firstTrigger" => %{
-          "aria-disabled" => "state",
-          "aria-label" => "structure",
-          "data-disabled" => "state",
-          "data-pagination-first-trigger" => "props",
-          "dir" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-disabled" => "state",
+            "aria-label" => "structure",
+            "data-disabled" => "state",
+            "data-pagination-first-trigger" => "props",
+            "dir" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:first-trigger",
+          paint: %{"type" => "button"}
         },
         "item" => %{
-          "aria-disabled" => "state",
-          "aria-label" => "structure",
-          "data-disabled" => "state",
-          "data-index" => "props",
-          "data-pagination-item" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-disabled" => "state",
+            "aria-label" => "structure",
+            "data-disabled" => "state",
+            "data-index" => "props",
+            "data-pagination-item" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:item:{{value}}",
+          paint: %{"type" => "button"}
         },
         "lastTrigger" => %{
-          "aria-disabled" => "state",
-          "aria-label" => "structure",
-          "data-disabled" => "state",
-          "data-pagination-last-trigger" => "props",
-          "dir" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-disabled" => "state",
+            "aria-label" => "structure",
+            "data-disabled" => "state",
+            "data-pagination-last-trigger" => "props",
+            "dir" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:last-trigger",
+          paint: %{"type" => "button"}
         },
         "nextTrigger" => %{
-          "aria-disabled" => "state",
-          "aria-label" => "structure",
-          "data-disabled" => "state",
-          "data-pagination-next-trigger" => "props",
-          "dir" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-disabled" => "state",
+            "aria-label" => "structure",
+            "data-disabled" => "state",
+            "data-pagination-next-trigger" => "props",
+            "dir" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:next-trigger",
+          paint: %{"type" => "button"}
         },
         "previousTrigger" => %{
-          "aria-disabled" => "state",
-          "aria-label" => "structure",
-          "data-disabled" => "state",
-          "data-pagination-previous-trigger" => "props",
-          "dir" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-disabled" => "state",
+            "aria-label" => "structure",
+            "data-disabled" => "state",
+            "data-pagination-previous-trigger" => "props",
+            "dir" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:previous-trigger",
+          paint: %{"type" => "button"}
         },
         "root" => %{
-          "aria-label" => "structure",
-          "data-disabled" => "state",
-          "data-pagination-root" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-disabled" => "state",
+            "data-pagination-root" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:root"
         }
       }
     },
@@ -1703,60 +2355,80 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/password-input",
       parts: %{
         "control" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-password-input-control" => "props",
-          "data-readonly" => "state"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-password-input-control" => "props",
+            "data-readonly" => "state"
+          },
+          id: "{{id}}:control"
         },
         "indicator" => %{
-          "aria-hidden" => "structure",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-password-input-indicator" => "props",
-          "data-readonly" => "state",
-          "data-state" => "state"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-password-input-indicator" => "props",
+            "data-readonly" => "state",
+            "data-state" => "state"
+          },
+          id: "{{id}}:indicator"
         },
         "input" => %{
-          "aria-invalid" => "state",
-          "autocapitalize" => "structure",
-          "autocomplete" => "structure",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-password-input-input" => "props",
-          "data-readonly" => "state",
-          "data-state" => "state",
-          "disabled" => "structure",
-          "id" => "structure",
-          "name" => "structure",
-          "readonly" => "structure",
-          "required" => "structure",
-          "spellcheck" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-invalid" => "state",
+            "autocapitalize" => "structure",
+            "autocomplete" => "structure",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-password-input-input" => "props",
+            "data-readonly" => "state",
+            "data-state" => "state",
+            "disabled" => "structure",
+            "id" => "structure",
+            "name" => "structure",
+            "readonly" => "structure",
+            "required" => "structure",
+            "spellcheck" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:input",
+          paint: %{"type" => "password"}
         },
         "label" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-password-input-label" => "props",
-          "data-readonly" => "state",
-          "data-required" => "state",
-          "for" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-password-input-label" => "props",
+            "data-readonly" => "state",
+            "data-required" => "state",
+            "for" => "structure"
+          },
+          id: "{{id}}:label"
         },
         "root" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-password-input-root" => "props",
-          "data-readonly" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-password-input-root" => "props",
+            "data-readonly" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:root"
         },
         "visibilityTrigger" => %{
-          "aria-controls" => "structure",
-          "aria-label" => "structure",
-          "data-disabled" => "state",
-          "data-password-input-visibility-trigger" => "props",
-          "data-readonly" => "state",
-          "data-state" => "state",
-          "disabled" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-controls" => "structure",
+            "aria-label" => "structure",
+            "data-disabled" => "state",
+            "data-password-input-visibility-trigger" => "props",
+            "data-readonly" => "state",
+            "data-state" => "state",
+            "disabled" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:visibility-trigger",
+          paint: %{"type" => "button"}
         }
       }
     },
@@ -1764,127 +2436,178 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/pin-input",
       parts: %{
         "control" => %{
-          "aria-labelledby" => "structure",
-          "data-pin-input-control" => "props",
-          "dir" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "aria-labelledby" => "structure",
+            "data-pin-input-control" => "props",
+            "dir" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:control",
+          paint: %{"role" => "group"}
         },
         "hiddenInput" => %{
-          "aria-hidden" => "structure",
-          "data-pin-input-hidden-input" => "props",
-          "disabled" => "structure",
-          "form" => "structure",
-          "id" => "structure",
-          "maxlength" => "structure",
-          "minlength" => "structure",
-          "name" => "structure",
-          "pattern" => "structure",
-          "readonly" => "structure",
-          "required" => "structure",
-          "style" => "state",
-          "tabindex" => "state",
-          "type" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-pin-input-hidden-input" => "props",
+            "disabled" => "structure",
+            "form" => "structure",
+            "id" => "structure",
+            "maxlength" => "structure",
+            "minlength" => "structure",
+            "name" => "structure",
+            "pattern" => "structure",
+            "readonly" => "structure",
+            "required" => "structure",
+            "style" => "state",
+            "tabindex" => "state",
+            "type" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:hidden",
+          paint: %{"type" => "text"}
         },
         "input" => %{
-          "aria-invalid" => "state",
-          "aria-label" => "structure",
-          "autocapitalize" => "structure",
-          "autocomplete" => "structure",
-          "data-disabled" => "state",
-          "data-filled" => "props",
-          "data-index" => "props",
-          "data-invalid" => "state",
-          "data-pin-input-input" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "enterkeyhint" => "structure",
-          "id" => "structure",
-          "inputmode" => "structure",
-          "readonly" => "structure",
-          "required" => "structure",
-          "tabindex" => "state",
-          "type" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "aria-invalid" => "state",
+            "aria-label" => "structure",
+            "autocapitalize" => "structure",
+            "autocomplete" => "structure",
+            "data-disabled" => "state",
+            "data-filled" => "props",
+            "data-index" => "props",
+            "data-invalid" => "state",
+            "data-pin-input-input" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "enterkeyhint" => "structure",
+            "id" => "structure",
+            "inputmode" => "structure",
+            "readonly" => "structure",
+            "required" => "structure",
+            "tabindex" => "state",
+            "type" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:{{index}}",
+          paint: %{"type" => "tel"}
         },
         "label" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-pin-input-label" => "props",
-          "data-readonly" => "state",
-          "data-required" => "state",
-          "dir" => "structure",
-          "for" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-pin-input-label" => "props",
+            "data-readonly" => "state",
+            "data-required" => "state",
+            "dir" => "structure",
+            "for" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:label"
         },
         "root" => %{
-          "data-disabled" => "state",
-          "data-filled" => "props",
-          "data-invalid" => "state",
-          "data-pin-input-root" => "props",
-          "data-readonly" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-filled" => "props",
+            "data-invalid" => "state",
+            "data-pin-input-root" => "props",
+            "data-readonly" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:root"
         }
       }
     },
     "radio-group" => %{
       package: "@zag-js/radio-group",
       parts: %{
-        "hiddenInput" => %{},
+        "hiddenInput" => %{
+          attrs: %{
+            "aria-invalid" => "state",
+            "aria-labelledby" => "structure",
+            "checked" => "structure",
+            "data-radio-group-hidden-input" => "props",
+            "disabled" => "structure",
+            "form" => "structure",
+            "id" => "structure",
+            "name" => "structure",
+            "required" => "structure",
+            "style" => "state",
+            "type" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:radio-input:{{value}}",
+          paint: %{"type" => "radio"}
+        },
         "item" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-orientation" => "props",
-          "data-radio-group-item" => "props",
-          "data-readonly" => "state",
-          "data-state" => "state",
-          "data-value" => "props",
-          "dir" => "structure",
-          "for" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-orientation" => "props",
+            "data-radio-group-item" => "props",
+            "data-readonly" => "state",
+            "data-state" => "state",
+            "data-value" => "props",
+            "dir" => "structure",
+            "for" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:radio:{{value}}"
         },
         "itemControl" => %{
-          "aria-hidden" => "structure",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-orientation" => "props",
-          "data-radio-group-item-control" => "props",
-          "data-readonly" => "state",
-          "data-state" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-orientation" => "props",
+            "data-radio-group-item-control" => "props",
+            "data-readonly" => "state",
+            "data-state" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:item-control"
         },
         "itemText" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-orientation" => "props",
-          "data-radio-group-item-text" => "props",
-          "data-readonly" => "state",
-          "data-state" => "state",
-          "dir" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-orientation" => "props",
+            "data-radio-group-item-text" => "props",
+            "data-readonly" => "state",
+            "data-state" => "state",
+            "dir" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:radio-label:{{value}}"
         },
         "label" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-orientation" => "props",
-          "data-radio-group-label" => "props",
-          "data-required" => "state",
-          "dir" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-orientation" => "props",
+            "data-radio-group-label" => "props",
+            "data-required" => "state",
+            "dir" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:label"
         },
         "root" => %{
-          "aria-disabled" => "state",
-          "aria-labelledby" => "structure",
-          "aria-orientation" => "structure",
-          "aria-readonly" => "state",
-          "aria-required" => "state",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-orientation" => "props",
-          "data-radio-group-root" => "props",
-          "data-required" => "state",
-          "dir" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "aria-disabled" => "state",
+            "aria-labelledby" => "structure",
+            "aria-orientation" => "structure",
+            "aria-readonly" => "state",
+            "aria-required" => "state",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-orientation" => "props",
+            "data-radio-group-root" => "props",
+            "data-required" => "state",
+            "dir" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:root",
+          paint: %{"aria-orientation" => "vertical", "role" => "radiogroup"}
         }
       }
     },
@@ -1892,165 +2615,229 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/select",
       parts: %{
         "clearTrigger" => %{
-          "aria-label" => "structure",
-          "data-invalid" => "state",
-          "data-select-clear-trigger" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "hidden" => "state",
-          "type" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-invalid" => "state",
+            "data-select-clear-trigger" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "hidden" => "state",
+            "type" => "structure"
+          },
+          id: "{{id}}:clear-trigger",
+          paint: %{"type" => "button"}
         },
         "content" => %{
-          "data-align" => "props",
-          "data-placement" => "state",
-          "data-select-content" => "props",
-          "data-side" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "hidden" => "state",
-          "id" => "structure",
-          "role" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-align" => "props",
+            "data-placement" => "state",
+            "data-select-content" => "props",
+            "data-side" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "hidden" => "state",
+            "id" => "structure",
+            "role" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:content",
+          paint: %{"role" => "presentation"}
         },
         "control" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-select-control" => "props",
-          "data-state" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-select-control" => "props",
+            "data-state" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:control"
         },
         "empty" => %{
-          "aria-atomic" => "state",
-          "aria-live" => "state",
-          "data-select-empty" => "props",
-          "dir" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "aria-atomic" => "state",
+            "aria-live" => "state",
+            "data-select-empty" => "props",
+            "dir" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:empty",
+          paint: %{"role" => "status"}
         },
         "indicator" => %{
-          "aria-hidden" => "structure",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-select-indicator" => "props",
-          "data-state" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-select-indicator" => "props",
+            "data-state" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:indicator"
         },
         "input" => %{
-          "aria-autocomplete" => "state",
-          "aria-controls" => "structure",
-          "autocomplete" => "structure",
-          "autocorrect" => "structure",
-          "data-select-input" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "id" => "structure",
-          "role" => "structure",
-          "spellcheck" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-autocomplete" => "state",
+            "aria-controls" => "structure",
+            "autocomplete" => "structure",
+            "autocorrect" => "structure",
+            "data-select-input" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "id" => "structure",
+            "role" => "structure",
+            "spellcheck" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:input",
+          paint: %{"role" => "searchbox", "type" => "text"}
         },
         "item" => %{
-          "aria-disabled" => "state",
-          "aria-selected" => "state",
-          "data-disabled" => "state",
-          "data-select-item" => "props",
-          "data-state" => "state",
-          "data-type" => "props",
-          "data-value" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "aria-disabled" => "state",
+            "aria-selected" => "state",
+            "data-disabled" => "state",
+            "data-select-item" => "props",
+            "data-state" => "state",
+            "data-type" => "props",
+            "data-value" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:option:{{value}}",
+          paint: %{"aria-selected" => "false", "role" => "option"}
         },
         "itemGroup" => %{
-          "aria-labelledby" => "structure",
-          "data-disabled" => "state",
-          "data-select-item-group" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "aria-labelledby" => "structure",
+            "data-disabled" => "state",
+            "data-select-item-group" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:optgroup:{{group_id}}",
+          paint: %{"role" => "group"}
         },
         "itemGroupLabel" => %{
-          "data-select-item-group-label" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "data-select-item-group-label" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:optgroup-label:{{group_id}}",
+          paint: %{"role" => "presentation"}
         },
         "itemIndicator" => %{
-          "aria-hidden" => "structure",
-          "data-select-item-indicator" => "props",
-          "data-state" => "state",
-          "hidden" => "state"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-select-item-indicator" => "props",
+            "data-state" => "state",
+            "hidden" => "state"
+          },
+          id: "{{id}}:item-indicator"
         },
         "itemText" => %{
-          "data-disabled" => "state",
-          "data-select-item-text" => "props",
-          "data-state" => "state"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-select-item-text" => "props",
+            "data-state" => "state"
+          },
+          id: "{{id}}:item-text"
         },
         "label" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-required" => "state",
-          "data-select-label" => "props",
-          "dir" => "structure",
-          "for" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-required" => "state",
+            "data-select-label" => "props",
+            "dir" => "structure",
+            "for" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:label"
         },
         "list" => %{
-          "aria-labelledby" => "structure",
-          "data-select-list" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-labelledby" => "structure",
+            "data-select-list" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:list",
+          paint: %{"role" => "listbox"}
         },
         "positioner" => %{
-          "data-select-positioner" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{"data-select-positioner" => "props", "dir" => "structure", "style" => "state"},
+          id: "{{id}}:positioner"
         },
         "root" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-select-root" => "props",
-          "data-state" => "state",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-select-root" => "props",
+            "data-state" => "state",
+            "dir" => "structure"
+          },
+          id: "{{id}}:root"
         },
         "scrollArrow" => %{
-          "aria-hidden" => "structure",
-          "data-placement" => "state",
-          "data-select-scroll-arrow" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "hidden" => "state"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-placement" => "state",
+            "data-select-scroll-arrow" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "hidden" => "state"
+          },
+          id: "{{id}}:scroll-arrow"
         },
         "trigger" => %{
-          "aria-controls" => "structure",
-          "aria-expanded" => "state",
-          "aria-haspopup" => "structure",
-          "aria-invalid" => "state",
-          "aria-labelledby" => "structure",
-          "aria-required" => "state",
-          "data-align" => "props",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-placeholder-shown" => "props",
-          "data-placement" => "state",
-          "data-readonly" => "state",
-          "data-select-trigger" => "props",
-          "data-side" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "id" => "structure",
-          "role" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-controls" => "structure",
+            "aria-expanded" => "state",
+            "aria-haspopup" => "structure",
+            "aria-invalid" => "state",
+            "aria-labelledby" => "structure",
+            "aria-required" => "state",
+            "data-align" => "props",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-placeholder-shown" => "props",
+            "data-placement" => "state",
+            "data-readonly" => "state",
+            "data-select-trigger" => "props",
+            "data-side" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "id" => "structure",
+            "role" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:trigger",
+          paint: %{
+            "aria-expanded" => "false",
+            "aria-haspopup" => "listbox",
+            "role" => "combobox",
+            "type" => "button"
+          }
         },
         "valueText" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-select-value-text" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-select-value-text" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:value-text"
         }
       }
     },
@@ -2058,179 +2845,244 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/signature-pad",
       parts: %{
         "clearTrigger" => %{
-          "aria-label" => "structure",
-          "data-readonly" => "state",
-          "data-signature-pad-clear-trigger" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "hidden" => "state",
-          "type" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-readonly" => "state",
+            "data-signature-pad-clear-trigger" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "hidden" => "state",
+            "type" => "structure"
+          },
+          id: "{{id}}:clear-trigger",
+          paint: %{"type" => "button"}
         },
         "control" => %{
-          "aria-disabled" => "state",
-          "aria-invalid" => "state",
-          "aria-label" => "structure",
-          "aria-roledescription" => "state",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-signature-pad-control" => "props",
-          "dir" => "structure",
-          "role" => "structure",
-          "style" => "state",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-disabled" => "state",
+            "aria-invalid" => "state",
+            "aria-label" => "structure",
+            "aria-roledescription" => "state",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-signature-pad-control" => "props",
+            "dir" => "structure",
+            "role" => "structure",
+            "style" => "state",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:control",
+          paint: %{"role" => "application"}
         },
         "guide" => %{
-          "data-disabled" => "state",
-          "data-signature-pad-guide" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-signature-pad-guide" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:guide"
         },
         "hiddenInput" => %{
-          "data-signature-pad-hidden-input" => "props",
-          "disabled" => "structure",
-          "hidden" => "state",
-          "id" => "structure",
-          "name" => "structure",
-          "readonly" => "structure",
-          "required" => "structure",
-          "type" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "data-signature-pad-hidden-input" => "props",
+            "disabled" => "structure",
+            "hidden" => "state",
+            "id" => "structure",
+            "name" => "structure",
+            "readonly" => "structure",
+            "required" => "structure",
+            "type" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:input",
+          paint: %{"type" => "text"}
         },
         "label" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-required" => "state",
-          "data-signature-pad-label" => "props",
-          "dir" => "structure",
-          "for" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-required" => "state",
+            "data-signature-pad-label" => "props",
+            "dir" => "structure",
+            "for" => "structure"
+          },
+          id: "{{id}}:label"
         },
         "root" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-signature-pad-root" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-signature-pad-root" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:root"
         },
-        "segment" => %{"data-signature-pad-segment" => "props", "style" => "state"},
-        "segmentPath" => %{"data-signature-pad-segment-path" => "props"}
+        "segment" => %{
+          attrs: %{"data-signature-pad-segment" => "props", "style" => "state"},
+          id: "{{id}}:segment"
+        },
+        "segmentPath" => %{
+          attrs: %{"data-signature-pad-segment-path" => "props"},
+          id: "{{id}}:segment-path"
+        }
       }
     },
     "slider" => %{
       package: "@zag-js/slider",
       parts: %{
         "control" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-orientation" => "props",
-          "data-readonly" => "state",
-          "data-slider-control" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-orientation" => "props",
+            "data-readonly" => "state",
+            "data-slider-control" => "props",
+            "dir" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:control"
         },
         "draggingIndicator" => %{
-          "data-orientation" => "props",
-          "data-slider-dragging-indicator" => "props",
-          "data-state" => "state",
-          "dir" => "structure",
-          "hidden" => "state",
-          "role" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-orientation" => "props",
+            "data-slider-dragging-indicator" => "props",
+            "data-state" => "state",
+            "dir" => "structure",
+            "hidden" => "state",
+            "role" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:dragging-indicator",
+          paint: %{"role" => "presentation"}
         },
         "hiddenInput" => %{
-          "data-slider-hidden-input" => "props",
-          "disabled" => "structure",
-          "form" => "structure",
-          "hidden" => "state",
-          "id" => "structure",
-          "name" => "structure",
-          "type" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "data-slider-hidden-input" => "props",
+            "disabled" => "structure",
+            "form" => "structure",
+            "hidden" => "state",
+            "id" => "structure",
+            "name" => "structure",
+            "type" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:input:{{index}}",
+          paint: %{"type" => "text"}
         },
         "label" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-orientation" => "props",
-          "data-readonly" => "state",
-          "data-slider-label" => "props",
-          "dir" => "structure",
-          "for" => "structure",
-          "id" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-orientation" => "props",
+            "data-readonly" => "state",
+            "data-slider-label" => "props",
+            "dir" => "structure",
+            "for" => "structure",
+            "id" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:label"
         },
         "marker" => %{
-          "data-disabled" => "state",
-          "data-orientation" => "props",
-          "data-slider-marker" => "props",
-          "data-state" => "state",
-          "data-value" => "props",
-          "dir" => "structure",
-          "role" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-orientation" => "props",
+            "data-slider-marker" => "props",
+            "data-state" => "state",
+            "data-value" => "props",
+            "dir" => "structure",
+            "role" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:marker",
+          paint: %{"role" => "presentation"}
         },
         "markerGroup" => %{
-          "aria-hidden" => "structure",
-          "data-orientation" => "props",
-          "data-slider-marker-group" => "props",
-          "dir" => "structure",
-          "role" => "structure",
-          "style" => "state"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-orientation" => "props",
+            "data-slider-marker-group" => "props",
+            "dir" => "structure",
+            "role" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:marker-group",
+          paint: %{"role" => "presentation"}
         },
         "range" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-orientation" => "props",
-          "data-readonly" => "state",
-          "data-slider-range" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-orientation" => "props",
+            "data-readonly" => "state",
+            "data-slider-range" => "props",
+            "dir" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:range"
         },
         "root" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-orientation" => "props",
-          "data-readonly" => "state",
-          "data-slider-root" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-orientation" => "props",
+            "data-readonly" => "state",
+            "data-slider-root" => "props",
+            "dir" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:root"
         },
         "thumb" => %{
-          "aria-disabled" => "state",
-          "aria-invalid" => "state",
-          "aria-labelledby" => "structure",
-          "aria-orientation" => "structure",
-          "aria-readonly" => "state",
-          "aria-valuemax" => "state",
-          "aria-valuemin" => "state",
-          "aria-valuenow" => "state",
-          "aria-valuetext" => "state",
-          "data-disabled" => "state",
-          "data-index" => "props",
-          "data-invalid" => "state",
-          "data-orientation" => "props",
-          "data-readonly" => "state",
-          "data-slider-thumb" => "props",
-          "dir" => "structure",
-          "draggable" => "state",
-          "role" => "structure",
-          "style" => "state",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-disabled" => "state",
+            "aria-invalid" => "state",
+            "aria-labelledby" => "structure",
+            "aria-orientation" => "structure",
+            "aria-readonly" => "state",
+            "aria-valuemax" => "state",
+            "aria-valuemin" => "state",
+            "aria-valuenow" => "state",
+            "aria-valuetext" => "state",
+            "data-disabled" => "state",
+            "data-index" => "props",
+            "data-invalid" => "state",
+            "data-orientation" => "props",
+            "data-readonly" => "state",
+            "data-slider-thumb" => "props",
+            "dir" => "structure",
+            "draggable" => "state",
+            "role" => "structure",
+            "style" => "state",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:thumb",
+          paint: %{"aria-orientation" => "horizontal", "role" => "slider"}
         },
         "track" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-orientation" => "props",
-          "data-readonly" => "state",
-          "data-slider-track" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-orientation" => "props",
+            "data-readonly" => "state",
+            "data-slider-track" => "props",
+            "dir" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:track"
         },
         "valueText" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-orientation" => "props",
-          "data-readonly" => "state",
-          "data-slider-value-text" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-orientation" => "props",
+            "data-readonly" => "state",
+            "data-slider-value-text" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:value-text"
         }
       }
     },
@@ -2238,59 +3090,75 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/switch",
       parts: %{
         "control" => %{
-          "aria-hidden" => "structure",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-required" => "state",
-          "data-state" => "state",
-          "data-switch-control" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-required" => "state",
+            "data-state" => "state",
+            "data-switch-control" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:control"
         },
         "hiddenInput" => %{
-          "aria-invalid" => "state",
-          "aria-labelledby" => "structure",
-          "checked" => "structure",
-          "data-switch-hidden-input" => "props",
-          "disabled" => "structure",
-          "form" => "structure",
-          "id" => "structure",
-          "name" => "structure",
-          "required" => "structure",
-          "role" => "structure",
-          "style" => "state",
-          "type" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "aria-invalid" => "state",
+            "aria-labelledby" => "structure",
+            "checked" => "structure",
+            "data-switch-hidden-input" => "props",
+            "disabled" => "structure",
+            "form" => "structure",
+            "id" => "structure",
+            "name" => "structure",
+            "required" => "structure",
+            "role" => "structure",
+            "style" => "state",
+            "type" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:input",
+          paint: %{"role" => "switch", "type" => "checkbox"}
         },
         "label" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-required" => "state",
-          "data-state" => "state",
-          "data-switch-label" => "props",
-          "dir" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-required" => "state",
+            "data-state" => "state",
+            "data-switch-label" => "props",
+            "dir" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:label"
         },
         "root" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-required" => "state",
-          "data-state" => "state",
-          "data-switch-root" => "props",
-          "dir" => "structure",
-          "for" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-required" => "state",
+            "data-state" => "state",
+            "data-switch-root" => "props",
+            "dir" => "structure",
+            "for" => "structure"
+          },
+          id: "{{id}}:root"
         },
         "thumb" => %{
-          "aria-hidden" => "structure",
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-required" => "state",
-          "data-state" => "state",
-          "data-switch-thumb" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-required" => "state",
+            "data-state" => "state",
+            "data-switch-thumb" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:thumb"
         }
       }
     },
@@ -2298,50 +3166,68 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/tabs",
       parts: %{
         "content" => %{
-          "aria-labelledby" => "structure",
-          "data-activation-direction" => "props",
-          "data-orientation" => "props",
-          "data-tabs-content" => "props",
-          "data-value" => "props",
-          "dir" => "structure",
-          "hidden" => "state",
-          "id" => "structure",
-          "role" => "structure",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-labelledby" => "structure",
+            "data-activation-direction" => "props",
+            "data-orientation" => "props",
+            "data-tabs-content" => "props",
+            "data-value" => "props",
+            "dir" => "structure",
+            "hidden" => "state",
+            "id" => "structure",
+            "role" => "structure",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:content:{{value}}",
+          paint: %{"role" => "tabpanel"}
         },
         "indicator" => %{
-          "data-activation-direction" => "props",
-          "data-orientation" => "props",
-          "data-tabs-indicator" => "props",
-          "dir" => "structure",
-          "hidden" => "state",
-          "style" => "state"
+          attrs: %{
+            "data-activation-direction" => "props",
+            "data-orientation" => "props",
+            "data-tabs-indicator" => "props",
+            "dir" => "structure",
+            "hidden" => "state",
+            "style" => "state"
+          },
+          id: "{{id}}:indicator"
         },
         "list" => %{
-          "aria-orientation" => "structure",
-          "data-activation-direction" => "props",
-          "data-orientation" => "props",
-          "data-tabs-list" => "props",
-          "dir" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "aria-orientation" => "structure",
+            "data-activation-direction" => "props",
+            "data-orientation" => "props",
+            "data-tabs-list" => "props",
+            "dir" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:list",
+          paint: %{"aria-orientation" => "horizontal", "role" => "tablist"}
         },
         "root" => %{
-          "data-activation-direction" => "props",
-          "data-orientation" => "props",
-          "data-tabs-root" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-activation-direction" => "props",
+            "data-orientation" => "props",
+            "data-tabs-root" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:root"
         },
         "trigger" => %{
-          "aria-selected" => "state",
-          "data-activation-direction" => "props",
-          "data-orientation" => "props",
-          "data-tabs-trigger" => "props",
-          "data-value" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure",
-          "tabindex" => "state",
-          "type" => "structure"
+          attrs: %{
+            "aria-selected" => "state",
+            "data-activation-direction" => "props",
+            "data-orientation" => "props",
+            "data-tabs-trigger" => "props",
+            "data-value" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure",
+            "tabindex" => "state",
+            "type" => "structure"
+          },
+          id: "{{id}}:trigger:{{value}}",
+          paint: %{"aria-selected" => "false", "role" => "tab", "type" => "button"}
         }
       }
     },
@@ -2349,104 +3235,140 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/tags-input",
       parts: %{
         "clearTrigger" => %{
-          "aria-label" => "structure",
-          "data-readonly" => "state",
-          "data-tags-input-clear-trigger" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "hidden" => "state",
-          "type" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-readonly" => "state",
+            "data-tags-input-clear-trigger" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "hidden" => "state",
+            "type" => "structure"
+          },
+          id: "{{id}}:clear-trigger",
+          paint: %{"type" => "button"}
         },
         "control" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-tags-input-control" => "props",
-          "dir" => "structure",
-          "tabindex" => "state"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-tags-input-control" => "props",
+            "dir" => "structure",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:control"
         },
         "hiddenInput" => %{
-          "data-tags-input-hidden-input" => "props",
-          "disabled" => "structure",
-          "form" => "structure",
-          "hidden" => "state",
-          "id" => "structure",
-          "name" => "structure",
-          "readonly" => "structure",
-          "required" => "structure",
-          "type" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "data-tags-input-hidden-input" => "props",
+            "disabled" => "structure",
+            "form" => "structure",
+            "hidden" => "state",
+            "id" => "structure",
+            "name" => "structure",
+            "readonly" => "structure",
+            "required" => "structure",
+            "type" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:hidden-input",
+          paint: %{"type" => "text"}
         },
         "input" => %{
-          "aria-invalid" => "state",
-          "autocapitalize" => "structure",
-          "autocomplete" => "structure",
-          "autocorrect" => "structure",
-          "data-empty" => "props",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-tags-input-input" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "enterkeyhint" => "structure",
-          "id" => "structure",
-          "value" => "structure"
+          attrs: %{
+            "aria-invalid" => "state",
+            "autocapitalize" => "structure",
+            "autocomplete" => "structure",
+            "autocorrect" => "structure",
+            "data-empty" => "props",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-tags-input-input" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "enterkeyhint" => "structure",
+            "id" => "structure",
+            "value" => "structure"
+          },
+          id: "{{id}}:input"
         },
         "item" => %{
-          "data-disabled" => "state",
-          "data-tags-input-item" => "props",
-          "data-value" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-tags-input-item" => "props",
+            "data-value" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:item"
         },
         "itemInput" => %{
-          "aria-label" => "structure",
-          "data-tags-input-item-input" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "hidden" => "state",
-          "id" => "structure",
-          "tabindex" => "state",
-          "value" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-tags-input-item-input" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "hidden" => "state",
+            "id" => "structure",
+            "tabindex" => "state",
+            "value" => "structure"
+          },
+          id: "{{id}}:tag:{{value}}:{{index}}-input"
         },
         "itemPreview" => %{
-          "data-disabled" => "state",
-          "data-tags-input-item-preview" => "props",
-          "data-value" => "props",
-          "dir" => "structure",
-          "hidden" => "state",
-          "id" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-tags-input-item-preview" => "props",
+            "data-value" => "props",
+            "dir" => "structure",
+            "hidden" => "state",
+            "id" => "structure"
+          },
+          id: "{{id}}:tag:{{value}}:{{index}}"
         },
         "itemRemoveTrigger" => %{
-          "aria-disabled" => "state",
-          "aria-label" => "structure",
-          "data-disabled" => "state",
-          "data-tags-input-item-remove-trigger" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "tabindex" => "state",
-          "type" => "structure"
+          attrs: %{
+            "aria-disabled" => "state",
+            "aria-label" => "structure",
+            "data-disabled" => "state",
+            "data-tags-input-item-remove-trigger" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "tabindex" => "state",
+            "type" => "structure"
+          },
+          id: "{{id}}:item-remove-trigger",
+          paint: %{"type" => "button"}
         },
         "itemText" => %{
-          "data-disabled" => "state",
-          "data-tags-input-item-text" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-tags-input-item-text" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:item-text"
         },
         "label" => %{
-          "data-disabled" => "state",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-required" => "state",
-          "data-tags-input-label" => "props",
-          "dir" => "structure",
-          "for" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-required" => "state",
+            "data-tags-input-label" => "props",
+            "dir" => "structure",
+            "for" => "structure"
+          },
+          id: "{{id}}:label"
         },
         "root" => %{
-          "data-disabled" => "state",
-          "data-empty" => "props",
-          "data-invalid" => "state",
-          "data-readonly" => "state",
-          "data-tags-input-root" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-empty" => "props",
+            "data-invalid" => "state",
+            "data-readonly" => "state",
+            "data-tags-input-root" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:root"
         }
       }
     },
@@ -2454,86 +3376,138 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/timer",
       parts: %{
         "actionTrigger" => %{
-          "data-timer-action-trigger" => "props",
-          "hidden" => "state",
-          "type" => "structure"
+          attrs: %{
+            "data-timer-action-trigger" => "props",
+            "hidden" => "state",
+            "type" => "structure"
+          },
+          id: "{{id}}:action-trigger",
+          paint: %{"type" => "button"}
         },
         "area" => %{
-          "aria-atomic" => "state",
-          "aria-label" => "structure",
-          "data-timer-area" => "props",
-          "id" => "structure",
-          "role" => "structure"
+          attrs: %{
+            "aria-atomic" => "state",
+            "aria-label" => "structure",
+            "data-timer-area" => "props",
+            "id" => "structure",
+            "role" => "structure"
+          },
+          id: "{{id}}:area",
+          paint: %{"role" => "timer"}
         },
-        "control" => %{"data-timer-control" => "props"},
-        "item" => %{"data-timer-item" => "props", "data-type" => "props", "style" => "state"},
-        "itemLabel" => %{"data-timer-item-label" => "props", "data-type" => "props"},
-        "itemValue" => %{"data-timer-item-value" => "props", "data-type" => "props"},
-        "root" => %{"data-timer-root" => "props"},
-        "separator" => %{"aria-hidden" => "structure", "data-timer-separator" => "props"}
+        "control" => %{attrs: %{"data-timer-control" => "props"}, id: "{{id}}:control"},
+        "item" => %{
+          attrs: %{"data-timer-item" => "props", "data-type" => "props", "style" => "state"},
+          id: "{{id}}:item"
+        },
+        "itemLabel" => %{
+          attrs: %{"data-timer-item-label" => "props", "data-type" => "props"},
+          id: "{{id}}:item-label"
+        },
+        "itemValue" => %{
+          attrs: %{"data-timer-item-value" => "props", "data-type" => "props"},
+          id: "{{id}}:item-value"
+        },
+        "root" => %{attrs: %{"data-timer-root" => "props"}, id: "{{id}}:root"},
+        "separator" => %{
+          attrs: %{"aria-hidden" => "structure", "data-timer-separator" => "props"},
+          id: "{{id}}:separator"
+        }
       }
     },
     "toast" => %{
       package: "@zag-js/toast",
       parts: %{
-        "actionTrigger" => %{"data-toast-action-trigger" => "props", "type" => "structure"},
+        "actionTrigger" => %{
+          attrs: %{"data-toast-action-trigger" => "props", "type" => "structure"},
+          id: "{{id}}:action-trigger",
+          paint: %{"type" => "button"}
+        },
         "closeTrigger" => %{
-          "aria-label" => "structure",
-          "data-toast-close-trigger" => "props",
-          "type" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-toast-close-trigger" => "props",
+            "type" => "structure"
+          },
+          id: "{{id}}:close-trigger",
+          paint: %{"type" => "button"}
         },
         "content" => %{
-          "data-sibling" => "props",
-          "data-stack" => "props",
-          "data-state" => "state",
-          "data-toast-content" => "props"
+          attrs: %{
+            "data-sibling" => "props",
+            "data-stack" => "props",
+            "data-state" => "state",
+            "data-toast-content" => "props"
+          },
+          id: "{{id}}:content"
         },
-        "description" => %{"data-toast-description" => "props", "id" => "structure"},
+        "description" => %{
+          attrs: %{"data-toast-description" => "props", "id" => "structure"},
+          id: "{{id}}:description"
+        },
         "group" => %{
-          "aria-label" => "structure",
-          "data-align" => "props",
-          "data-placement" => "state",
-          "data-side" => "props",
-          "data-toast-group" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure",
-          "style" => "state",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-align" => "props",
+            "data-placement" => "state",
+            "data-side" => "props",
+            "data-toast-group" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure",
+            "style" => "state",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:group",
+          paint: %{"role" => "region"}
         },
         "root" => %{
-          "aria-labelledby" => "structure",
-          "data-align" => "props",
-          "data-placement" => "state",
-          "data-sibling" => "props",
-          "data-side" => "props",
-          "data-stack" => "props",
-          "data-state" => "state",
-          "data-toast-root" => "props",
-          "data-type" => "props",
-          "dir" => "structure",
-          "role" => "structure",
-          "style" => "state",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-labelledby" => "structure",
+            "data-align" => "props",
+            "data-placement" => "state",
+            "data-sibling" => "props",
+            "data-side" => "props",
+            "data-stack" => "props",
+            "data-state" => "state",
+            "data-toast-root" => "props",
+            "data-type" => "props",
+            "dir" => "structure",
+            "role" => "structure",
+            "style" => "state",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:root",
+          paint: %{"role" => "group"}
         },
-        "title" => %{"data-toast-title" => "props", "id" => "structure"}
+        "title" => %{
+          attrs: %{"data-toast-title" => "props", "id" => "structure"},
+          id: "{{id}}:title"
+        }
       }
     },
     "toggle" => %{
       package: "@zag-js/toggle",
       parts: %{
         "indicator" => %{
-          "data-disabled" => "state",
-          "data-pressed" => "state",
-          "data-toggle-indicator" => "props"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-pressed" => "state",
+            "data-toggle-indicator" => "props"
+          },
+          id: "{{id}}:indicator"
         },
         "root" => %{
-          "aria-pressed" => "state",
-          "data-disabled" => "state",
-          "data-pressed" => "state",
-          "data-toggle-root" => "props",
-          "disabled" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-pressed" => "state",
+            "data-disabled" => "state",
+            "data-pressed" => "state",
+            "data-toggle-root" => "props",
+            "disabled" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:root",
+          paint: %{"type" => "button"}
         }
       }
     },
@@ -2541,26 +3515,34 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/toggle-group",
       parts: %{
         "item" => %{
-          "aria-pressed" => "state",
-          "data-disabled" => "state",
-          "data-orientation" => "props",
-          "data-pressed" => "state",
-          "data-toggle-group-item" => "props",
-          "data-value" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "id" => "structure",
-          "tabindex" => "state",
-          "type" => "structure"
+          attrs: %{
+            "aria-pressed" => "state",
+            "data-disabled" => "state",
+            "data-orientation" => "props",
+            "data-pressed" => "state",
+            "data-toggle-group-item" => "props",
+            "data-value" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "id" => "structure",
+            "tabindex" => "state",
+            "type" => "structure"
+          },
+          id: "{{id}}:{{value}}",
+          paint: %{"type" => "button"}
         },
         "root" => %{
-          "data-disabled" => "state",
-          "data-orientation" => "props",
-          "data-toggle-group-root" => "props",
-          "dir" => "structure",
-          "role" => "structure",
-          "style" => "state",
-          "tabindex" => "state"
+          attrs: %{
+            "data-disabled" => "state",
+            "data-orientation" => "props",
+            "data-toggle-group-root" => "props",
+            "dir" => "structure",
+            "role" => "structure",
+            "style" => "state",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:root",
+          paint: %{"role" => "group"}
         }
       }
     },
@@ -2568,51 +3550,62 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/tooltip",
       parts: %{
         "arrow" => %{
-          "data-state" => "state",
-          "data-tooltip-arrow" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-state" => "state",
+            "data-tooltip-arrow" => "props",
+            "dir" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:arrow"
         },
         "arrowTip" => %{
-          "data-tooltip-arrow-tip" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{"data-tooltip-arrow-tip" => "props", "dir" => "structure", "style" => "state"},
+          id: "{{id}}:arrow-tip"
         },
         "content" => %{
-          "data-align" => "props",
-          "data-placement" => "state",
-          "data-side" => "props",
-          "data-state" => "state",
-          "data-tooltip-content" => "props",
-          "data-value" => "props",
-          "dir" => "structure",
-          "hidden" => "state",
-          "id" => "structure",
-          "role" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-align" => "props",
+            "data-placement" => "state",
+            "data-side" => "props",
+            "data-state" => "state",
+            "data-tooltip-content" => "props",
+            "data-value" => "props",
+            "dir" => "structure",
+            "hidden" => "state",
+            "id" => "structure",
+            "role" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:content",
+          paint: %{"role" => "tooltip"}
         },
         "positioner" => %{
-          "data-tooltip-positioner" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{"data-tooltip-positioner" => "props", "dir" => "structure", "style" => "state"},
+          id: "{{id}}:positioner"
         },
         "trigger" => %{
-          "aria-describedby" => "structure",
-          "data-expanded" => "state",
-          "data-state" => "state",
-          "data-tooltip-trigger" => "props",
-          "data-value" => "props",
-          "dir" => "structure",
-          "id" => "structure"
+          attrs: %{
+            "aria-describedby" => "structure",
+            "data-expanded" => "state",
+            "data-state" => "state",
+            "data-tooltip-trigger" => "props",
+            "data-value" => "props",
+            "dir" => "structure",
+            "id" => "structure"
+          },
+          id: "{{id}}:trigger"
         },
         "viewport" => %{
-          "data-align" => "props",
-          "data-side" => "props",
-          "data-state" => "state",
-          "data-tooltip-viewport" => "props",
-          "dir" => "structure",
-          "hidden" => "state",
-          "style" => "state"
+          attrs: %{
+            "data-align" => "props",
+            "data-side" => "props",
+            "data-state" => "state",
+            "data-tooltip-viewport" => "props",
+            "dir" => "structure",
+            "hidden" => "state",
+            "style" => "state"
+          },
+          id: "{{id}}:viewport"
         }
       }
     },
@@ -2620,97 +3613,143 @@ defmodule Corex.Spec.Data do
       package: "@zag-js/tree-view",
       parts: %{
         "cell" => %{
-          "data-tree-view-cell" => "props",
-          "data-value" => "props",
-          "role" => "structure"
+          attrs: %{
+            "data-tree-view-cell" => "props",
+            "data-value" => "props",
+            "role" => "structure"
+          },
+          id: "{{id}}:cell",
+          paint: %{"role" => "gridcell"}
         },
-        "indentGuide" => %{"data-depth" => "props", "data-tree-view-indent-guide" => "props"},
-        "label" => %{"data-tree-view-label" => "props", "dir" => "structure", "id" => "structure"},
+        "indentGuide" => %{
+          attrs: %{"data-depth" => "props", "data-tree-view-indent-guide" => "props"},
+          id: "{{id}}:indent-guide"
+        },
+        "label" => %{
+          attrs: %{"data-tree-view-label" => "props", "dir" => "structure", "id" => "structure"},
+          id: "{{id}}:label"
+        },
         "node" => %{
-          "aria-expanded" => "state",
-          "aria-level" => "state",
-          "aria-posinset" => "state",
-          "aria-selected" => "state",
-          "aria-setsize" => "state",
-          "data-branch" => "props",
-          "data-depth" => "props",
-          "data-focus" => "state",
-          "data-path" => "props",
-          "data-state" => "state",
-          "data-tree-view-node" => "props",
-          "data-value" => "props",
-          "dir" => "structure",
-          "id" => "structure",
-          "role" => "structure",
-          "style" => "state",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-expanded" => "state",
+            "aria-level" => "state",
+            "aria-posinset" => "state",
+            "aria-selected" => "state",
+            "aria-setsize" => "state",
+            "data-branch" => "props",
+            "data-depth" => "props",
+            "data-focus" => "state",
+            "data-path" => "props",
+            "data-state" => "state",
+            "data-tree-view-node" => "props",
+            "data-value" => "props",
+            "dir" => "structure",
+            "id" => "structure",
+            "role" => "structure",
+            "style" => "state",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:node:{{value}}",
+          paint: %{"aria-expanded" => "false", "aria-selected" => "false", "role" => "row"}
         },
         "nodeCheckbox" => %{
-          "aria-checked" => "state",
-          "aria-label" => "structure",
-          "data-state" => "state",
-          "data-tree-view-node-checkbox" => "props",
-          "role" => "structure",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-checked" => "state",
+            "aria-label" => "structure",
+            "data-state" => "state",
+            "data-tree-view-node-checkbox" => "props",
+            "role" => "structure",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:node-checkbox",
+          paint: %{"role" => "checkbox"}
         },
         "nodeExpandTrigger" => %{
-          "aria-hidden" => "structure",
-          "data-state" => "state",
-          "data-tree-view-node-expand-trigger" => "props",
-          "data-value" => "props",
-          "dir" => "structure",
-          "disabled" => "structure",
-          "role" => "structure",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-state" => "state",
+            "data-tree-view-node-expand-trigger" => "props",
+            "data-value" => "props",
+            "dir" => "structure",
+            "disabled" => "structure",
+            "role" => "structure",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:node-expand-trigger",
+          paint: %{"role" => "button"}
         },
         "nodeGroup" => %{
-          "data-depth" => "props",
-          "data-path" => "props",
-          "data-state" => "state",
-          "data-tree-view-node-group" => "props",
-          "data-value" => "props",
-          "dir" => "structure",
-          "style" => "state"
+          attrs: %{
+            "data-depth" => "props",
+            "data-path" => "props",
+            "data-state" => "state",
+            "data-tree-view-node-group" => "props",
+            "data-value" => "props",
+            "dir" => "structure",
+            "style" => "state"
+          },
+          id: "{{id}}:node-group"
         },
         "nodeGroupContent" => %{
-          "data-depth" => "props",
-          "data-path" => "props",
-          "data-state" => "state",
-          "data-tree-view-node-group-content" => "props",
-          "data-value" => "props",
-          "dir" => "structure",
-          "hidden" => "state",
-          "role" => "structure"
+          attrs: %{
+            "data-depth" => "props",
+            "data-path" => "props",
+            "data-state" => "state",
+            "data-tree-view-node-group-content" => "props",
+            "data-value" => "props",
+            "dir" => "structure",
+            "hidden" => "state",
+            "role" => "structure"
+          },
+          id: "{{id}}:node-group-content",
+          paint: %{"role" => "group"}
         },
         "nodeIndicator" => %{
-          "aria-hidden" => "structure",
-          "data-focus" => "state",
-          "data-state" => "state",
-          "data-tree-view-node-indicator" => "props",
-          "data-type" => "props",
-          "hidden" => "state"
+          attrs: %{
+            "aria-hidden" => "structure",
+            "data-focus" => "state",
+            "data-state" => "state",
+            "data-tree-view-node-indicator" => "props",
+            "data-type" => "props",
+            "hidden" => "state"
+          },
+          id: "{{id}}:node-indicator"
         },
         "nodeRenameInput" => %{
-          "aria-label" => "structure",
-          "data-tree-view-node-rename-input" => "props",
-          "hidden" => "state",
-          "id" => "structure",
-          "type" => "structure"
+          attrs: %{
+            "aria-label" => "structure",
+            "data-tree-view-node-rename-input" => "props",
+            "hidden" => "state",
+            "id" => "structure",
+            "type" => "structure"
+          },
+          id: "{{id}}:rename-input:{{value}}",
+          paint: %{"type" => "text"}
         },
         "nodeText" => %{
-          "data-focus" => "state",
-          "data-state" => "state",
-          "data-tree-view-node-text" => "props",
-          "dir" => "structure"
+          attrs: %{
+            "data-focus" => "state",
+            "data-state" => "state",
+            "data-tree-view-node-text" => "props",
+            "dir" => "structure"
+          },
+          id: "{{id}}:node-text"
         },
-        "root" => %{"data-tree-view-root" => "props", "dir" => "structure"},
+        "root" => %{
+          attrs: %{"data-tree-view-root" => "props", "dir" => "structure"},
+          id: "{{id}}:root"
+        },
         "tree" => %{
-          "aria-label" => "structure",
-          "aria-labelledby" => "structure",
-          "data-tree-view-tree" => "props",
-          "dir" => "structure",
-          "role" => "structure",
-          "tabindex" => "state"
+          attrs: %{
+            "aria-label" => "structure",
+            "aria-labelledby" => "structure",
+            "data-tree-view-tree" => "props",
+            "dir" => "structure",
+            "role" => "structure",
+            "tabindex" => "state"
+          },
+          id: "{{id}}:tree",
+          paint: %{"role" => "treegrid"}
         }
       }
     }

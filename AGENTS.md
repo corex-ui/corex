@@ -50,6 +50,7 @@ below only capture non-obvious, durable caveats for this environment.
 ### Where things are
 
 - Root library `corex` (repo root): `mix test`, `mix lint`, `mix assets.build`.
+- Component specs: `node assets/scripts/spec-gen.mjs` and `pnpm run check:spec`.
 - `e2e/`: Phoenix demo + browser/a11y tests. `design/`, `mcp/`, `installer/`,
   `integration_test/` are separate Mix projects (each needs its own `mix deps.get`).
 - `mix ci` (repo root) runs the packages + JS gate; e2e and integration_test are separate

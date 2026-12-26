@@ -7,7 +7,7 @@ How to pull a newer Corex release into your app and refresh design assets.
 In `mix.exs`:
 
 ```elixir
-{:corex, "~> 0.2.0"}
+{:corex, "~> 0.3.0"}
 ```
 
 `~> 0.2.0` keeps you on **0.2.x**. Then:
@@ -41,7 +41,7 @@ Design and MCP are separate Hex packages (they no longer ship inside `corex`).
 **Design** (tokens, themes, component CSS):
 
 ```elixir
-{:corex_design, "~> 0.2", runtime: false}
+{:corex_design, "~> 0.3", runtime: false}
 ```
 
 Do not add `:corex_design` to `compilers`. Design CSS is an asset step: add `"corex.design.build"` to `assets.build` / `assets.deploy` (see [Manual installation](manual_installation.html)). If an earlier 0.2.x scaffold put `:corex_design` in `compilers`, remove it. After that, `mix compile` no longer regenerates `assets/corex/` — re-run `mix corex.design.build` (or `mix assets.build`) when config or tokens change.
@@ -51,7 +51,7 @@ Do not add `:corex_design` to `compilers`. Design CSS is an asset step: add `"co
 **MCP** (AI discovery; never enable in `:prod`):
 
 ```elixir
-{:corex_mcp, "~> 0.2", only: [:dev, :test]}
+{:corex_mcp, "~> 0.3", only: [:dev, :test]}
 ```
 
 Keep `plug Corex.MCP` on the endpoint. Move any `config :corex, mcp_*` / MCP `debug` settings to `config :corex_mcp` (`mcp_root`, `mcp_verbose_errors`, `debug`). See [MCP](MCP.html).

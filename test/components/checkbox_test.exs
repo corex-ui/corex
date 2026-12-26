@@ -218,7 +218,7 @@ defmodule Corex.CheckboxTest do
     test "returns root attributes" do
       assigns = %{id: "test-checkbox", dir: "ltr", checked: false, orientation: "horizontal"}
       result = Connect.root(assigns)
-      assert result["id"] == "checkbox:test-checkbox"
+      assert result["id"] == "test-checkbox:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-checkbox-root"] != nil
       assert result["data-state"] == "unchecked"
@@ -263,7 +263,7 @@ defmodule Corex.CheckboxTest do
       }
 
       result = Connect.hidden_input(assigns)
-      assert result["id"] == "checkbox:test-checkbox:input"
+      assert result["id"] == "test-checkbox:input"
       assert result["type"] == "checkbox"
       assert result["value"] == "true"
     end
@@ -273,7 +273,7 @@ defmodule Corex.CheckboxTest do
     test "returns control attributes" do
       assigns = %{id: "test-checkbox", dir: "ltr", checked: false}
       result = Connect.control(assigns)
-      assert result["id"] == "checkbox:test-checkbox:control"
+      assert result["id"] == "test-checkbox:control"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
     end
   end
@@ -282,7 +282,7 @@ defmodule Corex.CheckboxTest do
     test "returns label attributes" do
       assigns = %{id: "test-checkbox", dir: "ltr", checked: false}
       result = Connect.label(assigns)
-      assert result["id"] == "checkbox:test-checkbox:label"
+      assert result["id"] == "test-checkbox:label"
       assert result["data-checkbox-label"] != nil
     end
   end
@@ -291,7 +291,7 @@ defmodule Corex.CheckboxTest do
     test "returns indicator attributes" do
       assigns = %{id: "test-checkbox", dir: "ltr", checked: false}
       result = Connect.indicator(assigns)
-      assert result["id"] == "checkbox:test-checkbox:indicator"
+      assert result["id"] == "test-checkbox:indicator"
       assert result["data-checkbox-indicator"] != nil
       assert result["data-state"] == "unchecked"
     end
@@ -307,7 +307,7 @@ defmodule Corex.CheckboxTest do
     test "returns indeterminate surface attributes" do
       assigns = %{id: "test-checkbox", dir: "ltr", checked: false}
       result = Connect.indeterminate(assigns)
-      assert result["id"] == "checkbox:test-checkbox:indeterminate"
+      assert result["id"] == "test-checkbox:indeterminate"
       assert result["data-checkbox-indeterminate"] != nil
       assert result["data-state"] == "unchecked"
     end

@@ -2,7 +2,11 @@ import { Collapsible } from "../components/collapsible";
 import type { OpenChangeDetails } from "@zag-js/collapsible";
 
 import { getBoolean, getDir, getString, canPushEvent } from "../lib/util";
-import { bindOpen, readUpdatedOpen } from "../lib/prop-bindings";
+import { bindProps, readUpdatedProps, type SpecBindings } from "../lib/prop-bindings";
+
+const OPEN_BINDINGS: SpecBindings = {
+  bindings: [{ prop: "open", attr: "open", defaultAttr: "defaultOpen", kind: "boolean" }],
+};
 import {
   idMatches,
   notifyChange,
@@ -36,7 +40,7 @@ const CollapsibleHook = createZagLiveHook<CollapsibleHookState, Collapsible>({
 
     const collapsible = new Collapsible(el, {
       id: el.id,
-      ...bindOpen(el),
+      ...bindProps(el, OPEN_BINDINGS),
       disabled: getBoolean(el, "disabled"),
       dir: getDir(el),
       onOpenChange: (details: OpenChangeDetails) => {
@@ -86,7 +90,7 @@ const CollapsibleHook = createZagLiveHook<CollapsibleHookState, Collapsible>({
   },
 
   update(hook, collapsible) {
-    const openPatch = readUpdatedOpen(hook.el, hook.beforeAttrs);
+    const openPatch = readUpdatedProps(hook.el, OPEN_BINDINGS, hook.beforeAttrs);
 
     collapsible.updateProps({
       id: hook.el.id,

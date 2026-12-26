@@ -7,25 +7,32 @@
     "root": {
       "attrs": {
         "data-clipboard-root": "props"
-      }
+      },
+      "id": "{{id}}:root"
     },
     "control": {
       "attrs": {
         "data-clipboard-control": "props"
-      }
+      },
+      "id": "{{id}}:control"
     },
     "trigger": {
       "attrs": {
         "aria-label": "structure",
         "data-clipboard-trigger": "props",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:trigger"
     },
     "indicator": {
       "attrs": {
         "data-clipboard-indicator": "props",
         "hidden": "state"
-      }
+      },
+      "id": "{{id}}:indicator"
     },
     "input": {
       "attrs": {
@@ -34,14 +41,16 @@
         "id": "structure",
         "readonly": "structure",
         "value": "structure"
-      }
+      },
+      "id": "{{id}}:input"
     },
     "label": {
       "attrs": {
         "data-clipboard-label": "props",
         "for": "structure",
         "id": "structure"
-      }
+      },
+      "id": "{{id}}:label"
     }
   }
 }

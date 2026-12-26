@@ -5,7 +5,11 @@ import type { OpenChangeDetails } from "@zag-js/dialog";
 import { anatomy } from "@zag-js/dialog";
 
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
-import { bindOpen, readOpenOrDefault } from "../lib/prop-bindings";
+import { bindProps, readOpenOrDefault, type SpecBindings } from "../lib/prop-bindings";
+
+const OPEN_BINDINGS: SpecBindings = {
+  bindings: [{ prop: "open", attr: "open", defaultAttr: "defaultOpen", kind: "boolean" }],
+};
 import { idMatches, notifyChange, readPayloadId } from "../lib/respond-to";
 import {
   isJsAnimation,
@@ -72,7 +76,7 @@ const DialogHook = createZagLiveHook<DialogHookState, Dialog>({
 
     const dialog = new Dialog(el, {
       ...readDialogLayoutProps(el),
-      ...bindOpen(el),
+      ...bindProps(el, OPEN_BINDINGS),
       "aria-label": dialogInitialAriaLabel(el),
 
       onOpenChange: (details: OpenChangeDetails) => {

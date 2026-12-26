@@ -9,7 +9,8 @@
         "data-avatar-root": "props",
         "data-status": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:root"
     },
     "image": {
       "attrs": {
@@ -17,7 +18,8 @@
         "data-state": "state",
         "dir": "structure",
         "hidden": "state"
-      }
+      },
+      "id": "{{id}}:image"
     },
     "fallback": {
       "attrs": {
@@ -25,7 +27,8 @@
         "data-state": "state",
         "dir": "structure",
         "hidden": "state"
-      }
+      },
+      "id": "{{id}}:fallback"
     }
   }
 }

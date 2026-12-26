@@ -7,17 +7,15 @@ defmodule Corex.RadioGroup.Connect do
   use Corex.Spec.Ignore,
     scope: "radio-group",
     parts: [
-      root: "radio-group:{{id}}",
-      label: "radio-group:{{id}}:label",
-      indicator:
-        {"radio-group:{{id}}:indicator",
-         ["data-orientation", "dir", "id", "hidden", "data-focus"]},
-      item: "radio-group:{{id}}:item:{{value}}",
-      item_text: "radio-group:{{id}}:item-text:{{value}}",
-      item_control: "radio-group:{{id}}:item-control:{{value}}",
-      hidden_input: "radio-group:{{id}}:value-input",
+      :root,
+      :label,
+      :item,
+      :item_text,
+      :item_control,
+      :hidden_input,
+      indicator: {"{{id}}:indicator", ["data-orientation", "dir", "id", "hidden", "data-focus"]},
       item_hidden_input:
-        {"radio-group:{{id}}:item-hidden-input:{{value}}",
+        {"{{id}}:radio-input:{{value}}",
          [
            "checked",
            "disabled",
@@ -34,6 +32,8 @@ defmodule Corex.RadioGroup.Connect do
            "tabindex"
          ]}
     ]
+
+  alias Corex.Spec
 
   alias Corex.FormField
 
@@ -95,13 +95,13 @@ defmodule Corex.RadioGroup.Connect do
       "role" => "radiogroup",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "radio-group:#{assigns.id}",
+      "id" => Spec.id("radio-group", :root, assigns),
       "style" => "position:relative;",
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
     }
 
     if assigns.has_label do
-      Map.put(base, "aria-labelledby", "radio-group:#{assigns.id}:label")
+      Map.put(base, "aria-labelledby", Spec.id("radio-group", :label, assigns))
     else
       base
     end
@@ -113,7 +113,7 @@ defmodule Corex.RadioGroup.Connect do
       "data-radio-group-label" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "radio-group:#{assigns.id}:label"
+      "id" => Spec.id("radio-group", :label, assigns)
     }
   end
 
@@ -123,7 +123,7 @@ defmodule Corex.RadioGroup.Connect do
       "data-radio-group-indicator" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "radio-group:#{assigns.id}:indicator",
+      "id" => Spec.id("radio-group", :indicator, assigns),
       "hidden" => "",
       "style" =>
         "position:absolute;width:0;height:0;overflow:hidden;clip:rect(0,0,0,0);margin:-1px;padding:0;border:0;"
@@ -140,7 +140,7 @@ defmodule Corex.RadioGroup.Connect do
       "data-state" => if(assigns.checked, do: "checked", else: "unchecked"),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "radio-group:#{assigns.id}:item:#{assigns.value}"
+      "id" => Spec.id("radio-group", :item, assigns)
     }
   end
 
@@ -153,7 +153,7 @@ defmodule Corex.RadioGroup.Connect do
       "data-invalid" => presence_attr(assigns.invalid),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "radio-group:#{assigns.id}:item-text:#{assigns.value}"
+      "id" => Spec.id("radio-group", :item_text, assigns)
     }
   end
 
@@ -168,7 +168,7 @@ defmodule Corex.RadioGroup.Connect do
       "data-invalid" => presence_attr(assigns.invalid),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "radio-group:#{assigns.id}:item-control:#{assigns.value}"
+      "id" => Spec.id("radio-group", :item_control, assigns)
     }
   end
 
@@ -185,14 +185,14 @@ defmodule Corex.RadioGroup.Connect do
       "data-radio-group-value-input" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => orientation,
-      "id" => "radio-group:#{assigns.id}:value-input"
+      "id" => "#{assigns.id}:value-input"
     }
   end
 
   @spec item_hidden_input(ItemHiddenInput.t()) :: map()
   def item_hidden_input(assigns) do
     %{
-      "data-radio-group-item-hidden-input" => assigns.id,
+      "data-radio-group-hidden-input" => assigns.id,
       "type" => "radio",
       "form" => assigns.form,
       "value" => assigns.value,
@@ -203,7 +203,7 @@ defmodule Corex.RadioGroup.Connect do
       "data-invalid" => presence_attr(assigns.invalid),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "radio-group:#{assigns.id}:item-hidden-input:#{assigns.value}",
+      "id" => Spec.id("radio-group", :hidden_input, assigns),
       "style" => visually_hidden_style()
     }
     |> maybe_put("name", assigns.name)

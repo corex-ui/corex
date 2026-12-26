@@ -18,8 +18,8 @@ defmodule Corex.PaginationTest do
       assert html =~ ~r/phx-hook="Pagination"/
       assert html =~ ~r/data-pagination-item/
       assert html =~ ~r/data-pagination-part="page"/
-      assert html =~ "pagination:pagination-test:item:1"
-      assert html =~ "pagination:pagination-test:item:5"
+      assert html =~ "pagination-test:item:1"
+      assert html =~ "pagination-test:item:5"
     end
 
     test "marks current page on the server" do

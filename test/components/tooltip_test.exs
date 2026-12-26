@@ -23,7 +23,7 @@ defmodule Corex.TooltipTest do
         )
 
       assert html =~ ~S(data-tooltip-)
-      assert html =~ ~S(id="tooltip:tip-unit:positioner")
+      assert html =~ ~S(id="tip-unit:positioner")
       assert html =~ "Hover"
       assert html =~ "Details"
       assert html =~ ~S(data-tooltip-arrow)
@@ -61,8 +61,8 @@ defmodule Corex.TooltipTest do
           %{}
         )
 
-      assert html =~ ~S(id="tooltip:tip-multi:trigger:x")
-      assert html =~ ~S(id="tooltip:tip-multi:trigger:y")
+      assert html =~ ~S(id="tip-multi:trigger:x")
+      assert html =~ ~S(id="tip-multi:trigger:y")
       assert html =~ ~S(data-value="x")
       assert html =~ ~S(data-value="y")
       assert html =~ "Shared"
@@ -123,11 +123,11 @@ defmodule Corex.TooltipTest do
 
   describe "Connect.trigger_id/2" do
     test "nil value uses single-trigger id suffix" do
-      assert Connect.trigger_id("t1", nil) == "tooltip:t1:trigger"
+      assert Connect.trigger_id("t1", nil) == "t1:trigger"
     end
 
     test "value appends to id" do
-      assert Connect.trigger_id("t1", "v") == "tooltip:t1:trigger:v"
+      assert Connect.trigger_id("t1", "v") == "t1:trigger:v"
     end
   end
 
@@ -259,7 +259,7 @@ defmodule Corex.TooltipTest do
     test "return attrs and ignore JS" do
       base = %{id: "t", dir: "ltr", open: true, disabled: false, orientation: "vertical"}
 
-      assert Connect.positioner(base)["id"] == "tooltip:t:positioner"
+      assert Connect.positioner(base)["id"] == "t:positioner"
       assert Connect.content(base)["data-tooltip-content"] != nil
       assert Connect.arrow(base)["data-tooltip-arrow"] != nil
       assert Connect.arrow_tip(base)["data-tooltip-arrow-tip"] != nil

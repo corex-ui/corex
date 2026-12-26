@@ -10,7 +10,8 @@
         "data-disabled": "state",
         "data-state": "state",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:root"
     },
     "trigger": {
       "attrs": {
@@ -23,7 +24,12 @@
         "disabled": "structure",
         "id": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "aria-expanded": "false",
+        "type": "button"
+      },
+      "id": "{{id}}:trigger"
     },
     "content": {
       "attrs": {
@@ -35,7 +41,8 @@
         "hidden": "state",
         "id": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:content"
     },
     "indicator": {
       "attrs": {
@@ -43,7 +50,8 @@
         "data-disabled": "state",
         "data-state": "state",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:indicator"
     }
   }
 }

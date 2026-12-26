@@ -379,7 +379,7 @@ defmodule Corex.NumberInputTest do
     test "returns root attributes" do
       assigns = %{id: "test-number"}
       result = Connect.root(assigns)
-      assert result["id"] == "number-input:test-number"
+      assert result["id"] == "test-number:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-number-input-root"] != nil
     end
@@ -389,8 +389,8 @@ defmodule Corex.NumberInputTest do
     test "returns label attributes" do
       assigns = %{id: "test-number"}
       result = Connect.label(assigns)
-      assert result["id"] == "number-input:test-number:label"
-      assert result["for"] == "number-input:test-number:input"
+      assert result["id"] == "test-number:label"
+      assert result["for"] == "test-number:input"
     end
   end
 end

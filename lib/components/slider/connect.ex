@@ -7,18 +7,19 @@ defmodule Corex.Slider.Connect do
   use Corex.Spec.Ignore,
     scope: "slider",
     parts: [
-      root: "slider:{{id}}",
-      label: "slider:{{id}}:label",
-      hidden_input:
-        {"slider:{{id}}:input:{{index}}", ~W(id name value disabled type dir form required)},
-      control: "slider:{{id}}:control",
-      track: "slider:{{id}}:track",
-      range: "slider:{{id}}:range",
-      thumb: "slider:{{id}}:thumb:{{index}}",
-      value_text: "slider:{{id}}:value-text",
-      marker_group: "slider:{{id}}:marker-group",
-      marker: "slider:{{id}}:marker:{{value}}"
+      :root,
+      :label,
+      :control,
+      :track,
+      :range,
+      :thumb,
+      :value_text,
+      :marker_group,
+      :marker,
+      hidden_input: {"{{id}}:input:{{index}}", ~W(id name value disabled type dir form required)}
     ]
+
+  alias Corex.Spec
 
   alias Corex.FormField
 
@@ -227,7 +228,7 @@ defmodule Corex.Slider.Connect do
 
     %{
       "data-slider-root" => assigns.id,
-      "id" => "slider:#{assigns.id}",
+      "id" => Spec.id("slider", :root, assigns),
       "dir" => assigns.dir,
       "data-orientation" => orient,
       "style" =>
@@ -250,8 +251,8 @@ defmodule Corex.Slider.Connect do
   def label(assigns) do
     %{
       "data-slider-label" => assigns.id,
-      "id" => "slider:#{assigns.id}:label",
-      "for" => "slider:#{assigns.id}:input:0",
+      "id" => Spec.id("slider", :label, assigns),
+      "for" => Spec.id("slider", :hidden_input, Map.put(assigns, :index, 0)),
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
       "data-disabled" => presence_attr(assigns.disabled),
@@ -269,7 +270,7 @@ defmodule Corex.Slider.Connect do
       "data-index" => Integer.to_string(index),
       "type" => "hidden",
       "disabled" => presence_attr(assigns.disabled),
-      "id" => "slider:#{assigns.id}:input:#{index}",
+      "id" => Spec.id("slider", :hidden_input, assigns),
       "dir" => assigns.dir
     }
     |> maybe_put("name", nonempty_string(assigns.name))
@@ -288,7 +289,7 @@ defmodule Corex.Slider.Connect do
   def control(assigns) do
     %{
       "data-slider-control" => assigns.id,
-      "id" => "slider:#{assigns.id}:control",
+      "id" => Spec.id("slider", :control, assigns),
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
       "data-disabled" => presence_attr(assigns.disabled),
@@ -301,7 +302,7 @@ defmodule Corex.Slider.Connect do
   def track(assigns) do
     %{
       "data-slider-track" => assigns.id,
-      "id" => "slider:#{assigns.id}:track",
+      "id" => Spec.id("slider", :track, assigns),
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
       "data-disabled" => presence_attr(assigns.disabled),
@@ -319,7 +320,7 @@ defmodule Corex.Slider.Connect do
 
     %{
       "data-slider-range" => assigns.id,
-      "id" => "slider:#{assigns.id}:range",
+      "id" => Spec.id("slider", :range, assigns),
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
       "style" => range_style(values, min, max, origin),
@@ -341,7 +342,7 @@ defmodule Corex.Slider.Connect do
     %{
       "data-slider-thumb" => assigns.id,
       "data-index" => Integer.to_string(index),
-      "id" => "slider:#{assigns.id}:thumb:#{index}",
+      "id" => Spec.id("slider", :thumb, Map.put(assigns, :index, index)),
       "dir" => assigns.dir,
       "data-orientation" => orient,
       "role" => "slider",
@@ -361,7 +362,7 @@ defmodule Corex.Slider.Connect do
     %{
       "data-slider-value-text" => assigns.id,
       "dir" => assigns.dir,
-      "id" => "slider:#{assigns.id}:value-text"
+      "id" => Spec.id("slider", :value_text, assigns)
     }
   end
 
@@ -377,7 +378,7 @@ defmodule Corex.Slider.Connect do
     %{
       "data-slider-marker-group" => assigns.id,
       "dir" => assigns.dir,
-      "id" => "slider:#{assigns.id}:marker-group"
+      "id" => Spec.id("slider", :marker_group, assigns)
     }
   end
 
@@ -404,7 +405,7 @@ defmodule Corex.Slider.Connect do
       "data-slider-marker" => assigns.id,
       "data-value" => format_number(assigns.value),
       "data-state" => state,
-      "id" => "slider:#{assigns.id}:marker:#{assigns.value}",
+      "id" => Spec.id("slider", :marker, assigns),
       "dir" => assigns.dir,
       "style" =>
         "#{marker_placement_style(assigns.value, min, max, orient, thumb_alignment)}translate:var(--translate-x) var(--translate-y);#{marker_translate(orient, assigns.dir)}",

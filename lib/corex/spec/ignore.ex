@@ -15,16 +15,13 @@ defmodule Corex.Spec.Ignore do
 
       defmodule Corex.Toggle.Connect do
         use Corex.Component, [:connect]
-        use Corex.Spec.Ignore, scope: "toggle", parts: [root: "toggle:{{id}}"]
+        use Corex.Spec.Ignore, scope: "toggle", parts: [:root, :indicator]
 
         # `ignore_root/1` and `mounted_root/1` are now generated.
       end
 
-  The `:parts` option maps a Zag part name in snake_case to an id template.
-  `item_trigger` looks up Zag's `itemTrigger`. `{{id}}` is replaced with the
-  component id from the assigns. `{{index}}` and `{{value}}` are also
-  substituted, which covers collection parts such as slider thumbs and
-  tree-view rows.
+  The `:parts` option is a list of Zag part names in snake_case. Ids come from
+  `Corex.Spec.id/3`. `item_trigger` looks up Zag's `itemTrigger`.
 
   A part that Zag does not define (a Corex-only node such as the slider's
   hidden input) passes its ignore list explicitly:
@@ -32,8 +29,8 @@ defmodule Corex.Spec.Ignore do
       use Corex.Spec.Ignore,
         scope: "slider",
         parts: [
-          root: "slider:{{id}}",
-          hidden_input: {"slider:{{id}}:input:{{index}}", ~w(id name value disabled type dir form required)}
+          :root,
+          hidden_input: {"{{id}}:input:{{index}}", ~w(id name value disabled type dir form required)}
         ]
   """
 
@@ -54,17 +51,21 @@ defmodule Corex.Spec.Ignore do
     _ = Spec.fetch!(scope)
 
     quoted_parts =
-      for {name, spec} <- parts do
+      for {name, spec} <- normalize_parts(parts) do
         expanded =
           case spec do
             {template, second} ->
               {Macro.expand(template, __CALLER__), Macro.expand(second, __CALLER__)}
+
+            nil ->
+              nil
 
             template ->
               Macro.expand(template, __CALLER__)
           end
 
         {template, ignored} = part_spec(expanded, scope, name)
+        part_name = name
 
         # The function is defined with the caller's part name, so no atom is
         # ever built from a string at runtime.
@@ -73,7 +74,10 @@ defmodule Corex.Spec.Ignore do
           def unquote(:"ignore_#{name}")(assigns) do
             JS.ignore_attributes(
               unquote(ignored),
-              to: Selectors.css_id(Ignore.expand(unquote(template), assigns))
+              to:
+                Selectors.css_id(
+                  Ignore.part_id(unquote(scope), unquote(part_name), unquote(template), assigns)
+                )
             )
           end
         end
@@ -82,6 +86,17 @@ defmodule Corex.Spec.Ignore do
     quote do
       (unquote_splicing(quoted_parts))
     end
+  end
+
+  defp normalize_parts(parts) do
+    Enum.map(parts, fn
+      name when is_atom(name) -> {name, nil}
+      {name, spec} -> {name, spec}
+    end)
+  end
+
+  defp part_spec(nil, scope, name) do
+    {nil, Spec.ignored_attrs(scope, zag_part(name))}
   end
 
   defp part_spec(template, scope, name) when is_binary(template) do
@@ -112,6 +127,14 @@ defmodule Corex.Spec.Ignore do
     |> case do
       [first | rest] -> first <> Enum.map_join(rest, &String.capitalize/1)
     end
+  end
+
+  @doc false
+  @spec part_id(String.t(), atom() | String.t(), String.t() | nil, map()) :: String.t()
+  def part_id(scope, name, nil, assigns), do: Spec.id(scope, name, assigns)
+
+  def part_id(_scope, _name, template, assigns) when is_binary(template) do
+    expand(template, assigns)
   end
 
   @doc """

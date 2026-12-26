@@ -6,14 +6,16 @@ defmodule Corex.FileUpload.Connect do
   use Corex.Spec.Ignore,
     scope: "file-upload",
     parts: [
-      root: "{{id}}:root",
-      label: "{{id}}:label",
-      dropzone: "{{id}}:dropzone",
-      hidden_input: "{{id}}:input",
-      input_sentinel: {"{{id}}:sentinel", ["id", "type", "name", "form", "value"]},
-      trigger: "{{id}}:trigger",
-      item_group: "{{id}}:item-group:{{type}}"
+      :root,
+      :label,
+      :dropzone,
+      :hidden_input,
+      :trigger,
+      :item_group,
+      input_sentinel: {"{{id}}:sentinel", ["id", "type", "name", "form", "value"]}
     ]
+
+  alias Corex.Spec
 
   alias Corex.FormField
 
@@ -78,7 +80,7 @@ defmodule Corex.FileUpload.Connect do
     %{
       "data-file-upload-root" => assigns.id,
       "dir" => Map.get(assigns, :dir),
-      "id" => "#{zid(assigns.id)}:root",
+      "id" => Spec.id("file-upload", :root, assigns),
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
     }
   end
@@ -88,7 +90,7 @@ defmodule Corex.FileUpload.Connect do
     %{
       "data-file-upload-label" => assigns.id,
       "dir" => Map.get(assigns, :dir),
-      "id" => "#{zid(assigns.id)}:label",
+      "id" => Spec.id("file-upload", :label, assigns),
       "for" => "#{zid(assigns.id)}:input"
     }
   end
@@ -97,7 +99,7 @@ defmodule Corex.FileUpload.Connect do
   def dropzone(assigns) do
     %{
       "data-file-upload-dropzone" => assigns.id,
-      "id" => "#{zid(assigns.id)}:dropzone"
+      "id" => Spec.id("file-upload", :dropzone, assigns)
     }
   end
 
@@ -106,7 +108,7 @@ defmodule Corex.FileUpload.Connect do
     base = %{
       "data-file-upload-hidden-input" => assigns.id,
       "type" => "file",
-      "id" => "#{zid(assigns.id)}:input",
+      "id" => Spec.id("file-upload", :hidden_input, assigns),
       "tabindex" => -1,
       "aria-hidden" => true,
       "style" => visually_hidden_style(),
@@ -124,7 +126,7 @@ defmodule Corex.FileUpload.Connect do
       "type" => "hidden",
       "form" => assigns.form,
       "value" => "",
-      "id" => "#{zid(assigns.id)}:sentinel",
+      "id" => "#{assigns.id}:sentinel",
       "data-file-upload-hidden-input-sentinel" => assigns.id,
       "data-corex-file-upload-sentinel" => ""
     }
@@ -144,7 +146,7 @@ defmodule Corex.FileUpload.Connect do
       "data-file-upload-trigger" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "type" => "button",
-      "id" => "#{zid(assigns.id)}:trigger"
+      "id" => Spec.id("file-upload", :trigger, assigns)
     }
   end
 
@@ -154,7 +156,12 @@ defmodule Corex.FileUpload.Connect do
       "data-file-upload-item-group" => assigns.id,
       "data-file-type" => assigns.type,
       "data-type" => assigns.type,
-      "id" => "#{zid(assigns.id)}:item-group:#{assigns.type}",
+      "id" =>
+        Spec.id(
+          "file-upload",
+          :item_group,
+          Map.put(assigns, :group_id, assigns.type || "accepted")
+        ),
       "dir" => Map.get(assigns, :dir),
       "data-disabled" => presence_attr(Map.get(assigns, :disabled, false))
     }

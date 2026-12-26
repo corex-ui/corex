@@ -12,10 +12,10 @@ defmodule Corex.UsageRulesParityTest do
     "Corex.Tree.new/1" => ~W(menu tree_view)
   }
 
-  test "installation skill pins corex ~> 0.2" do
+  test "installation skill pins corex ~> 0.3" do
     body = File.read!(@installation_skill)
-    assert body =~ ~r/\{\:corex,\s*"~>\s*0\.2/
-    refute body =~ ~r/\{\:corex,\s*"~>\s*0\.1/
+    assert body =~ ~r/\{\:corex,\s*"~>\s*0\.3/
+    refute body =~ ~r/\{\:corex,\s*"~>\s*0\.2/
     assert body =~ "mix corex.design.build"
     refute body =~ ~r/mix corex\.design\b(?!\.)/
   end

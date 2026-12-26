@@ -16,7 +16,11 @@
         "role": "structure",
         "style": "state",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "region"
+      },
+      "id": "{{id}}:group"
     },
     "root": {
       "attrs": {
@@ -33,7 +37,11 @@
         "role": "structure",
         "style": "state",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "group"
+      },
+      "id": "{{id}}:root"
     },
     "content": {
       "attrs": {
@@ -41,32 +49,43 @@
         "data-stack": "props",
         "data-state": "state",
         "data-toast-content": "props"
-      }
+      },
+      "id": "{{id}}:content"
     },
     "title": {
       "attrs": {
         "data-toast-title": "props",
         "id": "structure"
-      }
+      },
+      "id": "{{id}}:title"
     },
     "description": {
       "attrs": {
         "data-toast-description": "props",
         "id": "structure"
-      }
+      },
+      "id": "{{id}}:description"
     },
     "actionTrigger": {
       "attrs": {
         "data-toast-action-trigger": "props",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:action-trigger"
     },
     "closeTrigger": {
       "attrs": {
         "aria-label": "structure",
         "data-toast-close-trigger": "props",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:close-trigger"
     }
   }
 }

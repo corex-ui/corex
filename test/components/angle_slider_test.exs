@@ -127,7 +127,7 @@ defmodule Corex.AngleSliderTest do
       }
 
       result = Connect.root(assigns)
-      assert result["id"] == "angle-slider:test-slider"
+      assert result["id"] == "test-slider:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-angle-slider-root"] != nil
     end
@@ -158,9 +158,9 @@ defmodule Corex.AngleSliderTest do
       }
 
       result = Connect.label(assigns)
-      assert result["id"] == "angle-slider:test-slider:label"
+      assert result["id"] == "test-slider:label"
       assert result["data-angle-slider-label"] != nil
-      assert result["for"] == "angle-slider:test-slider:input"
+      assert result["for"] == "test-slider:input"
     end
   end
 
@@ -201,11 +201,11 @@ defmodule Corex.AngleSliderTest do
 
       c = Connect.control(base)
       assert c["data-angle-slider-control"] != nil
-      assert c["id"] == "angle-slider:x:control"
+      assert c["id"] == "x:control"
 
       t = Connect.thumb(Map.merge(base, %{value: 45}))
       assert t["data-angle-slider-thumb"] != nil
-      assert t["id"] == "angle-slider:x:thumb"
+      assert t["id"] == "x:thumb"
       assert t["role"] == "slider"
       assert t["aria-valuemin"] == "0"
       assert t["aria-valuemax"] == "360"
@@ -229,7 +229,7 @@ defmodule Corex.AngleSliderTest do
       assert m["type"] == "hidden"
       assert m["name"] == "angle"
       assert m["value"] == "45"
-      assert m["id"] == "angle-slider:x:input"
+      assert m["id"] == "x:input"
     end
   end
 
@@ -240,7 +240,7 @@ defmodule Corex.AngleSliderTest do
 
       mg = Connect.marker_group(%{id: "x", dir: "ltr", orientation: "horizontal"})
       assert mg["data-angle-slider-marker-group"] != nil
-      assert mg["id"] == "angle-slider:x:marker-group"
+      assert mg["id"] == "x:marker-group"
     end
   end
 

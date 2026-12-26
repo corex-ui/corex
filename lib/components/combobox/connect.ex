@@ -7,20 +7,22 @@ defmodule Corex.Combobox.Connect do
   use Corex.Spec.Ignore,
     scope: "combobox",
     parts: [
-      root: "{{id}}:root",
-      label: "{{id}}:label",
-      control: "{{id}}:control",
-      input: "{{id}}:input",
-      trigger: "{{id}}:trigger",
-      clear_trigger: "{{id}}:clear-trigger",
-      positioner: "{{id}}:positioner",
-      content: "{{id}}:content",
-      list: "{{id}}:list",
-      item_group: "{{id}}:optgroup:{{group_id}}",
-      item_group_label: "{{id}}:optgroup-label:{{html_for}}",
-      item: "{{id}}:option:{{value}}",
-      empty: "{{id}}:empty"
+      :root,
+      :label,
+      :control,
+      :input,
+      :trigger,
+      :clear_trigger,
+      :positioner,
+      :content,
+      :list,
+      :item_group,
+      :item_group_label,
+      :item,
+      :empty
     ]
+
+  alias Corex.Spec
 
   alias Corex.Selectors
 
@@ -149,7 +151,7 @@ defmodule Corex.Combobox.Connect do
       "data-combobox-root" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:root",
+      "id" => Spec.id("combobox", :root, assigns),
       "data-invalid" => presence_attr(assigns.invalid),
       "data-readonly" => presence_attr(assigns.read_only)
     }
@@ -161,7 +163,7 @@ defmodule Corex.Combobox.Connect do
       "data-combobox-label" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:label",
+      "id" => Spec.id("combobox", :label, assigns),
       "htmlFor" => "#{assigns.id}:input",
       "for" => "#{assigns.id}:input",
       "data-required" => presence_attr(assigns.required),
@@ -177,7 +179,7 @@ defmodule Corex.Combobox.Connect do
       "data-combobox-control" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:control",
+      "id" => Spec.id("combobox", :control, assigns),
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid)
     }
@@ -195,7 +197,7 @@ defmodule Corex.Combobox.Connect do
       "role" => "combobox",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:input",
+      "id" => Spec.id("combobox", :input, assigns),
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid),
       "aria-controls" => "#{assigns.id}:content",
@@ -212,7 +214,7 @@ defmodule Corex.Combobox.Connect do
       "type" => "button",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:trigger",
+      "id" => Spec.id("combobox", :trigger, assigns),
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid)
     }
@@ -225,7 +227,7 @@ defmodule Corex.Combobox.Connect do
       "type" => "button",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:clear-trigger",
+      "id" => Spec.id("combobox", :clear_trigger, assigns),
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid)
     }
@@ -238,7 +240,7 @@ defmodule Corex.Combobox.Connect do
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "style" => "display: none;",
-      "id" => "#{assigns.id}:positioner"
+      "id" => Spec.id("combobox", :positioner, assigns)
     }
   end
 
@@ -248,7 +250,7 @@ defmodule Corex.Combobox.Connect do
       "data-combobox-content" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:content",
+      "id" => Spec.id("combobox", :content, assigns),
       "tabindex" => -1,
       "role" => "listbox",
       "hidden" => "true",
@@ -262,7 +264,7 @@ defmodule Corex.Combobox.Connect do
       "data-combobox-list" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:list"
+      "id" => Spec.id("combobox", :list, assigns)
     }
   end
 
@@ -273,7 +275,7 @@ defmodule Corex.Combobox.Connect do
       "data-id" => assigns.group_id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:optgroup:#{assigns.group_id}"
+      "id" => Spec.id("combobox", :item_group, assigns)
     }
   end
 
@@ -285,7 +287,7 @@ defmodule Corex.Combobox.Connect do
       "data-combobox-item-group-label" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:optgroup-label:#{assigns.html_for}"
+      "id" => Spec.id("combobox", :item_group_label, assigns)
     }
   end
 
@@ -298,7 +300,7 @@ defmodule Corex.Combobox.Connect do
       "data-value" => assigns.value,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:option:#{assigns.value}"
+      "id" => Spec.id("combobox", :item, assigns)
     }
 
     ItemNav.put_item_nav_attrs(base, assigns)
@@ -320,7 +322,7 @@ defmodule Corex.Combobox.Connect do
       "data-combobox-item-text" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:item-text:#{val}"
+      "id" => Spec.id("combobox", :item_text, Map.put(assigns, :value, val))
     }
   end
 
@@ -330,7 +332,7 @@ defmodule Corex.Combobox.Connect do
     val = item_value(assigns.item)
 
     JS.ignore_attributes(Corex.Spec.ignored_attrs("combobox", "itemText"),
-      to: Selectors.css_id("#{assigns.id}:item-text:#{val}")
+      to: Selectors.css_id(Spec.id("combobox", :item_text, Map.put(assigns, :value, val)))
     )
   end
 
@@ -342,7 +344,7 @@ defmodule Corex.Combobox.Connect do
       "data-combobox-item-indicator" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:item-indicator:#{val}"
+      "id" => Spec.id("combobox", :item_indicator, Map.put(assigns, :value, val))
     }
   end
 
@@ -352,7 +354,7 @@ defmodule Corex.Combobox.Connect do
     val = item_value(assigns.item)
 
     JS.ignore_attributes(Corex.Spec.ignored_attrs("combobox", "itemIndicator"),
-      to: Selectors.css_id("#{assigns.id}:item-indicator:#{val}")
+      to: Selectors.css_id(Spec.id("combobox", :item_indicator, Map.put(assigns, :value, val)))
     )
   end
 
@@ -362,7 +364,7 @@ defmodule Corex.Combobox.Connect do
       "data-combobox-empty" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:empty"
+      "id" => Spec.id("combobox", :empty, assigns)
     }
   end
 

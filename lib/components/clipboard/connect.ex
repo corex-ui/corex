@@ -5,11 +5,11 @@ defmodule Corex.Clipboard.Connect do
   use Corex.Spec.Ignore,
     scope: "clipboard",
     parts: [
-      root: "clipboard:{{id}}",
-      label: "clipboard:{{id}}:label",
-      control: "clipboard:{{id}}:control",
-      input: "clipboard:{{id}}:input",
-      trigger: "clipboard:{{id}}:trigger",
+      :root,
+      :label,
+      :control,
+      :input,
+      :trigger,
       copy_part:
         {"clipboard:{{id}}:copy",
          [
@@ -36,6 +36,8 @@ defmodule Corex.Clipboard.Connect do
          ]}
     ]
 
+  alias Corex.Spec
+
   alias Corex.Clipboard.Anatomy.{Control, Copied, Copy, Input, Label, Props, Root, Trigger}
   @spec props(Props.t()) :: map()
   def props(assigns) do
@@ -58,7 +60,7 @@ defmodule Corex.Clipboard.Connect do
       "data-clipboard-root" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "clipboard:#{assigns.id}"
+      "id" => Spec.id("clipboard", :root, assigns)
     }
   end
 
@@ -68,7 +70,7 @@ defmodule Corex.Clipboard.Connect do
       "data-clipboard-label" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "clipboard:#{assigns.id}:label"
+      "id" => Spec.id("clipboard", :label, assigns)
     }
   end
 
@@ -78,7 +80,7 @@ defmodule Corex.Clipboard.Connect do
       "data-clipboard-control" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "clipboard:#{assigns.id}:control"
+      "id" => Spec.id("clipboard", :control, assigns)
     }
   end
 
@@ -90,7 +92,7 @@ defmodule Corex.Clipboard.Connect do
       "readonly" => "",
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "clipboard:#{assigns.id}:input",
+      "id" => Spec.id("clipboard", :input, assigns),
       "value" => assigns.value || ""
     }
   end
@@ -102,7 +104,7 @@ defmodule Corex.Clipboard.Connect do
       "type" => "button",
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "clipboard:#{assigns.id}:trigger"
+      "id" => Spec.id("clipboard", :trigger, assigns)
     }
   end
 
@@ -112,7 +114,7 @@ defmodule Corex.Clipboard.Connect do
       "data-clipboard-copy" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "clipboard:#{assigns.id}:copy"
+      "id" => "#{assigns.id}:copy"
     }
   end
 
@@ -122,7 +124,7 @@ defmodule Corex.Clipboard.Connect do
       "data-clipboard-copied" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "clipboard:#{assigns.id}:copied"
+      "id" => "#{assigns.id}:copied"
     }
   end
 end

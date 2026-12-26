@@ -7,14 +7,16 @@ defmodule Corex.Dialog.Connect do
   use Corex.Spec.Ignore,
     scope: "dialog",
     parts: [
-      trigger: "{{id}}:trigger",
-      backdrop: "{{id}}:backdrop",
-      positioner: "{{id}}:positioner",
-      content: "{{id}}:content",
-      title: "{{id}}:title",
-      description: "{{id}}:description",
-      close_trigger: "{{id}}:close-trigger"
+      :trigger,
+      :backdrop,
+      :positioner,
+      :content,
+      :title,
+      :description,
+      :close_trigger
     ]
+
+  alias Corex.Spec
 
   alias Corex.Animation.Scale
 
@@ -70,7 +72,7 @@ defmodule Corex.Dialog.Connect do
       "data-state" => data_state(assigns.open, "open", "closed"),
       "type" => "button",
       "dir" => Map.get(assigns, :dir),
-      "id" => "#{assigns.id}:trigger",
+      "id" => Spec.id("dialog", :trigger, assigns),
       "aria-haspopup" => "dialog",
       "aria-expanded" => if(assigns.open, do: "true", else: "false"),
       "aria-controls" => "#{assigns.id}:content"
@@ -83,7 +85,7 @@ defmodule Corex.Dialog.Connect do
       "data-dialog-backdrop" => assigns.id,
       "data-state" => data_state(assigns.open, "open", "closed"),
       "dir" => Map.get(assigns, :dir),
-      "id" => "#{assigns.id}:backdrop"
+      "id" => Spec.id("dialog", :backdrop, assigns)
     }
 
     cond do
@@ -99,7 +101,7 @@ defmodule Corex.Dialog.Connect do
       "data-dialog-positioner" => assigns.id,
       "data-state" => data_state(Map.get(assigns, :open, false), "open", "closed"),
       "dir" => Map.get(assigns, :dir),
-      "id" => "#{assigns.id}:positioner"
+      "id" => Spec.id("dialog", :positioner, assigns)
     }
   end
 
@@ -110,7 +112,7 @@ defmodule Corex.Dialog.Connect do
       "data-state" => data_state(assigns.open, "open", "closed"),
       "role" => Map.get(assigns, :role, "dialog"),
       "dir" => Map.get(assigns, :dir),
-      "id" => "#{assigns.id}:content"
+      "id" => Spec.id("dialog", :content, assigns)
     }
 
     base =
@@ -139,7 +141,7 @@ defmodule Corex.Dialog.Connect do
     %{
       "data-dialog-title" => assigns.id,
       "dir" => Map.get(assigns, :dir),
-      "id" => "#{assigns.id}:title"
+      "id" => Spec.id("dialog", :title, assigns)
     }
   end
 
@@ -148,7 +150,7 @@ defmodule Corex.Dialog.Connect do
     %{
       "data-dialog-description" => assigns.id,
       "dir" => Map.get(assigns, :dir),
-      "id" => "#{assigns.id}:description"
+      "id" => Spec.id("dialog", :description, assigns)
     }
   end
 
@@ -158,7 +160,7 @@ defmodule Corex.Dialog.Connect do
       "data-dialog-close-trigger" => assigns.id,
       "type" => "button",
       "dir" => Map.get(assigns, :dir),
-      "id" => "#{assigns.id}:close-trigger",
+      "id" => Spec.id("dialog", :close_trigger, assigns),
       "aria-label" => assigns.aria_label
     }
   end

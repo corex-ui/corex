@@ -7,14 +7,16 @@ defmodule Corex.Listbox.Connect do
   use Corex.Spec.Ignore,
     scope: "listbox",
     parts: [
-      root: "{{id}}:root",
-      label: "{{id}}:label",
-      content: "{{id}}:content",
-      list: "{{id}}:list",
-      item_group: "{{id}}:item-group:{{group_id}}",
-      item_group_label: "{{id}}:item-group-label:{{html_for}}",
-      item: "{{id}}:item:{{value}}"
+      :root,
+      :label,
+      :content,
+      :list,
+      :item_group,
+      :item_group_label,
+      :item
     ]
+
+  alias Corex.Spec
 
   alias Corex.Selectors
 
@@ -71,7 +73,7 @@ defmodule Corex.Listbox.Connect do
       "data-listbox-root" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:root"
+      "id" => Spec.id("listbox", :root, assigns)
     }
   end
 
@@ -81,7 +83,7 @@ defmodule Corex.Listbox.Connect do
       "data-listbox-label" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:label"
+      "id" => Spec.id("listbox", :label, assigns)
     }
   end
 
@@ -91,7 +93,7 @@ defmodule Corex.Listbox.Connect do
       "data-listbox-content" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:content"
+      "id" => Spec.id("listbox", :content, assigns)
     }
   end
 
@@ -101,7 +103,7 @@ defmodule Corex.Listbox.Connect do
       "data-listbox-list" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:list",
+      "id" => Spec.id("listbox", :list, assigns),
       "role" => "listbox",
       "tabindex" => 0
     }
@@ -114,7 +116,7 @@ defmodule Corex.Listbox.Connect do
       "data-id" => assigns.group_id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:item-group:#{assigns.group_id}"
+      "id" => Spec.id("listbox", :item_group, assigns)
     }
   end
 
@@ -124,18 +126,22 @@ defmodule Corex.Listbox.Connect do
       "data-listbox-item-group-label" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:item-group-label:#{assigns.html_for}"
+      "id" => Spec.id("listbox", :item_group_label, assigns)
     }
   end
 
   @spec item(Item.t()) :: map()
   def item(assigns) do
+    selected = Map.get(assigns, :selected, false)
+
     base = %{
       "data-listbox-item" => assigns.id,
       "data-value" => assigns.value,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:item:#{assigns.value}"
+      "id" => Spec.id("listbox", :item, assigns),
+      "role" => "option",
+      "aria-selected" => if(selected, do: "true", else: "false")
     }
 
     ItemNav.put_item_nav_attrs(base, assigns)
@@ -154,7 +160,7 @@ defmodule Corex.Listbox.Connect do
     %{
       "data-listbox-item-text" => assigns.id,
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:item-text:#{val}"
+      "id" => Spec.id("listbox", :item_text, Map.put(assigns, :value, val))
     }
   end
 
@@ -162,7 +168,7 @@ defmodule Corex.Listbox.Connect do
     val = item_value(assigns.item)
 
     JS.ignore_attributes(Corex.Spec.ignored_attrs("listbox", "itemText"),
-      to: Selectors.css_id("#{assigns.id}:item-text:#{val}")
+      to: Selectors.css_id(Spec.id("listbox", :item_text, Map.put(assigns, :value, val)))
     )
   end
 
@@ -172,7 +178,7 @@ defmodule Corex.Listbox.Connect do
 
     %{
       "data-listbox-item-indicator" => assigns.id,
-      "id" => "#{assigns.id}:item-indicator:#{val}"
+      "id" => Spec.id("listbox", :item_indicator, Map.put(assigns, :value, val))
     }
   end
 
@@ -180,7 +186,7 @@ defmodule Corex.Listbox.Connect do
     val = item_value(assigns.item)
 
     JS.ignore_attributes(Corex.Spec.ignored_attrs("listbox", "itemIndicator"),
-      to: Selectors.css_id("#{assigns.id}:item-indicator:#{val}")
+      to: Selectors.css_id(Spec.id("listbox", :item_indicator, Map.put(assigns, :value, val)))
     )
   end
 end

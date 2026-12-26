@@ -174,7 +174,7 @@ defmodule Corex.FloatingPanelTest do
     test "returns root attributes" do
       assigns = %{id: "test-panel", dir: "ltr"}
       result = Connect.root(assigns)
-      assert result["id"] == "floating-panel:test-panel"
+      assert result["id"] == "test-panel:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-floating-panel-root"] != nil
     end
@@ -184,7 +184,7 @@ defmodule Corex.FloatingPanelTest do
     test "returns trigger attributes closed for SSR" do
       assigns = %{id: "test-panel", dir: "ltr", orientation: "vertical"}
       result = Connect.trigger(assigns)
-      assert result["id"] == "floating-panel:test-panel:trigger"
+      assert result["id"] == "test-panel:trigger"
       assert result["data-state"] == "closed"
     end
   end

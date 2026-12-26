@@ -10,7 +10,8 @@
         "data-disabled": "state",
         "data-pagination-root": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:root"
     },
     "item": {
       "attrs": {
@@ -22,7 +23,11 @@
         "dir": "structure",
         "id": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:item:{{value}}"
     },
     "ellipsis": {
       "attrs": {
@@ -30,7 +35,8 @@
         "data-index": "props",
         "data-pagination-ellipsis": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:ellipsis"
     },
     "firstTrigger": {
       "attrs": {
@@ -40,7 +46,11 @@
         "data-pagination-first-trigger": "props",
         "dir": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:first-trigger"
     },
     "previousTrigger": {
       "attrs": {
@@ -50,7 +60,11 @@
         "data-pagination-previous-trigger": "props",
         "dir": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:previous-trigger"
     },
     "nextTrigger": {
       "attrs": {
@@ -60,7 +74,11 @@
         "data-pagination-next-trigger": "props",
         "dir": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:next-trigger"
     },
     "lastTrigger": {
       "attrs": {
@@ -70,7 +88,11 @@
         "data-pagination-last-trigger": "props",
         "dir": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:last-trigger"
     }
   }
 }

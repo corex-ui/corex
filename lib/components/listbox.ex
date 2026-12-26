@@ -544,7 +544,9 @@ defmodule Corex.Listbox do
   defp list_attrs(id, dir, orientation, has_label) do
     Connect.list(%ListPart{id: id, dir: dir, orientation: orientation})
     |> then(fn attrs ->
-      if has_label, do: Map.put(attrs, "aria-labelledby", "listbox:#{id}:label"), else: attrs
+      if has_label,
+        do: Map.put(attrs, "aria-labelledby", Corex.Spec.id("listbox", :label, %{id: id})),
+        else: attrs
     end)
   end
 

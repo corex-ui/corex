@@ -14,14 +14,16 @@
         "dir": "structure",
         "for": "structure",
         "id": "structure"
-      }
+      },
+      "id": "{{id}}:label"
     },
     "positioner": {
       "attrs": {
         "data-select-positioner": "props",
         "dir": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:positioner"
     },
     "trigger": {
       "attrs": {
@@ -45,7 +47,14 @@
         "id": "structure",
         "role": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "aria-expanded": "false",
+        "aria-haspopup": "listbox",
+        "role": "combobox",
+        "type": "button"
+      },
+      "id": "{{id}}:trigger"
     },
     "indicator": {
       "attrs": {
@@ -56,7 +65,8 @@
         "data-select-indicator": "props",
         "data-state": "state",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:indicator"
     },
     "clearTrigger": {
       "attrs": {
@@ -67,7 +77,11 @@
         "disabled": "structure",
         "hidden": "state",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:clear-trigger"
     },
     "input": {
       "attrs": {
@@ -82,7 +96,12 @@
         "role": "structure",
         "spellcheck": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "role": "searchbox",
+        "type": "text"
+      },
+      "id": "{{id}}:input"
     },
     "empty": {
       "attrs": {
@@ -91,7 +110,11 @@
         "data-select-empty": "props",
         "dir": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "role": "status"
+      },
+      "id": "{{id}}:empty"
     },
     "item": {
       "attrs": {
@@ -105,14 +128,20 @@
         "dir": "structure",
         "id": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "aria-selected": "false",
+        "role": "option"
+      },
+      "id": "{{id}}:option:{{value}}"
     },
     "itemText": {
       "attrs": {
         "data-disabled": "state",
         "data-select-item-text": "props",
         "data-state": "state"
-      }
+      },
+      "id": "{{id}}:item-text"
     },
     "itemIndicator": {
       "attrs": {
@@ -120,7 +149,8 @@
         "data-select-item-indicator": "props",
         "data-state": "state",
         "hidden": "state"
-      }
+      },
+      "id": "{{id}}:item-indicator"
     },
     "itemGroup": {
       "attrs": {
@@ -130,7 +160,11 @@
         "dir": "structure",
         "id": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "role": "group"
+      },
+      "id": "{{id}}:optgroup:{{group_id}}"
     },
     "itemGroupLabel": {
       "attrs": {
@@ -138,7 +172,11 @@
         "dir": "structure",
         "id": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "role": "presentation"
+      },
+      "id": "{{id}}:optgroup-label:{{group_id}}"
     },
     "list": {
       "attrs": {
@@ -148,7 +186,11 @@
         "id": "structure",
         "role": "structure",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "listbox"
+      },
+      "id": "{{id}}:list"
     },
     "content": {
       "attrs": {
@@ -162,7 +204,11 @@
         "id": "structure",
         "role": "structure",
         "style": "state"
-      }
+      },
+      "paint": {
+        "role": "presentation"
+      },
+      "id": "{{id}}:content"
     },
     "root": {
       "attrs": {
@@ -172,7 +218,8 @@
         "data-select-root": "props",
         "data-state": "state",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:root"
     },
     "control": {
       "attrs": {
@@ -181,7 +228,8 @@
         "data-select-control": "props",
         "data-state": "state",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:control"
     },
     "valueText": {
       "attrs": {
@@ -189,7 +237,8 @@
         "data-invalid": "state",
         "data-select-value-text": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:value-text"
     },
     "scrollArrow": {
       "attrs": {
@@ -199,7 +248,8 @@
         "data-state": "state",
         "dir": "structure",
         "hidden": "state"
-      }
+      },
+      "id": "{{id}}:scroll-arrow"
     }
   }
 }

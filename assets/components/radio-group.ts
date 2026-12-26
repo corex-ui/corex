@@ -1,7 +1,7 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, anatomy, type Props, type Api } from "@zag-js/radio-group";
 import type { ItemProps } from "@zag-js/radio-group";
-import { Component, corexPart, type SchemaOf } from "../lib/core";
+import { Component, type SchemaOf, withSpecIds } from "../lib/core";
 import { hiddenInputPropsWithoutChecked } from "../lib/checkable-form-sync";
 import { syncInputFormAssociation } from "../lib/util";
 
@@ -11,7 +11,7 @@ const parts = anatomy.build();
 
 export class RadioGroup extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("radio-group", props));
   }
 
   initApi(): Api {
@@ -47,10 +47,7 @@ export class RadioGroup extends Component<Props, Api, Schema> {
             invalid,
           } as ItemProps)
         );
-      const hiddenInputEl = this.queryPart<HTMLInputElement>(
-        corexPart("radio-group", "item-hidden-input"),
-        { root: itemEl }
-      );
+      const hiddenInputEl = this.queryPart<HTMLInputElement>(parts.hiddenInput, { root: itemEl });
       if (hiddenInputEl) {
         this.spreadProps(
           hiddenInputEl,

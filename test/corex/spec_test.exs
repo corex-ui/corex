@@ -62,7 +62,7 @@ defmodule Corex.SpecTest do
       test "every part of #{@scope} declares ownership for every attribute" do
         spec = Spec.fetch!(@scope)
 
-        for {part, attrs} <- spec.parts, {attr, class} <- attrs do
+        for {part, data} <- spec.parts, {attr, class} <- data.attrs do
           assert class in ["props", "state", "structure"],
                  "#{@scope}.#{part}.#{attr} has unknown ownership #{inspect(class)}"
         end
@@ -71,9 +71,14 @@ defmodule Corex.SpecTest do
       test "#{@scope} declares no v1 part markers" do
         spec = Spec.fetch!(@scope)
 
-        for {part, attrs} <- spec.parts do
-          refute Map.has_key?(attrs, "data-scope"), "#{@scope}.#{part} still declares data-scope"
-          refute Map.has_key?(attrs, "data-part"), "#{@scope}.#{part} still declares data-part"
+        for {part, data} <- spec.parts do
+          refute Map.has_key?(data.attrs, "data-scope"),
+                 "#{@scope}.#{part} still declares data-scope"
+
+          refute Map.has_key?(data.attrs, "data-part"),
+                 "#{@scope}.#{part} still declares data-part"
+
+          assert is_binary(data.id) and data.id != ""
         end
       end
     end

@@ -9,20 +9,26 @@
         "data-tree-view-cell": "props",
         "data-value": "props",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "role": "gridcell"
+      },
+      "id": "{{id}}:cell"
     },
     "indentGuide": {
       "attrs": {
         "data-depth": "props",
         "data-tree-view-indent-guide": "props"
-      }
+      },
+      "id": "{{id}}:indent-guide"
     },
     "label": {
       "attrs": {
         "data-tree-view-label": "props",
         "dir": "structure",
         "id": "structure"
-      }
+      },
+      "id": "{{id}}:label"
     },
     "node": {
       "attrs": {
@@ -43,7 +49,13 @@
         "role": "structure",
         "style": "state",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "aria-expanded": "false",
+        "aria-selected": "false",
+        "role": "row"
+      },
+      "id": "{{id}}:node:{{value}}"
     },
     "nodeCheckbox": {
       "attrs": {
@@ -53,7 +65,11 @@
         "data-tree-view-node-checkbox": "props",
         "role": "structure",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "checkbox"
+      },
+      "id": "{{id}}:node-checkbox"
     },
     "nodeExpandTrigger": {
       "attrs": {
@@ -65,7 +81,11 @@
         "disabled": "structure",
         "role": "structure",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "button"
+      },
+      "id": "{{id}}:node-expand-trigger"
     },
     "nodeGroup": {
       "attrs": {
@@ -76,7 +96,8 @@
         "data-value": "props",
         "dir": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:node-group"
     },
     "nodeGroupContent": {
       "attrs": {
@@ -88,7 +109,11 @@
         "dir": "structure",
         "hidden": "state",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "role": "group"
+      },
+      "id": "{{id}}:node-group-content"
     },
     "nodeIndicator": {
       "attrs": {
@@ -98,7 +123,8 @@
         "data-tree-view-node-indicator": "props",
         "data-type": "props",
         "hidden": "state"
-      }
+      },
+      "id": "{{id}}:node-indicator"
     },
     "nodeRenameInput": {
       "attrs": {
@@ -107,7 +133,11 @@
         "hidden": "state",
         "id": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "text"
+      },
+      "id": "{{id}}:rename-input:{{value}}"
     },
     "nodeText": {
       "attrs": {
@@ -115,13 +145,15 @@
         "data-state": "state",
         "data-tree-view-node-text": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:node-text"
     },
     "root": {
       "attrs": {
         "data-tree-view-root": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:root"
     },
     "tree": {
       "attrs": {
@@ -131,7 +163,11 @@
         "dir": "structure",
         "role": "structure",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "treegrid"
+      },
+      "id": "{{id}}:tree"
     }
   }
 }

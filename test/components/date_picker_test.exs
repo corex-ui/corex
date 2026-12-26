@@ -239,7 +239,7 @@ defmodule Corex.DatePickerTest do
   describe "Connect" do
     test "root/1 returns root attributes" do
       result = Connect.root(%{id: "test-dp", dir: "ltr"})
-      assert result["id"] == "datepicker:test-dp"
+      assert result["id"] == "test-dp:root"
       assert result["data-date-picker-root"] != nil
       assert result["data-state"] == "closed"
     end
@@ -247,19 +247,19 @@ defmodule Corex.DatePickerTest do
     test "label/1 returns label attributes" do
       result = Connect.label(%{id: "test-dp", dir: "ltr"})
       assert result["data-date-picker-label"] != nil
-      assert result["htmlFor"] == "datepicker:test-dp:input:0"
+      assert result["htmlFor"] == "test-dp:input:0"
     end
 
     test "control/1 returns control attributes" do
       result = Connect.control(%{id: "test-dp", dir: "ltr"})
       assert result["data-date-picker-control"] != nil
-      assert result["id"] == "datepicker:test-dp:control"
+      assert result["id"] == "test-dp:control"
     end
 
     test "input/1 returns input attributes" do
       result = Connect.input(%{id: "test-dp", dir: "ltr"})
       assert result["data-date-picker-input"] != nil
-      assert result["id"] == "datepicker:test-dp:input:0"
+      assert result["id"] == "test-dp:input:0"
     end
 
     test "trigger/1 returns trigger attributes" do

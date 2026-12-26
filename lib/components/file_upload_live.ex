@@ -200,7 +200,7 @@ defmodule Corex.FileUploadLive do
     <div id={@id} {@rest}>
       <div
         data-file-upload-root
-        id={"#{@id}"}
+        id={"#{@id}:root"}
         dir={@dir}
         data-invalid={@invalid && ""}
       >

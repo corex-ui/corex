@@ -1,6 +1,6 @@
 import { connect, machine, type Props, type Api, anatomy } from "@zag-js/tabs";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, withHostRootIds, type SchemaOf } from "../lib/core";
+import { Component, partSelector, withSpecIds, type SchemaOf } from "../lib/core";
 
 type Schema = SchemaOf<typeof machine>;
 
@@ -8,7 +8,7 @@ const parts = anatomy.build();
 
 export class Tabs extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, withHostRootIds(props));
+    return new VanillaMachine(machine, withSpecIds("tabs", props));
   }
 
   initApi(): Api {
@@ -34,6 +34,9 @@ export class Tabs extends Component<Props, Api, Schema> {
 
       this.spreadProps(triggerEl, this.api.getTriggerProps({ value, disabled }));
     });
+
+    const indicatorEl = rootEl.querySelector<HTMLElement>(partSelector(parts.indicator));
+    if (indicatorEl) this.spreadProps(indicatorEl, this.api.getIndicatorProps());
 
     const contents = rootEl.querySelectorAll<HTMLElement>(":scope > [data-tabs-content]");
 

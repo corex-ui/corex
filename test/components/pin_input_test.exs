@@ -48,7 +48,7 @@ defmodule Corex.PinInputTest do
     test "returns root attributes" do
       assigns = %{id: "test-pin", dir: "ltr"}
       result = Connect.root(assigns)
-      assert result["id"] == "pin-input:test-pin"
+      assert result["id"] == "test-pin:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-pin-input-root"] != nil
     end
@@ -58,7 +58,7 @@ defmodule Corex.PinInputTest do
     test "returns label attributes" do
       assigns = %{id: "test-pin", dir: "ltr"}
       result = Connect.label(assigns)
-      assert result["id"] == "pin-input:test-pin:label"
+      assert result["id"] == "test-pin:label"
     end
   end
 

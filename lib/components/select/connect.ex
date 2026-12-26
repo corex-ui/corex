@@ -7,13 +7,13 @@ defmodule Corex.Select.Connect do
   use Corex.Spec.Ignore,
     scope: "select",
     parts: [
-      root: "{{id}}:root",
-      label: "{{id}}:label",
-      control: "{{id}}:control",
-      trigger: "{{id}}:trigger",
-      positioner: "{{id}}:positioner",
-      list: "{{id}}:list",
-      content: "{{id}}:content",
+      :root,
+      :label,
+      :control,
+      :trigger,
+      :positioner,
+      :list,
+      :content,
       hidden_select:
         {"{{id}}:select",
          [
@@ -53,6 +53,8 @@ defmodule Corex.Select.Connect do
       item_text: "{{id}}:item-text:{{value}}",
       item_indicator: "{{id}}:item-indicator:{{value}}"
     ]
+
+  alias Corex.Spec
 
   alias Corex.Select.Anatomy.{
     Content,
@@ -135,7 +137,7 @@ defmodule Corex.Select.Connect do
     %{
       "data-select-root" => assigns.id,
       "data-orientation" => orientation,
-      "id" => "#{assigns.id}:root",
+      "id" => Spec.id("select", :root, assigns),
       "data-invalid" => presence_attr(assigns.invalid),
       "data-readonly" => presence_attr(assigns.read_only)
     }
@@ -150,7 +152,7 @@ defmodule Corex.Select.Connect do
       "data-select-label" => assigns.id,
       "data-orientation" => orientation,
       "dir" => assigns.dir,
-      "id" => "#{assigns.id}:label",
+      "id" => Spec.id("select", :label, assigns),
       "data-required" => presence_attr(assigns.required),
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid),
@@ -166,7 +168,7 @@ defmodule Corex.Select.Connect do
       "data-select-control" => assigns.id,
       "data-orientation" => orientation,
       "dir" => assigns.dir,
-      "id" => "#{assigns.id}:control",
+      "id" => Spec.id("select", :control, assigns),
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid)
     }
@@ -180,8 +182,13 @@ defmodule Corex.Select.Connect do
       "data-select-trigger" => assigns.id,
       "data-orientation" => orientation,
       "dir" => assigns.dir,
-      "id" => "#{assigns.id}:trigger",
+      "id" => Spec.id("select", :trigger, assigns),
       "type" => "button",
+      "role" => "combobox",
+      "aria-haspopup" => "listbox",
+      "aria-expanded" => "false",
+      "aria-controls" =>
+        "#{Spec.id("select", :list, assigns)} #{Spec.id("select", :content, assigns)}",
       "data-disabled" => presence_attr(assigns.disabled),
       "data-invalid" => presence_attr(assigns.invalid)
     }
@@ -197,7 +204,7 @@ defmodule Corex.Select.Connect do
       "data-orientation" => orientation,
       "style" =>
         "position:fixed;isolation:isolate;width:var(--reference-width);pointer-events:none;top:0px;left:0px;transform:translate3d(0, -100vh, 0);z-index:var(--z-index);",
-      "id" => "#{assigns.id}:positioner"
+      "id" => Spec.id("select", :positioner, assigns)
     }
   end
 
@@ -209,7 +216,7 @@ defmodule Corex.Select.Connect do
       "data-select-content" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => orientation,
-      "id" => "#{assigns.id}:content",
+      "id" => Spec.id("select", :content, assigns),
       "hidden" => "true"
     }
   end
@@ -220,7 +227,7 @@ defmodule Corex.Select.Connect do
       "data-select-list" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:list",
+      "id" => Spec.id("select", :list, assigns),
       "role" => "listbox",
       "aria-labelledby" => "#{assigns.id}:label",
       "tabindex" => 0
@@ -235,7 +242,7 @@ defmodule Corex.Select.Connect do
       "data-select-hidden-select" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => orientation,
-      "id" => "#{assigns.id}:select",
+      "id" => Spec.id("select", :hidden_select, assigns),
       "aria-hidden" => "true",
       "tabindex" => -1,
       "style" => visually_hidden_style()
@@ -255,7 +262,7 @@ defmodule Corex.Select.Connect do
       "data-select-value-input" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => orientation,
-      "id" => "#{assigns.id}:value-input"
+      "id" => Spec.id("select", :value_input, assigns)
     }
   end
 
@@ -266,7 +273,7 @@ defmodule Corex.Select.Connect do
       "data-id" => assigns.group_id,
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:optgroup:#{assigns.group_id}"
+      "id" => Spec.id("select", :item_group, assigns)
     }
   end
 
@@ -277,7 +284,7 @@ defmodule Corex.Select.Connect do
       "data-id" => assigns.group_id,
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:optgroup-label:#{assigns.group_id}"
+      "id" => Spec.id("select", :item_group_label, assigns)
     }
   end
 
@@ -288,7 +295,7 @@ defmodule Corex.Select.Connect do
       "data-value" => assigns.value,
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:option:#{assigns.value}"
+      "id" => Spec.id("select", :item, assigns)
     }
 
     ItemNav.put_item_nav_attrs(base, assigns)
@@ -299,7 +306,7 @@ defmodule Corex.Select.Connect do
     %{
       "data-select-item-text" => assigns.id,
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:item-text:#{assigns.value}"
+      "id" => Spec.id("select", :item_text, assigns)
     }
   end
 
@@ -308,7 +315,7 @@ defmodule Corex.Select.Connect do
     %{
       "data-select-item-indicator" => assigns.id,
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}:item-indicator:#{assigns.value}"
+      "id" => Spec.id("select", :item_indicator, assigns)
     }
   end
 end

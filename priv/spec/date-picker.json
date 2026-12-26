@@ -11,7 +11,11 @@
         "dir": "structure",
         "hidden": "state",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:clear-trigger"
     },
     "content": {
       "attrs": {
@@ -27,7 +31,11 @@
         "role": "structure",
         "style": "state",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "application"
+      },
+      "id": "{{id}}:content"
     },
     "control": {
       "attrs": {
@@ -36,7 +44,8 @@
         "data-invalid": "state",
         "data-placeholder-shown": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:control"
     },
     "input": {
       "attrs": {
@@ -57,7 +66,8 @@
         "required": "structure",
         "spellcheck": "structure",
         "value": "structure"
-      }
+      },
+      "id": "{{id}}:input:{{index}}"
     },
     "label": {
       "attrs": {
@@ -70,7 +80,8 @@
         "dir": "structure",
         "for": "structure",
         "id": "structure"
-      }
+      },
+      "id": "{{id}}:label:{{index}}"
     },
     "monthSelect": {
       "attrs": {
@@ -80,7 +91,8 @@
         "disabled": "structure",
         "id": "structure",
         "value": "structure"
-      }
+      },
+      "id": "{{id}}:month-select"
     },
     "nextTrigger": {
       "attrs": {
@@ -91,21 +103,30 @@
         "disabled": "structure",
         "id": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:next:{{value}}"
     },
     "positioner": {
       "attrs": {
         "data-date-picker-positioner": "props",
         "dir": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:positioner"
     },
     "presetTrigger": {
       "attrs": {
         "aria-label": "structure",
         "data-date-picker-preset-trigger": "props",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:preset-trigger"
     },
     "previousTrigger": {
       "attrs": {
@@ -116,13 +137,18 @@
         "disabled": "structure",
         "id": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:previous:{{value}}"
     },
     "rangeText": {
       "attrs": {
         "data-date-picker-range-text": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:range-text"
     },
     "root": {
       "attrs": {
@@ -133,7 +159,8 @@
         "data-readonly": "state",
         "data-state": "state",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:root"
     },
     "table": {
       "attrs": {
@@ -147,22 +174,29 @@
         "id": "structure",
         "role": "structure",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "grid"
+      },
+      "id": "{{id}}:table:{{value}}"
     },
     "tableBody": {
       "attrs": {
         "data-date-picker-table-body": "props",
         "data-disabled": "state",
         "data-view": "props"
-      }
+      },
+      "id": "{{id}}:table-body"
     },
     "tableCell": {
       "attrs": {},
-      "note": "no getTableCellProps"
+      "note": "no getTableCellProps",
+      "id": "{{id}}:table-cell"
     },
     "tableCellTrigger": {
       "attrs": {},
-      "note": "no getTableCellTriggerProps"
+      "note": "no getTableCellTriggerProps",
+      "id": "{{id}}:table-cell-trigger"
     },
     "tableHead": {
       "attrs": {
@@ -171,7 +205,8 @@
         "data-disabled": "state",
         "data-view": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:table-head"
     },
     "tableHeader": {
       "attrs": {
@@ -179,7 +214,8 @@
         "data-disabled": "state",
         "data-view": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:table-header"
     },
     "tableRow": {
       "attrs": {
@@ -187,7 +223,8 @@
         "data-date-picker-table-row": "props",
         "data-disabled": "state",
         "data-view": "props"
-      }
+      },
+      "id": "{{id}}:table-row"
     },
     "trigger": {
       "attrs": {
@@ -205,21 +242,29 @@
         "disabled": "structure",
         "id": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "aria-expanded": "false",
+        "aria-haspopup": "grid",
+        "type": "button"
+      },
+      "id": "{{id}}:trigger"
     },
     "view": {
       "attrs": {
         "data-date-picker-view": "props",
         "data-view": "props",
         "hidden": "state"
-      }
+      },
+      "id": "{{id}}:view"
     },
     "viewControl": {
       "attrs": {
         "data-date-picker-view-control": "props",
         "data-view": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:view-control"
     },
     "viewTrigger": {
       "attrs": {
@@ -231,7 +276,11 @@
         "disabled": "structure",
         "id": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:view:{{value}}"
     },
     "yearSelect": {
       "attrs": {
@@ -241,7 +290,8 @@
         "disabled": "structure",
         "id": "structure",
         "value": "structure"
-      }
+      },
+      "id": "{{id}}:year-select"
     }
   }
 }

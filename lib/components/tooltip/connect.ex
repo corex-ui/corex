@@ -7,11 +7,13 @@ defmodule Corex.Tooltip.Connect do
   use Corex.Spec.Ignore,
     scope: "tooltip",
     parts: [
-      positioner: "tooltip:{{id}}:positioner",
-      content: "tooltip:{{id}}:content",
-      arrow: "tooltip:{{id}}:arrow",
-      arrow_tip: "tooltip:{{id}}:arrow-tip"
+      :positioner,
+      :content,
+      :arrow,
+      :arrow_tip
     ]
+
+  alias Corex.Spec
 
   alias Corex.Selectors
 
@@ -49,15 +51,14 @@ defmodule Corex.Tooltip.Connect do
   end
 
   @spec trigger_id(String.t(), String.t() | nil) :: String.t()
-  def trigger_id(tooltip_id, nil), do: "tooltip:#{tooltip_id}:trigger"
+  def trigger_id(tooltip_id, nil), do: Spec.id("tooltip", :trigger, %{id: tooltip_id})
 
   def trigger_id(tooltip_id, value) when is_binary(value),
-    do: "tooltip:#{tooltip_id}:trigger:#{value}"
+    do: Spec.id("tooltip", :trigger, %{id: tooltip_id}) <> ":#{value}"
 
   @spec trigger(Trigger.t()) :: map()
   def trigger(assigns) do
     value = Map.get(assigns, :value)
-    dom_id = trigger_id(assigns.id, value)
 
     base = %{
       "data-tooltip-trigger" => assigns.id,
@@ -66,7 +67,7 @@ defmodule Corex.Tooltip.Connect do
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "data-state" => data_state(assigns.open, "open", "closed"),
-      "id" => dom_id
+      "id" => trigger_id(assigns.id, value)
     }
 
     base
@@ -81,7 +82,7 @@ defmodule Corex.Tooltip.Connect do
 
   def ignore_trigger(assigns) do
     value = Map.get(assigns, :value)
-    dom_id = trigger_id(assigns.id, value)
+    dom_id = Spec.id("tooltip", :trigger, Map.put(assigns, :value, value))
 
     JS.ignore_attributes(Corex.Spec.ignored_attrs("tooltip", "trigger"),
       to: Selectors.css_id(dom_id)
@@ -94,7 +95,7 @@ defmodule Corex.Tooltip.Connect do
       "data-tooltip-positioner" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "tooltip:#{assigns.id}:positioner"
+      "id" => Spec.id("tooltip", :positioner, assigns)
     }
   end
 
@@ -107,7 +108,7 @@ defmodule Corex.Tooltip.Connect do
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "data-state" => data_state(assigns.open, "open", "closed"),
-      "id" => "tooltip:#{assigns.id}:content"
+      "id" => Spec.id("tooltip", :content, assigns)
     }
     |> then(fn attrs ->
       if closed?, do: Map.put(attrs, "hidden", true), else: attrs
@@ -120,7 +121,7 @@ defmodule Corex.Tooltip.Connect do
       "data-tooltip-arrow" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "tooltip:#{assigns.id}:arrow"
+      "id" => Spec.id("tooltip", :arrow, assigns)
     }
   end
 
@@ -130,7 +131,7 @@ defmodule Corex.Tooltip.Connect do
       "data-tooltip-arrow-tip" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "tooltip:#{assigns.id}:arrow-tip"
+      "id" => Spec.id("tooltip", :arrow_tip, assigns)
     }
   end
 

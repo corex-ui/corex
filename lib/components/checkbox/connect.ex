@@ -7,13 +7,13 @@ defmodule Corex.Checkbox.Connect do
   use Corex.Spec.Ignore,
     scope: "checkbox",
     parts: [
-      root: "checkbox:{{id}}",
-      hidden_input: "checkbox:{{id}}:input",
-      control: "checkbox:{{id}}:control",
-      label: "checkbox:{{id}}:label",
-      indicator: "checkbox:{{id}}:indicator",
+      :root,
+      :hidden_input,
+      :control,
+      :label,
+      :indicator,
       indeterminate:
-        {"checkbox:{{id}}:indeterminate",
+        {"{{id}}:indeterminate",
          [
            "hidden",
            "data-state",
@@ -31,6 +31,8 @@ defmodule Corex.Checkbox.Connect do
     ]
 
   import Corex.Checkable.Helpers, only: [visual_state: 1]
+
+  alias Corex.Spec
 
   alias Corex.Checkbox.Anatomy.{
     Control,
@@ -55,9 +57,9 @@ defmodule Corex.Checkbox.Connect do
     %{
       "data-checkbox-root" => assigns.id,
       "data-orientation" => orientation,
-      "id" => "checkbox:#{assigns.id}",
-      "htmlFor" => "checkbox:#{assigns.id}:input",
-      "for" => "checkbox:#{assigns.id}:input",
+      "id" => Spec.id("checkbox", :root, assigns),
+      "htmlFor" => Spec.id("checkbox", :hidden_input, assigns),
+      "for" => Spec.id("checkbox", :hidden_input, assigns),
       "data-state" => state,
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
     }
@@ -78,7 +80,7 @@ defmodule Corex.Checkbox.Connect do
       "data-checkbox-control" => assigns.id,
       "data-orientation" => orientation,
       "aria-hidden" => "true",
-      "id" => "checkbox:#{assigns.id}:control",
+      "id" => Spec.id("checkbox", :control, assigns),
       "data-state" => state
     }
     |> put_dir_attr(assigns.dir)
@@ -92,7 +94,7 @@ defmodule Corex.Checkbox.Connect do
     %{
       "data-checkbox-label" => assigns.id,
       "data-orientation" => orientation,
-      "id" => "checkbox:#{assigns.id}:label",
+      "id" => Spec.id("checkbox", :label, assigns),
       "data-state" => state
     }
     |> put_dir_attr(assigns.dir)
@@ -106,7 +108,7 @@ defmodule Corex.Checkbox.Connect do
     %{
       "data-checkbox-indicator" => assigns.id,
       "data-orientation" => orientation,
-      "id" => "checkbox:#{assigns.id}:indicator",
+      "id" => Spec.id("checkbox", :indicator, assigns),
       "data-state" => state
     }
     |> put_dir_attr(assigns.dir)
@@ -120,7 +122,7 @@ defmodule Corex.Checkbox.Connect do
     %{
       "data-checkbox-indeterminate" => assigns.id,
       "data-orientation" => orientation,
-      "id" => "checkbox:#{assigns.id}:indeterminate",
+      "id" => Spec.id("checkbox", :indeterminate, assigns),
       "data-state" => state
     }
     |> put_dir_attr(assigns.dir)

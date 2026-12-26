@@ -16,23 +16,18 @@ A breaking release: Corex now runs on Zag.js v2. See
   `indicator` is now a per-item `hidden-input`. `carousel_item_group/1` is now
   `carousel_viewport/1`.
 - **Editable follows Zag's v2 machine.** Editing starts by clicking the
-  preview. Corex still renders root, control, area, label, and the three
-  triggers, and still accepts `value`, `default_value`, and `on_value_change`.
-  `read_only` and `required` are accepted but no longer reach the machine.
+  preview. The public parts are `preview` and `input`. Corex still accepts
+  `value`, `default_value`, and `on_value_change`.
 - **Hidden inputs follow Zag.** Where Zag v2 ships a `hiddenInput` part, Corex
   renders it through `getHiddenInputProps` instead of hand-rolling it, which
   changes the submitted markup for checkable and value-bearing components.
-- **Minimum versions.** Elixir 1.17, Phoenix LiveView 1.1.
+- **Minimum versions.** Elixir 1.17, Phoenix LiveView 1.2.
 
 ### Added
 
 - `Corex.Spec` and `Corex.Spec.Ignore`: component specs are generated from the
   installed Zag package (`node assets/scripts/spec-gen.mjs`), so the list of
   attributes the client must not overwrite can no longer drift from the machine.
-- `Corex.CustomMachine` and `defineMachine()`: run a Corex-owned machine on the
-  same runtime as a wrapped one.
-- `Corex.Optimistic`: apply a change on the client, then keep it with
-  `confirm/3` or roll it back with `reject/3` when the server answers.
 - Compound mode for `collapsible` (`collapsible_root`, `collapsible_trigger`,
   `collapsible_content`).
 - `@zag-js/testing` models run against Corex markup in Vitest, starting with
@@ -46,8 +41,7 @@ A breaking release: Corex now runs on Zag.js v2. See
 - One `prop-bindings` implementation replaces 22 hand-written mount/read
   helpers. Controlled mode is per bindable prop, so every component that binds
   a value supports it.
-- `defineComponent()` replaces the `initMachine`/`initApi` pair every component
-  wrapper repeated.
+- Component wrappers share one machine bootstrap; `render` stays per component.
 - Ignore lists are derived from the spec. Stale v1 entries (`data-hover`,
   `data-focus`, `data-active`, `data-readonly`, `data-scope`, `data-part`) are
   gone; ignoring them was how the accordion indicator reset on re-render.

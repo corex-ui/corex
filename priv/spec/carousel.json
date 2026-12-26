@@ -12,7 +12,11 @@
         "dir": "structure",
         "role": "structure",
         "style": "state"
-      }
+      },
+      "paint": {
+        "role": "region"
+      },
+      "id": "{{id}}:root"
     },
     "viewport": {
       "attrs": {
@@ -22,7 +26,8 @@
         "dir": "structure",
         "id": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:viewport"
     },
     "item": {
       "attrs": {
@@ -36,13 +41,18 @@
         "id": "structure",
         "role": "structure",
         "style": "state"
-      }
+      },
+      "paint": {
+        "role": "group"
+      },
+      "id": "{{id}}:item:{{index}}"
     },
     "control": {
       "attrs": {
         "data-carousel-control": "props",
         "data-orientation": "props"
-      }
+      },
+      "id": "{{id}}:control"
     },
     "nextTrigger": {
       "attrs": {
@@ -54,7 +64,11 @@
         "disabled": "structure",
         "id": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:next-trigger"
     },
     "previousTrigger": {
       "attrs": {
@@ -66,14 +80,19 @@
         "disabled": "structure",
         "id": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:previous-trigger"
     },
     "indicatorGroup": {
       "attrs": {
         "data-carousel-indicator-group": "props",
         "data-orientation": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:indicator-group"
     },
     "indicator": {
       "attrs": {
@@ -84,7 +103,11 @@
         "data-orientation": "props",
         "dir": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:indicator"
     },
     "autoplayTrigger": {
       "attrs": {
@@ -92,12 +115,17 @@
         "data-carousel-autoplay-trigger": "props",
         "data-orientation": "props",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:autoplay-trigger"
     },
     "progressText": {
       "attrs": {
         "data-carousel-progress-text": "props"
-      }
+      },
+      "id": "{{id}}:progress-text"
     }
   }
 }

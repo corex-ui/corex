@@ -7,11 +7,13 @@ defmodule Corex.Avatar.Connect do
   use Corex.Spec.Ignore,
     scope: "avatar",
     parts: [
-      root: "avatar:{{id}}",
-      image: "avatar:{{id}}:image",
-      fallback: "avatar:{{id}}:fallback",
+      :root,
+      :image,
+      :fallback,
       skeleton: {"avatar:{{id}}:skeleton", ["id", "hidden", "data-state", "style"]}
     ]
+
+  alias Corex.Spec
 
   alias Corex.Avatar.Anatomy.{Fallback, Image, Props, Root, Skeleton}
 
@@ -30,7 +32,7 @@ defmodule Corex.Avatar.Connect do
   def root(assigns) do
     %{
       "data-avatar-root" => assigns.id,
-      "id" => "avatar:#{assigns.id}",
+      "id" => Spec.id("avatar", :root, assigns),
       "dir" => Map.get(assigns, :dir)
     }
     |> drop_nil("dir")
@@ -40,7 +42,7 @@ defmodule Corex.Avatar.Connect do
   def image(assigns) do
     %{
       "data-avatar-image" => assigns.id,
-      "id" => "avatar:#{assigns.id}:image",
+      "id" => Spec.id("avatar", :image, assigns),
       "dir" => Map.get(assigns, :dir)
     }
     |> drop_nil("dir")
@@ -51,7 +53,7 @@ defmodule Corex.Avatar.Connect do
   def fallback(assigns) do
     %{
       "data-avatar-fallback" => assigns.id,
-      "id" => "avatar:#{assigns.id}:fallback",
+      "id" => Spec.id("avatar", :fallback, assigns),
       "dir" => Map.get(assigns, :dir)
     }
     |> drop_nil("dir")
@@ -61,7 +63,7 @@ defmodule Corex.Avatar.Connect do
   def skeleton(assigns) do
     %{
       "data-avatar-skeleton" => assigns.id,
-      "id" => "avatar:#{assigns.id}:skeleton"
+      "id" => Spec.id("avatar", :skeleton, assigns)
     }
   end
 

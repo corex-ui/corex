@@ -7,14 +7,16 @@ defmodule Corex.DatePicker.Connect do
   use Corex.Spec.Ignore,
     scope: "date-picker",
     parts: [
-      decade: {"datepicker:{{id}}:decade", ["id", "dir"]},
-      root: "datepicker:{{id}}",
-      label: "datepicker:{{id}}:label:0",
-      control: "datepicker:{{id}}:control",
-      trigger: "datepicker:{{id}}:trigger",
-      positioner: "datepicker:{{id}}:positioner",
-      content: "datepicker:{{id}}:content"
+      :root,
+      :label,
+      :control,
+      :trigger,
+      :positioner,
+      :content,
+      decade: {"{{id}}:decade", ["id", "dir"]}
     ]
+
+  alias Corex.Spec
 
   alias Corex.DatePicker.Anatomy.{
     Content,
@@ -40,16 +42,15 @@ defmodule Corex.DatePicker.Connect do
 
   alias Phoenix.LiveView.JS
 
-  defp zag_root_id(id), do: "datepicker:#{id}"
-  defp zag_label_id(id, index \\ 0), do: "datepicker:#{id}:label:#{index}"
-  defp zag_control_id(id), do: "datepicker:#{id}:control"
-  defp zag_input_id(id, index), do: "datepicker:#{id}:input:#{index}"
-  defp zag_trigger_id(id), do: "datepicker:#{id}:trigger"
-  defp zag_positioner_id(id), do: "datepicker:#{id}:positioner"
-  defp zag_content_id(id), do: "datepicker:#{id}:content"
-  defp zag_prev_id(id, view), do: "datepicker:#{id}:prev:#{view}"
-  defp zag_next_id(id, view), do: "datepicker:#{id}:next:#{view}"
-  defp zag_view_trigger_id(id, view), do: "datepicker:#{id}:view:#{view}"
+  defp zag_input_id(id, index), do: Spec.id("date-picker", :input, %{id: id, index: index})
+
+  defp zag_prev_id(id, view),
+    do: Spec.id("date-picker", :previous_trigger, %{id: id, value: view})
+
+  defp zag_next_id(id, view), do: Spec.id("date-picker", :next_trigger, %{id: id, value: view})
+
+  defp zag_view_trigger_id(id, view),
+    do: Spec.id("date-picker", :view_trigger, %{id: id, value: view})
 
   @spec props(Props.t()) :: map()
   def props(assigns) do
@@ -174,7 +175,7 @@ defmodule Corex.DatePicker.Connect do
     %{
       "data-date-picker-root" => assigns.id,
       "dir" => assigns.dir,
-      "id" => zag_root_id(assigns.id),
+      "id" => Spec.id("date-picker", :root, assigns),
       "data-state" => "closed",
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
     }
@@ -185,7 +186,7 @@ defmodule Corex.DatePicker.Connect do
     %{
       "data-date-picker-label" => assigns.id,
       "dir" => assigns.dir,
-      "id" => zag_label_id(assigns.id),
+      "id" => Spec.id("date-picker", :label, assigns),
       "htmlFor" => zag_input_id(assigns.id, 0),
       "data-state" => "closed"
     }
@@ -196,7 +197,7 @@ defmodule Corex.DatePicker.Connect do
     %{
       "data-date-picker-control" => assigns.id,
       "dir" => assigns.dir,
-      "id" => zag_control_id(assigns.id)
+      "id" => Spec.id("date-picker", :control, assigns)
     }
   end
 
@@ -207,7 +208,7 @@ defmodule Corex.DatePicker.Connect do
     %{
       "data-date-picker-input" => assigns.id,
       "dir" => assigns.dir,
-      "id" => zag_input_id(assigns.id, i)
+      "id" => Spec.id("date-picker", :input, Map.put(assigns, :index, i))
     }
   end
 
@@ -233,7 +234,7 @@ defmodule Corex.DatePicker.Connect do
     %{
       "data-date-picker-trigger" => assigns.id,
       "dir" => assigns.dir,
-      "id" => zag_trigger_id(assigns.id)
+      "id" => Spec.id("date-picker", :trigger, assigns)
     }
   end
 
@@ -244,7 +245,7 @@ defmodule Corex.DatePicker.Connect do
     %{
       "data-date-picker-positioner" => assigns.id,
       "dir" => assigns.dir,
-      "id" => zag_positioner_id(assigns.id),
+      "id" => Spec.id("date-picker", :positioner, assigns),
       "style" => positioner_initial_floating_style(positioning)
     }
   end
@@ -287,19 +288,19 @@ defmodule Corex.DatePicker.Connect do
     %{
       "data-date-picker-content" => assigns.id,
       "dir" => assigns.dir,
-      "id" => zag_content_id(assigns.id),
+      "id" => Spec.id("date-picker", :content, assigns),
       "hidden" => true,
       "data-state" => "closed"
     }
   end
 
   @spec view_prev(%{id: String.t(), view: String.t(), dir: String.t()}) :: map()
-  def view_prev(%{id: id, view: view, dir: dir}) do
+  def view_prev(%{id: id, view: view, dir: dir} = assigns) do
     %{
       "data-date-picker-previous-trigger" => id,
       "type" => "button",
       "dir" => dir,
-      "id" => zag_prev_id(id, view)
+      "id" => Spec.id("date-picker", :previous_trigger, Map.put(assigns, :value, view))
     }
   end
 
@@ -310,12 +311,12 @@ defmodule Corex.DatePicker.Connect do
   end
 
   @spec view_next(%{id: String.t(), view: String.t(), dir: String.t()}) :: map()
-  def view_next(%{id: id, view: view, dir: dir}) do
+  def view_next(%{id: id, view: view, dir: dir} = assigns) do
     %{
       "data-date-picker-next-trigger" => id,
       "type" => "button",
       "dir" => dir,
-      "id" => zag_next_id(id, view)
+      "id" => Spec.id("date-picker", :next_trigger, Map.put(assigns, :value, view))
     }
   end
 
@@ -326,12 +327,12 @@ defmodule Corex.DatePicker.Connect do
   end
 
   @spec view_trigger(%{id: String.t(), view: String.t(), dir: String.t()}) :: map()
-  def view_trigger(%{id: id, view: view, dir: dir}) do
+  def view_trigger(%{id: id, view: view, dir: dir} = assigns) do
     %{
       "data-date-picker-view-trigger" => id,
       "type" => "button",
       "dir" => dir,
-      "id" => zag_view_trigger_id(id, view)
+      "id" => Spec.id("date-picker", :view_trigger, Map.put(assigns, :value, view))
     }
   end
 
@@ -346,7 +347,7 @@ defmodule Corex.DatePicker.Connect do
     %{
       "data-date-picker-decade" => assigns.id,
       "dir" => assigns.dir,
-      "id" => "datepicker:#{assigns.id}:decade"
+      "id" => Spec.id("date-picker", :decade, assigns)
     }
   end
 
@@ -356,7 +357,7 @@ defmodule Corex.DatePicker.Connect do
   def error(assigns) do
     %{
       "data-date-picker-error" => assigns.id,
-      "id" => error_dom_id(assigns.id, assigns.index)
+      "id" => Spec.id("date-picker", :error, assigns)
     }
   end
 

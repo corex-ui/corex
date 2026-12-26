@@ -16,7 +16,11 @@
         "dir": "structure",
         "role": "structure",
         "style": "state"
-      }
+      },
+      "paint": {
+        "role": "region"
+      },
+      "id": "{{id}}:root"
     },
     "viewport": {
       "attrs": {
@@ -24,7 +28,8 @@
         "data-orientation": "props",
         "data-side": "props",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:viewport"
     },
     "content": {
       "attrs": {
@@ -35,7 +40,8 @@
         "dir": "structure",
         "id": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:content:{{index}}"
     },
     "edge": {
       "attrs": {
@@ -43,14 +49,16 @@
         "data-orientation": "props",
         "dir": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:edge"
     },
     "item": {
       "attrs": {
         "data-marquee-item": "props",
         "dir": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:item"
     }
   }
 }

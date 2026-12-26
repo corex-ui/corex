@@ -30,6 +30,7 @@ pnpm install
 mix assets.build
 mix test
 pnpm run check
+pnpm run check:spec
 ```
 
 `mix assets.build` ends by shelling into `design/` (`mix corex.design.build`) to refresh the `--no-design` CSS snapshot. That project has its own Mix deps; skip `cd design && mix deps.get` and the nested Mix run fails.

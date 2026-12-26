@@ -1,4 +1,5 @@
 import { Window } from "happy-dom";
+import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -162,9 +163,59 @@ function pascal(name) {
 }
 
 function resolveGetter(api, part) {
-  const candidates = [`get${pascal(part)}Props`, `getNode${pascal(part)}Props`];
+  const candidates = [
+    `get${pascal(part)}Props`,
+    `getNode${pascal(part)}Props`,
+    `getItem${pascal(part)}Props`,
+  ];
   return candidates.find((name) => typeof api[name] === "function") ?? null;
 }
+
+const ID_TOKEN = "cxid";
+const VALUE_TOKEN = "a";
+const INDEX_TOKEN = 0;
+const GROUP_TOKEN = "cxgrp";
+
+function kebab(part) {
+  return part.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+}
+
+function fallbackId(part) {
+  return part === "root" ? "{{id}}:root" : `{{id}}:${kebab(part)}`;
+}
+
+function fallbackGroupId(part) {
+  if (part === "itemGroup" || part === "itemGroupLabel") {
+    return `{{id}}:${kebab(part)}:{{group_id}}`;
+  }
+  return null;
+}
+
+function templatizeId(raw) {
+  if (typeof raw !== "string" || raw.length === 0) return null;
+  return raw
+    .replaceAll(ID_TOKEN, "{{id}}")
+    .replaceAll(GROUP_TOKEN, "{{group_id}}")
+    .replace(/:a(?=:|$)/g, ":{{value}}")
+    .replace(/:0(?=:|-|$)/g, ":{{index}}")
+    .replace(/:(day|month|year)(?=:|$)/g, ":{{value}}");
+}
+
+function paintValue(value) {
+  if (typeof value === "boolean") return value ? "true" : "false";
+  if (typeof value === "number") return String(value);
+  if (typeof value === "string") return value;
+  return null;
+}
+
+const PAINT_ATTRS = new Set([
+  "role",
+  "type",
+  "aria-expanded",
+  "aria-haspopup",
+  "aria-selected",
+  "aria-orientation",
+]);
 
 async function getterArgSets(pkg) {
   const item = LIST_ITEMS[0];
@@ -216,7 +267,7 @@ async function probeMachine(machine, connect, anatomy, pkg, props) {
 
   const parts = {};
   for (const name of Object.keys(anatomy.build())) {
-    parts[name] = { attrs: {} };
+    parts[name] = { attrs: {}, paint: {} };
   }
 
   const argSets = await getterArgSets(pkg);
@@ -255,6 +306,16 @@ async function probeMachine(machine, connect, anatomy, pkg, props) {
           if (isEvent(key) || isPartMarker(key)) continue;
           parts[name].attrs[key] = classify(key);
         }
+        if (raw && typeof raw === "object") {
+          if (typeof raw.id === "string" && !parts[name].id) {
+            parts[name].id = templatizeId(raw.id.replaceAll(el.id, "{{id}}")) ?? undefined;
+          }
+          for (const key of PAINT_ATTRS) {
+            if (parts[name].paint[key] != null) continue;
+            const painted = paintValue(raw[key]);
+            if (painted != null) parts[name].paint[key] = painted;
+          }
+        }
       }
 
       if (pkg === "menu" && name === "triggerItem") {
@@ -278,14 +339,94 @@ async function probeMachine(machine, connect, anatomy, pkg, props) {
     el.remove();
   }
 
+  await captureIds(machine, connect, anatomy, pkg, props, parts);
+
   for (const name of Object.keys(parts)) {
     parts[name].attrs = Object.fromEntries(
       Object.entries(parts[name].attrs).sort(([a], [b]) => a.localeCompare(b))
     );
+    parts[name].paint = Object.fromEntries(
+      Object.entries(parts[name].paint).sort(([a], [b]) => a.localeCompare(b))
+    );
+    if (name === "root") {
+      parts[name].id = "{{id}}:root";
+    } else if (pkg === "toast" && name === "group") {
+      parts[name].id = "{{id}}:group";
+    } else if (pkg === "marquee" && name === "content") {
+      parts[name].id = "{{id}}:content:{{index}}";
+    } else if (
+      ["itemHeader", "itemIndicator"].includes(name) &&
+      parts[name].id &&
+      !parts[name].id.includes("{{value}}")
+    ) {
+      parts[name].id = `${parts[name].id}:{{value}}`;
+    } else if (!parts[name].id || parts[name].id.includes("undefined")) {
+      parts[name].id = fallbackGroupId(name) ?? fallbackId(name);
+    } else {
+      parts[name].id = parts[name].id.replaceAll("undefined", "{{group_id}}");
+    }
+    if (Object.keys(parts[name].paint).length === 0) delete parts[name].paint;
     if (Object.keys(parts[name].attrs).length > 0) delete parts[name].note;
   }
 
   return parts;
+}
+
+async function captureIds(machine, connect, anatomy, pkg, props, parts) {
+  const { VanillaMachine, normalizeProps } = await import("@zag-js/vanilla");
+  const el = document.createElement("div");
+  el.id = ID_TOKEN;
+  document.body.appendChild(el);
+
+  let instance;
+  try {
+    instance = new VanillaMachine(machine, { id: ID_TOKEN, ...props });
+    instance.start();
+  } catch {
+    el.remove();
+    return;
+  }
+
+  const api = connect(instance.service, normalizeProps);
+  const argSets = [
+    undefined,
+    { index: INDEX_TOKEN },
+    { value: VALUE_TOKEN },
+    { value: VALUE_TOKEN, index: INDEX_TOKEN },
+    { item: { value: VALUE_TOKEN, label: "A" } },
+    { value: VALUE_TOKEN, disabled: false },
+    { id: GROUP_TOKEN },
+    { htmlFor: GROUP_TOKEN },
+    { groupId: GROUP_TOKEN },
+    { value: VALUE_TOKEN, index: INDEX_TOKEN, type: "expanded" },
+  ];
+
+  if (pkg === "tree-view") {
+    const collection = await treeCollection();
+    const node = collection.findNode("a") ?? TREE_ROOT.children[0];
+    argSets.push({ node, indexPath: [INDEX_TOKEN] });
+  }
+
+  for (const name of Object.keys(anatomy.build())) {
+    const getter = resolveGetter(api, name);
+    if (!getter) continue;
+
+    for (const args of argSets) {
+      let raw;
+      try {
+        raw = args === undefined ? api[getter]() : api[getter](args);
+      } catch {
+        continue;
+      }
+      if (typeof raw?.id === "string" && !raw.id.includes("undefined")) {
+        parts[name].id = templatizeId(raw.id) ?? parts[name].id;
+        break;
+      }
+    }
+  }
+
+  instance.stop();
+  el.remove();
 }
 
 async function probe(pkg) {
@@ -361,6 +502,7 @@ const only = process.argv.slice(2).filter((a) => !a.startsWith("-"));
 const targets = check || only.length === 0 ? PACKAGES : only;
 const outDir = resolve(ROOT, "priv", "spec");
 const elixirOut = resolve(ROOT, "lib", "corex", "spec", "data.ex");
+const jsIdsOut = resolve(ROOT, "assets", "lib", "spec-ids.generated.ts");
 
 if (!check) mkdirSync(outDir, { recursive: true });
 
@@ -422,7 +564,12 @@ const entries = Object.entries(collected)
           .sort(([a], [b]) => a.localeCompare(b))
           .map(([attr, cls]) => `${elixirString(attr)} => ${elixirString(cls)}`)
           .join(", ");
-        return `      ${elixirString(part)} => %{${attrs}}`;
+        const paint = Object.entries(data.paint ?? {})
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([attr, value]) => `${elixirString(attr)} => ${elixirString(value)}`)
+          .join(", ");
+        const paintEntry = paint ? `, paint: %{${paint}}` : "";
+        return `      ${elixirString(part)} => %{attrs: %{${attrs}}, id: ${elixirString(data.id ?? fallbackId(part))}${paintEntry}}`;
       })
       .join(",\n");
 
@@ -443,8 +590,8 @@ const module = `defmodule Corex.Spec.Data do
 
       node assets/scripts/spec-gen.mjs
 
-  Each entry maps a Zag part to the ownership class of every attribute the
-  machine writes. See \`Corex.Spec\` for what the classes mean.
+  Each entry maps a Zag part to attribute ownership, the default id template,
+  and first-paint structure values. See \`Corex.Spec\` for what the classes mean.
   """
 
   @specs %{
@@ -457,6 +604,25 @@ ${entries}
 end
 `;
 
+const jsIds =
+  `/** Generated by assets/scripts/spec-gen.mjs. Do not edit. */\n` +
+  `export const SPEC_IDS: Record<string, Record<string, string>> = ${JSON.stringify(
+    Object.fromEntries(
+      Object.entries(collected)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([scope, spec]) => [
+          scope,
+          Object.fromEntries(
+            Object.entries(spec.parts)
+              .sort(([a], [b]) => a.localeCompare(b))
+              .map(([part, data]) => [part, data.id])
+          ),
+        ])
+    ),
+    null,
+    2
+  )} as const;\n`;
+
 if (check) {
   let current;
   try {
@@ -466,6 +632,12 @@ if (check) {
   }
   if (current && current.replace(/\s+/g, "") !== module.replace(/\s+/g, "")) {
     drift.push(`stale ${elixirOut}`);
+  }
+  try {
+    const currentJs = readFileSync(jsIdsOut, "utf8");
+    if (formatGenerated(currentJs) !== formatGenerated(jsIds)) drift.push(`stale ${jsIdsOut}`);
+  } catch {
+    drift.push(`missing ${jsIdsOut}`);
   }
 
   if (drift.length > 0) {
@@ -478,5 +650,19 @@ if (check) {
   console.log(`specs match installed Zag packages (${targets.length} components)`);
 } else {
   writeFileSync(elixirOut, module);
+  writeFileSync(jsIdsOut, formatGenerated(jsIds));
   console.log(`wrote ${elixirOut}`);
+  console.log(`wrote ${jsIdsOut}`);
+}
+
+function formatGenerated(source) {
+  return execFileSync(
+    "pnpm",
+    ["exec", "prettier", "--stdin-filepath", "assets/lib/spec-ids.generated.ts"],
+    {
+      cwd: ROOT,
+      input: source,
+      encoding: "utf8",
+    }
+  );
 }

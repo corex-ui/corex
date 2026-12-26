@@ -12,7 +12,8 @@
         "data-pin-input-root": "props",
         "data-readonly": "state",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:root"
     },
     "label": {
       "attrs": {
@@ -24,7 +25,8 @@
         "dir": "structure",
         "for": "structure",
         "id": "structure"
-      }
+      },
+      "id": "{{id}}:label"
     },
     "input": {
       "attrs": {
@@ -47,7 +49,11 @@
         "tabindex": "state",
         "type": "structure",
         "value": "structure"
-      }
+      },
+      "paint": {
+        "type": "tel"
+      },
+      "id": "{{id}}:{{index}}"
     },
     "control": {
       "attrs": {
@@ -55,7 +61,11 @@
         "data-pin-input-control": "props",
         "dir": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "role": "group"
+      },
+      "id": "{{id}}:control"
     },
     "hiddenInput": {
       "attrs": {
@@ -74,7 +84,11 @@
         "tabindex": "state",
         "type": "structure",
         "value": "structure"
-      }
+      },
+      "paint": {
+        "type": "text"
+      },
+      "id": "{{id}}:hidden"
     }
   }
 }

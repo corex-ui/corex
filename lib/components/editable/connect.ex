@@ -7,12 +7,14 @@ defmodule Corex.Editable.Connect do
   use Corex.Spec.Ignore,
     scope: "editable",
     parts: [
-      input: "{{id}}:input",
+      :input,
+      :preview,
       form_value:
         {"{{id}}-value",
-         ["id", "name", "value", "form", "type", "hidden", "tabindex", "aria-hidden"]},
-      preview: "{{id}}:preview"
+         ["id", "name", "value", "form", "type", "hidden", "tabindex", "aria-hidden"]}
     ]
+
+  alias Corex.Spec
 
   alias Corex.FormField
 
@@ -72,7 +74,7 @@ defmodule Corex.Editable.Connect do
     %{
       "data-editable-input" => assigns.id,
       "disabled" => presence_attr(assigns.disabled),
-      "id" => "#{assigns.id}:input",
+      "id" => Spec.id("editable", :input, assigns),
       "required" => presence_attr(assigns.required),
       "readonly" => presence_attr(assigns.read_only),
       "aria-label" => assigns.aria_label,
@@ -94,7 +96,7 @@ defmodule Corex.Editable.Connect do
       "data-editable-preview" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
-      "id" => "#{assigns.id}:preview",
+      "id" => Spec.id("editable", :preview, assigns),
       "data-placeholder-shown" => presence_attr(assigns.empty),
       "aria-label" => assigns.aria_label,
       "tabindex" => "0",

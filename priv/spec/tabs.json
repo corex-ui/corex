@@ -10,7 +10,8 @@
         "data-orientation": "props",
         "data-tabs-root": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:root"
     },
     "list": {
       "attrs": {
@@ -20,7 +21,12 @@
         "data-tabs-list": "props",
         "dir": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "aria-orientation": "horizontal",
+        "role": "tablist"
+      },
+      "id": "{{id}}:list"
     },
     "trigger": {
       "attrs": {
@@ -34,7 +40,13 @@
         "role": "structure",
         "tabindex": "state",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "aria-selected": "false",
+        "role": "tab",
+        "type": "button"
+      },
+      "id": "{{id}}:trigger:{{value}}"
     },
     "content": {
       "attrs": {
@@ -48,7 +60,11 @@
         "id": "structure",
         "role": "structure",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "tabpanel"
+      },
+      "id": "{{id}}:content:{{value}}"
     },
     "indicator": {
       "attrs": {
@@ -58,7 +74,8 @@
         "dir": "structure",
         "hidden": "state",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:indicator"
     }
   }
 }

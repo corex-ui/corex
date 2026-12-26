@@ -15,7 +15,7 @@
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["attrs"],
+        "required": ["attrs", "id"],
         "properties": {
           "attrs": {
             "type": "object",
@@ -23,6 +23,11 @@
               "type": "string",
               "enum": ["props", "state", "structure"]
             }
+          },
+          "id": { "type": "string", "minLength": 1 },
+          "paint": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
           },
           "note": { "type": "string" }
         }

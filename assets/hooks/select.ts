@@ -5,10 +5,11 @@ import { Select } from "../components/select";
 import type { Props, ValueChangeDetails } from "@zag-js/select";
 
 import { getString, getBoolean, canPushEvent, getDir } from "../lib/util";
-import {
-  readStringListControlledZagProps,
-  readUpdatedServerStringList,
-} from "../lib/prop-bindings";
+import { bindProps, readUpdatedProps, type SpecBindings } from "../lib/prop-bindings";
+
+const VALUE_BINDINGS: SpecBindings = {
+  bindings: [{ prop: "value", attr: "value", defaultAttr: "defaultValue", kind: "stringList" }],
+};
 import { readPositioningOptions } from "../lib/positioning";
 import { idMatches, readPayloadId, notifyChange } from "../lib/respond-to";
 import { notifyPhoenixFormChange } from "../lib/phoenix-form-bridge";
@@ -219,7 +220,7 @@ const SelectHook = createZagLiveHook<SelectHookState, Select>({
     const selectComponent = new Select(el, {
       ...selectZagPropsBase(el, onValueChange),
       collection: buildCollection(allItems, hasGroups),
-      ...readStringListControlledZagProps(el, "value", "defaultValue"),
+      ...bindProps(el, VALUE_BINDINGS),
     } as Props);
 
     applyItems(selectComponent, allItems, hasGroups);
@@ -249,10 +250,10 @@ const SelectHook = createZagLiveHook<SelectHookState, Select>({
   update(hook, select) {
     const itemsChanged = refreshItemsIfChanged(hook.el, hook, select);
 
-    const valuePatch = readUpdatedServerStringList(hook.el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(hook.el, VALUE_BINDINGS, hook.beforeAttrs);
 
     if (valuePatch.value !== undefined) {
-      syncControlledValueInputFromServer(hook.el, valuePatch.value);
+      syncControlledValueInputFromServer(hook.el, (valuePatch.value as string[]) ?? []);
     }
 
     // Drop selections whose items were removed from the collection (e.g. reset).

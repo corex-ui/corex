@@ -11,10 +11,23 @@ import * as datePicker from "@zag-js/date-picker";
 
 import { getString, getBoolean, getNumber, canPushEvent } from "../lib/util";
 import {
-  mountStringListBinding,
+  bindProps,
   readDatasetStringList,
-  readUpdatedServerStringList,
+  readUpdatedProps,
+  type SpecBindings,
 } from "../lib/prop-bindings";
+
+const VALUE_BINDINGS: SpecBindings = {
+  bindings: [
+    {
+      prop: "value",
+      attr: "value",
+      defaultAttr: "defaultValue",
+      kind: "stringList",
+      formFieldSync: true,
+    },
+  ],
+};
 import { setArrayValues, setScalarValue } from "../lib/phoenix-form-bridge";
 import { readPositioningOptions } from "../lib/positioning";
 import { notifyChange } from "../lib/respond-to";
@@ -269,16 +282,18 @@ const DatePickerHook = createZagLiveHook<DatePickerHookState, DatePicker>({
     const max = getString(el, "max");
     const parseList = (v: string[] | undefined) => tryParseDateList(v);
     const parseOne = (v: string | undefined) => (v ? tryParseDate(v, "focusedValue") : undefined);
-    const valueBinding = mountStringListBinding(el);
-    const initialIsoList = "value" in valueBinding ? valueBinding.value : valueBinding.defaultValue;
+    const valueBinding = bindProps(el, VALUE_BINDINGS);
+    const initialIsoList = (
+      "value" in valueBinding ? valueBinding.value : valueBinding.defaultValue
+    ) as string[] | undefined;
 
     const datePickerInstance = new DatePicker(el, {
       id: el.id,
       ...(() => {
         if ("value" in valueBinding) {
-          return { value: parseList(valueBinding.value) };
+          return { value: parseList(valueBinding.value as string[] | undefined) };
         }
-        return { defaultValue: parseList(valueBinding.defaultValue) };
+        return { defaultValue: parseList(valueBinding.defaultValue as string[] | undefined) };
       })(),
       defaultFocusedValue: parseOne(getString(el, "focusedValue")),
       defaultView: getString<"day" | "month" | "year">(el, "defaultView"),
@@ -307,7 +322,8 @@ const DatePickerHook = createZagLiveHook<DatePickerHookState, DatePicker>({
 
       onValueChange: (details: ValueChangeDetails) => {
         const isoList = isoListFromValues(details.value);
-        const isMountEcho = hook.fieldTouched !== true && sameStringList(isoList, initialIsoList);
+        const isMountEcho =
+          hook.fieldTouched !== true && sameStringList(isoList, initialIsoList ?? []);
         if (!isMountEcho) {
           hook.fieldTouched = true;
         }
@@ -422,7 +438,7 @@ const DatePickerHook = createZagLiveHook<DatePickerHookState, DatePicker>({
 
     const min = getString(el, "min");
     const max = getString(el, "max");
-    const valuePatch = readUpdatedServerStringList(el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, VALUE_BINDINGS, hook.beforeAttrs);
     const locale = getString(el, "locale");
     const localeChanged = hook.locale !== undefined && hook.locale !== locale;
     hook.locale = locale;
@@ -449,7 +465,9 @@ const DatePickerHook = createZagLiveHook<DatePickerHookState, DatePicker>({
       inline: getBoolean(el, "inline"),
       positioning: readPositioningOptions(el),
       ...resolveZagDatePickerTranslations(el),
-      ...(valuePatch.value !== undefined ? { value: tryParseDateList(valuePatch.value) } : {}),
+      ...(Array.isArray(valuePatch.value) && valuePatch.value.every((v) => typeof v === "string")
+        ? { value: tryParseDateList(valuePatch.value as string[]) }
+        : {}),
     } as Props);
 
     const currentValue = zag.api.value;

@@ -6,7 +6,12 @@ defmodule Corex.Toggle.Connect do
 
   use Corex.Spec.Ignore,
     scope: "toggle",
-    parts: [root: "toggle:{{id}}", indicator: "toggle:{{id}}:indicator"]
+    parts: [
+      :root,
+      :indicator
+    ]
+
+  alias Corex.Spec
 
   alias Corex.Toggle.Anatomy.{Indicator, Props, Root}
 
@@ -38,7 +43,7 @@ defmodule Corex.Toggle.Connect do
     %{
       "data-toggle-root" => assigns.id,
       "type" => "button",
-      "id" => "toggle:#{assigns.id}",
+      "id" => Spec.id("toggle", :root, assigns),
       "data-pressed" => presence_attr(assigns.pressed),
       "data-disabled" => assigns.disabled
     }
@@ -49,7 +54,7 @@ defmodule Corex.Toggle.Connect do
   def indicator(assigns) do
     %{
       "data-toggle-indicator" => assigns.id,
-      "id" => "toggle:#{assigns.id}:indicator",
+      "id" => Spec.id("toggle", :indicator, assigns),
       "data-pressed" => presence_attr(assigns.pressed),
       "data-disabled" => assigns.disabled
     }

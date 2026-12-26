@@ -490,7 +490,7 @@ defmodule Corex.ToastTest do
   describe "Connect.group/1 and Connect.ignore_group/1" do
     test "group maps anatomy attrs" do
       m = Connect.group(%Group{id: "g1"})
-      assert m["id"] == "toast:g1:group"
+      assert m["id"] == "g1:group"
       assert Enum.any?(Map.keys(m), &String.starts_with?(&1, "data-"))
       assert m["data-toast-group"] != nil
     end

@@ -4,7 +4,12 @@ defmodule Corex.Marquee.Connect do
 
   use Corex.Component, :connect
 
+  use Corex.Spec.Ignore,
+    scope: "marquee",
+    parts: [:root, :viewport, :content]
+
   alias Corex.Marquee.Anatomy.{Content, Edge, Item, Props, Root, Viewport}
+  alias Corex.Spec
 
   alias Corex.Selectors
 
@@ -68,7 +73,7 @@ defmodule Corex.Marquee.Connect do
       "aria-roledescription" => "marquee",
       "aria-live" => "off",
       "aria-label" => aria_label,
-      "id" => "marquee:#{assigns.id}",
+      "id" => Spec.id("marquee", :root, assigns),
       "data-orientation" => orient,
       "data-state" => data_state(paused?, "paused", "idle"),
       "style" => style
@@ -116,7 +121,7 @@ defmodule Corex.Marquee.Connect do
       "data-marquee-viewport" => assigns.id,
       "data-orientation" => orient,
       "data-side" => assigns.side,
-      "id" => "marquee:#{assigns.id}:viewport",
+      "id" => Spec.id("marquee", :viewport, assigns),
       "style" => "display:flex;#{dim}:100%;flex-direction:#{flex_dir}"
     }
   end
@@ -133,7 +138,7 @@ defmodule Corex.Marquee.Connect do
       "data-index" => to_string(index),
       "data-orientation" => orient,
       "data-side" => assigns.side,
-      "id" => "marquee:#{assigns.root_id}:content:#{index}",
+      "id" => Spec.id("marquee", :content, %{id: assigns.root_id, index: index}),
       "style" =>
         "display:flex;flex-direction:#{flex_dir};flex-shrink:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(0);#{min_dim}:auto;contain:paint"
     }

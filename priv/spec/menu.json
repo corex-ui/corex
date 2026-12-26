@@ -10,14 +10,16 @@
         "data-state": "state",
         "dir": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:arrow"
     },
     "arrowTip": {
       "attrs": {
         "data-menu-arrow-tip": "props",
         "dir": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:arrow-tip"
     },
     "content": {
       "attrs": {
@@ -35,7 +37,11 @@
         "role": "structure",
         "style": "state",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "menu"
+      },
+      "id": "{{id}}:content"
     },
     "contextTrigger": {
       "attrs": {
@@ -45,7 +51,8 @@
         "dir": "structure",
         "id": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:ctx-trigger"
     },
     "empty": {
       "attrs": {
@@ -54,14 +61,19 @@
         "data-menu-empty": "props",
         "dir": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "role": "status"
+      },
+      "id": "{{id}}:empty"
     },
     "indicator": {
       "attrs": {
         "data-menu-indicator": "props",
         "data-state": "state",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:indicator"
     },
     "input": {
       "attrs": {
@@ -76,7 +88,12 @@
         "role": "structure",
         "spellcheck": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "role": "searchbox",
+        "type": "text"
+      },
+      "id": "{{id}}:input"
     },
     "item": {
       "attrs": {
@@ -84,7 +101,11 @@
         "data-value": "props",
         "id": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "role": "menuitem"
+      },
+      "id": "{{id}}:{{value}}"
     },
     "itemGroup": {
       "attrs": {
@@ -93,26 +114,33 @@
         "dir": "structure",
         "id": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "role": "group"
+      },
+      "id": "{{id}}:group:{{group_id}}"
     },
     "itemGroupLabel": {
       "attrs": {
         "data-menu-item-group-label": "props",
         "dir": "structure",
         "id": "structure"
-      }
+      },
+      "id": "{{id}}:group-label:{{group_id}}"
     },
     "itemIndicator": {
       "attrs": {
         "data-menu-item-indicator": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:item-indicator"
     },
     "itemText": {
       "attrs": {
         "data-menu-item-text": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:item-text"
     },
     "list": {
       "attrs": {
@@ -120,14 +148,19 @@
         "dir": "structure",
         "id": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "role": "presentation"
+      },
+      "id": "{{id}}:list"
     },
     "positioner": {
       "attrs": {
         "data-menu-positioner": "props",
         "dir": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:positioner"
     },
     "separator": {
       "attrs": {
@@ -135,7 +168,12 @@
         "data-menu-separator": "props",
         "dir": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "aria-orientation": "horizontal",
+        "role": "separator"
+      },
+      "id": "{{id}}:separator"
     },
     "trigger": {
       "attrs": {
@@ -152,7 +190,13 @@
         "dir": "structure",
         "id": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "aria-expanded": "false",
+        "aria-haspopup": "menu",
+        "type": "button"
+      },
+      "id": "{{id}}:trigger"
     },
     "triggerItem": {
       "attrs": {
@@ -167,7 +211,8 @@
         "id": "structure",
         "role": "structure",
         "type": "structure"
-      }
+      },
+      "id": "{{id}}:trigger-item"
     },
     "viewport": {
       "attrs": {
@@ -178,7 +223,8 @@
         "dir": "structure",
         "hidden": "state",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:viewport"
     }
   }
 }

@@ -9,7 +9,7 @@ import {
   anatomy,
 } from "@zag-js/combobox";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, corexPart, withHostRootIds, type SchemaOf } from "../lib/core";
+import { Component, corexPart, withSpecIds, type SchemaOf } from "../lib/core";
 import { stripZagSubmitNames } from "../lib/form-field-array-submit";
 import { getString, getStringList } from "../lib/util";
 import { itemValue, zagListCollectionConfig } from "../lib/list-collection";
@@ -96,7 +96,7 @@ export class Combobox extends Component<Props, Api, Schema> {
     const getCollection = () => this.getCollection();
 
     return new VanillaMachine(machine, {
-      ...withHostRootIds(props),
+      ...withSpecIds("combobox", props),
       get collection() {
         return getCollection();
       },

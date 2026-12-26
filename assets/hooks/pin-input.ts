@@ -4,9 +4,22 @@ import type { Props, ValueChangeDetails } from "@zag-js/pin-input";
 import { getString, getBoolean, getNumber, getDir, canPushEvent } from "../lib/util";
 import {
   getJsonStringList,
-  mountStringListBinding,
-  readUpdatedServerStringList,
+  bindProps,
+  readUpdatedProps,
+  type SpecBindings,
 } from "../lib/prop-bindings";
+
+const VALUE_BINDINGS: SpecBindings = {
+  bindings: [
+    {
+      prop: "value",
+      attr: "value",
+      defaultAttr: "defaultValue",
+      kind: "stringList",
+      formFieldSync: true,
+    },
+  ],
+};
 import {
   bindArrayFieldSubmitIntent,
   setArrayValues,
@@ -61,11 +74,11 @@ function padStringListBinding(
   el: HTMLElement,
   count: number
 ): { value: string[] } | { defaultValue: string[] } {
-  const binding = mountStringListBinding(el);
+  const binding = bindProps(el, VALUE_BINDINGS);
   if ("value" in binding) {
-    return { value: padToCount(binding.value, count) };
+    return { value: padToCount((binding.value as string[]) ?? [], count) };
   }
-  return { defaultValue: padToCount(binding.defaultValue, count) };
+  return { defaultValue: padToCount((binding.defaultValue as string[]) ?? [], count) };
 }
 
 export function syncPinInputFormForPhoenix(
@@ -317,7 +330,7 @@ const PinInputHook = createZagLiveHook<PinInputHookState, PinInput>({
 
     const count = getNumber(el, "count") ?? 0;
 
-    const valuePatch = readUpdatedServerStringList(el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, VALUE_BINDINGS, hook.beforeAttrs);
     const pinFocused = el.contains(document.activeElement);
 
     zag.updateProps({
@@ -335,7 +348,7 @@ const PinInputHook = createZagLiveHook<PinInputHookState, PinInput>({
       validationType: getString<"alphanumeric" | "numeric" | "alphabetic">(el, "type"),
       // Don't clobber in-progress entry when a sibling field re-renders the form.
       ...(valuePatch.value !== undefined && !pinFocused
-        ? { value: padToCount(valuePatch.value, count) }
+        ? { value: padToCount((valuePatch.value as string[]) ?? [], count) }
         : {}),
     } as Partial<Props>);
 

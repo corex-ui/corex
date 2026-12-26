@@ -1,6 +1,6 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, anatomy, type Props, type Api } from "@zag-js/dialog";
-import { Component, partSelector, type SchemaOf } from "../lib/core";
+import { Component, partSelector, type SchemaOf, withSpecIds } from "../lib/core";
 import { stripHiddenFromProps } from "../lib/animation";
 import { getString } from "../lib/util";
 
@@ -38,7 +38,7 @@ const parts = anatomy.build();
 
 export class Dialog extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("dialog", props));
   }
 
   initApi(): Api {

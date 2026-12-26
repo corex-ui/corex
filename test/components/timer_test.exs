@@ -42,7 +42,7 @@ defmodule Corex.TimerTest do
     test "returns root attributes" do
       assigns = %{id: "test-timer"}
       result = Connect.root(assigns)
-      assert result["id"] == "timer:test-timer:root"
+      assert result["id"] == "test-timer:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-timer-root"] != nil
     end
@@ -52,7 +52,7 @@ defmodule Corex.TimerTest do
     test "returns area attributes" do
       assigns = %{id: "test-timer"}
       result = Connect.area(assigns)
-      assert result["id"] == "timer:test-timer:area"
+      assert result["id"] == "test-timer:area"
     end
   end
 
@@ -60,7 +60,7 @@ defmodule Corex.TimerTest do
     test "returns control attributes" do
       assigns = %{id: "test-timer"}
       result = Connect.control(assigns)
-      assert result["id"] == "timer:test-timer:control"
+      assert result["id"] == "test-timer:control"
     end
   end
 

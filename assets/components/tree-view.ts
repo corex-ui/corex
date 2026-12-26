@@ -1,6 +1,6 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { collection, connect, machine, type Props, anatomy, type Api } from "@zag-js/tree-view";
-import { Component, partSelector, type SchemaOf } from "../lib/core";
+import { Component, partSelector, type SchemaOf, withSpecIds } from "../lib/core";
 import { stripHiddenFromProps } from "../lib/animation";
 
 export interface TreeNode {
@@ -27,7 +27,7 @@ const parts = anatomy.build();
 
 export class TreeView extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("tree-view", props));
   }
 
   initApi(): Api {

@@ -112,7 +112,7 @@ defmodule Corex.MarqueeTest do
       }
 
       result = Connect.root(assigns)
-      assert result["id"] == "marquee:test-marquee"
+      assert result["id"] == "test-marquee:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-marquee-root"] != nil
       assert result["data-orientation"] == "horizontal"
@@ -181,7 +181,7 @@ defmodule Corex.MarqueeTest do
     test "returns viewport attributes" do
       assigns = %{id: "test-marquee", orientation: "horizontal", side: "end"}
       result = Connect.viewport(assigns)
-      assert result["id"] == "marquee:test-marquee:viewport"
+      assert result["id"] == "test-marquee:viewport"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-marquee-viewport"] != nil
       assert result["style"] =~ "flex-direction:row-reverse"
@@ -242,7 +242,7 @@ defmodule Corex.MarqueeTest do
       }
 
       result = Connect.content(assigns)
-      assert result["id"] == "marquee:test-marquee:content:0"
+      assert result["id"] == "test-marquee:content:0"
       assert result["data-marquee-content"] != nil
     end
 

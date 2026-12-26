@@ -7,11 +7,13 @@ defmodule Corex.PinInput.Connect do
   use Corex.Spec.Ignore,
     scope: "pin-input",
     parts: [
-      root: "pin-input:{{id}}",
-      label: "pin-input:{{id}}:label",
-      hidden_input: "pin-input:{{id}}:hidden-input",
-      control: "pin-input:{{id}}:control"
+      :root,
+      :label,
+      :hidden_input,
+      :control
     ]
+
+  alias Corex.Spec
 
   alias Corex.FormField
 
@@ -82,7 +84,7 @@ defmodule Corex.PinInput.Connect do
       "data-pin-input-root" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
-      "id" => "pin-input:#{assigns.id}",
+      "id" => Spec.id("pin-input", :root, assigns),
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
     }
   end
@@ -93,7 +95,7 @@ defmodule Corex.PinInput.Connect do
       "data-pin-input-label" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
-      "id" => "pin-input:#{assigns.id}:label"
+      "id" => Spec.id("pin-input", :label, assigns)
     }
   end
 
@@ -108,7 +110,7 @@ defmodule Corex.PinInput.Connect do
       "tabindex" => "-1",
       "name" => assigns.name,
       "value" => assigns.value,
-      "id" => "pin-input:#{assigns.id}:hidden-input"
+      "id" => Spec.id("pin-input", :hidden_input, assigns)
     }
   end
 
@@ -118,7 +120,7 @@ defmodule Corex.PinInput.Connect do
       "data-pin-input-control" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
-      "id" => "pin-input:#{assigns.id}:control"
+      "id" => Spec.id("pin-input", :control, assigns)
     }
   end
 
@@ -128,7 +130,7 @@ defmodule Corex.PinInput.Connect do
       "data-pin-input-input" => assigns.id,
       "data-index" => to_string(assigns.index),
       # Match Zag getInputId (`pin-input:<id>:<index>`) so LV morph keeps the cell.
-      "id" => "pin-input:#{assigns.id}:#{assigns.index}",
+      "id" => Spec.id("pin-input", :input, assigns),
       "aria-label" => assigns.aria_label,
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns)

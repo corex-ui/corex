@@ -14,7 +14,7 @@ release removes.
 0.3.0 requires:
 
 - Elixir 1.17 or later
-- Phoenix LiveView 1.1 or later
+- Phoenix LiveView 1.2 or later
 
 Run your test suite on 0.2.x first and fix anything red. The refactor changes
 markup broadly, so a failing baseline makes the diff hard to read.
@@ -122,40 +122,14 @@ its `@ignored_attrs` with:
 ```elixir
 use Corex.Spec.Ignore,
   scope: "slider",
-  parts: [root: "slider:{{id}}", thumb: "slider:{{id}}:thumb:{{index}}"]
+  parts: [:root, :thumb]
 ```
 
-## Custom machines
+## Ids
 
-If you wrap a machine that Zag does not ship, 0.3 gives it the same runtime:
-
-```elixir
-defmodule MyApp.Rating.Machine do
-  use Corex.CustomMachine, scope: "rating", hook: "Rating", parts: [:root, :item]
-end
-```
-
-```javascript
-import { defineMachine } from "corex/custom-machine";
-
-export const Rating = defineMachine({ hook: "Rating", machine, connect, anatomy });
-```
-
-## Optimistic updates
-
-0.3 adds the half of the contract LiveView does not provide: apply a change on
-the client, then keep or roll it back when the server answers.
-
-```elixir
-def handle_event("rename", %{"value" => value}, socket) do
-  ref = Corex.Optimistic.ref()
-
-  case Items.rename(socket.assigns.item, value) do
-    {:ok, item} -> {:noreply, Corex.Optimistic.confirm(socket, ref, item)}
-    {:error, reason} -> {:noreply, Corex.Optimistic.reject(socket, ref, reason)}
-  end
-end
-```
+The LiveView host keeps the public `id`. Zag roots use `{id}:root`. Every other
+part uses the Zag default (`{id}:trigger`, `{id}:content`, `{id}:item:{value}`).
+`Corex.Spec.id/3` and the hook `ids` map share that scheme.
 
 ## Testing
 

@@ -26,8 +26,19 @@ import {
 } from "../lib/respond-to";
 import { bindArrayFieldSubmitIntent, isFormFieldUsed } from "../lib/phoenix-form-bridge";
 import { syncTagsInputFormForPhoenix } from "../lib/tags-input-form";
-import { datasetKeyChanged, type DatasetSnapshot } from "../lib/controlled-attr-snapshot";
-import { isZagValueControlled, mountTagsBinding } from "../lib/prop-bindings";
+import { bindProps, readUpdatedProps, type SpecBindings } from "../lib/prop-bindings";
+
+const VALUE_BINDINGS: SpecBindings = {
+  bindings: [
+    {
+      prop: "value",
+      attr: "tags",
+      defaultAttr: "defaultTags",
+      kind: "stringList",
+      formFieldSync: true,
+    },
+  ],
+};
 import { createZagLiveHook } from "../lib/zag-live-hook";
 
 const parts = anatomy.build();
@@ -37,21 +48,6 @@ type TagsInputHookState = {
   fieldTouched?: boolean;
   unbindSubmitIntent?: () => void;
 };
-
-function readUpdatedServerTags(
-  el: HTMLElement,
-  before?: DatasetSnapshot
-): { value: string[] } | Record<string, never> {
-  if (!isZagValueControlled(el)) {
-    return {};
-  }
-
-  if (!datasetKeyChanged(before, el, "tags")) {
-    return {};
-  }
-
-  return { value: parseJsonTags(el, "tags") };
-}
 
 function sameStringList(a: ReadonlyArray<string>, b: ReadonlyArray<string>): boolean {
   return a.length === b.length && a.every((v, i) => v === b[i]);
@@ -95,8 +91,10 @@ const TagsInputHook = createZagLiveHook<TagsInputHookState, TagsInput>({
     const max = maxProp(el);
     const delimiter = getString(el, "delimiter");
     const placeholder = readPlaceholderFromMainInput(el);
-    const valueBinding = mountTagsBinding(el);
-    const initialValues = "value" in valueBinding ? valueBinding.value : valueBinding.defaultValue;
+    const valueBinding = bindProps(el, VALUE_BINDINGS);
+    const initialValues = (
+      "value" in valueBinding ? valueBinding.value : valueBinding.defaultValue
+    ) as string[];
 
     const zag = new TagsInput(el, {
       id: el.id,
@@ -247,7 +245,7 @@ const TagsInputHook = createZagLiveHook<TagsInputHookState, TagsInput>({
     const max = maxProp(el);
     const delimiter = getString(el, "delimiter");
     const placeholder = readPlaceholderFromMainInput(el);
-    const valuePatch = readUpdatedServerTags(el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, VALUE_BINDINGS, hook.beforeAttrs);
 
     zag.updateProps({
       id: el.id,

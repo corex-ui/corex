@@ -1,6 +1,6 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, anatomy, type Props, type Api } from "@zag-js/password-input";
-import { Component, withHostRootIds, type SchemaOf } from "../lib/core";
+import { Component, withSpecIds, type SchemaOf } from "../lib/core";
 
 type Schema = SchemaOf<typeof machine>;
 
@@ -8,7 +8,7 @@ const parts = anatomy.build();
 
 export class PasswordInput extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, withHostRootIds(props));
+    return new VanillaMachine(machine, withSpecIds("password-input", props));
   }
 
   initApi(): Api {

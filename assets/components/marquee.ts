@@ -1,6 +1,6 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, anatomy, type Props, type Api } from "@zag-js/marquee";
-import { Component, corexPart, partSelector, type SchemaOf } from "../lib/core";
+import { Component, corexPart, partSelector, type SchemaOf, withSpecIds } from "../lib/core";
 
 const PHX_ATTR_PREFIX = "phx-";
 
@@ -47,7 +47,7 @@ const parts = anatomy.build();
 
 export class Marquee extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("marquee", props));
   }
 
   initApi(): Api {
@@ -114,7 +114,7 @@ export class Marquee extends Component<Props, Api, Schema> {
     const content = document.createElement("div");
     content.setAttribute(parts.content.attr, this.machine.scope.id ?? "");
     content.setAttribute("data-index", "0");
-    content.id = `marquee:${this.el.id}:content:0`;
+    content.id = `${this.el.id}:content:0`;
     viewport.appendChild(content);
     this.fillPrimaryContent(content);
 

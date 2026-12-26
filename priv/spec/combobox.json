@@ -11,7 +11,11 @@
         "data-combobox-empty": "props",
         "dir": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "role": "status"
+      },
+      "id": "{{id}}:empty"
     },
     "root": {
       "attrs": {
@@ -21,7 +25,8 @@
         "data-readonly": "state",
         "data-state": "state",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:root"
     },
     "clearTrigger": {
       "attrs": {
@@ -34,7 +39,11 @@
         "hidden": "state",
         "tabindex": "state",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:clear-trigger"
     },
     "content": {
       "attrs": {
@@ -49,7 +58,11 @@
         "role": "structure",
         "style": "state",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "presentation"
+      },
+      "id": "{{id}}:content"
     },
     "control": {
       "attrs": {
@@ -59,7 +72,8 @@
         "data-invalid": "state",
         "data-state": "state",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:control"
     },
     "input": {
       "attrs": {
@@ -84,7 +98,13 @@
         "spellcheck": "structure",
         "type": "structure",
         "value": "structure"
-      }
+      },
+      "paint": {
+        "aria-expanded": "false",
+        "role": "combobox",
+        "type": "text"
+      },
+      "id": "{{id}}:input"
     },
     "item": {
       "attrs": {
@@ -99,7 +119,12 @@
         "id": "structure",
         "role": "structure",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "aria-selected": "false",
+        "role": "option"
+      },
+      "id": "{{id}}:option:{{value}}"
     },
     "itemGroup": {
       "attrs": {
@@ -108,7 +133,11 @@
         "dir": "structure",
         "id": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "role": "group"
+      },
+      "id": "{{id}}:optgroup:{{group_id}}"
     },
     "itemGroupLabel": {
       "attrs": {
@@ -116,7 +145,11 @@
         "dir": "structure",
         "id": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "role": "presentation"
+      },
+      "id": "{{id}}:optgroup-label:{{group_id}}"
     },
     "itemIndicator": {
       "attrs": {
@@ -125,7 +158,8 @@
         "data-state": "state",
         "dir": "structure",
         "hidden": "state"
-      }
+      },
+      "id": "{{id}}:item-indicator"
     },
     "itemText": {
       "attrs": {
@@ -133,7 +167,8 @@
         "data-disabled": "state",
         "data-state": "state",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:item-text"
     },
     "label": {
       "attrs": {
@@ -146,7 +181,8 @@
         "dir": "structure",
         "for": "structure",
         "id": "structure"
-      }
+      },
+      "id": "{{id}}:label"
     },
     "list": {
       "attrs": {
@@ -155,14 +191,19 @@
         "id": "structure",
         "role": "structure",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "listbox"
+      },
+      "id": "{{id}}:list"
     },
     "positioner": {
       "attrs": {
         "data-combobox-positioner": "props",
         "dir": "structure",
         "style": "state"
-      }
+      },
+      "id": "{{id}}:positioner"
     },
     "separator": {
       "attrs": {
@@ -170,7 +211,12 @@
         "data-combobox-separator": "props",
         "dir": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "aria-orientation": "horizontal",
+        "role": "separator"
+      },
+      "id": "{{id}}:separator"
     },
     "trigger": {
       "attrs": {
@@ -188,7 +234,13 @@
         "id": "structure",
         "tabindex": "state",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "aria-expanded": "false",
+        "aria-haspopup": "listbox",
+        "type": "button"
+      },
+      "id": "{{id}}:trigger"
     },
     "chipGroup": {
       "attrs": {
@@ -197,7 +249,11 @@
         "data-disabled": "state",
         "dir": "structure",
         "role": "structure"
-      }
+      },
+      "paint": {
+        "role": "toolbar"
+      },
+      "id": "{{id}}:chip-group"
     },
     "chip": {
       "attrs": {
@@ -208,7 +264,8 @@
         "dir": "structure",
         "id": "structure",
         "tabindex": "state"
-      }
+      },
+      "id": "{{id}}:chip:"
     },
     "chipRemoveTrigger": {
       "attrs": {
@@ -220,7 +277,11 @@
         "disabled": "structure",
         "tabindex": "state",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:chip-remove-trigger"
     },
     "hiddenInput": {
       "attrs": {
@@ -235,7 +296,11 @@
         "tabindex": "state",
         "type": "structure",
         "value": "structure"
-      }
+      },
+      "paint": {
+        "type": "text"
+      },
+      "id": "{{id}}:hidden-input"
     }
   }
 }

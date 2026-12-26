@@ -131,7 +131,7 @@ defmodule Corex.CollapsibleTest do
     test "returns root attributes when closed" do
       assigns = %{id: "test-collapsible", dir: "ltr", open: false}
       result = Connect.root(assigns)
-      assert result["id"] == "collapsible:test-collapsible"
+      assert result["id"] == "test-collapsible:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-collapsible-root"] != nil
       assert result["data-state"] == "closed"
@@ -154,11 +154,11 @@ defmodule Corex.CollapsibleTest do
     test "returns trigger attributes when closed" do
       assigns = %{id: "test-collapsible", dir: "ltr", open: false, disabled: false}
       result = Connect.trigger(assigns)
-      assert result["id"] == "collapsible:test-collapsible:trigger"
+      assert result["id"] == "test-collapsible:trigger"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["aria-expanded"] == "false"
       assert result["data-state"] == "closed"
-      assert result["aria-controls"] == "collapsible:test-collapsible:content"
+      assert result["aria-controls"] == "test-collapsible:content"
     end
 
     test "returns trigger attributes when open" do
@@ -181,7 +181,7 @@ defmodule Corex.CollapsibleTest do
     test "returns content attributes when closed" do
       assigns = %{id: "test-collapsible", dir: "ltr", open: false, disabled: false}
       result = Connect.content(assigns)
-      assert result["id"] == "collapsible:test-collapsible:content"
+      assert result["id"] == "test-collapsible:content"
       assert result["data-state"] == "closed"
       assert result["hidden"] == true
       assert result["tabindex"] == "0"
@@ -202,7 +202,7 @@ defmodule Corex.CollapsibleTest do
       result = Connect.closed_part(assigns)
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-collapsible-closed"] != nil
-      assert result["id"] == "collapsible:x:closed"
+      assert result["id"] == "x:closed"
       assert result["aria-hidden"] == true
     end
   end
@@ -213,7 +213,7 @@ defmodule Corex.CollapsibleTest do
       result = Connect.opened_part(assigns)
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-collapsible-opened"] != nil
-      assert result["id"] == "collapsible:x:opened"
+      assert result["id"] == "x:opened"
       assert result["dir"] == "rtl"
     end
   end

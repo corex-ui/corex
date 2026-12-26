@@ -7,7 +7,19 @@ import type {
   FormatChangeDetails,
 } from "@zag-js/color-picker";
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
-import { mountStringBinding, readUpdatedServerString } from "../lib/prop-bindings";
+import { bindProps, readUpdatedProps, type SpecBindings } from "../lib/prop-bindings";
+
+const VALUE_BINDINGS: SpecBindings = {
+  bindings: [
+    {
+      prop: "value",
+      attr: "value",
+      defaultAttr: "defaultValue",
+      kind: "string",
+      formFieldSync: true,
+    },
+  ],
+};
 import { readPositioningOptions } from "../lib/positioning";
 import { idMatches, notifyChange, readPayloadId } from "../lib/respond-to";
 import { createZagLiveHook } from "../lib/zag-live-hook";
@@ -25,12 +37,16 @@ function tryParseColor(raw: string, label = "color"): ParsedColor | undefined {
 }
 
 function readColorValueBinding(el: HTMLElement): Pick<Props, "value" | "defaultValue"> {
-  const binding = mountStringBinding(el, "value", "defaultValue");
-  if ("value" in binding && binding.value) {
+  const binding = bindProps(el, VALUE_BINDINGS);
+  if ("value" in binding && typeof binding.value === "string" && binding.value) {
     const parsed = tryParseColor(binding.value, "value");
     if (parsed) return { value: parsed };
   }
-  if ("defaultValue" in binding && binding.defaultValue) {
+  if (
+    "defaultValue" in binding &&
+    typeof binding.defaultValue === "string" &&
+    binding.defaultValue
+  ) {
     const parsed = tryParseColor(binding.defaultValue, "defaultValue");
     if (parsed) return { defaultValue: parsed };
   }
@@ -181,9 +197,9 @@ const ColorPickerHook = createZagLiveHook<ColorPickerHookState, ColorPicker>({
   update(hook, zag) {
     const el = hook.el;
 
-    const valuePatch = readUpdatedServerString(el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, VALUE_BINDINGS, hook.beforeAttrs);
     const parsedValue =
-      valuePatch.value !== undefined && valuePatch.value
+      typeof valuePatch.value === "string" && valuePatch.value
         ? tryParseColor(valuePatch.value, "value")
         : undefined;
 

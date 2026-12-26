@@ -7,10 +7,12 @@ defmodule Corex.Pagination.Connect do
   use Corex.Spec.Ignore,
     scope: "pagination",
     parts: [
-      root: "pagination:{{id}}",
-      previous_trigger: "pagination:{{id}}:prev",
-      next_trigger: "pagination:{{id}}:next"
+      :root,
+      :previous_trigger,
+      :next_trigger
     ]
+
+  alias Corex.Spec
 
   alias Corex.Pagination.Anatomy.{NextTrigger, PrevTrigger, Props, Root, SsrEllipsis, SsrPageItem}
 
@@ -76,7 +78,7 @@ defmodule Corex.Pagination.Connect do
   def root(assigns) do
     %{
       "data-pagination-root" => assigns.id,
-      "id" => "pagination:#{assigns.id}"
+      "id" => Spec.id("pagination", :root, assigns)
     }
     |> put_dir_attr_from_assigns(assigns)
     |> maybe_put_aria_label(root_aria_label(assigns.id, assigns.aria_label))
@@ -88,7 +90,8 @@ defmodule Corex.Pagination.Connect do
       "data-pagination-previous-trigger" => assigns.id,
       "data-pagination-part" => "prev",
       "type" => if(assigns.tag == "link", do: nil, else: "button"),
-      "id" => "pagination:#{assigns.id}:prev"
+      "role" => if(assigns.tag == "link", do: "link", else: nil),
+      "id" => Spec.id("pagination", :previous_trigger, assigns)
     }
     |> put_dir_attr_from_assigns(assigns)
     |> maybe_put_trigger_aria_label(assigns.aria_label, assigns.disabled, assigns.tag)
@@ -104,7 +107,8 @@ defmodule Corex.Pagination.Connect do
       "data-pagination-next-trigger" => assigns.id,
       "data-pagination-part" => "next",
       "type" => if(assigns.tag == "link", do: nil, else: "button"),
-      "id" => "pagination:#{assigns.id}:next"
+      "role" => if(assigns.tag == "link", do: "link", else: nil),
+      "id" => Spec.id("pagination", :next_trigger, assigns)
     }
     |> put_dir_attr_from_assigns(assigns)
     |> maybe_put_trigger_aria_label(assigns.aria_label, assigns.disabled, assigns.tag)
@@ -116,7 +120,7 @@ defmodule Corex.Pagination.Connect do
 
   def ignore_ssr_page_item(%SsrPageItem{} = a) do
     JS.ignore_attributes(Corex.Spec.ignored_attrs("pagination", "item"),
-      to: Selectors.css_id("pagination:#{a.id}:item:#{a.page}")
+      to: Selectors.css_id(Spec.id("pagination", :item, %{id: a.id, value: a.page}))
     )
   end
 
@@ -125,7 +129,7 @@ defmodule Corex.Pagination.Connect do
     %{
       "data-pagination-item" => a.id,
       "data-index" => to_string(a.page),
-      "id" => "pagination:#{a.id}:item:#{a.page}",
+      "id" => Spec.id("pagination", :item, %{id: a.id, value: a.page}),
       "type" => if(a.tag == "link", do: nil, else: "button")
     }
     |> put_dir_attr_from_assigns(a)
@@ -138,7 +142,7 @@ defmodule Corex.Pagination.Connect do
 
   def ignore_ssr_ellipsis(%SsrEllipsis{} = a) do
     JS.ignore_attributes(Corex.Spec.ignored_attrs("pagination", "ellipsis"),
-      to: Selectors.css_id("pagination:#{a.id}:ellipsis:#{a.index}")
+      to: Selectors.css_id(Spec.id("pagination", :ellipsis, %{id: a.id, index: a.index}))
     )
   end
 
@@ -146,7 +150,7 @@ defmodule Corex.Pagination.Connect do
   def ssr_ellipsis(%SsrEllipsis{} = a) do
     %{
       "data-pagination-ellipsis" => a.id,
-      "id" => "pagination:#{a.id}:ellipsis:#{a.index}"
+      "id" => Spec.id("pagination", :ellipsis, %{id: a.id, index: a.index})
     }
     |> put_dir_attr_from_assigns(a)
   end

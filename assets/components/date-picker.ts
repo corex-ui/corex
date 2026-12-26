@@ -1,6 +1,6 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, type Props, anatomy, type Api } from "@zag-js/date-picker";
-import { Component, partSelector, type SchemaOf } from "../lib/core";
+import { Component, partSelector, type SchemaOf, withSpecIds } from "../lib/core";
 
 type ZagDatePickerTranslations = NonNullable<Props["translations"]>;
 
@@ -125,7 +125,7 @@ const parts = anatomy.build();
 
 export class DatePicker extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("date-picker", props));
   }
 
   initApi(): Api {

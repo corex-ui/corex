@@ -7,20 +7,22 @@ defmodule Corex.FloatingPanel.Connect do
   use Corex.Spec.Ignore,
     scope: "floating-panel",
     parts: [
+      :trigger,
+      :positioner,
+      :content,
+      :title,
+      :header,
+      :body,
+      :drag_trigger,
+      :resize_trigger,
+      :close_trigger,
+      :control,
+      :stage_trigger,
       root:
-        {"floating-panel:{{id}}", ["data-state", "dir", "data-orientation", "id", "data-focus"]},
-      trigger: "floating-panel:{{id}}:trigger",
-      positioner: "floating-panel:{{id}}:positioner",
-      content: "floating-panel:{{id}}:content",
-      title: "floating-panel:{{id}}:title",
-      header: "floating-panel:{{id}}:header",
-      body: "floating-panel:{{id}}:body",
-      drag_trigger: "floating-panel:{{id}}:drag-trigger",
-      resize_trigger: "floating-panel:{{id}}:resize:{{axis}}",
-      close_trigger: "floating-panel:{{id}}:close",
-      control: "floating-panel:{{id}}:control",
-      stage_trigger: "floating-panel:{{id}}:stage:{{stage}}"
+        {"floating-panel:{{id}}", ["data-state", "dir", "data-orientation", "id", "data-focus"]}
     ]
+
+  alias Corex.Spec
 
   alias Corex.FloatingPanel.Anatomy.{
     Body,
@@ -86,7 +88,7 @@ defmodule Corex.FloatingPanel.Connect do
       "data-floating-panel-root" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "floating-panel:#{assigns.id}"
+      "id" => Spec.id("floating-panel", :root, assigns)
     }
   end
 
@@ -97,7 +99,7 @@ defmodule Corex.FloatingPanel.Connect do
       "type" => "button",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "floating-panel:#{assigns.id}:trigger"
+      "id" => Spec.id("floating-panel", :trigger, assigns)
     }
 
     Map.put(base, "data-state", "closed")
@@ -109,7 +111,7 @@ defmodule Corex.FloatingPanel.Connect do
       "data-floating-panel-positioner" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "floating-panel:#{assigns.id}:positioner"
+      "id" => Spec.id("floating-panel", :positioner, assigns)
     }
   end
 
@@ -119,7 +121,7 @@ defmodule Corex.FloatingPanel.Connect do
       "data-floating-panel-content" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "floating-panel:#{assigns.id}:content"
+      "id" => Spec.id("floating-panel", :content, assigns)
     }
 
     Map.merge(base, %{"data-state" => "closed", "hidden" => ""})
@@ -131,7 +133,7 @@ defmodule Corex.FloatingPanel.Connect do
       "data-floating-panel-title" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "floating-panel:#{assigns.id}:title"
+      "id" => Spec.id("floating-panel", :title, assigns)
     }
   end
 
@@ -141,7 +143,7 @@ defmodule Corex.FloatingPanel.Connect do
       "data-floating-panel-header" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "floating-panel:#{assigns.id}:header"
+      "id" => Spec.id("floating-panel", :header, assigns)
     }
   end
 
@@ -151,7 +153,7 @@ defmodule Corex.FloatingPanel.Connect do
       "data-floating-panel-body" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "floating-panel:#{assigns.id}:body"
+      "id" => Spec.id("floating-panel", :body, assigns)
     }
   end
 
@@ -161,7 +163,7 @@ defmodule Corex.FloatingPanel.Connect do
       "data-floating-panel-drag-trigger" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "floating-panel:#{assigns.id}:drag-trigger"
+      "id" => Spec.id("floating-panel", :drag_trigger, assigns)
     }
   end
 
@@ -172,7 +174,7 @@ defmodule Corex.FloatingPanel.Connect do
       "data-axis" => assigns.axis,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "floating-panel:#{assigns.id}:resize:#{assigns.axis}"
+      "id" => Spec.id("floating-panel", :resize_trigger, assigns)
     }
   end
 
@@ -183,7 +185,7 @@ defmodule Corex.FloatingPanel.Connect do
       "type" => "button",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "floating-panel:#{assigns.id}:close"
+      "id" => Spec.id("floating-panel", :close_trigger, assigns)
     }
   end
 
@@ -193,7 +195,7 @@ defmodule Corex.FloatingPanel.Connect do
       "data-floating-panel-control" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "floating-panel:#{assigns.id}:control"
+      "id" => Spec.id("floating-panel", :control, assigns)
     }
   end
 
@@ -205,7 +207,7 @@ defmodule Corex.FloatingPanel.Connect do
       "type" => "button",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
-      "id" => "floating-panel:#{assigns.id}:stage:#{assigns.stage}"
+      "id" => Spec.id("floating-panel", :stage_trigger, assigns)
     }
   end
 end

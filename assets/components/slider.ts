@@ -1,6 +1,6 @@
 import { connect, machine, type Props, type Api, anatomy } from "@zag-js/slider";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, corexPart, type SchemaOf, partSelector } from "../lib/core";
+import { Component, corexPart, type SchemaOf, partSelector, withSpecIds } from "../lib/core";
 import { syncHiddenInputValue } from "../lib/value-form-sync";
 
 type Schema = SchemaOf<typeof machine>;
@@ -68,7 +68,10 @@ function withMeasuredThumbSize(props: Props, el: HTMLElement): Props {
 
 export class Slider extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, withMeasuredThumbSize(props, this.el));
+    return new VanillaMachine(
+      machine,
+      withSpecIds("slider", withMeasuredThumbSize(props, this.el))
+    );
   }
 
   initApi(): Api {

@@ -2,8 +2,12 @@ import { ToggleGroup } from "../components/toggle-group";
 import type { ValueChangeDetails, Props } from "@zag-js/toggle-group";
 import type { Orientation } from "@zag-js/types";
 
-import { getString, getBoolean, getStringList, getDir, canPushEvent } from "../lib/util";
-import { readStringListControlledZagUpdate } from "../lib/prop-bindings";
+import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
+import { bindProps, readUpdatedProps, type SpecBindings } from "../lib/prop-bindings";
+
+const VALUE_BINDINGS: SpecBindings = {
+  bindings: [{ prop: "value", attr: "value", defaultAttr: "defaultValue", kind: "stringList" }],
+};
 import { idMatches, notifyChange, readPayloadId } from "../lib/respond-to";
 import { createZagLiveHook } from "../lib/zag-live-hook";
 
@@ -38,9 +42,7 @@ const ToggleGroupHook = createZagLiveHook<ToggleGroupHookState, ToggleGroup>({
     const canPush = () => canPushEvent(hook.liveSocket);
     const props: Props = {
       id: el.id,
-      ...(getBoolean(el, "controlled")
-        ? { value: getStringList(el, "value") }
-        : { defaultValue: getStringList(el, "defaultValue") }),
+      ...bindProps(el, VALUE_BINDINGS),
       deselectable: getBoolean(el, "deselectable"),
       loopFocus: getBoolean(el, "loopFocus"),
       rovingFocus: getBoolean(el, "rovingFocus"),
@@ -87,7 +89,7 @@ const ToggleGroupHook = createZagLiveHook<ToggleGroupHookState, ToggleGroup>({
 
   update(hook, toggleGroup) {
     toggleGroup.updateProps({
-      ...readStringListControlledZagUpdate(hook.el, "value", "defaultValue", hook.beforeAttrs),
+      ...readUpdatedProps(hook.el, VALUE_BINDINGS, hook.beforeAttrs),
       deselectable: getBoolean(hook.el, "deselectable"),
       loopFocus: getBoolean(hook.el, "loopFocus"),
       rovingFocus: getBoolean(hook.el, "rovingFocus"),

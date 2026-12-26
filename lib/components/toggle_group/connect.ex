@@ -7,9 +7,11 @@ defmodule Corex.ToggleGroup.Connect do
   use Corex.Spec.Ignore,
     scope: "toggle-group",
     parts: [
-      root: "toggle-group:{{id}}",
-      item: "toggle-group:{{id}}:{{value}}"
+      :root,
+      :item
     ]
+
+  alias Corex.Spec
 
   alias Corex.ToggleGroup.Anatomy.{Item, Props, Root}
 
@@ -43,7 +45,7 @@ defmodule Corex.ToggleGroup.Connect do
       %{
         "data-toggle-group-root" => assigns.id,
         "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-        "id" => "toggle-group:#{assigns.id}",
+        "id" => Spec.id("toggle-group", :root, assigns),
         "data-disabled" => assigns.disabled,
         "style" => "outline: none;"
       }
@@ -66,10 +68,10 @@ defmodule Corex.ToggleGroup.Connect do
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "type" => "button",
       "data-disabled" => assigns.disabled_root || assigns.disabled,
-      "data-ownedby" => "toggle-group:#{assigns.id}",
+      "data-ownedby" => Spec.id("toggle-group", :root, assigns),
       "disabled" => assigns.disabled_root || assigns.disabled,
       "data-pressed" => presence_attr(value in assigns.values),
-      "id" => "toggle-group:#{assigns.id}:#{value}",
+      "id" => Spec.id("toggle-group", :item, assigns),
       "aria-label" => aria_label
     }
     |> put_dir_attr_from_assigns(assigns)

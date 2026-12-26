@@ -10,7 +10,8 @@
         "data-file-upload-root": "props",
         "data-readonly": "state",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:root"
     },
     "dropzone": {
       "attrs": {
@@ -23,7 +24,11 @@
         "dir": "structure",
         "role": "structure",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "button"
+      },
+      "id": "{{id}}:dropzone"
     },
     "item": {
       "attrs": {
@@ -31,7 +36,8 @@
         "data-file-upload-item": "props",
         "data-type": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:item"
     },
     "itemRemoveTrigger": {
       "attrs": {
@@ -43,7 +49,11 @@
         "dir": "structure",
         "disabled": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:item-remove-trigger"
     },
     "itemGroup": {
       "attrs": {
@@ -51,7 +61,8 @@
         "data-file-upload-item-group": "props",
         "data-type": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:item-group:{{group_id}}"
     },
     "itemName": {
       "attrs": {
@@ -59,7 +70,8 @@
         "data-file-upload-item-name": "props",
         "data-type": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:item-name"
     },
     "itemPreview": {
       "attrs": {
@@ -67,7 +79,8 @@
         "data-file-upload-item-preview": "props",
         "data-type": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:item-preview"
     },
     "itemPreviewImage": {
       "attrs": {
@@ -75,7 +88,8 @@
         "data-disabled": "state",
         "data-file-upload-item-preview-image": "props",
         "data-type": "props"
-      }
+      },
+      "id": "{{id}}:item-preview-image"
     },
     "itemSizeText": {
       "attrs": {
@@ -83,7 +97,8 @@
         "data-file-upload-item-size-text": "props",
         "data-type": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:item-size-text"
     },
     "label": {
       "attrs": {
@@ -94,7 +109,8 @@
         "dir": "structure",
         "for": "structure",
         "id": "structure"
-      }
+      },
+      "id": "{{id}}:label"
     },
     "trigger": {
       "attrs": {
@@ -105,7 +121,11 @@
         "dir": "structure",
         "disabled": "structure",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:trigger"
     },
     "clearTrigger": {
       "attrs": {
@@ -116,7 +136,11 @@
         "disabled": "structure",
         "hidden": "state",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:clear-trigger"
     },
     "hiddenInput": {
       "attrs": {
@@ -131,7 +155,11 @@
         "style": "state",
         "tabindex": "state",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "file"
+      },
+      "id": "{{id}}:input"
     }
   }
 }

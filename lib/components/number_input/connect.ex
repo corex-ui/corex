@@ -7,13 +7,15 @@ defmodule Corex.NumberInput.Connect do
   use Corex.Spec.Ignore,
     scope: "number-input",
     parts: [
-      root: "number-input:{{id}}",
-      label: "number-input:{{id}}:label",
-      control: "number-input:{{id}}:control",
-      input: "number-input:{{id}}:input",
-      increment_trigger: "number-input:{{id}}:inc",
-      decrement_trigger: "number-input:{{id}}:dec"
+      :root,
+      :label,
+      :control,
+      :input,
+      :increment_trigger,
+      :decrement_trigger
     ]
+
+  alias Corex.Spec
 
   alias Corex.NumberInput.Anatomy.{
     Control,
@@ -64,7 +66,7 @@ defmodule Corex.NumberInput.Connect do
   def root(assigns) do
     %{
       "data-number-input-root" => assigns.id,
-      "id" => "number-input:#{assigns.id}",
+      "id" => Spec.id("number-input", :root, assigns),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns),
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
@@ -75,8 +77,8 @@ defmodule Corex.NumberInput.Connect do
   def label(assigns) do
     %{
       "data-number-input-label" => assigns.id,
-      "id" => "number-input:#{assigns.id}:label",
-      "for" => "number-input:#{assigns.id}:input",
+      "id" => Spec.id("number-input", :label, assigns),
+      "for" => Spec.id("number-input", :input, assigns),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns)
     }
@@ -86,7 +88,7 @@ defmodule Corex.NumberInput.Connect do
   def control(assigns) do
     %{
       "data-number-input-control" => assigns.id,
-      "id" => "number-input:#{assigns.id}:control",
+      "id" => Spec.id("number-input", :control, assigns),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns),
       "role" => "group"
@@ -113,7 +115,7 @@ defmodule Corex.NumberInput.Connect do
     base = %{
       "data-number-input-input" => assigns.id,
       "disabled" => presence_attr(assigns.disabled),
-      "id" => "number-input:#{assigns.id}:input",
+      "id" => Spec.id("number-input", :input, assigns),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns),
       "type" => "text",
@@ -137,7 +139,7 @@ defmodule Corex.NumberInput.Connect do
     %{
       "data-number-input-decrement-trigger" => assigns.id,
       "type" => "button",
-      "id" => "number-input:#{assigns.id}:dec",
+      "id" => Spec.id("number-input", :decrement_trigger, assigns),
       "aria-label" => assigns.aria_label,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns)
@@ -149,7 +151,7 @@ defmodule Corex.NumberInput.Connect do
     %{
       "data-number-input-increment-trigger" => assigns.id,
       "type" => "button",
-      "id" => "number-input:#{assigns.id}:inc",
+      "id" => Spec.id("number-input", :increment_trigger, assigns),
       "aria-label" => assigns.aria_label,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns)

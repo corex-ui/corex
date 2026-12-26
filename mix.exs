@@ -62,7 +62,7 @@ defmodule Corex.MixProject do
   defp deps do
     [
       {:phoenix, "~> 1.8.1"},
-      {:phoenix_live_view, "~> 1.1 or ~> 1.2"},
+      {:phoenix_live_view, "~> 1.2"},
       {:gettext, "~> 1.0"},
       {:esbuild, "~> 0.8", only: [:dev, :test], runtime: false},
       {:ex_doc, "~> 0.40", only: :docs, runtime: false},

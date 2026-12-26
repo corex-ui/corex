@@ -1,13 +1,13 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, parse, type Props, type Api } from "@zag-js/color-picker";
-import { Component, type SchemaOf } from "../lib/core";
+import { Component, type SchemaOf, withSpecIds } from "../lib/core";
 import { syncHiddenInputValue } from "../lib/value-form-sync";
 
 type Schema = SchemaOf<typeof machine>;
 
 export class ColorPicker extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("color-picker", props));
   }
 
   initApi(): Api {

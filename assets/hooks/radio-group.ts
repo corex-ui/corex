@@ -2,7 +2,19 @@ import { corexPart, partSelector } from "../lib/core";
 import { RadioGroup } from "../components/radio-group";
 import type { Props, ValueChangeDetails } from "@zag-js/radio-group";
 import { getString, getBoolean, getDir, canPushEvent, syncInputFormAssociation } from "../lib/util";
-import { readStringControlledZagProps, readUpdatedServerString } from "../lib/prop-bindings";
+import { bindProps, readUpdatedProps, type SpecBindings } from "../lib/prop-bindings";
+
+const VALUE_BINDINGS: SpecBindings = {
+  bindings: [
+    {
+      prop: "value",
+      attr: "value",
+      defaultAttr: "defaultValue",
+      kind: "string",
+      formFieldSync: true,
+    },
+  ],
+};
 import { createZagLiveHook } from "../lib/zag-live-hook";
 import {
   idMatches,
@@ -57,7 +69,7 @@ const RadioGroupHook = createZagLiveHook<RadioGroupHookState, RadioGroup>({
     const canPush = () => canPushEvent(hook.liveSocket);
     const zag = new RadioGroup(el, {
       id: el.id,
-      ...readStringControlledZagProps(el, "value", "defaultValue"),
+      ...bindProps(el, VALUE_BINDINGS),
       name: getString(el, "name"),
       form: getString(el, "form"),
       disabled: getBoolean(el, "disabled"),
@@ -69,7 +81,7 @@ const RadioGroupHook = createZagLiveHook<RadioGroupHookState, RadioGroup>({
       onValueChange: (details: ValueChangeDetails) => {
         const selected = details.value;
         el.querySelectorAll<HTMLInputElement>(
-          partSelector(corexPart("radio-group", "item-hidden-input"))
+          partSelector(corexPart("radio-group", "hidden-input"))
         ).forEach((input) => {
           const on = input.value === selected;
           if (input.checked !== on) input.checked = on;
@@ -87,7 +99,7 @@ const RadioGroupHook = createZagLiveHook<RadioGroupHookState, RadioGroup>({
         );
         if (!valueInput) {
           const checked = el.querySelector<HTMLInputElement>(
-            "[data-radio-group-item-hidden-input]:checked"
+            "[data-radio-group-hidden-input]:checked"
           );
           if (checked) {
             reapplyLiveViewValueInputUsage(checked);
@@ -165,7 +177,7 @@ const RadioGroupHook = createZagLiveHook<RadioGroupHookState, RadioGroup>({
 
   update(hook, zag) {
     const el = hook.el;
-    const valuePatch = readUpdatedServerString(el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, VALUE_BINDINGS, hook.beforeAttrs);
 
     zag.updateProps({
       id: el.id,
@@ -183,7 +195,11 @@ const RadioGroupHook = createZagLiveHook<RadioGroupHookState, RadioGroup>({
     zag.render();
 
     if ("value" in valuePatch) {
-      syncRadioGroupValueInputForPhoenix(el, valuePatch.value ?? null, { markUsed: false });
+      syncRadioGroupValueInputForPhoenix(
+        el,
+        typeof valuePatch.value === "string" ? valuePatch.value : null,
+        { markUsed: false }
+      );
     }
   },
 });

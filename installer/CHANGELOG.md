@@ -19,7 +19,7 @@ See the monorepo
 ### Upgrade notes
 
 - Do not add `:corex_design` to `compilers`. Run `mix corex.design.build` from `assets.build` / `assets.deploy`.
-- Keep `{:corex_design, "~> 0.2", runtime: false}` (no `only: :dev`).
+- Keep `{:corex_design, "~> 0.3", runtime: false}` (no `only: :dev`).
 - For `--a11y` + `mix release`, add `corex_design: :load` (printed as a follow-up step).
 
 See the monorepo

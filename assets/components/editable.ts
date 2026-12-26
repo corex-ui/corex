@@ -1,6 +1,6 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, anatomy, type Props, type Api } from "@zag-js/editable";
-import { Component, type SchemaOf } from "../lib/core";
+import { Component, type SchemaOf, withSpecIds } from "../lib/core";
 import { syncInputFormAssociation } from "../lib/util";
 
 type Schema = SchemaOf<typeof machine>;
@@ -17,7 +17,7 @@ export class Editable extends Component<Props, Api, Schema> {
   }
 
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("editable", props));
   }
 
   initApi(): Api {

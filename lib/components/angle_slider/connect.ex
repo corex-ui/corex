@@ -7,15 +7,17 @@ defmodule Corex.AngleSlider.Connect do
   use Corex.Spec.Ignore,
     scope: "angle-slider",
     parts: [
-      root: "angle-slider:{{id}}",
-      label: "angle-slider:{{id}}:label",
-      hidden_input: "angle-slider:{{id}}:input",
-      control: "angle-slider:{{id}}:control",
-      thumb: "angle-slider:{{id}}:thumb",
-      value_text: "angle-slider:{{id}}:value-text",
-      marker_group: "angle-slider:{{id}}:marker-group",
-      marker: "angle-slider:{{id}}:marker:{{value}}"
+      :root,
+      :label,
+      :hidden_input,
+      :control,
+      :thumb,
+      :value_text,
+      :marker_group,
+      :marker
     ]
+
+  alias Corex.Spec
 
   alias Corex.FormField
 
@@ -99,7 +101,7 @@ defmodule Corex.AngleSlider.Connect do
 
     %{
       "data-angle-slider-root" => assigns.id,
-      "id" => "angle-slider:#{assigns.id}",
+      "id" => Spec.id("angle-slider", :root, assigns),
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
       "style" => "--value:#{format_number(value)};--angle:#{angle};",
@@ -113,8 +115,8 @@ defmodule Corex.AngleSlider.Connect do
   def label(assigns) do
     %{
       "data-angle-slider-label" => assigns.id,
-      "id" => "angle-slider:#{assigns.id}:label",
-      "for" => "angle-slider:#{assigns.id}:input",
+      "id" => Spec.id("angle-slider", :label, assigns),
+      "for" => Spec.id("angle-slider", :hidden_input, assigns),
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
       "data-disabled" => presence_attr(assigns.disabled),
@@ -129,7 +131,7 @@ defmodule Corex.AngleSlider.Connect do
       "data-angle-slider-hidden-input" => assigns.id,
       "type" => "hidden",
       "disabled" => presence_attr(assigns.disabled),
-      "id" => "angle-slider:#{assigns.id}:input",
+      "id" => Spec.id("angle-slider", :hidden_input, assigns),
       "dir" => assigns.dir
     }
 
@@ -150,7 +152,7 @@ defmodule Corex.AngleSlider.Connect do
     %{
       "data-angle-slider-control" => assigns.id,
       "role" => "presentation",
-      "id" => "angle-slider:#{assigns.id}:control",
+      "id" => Spec.id("angle-slider", :control, assigns),
       "dir" => assigns.dir,
       "data-orientation" => orientation(assigns),
       "data-disabled" => presence_attr(assigns.disabled),
@@ -165,7 +167,7 @@ defmodule Corex.AngleSlider.Connect do
 
     %{
       "data-angle-slider-thumb" => assigns.id,
-      "id" => "angle-slider:#{assigns.id}:thumb",
+      "id" => Spec.id("angle-slider", :thumb, assigns),
       "dir" => assigns.dir,
       "style" => "rotate:var(--angle);",
       "role" => "slider",
@@ -184,7 +186,7 @@ defmodule Corex.AngleSlider.Connect do
     %{
       "data-angle-slider-value-text" => assigns.id,
       "dir" => assigns.dir,
-      "id" => "angle-slider:#{assigns.id}:value-text"
+      "id" => Spec.id("angle-slider", :value_text, assigns)
     }
   end
 
@@ -207,7 +209,7 @@ defmodule Corex.AngleSlider.Connect do
     %{
       "data-angle-slider-marker-group" => assigns.id,
       "dir" => assigns.dir,
-      "id" => "angle-slider:#{assigns.id}:marker-group"
+      "id" => Spec.id("angle-slider", :marker_group, assigns)
     }
   end
 
@@ -228,7 +230,7 @@ defmodule Corex.AngleSlider.Connect do
       "data-angle-slider-marker" => assigns.id,
       "data-value" => format_number(assigns.value),
       "data-state" => state,
-      "id" => "angle-slider:#{assigns.id}:marker:#{assigns.value}",
+      "id" => Spec.id("angle-slider", :marker, assigns),
       "dir" => assigns.dir,
       "style" =>
         "--marker-value:#{format_number(assigns.value)};--marker-display-value:#{format_number(marker_display)};rotate:calc(var(--marker-display-value) * 1deg);",

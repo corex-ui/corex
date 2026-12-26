@@ -11,7 +11,7 @@ defmodule Corex.MCP.CorexAvailable do
     if corex_available?() do
       :ok
     else
-      {:error, "corex is not loaded. Add {:corex, \"~> 0.2\"} to mix.exs."}
+      {:error, "corex is not loaded. Add {:corex, \"~> 0.3\"} to mix.exs."}
     end
   end
 

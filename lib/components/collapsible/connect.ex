@@ -7,12 +7,14 @@ defmodule Corex.Collapsible.Connect do
   use Corex.Spec.Ignore,
     scope: "collapsible",
     parts: [
-      root: "collapsible:{{id}}",
-      trigger: "collapsible:{{id}}:trigger",
-      content: "collapsible:{{id}}:content",
-      closed_part: {"collapsible:{{id}}:closed", ["aria-hidden", "dir", "id", "data-disabled"]},
-      opened_part: {"collapsible:{{id}}:opened", ["aria-hidden", "dir", "id", "data-disabled"]}
+      :root,
+      :trigger,
+      :content,
+      closed_part: {"{{id}}:closed", ["aria-hidden", "dir", "id", "data-disabled"]},
+      opened_part: {"{{id}}:opened", ["aria-hidden", "dir", "id", "data-disabled"]}
     ]
+
+  alias Corex.Spec
 
   alias Corex.Collapsible.Anatomy.{Closed, Content, Opened, Props, Root, Trigger}
 
@@ -37,7 +39,7 @@ defmodule Corex.Collapsible.Connect do
       "data-collapsible-root" => assigns.id,
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "collapsible:#{assigns.id}",
+      "id" => Spec.id("collapsible", :root, assigns),
       "data-state" => data_state(assigns.open, "open", "closed")
     }
   end
@@ -55,9 +57,9 @@ defmodule Corex.Collapsible.Connect do
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "data-state" => data_state(assigns.open, "open", "closed"),
-      "id" => "collapsible:#{assigns.id}:trigger",
-      "data-controls" => "collapsible:#{assigns.id}:content",
-      "aria-controls" => "collapsible:#{assigns.id}:content"
+      "id" => Spec.id("collapsible", :trigger, assigns),
+      "data-controls" => Spec.id("collapsible", :content, assigns),
+      "aria-controls" => Spec.id("collapsible", :content, assigns)
     }
   end
 
@@ -66,14 +68,14 @@ defmodule Corex.Collapsible.Connect do
     %{
       "data-collapsible-content" => assigns.id,
       "data-collapsible" => "",
-      "id" => "collapsible:#{assigns.id}:content",
+      "id" => Spec.id("collapsible", :content, assigns),
       "tabindex" => "0",
       "data-state" => data_state(assigns.open, "open", "closed"),
       "data-disabled" => assigns.disabled,
       "hidden" => !assigns.open,
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "aria-labelledby" => "collapsible:#{assigns.id}:trigger",
+      "aria-labelledby" => Spec.id("collapsible", :trigger, assigns),
       "style" => content_style()
     }
   end
@@ -87,7 +89,7 @@ defmodule Corex.Collapsible.Connect do
     %{
       "data-collapsible-closed" => assigns.id,
       "aria-hidden" => true,
-      "id" => "collapsible:#{assigns.id}:closed",
+      "id" => "#{assigns.id}:closed",
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "data-disabled" => assigns.disabled
@@ -99,7 +101,7 @@ defmodule Corex.Collapsible.Connect do
     %{
       "data-collapsible-opened" => assigns.id,
       "aria-hidden" => true,
-      "id" => "collapsible:#{assigns.id}:opened",
+      "id" => "#{assigns.id}:opened",
       "dir" => assigns.dir,
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "data-disabled" => assigns.disabled

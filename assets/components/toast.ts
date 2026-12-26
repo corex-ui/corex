@@ -13,7 +13,7 @@ import {
   anatomy,
 } from "@zag-js/toast";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, corexPart, partSelector, type SchemaOf } from "../lib/core";
+import { Component, corexPart, partSelector, type SchemaOf, withSpecIds } from "../lib/core";
 import { cloneTemplateChildren, getDir } from "../lib/util";
 
 const toastParts = anatomy.build();
@@ -110,7 +110,7 @@ export class ToastItem<T = unknown> extends Component<ToastItemProps<T>, Api, It
   }
 
   initMachine(props: Props<T>): VanillaMachine<ItemSchema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("toast", props));
   }
 
   initApi(): Api {
@@ -242,7 +242,7 @@ export class ToastGroup extends Component<GroupProps, GroupApi, GroupSchema> {
   }
 
   initMachine(props: GroupProps): VanillaMachine<GroupSchema> {
-    return new VanillaMachine(group.machine, props);
+    return new VanillaMachine(group.machine, withSpecIds("toast", props));
   }
 
   initApi(): GroupApi {

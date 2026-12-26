@@ -14,7 +14,11 @@
         "id": "structure",
         "role": "structure",
         "tabindex": "state"
-      }
+      },
+      "paint": {
+        "role": "button"
+      },
+      "id": "{{id}}:preview"
     },
     "input": {
       "attrs": {
@@ -25,7 +29,8 @@
         "hidden": "state",
         "id": "structure",
         "value": "structure"
-      }
+      },
+      "id": "{{id}}:input"
     }
   }
 }

@@ -12,7 +12,8 @@
         "data-readonly": "state",
         "data-tags-input-root": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:root"
     },
     "label": {
       "attrs": {
@@ -23,7 +24,8 @@
         "data-tags-input-label": "props",
         "dir": "structure",
         "for": "structure"
-      }
+      },
+      "id": "{{id}}:label"
     },
     "control": {
       "attrs": {
@@ -33,7 +35,8 @@
         "data-tags-input-control": "props",
         "dir": "structure",
         "tabindex": "state"
-      }
+      },
+      "id": "{{id}}:control"
     },
     "input": {
       "attrs": {
@@ -50,7 +53,8 @@
         "enterkeyhint": "structure",
         "id": "structure",
         "value": "structure"
-      }
+      },
+      "id": "{{id}}:input"
     },
     "clearTrigger": {
       "attrs": {
@@ -61,7 +65,11 @@
         "disabled": "structure",
         "hidden": "state",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:clear-trigger"
     },
     "item": {
       "attrs": {
@@ -69,7 +77,8 @@
         "data-tags-input-item": "props",
         "data-value": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:item"
     },
     "itemPreview": {
       "attrs": {
@@ -79,7 +88,8 @@
         "dir": "structure",
         "hidden": "state",
         "id": "structure"
-      }
+      },
+      "id": "{{id}}:tag:{{value}}:{{index}}"
     },
     "itemInput": {
       "attrs": {
@@ -91,14 +101,16 @@
         "id": "structure",
         "tabindex": "state",
         "value": "structure"
-      }
+      },
+      "id": "{{id}}:tag:{{value}}:{{index}}-input"
     },
     "itemText": {
       "attrs": {
         "data-disabled": "state",
         "data-tags-input-item-text": "props",
         "dir": "structure"
-      }
+      },
+      "id": "{{id}}:item-text"
     },
     "itemRemoveTrigger": {
       "attrs": {
@@ -110,7 +122,11 @@
         "disabled": "structure",
         "tabindex": "state",
         "type": "structure"
-      }
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:item-remove-trigger"
     },
     "hiddenInput": {
       "attrs": {
@@ -124,7 +140,11 @@
         "required": "structure",
         "type": "structure",
         "value": "structure"
-      }
+      },
+      "paint": {
+        "type": "text"
+      },
+      "id": "{{id}}:hidden-input"
     }
   }
 }
