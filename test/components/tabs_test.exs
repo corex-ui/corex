@@ -75,7 +75,7 @@ defmodule Corex.TabsTest do
     test "returns root attributes" do
       assigns = %{id: "test-tabs", dir: "ltr", orientation: "vertical"}
       result = Connect.root(assigns)
-      assert result["id"] == "test-tabs"
+      assert result["id"] == "test-tabs:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-tabs-root"] != nil
       assert result["data-orientation"] == "vertical"

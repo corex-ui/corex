@@ -6,7 +6,7 @@ defmodule Corex.FileUpload.Connect do
   use Corex.Spec.Ignore,
     scope: "file-upload",
     parts: [
-      root: "{{id}}",
+      root: "{{id}}:root",
       label: "{{id}}:label",
       dropzone: "{{id}}:dropzone",
       hidden_input: "{{id}}:input",
@@ -78,7 +78,7 @@ defmodule Corex.FileUpload.Connect do
     %{
       "data-file-upload-root" => assigns.id,
       "dir" => Map.get(assigns, :dir),
-      "id" => zid(assigns.id),
+      "id" => "#{zid(assigns.id)}:root",
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
     }
   end

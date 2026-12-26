@@ -122,7 +122,7 @@ defmodule Corex.FileUploadTest do
     test "returns root attributes" do
       assigns = %{id: "test-up", dir: "ltr"}
       result = Connect.root(assigns)
-      assert result["id"] == "test-up"
+      assert result["id"] == "test-up:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-file-upload-root"] != nil
     end

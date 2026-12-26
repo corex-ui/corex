@@ -360,7 +360,7 @@ defmodule Corex.ComboboxTest do
     test "returns root attributes" do
       assigns = %{id: "test-combobox", invalid: false, read_only: false}
       result = Connect.root(assigns)
-      assert result["id"] == "test-combobox"
+      assert result["id"] == "test-combobox:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-combobox-root"] != nil
     end

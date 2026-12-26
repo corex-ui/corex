@@ -7,7 +7,7 @@ defmodule Corex.PasswordInput.Connect do
   use Corex.Spec.Ignore,
     scope: "password-input",
     parts: [
-      root: "{{id}}",
+      root: "{{id}}:root",
       label: "{{id}}:label",
       control: "{{id}}:control",
       input: "{{id}}:input",
@@ -60,7 +60,7 @@ defmodule Corex.PasswordInput.Connect do
       "data-password-input-root" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orientation(assigns),
-      "id" => "#{assigns.id}",
+      "id" => "#{assigns.id}:root",
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
     }
   end

@@ -29,7 +29,7 @@ defmodule Corex.SignaturePadTest do
     test "returns root attributes" do
       assigns = %{id: "test-signature", dir: "ltr"}
       result = Connect.root(assigns)
-      assert result["id"] == "test-signature"
+      assert result["id"] == "test-signature:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-signature-pad-root"] != nil
     end

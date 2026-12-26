@@ -12,7 +12,7 @@ defmodule Corex.SignaturePad.Connect do
       guide: "{{id}}:guide",
       clear_trigger: "{{id}}:clear-trigger",
       error: {"{{id}}:error:{{index}}", ["id", "role", "aria-live"]},
-      root: "{{id}}",
+      root: "{{id}}:root",
       label: "{{id}}:label",
       control: "{{id}}:control",
       hidden_input: "{{id}}:input"
@@ -96,7 +96,7 @@ defmodule Corex.SignaturePad.Connect do
   defp maybe_put_submit_name(attrs, nil), do: attrs
   defp maybe_put_submit_name(attrs, name), do: Map.put(attrs, "data-submit-name", name)
 
-  defp zag_root_id(id), do: id
+  defp zag_root_id(id), do: "#{id}:root"
   defp zag_label_id(id), do: "#{id}:label"
   defp zag_control_id(id), do: "#{id}:control"
   defp zag_hidden_input_id(id), do: "#{id}:input"

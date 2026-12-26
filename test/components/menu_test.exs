@@ -298,6 +298,7 @@ defmodule Corex.MenuTest do
       result = Connect.root(assigns)
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-menu-root"] != nil
+      assert result["id"] == "m1:root"
       assert result["dir"] == "ltr"
     end
 

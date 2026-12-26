@@ -1,7 +1,7 @@
 import { connect, machine, collection, type Props, type Api, anatomy } from "@zag-js/listbox";
 import type { ListCollection } from "@zag-js/collection";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf } from "../lib/core";
+import { Component, withHostRootIds, type SchemaOf } from "../lib/core";
 import { itemValue, zagListCollectionConfig } from "../lib/list-collection";
 
 type Item = {
@@ -41,7 +41,7 @@ export class Listbox extends Component<Props<Item>, Api, Schema> {
   initMachine(props: Props<Item>): VanillaMachine<Schema> {
     const getCollection = this.getCollection.bind(this);
     return new VanillaMachine(machine, {
-      ...props,
+      ...withHostRootIds(props),
       get collection() {
         return getCollection();
       },

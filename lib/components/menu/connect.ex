@@ -7,7 +7,7 @@ defmodule Corex.Menu.Connect do
   use Corex.Spec.Ignore,
     scope: "menu",
     parts: [
-      root: {"{{id}}", ["data-state", "dir", "data-orientation", "id", "data-focus"]},
+      root: {"{{id}}:root", ["data-state", "dir", "data-orientation", "id", "data-focus"]},
       trigger: "{{id}}:trigger",
       indicator: "{{id}}:indicator",
       positioner: "{{id}}:positioner",
@@ -72,7 +72,7 @@ defmodule Corex.Menu.Connect do
       "data-menu-root" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => assigns.id
+      "id" => "#{assigns.id}:root"
     }
   end
 

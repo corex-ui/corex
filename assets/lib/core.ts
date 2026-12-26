@@ -15,6 +15,21 @@ export function corexPart(scope: string, part: string): ZagPart {
   return { attr: `data-${scope}-${part}` };
 }
 
+/**
+ * LiveView requires the hook host to own the public id. Zag's default root id
+ * is that same value, so Corex renders the root as `{id}:root` and tells the
+ * machine about the custom id.
+ */
+export function withHostRootIds<T extends { id?: string }>(props: T): T {
+  const id = props.id;
+  if (!id) return props;
+  const current = (props as T & { ids?: { root?: string } }).ids;
+  return {
+    ...props,
+    ids: { ...current, root: current?.root ?? `${id}:root` },
+  } as T;
+}
+
 /** `get*Props()` results are framework prop bags. `spreadProps` wants `Attrs`. */
 export function asAttrs(props: object): Attrs {
   return props as Attrs;

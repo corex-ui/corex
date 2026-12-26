@@ -1,6 +1,6 @@
 import { connect, machine, type Props, type Api, anatomy } from "@zag-js/tabs";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf } from "../lib/core";
+import { Component, withHostRootIds, type SchemaOf } from "../lib/core";
 
 type Schema = SchemaOf<typeof machine>;
 
@@ -8,7 +8,7 @@ const parts = anatomy.build();
 
 export class Tabs extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withHostRootIds(props));
   }
 
   initApi(): Api {

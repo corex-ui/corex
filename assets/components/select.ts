@@ -1,7 +1,7 @@
 import { connect, machine, collection, type Props, type Api, anatomy } from "@zag-js/select";
 import type { ListCollection } from "@zag-js/collection";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, corexPart, type SchemaOf } from "../lib/core";
+import { Component, corexPart, withHostRootIds, type SchemaOf } from "../lib/core";
 import { itemValue, zagListCollectionConfig } from "../lib/list-collection";
 import { getBoolean, getString, syncInputFormAssociation } from "../lib/util";
 
@@ -49,7 +49,7 @@ export class Select extends Component<Props, Api, Schema> {
     const getCollection = this.getCollection.bind(this);
 
     return new VanillaMachine(machine, {
-      ...props,
+      ...withHostRootIds(props),
       get collection() {
         return getCollection();
       },

@@ -7,7 +7,7 @@ defmodule Corex.Tabs.Connect do
   use Corex.Spec.Ignore,
     scope: "tabs",
     parts: [
-      root: "{{id}}",
+      root: "{{id}}:root",
       list: "{{id}}:list",
       trigger: "{{id}}:trigger:{{value}}",
       indicator: "{{id}}:indicator",
@@ -16,7 +16,7 @@ defmodule Corex.Tabs.Connect do
 
   alias Corex.Tabs.Anatomy.{Content, Indicator, List, Props, Root, Trigger}
 
-  defp root_id(id), do: id
+  defp root_id(id), do: "#{id}:root"
   defp list_id(id), do: "#{id}:list"
   defp trigger_id(id, value), do: "#{id}:trigger:#{value}"
   defp content_id(id, value), do: "#{id}:content:#{value}"

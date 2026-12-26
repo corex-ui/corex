@@ -7,7 +7,7 @@ defmodule Corex.Select.Connect do
   use Corex.Spec.Ignore,
     scope: "select",
     parts: [
-      root: "{{id}}",
+      root: "{{id}}:root",
       label: "{{id}}:label",
       control: "{{id}}:control",
       trigger: "{{id}}:trigger",
@@ -135,7 +135,7 @@ defmodule Corex.Select.Connect do
     %{
       "data-select-root" => assigns.id,
       "data-orientation" => orientation,
-      "id" => "#{assigns.id}",
+      "id" => "#{assigns.id}:root",
       "data-invalid" => presence_attr(assigns.invalid),
       "data-readonly" => presence_attr(assigns.read_only)
     }

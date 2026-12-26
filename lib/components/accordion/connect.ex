@@ -7,7 +7,7 @@ defmodule Corex.Accordion.Connect do
   use Corex.Spec.Ignore,
     scope: "accordion",
     parts: [
-      root: "{{id}}",
+      root: "{{id}}:root",
       item: "{{id}}:item:{{value}}",
       item_header: "{{id}}:header:{{value}}",
       item_trigger: "{{id}}:trigger:{{value}}",
@@ -52,7 +52,7 @@ defmodule Corex.Accordion.Connect do
     put_data_dir_attr(merged, assigns.dir)
   end
 
-  defp root_id(id), do: id
+  defp root_id(id), do: "#{id}:root"
   defp item_id(id, value), do: "#{id}:item:#{value}"
   defp header_id(id, value), do: "#{id}:header:#{value}"
   defp content_id(id, value), do: "#{id}:content:#{value}"

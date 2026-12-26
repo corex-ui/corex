@@ -1,6 +1,6 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, anatomy, type Props, type Api } from "@zag-js/menu";
-import { Component, partSelector, type SchemaOf } from "../lib/core";
+import { Component, partSelector, withHostRootIds, type SchemaOf } from "../lib/core";
 
 function triggerDisabledAttrs(disabled: boolean) {
   return {
@@ -16,7 +16,7 @@ const parts = anatomy.build();
 
 export class Menu extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withHostRootIds(props));
   }
 
   initApi(): Api {

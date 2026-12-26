@@ -7,7 +7,7 @@ defmodule Corex.Combobox.Connect do
   use Corex.Spec.Ignore,
     scope: "combobox",
     parts: [
-      root: "{{id}}",
+      root: "{{id}}:root",
       label: "{{id}}:label",
       control: "{{id}}:control",
       input: "{{id}}:input",
@@ -149,7 +149,7 @@ defmodule Corex.Combobox.Connect do
       "data-combobox-root" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}",
+      "id" => "#{assigns.id}:root",
       "data-invalid" => presence_attr(assigns.invalid),
       "data-readonly" => presence_attr(assigns.read_only)
     }

@@ -26,6 +26,7 @@ defmodule Corex.SelectTest do
       html = render_component(&CorexTest.ComponentHelpers.render_select_with_field/1, [])
       assert html =~ ~r/name="user\[country\]"/
       assert html =~ ~r/id="user_country"/
+      assert html =~ ~r/id="user_country:root"/
     end
 
     test "with field from form renders defaultValue connect attrs" do
@@ -59,7 +60,7 @@ defmodule Corex.SelectTest do
     test "returns root attributes" do
       assigns = %{id: "test-select", invalid: false, read_only: false}
       result = Connect.root(assigns)
-      assert result["id"] == "test-select"
+      assert result["id"] == "test-select:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-select-root"] != nil
     end

@@ -48,7 +48,7 @@ defmodule Corex.PasswordInputTest do
     test "returns root attributes with dir" do
       assigns = %{id: "test-password-input", dir: "ltr"}
       result = Connect.root(assigns)
-      assert result["id"] == "test-password-input"
+      assert result["id"] == "test-password-input:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
       assert result["data-password-input-root"] != nil
       assert result["dir"] == "ltr"

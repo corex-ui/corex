@@ -1,6 +1,6 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, anatomy, type Props, type Api } from "@zag-js/accordion";
-import { Component, partSelector, type SchemaOf } from "../lib/core";
+import { Component, partSelector, withHostRootIds, type SchemaOf } from "../lib/core";
 import { stripHiddenFromProps } from "../lib/animation";
 
 type Schema = SchemaOf<typeof machine>;
@@ -9,7 +9,7 @@ const parts = anatomy.build();
 
 export class Accordion extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withHostRootIds(props));
   }
 
   initApi(): Api {

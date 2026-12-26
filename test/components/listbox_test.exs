@@ -75,7 +75,7 @@ defmodule Corex.ListboxTest do
     test "returns root attributes" do
       assigns = %{id: "test-listbox", dir: "ltr"}
       result = Connect.root(assigns)
-      assert result["id"] == "test-listbox"
+      assert result["id"] == "test-listbox:root"
       assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
     end
   end

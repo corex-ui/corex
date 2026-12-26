@@ -399,7 +399,7 @@ defmodule Corex.AccordionTest do
 
       result = Connect.root(assigns)
 
-      assert result["id"] == "test-accordion"
+      assert result["id"] == "test-accordion:root"
       assert result["data-orientation"] == "vertical"
       assert result["dir"] == "ltr"
     end
@@ -416,7 +416,7 @@ defmodule Corex.AccordionTest do
 
       result = Connect.root(assigns)
 
-      assert result["id"] == "test-accordion"
+      assert result["id"] == "test-accordion:root"
       assert result["data-orientation"] == "vertical"
     end
 
@@ -432,7 +432,7 @@ defmodule Corex.AccordionTest do
 
       result = Connect.root(assigns)
 
-      assert result["id"] == "test-accordion"
+      assert result["id"] == "test-accordion:root"
       assert result["data-orientation"] == "vertical"
     end
 
@@ -448,7 +448,7 @@ defmodule Corex.AccordionTest do
 
       result = Connect.root(assigns)
 
-      assert result["id"] == "test-accordion"
+      assert result["id"] == "test-accordion:root"
     end
 
     test "computes root context with horizontal orientation" do
@@ -522,7 +522,7 @@ defmodule Corex.AccordionTest do
       assert result["data-state"] == "open"
       assert result["aria-controls"] == "test-accordion:content:item-1"
       assert result["data-controls"] == "test-accordion:content:item-1"
-      assert result["data-ownedby"] == "test-accordion"
+      assert result["data-ownedby"] == "test-accordion:root"
     end
 
     test "trigger marks disabled when item disabled" do

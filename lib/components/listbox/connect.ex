@@ -7,7 +7,7 @@ defmodule Corex.Listbox.Connect do
   use Corex.Spec.Ignore,
     scope: "listbox",
     parts: [
-      root: "{{id}}",
+      root: "{{id}}:root",
       label: "{{id}}:label",
       content: "{{id}}:content",
       list: "{{id}}:list",
@@ -71,7 +71,7 @@ defmodule Corex.Listbox.Connect do
       "data-listbox-root" => assigns.id,
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "#{assigns.id}"
+      "id" => "#{assigns.id}:root"
     }
   end
 
