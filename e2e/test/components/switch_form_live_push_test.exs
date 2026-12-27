@@ -35,7 +35,7 @@ defmodule E2eWeb.SwitchFormLivePushTest do
     html = view |> form(@form_id) |> render_submit()
 
     assert html =~ "must be accepted"
-    refute_push_event(view, "toast_create", %{})
+    refute_push_event(view, "corex:toast:create", %{})
   end
 
   test "validate shows cast error for invalid boolean", %{conn: conn} do
@@ -56,12 +56,12 @@ defmodule E2eWeb.SwitchFormLivePushTest do
     |> form(@form_id)
     |> render_submit(%{"preferences_ecto" => %{"notifications" => "true"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: notifications=true",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: notifications=true",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
@@ -76,7 +76,7 @@ defmodule E2eWeb.SwitchFormLivePushTest do
     assert html =~ "is invalid"
   end
 
-  test "ecto controlled validate shows acceptance error when unchecked", %{conn: conn} do
+  test "ecto bound validate shows acceptance error when unchecked", %{conn: conn} do
     {view, _html} = live_ok!(conn, ~p"/switch/live-form")
 
     html =
@@ -87,7 +87,7 @@ defmodule E2eWeb.SwitchFormLivePushTest do
     assert html =~ "must be accepted"
   end
 
-  test "ecto controlled save when not accepted shows error markup", %{conn: conn} do
+  test "ecto bound save when not accepted shows error markup", %{conn: conn} do
     {view, _html} = live_ok!(conn, ~p"/switch/live-form")
 
     html =
@@ -98,7 +98,7 @@ defmodule E2eWeb.SwitchFormLivePushTest do
     assert html =~ "must be accepted"
   end
 
-  test "ecto controlled checking clears error and syncs checked state", %{conn: conn} do
+  test "ecto bound checking clears error and syncs checked state", %{conn: conn} do
     {view, _html} = live_ok!(conn, ~p"/switch/live-form")
 
     html =
@@ -120,19 +120,19 @@ defmodule E2eWeb.SwitchFormLivePushTest do
     assert controlled_html =~ ~S/data-state="checked"/
   end
 
-  test "ecto controlled save with accepted notifications pushes toast_create", %{conn: conn} do
+  test "ecto bound save with accepted notifications pushes toast_create", %{conn: conn} do
     {view, _html} = live_ok!(conn, ~p"/switch/live-form")
 
     view
     |> form("#switch-live-form-ecto-controlled")
     |> render_submit(%{"preferences_ecto_controlled" => %{"notifications" => "true"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: notifications=true",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: notifications=true",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
@@ -184,12 +184,12 @@ defmodule E2eWeb.SwitchFormLivePushTest do
     |> form("#switch-live-form-ecto-invalid")
     |> render_submit(%{"preferences_ecto_invalid" => %{"notifications" => "true"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: notifications=true",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: notifications=true",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 end

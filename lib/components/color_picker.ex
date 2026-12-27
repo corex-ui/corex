@@ -1,9 +1,8 @@
 defmodule Corex.ColorPicker do
   @moduledoc ~S'''
   Color picker for Phoenix LiveView forms. Behavior follows [Zag.js Color Picker](https://zagjs.com/components/react/color-picker).
-  ## Anatomy
 
-  ### Basic
+  ## Anatomy
 
   ```heex
   <.color_picker
@@ -14,398 +13,8 @@ defmodule Corex.ColorPicker do
   </.color_picker>
   ```
 
-  ## Style
-
-  Target elements via data attributes:
-
-  ```css
-  [data-color-picker-root] {}
-  [data-color-picker-label] {}
-  [data-color-picker-control] {}
-  [data-color-picker-trigger] {}
-  [data-color-picker-content] {}
-  [data-color-picker-area] {}
-  [data-color-picker-channel-slider] {}
-  [data-color-picker-swatch-trigger] {}
-  [data-color-picker-error] {}
-  ```
-
-  Import the Corex design:
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  Stack modifiers on the host (`class` on `<.color_picker>`). Combine axes, for example `color-picker ui-accent ui-size-lg` or `color-picker ui-info ui-solid`.
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Variant** (`ui-solid`), **Size** (`ui-size-sm` … `ui-size-xl`), **Radius** (`ui-rounded-*`). See the [modifier guide](modifiers.html).
-
-  Semantic modifiers set palette variables on the swatch trigger and channel inputs. Variant modifiers control field surface treatment. Default is subtle; add `color-picker ui-solid` for a filled control.
-
-  <!-- tabs-open -->
-
-  ### Semantic
-
-  Palette variables for color picker ink and fill. Does not change surface treatment by itself.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `color-picker` |
-  | Accent | `color-picker ui-accent` |
-  | Brand | `color-picker ui-brand` |
-  | Alert | `color-picker ui-alert` |
-  | Info | `color-picker ui-info` |
-  | Success | `color-picker ui-success` |
-
-  ### Variant
-
-  Visual treatment of the swatch trigger and channel input surfaces. Combine with a semantic modifier for palette-driven ink and fill.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Subtle (default) | `color-picker` or `color-picker ui-accent` |
-  | Solid | `color-picker ui-accent ui-solid` |
-
-  ### Size
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | SM | `color-picker ui-size-sm` |
-  | MD | `color-picker ui-size-md` |
-  | LG | `color-picker ui-size-lg` |
-  | XL | `color-picker ui-size-xl` |
-
-  <!-- tabs-close -->
-
-  ## API
-
-  Requires a stable `id` on `<.color_picker>`.
-
-  | Function | Action | Returns |
-  | -------- | ------ | ------- |
-  | [`set_value/2`](#set_value/2) | Set color (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_value/3`](#set_value/3) | Set color (server) | `socket` |
-
-  <!-- tabs-open -->
-
-  ### set_value
-
-  ```heex
-  <.action phx-click={Corex.ColorPicker.set_value("color-picker-api", "#ff0000")} class="button ui-size-sm">
-    Set red
-  </.action>
-  <.color_picker id="color-picker-api" value="#000000" class="color-picker">
-    <:label>Color</:label>
-  </.color_picker>
-  ```
-
-  ```elixir
-  def handle_event("set_color", %{"color" => hex}, socket) do
-    {:noreply, Corex.ColorPicker.set_value(socket, "color-picker-api", hex)}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ## Events
-
-  ### Server events
-
-  | Event | When | Payload |
-  | ----- | ---- | ------- |
-  | `on_value_change="color_value_changed"` | Color changes | `%{"id" => id, "valueAsString" => value}` |
-  | `on_open_change="color_open_changed"` | Open state changes | `%{"id" => id, "open" => open}` |
-
-  <!-- tabs-open -->
-
-  ### on_value_change
-
-  ```heex
-  <.color_picker
-    class="color-picker"
-    value="#3b82f6"
-    on_value_change="color_value_changed">
-    <:label>Color</:label>
-  </.color_picker>
-  ```
-
-  ```elixir
-  def handle_event("color_value_changed", %{"valueAsString" => value}, socket) do
-    {:noreply, assign(socket, :color, value)}
-  end
-  ```
-
-  ### on_open_change
-
-  ```heex
-  <.color_picker
-    class="color-picker"
-    value="#3b82f6"
-    on_open_change="color_open_changed">
-    <:label>Color</:label>
-  </.color_picker>
-  ```
-
-  ```elixir
-  def handle_event("color_open_changed", %{"open" => open}, socket) do
-    {:noreply, assign(socket, :color_picker_open, open)}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ### Client events
-
-  | Event | When | `event.detail` |
-  | ----- | ---- | -------------- |
-  | `on_value_change_client="color-value-changed"` | Color changes | `id`, `valueAsString` |
-  | `on_open_change_client="color-open-changed"` | Open state changes | `id`, `open` |
-  | `on_format_change_client="color-format-changed"` | Format changes | `id`, `format` |
-  | `on_pointer_down_outside_client="color-pointer-down-outside"` | Pointer down outside | `id`, ... |
-  | `on_focus_outside_client="color-focus-outside"` | Focus outside | `id`, ... |
-  | `on_interact_outside_client="color-interact-outside"` | Interact outside | `id`, ... |
-
-  <!-- tabs-open -->
-
-  ### on_value_change_client
-
-  ```heex
-  <.color_picker
-    id="color-picker-events-client"
-    class="color-picker"
-    value="#3b82f6"
-    on_value_change_client="color-value-changed">
-    <:label>Color</:label>
-  </.color_picker>
-  ```
-
-  ```javascript
-  document.getElementById("color-picker-events-client")?.addEventListener("color-value-changed", (e) => {
-    console.log(e.detail);
-  });
-  ```
-
-  ### on_open_change_client
-
-  ```heex
-  <.color_picker
-    id="color-picker-open-events-client"
-    class="color-picker"
-    value="#3b82f6"
-    on_open_change_client="color-open-changed">
-    <:label>Color</:label>
-  </.color_picker>
-  ```
-
-  ```javascript
-  document.getElementById("color-picker-open-events-client")?.addEventListener("color-open-changed", (e) => {
-    console.log(e.detail);
-  });
-  ```
-
-  <!-- tabs-close -->
-
-  ## Form
-
-  Set the form `id` in `to_form/2` and use `<.form for={@form}>`. Use `field={@form[:color]}` so the picker name matches the form. For Ecto validation in LiveView, add `phx-change` on the form so params stay in sync.
-
-  For cross-cutting invalid styling and error presentation, see the [Forms](forms.html) guide. With `field={@form[:…]}`, pass `auto_invalid` for alert borders from visible errors, or `invalid={true}` to force the alert state.
-
-  <!-- tabs-open -->
-
-  ### Phoenix form (changeset)
-
-  #### Heex
-
-  ```heex
-      <.form
-        :let={f}
-        for={@form}
-        action="/color-picker/form"
-        method="post"
-        class="flex flex-col gap-space-lg w-full max-w-xl"
-      >
-        <.color_picker
-          field={f[:color]}
-          class="color-picker"
-          presets={["#ff0000", "#00ff00", "#0000ff"]}>
-          <:label>Color</:label>
-          <:error :let={msg}>
-            <.heroicon name="hero-exclamation-circle" class="icon" />
-            {msg}
-          </:error>
-        </.color_picker>
-
-        <.action type="submit" class="button ui-accent">
-          Submit
-        </.action>
-      </.form>
-  ```
-
-  #### Elixir
-
-  ```elixir
-      def color_picker_form_page(conn, _params) do
-        phoenix_form =
-          Phoenix.Component.to_form(%{"color" => "#3b82f6"},
-            as: :color_picker_phoenix,
-            id: "color-picker-form-phoenix"
-          )
-
-        render(conn, :color_picker_form_page, phoenix_form: phoenix_form)
-      end
-
-      def color_picker_form_submit(conn, params) do
-        if is_map(params["color_picker_phoenix"]) do
-          color = params["color_picker_phoenix"]["color"] || ""
-
-          conn
-          |> put_flash(:info, "Submitted: color=#{inspect(color)}")
-          |> redirect(to: "/color-picker/form")
-        end
-      end
-  ```
-
-  ### Ecto changeset (validation)
-
-  #### Heex
-
-  ```heex
-      <.form
-        :let={f}
-        for={@form}
-        action="/color-picker/form"
-        method="post"
-        class="flex flex-col gap-space-lg w-full max-w-xl"
-      >
-        <.color_picker
-          field={f[:color]}
-          class="color-picker"
-          presets={["#ff0000", "#00ff00", "#0000ff"]}>
-          <:label>Color</:label>
-          <:error :let={msg}>
-            <.heroicon name="hero-exclamation-circle" class="icon" />
-            {msg}
-          </:error>
-        </.color_picker>
-
-        <.action type="submit" class="button ui-accent">
-          Submit
-        </.action>
-      </.form>
-  ```
-
-  #### Elixir
-
-  ```elixir
-      def color_picker_form_validate_page(conn, _params) do
-        changeset =
-          MyApp.Form.ColorPickerForm.changeset_validate(%MyApp.Form.ColorPickerForm{}, %{})
-
-        form =
-          Phoenix.Component.to_form(changeset,
-            as: :color_picker_validate,
-            id: "color-picker-validate-form"
-          )
-
-        render(conn, :color_picker_form_page, form: form)
-      end
-
-      def color_picker_form_validate_create(conn, %{"color_picker_validate" => params}) do
-        case MyApp.Form.ColorPickerForm.changeset_validate(%MyApp.Form.ColorPickerForm{}, params) do
-          %Ecto.Changeset{valid?: true} = changeset ->
-            data = Ecto.Changeset.apply_changes(changeset)
-
-            conn
-            |> put_flash(:info, "Saved: color=#{data.color}")
-            |> redirect(to: "/settings")
-
-          changeset ->
-            changeset = Map.put(changeset, :action, :insert)
-
-            form =
-              Phoenix.Component.to_form(changeset,
-                as: :color_picker_validate,
-                id: "color-picker-validate-form"
-              )
-
-            render(conn, :color_picker_form_page, form: form)
-        end
-      end
-  ```
-
-  #### Ecto
-
-  ```elixir
-      defmodule MyApp.Form.ColorPickerForm do
-        use Ecto.Schema
-        import Ecto.Changeset
-
-        embedded_schema do
-          field :color, :string, default: "#3b82f6"
-        end
-
-        def changeset(form, attrs \\ %{}) do
-          form
-          |> cast(attrs, [:color])
-          |> validate_required([:color])
-        end
-
-        def changeset_validate(form, attrs \\ %{}) do
-          form
-          |> cast(attrs, [:color])
-          |> validate_required([:color])
-          |> validate_alpha_max_50()
-        end
-
-        defp validate_alpha_max_50(changeset) do
-          with value when is_binary(value) <- get_field(changeset, :color),
-               [_, alpha] <-
-                 Regex.run(~r/rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*,\s*([\d.]+)\s*\)/, value),
-               {float_val, _} <- Float.parse(alpha),
-               true <- float_val > 0.5 do
-            add_error(changeset, :color, "maximum alpha allowed is 50%")
-          else
-            _ -> changeset
-          end
-        end
-      end
-  ```
-
-  ### Native form (plain HTML)
-
-  ```heex
-      <form
-        action="/color-picker/form"
-        method="post"
-        class="flex flex-col gap-space-lg w-full max-w-xl"
-      >
-        <input type="hidden" name="_csrf_token" value={Plug.CSRFProtection.get_csrf_token()} />
-        <.color_picker
-          name="color_picker_form[color]"
-          value="#3b82f6"
-          class="color-picker">
-          <:label>Color</:label>
-        </.color_picker>
-        <.action type="submit" class="button ui-accent">
-          Submit
-        </.action>
-      </form>
-  ```
-
-  #### Elixir
-
-  ```elixir
-      def color_picker_form_submit(conn, %{"color_picker_form" => %{"color" => color}}) do
-        conn
-        |> put_flash(:info, "Submitted: color=#{color}")
-        |> redirect(to: "/color-picker/form")
-      end
-  ```
-
-  <!-- tabs-close -->
+  Events, forms, API, and styling live in the [color_picker guide](components/color_picker.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
   use Corex.Component, :form
@@ -416,8 +25,7 @@ defmodule Corex.ColorPicker do
 
   alias Corex.ColorPicker.Connect
   alias Corex.ColorPicker.Initial
-  alias Phoenix.LiveView
-  alias Phoenix.LiveView.JS
+  alias Corex.Spec.Commands
 
   form_control_attrs(
     except: [:form, :controlled],
@@ -429,7 +37,7 @@ defmodule Corex.ColorPicker do
   )
 
   attr(:value, :string,
-    default: "#000000",
+    default: nil,
     doc: "Initial color string sent as `data-default-value` for the hook"
   )
 
@@ -492,14 +100,14 @@ defmodule Corex.ColorPicker do
       {@connect_props}
       data-presets={@presets_json}
     >
-      <div {Connect.mounted_root(%{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, value_style: @initial.value_rgba, dir: @dir})}>
-        <label :if={@label != []} {Connect.mounted_label(%{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, required: @required, dir: @dir})}>{render_slot(@label)}</label>
-        <input {Connect.mounted_hidden_input(%{id: @id, name: @name})} />
-        <div {Connect.mounted_control(%{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, open: false})}>
-          <button {Connect.mounted_trigger(%{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, open: false, value_str: @value_str, content_id: "color-picker:#{@id}:content", label_id: "color-picker:#{@id}:label", dir: @dir})}>
-            <div {Connect.mounted_transparency_grid(%{id: @id, size: "10px", variant: "trigger"})}></div>
+      <div {Connect.root(%{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, value_style: @initial.value_rgba, dir: @dir})}>
+        <label :if={@label != []} {Connect.label(%{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, required: @required, dir: @dir})}>{render_slot(@label)}</label>
+        <input {Connect.hidden_input(%{id: @id, name: @name})} />
+        <div {Connect.control(%{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, open: false})}>
+          <button {Connect.trigger(%{id: @id, disabled: @disabled, invalid: @invalid, read_only: @read_only, open: false, value_str: @value_str, content_id: "color-picker:#{@id}:content", label_id: "color-picker:#{@id}:label", dir: @dir})}>
+            <div {Connect.transparency_grid(%{id: @id, size: "10px", variant: "trigger", value: "trigger"})}></div>
             <div
-              {Connect.mounted_swatch(%{
+              {Connect.swatch(%{
                 id: @id,
                 color: @initial.value_rgba,
                 value: @initial.hex_value,
@@ -509,11 +117,6 @@ defmodule Corex.ColorPicker do
             ></div>
           </button>
           <input
-            phx-mounted={Connect.ignore_channel_input(%{
-              picker_id: @id,
-              channel: "hex",
-              qualifier: "control"
-            })}
             {Connect.channel_input(%{picker_id: @id, channel: "hex", qualifier: "control"}, %{
               "name" => "channel-input-hex",
               "value" => @initial.hex_value,
@@ -521,11 +124,6 @@ defmodule Corex.ColorPicker do
             })}
           />
           <input
-            phx-mounted={Connect.ignore_channel_input(%{
-              picker_id: @id,
-              channel: "alpha",
-              qualifier: "control-alpha"
-            })}
             {Connect.channel_input(%{picker_id: @id, channel: "alpha", qualifier: "control-alpha"}, %{
               "name" => "channel-input-alpha",
               "value" => @initial.alpha_value,
@@ -533,22 +131,22 @@ defmodule Corex.ColorPicker do
             })}
           />
         </div>
-        <div {Connect.mounted_positioner(%{id: @id, dir: @dir})}>
-          <div {Connect.mounted_content(%{id: @id, open: false, dir: @dir})}>
-            <div {Connect.mounted_area(%{picker_id: @id, dir: @dir})}>
-              <div {Connect.mounted_area_background(%{picker_id: @id})}></div>
-              <div {Connect.mounted_area_thumb(%{picker_id: @id})}></div>
+        <div {Connect.positioner(%{id: @id, dir: @dir})}>
+          <div {Connect.content(%{id: @id, open: false, dir: @dir})}>
+            <div {Connect.area(%{picker_id: @id, dir: @dir})}>
+              <div {Connect.area_background(%{picker_id: @id})}></div>
+              <div {Connect.area_thumb(%{picker_id: @id})}></div>
             </div>
             <div data-color-picker-pickers>
               <div data-color-picker-sliders>
-                <div {Connect.mounted_channel_slider(%{picker_id: @id, channel: "hue"})}>
-                  <div {Connect.mounted_channel_slider_track(%{picker_id: @id, channel: "hue"})}></div>
-                  <div {Connect.mounted_channel_slider_thumb(%{picker_id: @id, channel: "hue"})}></div>
+                <div {Connect.channel_slider(%{picker_id: @id, channel: "hue"})}>
+                  <div {Connect.channel_slider_track(%{picker_id: @id, channel: "hue"})}></div>
+                  <div {Connect.channel_slider_thumb(%{picker_id: @id, channel: "hue"})}></div>
                 </div>
-                <div {Connect.mounted_channel_slider(%{picker_id: @id, channel: "alpha"})}>
-                  <div {Connect.mounted_transparency_grid(%{id: @id, size: "12px", variant: "alpha"})}></div>
-                  <div {Connect.mounted_channel_slider_track(%{picker_id: @id, channel: "alpha"})}></div>
-                  <div {Connect.mounted_channel_slider_thumb(%{picker_id: @id, channel: "alpha"})}></div>
+                <div {Connect.channel_slider(%{picker_id: @id, channel: "alpha"})}>
+                  <div {Connect.transparency_grid(%{id: @id, size: "12px", variant: "alpha", value: "alpha"})}></div>
+                  <div {Connect.channel_slider_track(%{picker_id: @id, channel: "alpha"})}></div>
+                  <div {Connect.channel_slider_thumb(%{picker_id: @id, channel: "alpha"})}></div>
                 </div>
               </div>
             </div>
@@ -556,7 +154,6 @@ defmodule Corex.ColorPicker do
               <div data-color-picker-input-group>
                 <span>R</span>
                 <input
-                  phx-mounted={Connect.ignore_channel_input(%{picker_id: @id, channel: "red", qualifier: "panel-red"})}
                   {Connect.channel_input(%{picker_id: @id, channel: "red", qualifier: "panel-red"}, %{
                     "name" => "channel-red",
                     "value" => @initial.red_value
@@ -566,7 +163,6 @@ defmodule Corex.ColorPicker do
               <div data-color-picker-input-group>
                 <span>G</span>
                 <input
-                  phx-mounted={Connect.ignore_channel_input(%{picker_id: @id, channel: "green", qualifier: "panel-green"})}
                   {Connect.channel_input(%{picker_id: @id, channel: "green", qualifier: "panel-green"}, %{
                     "name" => "channel-green",
                     "value" => @initial.green_value
@@ -576,7 +172,6 @@ defmodule Corex.ColorPicker do
               <div data-color-picker-input-group>
                 <span>B</span>
                 <input
-                  phx-mounted={Connect.ignore_channel_input(%{picker_id: @id, channel: "blue", qualifier: "panel-blue"})}
                   {Connect.channel_input(%{picker_id: @id, channel: "blue", qualifier: "panel-blue"}, %{
                     "name" => "channel-blue",
                     "value" => @initial.blue_value
@@ -586,7 +181,6 @@ defmodule Corex.ColorPicker do
               <div data-color-picker-input-group>
                 <span>A</span>
                 <input
-                  phx-mounted={Connect.ignore_channel_input(%{picker_id: @id, channel: "alpha", qualifier: "panel-alpha"})}
                   {Connect.channel_input(%{picker_id: @id, channel: "alpha", qualifier: "panel-alpha"}, %{
                     "name" => "channel-alpha",
                     "value" => @initial.alpha_value
@@ -594,19 +188,19 @@ defmodule Corex.ColorPicker do
                 />
               </div>
             </div>
-            <div {Connect.mounted_swatch_group(%{picker_id: @id})}>
+            <div {Connect.swatch_group(%{picker_id: @id})}>
               <button
                 :for={{preset, pidx} <- Enum.with_index(@presets)}
-                {Connect.mounted_swatch_trigger(%{
+                {Connect.swatch_trigger(%{
                   id: @id,
                   value: normalize_preset_value(preset),
                   checked: preset_checked?(preset, @initial.hex_value),
                   index: pidx
                 })}
               >
-                <div {Connect.mounted_transparency_grid(%{id: @id, size: "var(--spacing-mini)", variant: "preset-#{pidx}"})}></div>
+                <div {Connect.transparency_grid(%{id: @id, size: "var(--spacing-mini)", variant: "preset-#{pidx}", value: "preset-#{pidx}"})}></div>
                 <div
-                  {Connect.mounted_preset_swatch(%{
+                  {Connect.preset_swatch(%{
                     id: @id,
                     color: preset_color(preset),
                     value: normalize_preset_value(preset),
@@ -715,58 +309,23 @@ defmodule Corex.ColorPicker do
     String.downcase(preset_hex) == String.downcase(current)
   end
 
-  api_doc(~S"""
-  Set the picker value from a control (`phx-click`). `value` is a color string (e.g. hex).
-
-  ```heex
-  <.action phx-click={Corex.ColorPicker.set_value("my-color-picker", "#226677")}>Set</.action>
-  <.color_picker id="my-color-picker" class="color-picker" value="#000000">
-    <:label>Color</:label>
-  </.color_picker>
-  ```
-
-  ```javascript
-  document.getElementById("my-color-picker")?.dispatchEvent(
-    new CustomEvent("corex:color-picker:set-value", {
-      bubbles: false,
-      detail: { value: "#226677" },
-    })
-  );
-  ```
-  """)
+  api_doc(
+    "Set the picker value from a control (`phx-click`). `value` is a color string (e.g. hex)."
+  )
 
   @spec set_value(String.t(), String.t()) :: Phoenix.LiveView.JS.t()
   @spec set_value(Phoenix.LiveView.Socket.t(), String.t(), term()) ::
           Phoenix.LiveView.Socket.t()
   def set_value(color_picker_id, value) when is_binary(color_picker_id) and is_binary(value) do
-    JS.dispatch("corex:color-picker:set-value",
-      to: "##{color_picker_id}",
-      detail: %{value: value},
-      bubbles: false
-    )
+    Commands.dispatch(color_picker_id, "color-picker", :set_value, %{value: value})
   end
 
-  api_doc(~S"""
-  Set the value from `handle_event`.
-
-  ```heex
-  <.action phx-click="pick_color" phx-value-value="#226677">Set</.action>
-  <.color_picker id="my-color-picker" class="color-picker" value="#000000">
-    <:label>Color</:label>
-  </.color_picker>
-  ```
-
-  ```elixir
-  def handle_event("pick_color", %{"value" => v}, socket) do
-    {:noreply, Corex.ColorPicker.set_value(socket, "my-color-picker", v)}
-  end
-  ```
-  """)
+  api_doc("Set the value from `handle_event`.")
 
   def set_value(socket, color_picker_id, value)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(color_picker_id) do
-    LiveView.push_event(socket, "color_picker_set_value", %{
-      color_picker_id: color_picker_id,
+    Commands.push(socket, "color-picker", :set_value, %{
+      id: color_picker_id,
       value: to_string(value)
     })
   end

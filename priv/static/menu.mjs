@@ -1,65 +1,62 @@
 import {
   trackPopup
-} from "./chunks/chunk-OTWAXN65.mjs";
-import "./chunks/chunk-XWSQJ2K6.mjs";
+} from "./chunks/chunk-WG35H76K.mjs";
+import "./chunks/chunk-5NMYTOUX.mjs";
 import {
   LONG_PRESS_STYLE,
   trackLongPress
-} from "./chunks/chunk-MMEKNY5T.mjs";
-import "./chunks/chunk-OVJO4I7W.mjs";
+} from "./chunks/chunk-AELDXOWT.mjs";
+import "./chunks/chunk-3VWX5LGG.mjs";
 import "./chunks/chunk-EC2CDZ7M.mjs";
 import {
   getInitialFocus,
   isValidTabEvent
-} from "./chunks/chunk-CGXNHQNC.mjs";
+} from "./chunks/chunk-MEY7FCK6.mjs";
 import {
   getPlacement,
   getPlacementDetails,
   getPlacementSide,
   getPlacementStyles
-} from "./chunks/chunk-YC7JDNXY.mjs";
+} from "./chunks/chunk-PL3R4V7E.mjs";
 import {
   getDismissableLayerAttrs,
   getDismissableLayerStyle,
   isDismissable
-} from "./chunks/chunk-MS556G77.mjs";
-import "./chunks/chunk-QW53NIRO.mjs";
+} from "./chunks/chunk-XZWD6BGR.mjs";
+import "./chunks/chunk-W7YX3QUV.mjs";
 import {
   readPositioningOptions
-} from "./chunks/chunk-AHOFB7YW.mjs";
+} from "./chunks/chunk-6XBXV72O.mjs";
 import {
   redirectCollectionItem
-} from "./chunks/chunk-M3AV7ZSA.mjs";
+} from "./chunks/chunk-GK7YGSJZ.mjs";
 import {
   createTypeahead,
   findByText
-} from "./chunks/chunk-A2K7H5C6.mjs";
-import "./chunks/chunk-C6S26R7F.mjs";
+} from "./chunks/chunk-Y6C3YNLM.mjs";
+import "./chunks/chunk-ORB3TABY.mjs";
 import "./chunks/chunk-4YBCP5B3.mjs";
 import "./chunks/chunk-WE5UQLGX.mjs";
 import {
   scrollToNearest
-} from "./chunks/chunk-HPKGPDNM.mjs";
-import "./chunks/chunk-LGQNYI4H.mjs";
-import "./chunks/chunk-IAMLXHUD.mjs";
+} from "./chunks/chunk-YDKKHXY5.mjs";
+import "./chunks/chunk-PQ7TNQFE.mjs";
+import "./chunks/chunk-CP6JUCUQ.mjs";
 import {
   getInteractionModality,
   setInteractionModality,
   trackFocusVisible
-} from "./chunks/chunk-TQP7BMWF.mjs";
+} from "./chunks/chunk-Q3U7LV3R.mjs";
 import {
   getAdjacentTabbable
-} from "./chunks/chunk-WRY7JOVA.mjs";
+} from "./chunks/chunk-PXDJQMJH.mjs";
 import {
   resizeObserverBorderBox
-} from "./chunks/chunk-PQOQYG4U.mjs";
-import {
-  notifyChange,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-WHJHXKLB.mjs";
 import {
   AnimationFrame,
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
   addGlobalEvent,
   ariaAttr,
@@ -71,11 +68,9 @@ import {
   createGuards,
   createMachine,
   createSharedMutationObserver,
-  createZagLiveHook,
   dataAttr,
   escapeSelectorValue,
   getBoolean,
-  getDir,
   getElementPolygon,
   getElementText,
   getEventKey,
@@ -100,11 +95,16 @@ import {
   isPrintableKey,
   isWebKit,
   mergeProps,
+  notifyChange,
   partSelector,
   raf,
+  readPayloadId,
+  specBind,
   waitForAnimationEnd,
-  whenNode
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  whenNode,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+menu@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/menu/dist/menu.anatomy.mjs
 var anatomy = createAnatomy("menu").parts("arrow", "arrowTip", "content", "contextTrigger", "empty", "indicator", "input", "item", "itemGroup", "itemGroupLabel", "itemIndicator", "itemText", "list", "positioner", "separator", "trigger", "triggerItem", "viewport");
@@ -2628,7 +2628,7 @@ function triggerDisabledAttrs(disabled) {
 var parts2 = anatomy.build();
 var Menu = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("menu", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -2761,30 +2761,11 @@ function wireSubmenuTriggersDeep(menu) {
     wireSubmenuTriggersDeep(child);
   }
 }
-function menuMachineId(hookEl) {
-  return hookEl.id.replace(/^menu:/, "");
-}
-function menuDomIds(id) {
-  return {
-    trigger: `menu:${id}:trigger`,
-    content: `menu:${id}:content`,
-    list: `menu:${id}:list`,
-    positioner: `menu:${id}:popper`,
-    group: (groupId) => `menu:${id}:group:${groupId}`,
-    groupLabel: (groupId) => `menu:${id}:group-label:${groupId}`
-  };
-}
 function menuLayoutProps(hookEl) {
-  const id = menuMachineId(hookEl);
   return {
-    id,
-    ids: menuDomIds(id),
-    closeOnSelect: getBoolean(hookEl, "closeOnSelect"),
-    loopFocus: getBoolean(hookEl, "loopFocus"),
-    typeahead: getBoolean(hookEl, "typeahead"),
+    id: hookEl.id,
+    ...specBind("menu", hookEl, SPEC_BINDINGS["menu"]),
     popupType: "menu",
-    defaultHighlightedValue: getString(hookEl, "defaultHighlightedValue"),
-    dir: getDir(hookEl),
     positioning: readPositioningOptions(hookEl)
   };
 }
@@ -2811,8 +2792,10 @@ function menuSetOpenMatches(elId, payload) {
   if (!targetId) return false;
   return elId === targetId || elId === `menu:${targetId}`;
 }
-var MenuHook = createZagLiveHook({
+var MenuHook = zagHook({
   key: "menu",
+  scope: "menu",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     if (el.hasAttribute("data-nested")) {
@@ -2890,16 +2873,9 @@ var MenuHook = createZagLiveHook({
       const { open } = event.detail;
       if (menu.api.open !== open) menu.api.setOpen(open);
     });
-    server.add("menu_set_open", (payload) => {
+    server.add("corex:menu:set-open", (payload) => {
       if (!menuSetOpenMatches(el.id, payload)) return;
       menu.api.setOpen(payload.open);
-    });
-    server.add("menu_open", (payload) => {
-      if (!menuSetOpenMatches(el.id, payload)) return;
-      hook.pushEvent("menu_open_response", {
-        id: readPayloadId(payload),
-        open: menu.api.open
-      });
     });
     return menu;
   },

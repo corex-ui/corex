@@ -1,33 +1,29 @@
-import "./chunks/chunk-RNN5POQZ.mjs";
+import "./chunks/chunk-AWAO67BS.mjs";
 import {
   trackDrag
-} from "./chunks/chunk-IIFX4CRV.mjs";
-import "./chunks/chunk-XWSQJ2K6.mjs";
-import "./chunks/chunk-OVJO4I7W.mjs";
+} from "./chunks/chunk-OQYR57F5.mjs";
+import "./chunks/chunk-5NMYTOUX.mjs";
+import "./chunks/chunk-3VWX5LGG.mjs";
 import "./chunks/chunk-EC2CDZ7M.mjs";
-import "./chunks/chunk-CGXNHQNC.mjs";
+import "./chunks/chunk-MEY7FCK6.mjs";
 import {
   trackScrollEnd
-} from "./chunks/chunk-HPKGPDNM.mjs";
-import "./chunks/chunk-LGQNYI4H.mjs";
-import "./chunks/chunk-IAMLXHUD.mjs";
+} from "./chunks/chunk-YDKKHXY5.mjs";
+import "./chunks/chunk-PQ7TNQFE.mjs";
+import "./chunks/chunk-CP6JUCUQ.mjs";
 import {
   getTabbables,
   isFocusable
-} from "./chunks/chunk-WRY7JOVA.mjs";
+} from "./chunks/chunk-PXDJQMJH.mjs";
 import {
   createSharedIntersectionObserver,
   resizeObserverBorderBox
-} from "./chunks/chunk-PQOQYG4U.mjs";
-import {
-  idMatches,
-  notifyChange,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-WHJHXKLB.mjs";
 import {
   AnimationFrame,
   Component,
   Microtask,
+  SPEC_BINDINGS,
   Timeout,
   VanillaMachine,
   addDomEvent,
@@ -40,27 +36,31 @@ import {
   createAnatomy,
   createMachine,
   createSharedMutationObserver,
-  createZagLiveHook,
   dataAttr,
   ensureProps,
   getBoolean,
   getComputedStyle,
-  getDir,
   getEventKey,
   getEventPoint,
   getEventTarget,
   getNumber,
   getScale,
   getString,
+  idMatches,
   isLeftClick,
   isObject,
   mergeWithDefault,
   nextIndex,
+  notifyChange,
   prefersReducedMotion,
   prevIndex,
   queryAll,
-  raf
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  raf,
+  readPayloadId,
+  specBind,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+carousel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/carousel/dist/carousel.anatomy.mjs
 var anatomy = createAnatomy("carousel").parts("root", "viewport", "item", "control", "nextTrigger", "previousTrigger", "indicatorGroup", "indicator", "autoplayTrigger", "progressText");
@@ -1496,7 +1496,7 @@ function resumeCountdown({ refs, computed, send }) {
 var parts2 = anatomy.build();
 var Carousel = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("carousel", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -1564,8 +1564,10 @@ function readInstant(detail) {
   }
   return false;
 }
-var CarouselHook = createZagLiveHook({
+var CarouselHook = zagHook({
   key: "carousel",
+  scope: "carousel",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -1576,20 +1578,14 @@ var CarouselHook = createZagLiveHook({
     }
     const zag = new Carousel(el, {
       id: el.id,
+      ...specBind("carousel", el, SPEC_BINDINGS["carousel"]),
       count: slideCount,
-      defaultPage: readCorexPage(el, "defaultPage"),
-      dir: getDir(el),
-      orientation: getString(el, "orientation"),
-      slidesPerPage: getNumber(el, "slidesPerPage"),
+      ...el.dataset.page !== void 0 ? { page: readCorexPage(el, "page") } : {},
+      ...el.dataset.defaultPage !== void 0 ? { defaultPage: readCorexPage(el, "defaultPage") } : {},
       slidesPerMove: getString(el, "slidesPerMove") === "auto" ? "auto" : getNumber(el, "slidesPerMove"),
-      loop: getBoolean(el, "loop"),
       autoPlay: getBoolean(el, "autoplay") ? { delay: getNumber(el, "autoplayDelay") } : false,
-      allowMouseDrag: getBoolean(el, "allowMouseDrag"),
-      spacing: getString(el, "spacing"),
       itemSpacing: getString(el, "padding"),
       inViewThreshold: getNumber(el, "inViewThreshold"),
-      snapType: getString(el, "snapType"),
-      autoSize: getBoolean(el, "autoSize"),
       onPageChange: (details) => {
         notifyChange({
           el,
@@ -1617,19 +1613,19 @@ var CarouselHook = createZagLiveHook({
     dom.add("corex:carousel:scroll-prev", (event) => {
       zag.api.scrollPrevious(readInstant(event.detail));
     });
-    server.add("carousel_play", (payload) => {
+    server.add("corex:carousel:play", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.play();
     });
-    server.add("carousel_pause", (payload) => {
+    server.add("corex:carousel:pause", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.pause();
     });
-    server.add("carousel_scroll_next", (payload) => {
+    server.add("corex:carousel:scroll-next", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.scrollNext(readInstant(payload));
     });
-    server.add("carousel_scroll_prev", (payload) => {
+    server.add("corex:carousel:scroll-prev", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.scrollPrevious(readInstant(payload));
     });
@@ -1640,19 +1636,13 @@ var CarouselHook = createZagLiveHook({
     if (slideCount == null || slideCount < 1) return;
     zag.updateProps({
       id: hook.el.id,
+      ...specBind("carousel", hook.el, SPEC_BINDINGS["carousel"]),
       count: slideCount,
-      dir: getDir(hook.el),
-      orientation: getString(hook.el, "orientation"),
-      slidesPerPage: getNumber(hook.el, "slidesPerPage"),
+      ...hook.el.dataset.page !== void 0 ? { page: readCorexPage(hook.el, "page") } : {},
       slidesPerMove: getString(hook.el, "slidesPerMove") === "auto" ? "auto" : getNumber(hook.el, "slidesPerMove"),
-      loop: getBoolean(hook.el, "loop"),
       autoPlay: getBoolean(hook.el, "autoplay") ? { delay: getNumber(hook.el, "autoplayDelay") } : false,
-      allowMouseDrag: getBoolean(hook.el, "allowMouseDrag"),
-      spacing: getString(hook.el, "spacing"),
       itemSpacing: getString(hook.el, "padding"),
-      inViewThreshold: getNumber(hook.el, "inViewThreshold"),
-      snapType: getString(hook.el, "snapType"),
-      autoSize: getBoolean(hook.el, "autoSize")
+      inViewThreshold: getNumber(hook.el, "inViewThreshold")
     });
   }
 });

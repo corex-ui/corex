@@ -211,7 +211,6 @@ defmodule E2eWeb.PaginationPlayLive do
               sibling_count={@sibling_count}
               boundary_count={@boundary_count}
               dir={@controls.dir}
-              controlled={:all}
               type={:link}
               to={~p"/pagination/playground"}
               redirect={:patch}

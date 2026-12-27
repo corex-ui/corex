@@ -4,14 +4,6 @@ defmodule Corex.TreeView do
 
   ## Anatomy
 
-  Render from a list with `Corex.Tree.new/1`.
-
-  <!-- tabs-open -->
-
-  ### Basic
-
-  Each item supports `:value`, `:label`, optional `:children`, `:to`, `:redirect`, `:new_tab`, `:disabled`.
-
   ```heex
   <.tree_view
     id="docs-tree"
@@ -30,384 +22,8 @@ defmodule Corex.TreeView do
   />
   ```
 
-  ### With Label
-
-  ```heex
-  <.tree_view
-    id="docs-tree"
-    class="tree-view"
-    items={
-      Corex.Tree.new([
-        %{label: "Guides", value: "guides"},
-        %{label: "Reference", value: "reference"}
-      ])
-    }
-  >
-    <:label>My Documents</:label>
-  </.tree_view>
-  ```
-
-  ### With Indicator
-
-  ```heex
-  <.tree_view
-    id="docs-tree"
-    class="tree-view"
-    items={
-      Corex.Tree.new([
-        %{label: "src", value: "src", children: [
-          %{label: "components", value: "components"},
-          %{label: "index.ts", value: "index.ts"}
-        ]},
-        %{label: "README.md", value: "readme"}
-      ])
-    }
-  >
-    <:branch_indicator :let={item}>
-      <.heroicon :if={item.children && item.children != []} name="hero-chevron-right" />
-    </:branch_indicator>
-    <:item_indicator>
-      <.heroicon name="hero-check" />
-    </:item_indicator>
-  </.tree_view>
-  ```
-
-  <!-- tabs-close -->
-
-  ### Custom slots
-
-  ```heex
-  <.tree_view
-    id="docs-tree"
-    class="tree-view"
-    items={
-      Corex.Tree.new([
-        %{label: "src", value: "src", children: [
-          %{label: "components", value: "components", children: [%{label: "tree-view.tsx", value: "tree-view.tsx"}]},
-          %{label: "main.ts", value: "main.ts"}
-        ]},
-        %{label: "README.md", value: "readme"}
-      ])
-    }
-  >
-    <:label>Project</:label>
-    <:branch :let={item}>
-      <.heroicon name="hero-folder" /> {item.label}
-    </:branch>
-    <:item :let={item}>
-      <.heroicon name="hero-document" /> {item.label}
-    </:item>
-  </.tree_view>
-  ```
-
-  ### Compound
-
-  Take full structural control with `tree_view_root`, `tree_view_node_group`, and `tree_view_node`. Branches and items resolve their path from `ctx.items`.
-
-  ```heex
-  <.tree_view
-    id="docs-tree"
-    :let={ctx}
-    compound
-    class="tree-view"
-    items={
-      Corex.Tree.new([
-        %{label: "Components", value: "components", children: [
-          %{label: "Accordion", value: "accordion"},
-          %{label: "Checkbox", value: "checkbox"}
-        ]},
-        %{label: "Form", value: "form"}
-      ])
-    }
-  >
-    <.tree_view_root ctx={ctx}>
-      <:label>Project</:label>
-      <.tree_view_node_group :let={branch} :for={item <- ctx.items} ctx={ctx} item={item}>
-        <.tree_view_node branch={branch}>
-          {item.label}
-          <:indicator>
-            <.heroicon name="hero-chevron-right" />
-          </:indicator>
-        </.tree_view_node>
-        <.tree_view_node_group_content branch={branch}>
-          <.tree_view_node :for={child <- item.children || []} ctx={ctx} item={child}>
-            {child.label}
-          </.tree_view_node>
-        </.tree_view_node_group_content>
-      </.tree_view_node_group>
-    </.tree_view_root>
-  </.tree_view>
-  ```
-
-
-  ## Patterns
-
-  <!-- tabs-open -->
-
-  ### Initial expanded/selected
-
-  `expanded_value` and `value` are lists of item values matching the tree.
-
-  ```heex
-  <.tree_view
-    id="docs-tree"
-    class="tree-view"
-    expanded_value={["src", "components"]}
-    value={["tree-view.tsx"]}
-    items={
-      Corex.Tree.new([
-        %{label: "src", value: "src", children: [
-          %{label: "components", value: "components", children: [%{label: "tree-view.tsx", value: "tree-view.tsx"}]},
-          %{label: "main.ts", value: "main.ts"}
-        ]}
-      ])
-    }
-  />
-  ```
-
-  ### Async (`assign_async`)
-
-  ```elixir
-  def mount(_params, _session, socket) do
-    socket =
-      assign_async(socket, :tree, fn ->
-        {:ok, %{tree: Corex.Tree.new([%{label: "Docs", value: "docs"}])}}
-      end)
-    {:ok, socket}
-  end
-
-  def render(assigns) do
-    ~H"""
-    <.async_result :let={tree} assign={@tree}>
-      <:loading><.tree_view_skeleton count={3} class="tree-view" /></:loading>
-      <:failed>Could not load the tree.</:failed>
-      <.tree_view id="async-tree" class="tree-view" items={tree} />
-    </.async_result>
-    """
-  end
-  ```
-
-  ### Navigation (redirect)
-
-  Set `redirect` on the component so selection navigates. Per item, the navigation kind comes from `:redirect`:
-
-  - `:href` (default)  -  full page redirect via `window.location` (safe everywhere)
-  - `:patch`  -  LiveView `js().patch(url)` (caller asserts: same LV mount + matching live route)
-  - `:navigate`  -  LiveView `js().navigate(url)` (caller asserts: another LV in the same `live_session`)
-  - `false`  -  disable redirect for this item
-
-  Set `:new_tab` on an item to open its destination via `window.open`.
-
-  ```heex
-  <.tree_view
-    id="docs-tree" class="tree-view" redirect items={
-    Corex.Tree.new([
-      %{label: "Home", value: "home", to: "/", redirect: :patch},
-      %{label: "External", value: "ext", to: "https://example.com", new_tab: true}
-    ])
-  } />
-  ```
-
-  <!-- tabs-close -->
-
-  ## Animation
-
-  Set `animation` on the outer `tree_view`. The hook reads `data-animation` and `data-animation-*` on the root.
-
-  <!-- tabs-open -->
-
-  ### `instant`
-
-  Zag toggles the native `hidden` attribute; no height animation on branch content.
-
-  ```heex
-  <.tree_view
-    id="docs-tree"
-    class="tree-view"
-    animation="instant"
-    items={
-      Corex.Tree.new([
-        %{label: "Components", value: "components", children: [%{label: "Accordion", value: "accordion"}]},
-        %{label: "Form", value: "form"}
-      ])
-    }
-  />
-  ```
-
-  ### `js` (default)
-
-  Built-in height and opacity via the Web Animations API. Tune timing with `animation_options` using `Corex.Animation.Height`.
-
-  ```heex
-  <.tree_view
-    id="docs-tree"
-    class="tree-view"
-    animation="js"
-    animation_options={%Corex.Animation.Height{duration: 0.3, easing: "ease-out"}}
-    items={
-      Corex.Tree.new([
-        %{label: "Components", value: "components", children: [%{label: "Accordion", value: "accordion"}]},
-        %{label: "Form", value: "form"}
-      ])
-    }
-  />
-  ```
-
-  ### `custom`
-
-  The hook removes `hidden` and dispatches a browser `CustomEvent` whose **type** is `on_expanded_change_client`. The event `detail` is enriched with deltas:
-
-      // event.detail (TreeViewExpandedChangedDetail)
-      { id, expandedValue, previousExpandedValue, added, removed, focusedValue }
-
-  Animate branch content yourself, using `added`/`removed` to drive the transition without diffing on the client side. The example below also seeds initial closed-state styling on mount and after LiveView navigations.
-
-  ```heex
-  <.tree_view
-    id="docs-tree"
-    class="tree-view"
-    animation="custom"
-    on_expanded_change_client="my-tree-expanded"
-    items={
-      Corex.Tree.new([
-        %{label: "Components", value: "components", children: [%{label: "Accordion", value: "accordion"}]},
-        %{label: "Form", value: "form"}
-      ])
-    }
-  />
-  ```
-
-  ```javascript
-  import { animate } from "motion"
-  import {
-    findTreeBranch,
-    animateHeightOpen,
-    animateHeightClose,
-  } from "corex"
-
-  const reducedMotion = () =>
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-
-  document.addEventListener("my-tree-expanded", (e) => {
-    const root = document.getElementById(e.detail.id)
-    if (!root) return
-    e.detail.added.forEach((v) => {
-      const el = findTreeBranch(root, v)
-      if (!el) return
-      animateHeightOpen(el, { animator: animate, duration: 0.5, easing: [0.16, 1, 0.3, 1] })
-      if (!reducedMotion()) {
-        animate(
-          el,
-          { filter: ["blur(8px)", "blur(0px)"], y: [-10, 0] },
-          { duration: 0.55, easing: [0.16, 1, 0.3, 1] },
-        )
-      }
-    })
-    e.detail.removed.forEach((v) => {
-      const el = findTreeBranch(root, v)
-      if (!el) return
-      animateHeightClose(el, { animator: animate, duration: 0.28, easing: "ease-in" })
-      if (!reducedMotion()) {
-        animate(
-          el,
-          { filter: ["blur(0px)", "blur(8px)"], y: [0, -8] },
-          { duration: 0.26, easing: "ease-in" },
-        )
-      }
-    })
-  })
-  ```
-
-  <!-- tabs-close -->
-
-  ## API
-
-  Requires a stable `id` on `<.tree_view
-    id="docs-tree">`.
-
-  | Function | Action | Returns |
-  | -------- | ------ | ------- |
-  | [`set_selected_value/2`](#set_selected_value/2) | Set selection (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_selected_value/3`](#set_selected_value/3) | Set selection (server) | `socket` |
-  | [`set_expanded_value/2`](#set_expanded_value/2) | Set expanded nodes (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_expanded_value/3`](#set_expanded_value/3) | Set expanded nodes (server) | `socket` |
-  | [`value/1`](#value/1) | Read selection (client) | `%Phoenix.LiveView.JS{}` |
-  | [`value/3`](#value/3) | Read selection (server) | `socket` |
-  | [`expanded_value/1`](#expanded_value/1) | Read expanded (client) | `%Phoenix.LiveView.JS{}` |
-  | [`expanded_value/3`](#expanded_value/3) | Read expanded (server) | `socket` |
-
-  For `value` and `expanded_value`, use `respond_to: :server | :client | :both`.
-
-  ## Events
-
-  Pick an event name and pass it to `on_*` on `<.tree_view
-    id="docs-tree">`.
-
-  ### Server events
-
-  | Event | When | Payload |
-  | ----- | ---- | ------- |
-  | `on_selection_change="tree_selected"` | Selection changes | `%{"id" => id, "selectedValue" => values, ...}` |
-  | `on_expanded_change="tree_expanded"` | Expanded nodes change | `%{"id" => id, "expandedValue" => values, ...}` |
-
-  ### Client events
-
-  | Event | When | `event.detail` |
-  | ----- | ---- | -------------- |
-  | `on_selection_change_client="tree-selection-changed"` | Selection changes | `id`, `selectedValue`, `added`, `removed` |
-  | `on_expanded_change_client="tree-expanded-changed"` | Expanded changes | `id`, `expandedValue`, `added`, `removed` |
-
-  ## Style
-
-  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `tree-view.css`, then set `class="tree-view"` on `<.tree_view
-    id="docs-tree">`.
-
-  ```css
-  [data-tree-view-root] {}
-  [data-tree-view-label] {}
-  [data-tree-view-tree] {}
-  [data-tree-view-node-group] {}
-  [data-tree-view-node-group-content] {}
-  [data-tree-view-node] {}
-  ```
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  Stack modifiers on the host (`class` on `<.tree_view
-    id="docs-tree">`).
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Size** (`ui-size-sm` … `ui-size-xl`). No variant or radius axis. See the [modifier guide](modifiers.html).
-
-  Semantic modifiers set palette variables for the filled selected state. Unselected items stay neutral. There is no variant axis.
-
-  <!-- tabs-open -->
-
-  ### Semantic
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `tree-view` |
-  | Accent | `tree-view ui-accent` |
-  | Brand | `tree-view ui-brand` |
-  | Alert | `tree-view ui-alert` |
-  | Info | `tree-view ui-info` |
-  | Success | `tree-view ui-success` |
-
-
-  ### Size
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | SM | `tree-view ui-size-sm` |
-  | MD | `tree-view ui-size-md` |
-  | LG | `tree-view ui-size-lg` |
-  | XL | `tree-view ui-size-xl` |
-
-  <!-- tabs-close -->
+  Events, forms, API, and styling live in the [tree_view guide](components/tree_view.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
 
@@ -443,12 +59,12 @@ defmodule Corex.TreeView do
   )
 
   attr(:value, :list,
-    default: [],
+    default: nil,
     doc: "Initial selected node value(s)."
   )
 
   attr(:expanded_value, :list,
-    default: [],
+    default: nil,
     doc: "Initial expanded node value(s)."
   )
 
@@ -541,7 +157,7 @@ defmodule Corex.TreeView do
   def tree_view(assigns) do
     assigns =
       assigns
-      |> Corex.FormField.assign_stable_id("tree-view")
+      |> Corex.FormField.require_id!("Corex component (tree-view)")
       |> validate_items()
       |> put_tree()
 
@@ -553,8 +169,8 @@ defmodule Corex.TreeView do
       animation: assigns.animation,
       items: assigns.items,
       index_paths: index_paths,
-      expanded_value: assigns.expanded_value,
-      value: assigns.value
+      expanded_value: assigns.expanded_value || [],
+      value: assigns.value || []
     }
 
     assigns = assign(assigns, :ctx, ctx)
@@ -585,15 +201,15 @@ defmodule Corex.TreeView do
     >
       {if @compound do render_slot(@inner_block, @ctx) end}
 
-      <div :if={not @compound} {Connect.mounted_root(%{id: @id, dir: @dir})}>
+      <div :if={not @compound} {Connect.root(%{id: @id, dir: @dir})}>
         <div
           :if={@label != []}
           class={Map.get(List.first(@label), :class, nil)}
-          {Connect.mounted_label(%{id: @id, dir: @dir})}
+          {Connect.label(%{id: @id, dir: @dir})}
         >
           {render_slot(@label)}
         </div>
-        <div {Connect.mounted_tree(%{id: @id, dir: @dir})}>
+        <div {Connect.tree(%{id: @id, dir: @dir})}>
           <.tree_view_line
             :for={{item, i} <- Enum.with_index(@items)}
             id={@id}
@@ -662,19 +278,19 @@ defmodule Corex.TreeView do
 
     if assigns.tree_item.children && !Enum.empty?(assigns.tree_item.children) do
       ~H"""
-      <div {Connect.mounted_node_group(@branch_row)}>
-        <div {Connect.mounted_node(@branch_row)}>
-          <div {Connect.mounted_cell(@branch_row)}>
-            <span {Connect.mounted_node_text(@branch_row)}>
+      <div {Connect.node_group(@branch_row)}>
+        <div {Connect.node(@branch_row)}>
+          <div {Connect.cell(@branch_row)}>
+            <span {Connect.node_text(@branch_row)}>
               {if @use_branch_slot, do: render_slot(@branch, @tree_item), else: @tree_item.label}
             </span>
-            <span {Connect.mounted_node_indicator(@branch_row)}>
+            <span {Connect.node_indicator(@branch_row)}>
               {if @use_branch_indicator_slot, do: render_slot(@branch_indicator, @tree_item), else: nil}
             </span>
           </div>
         </div>
-        <div {Connect.mounted_node_group_content(@branch_row)}>
-          <div {Connect.mounted_indent_guide(@branch_row)}></div>
+        <div {Connect.node_group_content(@branch_row)}>
+          <div {Connect.indent_guide(@branch_row)}></div>
           <.tree_view_line
             :for={{child, j} <- Enum.with_index(@tree_item.children)}
             id={@id}
@@ -699,14 +315,14 @@ defmodule Corex.TreeView do
       """
     else
       ~H"""
-      <div {Connect.mounted_node(@item_row)}>
-        <div {Connect.mounted_cell(@item_row)}>
-          <span {Connect.mounted_node_text(@item_row)}>
+      <div {Connect.node(@item_row)}>
+        <div {Connect.cell(@item_row)}>
+          <span {Connect.node_text(@item_row)}>
             {if @use_item_slot, do: render_slot(@item, @tree_item), else: @tree_item.label}
           </span>
           <span
             :if={@use_item_indicator_slot}
-            {Connect.mounted_node_indicator(@item_row)}
+            {Connect.node_indicator(@item_row)}
           >
             {render_slot(@item_indicator, @tree_item)}
           </span>
@@ -735,15 +351,15 @@ defmodule Corex.TreeView do
       |> assign(:label_assigns, label)
 
     ~H"""
-    <div {Connect.mounted_root(@root)} {@rest}>
+    <div {Connect.root(@root)} {@rest}>
       <h3
         :if={@label != []}
         class={Map.get(List.first(@label), :class, nil)}
-        {Connect.mounted_label(@label_assigns)}
+        {Connect.label(@label_assigns)}
       >
         {render_slot(@label)}
       </h3>
-      <div {Connect.mounted_tree(%{id: @ctx.id, dir: @ctx.dir})}>
+      <div {Connect.tree(%{id: @ctx.id, dir: @ctx.dir})}>
         {render_slot(@inner_block)}
       </div>
     </div>
@@ -767,7 +383,7 @@ defmodule Corex.TreeView do
     assigns = assign(assigns, :branch, branch)
 
     ~H"""
-    <div {Connect.mounted_node_group(@branch)}>
+    <div {Connect.node_group(@branch)}>
       {render_slot(@inner_block, @branch)}
     </div>
     """
@@ -789,12 +405,12 @@ defmodule Corex.TreeView do
 
   def tree_view_node(%{branch: branch} = assigns) when not is_nil(branch) do
     ~H"""
-    <div {Connect.mounted_node(@branch)}>
-      <div {Connect.mounted_cell(@branch)}>
-        <span {Connect.mounted_node_text(@branch)}>
+    <div {Connect.node(@branch)}>
+      <div {Connect.cell(@branch)}>
+        <span {Connect.node_text(@branch)}>
           {render_slot(@inner_block)}
         </span>
-        <span {Connect.mounted_node_indicator(@branch)}>
+        <span {Connect.node_indicator(@branch)}>
           {if @indicator != [], do: render_slot(@indicator), else: nil}
         </span>
       </div>
@@ -814,12 +430,12 @@ defmodule Corex.TreeView do
     assigns = assign(assigns, :row, row)
 
     ~H"""
-    <div {Connect.mounted_node(@row)}>
-      <div {Connect.mounted_cell(@row)}>
-        <span {Connect.mounted_node_text(@row)}>
+    <div {Connect.node(@row)}>
+      <div {Connect.cell(@row)}>
+        <span {Connect.node_text(@row)}>
           {if @inner_block != [], do: render_slot(@inner_block), else: @item.label}
         </span>
-        <span :if={@item_indicator != []} {Connect.mounted_node_indicator(@row)}>
+        <span :if={@item_indicator != []} {Connect.node_indicator(@row)}>
           {render_slot(@item_indicator)}
         </span>
       </div>
@@ -834,7 +450,7 @@ defmodule Corex.TreeView do
 
   def tree_view_node_indicator(%{branch: branch} = assigns) when not is_nil(branch) do
     ~H"""
-    <span {Connect.mounted_node_indicator(@branch)}>
+    <span {Connect.node_indicator(@branch)}>
       {render_slot(@inner_block)}
     </span>
     """
@@ -842,7 +458,7 @@ defmodule Corex.TreeView do
 
   def tree_view_node_indicator(assigns) do
     ~H"""
-    <span {Connect.mounted_node_indicator(@item)}>
+    <span {Connect.node_indicator(@item)}>
       {render_slot(@inner_block)}
     </span>
     """
@@ -854,8 +470,8 @@ defmodule Corex.TreeView do
 
   def tree_view_node_group_content(assigns) do
     ~H"""
-    <div {Connect.mounted_node_group_content(@branch)}>
-      <div {Connect.mounted_indent_guide(@branch)}></div>
+    <div {Connect.node_group_content(@branch)}>
+      <div {Connect.indent_guide(@branch)}></div>
       {render_slot(@inner_block)}
     </div>
     """
@@ -897,9 +513,9 @@ defmodule Corex.TreeView do
 
   def tree_view_markup_node(assigns) do
     ~H"""
-    <div {Connect.mounted_node(@item)}>
-      <div {Connect.mounted_cell(@item)}>
-        <span {Connect.mounted_node_text(@item)}>
+    <div {Connect.node(@item)}>
+      <div {Connect.cell(@item)}>
+        <span {Connect.node_text(@item)}>
           {render_slot(@inner_block)}
         </span>
       </div>
@@ -928,96 +544,47 @@ defmodule Corex.TreeView do
     assigns = assign(assigns, :branch_connect, branch)
 
     ~H"""
-    <div {Connect.mounted_node_group(@branch_connect)}>
-      <div {Connect.mounted_node(@branch_connect)}>
-        <div {Connect.mounted_cell(@branch_connect)}>
+    <div {Connect.node_group(@branch_connect)}>
+      <div {Connect.node(@branch_connect)}>
+        <div {Connect.cell(@branch_connect)}>
           {render_slot(@branch)}
-          <span {Connect.mounted_node_indicator(@branch_connect)}>
+          <span {Connect.node_indicator(@branch_connect)}>
             {render_slot(@branch_indicator)}
           </span>
         </div>
       </div>
-      <div {Connect.mounted_node_group_content(@branch_connect)}>
+      <div {Connect.node_group_content(@branch_connect)}>
         {render_slot(@inner_block)}
       </div>
     </div>
     """
   end
 
-  api_doc(~S"""
-  Set expanded branches from `phx-click`. Dispatches `corex:tree-view:set-expanded-value`; `value` must be an expanded-path list accepted by Zag.
-
-  ```heex
-  <.action phx-click={Corex.TreeView.set_expanded_value("my-tree", ["src"])}>Open src</.action>
-  <.tree_view id="my-tree" class="tree-view" items={Corex.Tree.new([%{label: "src", value: "src", children: [%{label: "a.ts", value: "a"}]}])} />
-  ```
-
-  ```javascript
-  document.getElementById("my-tree")?.dispatchEvent(
-    new CustomEvent("corex:tree-view:set-expanded-value", {
-      bubbles: false,
-      detail: { value: ["src"] },
-    })
-  );
-  ```
-  """)
+  api_doc(
+    "Set expanded branches from `phx-click`. Dispatches `corex:tree-view:set-expanded-value`; `value` must be an expanded-path list accepted by Zag."
+  )
 
   defdelegate set_expanded_value(tree_view_id, value), to: Api
 
-  api_doc(~S"""
-  Set the selection from `phx-click`. Dispatches `corex:tree-view:set-selected-value` with `detail.value`.
-
-  ```heex
-  <.action phx-click={Corex.TreeView.set_selected_value("my-tree", ["readme"])}>Select readme</.action>
-  <.tree_view id="my-tree" class="tree-view" items={Corex.Tree.new([%{label: "README.md", value: "readme"}])} />
-  ```
-  """)
+  api_doc(
+    "Set the selection from `phx-click`. Dispatches `corex:tree-view:set-selected-value` with `detail.value`."
+  )
 
   defdelegate set_selected_value(tree_view_id, value), to: Api
 
-  api_doc(~S"""
-  Set expanded branches from `handle_event` (`tree_view_set_expanded_value`). Payload uses `tree_view_id` matching the DOM `id`.
-
-  ```elixir
-  def handle_event("expand", _, socket) do
-    {:noreply, Corex.TreeView.set_expanded_value(socket, "my-tree", ["src"])}
-  end
-  ```
-  """)
+  api_doc(
+    "Set expanded branches from `handle_event` (`tree_view_set_expanded_value`). Payload uses `tree_view_id` matching the DOM `id`."
+  )
 
   defdelegate set_expanded_value(socket, tree_view_id, value), to: Api
 
-  api_doc(~S"""
-  Set the selection from `handle_event` (`tree_view_set_selected_value`).
-
-  ```elixir
-  def handle_event("select_item", _, socket) do
-    {:noreply, Corex.TreeView.set_selected_value(socket, "my-tree", ["a"])}
-  end
-  ```
-  """)
+  api_doc("Set the selection from `handle_event` (`tree_view_set_selected_value`).")
 
   defdelegate set_selected_value(socket, tree_view_id, value), to: Api
 
-  api_doc(~S"""
-  Read the selected paths from `phx-click`. Dispatches `corex:tree-view:value`. Optional `respond_to:` `:server`, `:client`, or `:both`.
-
-  | | Reply | Payload |
-  | - | ----- | ------- |
-  | Server | `tree_view_value_response` | `%{"id" => id, "value" => selection}` |
-  | Client | `tree-view-value` on the root | same fields in `detail` |
-
-  ```heex
-  <.action phx-click={Corex.TreeView.value("my-tree")}>Read selection</.action>
-  <.tree_view id="my-tree" class="tree-view" items={Corex.Tree.new([%{label: "Guide", value: "g"}])} />
-  ```
-
-  ```elixir
-  def handle_event("tree_view_value_response", %{"id" => _, "value" => v}, socket) do
-    {:noreply, assign(socket, :sel, v)}
-  end
-  ```
-  """)
+  api_doc(
+    "Read the selected paths from `phx-click`. Dispatches `corex:tree-view:value`. Optional `respond_to:` `:server`, `:client`, or `:both`."
+  )
 
   @spec value(String.t()) :: Phoenix.LiveView.JS.t()
   @spec value(String.t(), keyword()) :: Phoenix.LiveView.JS.t()
@@ -1035,38 +602,16 @@ defmodule Corex.TreeView do
   api_doc("Same as [`value/2`](#value/2) with default `respond_to:`.")
   def value(tree_view_id) when is_binary(tree_view_id), do: Api.value(tree_view_id)
 
-  api_doc(~S"""
-  Read selection from `handle_event` (`tree_view_value`). Same replies as [`value/2`](#value/2).
-
-  | Reply | Payload |
-  | ----- | ------- |
-  | `tree_view_value_response` | `%{"id" => id, "value" => selection}` |
-
-  ```elixir
-  def handle_event("read_tree", _, socket) do
-    {:noreply, Corex.TreeView.value(socket, "my-tree", respond_to: :server)}
-  end
-  ```
-  """)
+  api_doc(
+    "Read selection from `handle_event` (`tree_view_value`). Same replies as [`value/2`](#value/2)."
+  )
 
   def value(socket, tree_view_id, opts)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(tree_view_id) and
              is_list(opts),
       do: Api.value(socket, tree_view_id, opts)
 
-  api_doc(~S"""
-  Read expanded paths from `phx-click`. Dispatches `corex:tree-view:expanded-value`.
-
-  | | Reply | Payload |
-  | - | ----- | ------- |
-  | Server | `tree_view_expanded_value_response` | `%{"id" => id, "value" => expanded_paths}` |
-  | Client | `tree-view-expanded-value` | same fields in `detail` |
-
-  ```heex
-  <.action phx-click={Corex.TreeView.expanded_value("my-tree")}>Expanded</.action>
-  <.tree_view id="my-tree" class="tree-view" items={Corex.Tree.new([%{label: "A", value: "a"}])} />
-  ```
-  """)
+  api_doc("Read expanded paths from `phx-click`. Dispatches `corex:tree-view:expanded-value`.")
 
   @spec expanded_value(String.t()) :: Phoenix.LiveView.JS.t()
   @spec expanded_value(String.t(), keyword()) :: Phoenix.LiveView.JS.t()
@@ -1087,19 +632,9 @@ defmodule Corex.TreeView do
   def expanded_value(tree_view_id) when is_binary(tree_view_id),
     do: Api.expanded_value(tree_view_id)
 
-  api_doc(~S"""
-  Read expanded paths from `handle_event` (`tree_view_expanded_value`). Same replies as [`expanded_value/2`](#expanded_value/2).
-
-  | Reply | Payload |
-  | ----- | ------- |
-  | `tree_view_expanded_value_response` | `%{"id" => id, "value" => expanded_paths}` |
-
-  ```elixir
-  def handle_event("read_expanded", _, socket) do
-    {:noreply, Corex.TreeView.expanded_value(socket, "my-tree", respond_to: :server)}
-  end
-  ```
-  """)
+  api_doc(
+    "Read expanded paths from `handle_event` (`tree_view_expanded_value`). Same replies as [`expanded_value/2`](#expanded_value/2)."
+  )
 
   def expanded_value(socket, tree_view_id, opts)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(tree_view_id) and

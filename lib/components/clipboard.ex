@@ -5,12 +5,8 @@ defmodule Corex.Clipboard do
 
   ## Anatomy
 
-  <!-- tabs-open -->
-
-  ### Minimal
-
   ```heex
-  <.clipboard class="clipboard" value="hello@example.com">
+  <.clipboard id="clipboard-1" class="clipboard" value="hello@example.com">
     <:label>Email</:label>
     <:copy>
       <.heroicon name="hero-clipboard" />
@@ -21,149 +17,14 @@ defmodule Corex.Clipboard do
   </.clipboard>
   ```
 
-  ### Trigger only
-
-  ```heex
-  <.clipboard
-    class="clipboard"
-    value="https://example.com/share"
-    input={false}
-    trigger_aria_label="Copy link"
-  >
-    <:copy>
-      <.heroicon name="hero-clipboard" />
-    </:copy>
-    <:copied>
-      <.heroicon name="hero-check" />
-    </:copied>
-  </.clipboard>
-  ```
-
-  <!-- tabs-close -->
-
-  ## API
-
-  Requires a stable `id` on `<.clipboard>`.
-
-  | Function | Action | Returns |
-  | -------- | ------ | ------- |
-  | [`copy/1`](#copy/1) | Copy current value (client) | `%Phoenix.LiveView.JS{}` |
-  | [`copy/2`](#copy/2) | Copy current value (server) | `socket` |
-  | [`set_value/2`](#set_value/2) | Set value to copy (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_value/3`](#set_value/3) | Set value to copy (server) | `socket` |
-
-  ## Events
-
-  Pick an event name and pass it to `on_*` on `<.clipboard>`.
-
-  ### Server events
-
-  | Event | When | Payload |
-  | ----- | ---- | ------- |
-  | `on_copy="clipboard_copied"` | User copies | `%{"id" => id, "value" => value}` |
-
-  <!-- tabs-open -->
-
-  ### on_copy
-
-  ```heex
-  <.clipboard
-    class="clipboard"
-    value="info@netoum.com"
-    on_copy="clipboard_copied"
-  >
-    <:label>Copy</:label>
-    <:copy>
-      <.heroicon name="hero-clipboard" />
-    </:copy>
-    <:copied>
-      <.heroicon name="hero-check" />
-    </:copied>
-  </.clipboard>
-  ```
-
-  ```elixir
-  def handle_event("clipboard_copied", %{"value" => value, "id" => _id}, socket) do
-    {:noreply, assign(socket, :last_copied, value)}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ### Client events
-
-  | Event | When | `event.detail` |
-  | ----- | ---- | -------------- |
-  | `on_copy_client="clipboard-copied"` | User copies | `id`, `value` |
-
-  ## Style
-
-  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `clipboard.css`, then set `class="clipboard"` on `<.clipboard>`.
-
-  ```css
-  [data-clipboard-root] {}
-  [data-clipboard-trigger] {}
-  [data-clipboard-control] {}
-  [data-clipboard-input] {}
-  [data-clipboard-copy] {}
-  [data-clipboard-copied] {}
-  ```
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  Stack modifiers on the host (`class` on `<.clipboard>`). Combine axes, for example `clipboard ui-accent ui-size-lg` or `clipboard ui-info ui-solid`.
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Variant** (`ui-solid`), **Size** (`ui-size-sm` … `ui-size-xl`), **Radius** (`ui-rounded-*`). See the [modifier guide](modifiers.html).
-
-  Semantic modifiers set palette variables on the trigger. Variant modifiers control trigger surface treatment. Default is subtle. Copied feedback tints the input and trigger border and text only (surface stays on the UI tokens). Default copied palette is success; add a semantic modifier to override.
-
-  <!-- tabs-open -->
-
-  ### Semantic
-
-  Palette variables for clipboard ink and fill. Does not change surface treatment by itself.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default (success on copy) | `clipboard` |
-  | Accent | `clipboard ui-accent` |
-  | Brand | `clipboard ui-brand` |
-  | Alert | `clipboard ui-alert` |
-  | Info | `clipboard ui-info` |
-  | Success | `clipboard ui-success` |
-
-  ### Variant
-
-  Visual treatment of the copy trigger. Combine with a semantic modifier for palette-driven ink and fill.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Subtle (default) | `clipboard` or `clipboard ui-accent` |
-  | Solid | `clipboard ui-accent ui-solid` |
-
-  ### Size
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | SM | `clipboard ui-size-sm` |
-  | MD | `clipboard ui-size-md` |
-  | LG | `clipboard ui-size-lg` |
-  | XL | `clipboard ui-size-xl` |
-
-  <!-- tabs-close -->
-
+  Events, forms, API, and styling live in the [clipboard guide](components/clipboard.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
 
   import Corex.Api.Doc
   alias Corex.Clipboard.Connect
-  alias Corex.Selectors
-  alias Phoenix.LiveView
-  alias Phoenix.LiveView.JS
+  alias Corex.Spec.Commands
 
   @doc """
   Renders a clipboard component.
@@ -254,7 +115,7 @@ defmodule Corex.Clipboard do
 
     assigns =
       assigns
-      |> Corex.FormField.assign_stable_id("clipboard")
+      |> Corex.FormField.require_id!("Corex component (clipboard)")
 
     trigger_button_class =
       case assigns.trigger do
@@ -282,35 +143,35 @@ defmodule Corex.Clipboard do
         input_aria_label: @input_aria_label
       })}
     >
-      <div {Connect.mounted_root(%{id: @id, dir: @dir, orientation: @orientation})} class={@root_class}>
+      <div {Connect.root(%{id: @id, dir: @dir, orientation: @orientation})} class={@root_class}>
         <label
           :for={label <- @label}
-          {Connect.mounted_label(%{id: @id, dir: @dir, orientation: @orientation})}
+          {Connect.label(%{id: @id, dir: @dir, orientation: @orientation})}
           class={Map.get(label, :class, nil)}
         >
           {render_slot(label)}
         </label>
-        <div {Connect.mounted_control(%{id: @id, dir: @dir, orientation: @orientation})} class={@control_class}>
+        <div {Connect.control(%{id: @id, dir: @dir, orientation: @orientation})} class={@control_class}>
           <input
             :if={@input}
             class={@input_class}
-            {Connect.mounted_input(%{id: @id, dir: @dir, value: @value, orientation: @orientation})}
+            {Connect.input(%{id: @id, dir: @dir, value: @value, orientation: @orientation})}
             aria-label="Text to copy"
           />
           <button
-            {Connect.mounted_trigger(%{id: @id, dir: @dir, orientation: @orientation})}
+            {Connect.trigger(%{id: @id, dir: @dir, orientation: @orientation})}
             aria-label="Copy"
             class={@trigger_button_class}
           >
             <span
               :if={@copy != []}
-              {Connect.mounted_copy_part(%{id: @id, dir: @dir, orientation: @orientation})}
+              {Connect.copy_part(%{id: @id, dir: @dir, orientation: @orientation})}
             >
               {render_slot(@copy)}
             </span>
             <span
               :if={@copied != []}
-              {Connect.mounted_copied_part(%{id: @id, dir: @dir, orientation: @orientation})}
+              {Connect.copied_part(%{id: @id, dir: @dir, orientation: @orientation})}
             >
               {render_slot(@copied)}
             </span>
@@ -322,116 +183,38 @@ defmodule Corex.Clipboard do
     """
   end
 
-  api_doc(~S"""
-  Copy the component's current value from a control (`phx-click`).
-
-  ```heex
-  <.action phx-click={Corex.Clipboard.copy("my-clipboard")}>Copy</.action>
-  <.clipboard id="my-clipboard" class="clipboard" value="hello@example.com">
-    <:label>Email</:label>
-    <:copy><.heroicon name="hero-clipboard" /></:copy>
-    <:copied><.heroicon name="hero-check" /></:copied>
-  </.clipboard>
-  ```
-
-  ```javascript
-  document.getElementById("my-clipboard")?.dispatchEvent(
-    new CustomEvent("corex:clipboard:copy", { bubbles: false })
-  );
-  ```
-  """)
+  api_doc("Copy the component's current value from a control (`phx-click`).")
 
   @spec copy(String.t()) :: Phoenix.LiveView.JS.t()
   @spec copy(Phoenix.LiveView.Socket.t(), String.t()) :: Phoenix.LiveView.Socket.t()
   def copy(clipboard_id) when is_binary(clipboard_id) do
-    JS.dispatch("corex:clipboard:copy",
-      to: Selectors.css_id(clipboard_id),
-      bubbles: false
-    )
+    Commands.dispatch(clipboard_id, "clipboard", :copy, %{})
   end
 
-  api_doc(~S"""
-  Copy the current value from `handle_event`.
-
-  ```heex
-  <.action phx-click="copy_email">Copy</.action>
-  <.clipboard id="my-clipboard" class="clipboard" value="hello@example.com">
-    <:label>Email</:label>
-    <:copy><.heroicon name="hero-clipboard" /></:copy>
-    <:copied><.heroicon name="hero-check" /></:copied>
-  </.clipboard>
-  ```
-
-  ```elixir
-  def handle_event("copy_email", _, socket) do
-    {:noreply, Corex.Clipboard.copy(socket, "my-clipboard")}
-  end
-  ```
-  """)
+  api_doc("Copy the current value from `handle_event`.")
 
   def copy(socket, clipboard_id)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(clipboard_id) do
-    LiveView.push_event(socket, "clipboard_copy", %{
+    Commands.push(socket, "clipboard", :copy, %{
       clipboard_id: clipboard_id
     })
   end
 
-  api_doc(~S"""
-  Set the string to copy from a control (`phx-click`).
-
-  ```heex
-  <.action phx-click={Corex.Clipboard.set_value("my-clipboard", "next@example.com")}>Load</.action>
-  <.clipboard id="my-clipboard" class="clipboard" value="hello@example.com">
-    <:label>Email</:label>
-    <:copy><.heroicon name="hero-clipboard" /></:copy>
-    <:copied><.heroicon name="hero-check" /></:copied>
-  </.clipboard>
-  ```
-
-  ```javascript
-  document.getElementById("my-clipboard")?.dispatchEvent(
-    new CustomEvent("corex:clipboard:set-value", {
-      bubbles: false,
-      detail: { value: "next@example.com" },
-    })
-  );
-  ```
-  """)
+  api_doc("Set the string to copy from a control (`phx-click`).")
 
   @spec set_value(String.t(), String.t()) :: Phoenix.LiveView.JS.t()
   @spec set_value(Phoenix.LiveView.Socket.t(), String.t(), String.t()) ::
           Phoenix.LiveView.Socket.t()
   def set_value(clipboard_id, value) when is_binary(clipboard_id) and is_binary(value) do
-    JS.dispatch("corex:clipboard:set-value",
-      to: Selectors.css_id(clipboard_id),
-      detail: %{value: value},
-      bubbles: false
-    )
+    Commands.dispatch(clipboard_id, "clipboard", :set_value, %{value: value})
   end
 
-  api_doc(~S"""
-  Set the value to copy from `handle_event`.
-
-  ```heex
-  <.action phx-click="load_clipboard" phx-value-value="next@example.com">Load</.action>
-  <.clipboard id="my-clipboard" class="clipboard" value="hello@example.com">
-    <:label>Email</:label>
-    <:copy><.heroicon name="hero-clipboard" /></:copy>
-    <:copied><.heroicon name="hero-check" /></:copied>
-  </.clipboard>
-  ```
-
-  ```elixir
-  def handle_event("load_clipboard", %{"value" => value}, socket) do
-    {:noreply, Corex.Clipboard.set_value(socket, "my-clipboard", value)}
-  end
-  ```
-  """)
+  api_doc("Set the value to copy from `handle_event`.")
 
   def set_value(socket, clipboard_id, value)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(clipboard_id) and
              is_binary(value) do
-    LiveView.push_event(socket, "clipboard_set_value", %{
+    Commands.push(socket, "clipboard", :set_value, %{
       clipboard_id: clipboard_id,
       value: value
     })

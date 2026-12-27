@@ -25,7 +25,7 @@ defmodule E2eWeb.PaginationTest do
     assert html =~ "2"
   end
 
-  test "patterns live controlled page", %{conn: conn} do
+  test "patterns live page", %{conn: conn} do
     {view, _html} = live_ok!(conn, ~p"/pagination/patterns", on_error: :warn)
 
     html =

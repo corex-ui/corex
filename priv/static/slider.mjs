@@ -1,38 +1,28 @@
-import "./chunks/chunk-RNN5POQZ.mjs";
+import "./chunks/chunk-AWAO67BS.mjs";
 import {
   trackDrag
-} from "./chunks/chunk-IIFX4CRV.mjs";
-import "./chunks/chunk-XWSQJ2K6.mjs";
-import "./chunks/chunk-OVJO4I7W.mjs";
-import {
-  bindProps,
-  readUpdatedProps
-} from "./chunks/chunk-DZOOJE2X.mjs";
+} from "./chunks/chunk-OQYR57F5.mjs";
+import "./chunks/chunk-5NMYTOUX.mjs";
+import "./chunks/chunk-3VWX5LGG.mjs";
 import {
   notifyPhoenixFormChange,
   syncHiddenInputValue
-} from "./chunks/chunk-Z7OL3SC3.mjs";
+} from "./chunks/chunk-C4HPXJE2.mjs";
 import {
   dispatchInputValueEvent,
   setElementValue,
   trackFormControl
-} from "./chunks/chunk-GH2BSGY6.mjs";
-import "./chunks/chunk-SI5TSDRV.mjs";
+} from "./chunks/chunk-HB7DKNR2.mjs";
 import {
   resizeObserverBorderBox
-} from "./chunks/chunk-PQOQYG4U.mjs";
-import {
-  emitResponse,
-  idMatches,
-  notifyChange,
-  parseRespondTo,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-WHJHXKLB.mjs";
 import {
   AnimationFrame,
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
   ariaAttr,
+  bindProps,
   callAll,
   canPushEvent,
   clampPercent,
@@ -40,8 +30,8 @@ import {
   corexPart,
   createAnatomy,
   createMachine,
-  createZagLiveHook,
   dataAttr,
+  emitResponse,
   getBoolean,
   getDir,
   getEventMove,
@@ -51,16 +41,24 @@ import {
   getString,
   getValuePercent,
   getValueRanges,
+  idMatches,
   isEqual,
   isLeftClick,
   isModifierKey,
   isValueWithinRange,
   memo,
+  notifyChange,
+  parseRespondTo,
   partSelector,
+  readPayloadId,
+  readUpdatedProps,
+  requireBindings,
   setValueAtIndex,
   snapValueToStep,
-  toPx
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  toPx,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+slider@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/slider/dist/slider.anatomy.mjs
 var anatomy = createAnatomy("slider").parts("root", "label", "thumb", "valueText", "track", "range", "control", "markerGroup", "marker", "draggingIndicator", "hiddenInput");
@@ -1223,7 +1221,10 @@ function withMeasuredThumbSize(props, el) {
 }
 var Slider = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, withMeasuredThumbSize(props, this.el));
+    return new VanillaMachine(
+      machine,
+      withSpecIds("slider", withMeasuredThumbSize(props, this.el))
+    );
   }
   initApi() {
     return this.zagConnect(connect);
@@ -1284,17 +1285,7 @@ var Slider = class extends Component {
 };
 
 // hooks/slider.ts
-var SLIDER_BINDINGS = {
-  bindings: [
-    {
-      prop: "value",
-      attr: "value",
-      defaultAttr: "defaultValue",
-      kind: "numberList",
-      formFieldSync: true
-    }
-  ]
-};
+var SLIDER_BINDINGS = requireBindings(SPEC_BINDINGS.slider, "slider");
 function valueChangePayload(el, details) {
   return {
     id: el.id,
@@ -1403,9 +1394,10 @@ function sliderStaticProps(el) {
     form: shouldGateHiddenName(el) ? void 0 : getString(el, "form")
   };
 }
-var SliderHook = createZagLiveHook({
+var SliderHook = zagHook({
   key: "slider",
-  controlledKeys: ["value", "defaultValue"],
+  scope: "slider",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -1444,14 +1436,14 @@ var SliderHook = createZagLiveHook({
         respondTo,
         canPushServer: canPush(),
         pushEvent,
-        serverEventName: "slider_value_response",
+        serverEventName: "corex:slider:value-response",
         serverPayload: {
           id: el.id,
           value: zag.api.value,
           dragging: zag.api.dragging
         },
         el,
-        domEventName: "slider-value",
+        domEventName: "corex:slider:value",
         domDetail: {
           id: el.id,
           value: zag.api.value,
@@ -1488,30 +1480,30 @@ var SliderHook = createZagLiveHook({
     dom.add("corex:slider:value", (event) => {
       emitValue(parseRespondTo(event.detail));
     });
-    server.add("slider_set_value", (payload) => {
+    server.add("corex:slider:set-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.setValue(coerceSliderValues(payload.value));
       queueFormBubblingInputForPhoenix(el, () => zag, { markUsed: false });
     });
     server.add(
-      "slider_set_thumb_value",
+      "corex:slider:set-thumb-value",
       (payload) => {
         if (!idMatches(el.id, readPayloadId(payload))) return;
         zag.api.setThumbValue(readIndex(payload), readThumbValue(payload));
         queueFormBubblingInputForPhoenix(el, () => zag, { markUsed: false });
       }
     );
-    server.add("slider_increment", (payload) => {
+    server.add("corex:slider:increment", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.increment(readIndex(payload));
       queueFormBubblingInputForPhoenix(el, () => zag, { markUsed: false });
     });
-    server.add("slider_decrement", (payload) => {
+    server.add("corex:slider:decrement", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.decrement(readIndex(payload));
       queueFormBubblingInputForPhoenix(el, () => zag, { markUsed: false });
     });
-    server.add("slider_value", (payload) => {
+    server.add("corex:slider:value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitValue(parseRespondTo(payload));
     });

@@ -20,12 +20,12 @@ defmodule E2eWeb.EditableFormLiveTest do
     |> form("#editable-live-form-ecto")
     |> render_submit(%{"editable_ecto" => %{"text" => "Hello"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: text=Hello",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: text=Hello",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 end

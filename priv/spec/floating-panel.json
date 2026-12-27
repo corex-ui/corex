@@ -133,5 +133,81 @@
       },
       "id": "{{id}}:control"
     }
+  },
+  "props": {
+    "allowOverflow": {
+      "attr": "allowOverflow",
+      "kind": "boolean",
+      "assign": "allow_overflow",
+      "default": false
+    },
+    "closeOnEscape": {
+      "attr": "closeOnEscapeKeyDown",
+      "kind": "boolean",
+      "assign": "close_on_escape",
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "draggable": {
+      "attr": "draggable",
+      "kind": "boolean",
+      "assign": "draggable",
+      "default": false
+    },
+    "gridSize": {
+      "attr": "gridSize",
+      "kind": "number",
+      "assign": "grid_size",
+      "default": 0
+    },
+    "lockAspectRatio": {
+      "attr": "lockAspectRatio",
+      "kind": "boolean",
+      "assign": "lock_aspect_ratio",
+      "default": false
+    },
+    "open": {
+      "attr": "open",
+      "kind": "boolean",
+      "assign": "open",
+      "defaultAttr": "defaultOpen",
+      "control": true,
+      "default": false
+    },
+    "persistRect": {
+      "attr": "persistRect",
+      "kind": "boolean",
+      "assign": "persist_rect",
+      "default": false
+    },
+    "resizable": {
+      "attr": "resizable",
+      "kind": "boolean",
+      "assign": "resizable",
+      "default": false
+    },
+    "strategy": {
+      "attr": "strategy",
+      "kind": "string",
+      "assign": "strategy"
+    }
+  },
+  "commands": {
+    "set_open": {
+      "api": "setOpen",
+      "payload": [
+        "open"
+      ]
+    }
   }
 }

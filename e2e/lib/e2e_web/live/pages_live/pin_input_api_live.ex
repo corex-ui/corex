@@ -75,7 +75,7 @@ defmodule E2eWeb.PinInputApiLive do
 
   @impl true
   def handle_event(
-        "pin_input_value_response",
+        "corex:pin-input:value-response",
         %{"id" => id, "value" => value, "valueAsString" => s},
         socket
       )
@@ -87,7 +87,7 @@ defmodule E2eWeb.PinInputApiLive do
     desc = "#{id}\nvalue=#{inspect(value)} valueAsString=#{s}"
 
     {:noreply,
-     Corex.Toast.create(socket, "layout-toast", "pin_input_value_response", desc, :info,
+     Corex.Toast.create(socket, "layout-toast", "corex:pin-input:value-response", desc, :info,
        duration: 5000
      )}
   end

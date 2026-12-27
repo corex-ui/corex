@@ -1,35 +1,27 @@
 import "./chunks/chunk-EC2CDZ7M.mjs";
-import "./chunks/chunk-CGXNHQNC.mjs";
-import {
-  readStringListControlledZagUpdate
-} from "./chunks/chunk-PDUCMOD3.mjs";
+import "./chunks/chunk-MEY7FCK6.mjs";
 import {
   scrollToNearest
-} from "./chunks/chunk-HPKGPDNM.mjs";
-import "./chunks/chunk-LGQNYI4H.mjs";
-import "./chunks/chunk-IAMLXHUD.mjs";
+} from "./chunks/chunk-YDKKHXY5.mjs";
+import "./chunks/chunk-PQ7TNQFE.mjs";
+import "./chunks/chunk-CP6JUCUQ.mjs";
 import {
   getFocusTarget
-} from "./chunks/chunk-WRY7JOVA.mjs";
-import "./chunks/chunk-SI5TSDRV.mjs";
-import "./chunks/chunk-PQOQYG4U.mjs";
-import {
-  idMatches,
-  notifyChange,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-PXDJQMJH.mjs";
+import "./chunks/chunk-WHJHXKLB.mjs";
 import {
   AnimationFrame,
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
   addOrRemove,
+  bindProps,
   canPushEvent,
   contains,
   createAnatomy,
   createGuards,
   createMachine,
   createSharedMutationObserver,
-  createZagLiveHook,
   dataAttr,
   ensureProps,
   getBoolean,
@@ -37,14 +29,20 @@ import {
   getEventKey,
   getEventTarget,
   getString,
-  getStringList,
+  idMatches,
   isArray,
   isEqual,
   isSafari,
   next,
+  notifyChange,
   partSelector,
-  prev
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  prev,
+  readPayloadId,
+  readUpdatedProps,
+  requireBindings,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+toggle-group@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toggle-group/dist/toggle-group.anatomy.mjs
 var anatomy = createAnatomy("toggle-group").parts("root", "item");
@@ -402,7 +400,7 @@ var machine = createMachine({
 var parts2 = anatomy.build();
 var ToggleGroup = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("toggle-group", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -422,6 +420,7 @@ var ToggleGroup = class extends Component {
 };
 
 // hooks/toggle-group.ts
+var BINDINGS = requireBindings(SPEC_BINDINGS["toggle-group"], "toggle-group");
 function valueChangePayload(el, details) {
   return {
     id: el.id,
@@ -435,16 +434,17 @@ function readToggleGroupPayloadValue(payload) {
   if (Array.isArray(v) && v.every((x) => typeof x === "string")) return v;
   return void 0;
 }
-var ToggleGroupHook = createZagLiveHook({
+var ToggleGroupHook = zagHook({
   key: "toggleGroup",
-  controlledKeys: ["value"],
+  scope: "toggle-group",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
     const props = {
       id: el.id,
-      ...getBoolean(el, "controlled") ? { value: getStringList(el, "value") } : { defaultValue: getStringList(el, "defaultValue") },
+      ...bindProps(el, BINDINGS),
       deselectable: getBoolean(el, "deselectable"),
       loopFocus: getBoolean(el, "loopFocus"),
       rovingFocus: getBoolean(el, "rovingFocus"),
@@ -468,15 +468,15 @@ var ToggleGroupHook = createZagLiveHook({
       const { value } = event.detail;
       toggleGroup.api.setValue(value);
     });
-    server.add("toggle_group_set_value", (payload) => {
+    server.add("corex:toggle-group:set-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       const value = readToggleGroupPayloadValue(payload);
       if (value) toggleGroup.api.setValue(value);
     });
-    server.add("toggle-group:value", (payload) => {
+    server.add("corex:toggle-group:value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       if (!canPush()) return;
-      hook.pushEvent("toggle-group:value_response", {
+      hook.pushEvent("corex:toggle-group:value-response", {
         id: el.id,
         value: toggleGroup.api.value
       });
@@ -485,7 +485,7 @@ var ToggleGroupHook = createZagLiveHook({
   },
   update(hook, toggleGroup) {
     toggleGroup.updateProps({
-      ...readStringListControlledZagUpdate(hook.el, "value", "defaultValue", hook.beforeAttrs),
+      ...readUpdatedProps(hook.el, BINDINGS, hook.beforeAttrs),
       deselectable: getBoolean(hook.el, "deselectable"),
       loopFocus: getBoolean(hook.el, "loopFocus"),
       rovingFocus: getBoolean(hook.el, "rovingFocus"),

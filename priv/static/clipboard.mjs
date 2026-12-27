@@ -1,11 +1,6 @@
 import {
   setElementValue
-} from "./chunks/chunk-GH2BSGY6.mjs";
-import {
-  idMatches,
-  notifyChange,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-HB7DKNR2.mjs";
 import {
   Component,
   Timeout,
@@ -13,12 +8,13 @@ import {
   canPushEvent,
   createAnatomy,
   createMachine,
-  createZagLiveHook,
   dataAttr,
-  getNumber,
   getString,
-  mergeWithDefault
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  mergeWithDefault,
+  notifyChange,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+clipboard@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/clipboard/dist/clipboard.anatomy.mjs
 var anatomy = createAnatomy("clipboard").parts("root", "control", "trigger", "indicator", "input", "label");
@@ -216,7 +212,7 @@ var machine = createMachine({
 var parts2 = anatomy.build();
 var Clipboard = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("clipboard", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -259,19 +255,17 @@ var Clipboard = class extends Component {
 function copyPayload(el, value) {
   return { id: el.id, value };
 }
-var ClipboardHook = createZagLiveHook({
+var ClipboardHook = zagHook({
+  scope: "clipboard",
   key: "clipboard",
-  mount(hook, { dom, server }) {
-    const el = hook.el;
+  component: Clipboard,
+  props(el, hook) {
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
-    const clipboard = new Clipboard(el, {
-      id: el.id,
-      timeout: getNumber(el, "timeout"),
-      defaultValue: getString(el, "defaultValue"),
+    return {
       onStatusChange: (details) => {
         if (details?.copied !== true) return;
-        const value = clipboard.api.value ?? getString(el, "defaultValue");
+        const value = hook.clipboard?.api.value ?? getString(el, "defaultValue");
         notifyChange({
           el,
           canPushServer: canPush(),
@@ -281,32 +275,7 @@ var ClipboardHook = createZagLiveHook({
           clientEventName: getString(el, "onCopyClient")
         });
       }
-    });
-    dom.add("corex:clipboard:copy", () => {
-      clipboard.api.copy();
-    });
-    dom.add("corex:clipboard:set-value", (event) => {
-      const v = event.detail?.value;
-      if (typeof v === "string") clipboard.api.setValue(v);
-    });
-    server.add("clipboard_copy", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      clipboard.api.copy();
-    });
-    server.add("clipboard_set_value", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      if (!payload || typeof payload !== "object") return;
-      const o = payload;
-      const v = o.value ?? o["value"];
-      if (typeof v === "string") clipboard.api.setValue(v);
-    });
-    return clipboard;
-  },
-  update(hook, clipboard) {
-    clipboard.updateProps({
-      id: hook.el.id,
-      timeout: getNumber(hook.el, "timeout")
-    });
+    };
   }
 });
 export {

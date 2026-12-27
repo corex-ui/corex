@@ -2,7 +2,7 @@ import { Timer } from "../components/timer";
 import type { Api, Props, TickDetails } from "@zag-js/timer";
 
 import { getString, getBoolean, getNumber, getDir, canPushEvent } from "../lib/util";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { zagHook } from "../lib/zag-hook";
 import {
   emitResponse,
   idMatches,
@@ -10,6 +10,8 @@ import {
   parseRespondTo,
   type RespondTo,
 } from "../lib/respond-to";
+import { specBind } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 
 type TimerMachineState = {
   running: boolean;
@@ -141,18 +143,16 @@ function buildTimerProps(
 ): Props {
   return {
     id: el.id,
-    countdown: getBoolean(el, "countdown"),
-    startMs: getNumber(el, "startMs"),
-    targetMs: getNumber(el, "targetMs"),
-    autoStart: getBoolean(el, "autoStart"),
-    interval: getNumber(el, "interval"),
+    ...specBind("timer", el, SPEC_BINDINGS["timer"]),
     translations: parseTimerTranslations(el),
     ...buildTimerCallbacks(el, pushEvent, canPush),
   } as Props;
 }
 
-const TimerHook = createZagLiveHook<TimerHookState, Timer>({
+const TimerHook = zagHook<TimerHookState, Timer>({
   key: "timer",
+  scope: "timer",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -173,10 +173,10 @@ const TimerHook = createZagLiveHook<TimerHookState, Timer>({
         respondTo,
         canPushServer: canPush(),
         pushEvent,
-        serverEventName: "timer_state_response",
+        serverEventName: "corex:timer:state-response",
         serverPayload: { id: el.id, ...snapshot },
         el,
-        domEventName: "timer-state",
+        domEventName: "corex:timer:state",
         domDetail: { id: el.id, ...snapshot },
       });
     };
@@ -205,32 +205,32 @@ const TimerHook = createZagLiveHook<TimerHookState, Timer>({
       emitState(parseRespondTo(event.detail));
     });
 
-    server.add("timer_start", (payload: { id?: string }) => {
+    server.add("corex:timer:start", (payload: { id?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.start();
     });
 
-    server.add("timer_pause", (payload: { id?: string }) => {
+    server.add("corex:timer:pause", (payload: { id?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.pause();
     });
 
-    server.add("timer_resume", (payload: { id?: string }) => {
+    server.add("corex:timer:resume", (payload: { id?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.resume();
     });
 
-    server.add("timer_reset", (payload: { id?: string }) => {
+    server.add("corex:timer:reset", (payload: { id?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.reset();
     });
 
-    server.add("timer_restart", (payload: { id?: string }) => {
+    server.add("corex:timer:restart", (payload: { id?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.restart();
     });
 
-    server.add("timer_state", (payload: { id?: string; respond_to?: string }) => {
+    server.add("corex:timer:state", (payload: { id?: string; respond_to?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitState(parseRespondTo(payload));
     });
@@ -245,32 +245,43 @@ const TimerHook = createZagLiveHook<TimerHookState, Timer>({
 
     const patch: Partial<Props> = {
       id: el.id,
+      ...specBind("timer", el, SPEC_BINDINGS["timer"]),
       translations: parseTimerTranslations(el),
       ...buildTimerCallbacks(el, pushEvent, canPush),
     };
+
+    delete patch.autoStart;
 
     const startMsRaw = el.dataset.startMs;
     if (startMsRaw !== hook.lastStartMsRaw) {
       patch.startMs = getNumber(el, "startMs");
       hook.lastStartMsRaw = startMsRaw;
+    } else {
+      delete patch.startMs;
     }
 
     const targetMsRaw = el.dataset.targetMs;
     if (targetMsRaw !== hook.lastTargetMsRaw) {
       patch.targetMs = getNumber(el, "targetMs");
       hook.lastTargetMsRaw = targetMsRaw;
+    } else {
+      delete patch.targetMs;
     }
 
     const countdownRaw = el.dataset.countdown;
     if (countdownRaw !== hook.lastCountdownRaw) {
       patch.countdown = getBoolean(el, "countdown");
       hook.lastCountdownRaw = countdownRaw;
+    } else {
+      delete patch.countdown;
     }
 
     const intervalRaw = el.dataset.interval;
     if (intervalRaw !== hook.lastIntervalRaw) {
       patch.interval = getNumber(el, "interval");
       hook.lastIntervalRaw = intervalRaw;
+    } else {
+      delete patch.interval;
     }
 
     // Zag timer has no dir prop — sync HTML dir from data-dir for RTL layout.

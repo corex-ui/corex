@@ -144,22 +144,6 @@ defmodule E2eWeb.Demos.TreeViewDemo do
     """
   end
 
-  def anatomy_with_label_code do
-    ~S"""
-    <.tree_view
-      class="tree-view"
-      items={
-        Corex.Tree.new([
-          %{label: "Guides", value: "guides"},
-          %{label: "Reference", value: "reference"}
-        ])
-      }
-    >
-      <:label>My Documents</:label>
-    </.tree_view>
-    """
-  end
-
   def anatomy_minimal_example(assigns) do
     ~H"""
     <.tree_view
@@ -479,107 +463,6 @@ defmodule E2eWeb.Demos.TreeViewDemo do
       <:branch_indicator><.heroicon name="hero-chevron-right" class="icon" /></:branch_indicator>
     </.tree_view>
     """
-  end
-
-  def styling_variant_code do
-    ~S"""
-    <.tree_view class="tree-view max-w-xs" expanded_value={styling_expanded()} value={styling_value()} items={styling_items()}>
-      <:branch_indicator><.heroicon name="hero-chevron-right" class="icon" /></:branch_indicator>
-    </.tree_view>
-    <.tree_view class="tree-view ui-solid max-w-xs" expanded_value={styling_expanded()} value={styling_value()} items={styling_items()}>
-      <:branch_indicator><.heroicon name="hero-chevron-right" class="icon" /></:branch_indicator>
-    </.tree_view>
-
-    """
-  end
-
-  def styling_variant_example(assigns) do
-    _ = assigns
-
-    ~H"""
-    <.tree_view
-      id="tree-style-variant-subtle"
-      class="tree-view max-w-xs"
-      expanded_value={styling_expanded()}
-      value={styling_value()}
-      items={styling_items()}
-    >
-      <:branch_indicator><.heroicon name="hero-chevron-right" class="icon" /></:branch_indicator>
-    </.tree_view>
-    <.tree_view
-      id="tree-style-variant-solid"
-      class="tree-view ui-solid max-w-xs"
-      expanded_value={styling_expanded()}
-      value={styling_value()}
-      items={styling_items()}
-    >
-      <:branch_indicator><.heroicon name="hero-chevron-right" class="icon" /></:branch_indicator>
-    </.tree_view>
-    """
-  end
-
-  def styling_variant_matrix_code do
-    for {semantic, semantic_index} <-
-          DemoScales.styling_semantic_axis_steps("tree-view") |> Enum.with_index(),
-        {variant, variant_index} <-
-          DemoScales.styling_variant_axis_steps("tree-view") |> Enum.with_index() do
-      class = DemoScales.join_matrix_modifiers("tree-view", semantic.modifier, variant.modifier)
-
-      """
-      <.tree_view id="tree-matrix-#{semantic_index}-#{variant_index}" class="#{class} max-w-xs" expanded_value={[]} value={[]} items={
-        Corex.Tree.new([
-          %{label: "#{semantic.label}", value: "matrix-#{semantic_index}-#{variant_index}", children: [
-            %{label: "Nested", value: "matrix-#{semantic_index}-#{variant_index}-nested"}
-          ]}
-        ])
-      }>
-        <:branch_indicator><.heroicon name="hero-chevron-right" class="icon" /></:branch_indicator>
-      </.tree_view>
-      """
-    end
-    |> DemoScales.join_code()
-  end
-
-  def styling_variant_matrix_example(assigns) do
-    assigns =
-      assigns
-      |> assign(:matrix_semantics, DemoScales.styling_semantic_axis_steps("tree-view"))
-      |> assign(:matrix_variants, DemoScales.styling_variant_axis_steps("tree-view"))
-
-    ~H"""
-    <div class="w-full overflow-x-auto scrollbar scrollbar--sm">
-      <div class="grid grid-cols-4 gap-space items-start min-w-max">
-        <div :for={{semantic, semantic_index} <- Enum.with_index(@matrix_semantics)} class="contents">
-          <.tree_view
-            :for={{variant, variant_index} <- Enum.with_index(@matrix_variants)}
-            id={"tree-matrix-#{semantic_index}-#{variant_index}"}
-            class={DemoScales.join_matrix_modifiers("tree-view", semantic.modifier, variant.modifier) <> " max-w-xs"}
-            expanded_value={[]}
-            value={[]}
-            items={styling_matrix_items(semantic_index, variant_index, semantic.label)}
-          >
-            <:branch_indicator>
-              <.heroicon name="hero-chevron-right" class="icon" />
-            </:branch_indicator>
-          </.tree_view>
-        </div>
-      </div>
-    </div>
-    """
-  end
-
-  defp styling_matrix_items(semantic_index, variant_index, label) do
-    root = "matrix-#{semantic_index}-#{variant_index}"
-
-    Corex.Tree.new([
-      %{
-        label: label,
-        value: root,
-        children: [
-          %{label: "Nested", value: "#{root}-nested"}
-        ]
-      }
-    ])
   end
 
   def styling_size_code do
@@ -1684,28 +1567,6 @@ defmodule E2eWeb.Demos.TreeViewDemo do
 
   def animation_expanded_default, do: ["repo-corex", "repo-lib"]
 
-  def animation_playground_heex do
-    """
-    <.tree_view
-      class="tree-view"
-      animation="js"
-      animation_options={
-        %Corex.Animation.Height{
-          duration: 0.3,
-          easing: "ease",
-          opacity_start: 0,
-          opacity_end: 1
-        }
-      }
-      expanded_value={["repo-corex", "repo-lib"]}
-      items={#{code_api_items()}}
-    >
-      <:label>Corex</:label>
-      <:branch_indicator><.heroicon name="hero-chevron-right" /></:branch_indicator>
-    </.tree_view>
-    """
-  end
-
   def animation_instant_heex do
     """
     <.tree_view
@@ -1731,43 +1592,10 @@ defmodule E2eWeb.Demos.TreeViewDemo do
 
   def animation_custom_js do
     ~S"""
-    import { animate } from "motion"
-    import {
-      findTreeBranch,
-      animateHeightOpen,
-      animateHeightClose,
-    } from "corex"
-
-    const reducedMotion = () =>
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-
     document.addEventListener("my-tree-view-changed", (e) => {
       const root = document.getElementById(e.detail.id)
       if (!root) return
-      e.detail.added.forEach((v) => {
-        const el = findTreeBranch(root, v)
-        if (!el) return
-        animateHeightOpen(el, { animator: animate, duration: 0.5, easing: [0.16, 1, 0.3, 1] })
-        if (!reducedMotion()) {
-          animate(
-            el,
-            { filter: ["blur(8px)", "blur(0px)"], y: [-10, 0] },
-            { duration: 0.55, easing: [0.16, 1, 0.3, 1] },
-          )
-        }
-      })
-      e.detail.removed.forEach((v) => {
-        const el = findTreeBranch(root, v)
-        if (!el) return
-        animateHeightClose(el, { animator: animate, duration: 0.28, easing: "ease-in" })
-        if (!reducedMotion()) {
-          animate(
-            el,
-            { filter: ["blur(0px)", "blur(8px)"], y: [0, -8] },
-            { duration: 0.26, easing: "ease-in" },
-          )
-        }
-      })
+      // animation="custom" leaves enter/exit to CSS via data-state.
     })
     """
   end

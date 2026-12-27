@@ -444,7 +444,7 @@ defmodule Corex.MenuTest do
       }
 
       result = Connect.props(assigns)
-      assert result["id"] == "test-menu"
+      refute Map.has_key?(result, "id")
       assert result["data-position-placement"] == "bottom-start"
     end
   end

@@ -3,26 +3,23 @@ import {
 } from "./chunks/chunk-QJYK6FGA.mjs";
 import "./chunks/chunk-FJFJYKXU.mjs";
 import {
+  bindArrayFieldSubmitIntent
+} from "./chunks/chunk-57I6UAAW.mjs";
+import {
   createLiveRegion
-} from "./chunks/chunk-LOSW7PLQ.mjs";
+} from "./chunks/chunk-N7RO4C6C.mjs";
 import "./chunks/chunk-4YBCP5B3.mjs";
 import "./chunks/chunk-WE5UQLGX.mjs";
 import {
-  bindArrayFieldSubmitIntent,
-  notifyPhoenixFormChange,
-  reapplyLiveViewValueInputUsage
-} from "./chunks/chunk-Z7OL3SC3.mjs";
+  notifyPhoenixFormChange
+} from "./chunks/chunk-C4HPXJE2.mjs";
 import {
   trackFormControl
-} from "./chunks/chunk-GH2BSGY6.mjs";
-import {
-  idMatches,
-  notifyChange,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-HB7DKNR2.mjs";
 import {
   AnimationFrame,
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
   addGlobalEvent,
   callAll,
@@ -31,7 +28,6 @@ import {
   corexPart,
   createAnatomy,
   createMachine,
-  createZagLiveHook,
   dataAttr,
   getBoolean,
   getDir,
@@ -40,12 +36,18 @@ import {
   getString,
   getWindow,
   globalStore,
+  idMatches,
   isEditableElement,
   isFileInputElement,
   mergeWithDefault,
+  notifyChange,
   partSelector,
-  visuallyHiddenStyle
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  readPayloadId,
+  specBind,
+  visuallyHiddenStyle,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+file-upload@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/file-upload/dist/file-upload.anatomy.mjs
 var anatomy = createAnatomy("file-upload").parts("root", "dropzone", "item", "itemRemoveTrigger", "itemGroup", "itemName", "itemPreview", "itemPreviewImage", "itemSizeText", "label", "trigger", "clearTrigger", "hiddenInput");
@@ -1277,7 +1279,7 @@ function setInputFiles2(inputEl, files) {
 var parts2 = anatomy.build();
 var FileUpload = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("file-upload", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -1555,15 +1557,14 @@ function ensureEmptySentinelNamed(el, zag, opts = {}) {
   if (!sentinel || zag.api.acceptedFiles.length > 0) return;
   const name = formSubmitName(el);
   if (name) sentinel.setAttribute("name", name);
-  if (opts.markUsed) {
-    reapplyLiveViewValueInputUsage(sentinel);
-    if (opts.notify !== false) {
-      notifyPhoenixFormChange(sentinel, "", { force: true });
-    }
+  if (opts.markUsed && opts.notify !== false) {
+    notifyPhoenixFormChange(sentinel, "", { force: true });
   }
 }
-var FileUploadHook = createZagLiveHook({
+var FileUploadHook = zagHook({
   key: "fileUpload",
+  scope: "file-upload",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -1577,6 +1578,7 @@ var FileUploadHook = createZagLiveHook({
     hook.fieldTouched = getBoolean(el, "fieldUsed") === true;
     const zag = new FileUpload(el, {
       id: el.id,
+      ...specBind("file-upload", el, SPEC_BINDINGS["file-upload"]),
       disabled: getBoolean(el, "disabled"),
       invalid: getBoolean(el, "invalid"),
       readOnly: getBoolean(el, "readonly"),
@@ -1640,17 +1642,17 @@ var FileUploadHook = createZagLiveHook({
     dom.add("corex:file-upload:open", () => {
       zag.api.openFilePicker();
     });
-    server.add("file_upload_clear_files", (payload) => {
+    server.add("corex:file-upload:clear-files", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       hook.fieldTouched = true;
       zag.api.clearFiles();
       queueMicrotask(() => ensureEmptySentinelNamed(el, zag, { markUsed: true }));
     });
-    server.add("file_upload_clear_rejected", (payload) => {
+    server.add("corex:file-upload:clear-rejected", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.clearRejectedFiles();
     });
-    server.add("file_upload_open", (payload) => {
+    server.add("corex:file-upload:open", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.openFilePicker();
     });
@@ -1667,19 +1669,13 @@ var FileUploadHook = createZagLiveHook({
     }
     zag.updateProps({
       id: hook.el.id,
-      disabled: getBoolean(hook.el, "disabled"),
-      invalid: getBoolean(hook.el, "invalid"),
-      readOnly: getBoolean(hook.el, "readonly"),
-      required: getBoolean(hook.el, "required"),
+      ...specBind("file-upload", hook.el, SPEC_BINDINGS["file-upload"]),
       name: formSubmitName(hook.el),
-      dir: getDir(hook.el),
       allowDrop: hook.el.dataset.allowDrop === void 0 ? true : hook.el.dataset.allowDrop !== "false",
       preventDocumentDrop: hook.el.dataset.preventDocumentDrop === void 0 ? true : hook.el.dataset.preventDocumentDrop !== "false",
       maxFiles: getNumber(hook.el, "maxFiles") ?? 1,
       maxFileSize: getNumber(hook.el, "maxFileSize") ?? Number.POSITIVE_INFINITY,
-      minFileSize: getNumber(hook.el, "minFileSize") ?? 0,
-      accept: getString(hook.el, "accept"),
-      directory: getBoolean(hook.el, "directory")
+      minFileSize: getNumber(hook.el, "minFileSize") ?? 0
     });
     zag.render();
     zag.syncFormSubmitInputs({

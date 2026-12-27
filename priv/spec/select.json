@@ -141,7 +141,7 @@
         "data-select-item-text": "props",
         "data-state": "state"
       },
-      "id": "{{id}}:item-text"
+      "id": "{{id}}:item-text:{{value}}"
     },
     "itemIndicator": {
       "attrs": {
@@ -265,6 +265,136 @@
         "value": "structure"
       },
       "id": "{{id}}:select"
+    }
+  },
+  "props": {
+    "alignItemWithTrigger": {
+      "attr": "alignItemWithTrigger",
+      "kind": "boolean",
+      "assign": "align_item_with_trigger",
+      "default": false
+    },
+    "autoComplete": {
+      "attr": "autoComplete",
+      "kind": "string",
+      "assign": "auto_complete"
+    },
+    "closeOnSelect": {
+      "attr": "closeOnSelect",
+      "kind": "boolean",
+      "assign": "close_on_select",
+      "default": false
+    },
+    "deselectable": {
+      "attr": "deselectable",
+      "kind": "boolean",
+      "assign": "deselectable",
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "form": {
+      "attr": "form",
+      "kind": "string",
+      "assign": "form"
+    },
+    "highlightedValue": {
+      "attr": "highlightedValue",
+      "kind": "string",
+      "assign": "highlighted_value",
+      "defaultAttr": "defaultHighlightedValue",
+      "control": true
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "loopFocus": {
+      "attr": "loopFocus",
+      "kind": "boolean",
+      "assign": "loopFocus",
+      "default": false
+    },
+    "maxSelected": {
+      "attr": "maxSelected",
+      "kind": "number",
+      "assign": "max_selected",
+      "default": 0
+    },
+    "multiple": {
+      "attr": "multiple",
+      "kind": "boolean",
+      "assign": "multiple",
+      "default": false
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "open": {
+      "attr": "open",
+      "kind": "boolean",
+      "assign": "open",
+      "defaultAttr": "defaultOpen",
+      "control": true,
+      "default": false
+    },
+    "pageSize": {
+      "attr": "pageSize",
+      "kind": "number",
+      "assign": "page_size",
+      "default": 0
+    },
+    "popupType": {
+      "attr": "popupType",
+      "kind": "string",
+      "assign": "popup_type"
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "required": {
+      "attr": "required",
+      "kind": "boolean",
+      "assign": "required",
+      "default": false
+    },
+    "value": {
+      "attr": "value",
+      "kind": "stringList",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true,
+      "default": []
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "set_open": {
+      "api": "setOpen",
+      "payload": [
+        "open"
+      ]
     }
   }
 }

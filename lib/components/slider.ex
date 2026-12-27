@@ -6,199 +6,14 @@ defmodule Corex.Slider do
 
   ## Anatomy
 
-  <!-- tabs-open -->
-
-  ### Basic
-
   ```heex
   <.slider class="slider">
     <:label>Volume</:label>
   </.slider>
   ```
 
-  ### Range
-
-  ```heex
-  <.slider class="slider" value={[20, 80]}>
-    <:label>Price</:label>
-  </.slider>
-  ```
-
-  ### With marks
-
-  ```heex
-  <.slider class="slider" markers marker_values={[0, 25, 50, 75, 100]}>
-    <:label>Volume</:label>
-  </.slider>
-  ```
-
-  <!-- tabs-close -->
-
-  ## API
-
-  Requires a stable `id` on `<.slider>`.
-
-  | Function | Action | Returns |
-  | -------- | ------ | ------- |
-  | [`set_value/2`](#set_value/2) | Set value (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_value/3`](#set_value/3) | Set value (server) | `socket` |
-  | [`set_thumb_value/3`](#set_thumb_value/3) | Set one thumb (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_thumb_value/4`](#set_thumb_value/4) | Set one thumb (server) | `socket` |
-  | [`increment/1`](#increment/1) | Increment first thumb (client) | `%Phoenix.LiveView.JS{}` |
-  | [`increment/2`](#increment/2) | Increment (client with index, or server) | `%Phoenix.LiveView.JS{}` or `socket` |
-  | [`increment/3`](#increment/3) | Increment thumb (server) | `socket` |
-  | [`decrement/1`](#decrement/1) | Decrement first thumb (client) | `%Phoenix.LiveView.JS{}` |
-  | [`decrement/2`](#decrement/2) | Decrement (client with index, or server) | `%Phoenix.LiveView.JS{}` or `socket` |
-  | [`decrement/3`](#decrement/3) | Decrement thumb (server) | `socket` |
-  | [`value/1`](#value/1) | Read value (client) | `%Phoenix.LiveView.JS{}` |
-  | [`value/2`](#value/2) | Read value (client, opts) | `%Phoenix.LiveView.JS{}` |
-  | [`value/3`](#value/3) | Read value (server) | `socket` |
-
-  For `value`, use `respond_to: :server | :client | :both`. LiveView receives `slider_value_response`; the DOM receives `slider-value`.
-
-  ## Events
-
-  Pick an event name and pass it to `on_*` on `<.slider>`.
-
-  ### Server events
-
-  | Event | When | Payload |
-  | ----- | ---- | ------- |
-  | `on_value_change="slider_changed"` | Value changes while dragging | `%{"id" => id, "value" => list}` |
-  | `on_value_change_end="slider_changed_end"` | User releases a thumb | `%{"id" => id, "value" => list}` |
-
-  <!-- tabs-open -->
-
-  ### on_value_change
-
-  ```heex
-  <.slider
-    class="slider"
-    on_value_change="slider_changed"
-    markers marker_values={[0, 25, 50, 75, 100]}
-  >
-    <:label>Volume</:label>
-  </.slider>
-  ```
-
-  ```elixir
-  def handle_event("slider_changed", %{"value" => value}, socket) do
-    {:noreply, assign(socket, :value, value)}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ### Client events
-
-  | Event | When | `event.detail` |
-  | ----- | ---- | -------------- |
-  | `on_value_change_client="slider-changed"` | Value changes while dragging | `id`, `value` |
-  | `on_value_change_end_client="slider-changed-end"` | User releases a thumb | `id`, `value` |
-
-  ## Style
-
-  Use data attributes to target elements:
-
-  ```css
-  [data-slider-root] {}
-  [data-slider-control] {}
-  [data-slider-track] {}
-  [data-slider-range] {}
-  [data-slider-thumb] {}
-  [data-slider-value-text] {}
-  [data-slider-marker-group] {}
-  [data-slider-marker] {}
-  ```
-
-  If you wish to use the default Corex styling, you can use the class `slider` on the component.
-  This requires the `corex_design` dependency and `mix corex.design.build`; import the component css file.
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  Stack modifiers on the host (`class` on `<.slider>`). Combine axes, for example `slider ui-accent ui-size-lg` or `slider ui-info`.
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Size** (`ui-size-sm` … `ui-size-xl`), **Radius** (`ui-rounded-*`). No variant axis. See the [modifier guide](modifiers.html).
-
-  Semantic modifiers set palette variables on the track fill and thumb handle. Selection paint always fills; there is no variant axis.
-
-  <!-- tabs-open -->
-
-  ### Semantic
-
-  Palette variables for range fill and thumb ink.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `slider` |
-  | Accent | `slider ui-accent` |
-  | Brand | `slider ui-brand` |
-  | Alert | `slider ui-alert` |
-  | Info | `slider ui-info` |
-  | Success | `slider ui-success` |
-
-  ### Size
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | SM | `slider ui-size-sm` |
-  | MD | `slider ui-size-md` |
-  | LG | `slider ui-size-lg` |
-  | XL | `slider ui-size-xl` |
-
-  <!-- tabs-close -->
-
-  ## Patterns
-
-  ### Async and skeleton
-
-  Use `assign_async/3` with `<.async_result>` and show `slider_skeleton/1` while loading.
-
-  ```elixir
-  <.async_result :let={slider} assign={@slider}>
-    <:loading>
-      <.slider_skeleton class="slider" />
-    </:loading>
-    <:failed>Could not load.</:failed>
-    <.slider id="async-slider" class="slider" value={slider.value} />
-  </.async_result>
-  ```
-
-  ## Form
-
-  When using with Phoenix forms, set the form `id` in `to_form/2` (for example `to_form(changeset, as: :name, id: "my-form")`) and use `<.form for={@form}>`.
-
-  A single thumb submits one number. Two or more thumbs submit `name[]` list params.
-
-  For cross-cutting invalid styling and error presentation, see the [Forms](forms.html) guide. With `field={@form[:…]}`, pass `auto_invalid` for alert borders from visible errors, or `invalid={true}` to force the alert state.
-
-  ```elixir
-  def slider_form_page(conn, _params) do
-    form =
-      %MyApp.Form.SliderForm{}
-      |> MyApp.Form.SliderForm.changeset(%{})
-      |> Phoenix.Component.to_form(as: :slider_form, id: "slider-form")
-
-    render(conn, :slider_form_page, form: form)
-  end
-  ```
-
-  ```heex
-  <.form :let={f} for={@form} action={@action} method="post">
-    <.slider field={f[:volume]} class="slider" markers marker_values={[0, 25, 50, 75, 100]}>
-      <:label>Volume</:label>
-      <:error :let={msg}>
-        <.heroicon name="hero-exclamation-circle" class="icon" />
-        {msg}
-      </:error>
-    </.slider>
-    <button type="submit">Submit</button>
-  </.form>
-  ```
+  Events, forms, API, and styling live in the [slider guide](components/slider.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
 
@@ -208,11 +23,7 @@ defmodule Corex.Slider do
 
   alias Corex.Slider.Connect
 
-  alias Corex.Selectors
-
-  alias Phoenix.LiveView
-
-  alias Phoenix.LiveView.JS
+  alias Corex.Spec.Commands
 
   form_control_attrs(
     except: [:controlled],
@@ -226,7 +37,7 @@ defmodule Corex.Slider do
   )
 
   attr(:value, :any,
-    default: 0,
+    default: nil,
     doc: "Initial value. A number is one thumb; a list of numbers is a range (or N thumbs)"
   )
 
@@ -331,6 +142,9 @@ defmodule Corex.Slider do
       |> assign_new(:field_used, fn -> false end)
       |> assign_new(:form, fn -> nil end)
       |> assign_new(:required, fn -> false end)
+      |> then(fn assigns ->
+        assign(assigns, :value_present, assigns.form_field == true or not is_nil(assigns.value))
+      end)
       |> update(:value, &normalize_value/1)
 
     display_value = Connect.effective_values(assigns.value)
@@ -376,7 +190,7 @@ defmodule Corex.Slider do
         id: @id,
         form_field: @form_field,
         field_used: @field_used,
-        value: @display_value,
+        value: if(@value_present, do: @display_value),
         min: @min,
         max: @max,
         step: @step,
@@ -404,7 +218,7 @@ defmodule Corex.Slider do
 
       <div
         :if={not @compound}
-        {Connect.mounted_root(%{
+        {Connect.root(%{
           id: @id,
           dir: @dir,
           value: @display_value,
@@ -420,7 +234,7 @@ defmodule Corex.Slider do
       >
         <div
           :if={@label != []}
-          {Connect.mounted_label(%{
+          {Connect.label(%{
             id: @id,
             dir: @dir,
             disabled: @disabled,
@@ -432,7 +246,7 @@ defmodule Corex.Slider do
           {render_slot(@label)}
         </div>
         <div
-          {Connect.mounted_control(%{
+          {Connect.control(%{
             id: @id,
             dir: @dir,
             disabled: @disabled,
@@ -442,7 +256,7 @@ defmodule Corex.Slider do
           })}
         >
           <div
-            {Connect.mounted_track(%{
+            {Connect.track(%{
               id: @id,
               dir: @dir,
               disabled: @disabled,
@@ -452,7 +266,7 @@ defmodule Corex.Slider do
             })}
           >
             <div
-              {Connect.mounted_range(%{
+              {Connect.range(%{
                 id: @id,
                 dir: @dir,
                 value: @display_value,
@@ -468,7 +282,7 @@ defmodule Corex.Slider do
           </div>
           <div
             :for={{thumb_value, index} <- Enum.with_index(@display_value)}
-            {Connect.mounted_thumb(%{
+            {Connect.thumb(%{
               id: @id,
               dir: @dir,
               index: index,
@@ -483,7 +297,7 @@ defmodule Corex.Slider do
             title="Thumb"
           >
             <input
-              {Connect.mounted_hidden_input(%{
+              {Connect.hidden_input(%{
                 id: @id,
                 name: @hidden_name,
                 value: thumb_value,
@@ -499,11 +313,11 @@ defmodule Corex.Slider do
         </div>
         <div
           :if={@marker_values != []}
-          {Connect.mounted_marker_group(%{id: @id, dir: @dir, orientation: @orientation})}
+          {Connect.marker_group(%{id: @id, dir: @dir, orientation: @orientation})}
         >
           <div
             :for={val <- @marker_values}
-            {Connect.mounted_marker(%{
+            {Connect.marker(%{
               id: @id,
               value: val,
               slider_value: @display_value,
@@ -517,7 +331,7 @@ defmodule Corex.Slider do
           />
         </div>
         <div
-          {Connect.mounted_value_text(%{
+          {Connect.value_text(%{
             id: @id,
             dir: @dir,
             value: @display_value,
@@ -571,7 +385,7 @@ defmodule Corex.Slider do
     assigns = assign(assigns, :root, root)
 
     ~H"""
-    <div {Connect.mounted_root(@root)} {@rest}>
+    <div {Connect.root(@root)} {@rest}>
       {render_slot(@inner_block)}
     </div>
     """
@@ -596,7 +410,7 @@ defmodule Corex.Slider do
     assigns = assign(assigns, :label, label)
 
     ~H"""
-    <div {Connect.mounted_label(@label)} {@rest}>
+    <div {Connect.label(@label)} {@rest}>
       {render_slot(@inner_block)}
     </div>
     """
@@ -621,7 +435,7 @@ defmodule Corex.Slider do
     assigns = assign(assigns, :control, control)
 
     ~H"""
-    <div {Connect.mounted_control(@control)} {@rest}>
+    <div {Connect.control(@control)} {@rest}>
       {render_slot(@inner_block)}
     </div>
     """
@@ -646,7 +460,7 @@ defmodule Corex.Slider do
     assigns = assign(assigns, :track, track)
 
     ~H"""
-    <div {Connect.mounted_track(@track)} {@rest}>
+    <div {Connect.track(@track)} {@rest}>
       {render_slot(@inner_block)}
     </div>
     """
@@ -674,7 +488,7 @@ defmodule Corex.Slider do
     assigns = assign(assigns, :range, range)
 
     ~H"""
-    <div {Connect.mounted_range(@range)} {@rest} />
+    <div {Connect.range(@range)} {@rest} />
     """
   end
 
@@ -705,7 +519,7 @@ defmodule Corex.Slider do
     assigns = assign(assigns, :thumb, thumb)
 
     ~H"""
-    <div {Connect.mounted_thumb(@thumb)} {@rest}>
+    <div {Connect.thumb(@thumb)} {@rest}>
       {render_slot(@inner_block)}
     </div>
     """
@@ -730,7 +544,7 @@ defmodule Corex.Slider do
     assigns = assign(assigns, :value_text_props, value_text_props)
 
     ~H"""
-    <div {Connect.mounted_value_text(@value_text_props)} {@rest}>
+    <div {Connect.value_text(@value_text_props)} {@rest}>
       {render_slot(@value_text, Connect.value_text_string(@ctx.value))}
       <.slider_value :if={@value_text == []} ctx={@ctx}>
         {Connect.value_text_string(@ctx.value)}
@@ -774,7 +588,7 @@ defmodule Corex.Slider do
     assigns = assign(assigns, :marker_group, marker_group)
 
     ~H"""
-    <div {Connect.mounted_marker_group(@marker_group)} {@rest}>
+    <div {Connect.marker_group(@marker_group)} {@rest}>
       {render_slot(@inner_block)}
     </div>
     """
@@ -803,7 +617,7 @@ defmodule Corex.Slider do
     assigns = assign(assigns, :marker, marker)
 
     ~H"""
-    <div {Connect.mounted_marker(@marker)} {@rest} />
+    <div {Connect.marker(@marker)} {@rest} />
     """
   end
 
@@ -832,7 +646,7 @@ defmodule Corex.Slider do
     assigns = assign(assigns, :hidden_input, hidden_input)
 
     ~H"""
-    <input {Connect.mounted_hidden_input(@hidden_input)} {@rest} />
+    <input {Connect.hidden_input(@hidden_input)} {@rest} />
     """
   end
 
@@ -867,100 +681,55 @@ defmodule Corex.Slider do
     """
   end
 
-  api_doc(~S"""
-  Set the slider value from a control (`phx-click`). `value` is a number or a list of numbers.
-
-  ```heex
-  <.action phx-click={Corex.Slider.set_value("my-slider", 50)}>50</.action>
-  <.slider id="my-slider" class="slider" value={0} name="volume" />
-  ```
-
-  ```javascript
-  document.getElementById("my-slider")?.dispatchEvent(
-    new CustomEvent("corex:slider:set-value", {
-      bubbles: false,
-      detail: { value: [50] },
-    })
-  );
-  ```
-  """)
+  api_doc(
+    "Set the slider value from a control (`phx-click`). `value` is a number or a list of numbers."
+  )
 
   @spec set_value(String.t(), number() | [number()] | String.t()) :: Phoenix.LiveView.JS.t()
   @spec set_value(Phoenix.LiveView.Socket.t(), String.t(), term()) ::
           Phoenix.LiveView.Socket.t()
   def set_value(slider_id, value) when is_binary(slider_id) do
-    JS.dispatch("corex:slider:set-value",
-      to: Selectors.css_id(slider_id),
-      detail: %{value: coerce_values(value)},
-      bubbles: false
-    )
+    Commands.dispatch(slider_id, "slider", :set_value, %{value: coerce_values(value)})
   end
 
-  api_doc(~S"""
-  Set the slider value from `handle_event`. Accepts a number, a list, or a numeric string.
-
-  ```elixir
-  def handle_event("set_volume", %{"value" => value}, socket) do
-    {:noreply, Corex.Slider.set_value(socket, "my-slider", value)}
-  end
-  ```
-  """)
+  api_doc(
+    "Set the slider value from `handle_event`. Accepts a number, a list, or a numeric string."
+  )
 
   def set_value(socket, slider_id, value)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(slider_id) do
-    LiveView.push_event(socket, "slider_set_value", %{
+    Commands.push(socket, "slider", :set_value, %{
       id: slider_id,
       value: coerce_values(value)
     })
   end
 
-  api_doc(~S"""
-  Set one thumb from a control (`phx-click`).
-
-  ```heex
-  <.action phx-click={Corex.Slider.set_thumb_value("my-slider", 0, 25)}>Min 25</.action>
-  ```
-  """)
+  api_doc("Set one thumb from a control (`phx-click`).")
 
   @spec set_thumb_value(String.t(), integer(), number()) :: Phoenix.LiveView.JS.t()
   @spec set_thumb_value(Phoenix.LiveView.Socket.t(), String.t(), integer(), term()) ::
           Phoenix.LiveView.Socket.t()
   def set_thumb_value(slider_id, index, value)
       when is_binary(slider_id) and is_integer(index) do
-    JS.dispatch("corex:slider:set-thumb-value",
-      to: Selectors.css_id(slider_id),
-      detail: %{index: index, value: coerce_number(value)},
-      bubbles: false
-    )
+    Commands.dispatch(slider_id, "slider", :set_thumb_value, %{
+      index: index,
+      value: coerce_number(value)
+    })
   end
 
-  api_doc(~S"""
-  Set one thumb from `handle_event`.
-
-  ```elixir
-  def handle_event("set_min", _, socket) do
-    {:noreply, Corex.Slider.set_thumb_value(socket, "my-slider", 0, 25)}
-  end
-  ```
-  """)
+  api_doc("Set one thumb from `handle_event`.")
 
   def set_thumb_value(socket, slider_id, index, value)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(slider_id) and
              is_integer(index) do
-    LiveView.push_event(socket, "slider_set_thumb_value", %{
+    Commands.push(socket, "slider", :set_thumb_value, %{
       id: slider_id,
       index: index,
       value: coerce_number(value)
     })
   end
 
-  api_doc(~S"""
-  Increment the first thumb from a control (`phx-click`).
-
-  ```heex
-  <.action phx-click={Corex.Slider.increment("my-slider")}>+</.action>
-  ```
-  """)
+  api_doc("Increment the first thumb from a control (`phx-click`).")
 
   @spec increment(String.t()) :: Phoenix.LiveView.JS.t()
   @spec increment(String.t(), integer()) :: Phoenix.LiveView.JS.t()
@@ -970,22 +739,10 @@ defmodule Corex.Slider do
   def increment(slider_id) when is_binary(slider_id), do: increment(slider_id, 0)
 
   def increment(slider_id, index) when is_binary(slider_id) and is_integer(index) do
-    JS.dispatch("corex:slider:increment",
-      to: Selectors.css_id(slider_id),
-      detail: %{index: index},
-      bubbles: false
-    )
+    Commands.dispatch(slider_id, "slider", :increment, %{index: index})
   end
 
-  api_doc(~S"""
-  Increment from `handle_event`. Optional thumb `index` (default 0).
-
-  ```elixir
-  def handle_event("inc", _, socket) do
-    {:noreply, Corex.Slider.increment(socket, "my-slider")}
-  end
-  ```
-  """)
+  api_doc("Increment from `handle_event`. Optional thumb `index` (default 0).")
 
   def increment(socket, slider_id)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(slider_id) do
@@ -995,16 +752,10 @@ defmodule Corex.Slider do
   def increment(socket, slider_id, index)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(slider_id) and
              is_integer(index) do
-    LiveView.push_event(socket, "slider_increment", %{id: slider_id, index: index})
+    Commands.push(socket, "slider", :increment, %{id: slider_id, index: index})
   end
 
-  api_doc(~S"""
-  Decrement the first thumb from a control (`phx-click`).
-
-  ```heex
-  <.action phx-click={Corex.Slider.decrement("my-slider")}>-</.action>
-  ```
-  """)
+  api_doc("Decrement the first thumb from a control (`phx-click`).")
 
   @spec decrement(String.t()) :: Phoenix.LiveView.JS.t()
   @spec decrement(String.t(), integer()) :: Phoenix.LiveView.JS.t()
@@ -1014,22 +765,10 @@ defmodule Corex.Slider do
   def decrement(slider_id) when is_binary(slider_id), do: decrement(slider_id, 0)
 
   def decrement(slider_id, index) when is_binary(slider_id) and is_integer(index) do
-    JS.dispatch("corex:slider:decrement",
-      to: Selectors.css_id(slider_id),
-      detail: %{index: index},
-      bubbles: false
-    )
+    Commands.dispatch(slider_id, "slider", :decrement, %{index: index})
   end
 
-  api_doc(~S"""
-  Decrement from `handle_event`. Optional thumb `index` (default 0).
-
-  ```elixir
-  def handle_event("dec", _, socket) do
-    {:noreply, Corex.Slider.decrement(socket, "my-slider")}
-  end
-  ```
-  """)
+  api_doc("Decrement from `handle_event`. Optional thumb `index` (default 0).")
 
   def decrement(socket, slider_id)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(slider_id) do
@@ -1039,7 +778,7 @@ defmodule Corex.Slider do
   def decrement(socket, slider_id, index)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(slider_id) and
              is_integer(index) do
-    LiveView.push_event(socket, "slider_decrement", %{id: slider_id, index: index})
+    Commands.push(socket, "slider", :decrement, %{id: slider_id, index: index})
   end
 
   @doc false
@@ -1048,48 +787,25 @@ defmodule Corex.Slider do
   @spec value(Phoenix.LiveView.Socket.t(), String.t(), keyword()) :: Phoenix.LiveView.Socket.t()
   def value(slider_id) when is_binary(slider_id), do: value(slider_id, [])
 
-  api_doc(~S"""
-  Read the current value from `phx-click`. Optional `respond_to:` `:server` (default), `:client`, or `:both`.
-
-  ```heex
-  <.action phx-click={Corex.Slider.value("my-slider", respond_to: :both)}>Read</.action>
-  <.slider id="my-slider" class="slider" value={45} name="volume" />
-  ```
-
-  ```javascript
-  document.getElementById("my-slider")?.dispatchEvent(
-    new CustomEvent("corex:slider:value", {
-      bubbles: false,
-      detail: { respond_to: "both" },
-    })
-  );
-  ```
-  """)
+  api_doc(
+    "Read the current value from `phx-click`. Optional `respond_to:` `:server` (default), `:client`, or `:both`."
+  )
 
   def value(slider_id, opts) when is_binary(slider_id) and is_list(opts) do
-    JS.dispatch("corex:slider:value",
-      to: Selectors.css_id(slider_id),
-      detail: respond_to_fields(opts),
-      bubbles: false
-    )
+    Commands.dispatch(slider_id, "slider", :value, respond_to_fields(opts))
   end
 
-  api_doc(~S"""
-  Read the value from `handle_event`. Same `respond_to` behavior as [`value/2`](#value/2).
-
-  ```elixir
-  def handle_event("read_volume", _, socket) do
-    {:noreply, Corex.Slider.value(socket, "my-slider", respond_to: :server)}
-  end
-  ```
-  """)
+  api_doc(
+    "Read the value from `handle_event`. Same `respond_to` behavior as [`value/2`](#value/2)."
+  )
 
   def value(socket, slider_id, opts \\ [])
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(slider_id) and
              is_list(opts) do
-    LiveView.push_event(
+    Commands.push(
       socket,
-      "slider_value",
+      "slider",
+      :value,
       Map.merge(%{id: slider_id}, respond_to_fields(opts))
     )
   end

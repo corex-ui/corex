@@ -78,7 +78,6 @@ defmodule Corex.AccordionTest do
             <Corex.Accordion.accordion
               id="acc1"
               items={@items}
-              controlled={true}
               value={["item-0"]}
               collapsible={false}
               multiple={true}
@@ -101,7 +100,7 @@ defmodule Corex.AccordionTest do
       assert html =~ "Custom Trigger T1"
       assert html =~ "Custom Content C1"
       assert html =~ "Icon"
-      assert html =~ "data-controlled"
+      refute html =~ "data-controlled"
     end
 
     test "renders manual trigger, content, and indicator slots without items" do

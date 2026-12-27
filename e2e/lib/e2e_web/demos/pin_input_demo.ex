@@ -468,80 +468,6 @@ defmodule E2eWeb.Demos.PinInputDemo do
   def form_phoenix_elixir, do: form_doc_controller_phoenix_elixir()
   def form_ecto_heex, do: form_doc_controller_ecto_heex()
   def form_ecto_elixir, do: form_doc_controller_ecto_elixir()
-  def form_code, do: form_native_heex()
-
-  def api_set_value_client_binding_code do
-    ~S"""
-    <.action phx-click={Corex.PinInput.set_value("pin-api-set-client", ["1", "2", "3", "4"])} class="button ui-size-sm">
-      Fill
-    </.action>
-    <.pin_input count={4} class="pin-input">
-      <:label>Code</:label>
-    </.pin_input>
-    """
-  end
-
-  def api_set_value_server_heex do
-    ~S"""
-    <.action phx-click="api_pin_set_value_server" class="button ui-size-sm">
-      Fill from server
-    </.action>
-    <.pin_input count={4} class="pin-input">
-      <:label>Code</:label>
-    </.pin_input>
-    """
-  end
-
-  def api_set_value_server_elixir do
-    ~S"""
-    def handle_event("api_pin_set_value_server", _params, socket) do
-      {:noreply,
-       Corex.PinInput.set_value(socket, "pin-api-set-server", ["1", "2", "3", "4"])}
-    end
-    """
-  end
-
-  def api_set_value_js_heex do
-    ~S"""
-    <.action
-      phx-click={JS.dispatch("corex:pin-input:set-value",
-        to: "#pin-api-set-js",
-        detail: %{value: ["1", "2", "3", "4"]},
-        bubbles: false
-      )}
-      class="button ui-size-sm"
-    >
-      Fill via dispatch
-    </.action>
-    <.pin_input count={4} class="pin-input">
-      <:label>Code</:label>
-    </.pin_input>
-    """
-  end
-
-  def api_set_value_js_js do
-    ~S"""
-    const el = document.getElementById("pin-api-set-js");
-    el?.dispatchEvent(
-      new CustomEvent("corex:pin-input:set-value", {
-        bubbles: false,
-        detail: { value: ["1", "2", "3", "4"] },
-      })
-    );
-    """
-  end
-
-  def api_set_value_js_ts do
-    ~S"""
-    const el: HTMLElement | null = document.getElementById("pin-api-set-js");
-    el?.dispatchEvent(
-      new CustomEvent<{ value: string[] }>("corex:pin-input:set-value", {
-        bubbles: false,
-        detail: { value: ["1", "2", "3", "4"] },
-      })
-    );
-    """
-  end
 
   def api_set_value_client_js_example(assigns) do
     ~H"""
@@ -578,64 +504,6 @@ defmodule E2eWeb.Demos.PinInputDemo do
     """
   end
 
-  def api_value_client_binding_code do
-    ~S"""
-    <.action phx-click={Corex.PinInput.value("pin-api-val-client")} class="button ui-size-sm">
-      Read value
-    </.action>
-    <.pin_input count={4} class="pin-input" value={["1", "2", "", ""]}>
-      <:label>Code</:label>
-    </.pin_input>
-    """
-  end
-
-  def api_value_server_heex do
-    ~S"""
-    <.action phx-click="api_pin_value_server" class="button ui-size-sm">
-      Read value (server)
-    </.action>
-    <.pin_input count={4} class="pin-input" value={["5", "6", "7", "8"]}>
-      <:label>Code</:label>
-    </.pin_input>
-    """
-  end
-
-  def api_value_server_elixir do
-    ~S"""
-    def handle_event("api_pin_value_server", _params, socket) do
-      {:noreply, Corex.PinInput.value(socket, "pin-api-val-server")}
-    end
-    """
-  end
-
-  def api_value_client_js_heex do
-    ~S"""
-    <.action
-      phx-click={JS.dispatch("corex:pin-input:value", to: "#pin-api-val-js", detail: %{}, bubbles: false)}
-      class="button ui-size-sm"
-    >
-      Read via dispatch
-    </.action>
-    <.pin_input count={4} class="pin-input" value={["1", "0", "0", "0"]}>
-      <:label>Code</:label>
-    </.pin_input>
-    """
-  end
-
-  def api_value_client_js_js do
-    ~S"""
-    const el = document.getElementById("pin-api-val-js");
-    el?.dispatchEvent(new CustomEvent("corex:pin-input:value", { bubbles: false, detail: {} }));
-    """
-  end
-
-  def api_value_client_js_ts do
-    ~S"""
-    const el: HTMLElement | null = document.getElementById("pin-api-val-js");
-    el?.dispatchEvent(new CustomEvent("corex:pin-input:value", { bubbles: false, detail: {} }));
-    """
-  end
-
   def api_value_client_js_example(assigns) do
     ~H"""
     <div class="flex flex-wrap gap-space-sm mb-space-lg">
@@ -649,36 +517,6 @@ defmodule E2eWeb.Demos.PinInputDemo do
     <.pin_input id={@id} count={4} class="pin-input" value={["1", "0", "0", "0"]}>
       <:label>Code</:label>
     </.pin_input>
-    """
-  end
-
-  def api_clear_client_binding_code do
-    ~S"""
-    <.action phx-click={Corex.PinInput.clear("pin-api-clear-client")} class="button ui-size-sm">
-      Clear
-    </.action>
-    <.pin_input count={4} class="pin-input" value={["9", "9", "9", "9"]}>
-      <:label>Code</:label>
-    </.pin_input>
-    """
-  end
-
-  def api_clear_server_heex do
-    ~S"""
-    <.action phx-click="api_pin_clear_server" class="button ui-size-sm">
-      Clear from server
-    </.action>
-    <.pin_input count={4} class="pin-input" value={["1", "1", "1", "1"]}>
-      <:label>Code</:label>
-    </.pin_input>
-    """
-  end
-
-  def api_clear_server_elixir do
-    ~S"""
-    def handle_event("api_pin_clear_server", _params, socket) do
-      {:noreply, Corex.PinInput.clear(socket, "pin-api-clear-server")}
-    end
     """
   end
 
@@ -848,82 +686,6 @@ defmodule E2eWeb.Demos.PinInputDemo do
     """
   end
 
-  def styling_variant_code do
-    """
-    <.pin_input count={4} class="pin-input" value={["1", "2", "", ""]}>
-      <:label>Subtle (default)</:label>
-    </.pin_input>
-    <.pin_input count={4} class="pin-input ui-solid" value={["1", "2", "", ""]}>
-      <:label>Solid</:label>
-    </.pin_input>
-
-    """
-  end
-
-  def styling_variant_example(assigns) do
-    _ = assigns
-
-    ~H"""
-    <div class="flex flex-wrap gap-space-xl items-start">
-      <.pin_input
-        id="pin-input-style-variant-subtle"
-        count={4}
-        class="pin-input"
-        value={["1", "2", "", ""]}
-      >
-        <:label>Subtle (default)</:label>
-      </.pin_input>
-      <.pin_input
-        id="pin-input-style-variant-solid"
-        count={4}
-        class="pin-input ui-solid"
-        value={["1", "2", "", ""]}
-      >
-        <:label>Solid</:label>
-      </.pin_input>
-    </div>
-    """
-  end
-
-  def styling_variant_matrix_code do
-    for semantic <- DemoScales.styling_semantic_axis_steps("pin-input"),
-        variant <- DemoScales.styling_variant_axis_steps("pin-input") do
-      class = DemoScales.join_matrix_modifiers("pin-input", semantic.modifier, variant.modifier)
-
-      """
-      <.pin_input count={4} class="#{class}" value={["1", "2", "", ""]}>
-        <:label>#{semantic.label}</:label>
-      </.pin_input>
-      """
-    end
-    |> DemoScales.join_code()
-  end
-
-  def styling_variant_matrix_example(assigns) do
-    assigns =
-      assigns
-      |> assign(:matrix_semantics, DemoScales.styling_semantic_axis_steps("pin-input"))
-      |> assign(:matrix_variants, DemoScales.styling_variant_axis_steps("pin-input"))
-
-    ~H"""
-    <div class="w-full overflow-x-auto scrollbar scrollbar--sm">
-      <div class="grid grid-cols-4 gap-space items-start min-w-max">
-        <div :for={{semantic, semantic_index} <- Enum.with_index(@matrix_semantics)} class="contents">
-          <.pin_input
-            :for={{variant, variant_index} <- Enum.with_index(@matrix_variants)}
-            id={"pin-input-matrix-#{semantic_index}-#{variant_index}"}
-            count={4}
-            class={DemoScales.join_matrix_modifiers("pin-input", semantic.modifier, variant.modifier)}
-            value={["1", "2", "", ""]}
-          >
-            <:label>{semantic.label}</:label>
-          </.pin_input>
-        </div>
-      </div>
-    </div>
-    """
-  end
-
   def styling_size_code do
     """
     <.pin_input count={4} class="pin-input ui-size-sm" value={["1", "2", "", ""]}>
@@ -1073,22 +835,6 @@ defmodule E2eWeb.Demos.PinInputDemo do
     |> DemoScales.join_code()
   end
 
-  def styling_max_width_code do
-    label = styling_label_code()
-
-    DemoScales.max_width_variants("pin-input")
-    |> Enum.map(fn %{modifier: modifier} ->
-      class = DemoScales.join_modifiers("pin-input", modifier)
-
-      """
-      <.pin_input count={4} class="#{class}" value={["1", "2", "", ""]}>
-      #{label}
-      </.pin_input>
-      """
-    end)
-    |> DemoScales.join_code()
-  end
-
   def styling_width_example(assigns) do
     assigns = assign(assigns, :width_variants, DemoScales.width_layout_variants("pin-input"))
 
@@ -1098,26 +844,6 @@ defmodule E2eWeb.Demos.PinInputDemo do
         <p class="typo ui-size-sm font-medium">{variant.label}</p>
         <.pin_input
           id={"pin-input-style-width-#{variant.id}"}
-          count={4}
-          class={DemoScales.join_modifiers("pin-input", variant.modifier)}
-          value={["1", "2", "", ""]}
-        >
-          <:label>Code</:label>
-        </.pin_input>
-      </div>
-    </div>
-    """
-  end
-
-  def styling_max_width_example(assigns) do
-    assigns = assign(assigns, :max_width_variants, DemoScales.max_width_variants("pin-input"))
-
-    ~H"""
-    <div {DemoScales.preview_scroll_attrs()}>
-      <div :for={variant <- @max_width_variants} class="flex flex-col gap-space-sm">
-        <p class="typo ui-size-sm font-medium">{variant.label}</p>
-        <.pin_input
-          id={"pin-input-style-max-#{variant.id}"}
           count={4}
           class={DemoScales.join_modifiers("pin-input", variant.modifier)}
           value={["1", "2", "", ""]}
@@ -1182,6 +908,167 @@ defmodule E2eWeb.Demos.PinInputDemo do
         <:error>Invalid code</:error>
       </.pin_input>
     </div>
+    """
+  end
+
+  def api_clear_client_binding_code do
+    ~S"""
+    <.action phx-click={Corex.PinInput.clear("pin-api-clear-client")} class="button ui-size-sm">
+      Clear
+    </.action>
+    <.pin_input count={4} class="pin-input" value={["9", "9", "9", "9"]}>
+      <:label>Code</:label>
+    </.pin_input>
+    """
+  end
+
+  def api_clear_server_elixir do
+    ~S"""
+    def handle_event("api_pin_clear_server", _params, socket) do
+      {:noreply, Corex.PinInput.clear(socket, "pin-api-clear-server")}
+    end
+    """
+  end
+
+  def api_clear_server_heex do
+    ~S"""
+    <.action phx-click="api_pin_clear_server" class="button ui-size-sm">
+      Clear from server
+    </.action>
+    <.pin_input count={4} class="pin-input" value={["1", "1", "1", "1"]}>
+      <:label>Code</:label>
+    </.pin_input>
+    """
+  end
+
+  def api_set_value_client_binding_code do
+    ~S"""
+    <.action phx-click={Corex.PinInput.set_value("pin-api-set-client", ["1", "2", "3", "4"])} class="button ui-size-sm">
+      Fill
+    </.action>
+    <.pin_input count={4} class="pin-input">
+      <:label>Code</:label>
+    </.pin_input>
+    """
+  end
+
+  def api_set_value_js_heex do
+    ~S"""
+    <.action
+      phx-click={JS.dispatch("corex:pin-input:set-value",
+        to: "#pin-api-set-js",
+        detail: %{value: ["1", "2", "3", "4"]},
+        bubbles: false
+      )}
+      class="button ui-size-sm"
+    >
+      Fill via dispatch
+    </.action>
+    <.pin_input count={4} class="pin-input">
+      <:label>Code</:label>
+    </.pin_input>
+    """
+  end
+
+  def api_set_value_js_js do
+    ~S"""
+    const el = document.getElementById("pin-api-set-js");
+    el?.dispatchEvent(
+      new CustomEvent("corex:pin-input:set-value", {
+        bubbles: false,
+        detail: { value: ["1", "2", "3", "4"] },
+      })
+    );
+    """
+  end
+
+  def api_set_value_js_ts do
+    ~S"""
+    const el: HTMLElement | null = document.getElementById("pin-api-set-js");
+    el?.dispatchEvent(
+      new CustomEvent<{ value: string[] }>("corex:pin-input:set-value", {
+        bubbles: false,
+        detail: { value: ["1", "2", "3", "4"] },
+      })
+    );
+    """
+  end
+
+  def api_set_value_server_elixir do
+    ~S"""
+    def handle_event("api_pin_set_value_server", _params, socket) do
+      {:noreply,
+       Corex.PinInput.set_value(socket, "pin-api-set-server", ["1", "2", "3", "4"])}
+    end
+    """
+  end
+
+  def api_set_value_server_heex do
+    ~S"""
+    <.action phx-click="api_pin_set_value_server" class="button ui-size-sm">
+      Fill from server
+    </.action>
+    <.pin_input count={4} class="pin-input">
+      <:label>Code</:label>
+    </.pin_input>
+    """
+  end
+
+  def api_value_client_binding_code do
+    ~S"""
+    <.action phx-click={Corex.PinInput.value("pin-api-val-client")} class="button ui-size-sm">
+      Read value
+    </.action>
+    <.pin_input count={4} class="pin-input" value={["1", "2", "", ""]}>
+      <:label>Code</:label>
+    </.pin_input>
+    """
+  end
+
+  def api_value_client_js_heex do
+    ~S"""
+    <.action
+      phx-click={JS.dispatch("corex:pin-input:value", to: "#pin-api-val-js", detail: %{}, bubbles: false)}
+      class="button ui-size-sm"
+    >
+      Read via dispatch
+    </.action>
+    <.pin_input count={4} class="pin-input" value={["1", "0", "0", "0"]}>
+      <:label>Code</:label>
+    </.pin_input>
+    """
+  end
+
+  def api_value_client_js_js do
+    ~S"""
+    const el = document.getElementById("pin-api-val-js");
+    el?.dispatchEvent(new CustomEvent("corex:pin-input:value", { bubbles: false, detail: {} }));
+    """
+  end
+
+  def api_value_client_js_ts do
+    ~S"""
+    const el: HTMLElement | null = document.getElementById("pin-api-val-js");
+    el?.dispatchEvent(new CustomEvent("corex:pin-input:value", { bubbles: false, detail: {} }));
+    """
+  end
+
+  def api_value_server_elixir do
+    ~S"""
+    def handle_event("api_pin_value_server", _params, socket) do
+      {:noreply, Corex.PinInput.value(socket, "pin-api-val-server")}
+    end
+    """
+  end
+
+  def api_value_server_heex do
+    ~S"""
+    <.action phx-click="api_pin_value_server" class="button ui-size-sm">
+      Read value (server)
+    </.action>
+    <.pin_input count={4} class="pin-input" value={["5", "6", "7", "8"]}>
+      <:label>Code</:label>
+    </.pin_input>
     """
   end
 end

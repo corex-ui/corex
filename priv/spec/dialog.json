@@ -88,5 +88,55 @@
       },
       "id": "{{id}}:close-trigger"
     }
+  },
+  "props": {
+    "aria-label": {
+      "attr": "aria-label",
+      "kind": "string",
+      "assign": "aria_label"
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "modal": {
+      "attr": "modal",
+      "kind": "string",
+      "assign": "modal"
+    },
+    "open": {
+      "attr": "open",
+      "kind": "boolean",
+      "assign": "open",
+      "defaultAttr": "defaultOpen",
+      "control": true,
+      "default": false
+    },
+    "parentId": {
+      "attr": "parentId",
+      "kind": "string",
+      "assign": "parent_id"
+    },
+    "role": {
+      "attr": "role",
+      "kind": "string",
+      "assign": "role"
+    },
+    "triggerValue": {
+      "attr": "triggerValue",
+      "kind": "string",
+      "assign": "trigger_value",
+      "defaultAttr": "defaultTriggerValue",
+      "control": true
+    }
+  },
+  "commands": {
+    "set_open": {
+      "api": "setOpen",
+      "payload": [
+        "open"
+      ]
+    }
   }
 }

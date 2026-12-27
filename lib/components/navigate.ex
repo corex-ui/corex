@@ -30,33 +30,8 @@ defmodule Corex.Navigate do
   </.navigate>
   ```
 
-  ## Style
-
-  If you wish to use the default Corex styling, you can use the `link` class on the component.
-  This requires the `corex_design` dependency and `mix corex.design.build`; import the component css file.
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  You can then use modifiers
-
-  ```heex
-  <.navigate class="link ui-accent ui-size-lg">
-  ```
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Variant** (`ui-solid`, `ui-nav`), **Size** (`ui-size-sm` … `ui-size-xl`). See the [modifier guide](modifiers.html).
-
-  Variant modifiers control link surface treatment. Default is subtle (underline). Add `ui-solid` for a pill fill, or `ui-nav` for chrome-less navigation (ink color, no underline, `aria-current` weight and color).
-
-  | Variant | Treatment |
-  | ------- | --------- |
-  | Subtle (default) | Underline |
-  | Solid | Pill fill |
-  | Nav | No underline, ink hover, current via `aria-current` |
-
+  Events, forms, API, and styling live in the [navigate guide](components/navigate.html).
   """
-
   @doc type: :component
   use Phoenix.Component
 

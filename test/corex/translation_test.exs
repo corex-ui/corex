@@ -12,7 +12,6 @@ defmodule Corex.TranslationTest do
   alias Corex.SampleTranslation
   alias Corex.Toast.Action
   alias Corex.Translation
-  alias Phoenix.LiveView.JS
 
   describe "Corex.Translation.resolve_with_overrides/3" do
     test "ignores nil and empty overrides" do
@@ -51,16 +50,15 @@ defmodule Corex.TranslationTest do
 
   describe "Corex.Toast.Action" do
     test "builds struct with required keys and optional class" do
-      js = JS.push("evt")
-      action = %Action{label: "Undo", js: js, class: "toast-action"}
+      action = %Action{label: "Undo", event: "evt", class: "toast-action"}
       assert action.label == "Undo"
       assert action.class == "toast-action"
-      assert %JS{} = action.js
+      assert action.event == "evt"
     end
 
     test "enforces keys" do
       assert_raise ArgumentError, fn ->
-        struct!(Action, label: "only")
+        struct!(Action, event: "evt")
       end
     end
   end

@@ -294,7 +294,6 @@ defmodule Corex.TabsTest do
         id: "test-tabs",
         dir: nil,
         orientation: "horizontal",
-        controlled: false,
         value: nil,
         on_value_change: nil,
         on_value_change_client: nil,
@@ -310,7 +309,6 @@ defmodule Corex.TabsTest do
         id: "test-tabs",
         dir: "rtl",
         orientation: "horizontal",
-        controlled: false,
         value: nil,
         on_value_change: nil,
         on_value_change_client: nil,
@@ -324,7 +322,6 @@ defmodule Corex.TabsTest do
     test "returns props when uncontrolled" do
       assigns = %{
         id: "test-tabs",
-        controlled: false,
         value: "tab-1",
         orientation: "vertical",
         dir: "ltr",
@@ -335,14 +332,13 @@ defmodule Corex.TabsTest do
       }
 
       result = Connect.props(assigns)
-      assert result["data-default-value"] == "tab-1"
-      assert result["data-value"] == nil
+      assert result["data-value"] == "tab-1"
+      assert result["data-default-value"] == nil
     end
 
     test "returns props when controlled" do
       assigns = %{
         id: "test-tabs",
-        controlled: true,
         value: "tab-1",
         orientation: "vertical",
         dir: "ltr",

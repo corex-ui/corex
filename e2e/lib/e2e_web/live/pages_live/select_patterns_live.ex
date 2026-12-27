@@ -90,7 +90,6 @@ defmodule E2eWeb.SelectPatternsLive do
             <.select
               id="select-patterns-controlled"
               class="select"
-              controlled
               value={@value}
               items={@items}
               on_value_change="value_changed"

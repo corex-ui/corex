@@ -1,29 +1,30 @@
 import {
-  stripZagSubmitNames
-} from "./chunks/chunk-VGUWRO4T.mjs";
-import {
   getPlacement,
   getPlacementDetails,
   getPlacementStyles
-} from "./chunks/chunk-YC7JDNXY.mjs";
+} from "./chunks/chunk-PL3R4V7E.mjs";
 import {
   getDismissableLayerAttrs,
   getDismissableLayerStyle,
   isDismissable,
   trackDismissableElement
-} from "./chunks/chunk-MS556G77.mjs";
+} from "./chunks/chunk-XZWD6BGR.mjs";
 import {
   recordCursor,
   restoreCursor,
   setCaretToEnd
-} from "./chunks/chunk-744JC3ZM.mjs";
-import "./chunks/chunk-QW53NIRO.mjs";
+} from "./chunks/chunk-AYOJ76DH.mjs";
+import "./chunks/chunk-W7YX3QUV.mjs";
+import {
+  setArrayValues,
+  stripZagSubmitNames
+} from "./chunks/chunk-57I6UAAW.mjs";
 import {
   readPositioningOptions
-} from "./chunks/chunk-AHOFB7YW.mjs";
+} from "./chunks/chunk-6XBXV72O.mjs";
 import {
   createLiveRegion
-} from "./chunks/chunk-LOSW7PLQ.mjs";
+} from "./chunks/chunk-N7RO4C6C.mjs";
 import {
   firstSelectedValue,
   initCollectionItems,
@@ -33,7 +34,7 @@ import {
   redirectCollectionItem,
   refreshItemsIfChanged,
   zagListCollectionConfig
-} from "./chunks/chunk-M3AV7ZSA.mjs";
+} from "./chunks/chunk-GK7YGSJZ.mjs";
 import {
   createListCollection,
   createListNavigation,
@@ -44,56 +45,46 @@ import {
   resolveSelectedItems,
   selectAllValues,
   toggleSelectAll
-} from "./chunks/chunk-A2K7H5C6.mjs";
-import "./chunks/chunk-C6S26R7F.mjs";
+} from "./chunks/chunk-Y6C3YNLM.mjs";
+import "./chunks/chunk-ORB3TABY.mjs";
 import "./chunks/chunk-4YBCP5B3.mjs";
 import "./chunks/chunk-WE5UQLGX.mjs";
 import {
-  mountStringListBinding,
-  readUpdatedServerStringList
-} from "./chunks/chunk-PDUCMOD3.mjs";
-import {
   scrollIntoView,
   scrollToNearest
-} from "./chunks/chunk-HPKGPDNM.mjs";
-import "./chunks/chunk-LGQNYI4H.mjs";
-import "./chunks/chunk-IAMLXHUD.mjs";
+} from "./chunks/chunk-YDKKHXY5.mjs";
+import "./chunks/chunk-PQ7TNQFE.mjs";
+import "./chunks/chunk-CP6JUCUQ.mjs";
 import {
   getInteractionModality,
   setInteractionModality,
   trackFocusVisible
-} from "./chunks/chunk-TQP7BMWF.mjs";
+} from "./chunks/chunk-Q3U7LV3R.mjs";
 import {
   markUsed,
-  setArrayValues,
   syncFormInput
-} from "./chunks/chunk-Z7OL3SC3.mjs";
+} from "./chunks/chunk-C4HPXJE2.mjs";
 import {
   dispatchInputValueEvent,
   trackFormControl
-} from "./chunks/chunk-GH2BSGY6.mjs";
-import "./chunks/chunk-WRY7JOVA.mjs";
-import "./chunks/chunk-SI5TSDRV.mjs";
+} from "./chunks/chunk-HB7DKNR2.mjs";
+import "./chunks/chunk-PXDJQMJH.mjs";
 import {
   trackRenderedParts
-} from "./chunks/chunk-PQOQYG4U.mjs";
-import {
-  idMatches,
-  notifyChange,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-WHJHXKLB.mjs";
 import {
   AnimationFrame,
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
   addOrRemove,
   ariaAttr,
+  bindProps,
   canPushEvent,
   clickIfLink,
   corexPart,
   createAnatomy,
   createSharedMutationObserver,
-  createZagLiveHook,
   dataAttr,
   ensure,
   escapeSelectorValue,
@@ -104,6 +95,7 @@ import {
   getModifierKeys,
   getString,
   getStringList,
+  idMatches,
   isAnchorElement,
   isAndroid,
   isApple,
@@ -116,15 +108,21 @@ import {
   match,
   mergeWithDefault,
   nextTick,
+  notifyChange,
   partSelector,
   query,
   queryAll,
   raf,
+  readPayloadId,
+  readUpdatedProps,
+  requireBindings,
   setup,
   templatesContentRoot,
   visuallyHiddenStyle,
-  warn
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  warn,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+combobox@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/combobox/dist/combobox.anatomy.mjs
 var anatomy = createAnatomy("combobox").parts("empty", "root", "clearTrigger", "content", "control", "input", "item", "itemGroup", "itemGroupLabel", "itemIndicator", "itemText", "label", "list", "positioner", "separator", "trigger", "chipGroup", "chip", "chipRemoveTrigger", "hiddenInput");
@@ -2521,7 +2519,7 @@ var Combobox = class extends Component {
   initMachine(props) {
     const getCollection = () => this.getCollection();
     return new VanillaMachine(machine, {
-      ...props,
+      ...withSpecIds("combobox", props),
       get collection() {
         return getCollection();
       },
@@ -2819,6 +2817,7 @@ var Combobox = class extends Component {
     this.spreadProps(root, this.api.getRootProps());
     const hiddenInput = this.queryPart(corexPart("combobox", "hidden-input"));
     if (hiddenInput) {
+      this.spreadProps(hiddenInput, this.api.getHiddenInputProps());
       const valueStr = this.hiddenInputValue();
       if (hiddenInput.value !== valueStr) hiddenInput.value = valueStr;
       if (getString(this.el, "submitName")) {
@@ -2826,7 +2825,7 @@ var Combobox = class extends Component {
         hiddenInput.removeAttribute("form");
       }
     }
-    stripZagSubmitNames(this.el, "combobox", ["hidden-input", "input"]);
+    stripZagSubmitNames(this.el, "combobox", ["input"]);
     const staticParts = [
       [parts2.label, () => this.api.getLabelProps()],
       [parts2.control, () => this.api.getControlProps()],
@@ -2854,6 +2853,10 @@ var Combobox = class extends Component {
 };
 
 // hooks/combobox.ts
+var BINDINGS = requireBindings(SPEC_BINDINGS["combobox"], "combobox");
+function comboboxValueBinding(el) {
+  return bindProps(el, BINDINGS);
+}
 var parts3 = anatomy.build();
 function formatComboboxHiddenValue(el, values) {
   const list = values.map((v) => String(v));
@@ -2907,29 +2910,11 @@ function optionalBooleanProp(el, key) {
   if (value === void 0) return {};
   return { [key]: value };
 }
-function comboboxDomIds(id) {
-  return {
-    root: `combobox:${id}`,
-    label: `combobox:${id}:label`,
-    control: `combobox:${id}:control`,
-    input: `combobox:${id}:input`,
-    trigger: `combobox:${id}:toggle-btn`,
-    clearTrigger: `combobox:${id}:clear-btn`,
-    positioner: `combobox:${id}:popper`,
-    content: `combobox:${id}:content`,
-    list: `combobox:${id}:list`,
-    hiddenInput: `${id}-hidden-value`,
-    item: (value) => `combobox:${id}:option:${value}`,
-    itemGroup: (groupId) => `combobox:${id}:optgroup:${groupId}`,
-    itemGroupLabel: (groupId) => `combobox:${id}:optgroup-label:${groupId}`
-  };
-}
 function buildComboboxProps(el, pushEvent, canPush, liveSocket, getCombobox, markFieldTouched) {
   const redirectOn = getBoolean(el, "redirect");
   const selectionBehavior = getString(el, "selectionBehavior") ?? "replace";
   return {
     id: el.id,
-    ids: comboboxDomIds(el.id),
     disabled: getBoolean(el, "disabled"),
     placeholder: getString(el, "placeholder"),
     alwaysSubmitOnEnter: getBoolean(el, "alwaysSubmitOnEnter"),
@@ -3046,9 +3031,10 @@ function comboboxMachineDomPropsForUpdate(el, pushEvent, canPush, liveSocket, ge
   delete rest.onSelect;
   return rest;
 }
-var ComboboxHook = createZagLiveHook({
+var ComboboxHook = zagHook({
   key: "combobox",
-  controlledKeys: ["value"],
+  scope: "combobox",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -3073,7 +3059,7 @@ var ComboboxHook = createZagLiveHook({
         () => comboboxRef,
         markFieldTouched
       ),
-      ...mountStringListBinding(el)
+      ...bindProps(el, BINDINGS)
     };
     const combobox = new Combobox(el, props, allItems, hasGroups);
     comboboxRef = combobox;
@@ -3083,11 +3069,11 @@ var ComboboxHook = createZagLiveHook({
     dom.add("corex:combobox:set-open", (event) => {
       combobox.api.setOpen(event.detail.open);
     });
-    server.add("combobox_set_value", (payload) => {
+    server.add("corex:combobox:set-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       combobox.api.setValue(payload.value);
     });
-    server.add("combobox_set_open", (payload) => {
+    server.add("corex:combobox:set-open", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       if (typeof payload.open !== "boolean") return;
       combobox.api.setOpen(payload.open);
@@ -3103,7 +3089,7 @@ var ComboboxHook = createZagLiveHook({
     const membershipChanged = itemsChanged && prevMembership !== nextMembership;
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
-    const valuePatch = readUpdatedServerStringList(hook.el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(hook.el, BINDINGS, hook.beforeAttrs);
     const propsApplied = combobox.updateProps(
       {
         ...comboboxMachineDomPropsForUpdate(
@@ -3133,7 +3119,7 @@ var ComboboxHook = createZagLiveHook({
 });
 export {
   ComboboxHook as Combobox,
-  mountStringListBinding as comboboxValueBinding,
+  comboboxValueBinding,
   formatComboboxHiddenValue,
   selectedItemLabel,
   syncComboboxHiddenInputForPhoenix,

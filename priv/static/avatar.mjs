@@ -1,23 +1,24 @@
-import "./chunks/chunk-PQOQYG4U.mjs";
-import {
-  createValueEmitter,
-  idMatches,
-  notifyChange,
-  parseRespondTo,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+import "./chunks/chunk-WHJHXKLB.mjs";
 import {
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
   canPushEvent,
   corexPart,
   createAnatomy,
   createMachine,
   createSharedMutationObserver,
-  createZagLiveHook,
+  createValueEmitter,
   getString,
-  partSelector
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  idMatches,
+  notifyChange,
+  parseRespondTo,
+  partSelector,
+  readPayloadId,
+  specBind,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+avatar@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/avatar/dist/avatar.anatomy.mjs
 var anatomy = createAnatomy("avatar").parts("root", "image", "fallback");
@@ -180,7 +181,7 @@ function hasLoaded(image) {
 var parts2 = anatomy.build();
 var Avatar = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("avatar", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -214,8 +215,10 @@ function setAvatarSrc(root, src) {
 function statusPayload(el, details) {
   return { id: el.id, status: details.status };
 }
-var AvatarHook = createZagLiveHook({
+var AvatarHook = zagHook({
   key: "avatar",
+  scope: "avatar",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -223,6 +226,7 @@ var AvatarHook = createZagLiveHook({
     const initialSrc = getString(el, "src");
     const zag = new Avatar(el, {
       id: el.id,
+      ...specBind("avatar", el, SPEC_BINDINGS["avatar"]),
       dir: getString(el, "dir"),
       onStatusChange: (details) => {
         const flat = statusPayload(el, details);
@@ -241,8 +245,8 @@ var AvatarHook = createZagLiveHook({
       { el, pushEvent, canPushServer: canPush },
       {
         getPayload: () => ({ id: el.id, loaded: zag.api.loaded }),
-        serverEventName: "avatar_loaded_response",
-        domEventName: "avatar-loaded"
+        serverEventName: "corex:avatar:loaded-response",
+        domEventName: "corex:avatar:loaded"
       }
     );
     dom.add("corex:avatar:set-src", (event) => {
@@ -255,13 +259,13 @@ var AvatarHook = createZagLiveHook({
     dom.add("corex:avatar:loaded", (event) => {
       emitLoaded(parseRespondTo(event.detail));
     });
-    server.add("avatar_set_src", (payload) => {
+    server.add("corex:avatar:set-src", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       setAvatarSrc(el, payload.src);
       hook.lastSrc = payload.src;
       el.dataset.src = payload.src;
     });
-    server.add("avatar_loaded", (payload) => {
+    server.add("corex:avatar:loaded", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitLoaded(parseRespondTo(payload));
     });

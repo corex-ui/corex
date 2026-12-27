@@ -509,7 +509,6 @@ defmodule E2eWeb.DataTablePatternsLive do
                 count={@pattern_db_total}
                 page={@pattern_db_page}
                 page_size={@pattern_db_page_size}
-                controlled
                 on_page_change="pattern_db_page"
               >
                 <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>

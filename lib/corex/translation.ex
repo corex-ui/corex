@@ -115,6 +115,21 @@ defmodule Corex.Translation do
   def take("", default), do: default
   def take(value, _default), do: value
 
+  @doc "Encodes a resolved translation struct as a `data-translation` JSON payload."
+  @spec dataset_json(term()) :: String.t() | nil
+  def dataset_json(%{__struct__: module} = translation) do
+    translation
+    |> module.to_camel_map()
+    |> Enum.reject(fn {_, v} -> v in [nil, ""] end)
+    |> Map.new()
+    |> then(fn
+      map when map_size(map) == 0 -> nil
+      map -> Corex.Dataset.encode_json(map)
+    end)
+  end
+
+  def dataset_json(_), do: nil
+
   @doc "Merges optional legacy attribute overrides into a resolved translation struct."
   @spec resolve_with_overrides(module(), term(), map()) :: struct()
   def resolve_with_overrides(module, partial, overrides \\ %{})

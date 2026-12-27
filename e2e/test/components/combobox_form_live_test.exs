@@ -20,12 +20,12 @@ defmodule E2eWeb.ComboboxFormLiveTest do
     |> form("#combobox-live-form-ecto")
     |> render_submit(%{"combobox_ecto" => %{"country" => "fra"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: country=fra",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: country=fra",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 end

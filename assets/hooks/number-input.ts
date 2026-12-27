@@ -14,7 +14,14 @@ import {
   mergeFormatOptions,
   resolveNumberInputSubmitValue,
 } from "../lib/number-input-format";
-import { bindProps, readUpdatedProps, numberFormat, type SpecBindings } from "../lib/prop-bindings";
+import {
+  bindProps,
+  readUpdatedProps,
+  numberFormat,
+  type SpecBindings,
+  requireBindings,
+} from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 import {
   notifyChange,
   emitResponse,
@@ -23,8 +30,8 @@ import {
   parseRespondTo,
   type RespondTo,
 } from "../lib/respond-to";
-import { markUsed, syncFormInput, dispatchFormInputEvents } from "../lib/phoenix-form-bridge";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { markUsed, syncFormInput, dispatchFormInputEvents } from "../lib/form/scalar";
+import { zagHook } from "../lib/zag-hook";
 
 type NumberInputMachineState = {
   focused: boolean;
@@ -106,23 +113,13 @@ function setZagValue(zag: NumberInput, value: number | string): void {
  * bound to a form field.
  */
 function numberBindings(): SpecBindings {
-  return {
-    bindings: [
-      {
-        prop: "value",
-        attr: "value",
-        defaultAttr: "defaultValue",
-        kind: "number",
-        formFieldSync: true,
-      },
-    ],
-  };
+  return requireBindings(SPEC_BINDINGS["number-input"], "number-input");
 }
 
 function initialDisplayValue(el: HTMLElement): string {
   const step = getNumber(el, "step") ?? 1;
   const raw =
-    (getBoolean(el, "controlled") || getBoolean(el, "formField")
+    (el.dataset.value !== undefined || getBoolean(el, "formField")
       ? getString(el, "value")
       : getString(el, "defaultValue")) ?? "";
   return raw === "" ? "" : numberFormat(step)(raw);
@@ -203,9 +200,10 @@ function numberInputPropsForUpdate(el: HTMLElement): Partial<Props> {
   };
 }
 
-const NumberInputHook = createZagLiveHook<NumberInputHookState, NumberInput>({
+const NumberInputHook = zagHook<NumberInputHookState, NumberInput>({
   key: "numberInput",
-  controlledKeys: ["value", "defaultValue"],
+  scope: "number-input",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     hook.fieldTouched = getBoolean(el, "fieldUsed") === true;
@@ -222,10 +220,10 @@ const NumberInputHook = createZagLiveHook<NumberInputHookState, NumberInput>({
         respondTo,
         canPushServer: canPush(),
         pushEvent,
-        serverEventName: "number_input_state_response",
+        serverEventName: "corex:number-input:state-response",
         serverPayload: { id: el.id, ...snapshot },
         el,
-        domEventName: "number-input-state",
+        domEventName: "corex:number-input:state",
         domDetail: { id: el.id, ...snapshot },
       });
     };
@@ -264,44 +262,44 @@ const NumberInputHook = createZagLiveHook<NumberInputHookState, NumberInput>({
       emitState(parseRespondTo(event.detail));
     });
 
-    server.add("number_input_set_value", (payload: { id?: string; value: number }) => {
+    server.add("corex:number-input:set-value", (payload: { id?: string; value: number }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       if (typeof payload.value === "number" && !Number.isNaN(payload.value)) {
         setZagValue(zag, payload.value);
       }
     });
 
-    server.add("number_input_clear_value", (payload: { id?: string }) => {
+    server.add("corex:number-input:clear-value", (payload: { id?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.clearValue();
     });
 
-    server.add("number_input_increment", (payload: { id?: string }) => {
+    server.add("corex:number-input:increment", (payload: { id?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.increment();
     });
 
-    server.add("number_input_decrement", (payload: { id?: string }) => {
+    server.add("corex:number-input:decrement", (payload: { id?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.decrement();
     });
 
-    server.add("number_input_set_to_min", (payload: { id?: string }) => {
+    server.add("corex:number-input:set-to-min", (payload: { id?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.setToMin();
     });
 
-    server.add("number_input_set_to_max", (payload: { id?: string }) => {
+    server.add("corex:number-input:set-to-max", (payload: { id?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.setToMax();
     });
 
-    server.add("number_input_focus", (payload: { id?: string }) => {
+    server.add("corex:number-input:focus", (payload: { id?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.focus();
     });
 
-    server.add("number_input_state", (payload: { id?: string; respond_to?: string }) => {
+    server.add("corex:number-input:state", (payload: { id?: string; respond_to?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitState(parseRespondTo(payload));
     });

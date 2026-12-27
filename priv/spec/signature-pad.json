@@ -98,5 +98,55 @@
       },
       "id": "{{id}}:input"
     }
+  },
+  "props": {
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "paths": {
+      "attr": "paths",
+      "kind": "stringList",
+      "assign": "paths",
+      "defaultAttr": "defaultPaths",
+      "control": true,
+      "default": []
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "required": {
+      "attr": "required",
+      "kind": "boolean",
+      "assign": "required",
+      "default": false
+    }
+  },
+  "commands": {
+    "clear": {
+      "api": "clear",
+      "payload": []
+    }
   }
 }

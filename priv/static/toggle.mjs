@@ -1,26 +1,15 @@
 import {
-  bindProps,
-  readUpdatedProps
-} from "./chunks/chunk-DZOOJE2X.mjs";
-import "./chunks/chunk-SI5TSDRV.mjs";
-import {
-  idMatches,
-  notifyChange,
-  readPayloadId,
-  readPayloadPressed
-} from "./chunks/chunk-EAQ6WQNO.mjs";
-import {
   Component,
   VanillaMachine,
   canPushEvent,
   createAnatomy,
   createMachine,
-  createZagLiveHook,
   dataAttr,
-  getBoolean,
-  getDir,
-  getString
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  getString,
+  notifyChange,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+toggle@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toggle/dist/toggle.anatomy.mjs
 var anatomy = createAnatomy("toggle", ["root", "indicator"]);
@@ -113,7 +102,7 @@ var machine = createMachine({
 var parts2 = anatomy.build();
 var Toggle = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("toggle", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -130,73 +119,31 @@ var Toggle = class extends Component {
 };
 
 // hooks/toggle.ts
-var BINDINGS = {
-  bindings: [{ prop: "pressed", attr: "pressed", defaultAttr: "defaultPressed", kind: "boolean" }]
-};
 function pressedChangePayload(el, pressed) {
   return {
     id: el.id,
     pressed
   };
 }
-var ToggleHook = createZagLiveHook({
+var ToggleHook = zagHook({
+  scope: "toggle",
   key: "toggle",
-  controlledKeys: ["pressed"],
-  mount(hook, { dom, server }) {
-    const el = hook.el;
+  component: Toggle,
+  props(el, hook) {
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
-    const toggle = new Toggle(el, {
-      id: el.id,
-      ...bindProps(el, BINDINGS),
-      disabled: getBoolean(el, "disabled"),
-      dir: getDir(el),
+    return {
       onPressedChange: (details) => {
-        const pressed = details.pressed;
         notifyChange({
           el,
           canPushServer: canPush(),
           pushEvent,
-          payload: pressedChangePayload(el, pressed),
+          payload: pressedChangePayload(el, details.pressed),
           serverEventName: getString(el, "onPressedChange"),
           clientEventName: getString(el, "onPressedChangeClient")
         });
       }
-    });
-    dom.add("corex:toggle:set-pressed", (event) => {
-      const p = event.detail?.pressed;
-      if (typeof p === "boolean") toggle.api.setPressed(p);
-    });
-    dom.add("corex:toggle:toggle-pressed", () => {
-      toggle.api.setPressed(!toggle.api.pressed);
-    });
-    server.add("toggle_set_pressed", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      const pressed = readPayloadPressed(payload);
-      if (typeof pressed === "boolean") toggle.api.setPressed(pressed);
-    });
-    server.add("toggle_toggle_pressed", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      toggle.api.setPressed(!toggle.api.pressed);
-    });
-    server.add("toggle_pressed", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      if (!canPush()) return;
-      hook.pushEvent("toggle_pressed_response", {
-        id: el.id,
-        value: toggle.api.pressed
-      });
-    });
-    return toggle;
-  },
-  update(hook, toggle) {
-    const pressedPatch = readUpdatedProps(hook.el, BINDINGS, hook.beforeAttrs);
-    toggle.updateProps({
-      id: hook.el.id,
-      ...pressedPatch,
-      disabled: getBoolean(hook.el, "disabled"),
-      dir: getDir(hook.el)
-    });
+    };
   }
 });
 export {

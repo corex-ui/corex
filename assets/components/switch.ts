@@ -1,7 +1,7 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, anatomy, type Props, type Api } from "@zag-js/switch";
 import { Component, corexPart, type SchemaOf, withSpecIds } from "../lib/core";
-import { syncCheckableHiddenInput } from "../lib/checkable-form-sync";
+import { syncCheckableHiddenInput } from "../lib/form/scalar";
 
 type Schema = SchemaOf<typeof machine>;
 

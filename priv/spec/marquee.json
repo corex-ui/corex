@@ -60,5 +60,80 @@
       },
       "id": "{{id}}:item"
     }
+  },
+  "props": {
+    "autoFill": {
+      "attr": "autoFill",
+      "kind": "boolean",
+      "assign": "auto_fill",
+      "default": false
+    },
+    "delay": {
+      "attr": "delay",
+      "kind": "number",
+      "assign": "delay",
+      "default": 0
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "loopCount": {
+      "attr": "loopCount",
+      "kind": "number",
+      "assign": "loop_count",
+      "default": 0
+    },
+    "pauseOnInteraction": {
+      "attr": "pauseOnInteraction",
+      "kind": "boolean",
+      "assign": "pause_on_interaction",
+      "default": false
+    },
+    "playing": {
+      "attr": "playing",
+      "kind": "boolean",
+      "assign": "playing",
+      "defaultAttr": "defaultPlaying",
+      "control": true,
+      "default": false
+    },
+    "reverse": {
+      "attr": "reverse",
+      "kind": "boolean",
+      "assign": "reverse",
+      "default": false
+    },
+    "side": {
+      "attr": "side",
+      "kind": "string",
+      "assign": "side"
+    },
+    "spacing": {
+      "attr": "spacing",
+      "kind": "string",
+      "assign": "spacing"
+    },
+    "speed": {
+      "attr": "speed",
+      "kind": "number",
+      "assign": "speed",
+      "default": 0
+    }
+  },
+  "commands": {
+    "pause": {
+      "api": "pause",
+      "payload": []
+    },
+    "resume": {
+      "api": "resume",
+      "payload": []
+    },
+    "toggle_pause": {
+      "api": "togglePause",
+      "payload": []
+    }
   }
 }

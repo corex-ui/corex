@@ -1,43 +1,29 @@
 import {
-  stripZagSubmitNames
-} from "./chunks/chunk-VGUWRO4T.mjs";
-import {
   getBeforeInputValue
-} from "./chunks/chunk-744JC3ZM.mjs";
+} from "./chunks/chunk-AYOJ76DH.mjs";
 import {
-  getJsonStringList,
-  mountStringListBinding,
-  readUpdatedServerStringList
-} from "./chunks/chunk-PDUCMOD3.mjs";
+  bindArrayFieldSubmitIntent
+} from "./chunks/chunk-57I6UAAW.mjs";
 import {
-  bindArrayFieldSubmitIntent,
-  isFormFieldUsed,
-  setArrayValues,
   setScalarValue,
   syncHiddenInputValue
-} from "./chunks/chunk-Z7OL3SC3.mjs";
+} from "./chunks/chunk-C4HPXJE2.mjs";
 import {
   dispatchInputValueEvent,
   trackFormControl
-} from "./chunks/chunk-GH2BSGY6.mjs";
-import "./chunks/chunk-SI5TSDRV.mjs";
-import {
-  emitResponse,
-  idMatches,
-  notifyChange,
-  parseRespondTo,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-HB7DKNR2.mjs";
 import {
   AnimationFrame,
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
   ariaAttr,
+  bindProps,
   canPushEvent,
   corexPart,
   createAnatomy,
-  createZagLiveHook,
   dataAttr,
+  emitResponse,
   ensureProps,
   getBoolean,
   getDir,
@@ -45,6 +31,7 @@ import {
   getNativeEvent,
   getNumber,
   getString,
+  idMatches,
   invariant,
   isAndroid,
   isComposingEvent,
@@ -52,12 +39,20 @@ import {
   isModifierKey,
   isOwnedBy,
   mergeWithDefault,
+  notifyChange,
+  parseDatasetValueList,
+  parseRespondTo,
   partSelector,
+  readPayloadId,
+  readUpdatedProps,
+  requireBindings,
   setValueAtIndex,
   setup,
   visuallyHiddenStyle,
-  warn
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  warn,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+pin-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/pin-input/dist/pin-input.anatomy.mjs
 var anatomy = createAnatomy("pinInput").parts("root", "label", "input", "control", "hiddenInput");
@@ -775,7 +770,7 @@ var isComplete = (value, count) => value.length >= count && value.slice(0, count
 var parts2 = anatomy.build();
 var PinInput = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("pin-input", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -794,12 +789,7 @@ var PinInput = class extends Component {
         (el, props) => this.spreadProps(el, props),
         this.api.getHiddenInputProps()
       );
-      if (getString(this.el, "submitName")) {
-        hiddenInputEl.removeAttribute("name");
-        hiddenInputEl.removeAttribute("form");
-      }
     }
-    stripZagSubmitNames(this.el, "pin-input", ["hidden-input", "input"]);
     const controlEl = this.queryPart(parts2.control);
     if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
     const inputEls = Array.from(this.el.querySelectorAll(partSelector(parts2.input)));
@@ -815,6 +805,7 @@ var PinInput = class extends Component {
 };
 
 // hooks/pin-input.ts
+var BINDINGS = requireBindings(SPEC_BINDINGS["pin-input"], "pin-input");
 function pinValueCommitKind(values) {
   if (values.length === 0 || values.every((v) => String(v).trim() === "")) return "empty";
   if (values.every((v) => String(v).trim() !== "")) return "complete";
@@ -827,6 +818,13 @@ function padToCount(arr, count) {
   const copy = [...arr];
   while (copy.length < count) copy.push("");
   return copy.slice(0, count);
+}
+function getJsonStringList(el, datasetKey) {
+  const raw = el.dataset[datasetKey];
+  if (raw === void 0) return void 0;
+  if (!raw || raw.trim() === "") return [];
+  if (!raw.trim().startsWith("[")) return void 0;
+  return parseDatasetValueList(raw);
 }
 function readPinValueList(el, datasetKey, count) {
   const json = getJsonStringList(el, datasetKey);
@@ -841,27 +839,13 @@ function readDefaultValueList(el, count) {
   return readPinValueList(el, "defaultValue", count);
 }
 function padStringListBinding(el, count) {
-  const binding = mountStringListBinding(el);
+  const binding = bindProps(el, BINDINGS);
   if ("value" in binding) {
-    return { value: padToCount(binding.value, count) };
+    return { value: padToCount(binding.value ?? [], count) };
   }
-  return { defaultValue: padToCount(binding.defaultValue, count) };
+  return { defaultValue: padToCount(binding.defaultValue ?? [], count) };
 }
 function syncPinInputFormForPhoenix(el, values, onTouched, opts = {}) {
-  const submitName = getString(el, "submitName");
-  const count = getNumber(el, "count") ?? 0;
-  const fieldTouched = isFormFieldUsed(el, opts.fieldTouched === true);
-  if (submitName) {
-    setArrayValues(el, values, {
-      onTouched,
-      scope: "pin-input",
-      submitName,
-      fixedLength: count,
-      notifyLiveView: opts.notifyLiveView,
-      fieldTouched
-    });
-    return;
-  }
   const hiddenInput = el.querySelector(
     partSelector(corexPart("pin-input", "hidden-input"))
   );
@@ -877,7 +861,6 @@ function syncPinInputFormForPhoenix(el, values, onTouched, opts = {}) {
   setScalarValue(hiddenInput, values.join(""), { onTouched });
 }
 function zagNameForForm(el) {
-  if (getString(el, "submitName")) return void 0;
   return getString(el, "name");
 }
 function sameStringList(a, b) {
@@ -896,7 +879,7 @@ function buildMachineProps(el, pushEvent, canPush, initialValues, markFieldTouch
     mask: getBoolean(el, "mask"),
     otp: getBoolean(el, "otp"),
     name: zagNameForForm(el),
-    form: getString(el, "submitName") ? void 0 : getString(el, "form"),
+    form: getString(el, "form"),
     dir: getDir(el),
     validationType: getString(el, "type"),
     onValueChange: (details) => {
@@ -950,9 +933,10 @@ function buildMachineProps(el, pushEvent, canPush, initialValues, markFieldTouch
     }
   };
 }
-var PinInputHook = createZagLiveHook({
+var PinInputHook = zagHook({
   key: "pinInput",
-  controlledKeys: ["value"],
+  scope: "pin-input",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     hook.fieldTouched = getBoolean(el, "fieldUsed") === true;
@@ -986,10 +970,10 @@ var PinInputHook = createZagLiveHook({
         respondTo,
         canPushServer: canPush(),
         pushEvent,
-        serverEventName: "pin_input_value_response",
+        serverEventName: "corex:pin-input:value-response",
         serverPayload: { id: el.id, value, valueAsString },
         el,
-        domEventName: "pin-input-value",
+        domEventName: "corex:pin-input:value",
         domDetail: { id: el.id, value, valueAsString }
       });
     };
@@ -1020,15 +1004,15 @@ var PinInputHook = createZagLiveHook({
     dom.add("corex:pin-input:value", (event) => {
       emitValue(parseRespondTo(event.detail));
     });
-    server.add("pin_input_set_value", (payload) => {
+    server.add("corex:pin-input:set-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       if (Array.isArray(payload.value)) zag.api.setValue(payload.value);
     });
-    server.add("pin_input_clear", (payload) => {
+    server.add("corex:pin-input:clear", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       clearAndSync();
     });
-    server.add("pin_input_value", (payload) => {
+    server.add("corex:pin-input:value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitValue(parseRespondTo(payload));
     });
@@ -1047,7 +1031,7 @@ var PinInputHook = createZagLiveHook({
       hook.hasEdited = true;
     }
     const count = getNumber(el, "count") ?? 0;
-    const valuePatch = readUpdatedServerStringList(el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, BINDINGS, hook.beforeAttrs);
     const pinFocused = el.contains(document.activeElement);
     zag.updateProps({
       id: el.id,
@@ -1059,11 +1043,11 @@ var PinInputHook = createZagLiveHook({
       mask: getBoolean(el, "mask"),
       otp: getBoolean(el, "otp"),
       name: zagNameForForm(el),
-      form: getString(el, "submitName") ? void 0 : getString(el, "form"),
+      form: getString(el, "form"),
       dir: getDir(el),
       validationType: getString(el, "type"),
       // Don't clobber in-progress entry when a sibling field re-renders the form.
-      ...valuePatch.value !== void 0 && !pinFocused ? { value: padToCount(valuePatch.value, count) } : {}
+      ...valuePatch.value !== void 0 && !pinFocused ? { value: padToCount(valuePatch.value ?? [], count) } : {}
     });
     syncPinInputFormForPhoenix(el, zag.api.value, void 0, {
       notifyLiveView: false,

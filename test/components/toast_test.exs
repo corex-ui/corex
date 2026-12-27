@@ -3,7 +3,6 @@ defmodule Corex.ToastTest do
   import Phoenix.Component
   alias Corex.Toast.Connect
   alias Corex.Toast.Payload
-  alias Phoenix.LiveView.JS
 
   describe "create/5" do
     test "returns JS command for info type" do
@@ -37,7 +36,7 @@ defmodule Corex.ToastTest do
       js =
         Corex.Toast.create("layout-toast", "T", "D", :info,
           id: "t1",
-          action: %{label: "Go", js: JS.push("e", value: %{})}
+          action: %{label: "Go", event: "e", value: %{}}
         )
 
       assert %Phoenix.LiveView.JS{} = js
@@ -46,7 +45,7 @@ defmodule Corex.ToastTest do
     test "returns JS with Corex.Toast.Action struct" do
       js =
         Corex.Toast.create("layout-toast", "T", "D", :info,
-          action: %Corex.Toast.Action{label: "Run", js: JS.push("e", value: %{}), class: "button"}
+          action: %Corex.Toast.Action{label: "Run", event: "e", value: %{}, class: "button"}
         )
 
       assert %Phoenix.LiveView.JS{} = js
@@ -357,7 +356,7 @@ defmodule Corex.ToastTest do
         Payload.create_detail("Title", "Body", :error,
           id: "t1",
           priority: 3,
-          action: %{label: "Go", js: JS.push("go")}
+          action: %{label: "Go", event: "go"}
         )
 
       assert detail.title == "Title"
@@ -383,7 +382,7 @@ defmodule Corex.ToastTest do
           "type" => :success,
           "duration" => :infinity,
           "priority" => "4",
-          "action" => %{label: "Ok", js: JS.push("ok"), class: " button "}
+          "action" => %{label: "Ok", event: "ok", class: " button "}
         })
 
       assert updated.id == "toast-1"
@@ -406,18 +405,18 @@ defmodule Corex.ToastTest do
     test "normalize_action accepts rendered and safe labels as html" do
       assigns = %{}
       rendered = ~H"Run"
-      action = Payload.normalize_action(%{label: rendered, js: JS.push("go")})
+      action = Payload.normalize_action(%{label: rendered, event: "go"})
       assert action["label"] == "Run"
       assert action["labelHtml"] == true
 
       safe = {:safe, "<span>Go</span>"}
-      action = Payload.normalize_action(%{label: safe, js: JS.push("go")})
+      action = Payload.normalize_action(%{label: safe, event: "go"})
       assert action["label"] == "<span>Go</span>"
       assert action["labelHtml"] == true
     end
 
     test "normalize_action keeps plain string labels as text" do
-      action = Payload.normalize_action(%{label: "Go", js: JS.push("go")})
+      action = Payload.normalize_action(%{label: "Go", event: "go"})
       assert action["label"] == "Go"
       refute Map.has_key?(action, "labelHtml")
     end
@@ -429,8 +428,8 @@ defmodule Corex.ToastTest do
       refute Map.has_key?(updated, :priority)
     end
 
-    test "normalize_action rejects empty js ops" do
-      assert Payload.normalize_action(%{label: "Go", js: %JS{ops: []}}) == nil
+    test "normalize_action rejects actions without a command" do
+      assert Payload.normalize_action(%{label: "Go", event: ""}) == nil
     end
 
     test "update_detail ignores id and group_id keys" do
@@ -461,7 +460,7 @@ defmodule Corex.ToastTest do
     end
 
     test "normalize_action omits blank class" do
-      action = Payload.normalize_action(%{label: "Go", js: JS.push("go"), class: "   "})
+      action = Payload.normalize_action(%{label: "Go", event: "go", class: "   "})
       refute Map.has_key?(action, "class")
     end
 
@@ -476,7 +475,7 @@ defmodule Corex.ToastTest do
       action =
         Payload.normalize_action(%Corex.Toast.Action{
           label: "Go",
-          js: JS.push("go"),
+          event: "go",
           class: "button"
         })
 

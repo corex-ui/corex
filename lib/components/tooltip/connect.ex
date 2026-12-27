@@ -1,7 +1,5 @@
 defmodule Corex.Tooltip.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -18,14 +16,20 @@ defmodule Corex.Tooltip.Connect do
 
   alias Corex.Selectors
 
+  alias Corex.Tooltip.Props
   alias Phoenix.LiveView.JS
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("tooltip", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     positioning = Map.get(assigns, :positioning, %Corex.Positioning{})
 
     base = %{
-      "id" => Map.get(assigns, :id),
       "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
       "data-dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
@@ -83,7 +87,7 @@ defmodule Corex.Tooltip.Connect do
     value = Map.get(assigns, :value)
     dom_id = Spec.id("tooltip", :trigger, Map.put(assigns, :value, value))
 
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("tooltip", "trigger"),
+    JS.ignore_attributes(Spec.ignored_attrs("tooltip", "trigger"),
       to: Selectors.css_id(dom_id)
     )
   end

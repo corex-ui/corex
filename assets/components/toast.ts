@@ -18,6 +18,33 @@ import { cloneTemplateChildren, getDir } from "../lib/util";
 
 const toastParts = anatomy.build();
 
+const DEFAULT_TOAST_ITEM_MARKUP = `
+  <span data-toast-ghost-before></span>
+  <div data-toast-content>
+    <div data-toast-progressbar></div>
+    <div data-toast-header>
+      <div data-toast-loading-spinner style="display: none;"></div>
+      <div data-toast-title></div>
+      <button type="button" data-toast-close-trigger></button>
+    </div>
+    <div data-toast-description></div>
+    <div data-toast-actions>
+      <button type="button" data-toast-action-trigger hidden></button>
+    </div>
+  </div>
+  <span data-toast-ghost-after></span>
+`;
+
+function mountToastItemMarkup(el: HTMLElement): void {
+  const host = el.closest('[phx-hook="Toast"]') ?? el.parentElement?.parentElement;
+  const template = host?.querySelector<HTMLElement>("[data-toast-item-template]");
+  if (cloneTemplateChildren(template, el)) return;
+
+  const fallback = document.createElement("div");
+  fallback.innerHTML = DEFAULT_TOAST_ITEM_MARKUP;
+  cloneTemplateChildren(fallback, el);
+}
+
 export function actionClassTokens(action: unknown): string[] {
   if (action == null || typeof action !== "object") return [];
   const cn = (action as { className?: unknown }).className;
@@ -72,25 +99,7 @@ export class ToastItem<T = unknown> extends Component<ToastItemProps<T>, Api, It
     this.hadAction = Boolean(props.action?.label);
 
     this.el.setAttribute(toastParts.root.attr, this.machine.scope.id ?? "");
-
-    this.el.innerHTML = `
-      <span data-toast-ghost-before></span>
-
-      <div data-toast-content>
-        <div data-toast-progressbar></div>
-        <div data-toast-header>
-          <div data-toast-loading-spinner style="display: none;"></div>
-          <div data-toast-title></div>
-          <button type="button" data-toast-close-trigger></button>
-        </div>
-        <div data-toast-description></div>
-        <div data-toast-actions>
-          <button type="button" data-toast-action-trigger hidden></button>
-        </div>
-      </div>
-
-      <span data-toast-ghost-after></span>
-    `;
+    mountToastItemMarkup(this.el);
 
     this.parts = {
       title: this.el.querySelector(partSelector(toastParts.title))!,

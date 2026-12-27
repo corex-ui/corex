@@ -1,201 +1,17 @@
 defmodule Corex.TagsInput do
   @moduledoc ~S'''
   Tags input for Phoenix LiveView forms. Behavior follows [Zag.js Tags Input](https://zagjs.com/components/react/tags-input).
+
   ## Anatomy
 
-  <!-- tabs-open -->
-
-  ### Minimal
-
   ```heex
   <.tags_input class="tags-input" value={["alpha", "beta"]}>
     <:close><.heroicon name="hero-x-mark" /></:close>
   </.tags_input>
   ```
 
-  ### With label
-
-  ```heex
-  <.tags_input class="tags-input" value={["alpha", "beta"]}>
-    <:label>Tags</:label>
-    <:close><.heroicon name="hero-x-mark" /></:close>
-  </.tags_input>
-  ```
-
-  ### Translation
-
-  ```heex
-  <.tags_input
-    class="tags-input"
-    value={["lorem", "duis"]}
-    translation={%Corex.TagsInput.Translation{
-      placeholder: "Add lorem or duis",
-      delete_tag_trigger_label: "Remove %{tag}",
-      tag_edited: "Edit %{tag}. Press enter to save or escape to cancel."
-    }}
-  >
-    <:label>Keywords</:label>
-    <:close><.heroicon name="hero-x-mark" /></:close>
-  </.tags_input>
-  ```
-
-  <!-- tabs-close -->
-
-  ## API
-
-  Requires a stable `id` on `<.tags_input>`.
-
-  | Function | Action | Returns |
-  | -------- | ------ | ------- |
-  | [`set_value/2`](#set_value/2) | Set tag list (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_value/3`](#set_value/3) | Set tag list (server) | `socket` |
-  | [`add_value/2`](#add_value/2) | Add one tag (client) | `%Phoenix.LiveView.JS{}` |
-  | [`add_value/3`](#add_value/3) | Add one tag (server) | `socket` |
-  | [`remove_value/2`](#remove_value/2) | Remove one tag (client) | `%Phoenix.LiveView.JS{}` |
-  | [`remove_value/3`](#remove_value/3) | Remove one tag (server) | `socket` |
-  | [`clear_value/1`](#clear_value/1) | Clear all tags (client) | `%Phoenix.LiveView.JS{}` |
-  | [`clear_value/2`](#clear_value/2) | Clear all tags (server) | `socket` |
-
-  ## Events
-
-  Pick an event name and pass it to `on_*` on `<.tags_input>`.
-
-  ### Server events
-
-  | Event | When | Payload |
-  | ----- | ---- | ------- |
-  | `on_value_change="tags_value_changed"` | Tag list changes | `%{"id" => id, "value" => tags}` |
-  | `on_value_invalid="tags_value_invalid"` | Invalid tag or max overflow | `%{"id" => id, "reason" => reason}` |
-
-  <!-- tabs-open -->
-
-  ### on_value_change
-
-  ```heex
-  <.tags_input
-    class="tags-input"
-    value={["lorem", "duis", "donec"]}
-    on_value_change="tags_value_changed"
-  >
-    <:label>Tags</:label>
-    <:close><.heroicon name="hero-x-mark" /></:close>
-  </.tags_input>
-  ```
-
-  ```elixir
-  def handle_event("tags_value_changed", %{"id" => _id, "value" => value}, socket) do
-    {:noreply, assign(socket, :tags, value)}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ### Client events
-
-  | Event | When | `event.detail` |
-  | ----- | ---- | -------------- |
-  | `on_value_change_client="tags-client-changed"` | Tag list changes | `id`, `value` |
-  | `on_value_invalid_client="tags-client-invalid"` | Invalid tag or max | `id`, `reason` |
-
-  ## Patterns
-
-  Pass `value` for the initial tag list on mount. The machine owns updates after that unless you use [`set_value/2`](#set_value/2) or form `field`.
-
-  ## Form
-
-  For cross-cutting invalid styling and error presentation, see the [Forms](forms.html) guide. With `field={@form[:…]}`, pass `auto_invalid` for alert borders from visible errors, or `invalid={true}` to force the alert state.
-
-  With `field={f[:tags]}`, each tag is submitted as its own request param (`post[tags][]`), so Phoenix receives a **list**:
-
-  ```elixir
-  %{"post" => %{"tags" => ["alpha", "beta"]}}
-  ```
-
-  Use an Ecto field typed `{:array, :string}` (or cast a list in your changeset). A `:string` column with comma-splitting in the changeset is not supported by this component.
-
-  When there are no tags, the component still submits one `name[]` hidden input (empty string) so the form param is present. Phoenix decodes that as `[""]`; Ecto `cast/3` on `{:array, :string}` turns it into `[]`.
-
-  `validate_required/3` alone does not treat an empty list as blank. Pair `{:array, :string}` with `validate_length(:tags, min: 1)` (or equivalent) so cleared tags surface errors.
-
-  The `delimiter` attribute only controls how **new** tags are split when typing or pasting in the control (default `,`). It does not affect form submission.
-
-  In LiveView, rebuild the form from the changeset on `phx-change` so validation stays in sync. Use `field={@form[:tags]}` only.
-
-  ```elixir
-  embedded_schema do
-    field :tags, {:array, :string}
-  end
-
-  def changeset(profile, attrs) do
-    profile
-    |> cast(attrs, [:tags])
-    |> validate_required([:tags])
-    |> validate_length(:tags, min: 1)
-  end
-  ```
-
-  ```heex
-  <.form for={@form} phx-change="validate" phx-submit="save">
-    <.tags_input field={@form[:tags]} class="tags-input">
-      <:label>Keywords</:label>
-      <:close><.heroicon name="hero-x-mark" /></:close>
-      <:error :let={msg}>
-        <.heroicon name="hero-exclamation-circle" />
-        {msg}
-      </:error>
-    </.tags_input>
-    <.action type="submit" class="button ui-accent">Save</.action>
-  </.form>
-  ```
-
-  ## Style
-
-  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `tags-input.css`, then set `class="tags-input"` on `<.tags_input>`.
-
-  ```css
-  [data-tags-input-root] {}
-  [data-tags-input-control] {}
-  [data-tags-input-input] {}
-  ```
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  Stack modifiers on the host (`class` on `<.tags_input>`). Combine axes, for example `tags-input ui-accent ui-size-lg`.
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Size** (`ui-size-sm` … `ui-size-xl`), **Radius** (`ui-rounded-*`). No variant axis. See the [modifier guide](modifiers.html).
-
-  Semantic modifiers set palette variables for focus and accent ink on the typing field and tag chips. The typing surface stays the shared `ui-input` treatment. Tags input has no variant axis.
-
-  <!-- tabs-open -->
-
-  ### Semantic
-
-  Palette for focus and accent ink on the typing field and tag chips.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `tags-input` |
-  | Accent | `tags-input ui-accent` |
-  | Brand | `tags-input ui-brand` |
-  | Alert | `tags-input ui-alert` |
-  | Info | `tags-input ui-info` |
-  | Success | `tags-input ui-success` |
-
-  ### Size
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | SM | `tags-input ui-size-sm` |
-  | MD | `tags-input ui-size-md` |
-  | LG | `tags-input ui-size-lg` |
-  | XL | `tags-input ui-size-xl` |
-
-  <!-- tabs-close -->
-
+  Events, forms, API, and styling live in the [tags_input guide](components/tags_input.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
 
@@ -215,6 +31,7 @@ defmodule Corex.TagsInput do
 
   alias Phoenix.LiveView
 
+  alias Corex.Spec.Commands
   alias Phoenix.LiveView.JS
 
   form_control_attrs(
@@ -226,7 +43,7 @@ defmodule Corex.TagsInput do
   )
 
   attr(:value, :list,
-    default: [],
+    default: nil,
     doc: "Initial list of tag strings; JSON-encoded for the hook"
   )
 
@@ -321,7 +138,7 @@ defmodule Corex.TagsInput do
       {@connect_props}
     >
       <div
-        {Connect.mounted_root(%{id: @id, dir: @dir, read_only: @read_only})}
+        {Connect.root(%{id: @id, dir: @dir, read_only: @read_only})}
       >
         <div
           :if={@submit_name}
@@ -359,11 +176,11 @@ defmodule Corex.TagsInput do
         <label
           :if={@label != []}
           class={Map.get(Enum.at(@label, 0), :class)}
-          {Connect.mounted_label(%{id: @id, dir: @dir})}
+          {Connect.label(%{id: @id, dir: @dir})}
         >
           {render_slot(@label)}
         </label>
-        <div {Connect.mounted_control(%{id: @id, dir: @dir})}>
+        <div {Connect.control(%{id: @id, dir: @dir})}>
             <span
               :for={{tag, index} <- Enum.with_index(@value_list)}
               phx-mounted={
@@ -456,12 +273,12 @@ defmodule Corex.TagsInput do
               />
             </span>
             <input
-              {Connect.mounted_input(%{id: @id, dir: @dir, placeholder: @placeholder_resolved})}
+              {Connect.input(%{id: @id, dir: @dir, placeholder: @placeholder_resolved})}
             />
         </div>
         <input
           :if={@name}
-          {Connect.mounted_hidden_input(%{id: @id})}
+          {Connect.hidden_input(%{id: @id})}
         />
       </div>
       <Corex.Component.Errors.field_errors scope="tags-input" errors={@errors} error={@error} />
@@ -539,26 +356,9 @@ defmodule Corex.TagsInput do
 
   defp empty_array_name(_field_used, submit_name), do: submit_name
 
-  api_doc(~S"""
-  Replace all tags from `phx-click`. Dispatches `corex:tags-input:set-value` with `detail.value` as a string list.
-
-  ```heex
-  <.action phx-click={Corex.TagsInput.set_value("my-tags", ["a", "b"])}>Reset tags</.action>
-  <.tags_input id="my-tags" value={[]} class="tags-input">
-    <:control><span /></:control>
-    <:close><.heroicon name="hero-x-mark" /></:close>
-  </.tags_input>
-  ```
-
-  ```javascript
-  document.getElementById("my-tags")?.dispatchEvent(
-    new CustomEvent("corex:tags-input:set-value", {
-      bubbles: false,
-      detail: { value: ["a", "b"] },
-    })
-  );
-  ```
-  """)
+  api_doc(
+    "Replace all tags from `phx-click`. Dispatches `corex:tags-input:set-value` with `detail.value` as a string list."
+  )
 
   @spec set_value(String.t(), keyword()) :: Phoenix.LiveView.JS.t()
   @spec set_value(Phoenix.LiveView.Socket.t(), String.t(), keyword()) ::
@@ -566,147 +366,77 @@ defmodule Corex.TagsInput do
   def set_value(tags_input_id, value) when is_binary(tags_input_id) and is_list(value) do
     v = Corex.Value.coerce_string_list(value, "Corex.TagsInput.set_value/2")
 
-    JS.dispatch("corex:tags-input:set-value",
-      to: Selectors.css_id(tags_input_id),
-      detail: %{value: v},
-      bubbles: false
-    )
+    Commands.dispatch(tags_input_id, "tags-input", :set_value, %{value: v})
   end
 
-  api_doc(~S"""
-  Replace all tags from `handle_event` (`tags_input_set_value`).
-
-  ```elixir
-  def handle_event("set_tags", _, socket) do
-    {:noreply, Corex.TagsInput.set_value(socket, "my-tags", ["x"])}
-  end
-  ```
-  """)
+  api_doc("Replace all tags from `handle_event` (`tags_input_set_value`).")
 
   def set_value(socket, tags_input_id, value)
       when is_struct(socket, LiveView.Socket) and is_binary(tags_input_id) and is_list(value) do
     v = Corex.Value.coerce_string_list(value, "Corex.TagsInput.set_value/2")
 
-    LiveView.push_event(socket, "tags_input_set_value", %{
+    Commands.push(socket, "tags-input", :set_value, %{
       id: tags_input_id,
       value: v
     })
   end
 
-  api_doc(~S"""
-  Clear tags from `phx-click`. Dispatches `corex:tags-input:clear-value`.
-
-  ```heex
-  <.action phx-click={Corex.TagsInput.clear_value("my-tags")}>Clear</.action>
-  <.tags_input id="my-tags" class="tags-input">
-    <:control><span /></:control>
-    <:close><.heroicon name="hero-x-mark" /></:close>
-  </.tags_input>
-  ```
-  """)
+  api_doc("Clear tags from `phx-click`. Dispatches `corex:tags-input:clear-value`.")
 
   @spec clear_value(String.t()) :: Phoenix.LiveView.JS.t()
   @spec clear_value(Phoenix.LiveView.Socket.t(), String.t()) :: Phoenix.LiveView.Socket.t()
   def clear_value(tags_input_id) when is_binary(tags_input_id) do
-    JS.dispatch("corex:tags-input:clear-value",
-      to: Selectors.css_id(tags_input_id),
-      bubbles: false
-    )
+    Commands.dispatch(tags_input_id, "tags-input", :clear_value, %{})
   end
 
-  api_doc(~S"""
-  Clear tags from `handle_event` (`tags_input_clear_value`).
-
-  ```elixir
-  def handle_event("clear_tags", _, socket) do
-    {:noreply, Corex.TagsInput.clear_value(socket, "my-tags")}
-  end
-  ```
-  """)
+  api_doc("Clear tags from `handle_event` (`tags_input_clear_value`).")
 
   def clear_value(socket, tags_input_id)
       when is_struct(socket, LiveView.Socket) and is_binary(tags_input_id) do
-    LiveView.push_event(socket, "tags_input_clear_value", %{id: tags_input_id})
+    Commands.push(socket, "tags-input", :clear_value, %{id: tags_input_id})
   end
 
-  api_doc(~S"""
-  Append one tag from `phx-click`. Dispatches `corex:tags-input:add-value` with `detail.value`.
-
-  ```heex
-  <.action phx-click={Corex.TagsInput.add_value("my-tags", "new")}>Add tag</.action>
-  <.tags_input id="my-tags" class="tags-input">
-    <:control><span /></:control>
-    <:close><.heroicon name="hero-x-mark" /></:close>
-  </.tags_input>
-  ```
-  """)
+  api_doc(
+    "Append one tag from `phx-click`. Dispatches `corex:tags-input:add-value` with `detail.value`."
+  )
 
   @spec add_value(String.t(), String.t()) :: Phoenix.LiveView.JS.t()
   @spec add_value(Phoenix.LiveView.Socket.t(), String.t(), String.t()) ::
           Phoenix.LiveView.Socket.t()
   def add_value(tags_input_id, value)
       when is_binary(tags_input_id) and is_binary(value) and value != "" do
-    JS.dispatch("corex:tags-input:add-value",
-      to: Selectors.css_id(tags_input_id),
-      detail: %{value: value},
-      bubbles: false
-    )
+    Commands.dispatch(tags_input_id, "tags-input", :add_value, %{value: value})
   end
 
-  api_doc(~S"""
-  Append one tag from `handle_event` (`tags_input_add_value`).
-
-  ```elixir
-  def handle_event("add_tag", %{"tag" => t}, socket) do
-    {:noreply, Corex.TagsInput.add_value(socket, "my-tags", t)}
-  end
-  ```
-  """)
+  api_doc("Append one tag from `handle_event` (`tags_input_add_value`).")
 
   def add_value(socket, tags_input_id, value)
       when is_struct(socket, LiveView.Socket) and is_binary(tags_input_id) and is_binary(value) and
              value != "" do
-    LiveView.push_event(socket, "tags_input_add_value", %{id: tags_input_id, value: value})
+    Commands.push(socket, "tags-input", :add_value, %{id: tags_input_id, value: value})
   end
 
-  api_doc(~S"""
-  Remove one tag from `phx-click`. Dispatches `corex:tags-input:remove-value` with `detail.value`.
-
-  ```heex
-  <.action phx-click={Corex.TagsInput.remove_value("my-tags", "a")}>Remove a</.action>
-  <.tags_input id="my-tags" class="tags-input">
-    <:control><span /></:control>
-    <:close><.heroicon name="hero-x-mark" /></:close>
-  </.tags_input>
-  ```
-  """)
+  api_doc(
+    "Remove one tag from `phx-click`. Dispatches `corex:tags-input:remove-value` with `detail.value`."
+  )
 
   @spec remove_value(String.t(), String.t()) :: Phoenix.LiveView.JS.t()
   @spec remove_value(Phoenix.LiveView.Socket.t(), String.t(), String.t()) ::
           Phoenix.LiveView.Socket.t()
   def remove_value(tags_input_id, value)
       when is_binary(tags_input_id) and is_binary(value) and value != "" do
-    JS.dispatch("corex:tags-input:remove-value",
-      to: Selectors.css_id(tags_input_id),
-      detail: %{value: value},
-      bubbles: false
-    )
+    Commands.dispatch(tags_input_id, "tags-input", :remove_value, %{value: value})
   end
 
-  api_doc(~S"""
-  Remove one tag from `handle_event` (`tags_input_remove_value`).
-
-  ```elixir
-  def handle_event("remove_tag", %{"tag" => t}, socket) do
-    {:noreply, Corex.TagsInput.remove_value(socket, "my-tags", t)}
-  end
-  ```
-  """)
+  api_doc("Remove one tag from `handle_event` (`tags_input_remove_value`).")
 
   def remove_value(socket, tags_input_id, value)
       when is_struct(socket, LiveView.Socket) and is_binary(tags_input_id) and is_binary(value) and
              value != "" do
-    LiveView.push_event(socket, "tags_input_remove_value", %{id: tags_input_id, value: value})
+    Commands.push(socket, "tags-input", :remove_value, %{
+      id: tags_input_id,
+      value: value
+    })
   end
 
   defp tags_from_field_value(tags) when is_list(tags), do: Enum.map(tags, &to_string/1)

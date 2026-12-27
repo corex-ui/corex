@@ -303,7 +303,7 @@ defmodule Corex.DialogTest do
       assert html =~ ~r/Body/
     end
 
-    test "renders with controlled and title/description slots" do
+    test "renders with and title/description slots" do
       html = render_component(&CorexTest.ComponentHelpers.render_dialog_controlled/1, [])
       assert html =~ ~r/data-dialog-/
       assert html =~ ~r/Title/

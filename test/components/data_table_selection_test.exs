@@ -105,8 +105,8 @@ defmodule Corex.DataTable.SelectionTest do
 
       events = get_in(socket.private, [:live_temp, :push_events]) || []
 
-      assert ["checkbox_set_checked_many", %{"checked" => true, "ids" => ids}] =
-               Enum.find(events, &match?(["checkbox_set_checked_many", _], &1))
+      assert ["corex:checkbox:set-checked-many", %{"checked" => true, "ids" => ids}] =
+               Enum.find(events, &match?(["corex:checkbox:set-checked-many", _], &1))
 
       assert Enum.sort(ids) == ["tbl-select-1", "tbl-select-2"]
     end

@@ -26,8 +26,8 @@ defmodule Corex.SliderTest do
       assert html =~ ~S(aria-valuenow="30")
       assert html =~ ~r/data-slider-hidden-input/
       assert html =~ ~r/data-slider-value-text/
-      assert html =~ ~S(data-default-value="[30)
-      refute html =~ ~r/\bdata-value="/
+      assert html =~ ~S(data-value="[30)
+      refute html =~ ~r/\bdata-default-value="/
     end
 
     test "renders two thumbs for a range value" do
@@ -286,8 +286,8 @@ defmodule Corex.SliderTest do
       assert m["data-readonly"] == ""
       assert m["data-invalid"] == ""
       assert m["data-range"] == nil
-      assert m["data-default-value"] == "[30]"
-      assert m["data-value"] == nil
+      assert m["data-value"] == "[30]"
+      assert m["data-default-value"] == nil
       assert m["data-on-value-change"] == "a"
       assert m["data-orientation"] == "horizontal"
       assert m["data-submit-name"] == "volume"

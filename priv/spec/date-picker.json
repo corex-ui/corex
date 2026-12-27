@@ -293,5 +293,174 @@
       },
       "id": "{{id}}:year-select"
     }
+  },
+  "props": {
+    "allowOutsideDaySelection": {
+      "attr": "allowOutsideDaySelection",
+      "kind": "boolean",
+      "assign": "allow_outside_day_selection",
+      "default": false
+    },
+    "allowUnavailableInRange": {
+      "attr": "allowUnavailableInRange",
+      "kind": "boolean",
+      "assign": "allow_unavailable_in_range",
+      "default": false
+    },
+    "closeOnSelect": {
+      "attr": "closeOnSelect",
+      "kind": "boolean",
+      "assign": "close_on_select",
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "fixedWeeks": {
+      "attr": "fixedWeeks",
+      "kind": "boolean",
+      "assign": "fixed_weeks",
+      "default": false
+    },
+    "focusedValue": {
+      "attr": "focusedValue",
+      "kind": "string",
+      "assign": "focused_value",
+      "defaultAttr": "defaultFocusedValue",
+      "control": true
+    },
+    "inline": {
+      "attr": "inline",
+      "kind": "boolean",
+      "assign": "inline",
+      "default": false
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "locale": {
+      "attr": "locale",
+      "kind": "string",
+      "assign": "locale"
+    },
+    "maxSelectedDates": {
+      "attr": "maxSelectedDates",
+      "kind": "number",
+      "assign": "max_selected_dates",
+      "default": 0
+    },
+    "maxView": {
+      "attr": "maxView",
+      "kind": "string",
+      "assign": "max_view"
+    },
+    "minView": {
+      "attr": "minView",
+      "kind": "string",
+      "assign": "min_view"
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "numOfMonths": {
+      "attr": "numOfMonths",
+      "kind": "number",
+      "assign": "num_of_months",
+      "default": 0
+    },
+    "open": {
+      "attr": "open",
+      "kind": "boolean",
+      "assign": "open",
+      "defaultAttr": "defaultOpen",
+      "control": true,
+      "default": false
+    },
+    "openOnClick": {
+      "attr": "openOnClick",
+      "kind": "boolean",
+      "assign": "open_on_click",
+      "default": false
+    },
+    "parentId": {
+      "attr": "parentId",
+      "kind": "string",
+      "assign": "parent_id"
+    },
+    "placeholder": {
+      "attr": "placeholder",
+      "kind": "string",
+      "assign": "placeholder"
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "required": {
+      "attr": "required",
+      "kind": "boolean",
+      "assign": "required",
+      "default": false
+    },
+    "selectionMode": {
+      "attr": "selectionMode",
+      "kind": "string",
+      "assign": "selection_mode"
+    },
+    "showWeekNumbers": {
+      "attr": "showWeekNumbers",
+      "kind": "boolean",
+      "assign": "show_week_numbers",
+      "default": false
+    },
+    "startOfWeek": {
+      "attr": "startOfWeek",
+      "kind": "number",
+      "assign": "start_of_week",
+      "default": 0
+    },
+    "timeZone": {
+      "attr": "timeZone",
+      "kind": "string",
+      "assign": "time_zone"
+    },
+    "value": {
+      "attr": "value",
+      "kind": "stringList",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true,
+      "default": []
+    },
+    "view": {
+      "attr": "view",
+      "kind": "string",
+      "assign": "view",
+      "defaultAttr": "defaultView",
+      "control": true
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    }
   }
 }

@@ -6,13 +6,12 @@ import type {
   FileRejectDetails,
 } from "@zag-js/file-upload";
 import { getString, getBoolean, getDir, getNumber, canPushEvent } from "../lib/util";
-import { bindArrayFieldSubmitIntent } from "../lib/phoenix-form-bridge";
+import { bindArrayFieldSubmitIntent } from "../lib/form/array";
 import { notifyChange, idMatches, readPayloadId } from "../lib/respond-to";
-import { createZagLiveHook } from "../lib/zag-live-hook";
-import {
-  notifyPhoenixFormChange,
-  reapplyLiveViewValueInputUsage,
-} from "../lib/live-view-form-input";
+import { zagHook } from "../lib/zag-hook";
+import { notifyPhoenixFormChange } from "../lib/form/scalar";
+import { specBind } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 
 type FileUploadHookState = {
   fileUpload?: FileUpload;
@@ -69,16 +68,15 @@ function ensureEmptySentinelNamed(
   if (!sentinel || zag.api.acceptedFiles.length > 0) return;
   const name = formSubmitName(el);
   if (name) sentinel.setAttribute("name", name);
-  if (opts.markUsed) {
-    reapplyLiveViewValueInputUsage(sentinel);
-    if (opts.notify !== false) {
-      notifyPhoenixFormChange(sentinel, "", { force: true });
-    }
+  if (opts.markUsed && opts.notify !== false) {
+    notifyPhoenixFormChange(sentinel, "", { force: true });
   }
 }
 
-const FileUploadHook = createZagLiveHook<FileUploadHookState, FileUpload>({
+const FileUploadHook = zagHook<FileUploadHookState, FileUpload>({
   key: "fileUpload",
+  scope: "file-upload",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -93,6 +91,7 @@ const FileUploadHook = createZagLiveHook<FileUploadHookState, FileUpload>({
 
     const zag = new FileUpload(el, {
       id: el.id,
+      ...specBind("file-upload", el, SPEC_BINDINGS["file-upload"]),
       disabled: getBoolean(el, "disabled"),
       invalid: getBoolean(el, "invalid"),
       readOnly: getBoolean(el, "readonly"),
@@ -163,19 +162,19 @@ const FileUploadHook = createZagLiveHook<FileUploadHookState, FileUpload>({
       zag.api.openFilePicker();
     });
 
-    server.add("file_upload_clear_files", (payload: unknown) => {
+    server.add("corex:file-upload:clear-files", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       hook.fieldTouched = true;
       zag.api.clearFiles();
       queueMicrotask(() => ensureEmptySentinelNamed(el, zag, { markUsed: true }));
     });
 
-    server.add("file_upload_clear_rejected", (payload: unknown) => {
+    server.add("corex:file-upload:clear-rejected", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.clearRejectedFiles();
     });
 
-    server.add("file_upload_open", (payload: unknown) => {
+    server.add("corex:file-upload:open", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.openFilePicker();
     });
@@ -196,12 +195,8 @@ const FileUploadHook = createZagLiveHook<FileUploadHookState, FileUpload>({
 
     zag.updateProps({
       id: hook.el.id,
-      disabled: getBoolean(hook.el, "disabled"),
-      invalid: getBoolean(hook.el, "invalid"),
-      readOnly: getBoolean(hook.el, "readonly"),
-      required: getBoolean(hook.el, "required"),
+      ...specBind("file-upload", hook.el, SPEC_BINDINGS["file-upload"]),
       name: formSubmitName(hook.el),
-      dir: getDir(hook.el),
       allowDrop:
         hook.el.dataset.allowDrop === undefined ? true : hook.el.dataset.allowDrop !== "false",
       preventDocumentDrop:
@@ -211,8 +206,6 @@ const FileUploadHook = createZagLiveHook<FileUploadHookState, FileUpload>({
       maxFiles: getNumber(hook.el, "maxFiles") ?? 1,
       maxFileSize: getNumber(hook.el, "maxFileSize") ?? Number.POSITIVE_INFINITY,
       minFileSize: getNumber(hook.el, "minFileSize") ?? 0,
-      accept: getString(hook.el, "accept"),
-      directory: getBoolean(hook.el, "directory"),
     } as Partial<Props>);
     zag.render();
     zag.syncFormSubmitInputs({

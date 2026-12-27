@@ -72,7 +72,6 @@ defmodule E2eWeb.Demos.ToggleDemo do
     ~S"""
     <.toggle
       class="toggle"
-      controlled
       pressed={@pressed}
       on_pressed_change="toggle_patterns_pressed"
     >
@@ -115,54 +114,6 @@ defmodule E2eWeb.Demos.ToggleDemo do
       <.toggle id="toggle-style-c-alert" class="toggle ui-alert">Alert</.toggle>
       <.toggle id="toggle-style-c-info" class="toggle ui-info">Info</.toggle>
       <.toggle id="toggle-style-c-success" class="toggle ui-success">Success</.toggle>
-    </div>
-    """
-  end
-
-  def styling_variant_code do
-    ~S"""
-    <.toggle class="toggle">Subtle (default)</.toggle>
-    <.toggle class="toggle ui-solid">Solid</.toggle>
-    """
-  end
-
-  def styling_variant_example(assigns) do
-    ~H"""
-    <div class="flex flex-wrap gap-space-lg items-center w-full max-w-4xl">
-      <.toggle id="toggle-style-variant-subtle" class="toggle">Subtle (default)</.toggle>
-      <.toggle id="toggle-style-variant-solid" class="toggle ui-solid">Solid</.toggle>
-    </div>
-    """
-  end
-
-  def styling_variant_matrix_code do
-    for semantic <- DemoScales.styling_semantic_axis_steps("toggle"),
-        variant <- DemoScales.styling_variant_axis_steps("toggle") do
-      class = DemoScales.join_matrix_modifiers("toggle", semantic.modifier, variant.modifier)
-
-      ~s(<.toggle class="#{class}">#{semantic.label}</.toggle>)
-    end
-    |> DemoScales.join_code()
-  end
-
-  def styling_variant_matrix_example(assigns) do
-    assigns =
-      assigns
-      |> assign(:matrix_semantics, DemoScales.styling_semantic_axis_steps("toggle"))
-      |> assign(:matrix_variants, DemoScales.styling_variant_axis_steps("toggle"))
-
-    ~H"""
-    <div class="w-full overflow-x-auto scrollbar scrollbar--sm">
-      <div class="grid grid-cols-4 gap-space items-center min-w-max">
-        <div :for={semantic <- @matrix_semantics} class="contents">
-          <.toggle
-            :for={variant <- @matrix_variants}
-            class={DemoScales.join_matrix_modifiers("toggle", semantic.modifier, variant.modifier)}
-          >
-            {semantic.label}
-          </.toggle>
-        </div>
-      </div>
     </div>
     """
   end
@@ -304,7 +255,7 @@ defmodule E2eWeb.Demos.ToggleDemo do
     <.action class="button ui-size-sm" phx-click={Corex.Toggle.set_pressed("toggle-api-bind", false)}>
       Not pressed
     </.action>
-    <.toggle id="toggle-api-bind" class="toggle" controlled pressed={false}>
+    <.toggle id="toggle-api-bind" class="toggle" pressed={false}>
       duis
     </.toggle>
     """
@@ -370,7 +321,6 @@ defmodule E2eWeb.Demos.ToggleDemo do
     ~S"""
     <.toggle
       class="toggle"
-      controlled
       pressed={false}
       on_pressed_change="toggle_pressed_changed"
     >

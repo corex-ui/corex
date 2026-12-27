@@ -212,7 +212,7 @@
           {Credo.Check.Warning.UnsafeToAtom,
            [
              files: %{
-               excluded: ["lib/mix/**/*", "lib/corex.ex", "lib/corex/connect/mounted.ex", "lib/corex/translation.ex", "lib/components/code.ex", "test/**/*"]
+               excluded: ["lib/mix/**/*", "lib/corex.ex", "lib/corex/translation.ex", "lib/components/code.ex", "test/**/*"]
              }
            ]},
           # Error Handling
@@ -255,7 +255,7 @@
           # Security - Data Protection
           {OeditusCredo.Check.Security.SensitiveDataExposure, []},
           {OeditusCredo.Check.Security.HardcodedCredentials,
-           [files: %{excluded: ["lib/components/"]}]},
+           [files: %{excluded: ["lib/components/", "lib/corex/examples.ex"]}]},
           {OeditusCredo.Check.Security.UnsafeDeserialization, []},
           # Security - Input & File Handling
           {OeditusCredo.Check.Security.ImproperInputValidation, []},
@@ -266,8 +266,7 @@
                  "lib/mix/",
                  "test/mix/",
                  "test/corex/",
-                 "test/support/golden.ex",
-                 "lib/corex/doc_parity.ex"
+                 "test/support/golden.ex"
                ]
              }
            ]},

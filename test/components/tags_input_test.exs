@@ -80,7 +80,7 @@ defmodule Corex.TagsInputTest do
         </.tags_input>
         """)
 
-      assert html =~ "data-default-tags"
+      assert html =~ "data-value"
       assert html =~ "&quot;a,b&quot;"
       assert html =~ "&quot;c&quot;"
     end

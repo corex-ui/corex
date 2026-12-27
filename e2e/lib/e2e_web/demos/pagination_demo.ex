@@ -13,47 +13,7 @@ defmodule E2eWeb.Demos.PaginationDemo do
 
   def anatomy_minimal_code do
     ~S"""
-    <.pagination class="pagination" count={95} page_size={10}>
-      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
-      <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
-      <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
-    </.pagination>
-    """
-  end
-
-  def anatomy_controlled_code do
-    ~S"""
-    <.pagination
-      class="pagination"
-      count={18}
-      page={@page}
-      page_size={4}
-      controlled
-      on_page_change="pagination_controlled_changed"
-    >
-      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
-      <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
-      <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
-    </.pagination>
-    """
-  end
-
-  def translation_code do
-    ~S"""
-    <.pagination
-      class="pagination"
-      count={95}
-      page_size={10}
-      translation={%Corex.Pagination.Translation{
-        previous_trigger_label: Corex.Gettext.gettext("Previous page"),
-        next_trigger_label: Corex.Gettext.gettext("Next page"),
-        item_label:
-          Corex.Gettext.gettext("Page %{page} of %{total_pages}",
-            page: "%{page}",
-            total_pages: "%{total_pages}"
-          )
-      }}
-    >
+    <.pagination id="pagination-1" class="pagination" count={95} page_size={10}>
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
@@ -75,32 +35,32 @@ defmodule E2eWeb.Demos.PaginationDemo do
 
   def styling_color_heex do
     ~S"""
-    <.pagination class="pagination" count={50} page={3} page_size={10}>
+    <.pagination id="pagination-4" class="pagination" count={50} page={3} page_size={10}>
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
     </.pagination>
-    <.pagination class="pagination ui-accent" count={50} page={3} page_size={10}>
+    <.pagination id="pagination-5" class="pagination ui-accent" count={50} page={3} page_size={10}>
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
     </.pagination>
-    <.pagination class="pagination ui-brand" count={50} page={3} page_size={10}>
+    <.pagination id="pagination-6" class="pagination ui-brand" count={50} page={3} page_size={10}>
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
     </.pagination>
-    <.pagination class="pagination ui-alert" count={50} page={3} page_size={10}>
+    <.pagination id="pagination-7" class="pagination ui-alert" count={50} page={3} page_size={10}>
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
     </.pagination>
-    <.pagination class="pagination ui-success" count={50} page={3} page_size={10}>
+    <.pagination id="pagination-8" class="pagination ui-success" count={50} page={3} page_size={10}>
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
     </.pagination>
-    <.pagination class="pagination ui-info" count={50} page={3} page_size={10}>
+    <.pagination id="pagination-9" class="pagination ui-info" count={50} page={3} page_size={10}>
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
@@ -123,91 +83,24 @@ defmodule E2eWeb.Demos.PaginationDemo do
     """
   end
 
-  def styling_variant_code do
-    slots = styling_pagination_slots_heex()
-
-    """
-    <.pagination class="pagination" count={50} page={3} page_size={10}>
-    #{slots}
-    </.pagination>
-    <.pagination class="pagination ui-solid" count={50} page={3} page_size={10}>
-    #{slots}
-    </.pagination>
-    """
-  end
-
-  def styling_variant_example(assigns) do
-    assigns = styling_assigns(assigns)
-
-    ~H"""
-    <div class="flex flex-col gap-space-lg w-full items-center">
-      <.style_pagination id="pagination-style-variant-subtle" class="pagination" />
-      <.style_pagination
-        id="pagination-style-variant-solid"
-        class="pagination ui-solid"
-      />
-    </div>
-    """
-  end
-
-  def styling_variant_matrix_code do
-    slots = styling_pagination_slots_heex()
-
-    for semantic <- DemoScales.styling_semantic_axis_steps("pagination"),
-        variant <- DemoScales.styling_variant_axis_steps("pagination") do
-      class = DemoScales.join_matrix_modifiers("pagination", semantic.modifier, variant.modifier)
-
-      """
-      <.pagination class="#{class}" count={50} page={3} page_size={10}>
-      #{slots}
-      </.pagination>
-      """
-    end
-    |> DemoScales.join_code()
-  end
-
-  def styling_variant_matrix_example(assigns) do
-    assigns =
-      assigns
-      |> styling_assigns()
-      |> assign(:matrix_semantics, DemoScales.styling_semantic_axis_steps("pagination"))
-      |> assign(:matrix_variants, DemoScales.styling_variant_axis_steps("pagination"))
-
-    ~H"""
-    <div class="w-full overflow-x-auto scrollbar scrollbar--sm">
-      <div class="grid grid-cols-4 gap-space items-center min-w-max">
-        <div :for={{semantic, semantic_index} <- Enum.with_index(@matrix_semantics)} class="contents">
-          <.style_pagination
-            :for={{variant, variant_index} <- Enum.with_index(@matrix_variants)}
-            id={"pagination-matrix-#{semantic_index}-#{variant_index}"}
-            class={
-              DemoScales.join_matrix_modifiers("pagination", semantic.modifier, variant.modifier)
-            }
-          />
-        </div>
-      </div>
-    </div>
-    """
-  end
-
   def styling_size_heex do
     ~S"""
-    <.pagination class="pagination ui-size-sm" count={50} page={3} page_size={10}>
+    <.pagination id="pagination-13" class="pagination ui-size-sm" count={50} page={3} page_size={10}>
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
     </.pagination>
-    <.pagination class="pagination ui-size-md" count={50} page={3} page_size={10}>
+    <.pagination id="pagination-14" class="pagination ui-size-md" count={50} page={3} page_size={10}>
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
     </.pagination>
-    <.pagination class="pagination ui-size-lg" count={50} page={3} page_size={10}>
+    <.pagination id="pagination-15" class="pagination ui-size-lg" count={50} page={3} page_size={10}>
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
     </.pagination>
-    <.pagination class="pagination ui-size-xl" count={50} page={3} page_size={10}>
+    <.pagination id="pagination-16" class="pagination ui-size-xl" count={50} page={3} page_size={10}>
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
@@ -230,32 +123,32 @@ defmodule E2eWeb.Demos.PaginationDemo do
 
   def styling_radius_heex do
     ~S"""
-    <.pagination class="pagination ui-rounded-none" count={50} page={3} page_size={10}>
+    <.pagination id="pagination-17" class="pagination ui-rounded-none" count={50} page={3} page_size={10}>
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
     </.pagination>
-    <.pagination class="pagination ui-rounded-sm" count={50} page={3} page_size={10}>
+    <.pagination id="pagination-18" class="pagination ui-rounded-sm" count={50} page={3} page_size={10}>
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
     </.pagination>
-    <.pagination class="pagination ui-rounded-md" count={50} page={3} page_size={10}>
+    <.pagination id="pagination-19" class="pagination ui-rounded-md" count={50} page={3} page_size={10}>
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
     </.pagination>
-    <.pagination class="pagination ui-rounded-lg" count={50} page={3} page_size={10}>
+    <.pagination id="pagination-20" class="pagination ui-rounded-lg" count={50} page={3} page_size={10}>
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
     </.pagination>
-    <.pagination class="pagination ui-rounded-xl" count={50} page={3} page_size={10}>
+    <.pagination id="pagination-21" class="pagination ui-rounded-xl" count={50} page={3} page_size={10}>
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
     </.pagination>
-    <.pagination class="pagination ui-rounded-full" count={50} page={3} page_size={10}>
+    <.pagination id="pagination-22" class="pagination ui-rounded-full" count={50} page={3} page_size={10}>
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
@@ -292,7 +185,7 @@ defmodule E2eWeb.Demos.PaginationDemo do
       class = DemoScales.join_modifiers("pagination", modifier)
 
       """
-      <.pagination class="#{class}" count={50} page={3} page_size={10}>
+      <.pagination id="pagination-23" class="#{class}" count={50} page={3} page_size={10}>
       #{slots}
       </.pagination>
       """
@@ -308,7 +201,7 @@ defmodule E2eWeb.Demos.PaginationDemo do
       class = DemoScales.join_modifiers("pagination", modifier)
 
       """
-      <.pagination class="#{class}" count={50} page={3} page_size={10}>
+      <.pagination id="pagination-24" class="#{class}" count={50} page={3} page_size={10}>
       #{slots}
       </.pagination>
       """
@@ -456,7 +349,7 @@ defmodule E2eWeb.Demos.PaginationDemo do
   def api_set_page_server_heex do
     ~S"""
     <.action phx-click="pagination_api_page_3" class="button ui-size-sm">Page 3</.action>
-    <.pagination id="pagination-api-srv" class="pagination" count={95} page={@page} page_size={10} controlled on_page_change="pagination_api_page_changed">
+    <.pagination id="pagination-api-srv" class="pagination" count={95} page={@page} page_size={10} on_page_change="pagination_api_page_changed">
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
@@ -491,7 +384,6 @@ defmodule E2eWeb.Demos.PaginationDemo do
         count={@count}
         page={@page}
         page_size={@page_size}
-        controlled
         on_page_change="pagination_api_page_changed"
       >
         <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
@@ -504,7 +396,7 @@ defmodule E2eWeb.Demos.PaginationDemo do
 
   def events_server_heex do
     ~S"""
-    <.pagination class="pagination" count={95} page_size={10} on_page_change="pagination_page_changed">
+    <.pagination id="pagination-25" class="pagination" count={95} page_size={10} on_page_change="pagination_page_changed">
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
@@ -561,12 +453,11 @@ defmodule E2eWeb.Demos.PaginationDemo do
 
   def patterns_controlled_heex do
     ~S"""
-    <.pagination
+    <.pagination id="pagination-26"
       class="pagination"
       count={18}
       page={@page}
       page_size={4}
-      controlled
       on_page_change="pagination_controlled_changed"
     >
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
@@ -603,7 +494,6 @@ defmodule E2eWeb.Demos.PaginationDemo do
         count={@count}
         page={@page}
         page_size={@page_size}
-        controlled
         on_page_change="pagination_controlled_changed"
       >
         <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
@@ -624,12 +514,11 @@ defmodule E2eWeb.Demos.PaginationDemo do
       </li>
     </ul>
 
-    <.pagination
+    <.pagination id="pagination-27"
       class="pagination"
       count={18}
       page={@page}
       page_size={4}
-      controlled={:all}
       type={:link}
       to="/pagination/patterns"
       redirect={:patch}
@@ -703,12 +592,11 @@ defmodule E2eWeb.Demos.PaginationDemo do
       </li>
     </ul>
 
-    <.pagination
+    <.pagination id="pagination-28"
       class="pagination"
       count={18}
       page={@page}
       page_size={4}
-      controlled
       on_page_change="patterns_server_page"
     >
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
@@ -942,7 +830,6 @@ defmodule E2eWeb.Demos.PaginationDemo do
         count={@count}
         page={@page}
         page_size={@page_size}
-        controlled={:all}
         type={:link}
         to={~p"/pagination/patterns"}
         redirect={:patch}
@@ -967,7 +854,6 @@ defmodule E2eWeb.Demos.PaginationDemo do
         count={@count}
         page={@page}
         page_size={@page_size}
-        controlled
         on_page_change="patterns_server_page"
       >
         <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>

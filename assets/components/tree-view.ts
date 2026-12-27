@@ -1,7 +1,7 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { collection, connect, machine, type Props, anatomy, type Api } from "@zag-js/tree-view";
 import { Component, partSelector, type SchemaOf, withSpecIds } from "../lib/core";
-import { stripHiddenFromProps } from "../lib/animation";
+import { stripHiddenFromProps, syncPresence, usesPresence } from "../lib/presence";
 
 export interface TreeNode {
   value: string;
@@ -67,7 +67,7 @@ export class TreeView extends Component<Props, Api, Schema> {
   private updateExistingTree(treeEl: HTMLElement) {
     this.spreadProps(treeEl, this.api.getTreeProps());
 
-    const animation = this.el.dataset.animation ?? "instant";
+    const animated = usesPresence(this.el);
 
     const isOwnedByTree = (el: Element) => el.closest("[data-tree-view-tree]") === treeEl;
 
@@ -103,14 +103,14 @@ export class TreeView extends Component<Props, Api, Schema> {
       const contentEl = this.queryPart(parts.nodeGroupContent, { root: branchEl });
       if (contentEl) {
         const contentPropsRaw = this.api.getNodeGroupContentProps(nodeProps);
-        if (animation === "instant") {
+        if (!animated) {
           this.spreadProps(contentEl, contentPropsRaw);
-        } else if (animation === "js" || animation === "custom") {
+        } else {
           this.spreadProps(
             contentEl,
             stripHiddenFromProps(contentPropsRaw as Record<string, unknown>)
           );
-          contentEl.removeAttribute("hidden");
+          syncPresence(contentEl, this.api.expandedValue.includes(node.value));
         }
         contentEl.setAttribute("role", "presentation");
       }

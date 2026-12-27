@@ -1,6 +1,5 @@
 defmodule Corex.FileUpload.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -15,10 +14,11 @@ defmodule Corex.FileUpload.Connect do
       input_sentinel: {"{{id}}:sentinel", ["id", "type", "name", "form", "value"]}
     ]
 
-  alias Corex.Spec
   alias Corex.Spec.Connect
 
+  alias Corex.FileUpload.Props
   alias Corex.FormField
+  alias Corex.Spec
 
   defp zid(id), do: id
 
@@ -30,10 +30,15 @@ defmodule Corex.FileUpload.Connect do
 
   defp maybe_put_int(map, _key, _value), do: map
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("file-upload", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     %{
-      "id" => Map.get(assigns, :id),
       "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
       "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
       "data-readonly" => presence_attr(Map.get(assigns, :read_only)),
@@ -119,7 +124,9 @@ defmodule Corex.FileUpload.Connect do
         _ -> base
       end
 
-    Map.reject(base, fn {_k, v} -> is_nil(v) end)
+    base
+    |> Map.reject(fn {_k, v} -> is_nil(v) end)
+    |> Map.put("phx-mounted", ignore_input_sentinel(assigns))
   end
 
   @spec trigger(map()) :: map()
@@ -132,19 +139,19 @@ defmodule Corex.FileUpload.Connect do
 
   @spec item_group(map()) :: map()
   def item_group(assigns) do
-    %{
-      "data-file-upload-item-group" => Map.get(assigns, :id),
+    assigns =
+      Map.put(
+        assigns,
+        :group_id,
+        Map.get(assigns, :group_id) || Map.get(assigns, :type) || "accepted"
+      )
+
+    Connect.part("file-upload", :item_group, assigns, %{
       "data-file-type" => Map.get(assigns, :type),
       "data-type" => Map.get(assigns, :type),
-      "id" =>
-        Spec.id(
-          "file-upload",
-          :item_group,
-          Map.put(assigns, :group_id, Map.get(assigns, :type) || "accepted")
-        ),
       "dir" => Map.get(assigns, :dir),
       "data-disabled" => presence_attr(Map.get(assigns, :disabled, false))
-    }
+    })
     |> Map.reject(fn {_k, v} -> is_nil(v) end)
   end
 end

@@ -126,7 +126,7 @@ defmodule Corex.NumberInputTest do
         )
 
       refute html =~ "data-controlled"
-      refute html =~ ~r/data-default-value="/
+      refute html =~ ~r/data-value="/
     end
 
     test "value sets data-default-value" do
@@ -145,8 +145,8 @@ defmodule Corex.NumberInputTest do
           %{}
         )
 
-      assert html =~ ~S(data-default-value="7")
-      refute html =~ "data-value="
+      assert html =~ ~S(data-value="7")
+      refute html =~ "data-default-value="
     end
 
     test "value sets data-default-value and visible input" do
@@ -165,7 +165,7 @@ defmodule Corex.NumberInputTest do
           %{}
         )
 
-      assert html =~ ~S(data-default-value="5")
+      assert html =~ ~S(data-value="5")
       assert html =~ ~r/<input\b[^>]*\bvalue="5"[^>]*\bdata-number-input-input/
     end
 
@@ -185,7 +185,7 @@ defmodule Corex.NumberInputTest do
           %{}
         )
 
-      assert html =~ ~S(data-default-value="1234")
+      assert html =~ ~S(data-value="1234")
       assert html =~ ~r/<input\b(?=[^>]*\bdata-number-input-input)(?=[^>]*\bvalue="1,234")[^>]*>/
 
       refute html =~
@@ -208,7 +208,7 @@ defmodule Corex.NumberInputTest do
           %{}
         )
 
-      assert html =~ ~S(data-default-value="10")
+      assert html =~ ~S(data-value="10")
       assert html =~ ~r/<input\b[^>]*\bvalue="10"[^>]*\bdata-number-input-input/
       refute html =~ ~S(value="10.0")
     end
@@ -236,8 +236,8 @@ defmodule Corex.NumberInputTest do
         )
 
       refute html =~ ~r/data-controlled/
-      assert html =~ ~S(data-default-value="99")
-      refute html =~ ~S(data-value="99")
+      assert html =~ ~S(data-value="99")
+      refute html =~ ~S(data-default-value="99")
       assert html =~ ~r/name="item\[value\]"/
       assert html =~ ~r/value="99"[^>]*data-number-input-hidden-input/
       assert html =~ ~r/<input\b[^>]*\bvalue="99"[^>]*\bdata-number-input-input/

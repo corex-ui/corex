@@ -48,11 +48,36 @@
  pointer-events: none;
  }
 
+ @keyframes dialog-enter {
+ from {
+ opacity: 0;
+ scale: 0.96;
+ }
+ to {
+ opacity: 1;
+ scale: 1;
+ }
+ }
+
+ @keyframes dialog-exit {
+ to {
+ opacity: 0;
+ scale: 0.96;
+ }
+ }
+
+ .dialog[data-animation="js"] [data-dialog-backdrop][data-state="open"],
+ .dialog[data-animation="custom"] [data-dialog-backdrop][data-state="open"],
+ .dialog[data-animation="js"] [data-dialog-content][data-state="open"],
+ .dialog[data-animation="custom"] [data-dialog-content][data-state="open"] {
+ animation: dialog-enter 0.15s ease-out;
+ }
+
  .dialog[data-animation="js"] [data-dialog-backdrop][data-state="closed"],
  .dialog[data-animation="custom"] [data-dialog-backdrop][data-state="closed"],
  .dialog[data-animation="js"] [data-dialog-content][data-state="closed"],
  .dialog[data-animation="custom"] [data-dialog-content][data-state="closed"] {
- opacity: 0;
+ animation: dialog-exit 0.1s ease-in;
  pointer-events: none;
  }
 

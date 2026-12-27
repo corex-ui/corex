@@ -24,22 +24,13 @@ import {
   readPayloadStringArray,
   readPayloadValue,
 } from "../lib/respond-to";
-import { bindArrayFieldSubmitIntent, isFormFieldUsed } from "../lib/phoenix-form-bridge";
-import { syncTagsInputFormForPhoenix } from "../lib/tags-input-form";
-import { bindProps, readUpdatedProps, type SpecBindings } from "../lib/prop-bindings";
+import { bindArrayFieldSubmitIntent, isFormFieldUsed } from "../lib/form/array";
+import { syncTagsInputFormForPhoenix } from "../lib/form/array";
+import { bindProps, readUpdatedProps, requireBindings } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 
-const VALUE_BINDINGS: SpecBindings = {
-  bindings: [
-    {
-      prop: "value",
-      attr: "tags",
-      defaultAttr: "defaultTags",
-      kind: "stringList",
-      formFieldSync: true,
-    },
-  ],
-};
-import { createZagLiveHook } from "../lib/zag-live-hook";
+const BINDINGS = requireBindings(SPEC_BINDINGS["tags-input"], "tags-input");
+import { zagHook } from "../lib/zag-hook";
 
 const parts = anatomy.build();
 
@@ -79,9 +70,10 @@ function zagNameForForm(el: HTMLElement): string | undefined {
   return getString(el, "name");
 }
 
-const TagsInputHook = createZagLiveHook<TagsInputHookState, TagsInput>({
+const TagsInputHook = zagHook<TagsInputHookState, TagsInput>({
   key: "tagsInput",
-  controlledKeys: ["tags"],
+  scope: "tags-input",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     hook.fieldTouched = false;
@@ -91,7 +83,7 @@ const TagsInputHook = createZagLiveHook<TagsInputHookState, TagsInput>({
     const max = maxProp(el);
     const delimiter = getString(el, "delimiter");
     const placeholder = readPlaceholderFromMainInput(el);
-    const valueBinding = bindProps(el, VALUE_BINDINGS);
+    const valueBinding = bindProps(el, BINDINGS);
     const initialValues = (
       "value" in valueBinding ? valueBinding.value : valueBinding.defaultValue
     ) as string[];
@@ -211,24 +203,24 @@ const TagsInputHook = createZagLiveHook<TagsInputHookState, TagsInput>({
       zag.api.setValue(zag.api.value.filter((t) => t !== tag));
     });
 
-    server.add("tags_input_set_value", (payload: unknown) => {
+    server.add("corex:tags-input:set-value", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       const v = readPayloadStringArray(payload);
       if (v) zag.api.setValue(v);
     });
 
-    server.add("tags_input_clear_value", (payload: unknown) => {
+    server.add("corex:tags-input:clear-value", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.clearValue();
     });
 
-    server.add("tags_input_add_value", (payload: unknown) => {
+    server.add("corex:tags-input:add-value", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       const tag = readPayloadValue(payload);
       if (tag !== "") zag.api.addValue(tag);
     });
 
-    server.add("tags_input_remove_value", (payload: unknown) => {
+    server.add("corex:tags-input:remove-value", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       const tag = readPayloadValue(payload);
       if (tag === "") return;
@@ -245,7 +237,7 @@ const TagsInputHook = createZagLiveHook<TagsInputHookState, TagsInput>({
     const max = maxProp(el);
     const delimiter = getString(el, "delimiter");
     const placeholder = readPlaceholderFromMainInput(el);
-    const valuePatch = readUpdatedProps(el, VALUE_BINDINGS, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, BINDINGS, hook.beforeAttrs);
 
     zag.updateProps({
       id: el.id,

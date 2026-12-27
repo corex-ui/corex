@@ -7,7 +7,9 @@ defmodule Corex.Spec.Data do
       node assets/scripts/spec-gen.mjs
 
   Each entry maps a Zag part to attribute ownership, the default id template,
-  and first-paint structure values. See `Corex.Spec` for what the classes mean.
+  and first-paint structure values. Props and commands are generated from the
+  Zag TypeScript types and the command table. See `Corex.Spec` for what the
+  classes mean.
   """
 
   @specs %{
@@ -87,6 +89,38 @@ defmodule Corex.Spec.Data do
           },
           id: "{{id}}:root"
         }
+      },
+      props: %{
+        "collapsible" => %{
+          attr: "collapsible",
+          kind: "boolean",
+          assign: "collapsible",
+          default: false
+        },
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "hiddenUntilFound" => %{
+          attr: "hiddenUntilFound",
+          kind: "boolean",
+          assign: "hidden_until_found",
+          default: false
+        },
+        "multiple" => %{attr: "multiple", kind: "boolean", assign: "multiple", default: false},
+        "orientation" => %{attr: "orientation", kind: "string", assign: "orientation"},
+        "value" => %{
+          attr: "value",
+          kind: "stringList",
+          assign: "value",
+          default_attr: "defaultValue",
+          control: true,
+          default: []
+        }
+      },
+      commands: %{
+        "focused" => %{query: ["focusedValue"]},
+        "item_state" => %{query: ["itemState"]},
+        "set_value" => %{api: "setValue", payload: ["value"]},
+        "value" => %{query: ["value"]}
       }
     },
     "angle-slider" => %{
@@ -139,7 +173,7 @@ defmodule Corex.Spec.Data do
             "dir" => "structure",
             "style" => "state"
           },
-          id: "{{id}}:marker"
+          id: "{{id}}:marker:{{value}}"
         },
         "markerGroup" => %{
           attrs: %{"data-angle-slider-marker-group" => "props", "dir" => "structure"},
@@ -181,6 +215,28 @@ defmodule Corex.Spec.Data do
           attrs: %{"data-angle-slider-value-text" => "props", "dir" => "structure"},
           id: "{{id}}:value-text"
         }
+      },
+      props: %{
+        "aria-label" => %{attr: "aria-label", kind: "string", assign: "aria_label"},
+        "aria-labelledby" => %{attr: "aria-labelledby", kind: "string", assign: "aria_labelledby"},
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "invalid" => %{attr: "invalid", kind: "boolean", assign: "invalid", default: false},
+        "name" => %{attr: "name", kind: "string", assign: "name"},
+        "readOnly" => %{attr: "readonly", kind: "boolean", assign: "read_only", default: false},
+        "step" => %{attr: "step", kind: "number", assign: "step", default: 1},
+        "value" => %{
+          attr: "value",
+          kind: "number",
+          assign: "value",
+          default_attr: "defaultValue",
+          control: true,
+          default: 0
+        }
+      },
+      commands: %{
+        "set_value" => %{api: "setValue", payload: ["value"]},
+        "value" => %{query: ["value"]}
       }
     },
     "avatar" => %{
@@ -208,6 +264,13 @@ defmodule Corex.Spec.Data do
           attrs: %{"data-avatar-root" => "props", "data-status" => "props", "dir" => "structure"},
           id: "{{id}}:root"
         }
+      },
+      props: %{
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"}
+      },
+      commands: %{
+        "loaded" => %{query: ["loaded"]},
+        "set_src" => %{api: "setSrc", payload: ["src"]}
       }
     },
     "carousel" => %{
@@ -237,7 +300,7 @@ defmodule Corex.Spec.Data do
             "dir" => "structure",
             "type" => "structure"
           },
-          id: "{{id}}:indicator",
+          id: "{{id}}:indicator:{{index}}",
           paint: %{"type" => "button"}
         },
         "indicatorGroup" => %{
@@ -319,6 +382,50 @@ defmodule Corex.Spec.Data do
           },
           id: "{{id}}:viewport"
         }
+      },
+      props: %{
+        "allowMouseDrag" => %{
+          attr: "allowMouseDrag",
+          kind: "boolean",
+          assign: "allow_mouse_drag",
+          default: false
+        },
+        "autoSize" => %{attr: "autoSize", kind: "boolean", assign: "auto_size", default: false},
+        "count" => %{attr: "count", kind: "number", assign: "count", default: 0},
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "loop" => %{attr: "loop", kind: "boolean", assign: "loop", default: false},
+        "orientation" => %{attr: "orientation", kind: "string", assign: "orientation"},
+        "page" => %{
+          attr: "page",
+          kind: "number",
+          assign: "page",
+          default_attr: "defaultPage",
+          control: true,
+          default: 1
+        },
+        "playing" => %{
+          attr: "playing",
+          kind: "boolean",
+          assign: "playing",
+          default_attr: "defaultPlaying",
+          control: true,
+          default: false
+        },
+        "slidesPerMove" => %{attr: "slidesPerMove", kind: "string", assign: "slides_per_move"},
+        "slidesPerPage" => %{
+          attr: "slidesPerPage",
+          kind: "number",
+          assign: "slides_per_page",
+          default: 0
+        },
+        "snapType" => %{attr: "snapType", kind: "string", assign: "snap_type"},
+        "spacing" => %{attr: "spacing", kind: "string", assign: "spacing"}
+      },
+      commands: %{
+        "pause" => %{api: "pause", payload: []},
+        "play" => %{api: "play", payload: []},
+        "scroll_next" => %{api: "scrollNext", payload: ["instant"]},
+        "scroll_prev" => %{api: "scrollPrev", payload: ["instant"]}
       }
     },
     "checkbox" => %{
@@ -394,6 +501,29 @@ defmodule Corex.Spec.Data do
           },
           id: "{{id}}:root"
         }
+      },
+      props: %{
+        "checked" => %{
+          attr: "checked",
+          kind: "checked",
+          assign: "checked",
+          default_attr: "defaultChecked",
+          control: true,
+          default: false
+        },
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "form" => %{attr: "form", kind: "string", assign: "form"},
+        "invalid" => %{attr: "invalid", kind: "boolean", assign: "invalid", default: false},
+        "name" => %{attr: "name", kind: "string", assign: "name"},
+        "readOnly" => %{attr: "readonly", kind: "boolean", assign: "read_only", default: false},
+        "required" => %{attr: "required", kind: "boolean", assign: "required", default: false},
+        "value" => %{attr: "value", kind: "string", assign: "value"}
+      },
+      commands: %{
+        "set_checked" => %{api: "setChecked", payload: ["checked"]},
+        "set_checked_many" => %{api: "setChecked", payload: ["ids", "checked"]},
+        "toggle_checked" => %{api: "toggleChecked", payload: []}
       }
     },
     "clipboard" => %{
@@ -428,6 +558,20 @@ defmodule Corex.Spec.Data do
           id: "{{id}}:trigger",
           paint: %{"type" => "button"}
         }
+      },
+      props: %{
+        "timeout" => %{attr: "timeout", kind: "number", assign: "timeout", default: 0},
+        "value" => %{
+          attr: "value",
+          kind: "string",
+          assign: "value",
+          default_attr: "defaultValue",
+          control: true
+        }
+      },
+      commands: %{
+        "copy" => %{api: "copy", payload: []},
+        "set_value" => %{api: "setValue", payload: ["value"]}
       }
     },
     "collapsible" => %{
@@ -479,6 +623,34 @@ defmodule Corex.Spec.Data do
           id: "{{id}}:trigger",
           paint: %{"aria-expanded" => "false", "type" => "button"}
         }
+      },
+      props: %{
+        "collapsedHeight" => %{
+          attr: "collapsedHeight",
+          kind: "string",
+          assign: "collapsed_height"
+        },
+        "collapsedWidth" => %{attr: "collapsedWidth", kind: "string", assign: "collapsed_width"},
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "hiddenUntilFound" => %{
+          attr: "hiddenUntilFound",
+          kind: "boolean",
+          assign: "hidden_until_found",
+          default: false
+        },
+        "open" => %{
+          attr: "open",
+          kind: "boolean",
+          assign: "open",
+          default_attr: "defaultOpen",
+          control: true,
+          default: false
+        }
+      },
+      commands: %{
+        "open" => %{query: ["open", "disabled"]},
+        "set_open" => %{api: "setOpen", payload: ["open"]}
       }
     },
     "color-picker" => %{
@@ -550,7 +722,7 @@ defmodule Corex.Spec.Data do
             "type" => "structure",
             "value" => "structure"
           },
-          id: "{{id}}:channel-input",
+          id: "{{id}}:channel-input:{{channel}}:{{qualifier}}",
           paint: %{"type" => "number"}
         },
         "channelSlider" => %{
@@ -561,7 +733,7 @@ defmodule Corex.Spec.Data do
             "role" => "structure",
             "style" => "state"
           },
-          id: "{{id}}:channel-slider",
+          id: "{{id}}:channel-slider:{{channel}}",
           paint: %{"role" => "presentation"}
         },
         "channelSliderLabel" => %{
@@ -570,7 +742,7 @@ defmodule Corex.Spec.Data do
             "data-color-picker-channel-slider-label" => "props",
             "style" => "state"
           },
-          id: "{{id}}:channel-slider-label"
+          id: "{{id}}:channel-slider-label:{{channel}}"
         },
         "channelSliderThumb" => %{
           attrs: %{
@@ -602,7 +774,7 @@ defmodule Corex.Spec.Data do
             "role" => "structure",
             "style" => "state"
           },
-          id: "{{id}}:channel-slider-track",
+          id: "{{id}}:channel-slider-track:{{channel}}",
           paint: %{"role" => "group"}
         },
         "channelSliderValueText" => %{
@@ -610,7 +782,7 @@ defmodule Corex.Spec.Data do
             "data-channel" => "props",
             "data-color-picker-channel-slider-value-text" => "props"
           },
-          id: "{{id}}:channel-slider-value-text"
+          id: "{{id}}:channel-slider-value-text:{{channel}}"
         },
         "content" => %{
           attrs: %{
@@ -744,7 +916,7 @@ defmodule Corex.Spec.Data do
             "dir" => "structure",
             "style" => "state"
           },
-          id: "{{id}}:swatch"
+          id: "{{id}}:swatch:{{variant}}:{{value}}"
         },
         "swatchGroup" => %{
           attrs: %{"data-color-picker-swatch-group" => "props", "role" => "structure"},
@@ -757,7 +929,7 @@ defmodule Corex.Spec.Data do
             "dir" => "structure",
             "hidden" => "state"
           },
-          id: "{{id}}:swatch-indicator"
+          id: "{{id}}:swatch-indicator:{{value}}"
         },
         "swatchTrigger" => %{
           attrs: %{
@@ -772,12 +944,12 @@ defmodule Corex.Spec.Data do
             "style" => "state",
             "type" => "structure"
           },
-          id: "{{id}}:swatch-trigger",
+          id: "{{id}}:swatch-trigger:{{value}}",
           paint: %{"type" => "button"}
         },
         "transparencyGrid" => %{
           attrs: %{"data-color-picker-transparency-grid" => "props", "style" => "state"},
-          id: "{{id}}:transparency-grid"
+          id: "{{id}}:transparency-grid:{{variant}}"
         },
         "trigger" => %{
           attrs: %{
@@ -811,6 +983,48 @@ defmodule Corex.Spec.Data do
           },
           id: "{{id}}:value-text"
         }
+      },
+      props: %{
+        "closeOnSelect" => %{
+          attr: "closeOnSelect",
+          kind: "boolean",
+          assign: "close_on_select",
+          default: false
+        },
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "format" => %{
+          attr: "format",
+          kind: "string",
+          assign: "format",
+          default_attr: "defaultFormat",
+          control: true
+        },
+        "inline" => %{attr: "inline", kind: "boolean", assign: "inline", default: false},
+        "invalid" => %{attr: "invalid", kind: "boolean", assign: "invalid", default: false},
+        "locale" => %{attr: "locale", kind: "string", assign: "locale"},
+        "name" => %{attr: "name", kind: "string", assign: "name"},
+        "open" => %{
+          attr: "open",
+          kind: "boolean",
+          assign: "open",
+          default_attr: "defaultOpen",
+          control: true,
+          default: false
+        },
+        "parentId" => %{attr: "parentId", kind: "string", assign: "parent_id"},
+        "readOnly" => %{attr: "readonly", kind: "boolean", assign: "read_only", default: false},
+        "required" => %{attr: "required", kind: "boolean", assign: "required", default: false},
+        "value" => %{
+          attr: "value",
+          kind: "string",
+          assign: "value",
+          default_attr: "defaultValue",
+          control: true
+        }
+      },
+      commands: %{
+        "set_value" => %{api: "setValue", payload: ["value"]}
       }
     },
     "combobox" => %{
@@ -826,7 +1040,7 @@ defmodule Corex.Spec.Data do
             "id" => "structure",
             "tabindex" => "state"
           },
-          id: "{{id}}:chip:"
+          id: "{{id}}:chip:{{value}}"
         },
         "chipGroup" => %{
           attrs: %{
@@ -1006,7 +1220,7 @@ defmodule Corex.Spec.Data do
             "data-state" => "state",
             "dir" => "structure"
           },
-          id: "{{id}}:item-text"
+          id: "{{id}}:item-text:{{value}}"
         },
         "label" => %{
           attrs: %{
@@ -1082,6 +1296,98 @@ defmodule Corex.Spec.Data do
           id: "{{id}}:trigger",
           paint: %{"aria-expanded" => "false", "aria-haspopup" => "listbox", "type" => "button"}
         }
+      },
+      props: %{
+        "allowCustomValue" => %{
+          attr: "allowCustomValue",
+          kind: "boolean",
+          assign: "allow_custom_value",
+          default: false
+        },
+        "autoFocus" => %{attr: "autoFocus", kind: "boolean", assign: "auto_focus", default: false},
+        "autoHighlight" => %{
+          attr: "autoHighlight",
+          kind: "boolean",
+          assign: "auto_highlight",
+          default: false
+        },
+        "closeOnSelect" => %{
+          attr: "closeOnSelect",
+          kind: "boolean",
+          assign: "close_on_select",
+          default: false
+        },
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "form" => %{attr: "form", kind: "string", assign: "form"},
+        "highlightedValue" => %{
+          attr: "highlightedValue",
+          kind: "string",
+          assign: "highlighted_value",
+          default_attr: "defaultHighlightedValue",
+          control: true
+        },
+        "inline" => %{attr: "inline", kind: "boolean", assign: "inline", default: false},
+        "inputValue" => %{
+          attr: "inputValue",
+          kind: "string",
+          assign: "input_value",
+          default_attr: "defaultInputValue",
+          control: true
+        },
+        "invalid" => %{attr: "invalid", kind: "boolean", assign: "invalid", default: false},
+        "loading" => %{attr: "loading", kind: "boolean", assign: "loading", default: false},
+        "loopFocus" => %{attr: "loopFocus", kind: "boolean", assign: "loopFocus", default: false},
+        "maxSelected" => %{
+          attr: "maxSelected",
+          kind: "number",
+          assign: "max_selected",
+          default: 0
+        },
+        "multiple" => %{attr: "multiple", kind: "boolean", assign: "multiple", default: false},
+        "name" => %{attr: "name", kind: "string", assign: "name"},
+        "open" => %{
+          attr: "open",
+          kind: "boolean",
+          assign: "open",
+          default_attr: "defaultOpen",
+          control: true,
+          default: false
+        },
+        "openOnClick" => %{
+          attr: "openOnClick",
+          kind: "boolean",
+          assign: "open_on_click",
+          default: false
+        },
+        "openOnKeyPress" => %{
+          attr: "openOnKeyPress",
+          kind: "boolean",
+          assign: "open_on_key_press",
+          default: false
+        },
+        "pageSize" => %{attr: "pageSize", kind: "number", assign: "page_size", default: 0},
+        "placeholder" => %{attr: "placeholder", kind: "string", assign: "placeholder"},
+        "popupType" => %{attr: "popupType", kind: "string", assign: "popup_type"},
+        "readOnly" => %{attr: "readonly", kind: "boolean", assign: "read_only", default: false},
+        "required" => %{attr: "required", kind: "boolean", assign: "required", default: false},
+        "selectionBehavior" => %{
+          attr: "selectionBehavior",
+          kind: "string",
+          assign: "selection_behavior"
+        },
+        "value" => %{
+          attr: "value",
+          kind: "stringList",
+          assign: "value",
+          default_attr: "defaultValue",
+          control: true,
+          default: []
+        }
+      },
+      commands: %{
+        "set_open" => %{api: "setOpen", payload: ["open"]},
+        "set_value" => %{api: "setValue", payload: ["value"]}
       }
     },
     "date-picker" => %{
@@ -1347,6 +1653,109 @@ defmodule Corex.Spec.Data do
           },
           id: "{{id}}:year-select"
         }
+      },
+      props: %{
+        "allowOutsideDaySelection" => %{
+          attr: "allowOutsideDaySelection",
+          kind: "boolean",
+          assign: "allow_outside_day_selection",
+          default: false
+        },
+        "allowUnavailableInRange" => %{
+          attr: "allowUnavailableInRange",
+          kind: "boolean",
+          assign: "allow_unavailable_in_range",
+          default: false
+        },
+        "closeOnSelect" => %{
+          attr: "closeOnSelect",
+          kind: "boolean",
+          assign: "close_on_select",
+          default: false
+        },
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "fixedWeeks" => %{
+          attr: "fixedWeeks",
+          kind: "boolean",
+          assign: "fixed_weeks",
+          default: false
+        },
+        "focusedValue" => %{
+          attr: "focusedValue",
+          kind: "string",
+          assign: "focused_value",
+          default_attr: "defaultFocusedValue",
+          control: true
+        },
+        "inline" => %{attr: "inline", kind: "boolean", assign: "inline", default: false},
+        "invalid" => %{attr: "invalid", kind: "boolean", assign: "invalid", default: false},
+        "locale" => %{attr: "locale", kind: "string", assign: "locale"},
+        "maxSelectedDates" => %{
+          attr: "maxSelectedDates",
+          kind: "number",
+          assign: "max_selected_dates",
+          default: 0
+        },
+        "maxView" => %{attr: "maxView", kind: "string", assign: "max_view"},
+        "minView" => %{attr: "minView", kind: "string", assign: "min_view"},
+        "name" => %{attr: "name", kind: "string", assign: "name"},
+        "numOfMonths" => %{
+          attr: "numOfMonths",
+          kind: "number",
+          assign: "num_of_months",
+          default: 0
+        },
+        "open" => %{
+          attr: "open",
+          kind: "boolean",
+          assign: "open",
+          default_attr: "defaultOpen",
+          control: true,
+          default: false
+        },
+        "openOnClick" => %{
+          attr: "openOnClick",
+          kind: "boolean",
+          assign: "open_on_click",
+          default: false
+        },
+        "parentId" => %{attr: "parentId", kind: "string", assign: "parent_id"},
+        "placeholder" => %{attr: "placeholder", kind: "string", assign: "placeholder"},
+        "readOnly" => %{attr: "readonly", kind: "boolean", assign: "read_only", default: false},
+        "required" => %{attr: "required", kind: "boolean", assign: "required", default: false},
+        "selectionMode" => %{attr: "selectionMode", kind: "string", assign: "selection_mode"},
+        "showWeekNumbers" => %{
+          attr: "showWeekNumbers",
+          kind: "boolean",
+          assign: "show_week_numbers",
+          default: false
+        },
+        "startOfWeek" => %{
+          attr: "startOfWeek",
+          kind: "number",
+          assign: "start_of_week",
+          default: 0
+        },
+        "timeZone" => %{attr: "timeZone", kind: "string", assign: "time_zone"},
+        "value" => %{
+          attr: "value",
+          kind: "stringList",
+          assign: "value",
+          default_attr: "defaultValue",
+          control: true,
+          default: []
+        },
+        "view" => %{
+          attr: "view",
+          kind: "string",
+          assign: "view",
+          default_attr: "defaultView",
+          control: true
+        }
+      },
+      commands: %{
+        "set_value" => %{api: "setValue", payload: ["value"]}
       }
     },
     "dialog" => %{
@@ -1420,6 +1829,31 @@ defmodule Corex.Spec.Data do
           id: "{{id}}:trigger",
           paint: %{"aria-expanded" => "false", "aria-haspopup" => "dialog", "type" => "button"}
         }
+      },
+      props: %{
+        "aria-label" => %{attr: "aria-label", kind: "string", assign: "aria_label"},
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "modal" => %{attr: "modal", kind: "string", assign: "modal"},
+        "open" => %{
+          attr: "open",
+          kind: "boolean",
+          assign: "open",
+          default_attr: "defaultOpen",
+          control: true,
+          default: false
+        },
+        "parentId" => %{attr: "parentId", kind: "string", assign: "parent_id"},
+        "role" => %{attr: "role", kind: "string", assign: "role"},
+        "triggerValue" => %{
+          attr: "triggerValue",
+          kind: "string",
+          assign: "trigger_value",
+          default_attr: "defaultTriggerValue",
+          control: true
+        }
+      },
+      commands: %{
+        "set_open" => %{api: "setOpen", payload: ["open"]}
       }
     },
     "editable" => %{
@@ -1451,6 +1885,21 @@ defmodule Corex.Spec.Data do
           id: "{{id}}:preview",
           paint: %{"role" => "button"}
         }
+      },
+      props: %{
+        "activationMode" => %{attr: "activationMode", kind: "string", assign: "activation_mode"},
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "editingValue" => %{
+          attr: "editingValue",
+          kind: "string",
+          assign: "editing_value",
+          default_attr: "defaultEditingValue",
+          control: true
+        }
+      },
+      commands: %{
+        "set_value" => %{api: "setValue", payload: ["value"]}
       }
     },
     "file-upload" => %{
@@ -1603,6 +2052,43 @@ defmodule Corex.Spec.Data do
           id: "{{id}}:trigger",
           paint: %{"type" => "button"}
         }
+      },
+      props: %{
+        "allowDrop" => %{attr: "allowDrop", kind: "boolean", assign: "allow_drop", default: false},
+        "capture" => %{attr: "capture", kind: "string", assign: "capture"},
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "directory" => %{attr: "directory", kind: "boolean", assign: "directory", default: false},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "form" => %{attr: "form", kind: "string", assign: "form"},
+        "invalid" => %{attr: "invalid", kind: "boolean", assign: "invalid", default: false},
+        "locale" => %{attr: "locale", kind: "string", assign: "locale"},
+        "maxFiles" => %{attr: "maxFiles", kind: "number", assign: "max_files", default: 0},
+        "maxFileSize" => %{
+          attr: "maxFileSize",
+          kind: "number",
+          assign: "max_file_size",
+          default: 0
+        },
+        "minFileSize" => %{
+          attr: "minFileSize",
+          kind: "number",
+          assign: "min_file_size",
+          default: 0
+        },
+        "multiple" => %{attr: "multiple", kind: "boolean", assign: "multiple", default: false},
+        "name" => %{attr: "name", kind: "string", assign: "name"},
+        "pageDropBehavior" => %{
+          attr: "pageDropBehavior",
+          kind: "string",
+          assign: "page_drop_behavior"
+        },
+        "readOnly" => %{attr: "readonly", kind: "boolean", assign: "read_only", default: false},
+        "required" => %{attr: "required", kind: "boolean", assign: "required", default: false}
+      },
+      commands: %{
+        "clear_files" => %{api: "clearFiles", payload: []},
+        "clear_rejected" => %{api: "clearRejectedFiles", payload: []},
+        "open" => %{api: "openFilePicker", payload: []}
       }
     },
     "floating-panel" => %{
@@ -1727,6 +2213,49 @@ defmodule Corex.Spec.Data do
           id: "{{id}}:trigger",
           paint: %{"type" => "button"}
         }
+      },
+      props: %{
+        "allowOverflow" => %{
+          attr: "allowOverflow",
+          kind: "boolean",
+          assign: "allow_overflow",
+          default: false
+        },
+        "closeOnEscape" => %{
+          attr: "closeOnEscapeKeyDown",
+          kind: "boolean",
+          assign: "close_on_escape",
+          default: false
+        },
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "draggable" => %{attr: "draggable", kind: "boolean", assign: "draggable", default: false},
+        "gridSize" => %{attr: "gridSize", kind: "number", assign: "grid_size", default: 0},
+        "lockAspectRatio" => %{
+          attr: "lockAspectRatio",
+          kind: "boolean",
+          assign: "lock_aspect_ratio",
+          default: false
+        },
+        "open" => %{
+          attr: "open",
+          kind: "boolean",
+          assign: "open",
+          default_attr: "defaultOpen",
+          control: true,
+          default: false
+        },
+        "persistRect" => %{
+          attr: "persistRect",
+          kind: "boolean",
+          assign: "persist_rect",
+          default: false
+        },
+        "resizable" => %{attr: "resizable", kind: "boolean", assign: "resizable", default: false},
+        "strategy" => %{attr: "strategy", kind: "string", assign: "strategy"}
+      },
+      commands: %{
+        "set_open" => %{api: "setOpen", payload: ["open"]}
       }
     },
     "listbox" => %{
@@ -1828,7 +2357,7 @@ defmodule Corex.Spec.Data do
             "data-listbox-item-text" => "props",
             "data-state" => "state"
           },
-          id: "{{id}}:item-text"
+          id: "{{id}}:item-text:{{value}}"
         },
         "label" => %{
           attrs: %{
@@ -1873,6 +2402,52 @@ defmodule Corex.Spec.Data do
           },
           id: "{{id}}:value-text"
         }
+      },
+      props: %{
+        "deselectable" => %{
+          attr: "deselectable",
+          kind: "boolean",
+          assign: "deselectable",
+          default: false
+        },
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "disallowSelectAll" => %{
+          attr: "disallowSelectAll",
+          kind: "boolean",
+          assign: "disallow_select_all",
+          default: false
+        },
+        "highlightedValue" => %{
+          attr: "highlightedValue",
+          kind: "string",
+          assign: "highlighted_value",
+          default_attr: "defaultHighlightedValue",
+          control: true
+        },
+        "loopFocus" => %{attr: "loopFocus", kind: "boolean", assign: "loopFocus", default: false},
+        "orientation" => %{attr: "orientation", kind: "string", assign: "orientation"},
+        "pageSize" => %{attr: "pageSize", kind: "number", assign: "page_size", default: 0},
+        "selectionMode" => %{attr: "selectionMode", kind: "string", assign: "selection_mode"},
+        "selectOnHighlight" => %{
+          attr: "selectOnHighlight",
+          kind: "boolean",
+          assign: "select_on_highlight",
+          default: false
+        },
+        "typeahead" => %{attr: "typeahead", kind: "boolean", assign: "typeahead", default: false},
+        "value" => %{
+          attr: "value",
+          kind: "stringList",
+          assign: "value",
+          default_attr: "defaultValue",
+          control: true,
+          default: []
+        }
+      },
+      commands: %{
+        "set_value" => %{api: "setValue", payload: ["value"]},
+        "value" => %{query: ["value"]}
       }
     },
     "marquee" => %{
@@ -1928,6 +2503,35 @@ defmodule Corex.Spec.Data do
           },
           id: "{{id}}:viewport"
         }
+      },
+      props: %{
+        "autoFill" => %{attr: "autoFill", kind: "boolean", assign: "auto_fill", default: false},
+        "delay" => %{attr: "delay", kind: "number", assign: "delay", default: 0},
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "loopCount" => %{attr: "loopCount", kind: "number", assign: "loop_count", default: 0},
+        "pauseOnInteraction" => %{
+          attr: "pauseOnInteraction",
+          kind: "boolean",
+          assign: "pause_on_interaction",
+          default: false
+        },
+        "playing" => %{
+          attr: "playing",
+          kind: "boolean",
+          assign: "playing",
+          default_attr: "defaultPlaying",
+          control: true,
+          default: false
+        },
+        "reverse" => %{attr: "reverse", kind: "boolean", assign: "reverse", default: false},
+        "side" => %{attr: "side", kind: "string", assign: "side"},
+        "spacing" => %{attr: "spacing", kind: "string", assign: "spacing"},
+        "speed" => %{attr: "speed", kind: "number", assign: "speed", default: 0}
+      },
+      commands: %{
+        "pause" => %{api: "pause", payload: []},
+        "resume" => %{api: "resume", payload: []},
+        "toggle_pause" => %{api: "togglePause", payload: []}
       }
     },
     "menu" => %{
@@ -1975,7 +2579,7 @@ defmodule Corex.Spec.Data do
             "id" => "structure",
             "style" => "state"
           },
-          id: "{{id}}:ctx-trigger"
+          id: "{{id}}:context-trigger"
         },
         "empty" => %{
           attrs: %{
@@ -2048,7 +2652,7 @@ defmodule Corex.Spec.Data do
         },
         "itemText" => %{
           attrs: %{"data-menu-item-text" => "props", "dir" => "structure"},
-          id: "{{id}}:item-text"
+          id: "{{id}}:item-text:{{value}}"
         },
         "list" => %{
           attrs: %{
@@ -2121,6 +2725,48 @@ defmodule Corex.Spec.Data do
           },
           id: "{{id}}:viewport"
         }
+      },
+      props: %{
+        "aria-label" => %{attr: "aria-label", kind: "string", assign: "aria_label"},
+        "autoHighlight" => %{attr: "autoHighlight", kind: "string", assign: "auto_highlight"},
+        "closeOnSelect" => %{
+          attr: "closeOnSelect",
+          kind: "boolean",
+          assign: "close_on_select",
+          default: false
+        },
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "highlightedValue" => %{
+          attr: "highlightedValue",
+          kind: "string",
+          assign: "highlighted_value",
+          default_attr: "defaultHighlightedValue",
+          control: true
+        },
+        "loopFocus" => %{attr: "loopFocus", kind: "boolean", assign: "loopFocus", default: false},
+        "modal" => %{attr: "modal", kind: "boolean", assign: "modal", default: false},
+        "open" => %{
+          attr: "open",
+          kind: "boolean",
+          assign: "open",
+          default_attr: "defaultOpen",
+          control: true,
+          default: false
+        },
+        "pageSize" => %{attr: "pageSize", kind: "number", assign: "page_size", default: 0},
+        "parentId" => %{attr: "parentId", kind: "string", assign: "parent_id"},
+        "popupType" => %{attr: "popupType", kind: "string", assign: "popup_type"},
+        "triggerValue" => %{
+          attr: "triggerValue",
+          kind: "string",
+          assign: "trigger_value",
+          default_attr: "defaultTriggerValue",
+          control: true
+        },
+        "typeahead" => %{attr: "typeahead", kind: "boolean", assign: "typeahead", default: false}
+      },
+      commands: %{
+        "set_open" => %{api: "setOpen", payload: ["open"]}
       }
     },
     "number-input" => %{
@@ -2264,6 +2910,88 @@ defmodule Corex.Spec.Data do
           },
           id: "{{id}}:value-text"
         }
+      },
+      props: %{
+        "allowMouseWheel" => %{
+          attr: "allowMouseWheel",
+          kind: "boolean",
+          assign: "allow_mouse_wheel",
+          default: false
+        },
+        "allowOutOfRange" => %{
+          attr: "allowOutOfRange",
+          kind: "boolean",
+          assign: "allow_out_of_range",
+          default: false
+        },
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "focusInputOnChange" => %{
+          attr: "focusInputOnChange",
+          kind: "boolean",
+          assign: "focus_input_on_change",
+          default: false
+        },
+        "form" => %{attr: "form", kind: "string", assign: "form"},
+        "inputMode" => %{attr: "inputMode", kind: "string", assign: "input_mode"},
+        "invalid" => %{attr: "invalid", kind: "boolean", assign: "invalid", default: false},
+        "largeStep" => %{attr: "largeStep", kind: "number", assign: "large_step", default: 0},
+        "locale" => %{attr: "locale", kind: "string", assign: "locale"},
+        "max" => %{attr: "max", kind: "number", assign: "max", default: 100},
+        "min" => %{attr: "min", kind: "number", assign: "min", default: 0},
+        "name" => %{attr: "name", kind: "string", assign: "name"},
+        "pattern" => %{attr: "pattern", kind: "string", assign: "pattern"},
+        "readOnly" => %{attr: "readonly", kind: "boolean", assign: "read_only", default: false},
+        "required" => %{attr: "required", kind: "boolean", assign: "required", default: false},
+        "scrubberDirection" => %{
+          attr: "scrubberDirection",
+          kind: "string",
+          assign: "scrubber_direction"
+        },
+        "scrubberPixelSensitivity" => %{
+          attr: "scrubberPixelSensitivity",
+          kind: "number",
+          assign: "scrubber_pixel_sensitivity",
+          default: 0
+        },
+        "scrubberTeleportDistance" => %{
+          attr: "scrubberTeleportDistance",
+          kind: "number",
+          assign: "scrubber_teleport_distance",
+          default: 0
+        },
+        "smallStep" => %{attr: "smallStep", kind: "number", assign: "small_step", default: 0},
+        "snapOnStep" => %{
+          attr: "snapOnStep",
+          kind: "boolean",
+          assign: "snap_on_step",
+          default: false
+        },
+        "spinOnPress" => %{
+          attr: "spinOnPress",
+          kind: "boolean",
+          assign: "spin_on_press",
+          default: false
+        },
+        "step" => %{attr: "step", kind: "number", assign: "step", default: 1},
+        "value" => %{
+          attr: "value",
+          kind: "number",
+          assign: "value",
+          default_attr: "defaultValue",
+          control: true,
+          default: 0
+        }
+      },
+      commands: %{
+        "clear_value" => %{api: "clearValue", payload: []},
+        "decrement" => %{api: "decrement", payload: []},
+        "focus" => %{api: "focus", payload: []},
+        "increment" => %{api: "increment", payload: []},
+        "set_to_max" => %{api: "setToMax", payload: []},
+        "set_to_min" => %{api: "setToMin", payload: []},
+        "set_value" => %{api: "setValue", payload: ["value"]},
+        "state" => %{query: ["value", "focused"]}
       }
     },
     "pagination" => %{
@@ -2276,7 +3004,7 @@ defmodule Corex.Spec.Data do
             "data-pagination-ellipsis" => "props",
             "dir" => "structure"
           },
-          id: "{{id}}:ellipsis"
+          id: "{{id}}:ellipsis:{{index}}"
         },
         "firstTrigger" => %{
           attrs: %{
@@ -2349,6 +3077,48 @@ defmodule Corex.Spec.Data do
           },
           id: "{{id}}:root"
         }
+      },
+      props: %{
+        "boundaryCount" => %{
+          attr: "boundaryCount",
+          kind: "number",
+          assign: "boundary_count",
+          default: 0
+        },
+        "count" => %{attr: "count", kind: "number", assign: "count", default: 0},
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "page" => %{
+          attr: "page",
+          kind: "number",
+          assign: "page",
+          default_attr: "defaultPage",
+          control: true,
+          default: 1
+        },
+        "pageSize" => %{
+          attr: "pageSize",
+          kind: "number",
+          assign: "page_size",
+          default_attr: "defaultPageSize",
+          control: true,
+          default: 0
+        },
+        "siblingCount" => %{
+          attr: "siblingCount",
+          kind: "number",
+          assign: "sibling_count",
+          default: 0
+        },
+        "type" => %{attr: "type", kind: "string", assign: "type"}
+      },
+      commands: %{
+        "go_to_first_page" => %{api: "goToFirstPage", payload: []},
+        "go_to_last_page" => %{api: "goToLastPage", payload: []},
+        "go_to_next_page" => %{api: "goToNextPage", payload: []},
+        "go_to_prev_page" => %{api: "goToPreviousPage", payload: []},
+        "set_page" => %{api: "setPage", payload: ["page"]},
+        "set_page_size" => %{api: "setPageSize", payload: ["pageSize"]}
       }
     },
     "password-input" => %{
@@ -2430,6 +3200,34 @@ defmodule Corex.Spec.Data do
           id: "{{id}}:visibility-trigger",
           paint: %{"type" => "button"}
         }
+      },
+      props: %{
+        "autoComplete" => %{attr: "autoComplete", kind: "string", assign: "auto_complete"},
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "ignorePasswordManagers" => %{
+          attr: "ignorePasswordManagers",
+          kind: "boolean",
+          assign: "ignore_password_managers",
+          default: false
+        },
+        "invalid" => %{attr: "invalid", kind: "boolean", assign: "invalid", default: false},
+        "name" => %{attr: "name", kind: "string", assign: "name"},
+        "readOnly" => %{attr: "readonly", kind: "boolean", assign: "read_only", default: false},
+        "required" => %{attr: "required", kind: "boolean", assign: "required", default: false},
+        "visible" => %{
+          attr: "visible",
+          kind: "boolean",
+          assign: "visible",
+          default_attr: "defaultVisible",
+          control: true,
+          default: false
+        }
+      },
+      commands: %{
+        "focus" => %{api: "focus", payload: []},
+        "set_visible" => %{api: "setVisible", payload: ["visible"]},
+        "toggle_visible" => %{api: "toggleVisible", payload: []}
       }
     },
     "pin-input" => %{
@@ -2515,6 +3313,41 @@ defmodule Corex.Spec.Data do
           },
           id: "{{id}}:root"
         }
+      },
+      props: %{
+        "autoFocus" => %{attr: "autoFocus", kind: "boolean", assign: "auto_focus", default: false},
+        "autoSubmit" => %{
+          attr: "autoSubmit",
+          kind: "boolean",
+          assign: "auto_submit",
+          default: false
+        },
+        "count" => %{attr: "count", kind: "number", assign: "count", default: 0},
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "form" => %{attr: "form", kind: "string", assign: "form"},
+        "inputMode" => %{attr: "inputMode", kind: "string", assign: "input_mode"},
+        "invalid" => %{attr: "invalid", kind: "boolean", assign: "invalid", default: false},
+        "mask" => %{attr: "mask", kind: "boolean", assign: "mask", default: false},
+        "name" => %{attr: "name", kind: "string", assign: "name"},
+        "otp" => %{attr: "otp", kind: "boolean", assign: "otp", default: false},
+        "pattern" => %{attr: "pattern", kind: "string", assign: "pattern"},
+        "readOnly" => %{attr: "readonly", kind: "boolean", assign: "read_only", default: false},
+        "required" => %{attr: "required", kind: "boolean", assign: "required", default: false},
+        "validationType" => %{attr: "validationType", kind: "string", assign: "validation_type"},
+        "value" => %{
+          attr: "value",
+          kind: "stringList",
+          assign: "value",
+          default_attr: "defaultValue",
+          control: true,
+          default: []
+        }
+      },
+      commands: %{
+        "clear" => %{api: "clearValue", payload: []},
+        "set_value" => %{api: "setValue", payload: ["value"]},
+        "value" => %{query: ["value"]}
       }
     },
     "radio-group" => %{
@@ -2564,7 +3397,7 @@ defmodule Corex.Spec.Data do
             "data-state" => "state",
             "dir" => "structure"
           },
-          id: "{{id}}:item-control"
+          id: "{{id}}:item-control:{{value}}"
         },
         "itemText" => %{
           attrs: %{
@@ -2609,6 +3442,29 @@ defmodule Corex.Spec.Data do
           id: "{{id}}:root",
           paint: %{"aria-orientation" => "vertical", "role" => "radiogroup"}
         }
+      },
+      props: %{
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "form" => %{attr: "form", kind: "string", assign: "form"},
+        "invalid" => %{attr: "invalid", kind: "boolean", assign: "invalid", default: false},
+        "name" => %{attr: "name", kind: "string", assign: "name"},
+        "orientation" => %{attr: "orientation", kind: "string", assign: "orientation"},
+        "readOnly" => %{attr: "readonly", kind: "boolean", assign: "read_only", default: false},
+        "required" => %{attr: "required", kind: "boolean", assign: "required", default: false},
+        "value" => %{
+          attr: "value",
+          kind: "string",
+          assign: "value",
+          default_attr: "defaultValue",
+          control: true
+        }
+      },
+      commands: %{
+        "clear_value" => %{api: "clearValue", payload: []},
+        "focus" => %{api: "focus", payload: []},
+        "set_value" => %{api: "setValue", payload: ["value"]},
+        "value" => %{query: ["value"]}
       }
     },
     "select" => %{
@@ -2761,7 +3617,7 @@ defmodule Corex.Spec.Data do
             "data-select-item-text" => "props",
             "data-state" => "state"
           },
-          id: "{{id}}:item-text"
+          id: "{{id}}:item-text:{{value}}"
         },
         "label" => %{
           attrs: %{
@@ -2854,6 +3710,71 @@ defmodule Corex.Spec.Data do
           },
           id: "{{id}}:value-text"
         }
+      },
+      props: %{
+        "alignItemWithTrigger" => %{
+          attr: "alignItemWithTrigger",
+          kind: "boolean",
+          assign: "align_item_with_trigger",
+          default: false
+        },
+        "autoComplete" => %{attr: "autoComplete", kind: "string", assign: "auto_complete"},
+        "closeOnSelect" => %{
+          attr: "closeOnSelect",
+          kind: "boolean",
+          assign: "close_on_select",
+          default: false
+        },
+        "deselectable" => %{
+          attr: "deselectable",
+          kind: "boolean",
+          assign: "deselectable",
+          default: false
+        },
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "form" => %{attr: "form", kind: "string", assign: "form"},
+        "highlightedValue" => %{
+          attr: "highlightedValue",
+          kind: "string",
+          assign: "highlighted_value",
+          default_attr: "defaultHighlightedValue",
+          control: true
+        },
+        "invalid" => %{attr: "invalid", kind: "boolean", assign: "invalid", default: false},
+        "loopFocus" => %{attr: "loopFocus", kind: "boolean", assign: "loopFocus", default: false},
+        "maxSelected" => %{
+          attr: "maxSelected",
+          kind: "number",
+          assign: "max_selected",
+          default: 0
+        },
+        "multiple" => %{attr: "multiple", kind: "boolean", assign: "multiple", default: false},
+        "name" => %{attr: "name", kind: "string", assign: "name"},
+        "open" => %{
+          attr: "open",
+          kind: "boolean",
+          assign: "open",
+          default_attr: "defaultOpen",
+          control: true,
+          default: false
+        },
+        "pageSize" => %{attr: "pageSize", kind: "number", assign: "page_size", default: 0},
+        "popupType" => %{attr: "popupType", kind: "string", assign: "popup_type"},
+        "readOnly" => %{attr: "readonly", kind: "boolean", assign: "read_only", default: false},
+        "required" => %{attr: "required", kind: "boolean", assign: "required", default: false},
+        "value" => %{
+          attr: "value",
+          kind: "stringList",
+          assign: "value",
+          default_attr: "defaultValue",
+          control: true,
+          default: []
+        }
+      },
+      commands: %{
+        "set_open" => %{api: "setOpen", payload: ["open"]},
+        "set_value" => %{api: "setValue", payload: ["value"]}
       }
     },
     "signature-pad" => %{
@@ -2942,6 +3863,25 @@ defmodule Corex.Spec.Data do
           attrs: %{"data-signature-pad-segment-path" => "props"},
           id: "{{id}}:segment-path"
         }
+      },
+      props: %{
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "invalid" => %{attr: "invalid", kind: "boolean", assign: "invalid", default: false},
+        "name" => %{attr: "name", kind: "string", assign: "name"},
+        "paths" => %{
+          attr: "paths",
+          kind: "stringList",
+          assign: "paths",
+          default_attr: "defaultPaths",
+          control: true,
+          default: []
+        },
+        "readOnly" => %{attr: "readonly", kind: "boolean", assign: "read_only", default: false},
+        "required" => %{attr: "required", kind: "boolean", assign: "required", default: false}
+      },
+      commands: %{
+        "clear" => %{api: "clear", payload: []}
       }
     },
     "slider" => %{
@@ -3011,7 +3951,7 @@ defmodule Corex.Spec.Data do
             "role" => "structure",
             "style" => "state"
           },
-          id: "{{id}}:marker",
+          id: "{{id}}:marker:{{value}}",
           paint: %{"role" => "presentation"}
         },
         "markerGroup" => %{
@@ -3073,7 +4013,7 @@ defmodule Corex.Spec.Data do
             "style" => "state",
             "tabindex" => "state"
           },
-          id: "{{id}}:thumb",
+          id: "{{id}}:thumb:{{index}}",
           paint: %{"aria-orientation" => "horizontal", "role" => "slider"}
         },
         "track" => %{
@@ -3099,6 +4039,47 @@ defmodule Corex.Spec.Data do
           },
           id: "{{id}}:value-text"
         }
+      },
+      props: %{
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "form" => %{attr: "form", kind: "string", assign: "form"},
+        "invalid" => %{attr: "invalid", kind: "boolean", assign: "invalid", default: false},
+        "largeStep" => %{attr: "largeStep", kind: "number", assign: "large_step", default: 0},
+        "max" => %{attr: "max", kind: "number", assign: "max", default: 100},
+        "min" => %{attr: "min", kind: "number", assign: "min", default: 0},
+        "minStepsBetweenThumbs" => %{
+          attr: "minStepsBetweenThumbs",
+          kind: "number",
+          assign: "min_steps_between_thumbs",
+          default: 0
+        },
+        "name" => %{attr: "name", kind: "string", assign: "name"},
+        "orientation" => %{attr: "orientation", kind: "string", assign: "orientation"},
+        "origin" => %{attr: "origin", kind: "string", assign: "origin"},
+        "readOnly" => %{attr: "readonly", kind: "boolean", assign: "read_only", default: false},
+        "step" => %{attr: "step", kind: "number", assign: "step", default: 1},
+        "thumbAlignment" => %{attr: "thumbAlignment", kind: "string", assign: "thumb_alignment"},
+        "thumbCollisionBehavior" => %{
+          attr: "thumbCollisionBehavior",
+          kind: "string",
+          assign: "thumb_collision_behavior"
+        },
+        "value" => %{
+          attr: "value",
+          kind: "numberList",
+          assign: "value",
+          default_attr: "defaultValue",
+          control: true,
+          default: [0]
+        }
+      },
+      commands: %{
+        "decrement" => %{api: "decrement", payload: ["index"]},
+        "increment" => %{api: "increment", payload: ["index"]},
+        "set_thumb_value" => %{api: "setThumbValue", payload: ["index", "value"]},
+        "set_value" => %{api: "setValue", payload: ["value"]},
+        "value" => %{query: ["value"]}
       }
     },
     "switch" => %{
@@ -3175,6 +4156,29 @@ defmodule Corex.Spec.Data do
           },
           id: "{{id}}:thumb"
         }
+      },
+      props: %{
+        "checked" => %{
+          attr: "checked",
+          kind: "checked",
+          assign: "checked",
+          default_attr: "defaultChecked",
+          control: true,
+          default: false
+        },
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "form" => %{attr: "form", kind: "string", assign: "form"},
+        "invalid" => %{attr: "invalid", kind: "boolean", assign: "invalid", default: false},
+        "label" => %{attr: "label", kind: "string", assign: "label"},
+        "name" => %{attr: "name", kind: "string", assign: "name"},
+        "readOnly" => %{attr: "readonly", kind: "boolean", assign: "read_only", default: false},
+        "required" => %{attr: "required", kind: "boolean", assign: "required", default: false},
+        "value" => %{attr: "value", kind: "string", assign: "value"}
+      },
+      commands: %{
+        "set_checked" => %{api: "setChecked", payload: ["checked"]},
+        "toggle_checked" => %{api: "toggleChecked", payload: []}
       }
     },
     "tabs" => %{
@@ -3244,6 +4248,40 @@ defmodule Corex.Spec.Data do
           id: "{{id}}:trigger:{{value}}",
           paint: %{"aria-selected" => "false", "role" => "tab", "type" => "button"}
         }
+      },
+      props: %{
+        "activationMode" => %{attr: "activationMode", kind: "string", assign: "activation_mode"},
+        "deselectable" => %{
+          attr: "deselectable",
+          kind: "boolean",
+          assign: "deselectable",
+          default: false
+        },
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "loopFocus" => %{attr: "loopFocus", kind: "boolean", assign: "loopFocus", default: false},
+        "orientation" => %{attr: "orientation", kind: "string", assign: "orientation"},
+        "previewOnHover" => %{
+          attr: "previewOnHover",
+          kind: "boolean",
+          assign: "preview_on_hover",
+          default: false
+        },
+        "value" => %{
+          attr: "value",
+          kind: "string",
+          assign: "value",
+          default_attr: "defaultValue",
+          control: true
+        },
+        "virtualFocus" => %{
+          attr: "virtualFocus",
+          kind: "boolean",
+          assign: "virtual_focus",
+          default: false
+        }
+      },
+      commands: %{
+        "set_value" => %{api: "setValue", payload: ["value"]}
       }
     },
     "tags-input" => %{
@@ -3314,7 +4352,7 @@ defmodule Corex.Spec.Data do
             "data-value" => "props",
             "dir" => "structure"
           },
-          id: "{{id}}:item"
+          id: "{{id}}:item:{{index}}"
         },
         "itemInput" => %{
           attrs: %{
@@ -3351,7 +4389,7 @@ defmodule Corex.Spec.Data do
             "tabindex" => "state",
             "type" => "structure"
           },
-          id: "{{id}}:item-remove-trigger",
+          id: "{{id}}:item-remove-trigger:{{index}}",
           paint: %{"type" => "button"}
         },
         "itemText" => %{
@@ -3360,7 +4398,7 @@ defmodule Corex.Spec.Data do
             "data-tags-input-item-text" => "props",
             "dir" => "structure"
           },
-          id: "{{id}}:item-text"
+          id: "{{id}}:item-text:{{index}}"
         },
         "label" => %{
           attrs: %{
@@ -3385,6 +4423,60 @@ defmodule Corex.Spec.Data do
           },
           id: "{{id}}:root"
         }
+      },
+      props: %{
+        "addOnPaste" => %{
+          attr: "addOnPaste",
+          kind: "boolean",
+          assign: "add_on_paste",
+          default: false
+        },
+        "allowDuplicates" => %{
+          attr: "allowDuplicates",
+          kind: "boolean",
+          assign: "allow_duplicates",
+          default: false
+        },
+        "allowOverflow" => %{
+          attr: "allowOverflow",
+          kind: "boolean",
+          assign: "allow_overflow",
+          default: false
+        },
+        "autoFocus" => %{attr: "autoFocus", kind: "boolean", assign: "auto_focus", default: false},
+        "blurBehavior" => %{attr: "blurBehavior", kind: "string", assign: "blur_behavior"},
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "editable" => %{attr: "editable", kind: "boolean", assign: "editable", default: false},
+        "form" => %{attr: "form", kind: "string", assign: "form"},
+        "inputValue" => %{
+          attr: "inputValue",
+          kind: "string",
+          assign: "input_value",
+          default_attr: "defaultInputValue",
+          control: true
+        },
+        "invalid" => %{attr: "invalid", kind: "boolean", assign: "invalid", default: false},
+        "max" => %{attr: "max", kind: "number", assign: "max", default: 100},
+        "maxLength" => %{attr: "maxLength", kind: "number", assign: "max_length", default: 0},
+        "name" => %{attr: "name", kind: "string", assign: "name"},
+        "placeholder" => %{attr: "placeholder", kind: "string", assign: "placeholder"},
+        "readOnly" => %{attr: "readonly", kind: "boolean", assign: "read_only", default: false},
+        "required" => %{attr: "required", kind: "boolean", assign: "required", default: false},
+        "value" => %{
+          attr: "value",
+          kind: "stringList",
+          assign: "value",
+          default_attr: "defaultValue",
+          control: true,
+          default: []
+        }
+      },
+      commands: %{
+        "add_value" => %{api: "addValue", payload: ["value"]},
+        "clear_value" => %{api: "clearValue", payload: []},
+        "remove_value" => %{api: "removeValue", payload: ["value"]},
+        "set_value" => %{api: "setValue", payload: ["value"]}
       }
     },
     "timer" => %{
@@ -3413,21 +4505,36 @@ defmodule Corex.Spec.Data do
         "control" => %{attrs: %{"data-timer-control" => "props"}, id: "{{id}}:control"},
         "item" => %{
           attrs: %{"data-timer-item" => "props", "data-type" => "props", "style" => "state"},
-          id: "{{id}}:item"
+          id: "{{id}}:item:{{type}}"
         },
         "itemLabel" => %{
           attrs: %{"data-timer-item-label" => "props", "data-type" => "props"},
-          id: "{{id}}:item-label"
+          id: "{{id}}:item-label:{{type}}"
         },
         "itemValue" => %{
           attrs: %{"data-timer-item-value" => "props", "data-type" => "props"},
-          id: "{{id}}:item-value"
+          id: "{{id}}:item-value:{{type}}"
         },
         "root" => %{attrs: %{"data-timer-root" => "props"}, id: "{{id}}:root"},
         "separator" => %{
           attrs: %{"aria-hidden" => "structure", "data-timer-separator" => "props"},
           id: "{{id}}:separator"
         }
+      },
+      props: %{
+        "autoStart" => %{attr: "autoStart", kind: "boolean", assign: "auto_start", default: false},
+        "countdown" => %{attr: "countdown", kind: "boolean", assign: "countdown", default: false},
+        "interval" => %{attr: "interval", kind: "number", assign: "interval", default: 0},
+        "startMs" => %{attr: "startMs", kind: "number", assign: "start_ms", default: 0},
+        "targetMs" => %{attr: "targetMs", kind: "number", assign: "target_ms", default: 0}
+      },
+      commands: %{
+        "pause" => %{api: "pause", payload: []},
+        "reset" => %{api: "reset", payload: []},
+        "restart" => %{api: "restart", payload: []},
+        "resume" => %{api: "resume", payload: []},
+        "start" => %{api: "start", payload: []},
+        "state" => %{query: ["time", "running"]}
       }
     },
     "toast" => %{
@@ -3499,6 +4606,27 @@ defmodule Corex.Spec.Data do
           attrs: %{"data-toast-title" => "props", "id" => "structure"},
           id: "{{id}}:title"
         }
+      },
+      props: %{
+        "announce" => %{attr: "announce", kind: "string", assign: "announce"},
+        "closable" => %{attr: "closable", kind: "boolean", assign: "closable", default: false},
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "duration" => %{attr: "duration", kind: "number", assign: "duration", default: 0},
+        "gap" => %{attr: "gap", kind: "number", assign: "gap", default: 0},
+        "index" => %{attr: "index", kind: "number", assign: "index", default: 0},
+        "priority" => %{attr: "priority", kind: "number", assign: "priority", default: 0},
+        "removeDelay" => %{
+          attr: "removeDelay",
+          kind: "number",
+          assign: "remove_delay",
+          default: 0
+        }
+      },
+      commands: %{
+        "create" => %{api: "create", payload: ["toast"]},
+        "dismiss" => %{api: "dismiss", payload: ["id"]},
+        "remove" => %{api: "remove", payload: ["id"]},
+        "update" => %{api: "update", payload: ["toast"]}
       }
     },
     "toggle" => %{
@@ -3524,6 +4652,21 @@ defmodule Corex.Spec.Data do
           id: "{{id}}:root",
           paint: %{"type" => "button"}
         }
+      },
+      props: %{
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "pressed" => %{
+          attr: "pressed",
+          kind: "boolean",
+          assign: "pressed",
+          default_attr: "defaultPressed",
+          control: true,
+          default: false
+        }
+      },
+      commands: %{
+        "set_pressed" => %{api: "setPressed", payload: ["pressed"]},
+        "toggle_pressed" => %{api: "togglePressed", payload: []}
       }
     },
     "toggle-group" => %{
@@ -3559,6 +4702,37 @@ defmodule Corex.Spec.Data do
           id: "{{id}}:root",
           paint: %{"role" => "group"}
         }
+      },
+      props: %{
+        "deselectable" => %{
+          attr: "deselectable",
+          kind: "boolean",
+          assign: "deselectable",
+          default: false
+        },
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "loopFocus" => %{attr: "loopFocus", kind: "boolean", assign: "loopFocus", default: true},
+        "multiple" => %{attr: "multiple", kind: "boolean", assign: "multiple", default: false},
+        "orientation" => %{attr: "orientation", kind: "string", assign: "orientation"},
+        "rovingFocus" => %{
+          attr: "rovingFocus",
+          kind: "boolean",
+          assign: "rovingFocus",
+          default: true
+        },
+        "value" => %{
+          attr: "value",
+          kind: "stringList",
+          assign: "value",
+          default_attr: "defaultValue",
+          control: true,
+          default: []
+        }
+      },
+      commands: %{
+        "set_value" => %{api: "setValue", payload: ["value"]},
+        "value" => %{query: ["value"]}
       }
     },
     "tooltip" => %{
@@ -3622,6 +4796,42 @@ defmodule Corex.Spec.Data do
           },
           id: "{{id}}:viewport"
         }
+      },
+      props: %{
+        "closeDelay" => %{attr: "closeDelay", kind: "number", assign: "close_delay", default: 0},
+        "closeOnClick" => %{
+          attr: "closeOnClick",
+          kind: "boolean",
+          assign: "close_on_click",
+          default: false
+        },
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "disabled" => %{attr: "disabled", kind: "boolean", assign: "disabled", default: false},
+        "interactive" => %{
+          attr: "interactive",
+          kind: "boolean",
+          assign: "interactive",
+          default: false
+        },
+        "open" => %{
+          attr: "open",
+          kind: "boolean",
+          assign: "open",
+          default_attr: "defaultOpen",
+          control: true,
+          default: false
+        },
+        "openDelay" => %{attr: "openDelay", kind: "number", assign: "open_delay", default: 0},
+        "triggerValue" => %{
+          attr: "triggerValue",
+          kind: "string",
+          assign: "trigger_value",
+          default_attr: "defaultTriggerValue",
+          control: true
+        }
+      },
+      commands: %{
+        "set_open" => %{api: "setOpen", payload: ["open"]}
       }
     },
     "tree-view" => %{
@@ -3633,12 +4843,12 @@ defmodule Corex.Spec.Data do
             "data-value" => "props",
             "role" => "structure"
           },
-          id: "{{id}}:cell",
+          id: "{{id}}:cell:{{value}}",
           paint: %{"role" => "gridcell"}
         },
         "indentGuide" => %{
           attrs: %{"data-depth" => "props", "data-tree-view-indent-guide" => "props"},
-          id: "{{id}}:indent-guide"
+          id: "{{id}}:indent-guide:{{value}}"
         },
         "label" => %{
           attrs: %{"data-tree-view-label" => "props", "dir" => "structure", "id" => "structure"},
@@ -3676,7 +4886,7 @@ defmodule Corex.Spec.Data do
             "role" => "structure",
             "tabindex" => "state"
           },
-          id: "{{id}}:node-checkbox",
+          id: "{{id}}:node-checkbox:{{value}}",
           paint: %{"role" => "checkbox"}
         },
         "nodeExpandTrigger" => %{
@@ -3690,7 +4900,7 @@ defmodule Corex.Spec.Data do
             "role" => "structure",
             "tabindex" => "state"
           },
-          id: "{{id}}:node-expand-trigger",
+          id: "{{id}}:node-expand-trigger:{{value}}",
           paint: %{"role" => "button"}
         },
         "nodeGroup" => %{
@@ -3703,7 +4913,7 @@ defmodule Corex.Spec.Data do
             "dir" => "structure",
             "style" => "state"
           },
-          id: "{{id}}:node-group"
+          id: "{{id}}:node-group:{{value}}"
         },
         "nodeGroupContent" => %{
           attrs: %{
@@ -3716,7 +4926,7 @@ defmodule Corex.Spec.Data do
             "hidden" => "state",
             "role" => "structure"
           },
-          id: "{{id}}:node-group-content",
+          id: "{{id}}:node-group-content:{{value}}",
           paint: %{"role" => "group"}
         },
         "nodeIndicator" => %{
@@ -3728,7 +4938,7 @@ defmodule Corex.Spec.Data do
             "data-type" => "props",
             "hidden" => "state"
           },
-          id: "{{id}}:node-indicator"
+          id: "{{id}}:node-indicator:{{value}}"
         },
         "nodeRenameInput" => %{
           attrs: %{
@@ -3748,7 +4958,7 @@ defmodule Corex.Spec.Data do
             "data-tree-view-node-text" => "props",
             "dir" => "structure"
           },
-          id: "{{id}}:node-text"
+          id: "{{id}}:node-text:{{value}}"
         },
         "root" => %{
           attrs: %{"data-tree-view-root" => "props", "dir" => "structure"},
@@ -3766,6 +4976,54 @@ defmodule Corex.Spec.Data do
           id: "{{id}}:tree",
           paint: %{"role" => "treegrid"}
         }
+      },
+      props: %{
+        "checkedValue" => %{
+          attr: "checkedValue",
+          kind: "stringList",
+          assign: "checked_value",
+          default_attr: "defaultCheckedValue",
+          control: true,
+          default: []
+        },
+        "dir" => %{attr: "dir", kind: "string", assign: "dir"},
+        "expandedValue" => %{
+          attr: "expandedValue",
+          kind: "stringList",
+          assign: "expanded_value",
+          default_attr: "defaultExpandedValue",
+          control: true,
+          default: []
+        },
+        "expandOnClick" => %{
+          attr: "expandOnClick",
+          kind: "boolean",
+          assign: "expand_on_click",
+          default: false
+        },
+        "focusedValue" => %{
+          attr: "focusedValue",
+          kind: "string",
+          assign: "focused_value",
+          default_attr: "defaultFocusedValue",
+          control: true
+        },
+        "selectedValue" => %{
+          attr: "selectedValue",
+          kind: "stringList",
+          assign: "value",
+          default_attr: "defaultSelectedValue",
+          control: true,
+          default: []
+        },
+        "selectionMode" => %{attr: "selectionMode", kind: "string", assign: "selection_mode"},
+        "typeahead" => %{attr: "typeahead", kind: "boolean", assign: "typeahead", default: true}
+      },
+      commands: %{
+        "expanded_value" => %{query: ["expandedValue"]},
+        "set_expanded_value" => %{api: "setExpandedValue", payload: ["value"]},
+        "set_selected_value" => %{api: "setSelectedValue", payload: ["value"]},
+        "value" => %{query: ["selectedValue"]}
       }
     }
   }

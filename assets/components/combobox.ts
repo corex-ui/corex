@@ -10,7 +10,7 @@ import {
 } from "@zag-js/combobox";
 import { VanillaMachine } from "@zag-js/vanilla";
 import { Component, corexPart, withSpecIds, type SchemaOf } from "../lib/core";
-import { stripZagSubmitNames } from "../lib/form-field-array-submit";
+import { stripZagSubmitNames } from "../lib/form/array";
 import { getString, getStringList } from "../lib/util";
 import { itemValue, zagListCollectionConfig } from "../lib/list-collection";
 import { templatesContentRoot } from "../lib/util";

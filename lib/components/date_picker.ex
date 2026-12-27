@@ -1,9 +1,8 @@
 defmodule Corex.DatePicker do
   @moduledoc ~S'''
   Date picker for Phoenix LiveView forms. Behavior follows [Zag.js Date Picker](https://zagjs.com/components/react/date-picker).
-  ## Anatomy
 
-  ### Basic Usage
+  ## Anatomy
 
   ```heex
   <.date_picker>
@@ -20,283 +19,8 @@ defmodule Corex.DatePicker do
   </.date_picker>
   ```
 
-  ## Form
-
-  When using with Phoenix forms, set the form `id` in `to_form/2` (for example `to_form(changeset, as: :name, id: "my-form")`) and use `<.form for={@form}>`.
-
-  For cross-cutting invalid styling and error presentation, see the [Forms](forms.html) guide. With `field={@form[:…]}`, pass `auto_invalid` for alert borders from visible errors, or `invalid={true}` to force the alert state.
-
-  ### Wire format vs domain types
-
-  The component and LiveView events use **ISO-8601 strings** (`value`, `on_value_change`, hidden inputs). Ecto schemas should use `:date` and `{:array, :date}`. After cast, work with `%Date{}` in application code.
-
-  | Layer | Format |
-  | ----- | ------ |
-  | `value`, events, HTML | ISO strings (comma-joined for multiple/range) |
-  | `field={@form[:date]}` | Accepts `%Date{}` or string; displayed as ISO |
-  | Ecto | `:date`, `{:array, :date}` |
-  | Flash / logs | [`format_value/2`](#format_value/2), not `inspect/1` |
-
-  Use [`cast_params/2`](#cast_params/2) in `handle_event` to normalize `on_value_change` or form params before `cast/3`:
-
-  ```elixir
-  def handle_event("date_changed", %{"value" => value}, socket) do
-    params = Corex.DatePicker.cast_params("single", %{"value" => value})
-
-    changeset =
-      MyApp.Form.DateForm.changeset_validate(%MyApp.Form.DateForm{}, params)
-      |> Map.put(:action, :validate)
-
-    {:noreply, assign(socket, :form, to_form(changeset, action: :validate))}
-  end
-  ```
-
-  ### Controller
-
-  Build the form from an Ecto changeset:
-
-  ```elixir
-  def form_page(conn, _params) do
-    form =
-      %MyApp.Form.DateForm{}
-      |> MyApp.Form.DateForm.changeset(%{})
-      |> Phoenix.Component.to_form(as: :date_form, id: "date-form")
-    render(conn, :form_page, form: form)
-  end
-  ```
-
-  ```heex
-  <.form :let={f} for={@form} action={@action} method="post">
-    <.date_picker
-      field={f[:date]}
-      class="date-picker"
-      translation={%Corex.DatePicker.Translation{
-        open_calendar: "Select date",
-        close_calendar: "Select date",
-        input: "Select date"
-      }}
-    >
-      <:label>Date</:label>
-      <:trigger>
-        <.heroicon name="hero-calendar" class="icon" />
-      </:trigger>
-      <:previous_trigger>
-        <.heroicon name="hero-chevron-left" class="icon" />
-      </:previous_trigger>
-      <:next_trigger>
-        <.heroicon name="hero-chevron-right" class="icon" />
-      </:next_trigger>
-      <:error :let={msg}>
-        <.heroicon name="hero-exclamation-circle" class="icon" />
-        {msg}
-      </:error>
-    </.date_picker>
-    <button type="submit">Submit</button>
-  </.form>
-  ```
-
-  ### Live View
-
-  Prefer building the form from an Ecto changeset (see "With Ecto changeset" below). Use `phx-change` on the form so params stay in sync after validation.
-
-  ### With Ecto changeset
-
-  Use `field={@form[:birth_date]}` inside `<.form for={@form}>`. The component resyncs from the server value on patch.
-
-  First create your schema and changeset:
-
-  ```elixir
-  defmodule MyApp.Accounts.User do
-    use Ecto.Schema
-    import Ecto.Changeset
-
-    schema "users" do
-      field :name, :string
-      field :birth_date, :date
-      timestamps(type: :utc_datetime)
-    end
-
-    def changeset(user, attrs) do
-      user
-      |> cast(attrs, [:name, :birth_date])
-      |> validate_required([:name, :birth_date])
-    end
-  end
-  ```
-
-  ```elixir
-  defmodule MyAppWeb.UserLive do
-    use MyAppWeb, :live_view
-    alias MyApp.Accounts.User
-
-    def mount(_params, _session, socket) do
-      {:ok, assign(socket, :form, to_form(User.changeset(%User{}, %{})))}
-    end
-
-    def handle_event("validate", %{"user" => user_params}, socket) do
-      changeset = User.changeset(%User{}, user_params)
-      {:noreply, assign(socket, form: to_form(changeset, action: :validate))}
-    end
-
-    def render(assigns) do
-      ~H"""
-      <.form for={@form} phx-change="validate">
-        <.date_picker field={@form[:birth_date]} class="date-picker">
-          <:label>Birth date</:label>
-          <:trigger>
-            <.heroicon name="hero-calendar" class="icon" />
-          </:trigger>
-          <:previous_trigger>
-            <.heroicon name="hero-chevron-left" class="icon" />
-          </:previous_trigger>
-          <:next_trigger>
-            <.heroicon name="hero-chevron-right" class="icon" />
-          </:next_trigger>
-          <:error :let={msg}>
-            <.heroicon name="hero-exclamation-circle" class="icon" />
-            {msg}
-          </:error>
-        </.date_picker>
-      </.form>
-      """
-    end
-  end
-  ```
-
-  ## API
-
-  Requires a stable `id` on `<.date_picker>`.
-
-  | Function | Action | Returns |
-  | -------- | ------ | ------- |
-  | [`set_value/2`](#set_value/2) | Set selected date(s) (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_value/3`](#set_value/3) | Set selected date(s) (server) | `socket` |
-  | [`format_value/2`](#format_value/2) | Format value for flash/logs | ISO string |
-  | [`cast_params/2`](#cast_params/2) | Normalize params for Ecto cast | map |
-
-  ## Events
-
-  Pick an event name and pass it to `on_*` on `<.date_picker>`.
-
-  ### Server events
-
-  | Event | When | Payload |
-  | ----- | ---- | ------- |
-  | `on_value_change="date_changed"` | Selection changes | `%{"id" => id, "value" => iso}` |
-  | `on_open_change="open_changed"` | Popover opens/closes | `%{"id" => id, "open" => boolean}` |
-  | `on_focus_change="focus_changed"` | Focus moves | `%{"id" => id, "value" => value}` |
-  | `on_view_change="view_changed"` | Visible month changes | `%{"id" => id, ...}` |
-
-  <!-- tabs-open -->
-
-  ### on_value_change
-
-  ```heex
-  <.date_picker
-    class="date-picker"
-    value={@date_value}
-    on_value_change="date_changed"
-  >
-    <:label>Select a date</:label>
-    <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-    <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
-    <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
-  </.date_picker>
-  ```
-
-  ```elixir
-  def handle_event("date_changed", %{"value" => value}, socket) do
-    params = Corex.DatePicker.cast_params("single", %{"value" => value})
-    changeset = MyApp.Form.DateForm.changeset_validate(%MyApp.Form.DateForm{}, params)
-    {:noreply, assign(socket, :form, to_form(changeset, action: :validate))}
-  end
-  ```
-
-  Event `value` is always an ISO string (comma-joined for multiple/range). Use [`cast_params/2`](#cast_params/2) before Ecto `cast/3`.
-
-  <!-- tabs-close -->
-
-  ### Client events
-
-  | Event | When | `event.detail` |
-  | ----- | ---- | -------------- |
-  | `on_value_change_client="date-changed"` | Selection changes | `id`, `value` |
-  | `on_open_change_client="open-changed"` | Popover opens/closes | `id`, `open` |
-  | `on_focus_change_client="focus-changed"` | Focus moves | `id`, `value` |
-  | `on_view_change_client="view-changed"` | Visible month changes | `id`, ... |
-  | `on_visible_range_change_client="range-changed"` | Visible range changes | `id`, ... |
-
-  ## Patterns
-
-  Pass `value` for the initial selection on mount (ISO-8601 strings or `Date.to_iso8601/1`). The machine owns updates after that unless you use [`set_value/2`](#set_value/2) or form `field`.
-
-  ## Style
-
-  Use data attributes to target elements:
-
-  ```css
-  [data-date-picker-root] {}
-  [data-date-picker-label] {}
-  [data-date-picker-control] {}
-  [data-date-picker-input] {}
-  [data-date-picker-trigger] {}
-  [data-date-picker-positioner] {}
-  [data-date-picker-content] {}
-  ```
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  Stack modifiers on the host (`class` on `<.date_picker>`). Combine axes, for example `date-picker ui-accent ui-size-lg` or `date-picker ui-info ui-solid`.
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Variant** (`ui-solid`), **Size** (`ui-size-sm` … `ui-size-xl`), **Radius** (`ui-rounded-*`). See the [modifier guide](modifiers.html).
-
-  Semantic modifiers set palette variables on the input and calendar trigger. Variant modifiers control field surface treatment. Default is subtle; add `date-picker ui-solid` for a filled control.
-
-  <!-- tabs-open -->
-
-  ### Semantic
-
-  Palette variables for date picker ink and fill. Does not change surface treatment by itself.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `date-picker` |
-  | Accent | `date-picker ui-accent` |
-  | Brand | `date-picker ui-brand` |
-  | Alert | `date-picker ui-alert` |
-  | Info | `date-picker ui-info` |
-  | Success | `date-picker ui-success` |
-
-  ### Variant
-
-  Visual treatment of the input and calendar trigger surfaces. Combine with a semantic modifier for palette-driven ink and fill.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Subtle (default) | `date-picker` or `date-picker ui-accent` |
-  | Solid | `date-picker ui-accent ui-solid` |
-
-  ### Size
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | SM | `date-picker ui-size-sm` |
-  | MD | `date-picker ui-size-md` |
-  | LG | `date-picker ui-size-lg` |
-  | XL | `date-picker ui-size-xl` |
-
-  <!-- tabs-close -->
-
-  In `selection_mode` `"range"`, the control shows two fields with side labels from `translation` (**From** / **To** by default, via gettext). In `"multiple"`, a single field shows a comma‑separated list of the formatted selected dates. Use `max_selected_dates` to cap how many days can be selected in multiple mode; omit for no cap.
-
-  ## Localization and `translation`
-
-  Pass `translation={%Corex.DatePicker.Translation{}}` to override any string. Omitted fields use gettext defaults (see [`Corex.DatePicker.Translation`](`Corex.DatePicker.Translation`)).
-
+  Events, forms, API, and styling live in the [date_picker guide](components/date_picker.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
   use Corex.Component, :form
@@ -305,7 +29,7 @@ defmodule Corex.DatePicker do
   alias Corex.DatePicker.Connect
   alias Corex.DatePicker.Translation, as: DatePickerTranslation
   alias Corex.Selectors
-  alias Phoenix.LiveView
+  alias Corex.Spec.Commands
   alias Phoenix.LiveView.JS
 
   @doc """
@@ -584,14 +308,14 @@ defmodule Corex.DatePicker do
       {@rest}
       {@connect_props}
     >
-      <div {Connect.mounted_root(%{id: @id, dir: @dir, read_only: @read_only})}>
+      <div {Connect.root(%{id: @id, dir: @dir, read_only: @read_only})}>
         <label
           :if={@label != []}
-          {Connect.mounted_label(%{id: @id, dir: @dir})}
+          {Connect.label(%{id: @id, dir: @dir})}
         >
           {render_slot(@label)}
         </label>
-        <div {Connect.mounted_control(%{id: @id, dir: @dir})}>
+        <div {Connect.control(%{id: @id, dir: @dir})}>
           <div
             :if={@array_form_submit}
             data-date-picker-array-inputs
@@ -640,26 +364,26 @@ defmodule Corex.DatePicker do
             <div data-date-picker-control-inputs data-range>
               <span data-date-picker-range-label id={"#{@id}-range-start-label"}>{@translation.range_start}</span>
               <input
-                {Connect.mounted_input(%{id: @id, dir: @dir, index: 0})}
+                {Connect.input(%{id: @id, dir: @dir, index: 0})}
                 aria-labelledby={@id <> "-range-start-label"}
                 aria-label={@translation.input}
               />
               <span data-date-picker-range-label id={"#{@id}-range-end-label"}>{@translation.range_end}</span>
               <input
-                {Connect.mounted_input(%{id: @id, dir: @dir, index: 1})}
+                {Connect.input(%{id: @id, dir: @dir, index: 1})}
                 aria-labelledby={@id <> "-range-end-label"}
                 aria-label={@translation.input}
               />
             </div>
           <% else %>
             <input
-              {Connect.mounted_input(%{id: @id, dir: @dir, index: 0})}
+              {Connect.input(%{id: @id, dir: @dir, index: 0})}
               aria-label={@translation.input}
             />
           <% end %>
           <button
             :if={@trigger != []}
-            {Connect.mounted_trigger(%{id: @id, dir: @dir})}
+            {Connect.trigger(%{id: @id, dir: @dir})}
             aria-label={@translation.open_calendar}
           >
             {render_slot(@trigger)}
@@ -669,28 +393,25 @@ defmodule Corex.DatePicker do
           :if={@error != []}
           :for={{msg, idx} <- Enum.with_index(@errors)}
           class={Map.get(Enum.at(@error, 0), :class)}
-          {Connect.mounted_error(%{id: @id, index: idx})}
+          {Connect.error(%{id: @id, index: idx})}
         >
           {render_slot(@error, msg)}
         </div>
         <div
-          {Connect.mounted_positioner(%{id: @id, dir: @dir, positioning: @positioning})}
+          {Connect.positioner(%{id: @id, dir: @dir, positioning: @positioning})}
         >
-          <div {Connect.mounted_content(%{id: @id, dir: @dir})}>
+          <div {Connect.content(%{id: @id, dir: @dir})}>
             <div id={@id <> "-day-view"} data-date-picker-day-view hidden>
               <div data-date-picker-view-control data-view="day">
                 <button
-                  phx-mounted={Connect.ignore_view_prev(%{id: @id, view: "day"})}
                   {Connect.view_prev(%{id: @id, view: "day", dir: @dir || "ltr"})}
                 >
                 {render_slot(@previous_trigger)}
                 </button>
                 <button
-                  phx-mounted={Connect.ignore_view_trigger(%{id: @id, view: "day"})}
                   {Connect.view_trigger(%{id: @id, view: "day", dir: @dir || "ltr"})}
                 ></button>
                 <button
-                  phx-mounted={Connect.ignore_view_next(%{id: @id, view: "day"})}
                   {Connect.view_next(%{id: @id, view: "day", dir: @dir || "ltr"})}
                 >
                 {render_slot(@next_trigger)}
@@ -709,17 +430,14 @@ defmodule Corex.DatePicker do
             <div data-date-picker-month-view hidden>
               <div data-date-picker-view-control data-view="month">
                 <button
-                  phx-mounted={Connect.ignore_view_prev(%{id: @id, view: "month"})}
                   {Connect.view_prev(%{id: @id, view: "month", dir: @dir || "ltr"})}
                 >
                 {render_slot(@previous_trigger)}
                 </button>
                 <button
-                  phx-mounted={Connect.ignore_view_trigger(%{id: @id, view: "month"})}
                   {Connect.view_trigger(%{id: @id, view: "month", dir: @dir || "ltr"})}
                 ></button>
                 <button
-                  phx-mounted={Connect.ignore_view_next(%{id: @id, view: "month"})}
                   {Connect.view_next(%{id: @id, view: "month", dir: @dir || "ltr"})}
                 >
                 {render_slot(@next_trigger)}
@@ -733,14 +451,12 @@ defmodule Corex.DatePicker do
             <div data-date-picker-year-view hidden>
               <div data-date-picker-view-control data-view="year">
                 <button
-                  phx-mounted={Connect.ignore_view_prev(%{id: @id, view: "year"})}
                   {Connect.view_prev(%{id: @id, view: "year", dir: @dir || "ltr"})}
                 >
                 {render_slot(@previous_trigger)}
                 </button>
-                <span {Connect.mounted_decade(%{id: @id, dir: @dir || "ltr"})}></span>
+                <span {Connect.decade(%{id: @id, dir: @dir || "ltr"})}></span>
                 <button
-                  phx-mounted={Connect.ignore_view_next(%{id: @id, view: "year"})}
                   {Connect.view_next(%{id: @id, view: "year", dir: @dir || "ltr"})}
                 >
                 {render_slot(@next_trigger)}
@@ -758,26 +474,9 @@ defmodule Corex.DatePicker do
     """
   end
 
-  api_doc(~S"""
-  Set the selected date from a control (`phx-click`). Pass an ISO-8601 date string or `Date`.
-
-  ```heex
-  <.action phx-click={Corex.DatePicker.set_value("my-date-picker", "2024-06-01")}>June</.action>
-  <.date_picker id="my-date-picker" class="date-picker" value="2024-01-15">
-    <:label>Date</:label>
-    <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-  </.date_picker>
-  ```
-
-  ```javascript
-  document.getElementById("my-date-picker")?.dispatchEvent(
-    new CustomEvent("corex:date-picker:set-value", {
-      bubbles: false,
-      detail: { value: "2024-06-01" },
-    })
-  );
-  ```
-  """)
+  api_doc(
+    "Set the selected date from a control (`phx-click`). Pass an ISO-8601 date string or `Date`."
+  )
 
   @spec set_value(String.t(), term()) :: Phoenix.LiveView.JS.t()
   @spec set_value(Phoenix.LiveView.Socket.t(), String.t(), term()) ::
@@ -789,31 +488,13 @@ defmodule Corex.DatePicker do
               "set_value/2 expected an ISO-8601 date string or a Date, got: #{inspect(value)}"
 
       iso ->
-        JS.dispatch("corex:date-picker:set-value",
-          to: Selectors.css_id(date_picker_id),
-          detail: %{value: iso},
-          bubbles: false
-        )
+        Commands.dispatch(date_picker_id, "date-picker", :set_value, %{value: iso})
     end
   end
 
-  api_doc(~S"""
-  Set the selected date from `handle_event`. Accepts ISO strings or `Date` (same as [`set_value/2`](#set_value/2)).
-
-  ```heex
-  <.action phx-click="pick_june" phx-value-value="2024-06-01">June</.action>
-  <.date_picker id="my-date-picker" class="date-picker" value="2024-01-15">
-    <:label>Date</:label>
-    <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-  </.date_picker>
-  ```
-
-  ```elixir
-  def handle_event("pick_june", %{"value" => iso}, socket) do
-    {:noreply, Corex.DatePicker.set_value(socket, "my-date-picker", iso)}
-  end
-  ```
-  """)
+  api_doc(
+    "Set the selected date from `handle_event`. Accepts ISO strings or `Date` (same as [`set_value/2`](#set_value/2))."
+  )
 
   def set_value(socket, date_picker_id, value)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(date_picker_id) do
@@ -823,7 +504,7 @@ defmodule Corex.DatePicker do
               "set_value/3 expected an ISO-8601 date string or a Date, got: #{inspect(value)}"
 
       iso ->
-        LiveView.push_event(socket, "date_picker_set_value", %{
+        Commands.push(socket, "date-picker", :set_value, %{
           date_picker_id: date_picker_id,
           value: iso
         })

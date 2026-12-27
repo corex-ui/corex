@@ -20,12 +20,12 @@ defmodule E2eWeb.ColorPickerFormLiveTest do
     |> form("#color-picker-live-form-phoenix")
     |> render_submit(%{"color_picker_phoenix" => %{"color" => "#ef4444"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: color=#ef4444",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: color=#ef4444",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
@@ -36,12 +36,12 @@ defmodule E2eWeb.ColorPickerFormLiveTest do
     |> form("#color-picker-validate-form-live")
     |> render_submit(%{"color_picker_validate" => %{"color" => "rgba(10,20,30,0.2)"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: color=rgba(10,20,30,0.2)",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: color=rgba(10,20,30,0.2)",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 end

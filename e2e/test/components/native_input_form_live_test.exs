@@ -20,14 +20,14 @@ defmodule E2eWeb.NativeInputFormLiveTest do
       }
     })
 
-    assert_receive {^ref, {:push_event, "toast_create", payload}}, 200
-    assert payload.title == "Submitted"
-    assert payload.type == "info"
-    assert payload.group_id == "layout-toast"
-    assert payload.duration == 5000
-    assert payload.description =~ "name=\"Ada\""
-    assert payload.description =~ "email=\"ada@ex.com\""
-    assert payload.description =~ "size=\"m\""
+    assert_receive {^ref, {:push_event, "corex:toast:create", payload}}, 200
+    assert payload["title"] == "Submitted"
+    assert payload["type"] == "info"
+    assert payload["group_id"] == "layout-toast"
+    assert payload["duration"] == 5000
+    assert payload["description"] =~ "name=\"Ada\""
+    assert payload["description"] =~ "email=\"ada@ex.com\""
+    assert payload["description"] =~ "size=\"m\""
   end
 
   test "validate shows email format error", %{conn: conn} do
@@ -61,9 +61,9 @@ defmodule E2eWeb.NativeInputFormLiveTest do
       "profile_ecto" => E2e.Form.NativeInputProfile.valid_attrs()
     })
 
-    assert_receive {^ref, {:push_event, "toast_create", payload}}, 200
-    assert payload.title == "Submitted"
-    desc = payload.description
+    assert_receive {^ref, {:push_event, "corex:toast:create", payload}}, 200
+    assert payload["title"] == "Submitted"
+    desc = payload["description"]
     assert desc =~ "name=\"Ada\""
     assert desc =~ "email=\"ada@ex.com\""
     assert desc =~ "bio=\"Short bio here\""

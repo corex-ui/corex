@@ -1,7 +1,5 @@
 defmodule Corex.Listbox.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, [:connect, :api]
 
   use Corex.Spec.Ignore,
@@ -25,22 +23,29 @@ defmodule Corex.Listbox.Connect do
 
   alias Phoenix.LiveView.JS
 
+  alias Corex.Listbox.Props
   alias Corex.ValueBinding
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("listbox", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     vlist = (Map.get(assigns, :value) || []) |> coerce_string_list()
-    {value_str, default_value_str} = ValueBinding.list_pair(vlist, Map.get(assigns, :controlled))
+
+    {value_str, default_value_str} =
+      ValueBinding.list_pair(vlist, Map.get(assigns, :controlled, false) == true)
 
     items_json =
       Map.get(assigns, :items_json) || Corex.Dataset.encode_json(Map.get(assigns, :items))
 
     %{
-      "id" => Map.get(assigns, :id),
       "data-items" => items_json,
       "data-value" => value_str,
       "data-default-value" => default_value_str,
-      "data-controlled" => presence_attr(Map.get(assigns, :controlled)),
       "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
       "data-dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
@@ -141,7 +146,7 @@ defmodule Corex.Listbox.Connect do
   def ignore_item_text(assigns) do
     val = item_value(Map.get(assigns, :item))
 
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("listbox", "itemText"),
+    JS.ignore_attributes(Spec.ignored_attrs("listbox", "itemText"),
       to: Selectors.css_id(Spec.id("listbox", :item_text, Map.put(assigns, :value, val)))
     )
   end
@@ -158,7 +163,7 @@ defmodule Corex.Listbox.Connect do
   def ignore_item_indicator(assigns) do
     val = item_value(Map.get(assigns, :item))
 
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("listbox", "itemIndicator"),
+    JS.ignore_attributes(Spec.ignored_attrs("listbox", "itemIndicator"),
       to: Selectors.css_id(Spec.id("listbox", :item_indicator, Map.put(assigns, :value, val)))
     )
   end

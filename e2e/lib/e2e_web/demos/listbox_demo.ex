@@ -42,7 +42,7 @@ defmodule E2eWeb.Demos.ListboxDemo do
 
   def anatomy_minimal_code do
     ~S"""
-    <.listbox class="listbox" items={
+    <.listbox id="listbox-1" class="listbox" items={
       Corex.List.new([
         %{label: "France", value: "fra"},
         %{label: "Belgium", value: "bel"},
@@ -69,7 +69,7 @@ defmodule E2eWeb.Demos.ListboxDemo do
 
   def anatomy_with_indicator_code do
     ~S"""
-    <.listbox class="listbox" items={
+    <.listbox id="listbox-2" class="listbox" items={
       Corex.List.new([
         %{label: "France", value: "fra"},
         %{label: "Belgium", value: "bel"},
@@ -98,7 +98,7 @@ defmodule E2eWeb.Demos.ListboxDemo do
 
   def anatomy_grouped_code do
     ~S"""
-    <.listbox class="listbox" items={
+    <.listbox id="listbox-3" class="listbox" items={
       Corex.List.new([
         %{label: "France", value: "fra", group: "Europe"},
         %{label: "Belgium", value: "bel", group: "Europe"},
@@ -127,7 +127,7 @@ defmodule E2eWeb.Demos.ListboxDemo do
 
   def anatomy_extended_code do
     ~S"""
-    <.listbox class="listbox" items={
+    <.listbox id="listbox-4" class="listbox" items={
       Corex.List.new([
         %{label: "France", value: "fra"},
         %{label: "Belgium", value: "bel"},
@@ -165,7 +165,7 @@ defmodule E2eWeb.Demos.ListboxDemo do
 
   def anatomy_extended_grouped_code do
     ~S"""
-    <.listbox
+    <.listbox id="listbox-5"
       class="listbox"
       aria_label="Extended grouped countries"
       items={
@@ -218,7 +218,7 @@ defmodule E2eWeb.Demos.ListboxDemo do
           Reset
         </.action>
       </div>
-      <.listbox class="listbox" items={Corex.List.new(@items)}>
+      <.listbox id="listbox-6" class="listbox" items={Corex.List.new(@items)}>
         <:label>Choose an item</:label>
         <:empty>No items</:empty>
         <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
@@ -317,7 +317,7 @@ defmodule E2eWeb.Demos.ListboxDemo do
           Reset
         </.action>
       </div>
-      <.listbox
+      <.listbox id="listbox-7"
         class="listbox"
         items={Corex.List.new(@grouped_items)}
       >
@@ -415,7 +415,7 @@ defmodule E2eWeb.Demos.ListboxDemo do
 
   def patterns_controlled_heex do
     ~S"""
-    <.listbox
+    <.listbox id="listbox-8"
       class="listbox"
       items={
         Corex.List.new([
@@ -428,7 +428,6 @@ defmodule E2eWeb.Demos.ListboxDemo do
         ])
       }
       selection_mode="multiple"
-      controlled
       value={@listbox_controlled_value}
       on_value_change="listbox_patterns_controlled_value"
     >
@@ -478,7 +477,6 @@ defmodule E2eWeb.Demos.ListboxDemo do
                 ])
               }
               selection_mode="multiple"
-              controlled
               value={@listbox_controlled_value}
               on_value_change="listbox_patterns_controlled_value"
             >
@@ -601,7 +599,7 @@ defmodule E2eWeb.Demos.ListboxDemo do
       {:noreply, Corex.Listbox.value(socket, "listbox-api-val-server")}
     end
 
-    def handle_event("listbox_value_response", _params, socket) do
+    def handle_event("corex:listbox:value-response", _params, socket) do
       {:noreply, socket}
     end
     """
@@ -609,7 +607,7 @@ defmodule E2eWeb.Demos.ListboxDemo do
 
   def events_server_heex do
     ~S"""
-    <.listbox
+    <.listbox id="listbox-9"
       class="listbox"
       items={
         Corex.List.new([
@@ -693,7 +691,7 @@ defmodule E2eWeb.Demos.ListboxDemo do
     value = styling_value_attr()
 
     """
-    <.listbox class="listbox" #{items} #{value}>
+    <.listbox id="listbox-10" class="listbox" #{items} #{value}>
       <:label>Subtle (default)</:label>
       <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
     </.listbox>
@@ -719,27 +717,27 @@ defmodule E2eWeb.Demos.ListboxDemo do
     value = styling_value_attr()
 
     """
-    <.listbox class="listbox" #{items} #{value}>
+    <.listbox id="listbox-11" class="listbox" #{items} #{value}>
       <:label>Default</:label>
       <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
     </.listbox>
-    <.listbox class="listbox ui-accent" #{items} #{value}>
+    <.listbox id="listbox-12" class="listbox ui-accent" #{items} #{value}>
       <:label>Accent</:label>
       <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
     </.listbox>
-    <.listbox class="listbox ui-brand" #{items} #{value}>
+    <.listbox id="listbox-13" class="listbox ui-brand" #{items} #{value}>
       <:label>Brand</:label>
       <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
     </.listbox>
-    <.listbox class="listbox ui-alert" #{items} #{value}>
+    <.listbox id="listbox-14" class="listbox ui-alert" #{items} #{value}>
       <:label>Alert</:label>
       <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
     </.listbox>
-    <.listbox class="listbox ui-info" #{items} #{value}>
+    <.listbox id="listbox-15" class="listbox ui-info" #{items} #{value}>
       <:label>Info</:label>
       <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
     </.listbox>
-    <.listbox class="listbox ui-success" #{items} #{value}>
+    <.listbox id="listbox-16" class="listbox ui-success" #{items} #{value}>
       <:label>Success</:label>
       <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
     </.listbox>
@@ -811,19 +809,19 @@ defmodule E2eWeb.Demos.ListboxDemo do
     items = styling_items_attr()
 
     """
-    <.listbox class="listbox ui-size-sm" #{items}>
+    <.listbox id="listbox-17" class="listbox ui-size-sm" #{items}>
       <:label>SM</:label>
       <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
     </.listbox>
-    <.listbox class="listbox ui-size-md" #{items}>
+    <.listbox id="listbox-18" class="listbox ui-size-md" #{items}>
       <:label>MD</:label>
       <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
     </.listbox>
-    <.listbox class="listbox ui-size-lg" #{items}>
+    <.listbox id="listbox-19" class="listbox ui-size-lg" #{items}>
       <:label>LG</:label>
       <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
     </.listbox>
-    <.listbox class="listbox ui-size-xl" #{items}>
+    <.listbox id="listbox-20" class="listbox ui-size-xl" #{items}>
       <:label>XL</:label>
       <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
     </.listbox>
@@ -869,7 +867,7 @@ defmodule E2eWeb.Demos.ListboxDemo do
       class = DemoScales.join_modifiers("listbox", modifier)
 
       """
-      <.listbox class="#{class}" #{items} #{value}>
+      <.listbox id="listbox-21" class="#{class}" #{items} #{value}>
       #{slots}
       </.listbox>
       """
@@ -941,7 +939,7 @@ defmodule E2eWeb.Demos.ListboxDemo do
       class = DemoScales.join_modifiers("listbox", modifier)
 
       """
-      <.listbox class="#{class}" #{items} #{value}>
+      <.listbox id="listbox-22" class="#{class}" #{items} #{value}>
       #{slots}
       </.listbox>
       """
@@ -978,23 +976,23 @@ defmodule E2eWeb.Demos.ListboxDemo do
     items = styling_items_attr()
 
     """
-    <.listbox class="listbox ui-rounded-none" #{items}>
+    <.listbox id="listbox-23" class="listbox ui-rounded-none" #{items}>
       <:label>None</:label>
       <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
     </.listbox>
-    <.listbox class="listbox ui-rounded-md" #{items}>
+    <.listbox id="listbox-24" class="listbox ui-rounded-md" #{items}>
       <:label>MD</:label>
       <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
     </.listbox>
-    <.listbox class="listbox ui-rounded-lg" #{items}>
+    <.listbox id="listbox-25" class="listbox ui-rounded-lg" #{items}>
       <:label>LG</:label>
       <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
     </.listbox>
-    <.listbox class="listbox ui-rounded-xl" #{items}>
+    <.listbox id="listbox-26" class="listbox ui-rounded-xl" #{items}>
       <:label>XL</:label>
       <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
     </.listbox>
-    <.listbox class="listbox ui-rounded-full" #{items}>
+    <.listbox id="listbox-27" class="listbox ui-rounded-full" #{items}>
       <:label>Full</:label>
       <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
     </.listbox>

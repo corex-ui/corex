@@ -1,7 +1,5 @@
 defmodule Corex.Clipboard.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Spec.Ignore,
     scope: "clipboard",
     parts: [
@@ -36,11 +34,18 @@ defmodule Corex.Clipboard.Connect do
          ]}
     ]
 
+  alias Corex.Clipboard.Props
   alias Corex.Spec.Connect
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  alias Corex.Spec
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("clipboard", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     %{
-      "id" => Map.get(assigns, :id),
       "data-default-value" => Map.get(assigns, :value) || "",
       "data-timeout" =>
         if(Map.get(assigns, :timeout),
@@ -102,21 +107,21 @@ defmodule Corex.Clipboard.Connect do
 
   @spec copy_part(map()) :: map()
   def copy_part(assigns) do
-    %{
+    Connect.part("clipboard", :copy_part, assigns, %{
       "data-clipboard-copy" => Map.get(assigns, :id),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
       "id" => "#{Map.get(assigns, :id)}:copy"
-    }
+    })
   end
 
   @spec copied_part(map()) :: map()
   def copied_part(assigns) do
-    %{
+    Connect.part("clipboard", :copied_part, assigns, %{
       "data-clipboard-copied" => Map.get(assigns, :id),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
       "id" => "#{Map.get(assigns, :id)}:copied"
-    }
+    })
   end
 end

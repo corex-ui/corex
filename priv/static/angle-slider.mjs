@@ -1,39 +1,29 @@
-import "./chunks/chunk-RNN5POQZ.mjs";
+import "./chunks/chunk-AWAO67BS.mjs";
 import {
   trackDrag
-} from "./chunks/chunk-IIFX4CRV.mjs";
-import "./chunks/chunk-XWSQJ2K6.mjs";
-import "./chunks/chunk-OVJO4I7W.mjs";
-import {
-  mountNumberBinding,
-  readUpdatedServerNumber
-} from "./chunks/chunk-PDUCMOD3.mjs";
+} from "./chunks/chunk-OQYR57F5.mjs";
+import "./chunks/chunk-5NMYTOUX.mjs";
+import "./chunks/chunk-3VWX5LGG.mjs";
 import {
   notifyPhoenixFormChange,
   syncHiddenInputValue
-} from "./chunks/chunk-Z7OL3SC3.mjs";
+} from "./chunks/chunk-C4HPXJE2.mjs";
 import {
   dispatchInputValueEvent
-} from "./chunks/chunk-GH2BSGY6.mjs";
-import "./chunks/chunk-SI5TSDRV.mjs";
-import {
-  emitResponse,
-  idMatches,
-  notifyChange,
-  parseRespondTo,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-HB7DKNR2.mjs";
 import {
   AnimationFrame,
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
+  bindProps,
   canPushEvent,
   corexPart,
   createAnatomy,
   createMachine,
   createRect,
-  createZagLiveHook,
   dataAttr,
+  emitResponse,
   getBoolean,
   getDir,
   getEventMove,
@@ -41,12 +31,20 @@ import {
   getNativeEvent,
   getPointAngle,
   getString,
+  idMatches,
   isLeftClick,
   mod,
+  notifyChange,
+  parseRespondTo,
   partSelector,
+  readPayloadId,
+  readUpdatedProps,
+  requireBindings,
   roundToStepPrecision,
-  snapValueToStep
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  snapValueToStep,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+angle-slider@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/angle-slider/dist/angle-slider.anatomy.mjs
 var anatomy = createAnatomy("angle-slider").parts("root", "label", "thumb", "valueText", "control", "track", "markerGroup", "marker", "hiddenInput");
@@ -471,7 +469,7 @@ var machine = createMachine({
 var parts2 = anatomy.build();
 var AngleSlider = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("angle-slider", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -526,6 +524,7 @@ var AngleSlider = class extends Component {
 };
 
 // hooks/angle-slider.ts
+var BINDINGS = requireBindings(SPEC_BINDINGS["angle-slider"], "angle-slider");
 function valueChangePayload(el, details) {
   return {
     id: el.id,
@@ -573,9 +572,10 @@ function queueFormBubblingInputForPhoenix(el, getZag, opts = {}) {
 function shouldGateHiddenName(el) {
   return Boolean(formSubmitName(el)) && getString(el, "name") === void 0;
 }
-var AngleSliderHook = createZagLiveHook({
+var AngleSliderHook = zagHook({
   key: "angleSlider",
-  controlledKeys: ["value", "defaultValue"],
+  scope: "angle-slider",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -583,7 +583,7 @@ var AngleSliderHook = createZagLiveHook({
     hook.fieldTouched = getBoolean(el, "fieldUsed") === true;
     const zag = new AngleSlider(el, {
       id: el.id,
-      ...mountNumberBinding(el),
+      ...bindProps(el, BINDINGS),
       disabled: getBoolean(el, "disabled"),
       readOnly: getBoolean(el, "readonly"),
       invalid: getBoolean(el, "invalid"),
@@ -620,7 +620,7 @@ var AngleSliderHook = createZagLiveHook({
         respondTo,
         canPushServer: canPush(),
         pushEvent,
-        serverEventName: "angle_slider_value_response",
+        serverEventName: "corex:angle-slider:value-response",
         serverPayload: {
           id: el.id,
           value: zag.api.value,
@@ -628,7 +628,7 @@ var AngleSliderHook = createZagLiveHook({
           dragging: zag.api.dragging
         },
         el,
-        domEventName: "angle-slider-value",
+        domEventName: "corex:angle-slider:value",
         domDetail: {
           id: el.id,
           value: zag.api.value,
@@ -645,12 +645,12 @@ var AngleSliderHook = createZagLiveHook({
     dom.add("corex:angle-slider:value", (event) => {
       emitValue(parseRespondTo(event.detail));
     });
-    server.add("angle_slider_set_value", (payload) => {
+    server.add("corex:angle-slider:set-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.setValue(payload.value);
       queueFormBubblingInputForPhoenix(el, () => zag, { markUsed: false });
     });
-    server.add("angle_slider_value", (payload) => {
+    server.add("corex:angle-slider:value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitValue(parseRespondTo(payload));
     });
@@ -665,7 +665,7 @@ var AngleSliderHook = createZagLiveHook({
   },
   update(hook, zag) {
     const el = hook.el;
-    const valuePatch = readUpdatedServerNumber(el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, BINDINGS, hook.beforeAttrs);
     if (getBoolean(el, "fieldUsed")) {
       hook.fieldTouched = true;
     }

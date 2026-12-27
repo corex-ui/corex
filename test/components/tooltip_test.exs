@@ -83,12 +83,12 @@ defmodule Corex.TooltipTest do
       end
     end
 
-    test "renders span trigger and controlled open" do
+    test "renders span trigger and open" do
       html =
         render_component(
           fn assigns ->
             ~H"""
-            <.tooltip id="tip-span" controlled open={true} trigger_tag={:span}>
+            <.tooltip id="tip-span" open={true} trigger_tag={:span}>
               <:trigger><span>Hover</span></:trigger>
               <:content><span>Open</span></:content>
             </.tooltip>
@@ -138,7 +138,7 @@ defmodule Corex.TooltipTest do
           on_open_change: "evt"
         })
 
-      assert m["id"] == "id1"
+      refute Map.has_key?(m, "id")
       assert m["data-position-placement"] == "top-start"
       assert m["data-on-open-change"] == "evt"
     end
@@ -181,8 +181,8 @@ defmodule Corex.TooltipTest do
           dir: "rtl"
         })
 
-      assert m["data-open-delay"] == 100
-      assert m["data-close-delay"] == 50
+      assert m["data-open-delay"] == "100"
+      assert m["data-close-delay"] == "50"
       assert m["data-close-on-escape"] == nil
       assert m["data-interactive"] == ""
       assert m["data-dir"] == "rtl"
@@ -200,7 +200,7 @@ defmodule Corex.TooltipTest do
       t = Connect.trigger(%{id: "t", open: false, disabled: true, dir: "ltr", tag: :button})
       assert t["type"] == "button"
       assert t["tabindex"] == -1
-      assert t["data-value"] == nil
+      assert t["data-default-value"] == nil
     end
 
     test "includes data-value when set" do

@@ -1,28 +1,28 @@
 import {
   resizeObserverContentBox
-} from "./chunks/chunk-PQOQYG4U.mjs";
-import {
-  idMatches,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-WHJHXKLB.mjs";
 import {
   AnimationFrame,
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
   canPushEvent,
   corexPart,
   createAnatomy,
   createMachine,
-  createZagLiveHook,
   dataAttr,
   getBoolean,
-  getDir,
   getEventTarget,
   getNumber,
   getString,
+  idMatches,
   mergeWithDefault,
-  partSelector
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  partSelector,
+  readPayloadId,
+  specBind,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+marquee@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/marquee/dist/marquee.anatomy.mjs
 var anatomy = createAnatomy("marquee").parts("root", "viewport", "content", "edge", "item");
@@ -413,7 +413,7 @@ function sanitizeClone(source) {
 var parts2 = anatomy.build();
 var Marquee = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("marquee", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -470,7 +470,7 @@ var Marquee = class extends Component {
     const content = document.createElement("div");
     content.setAttribute(parts2.content.attr, this.machine.scope.id ?? "");
     content.setAttribute("data-index", "0");
-    content.id = `marquee:${this.el.id}:content:0`;
+    content.id = `${this.el.id}:content:0`;
     viewport.appendChild(content);
     this.fillPrimaryContent(content);
     const edgeEnd = document.createElement("div");
@@ -641,6 +641,7 @@ var Marquee = class extends Component {
 function readMarqueeProps(el) {
   return {
     id: el.id,
+    ...specBind("marquee", el, SPEC_BINDINGS["marquee"]),
     translations: { root: getString(el, "ariaLabel") },
     duration: getNumber(el, "duration"),
     side: getString(el, "side"),
@@ -651,12 +652,13 @@ function readMarqueeProps(el) {
     defaultPlaying: !getBoolean(el, "defaultPaused"),
     delay: getNumber(el, "delay"),
     loopCount: getNumber(el, "loopCount"),
-    reverse: getBoolean(el, "reverse"),
-    dir: getDir(el)
+    reverse: getBoolean(el, "reverse")
   };
 }
-var MarqueeHook = createZagLiveHook({
+var MarqueeHook = zagHook({
   key: "marquee",
+  scope: "marquee",
+  commands: false,
   mount(hook, { dom: dom2, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -707,15 +709,15 @@ var MarqueeHook = createZagLiveHook({
     dom2.add("corex:marquee:pause", () => zag.api.pause());
     dom2.add("corex:marquee:resume", () => zag.api.play());
     dom2.add("corex:marquee:toggle-pause", () => zag.api.togglePlaying());
-    server.add("marquee_pause", (payload) => {
+    server.add("corex:marquee:pause", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.pause();
     });
-    server.add("marquee_resume", (payload) => {
+    server.add("corex:marquee:resume", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.play();
     });
-    server.add("marquee_toggle_pause", (payload) => {
+    server.add("corex:marquee:toggle-pause", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.togglePlaying();
     });

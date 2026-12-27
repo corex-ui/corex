@@ -103,6 +103,9 @@ importers:
       '@zag-js/popper':
         specifier: 2.0.0-next.7
         version: 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/presence':
+        specifier: 2.0.0-next.7
+        version: 2.0.0-next.7(@internationalized/date@3.12.1)
       '@zag-js/radio-group':
         specifier: 2.0.0-next.7
         version: 2.0.0-next.7(@internationalized/date@3.12.1)
@@ -916,6 +919,9 @@ packages:
 
   '@zag-js/popper@2.0.0-next.7':
     resolution: {integrity: sha512-jIyXdGJBqr1HQzkfu5dFgQQyP8jkEcxxrzjq8bbVVmpuQCzlg7fDRI0NMRXLuQC4uAhX7m5Fi2tXh3tWeM4Wbg==}
+
+  '@zag-js/presence@2.0.0-next.7':
+    resolution: {integrity: sha512-JzkXlwAZqWIJvNChNKEuwtVI/QZ60ZyVaDfC2Z2D+9yP7O3Xc2xIHCsB9pvehIWi2vIo22I0o44hmubgh8gPlg==}
 
   '@zag-js/radio-group@2.0.0-next.7':
     resolution: {integrity: sha512-86NOcjw7pjsgMKEOZoXpqUCkY/ka7/83XeqD1UgA4oyLLPieXsFWXUAnEKnlgCPsxgo+ind6JmykgOx2i4VTVQ==}
@@ -2188,6 +2194,14 @@ snapshots:
       '@floating-ui/dom': 1.7.6
       '@zag-js/dom-query': 2.0.0-next.7(@internationalized/date@3.12.1)
       '@zag-js/utils': 2.0.0-next.7(@internationalized/date@3.12.1)
+    transitivePeerDependencies:
+      - '@internationalized/date'
+
+  '@zag-js/presence@2.0.0-next.7(@internationalized/date@3.12.1)':
+    dependencies:
+      '@zag-js/core': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/dom-query': 2.0.0-next.7(@internationalized/date@3.12.1)
+      '@zag-js/types': 2.0.0-next.7
     transitivePeerDependencies:
       - '@internationalized/date'
 

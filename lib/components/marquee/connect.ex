@@ -1,7 +1,5 @@
 defmodule Corex.Marquee.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -13,18 +11,26 @@ defmodule Corex.Marquee.Connect do
 
   alias Corex.Selectors
 
+  alias Corex.Marquee.Props
   alias Phoenix.LiveView.JS
 
-  defp orientation(side), do: if(side in ["top", "bottom"], do: "vertical", else: "horizontal")
+  defp side_orientation(side),
+    do: if(side in ["top", "bottom"], do: "vertical", else: "horizontal")
 
   @spec ignore_hook(String.t()) :: JS.t()
   def ignore_hook(id) when is_binary(id) do
     JS.ignore_attributes(["data-loading"], to: Selectors.css_id(id))
   end
 
-  @spec props(map()) :: map()
-  def props(assigns) do
-    orient = orientation(Map.get(assigns, :side))
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("marquee", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
+    orient = side_orientation(Map.get(assigns, :side))
 
     event_attrs =
       %{}
@@ -36,7 +42,6 @@ defmodule Corex.Marquee.Connect do
       |> maybe_put("data-on-complete-client", Map.get(assigns, :on_complete_client))
 
     base = %{
-      "id" => Map.get(assigns, :id),
       "data-aria-label" => Map.get(assigns, :aria_label) || "Marquee: #{Map.get(assigns, :id)}",
       "data-duration" => to_string(Map.get(assigns, :duration)),
       "data-side" => Map.get(assigns, :side),

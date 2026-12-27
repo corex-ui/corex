@@ -74,27 +74,6 @@ defmodule E2eWeb.Demos.TabsDemo do
     """
   end
 
-  def anatomy_custom_code do
-    ~S"""
-    <.tabs
-      class="tabs"
-      value="lorem"
-      items={Corex.Content.new([
-        [value: "lorem", label: "Lorem", content: "Consectetur adipiscing elit. Sed sodales ullamcorper tristique.", meta: %{indicator: "hero-chevron-right"}],
-        [label: "Duis", content: "Nullam eget vestibulum ligula, at interdum tellus.", meta: %{indicator: "hero-chevron-right"}],
-        [value: "donec", label: "Donec", content: "Congue molestie ipsum gravida a. Sed ac eros luctus."]
-      ])}
-    >
-      <:trigger :let={item}>
-        {item.label}
-      </:trigger>
-      <:content :let={item}>
-        {item.content}
-      </:content>
-    </.tabs>
-    """
-  end
-
   def anatomy_nested_code do
     """
     <.tabs class="tabs" value="outer-2">
@@ -359,16 +338,11 @@ defmodule E2eWeb.Demos.TabsDemo do
     }
   end
 
-  def api_client_binding_code, do: api_set_value_client_binding_heex()
-
-  def api_client_binding_example(assigns), do: api_set_value_client_binding_example(assigns)
-
   def patterns_controlled_heex do
     ~S"""
     <.tabs
       class="tabs"
       value={@value}
-      controlled
       on_value_change="tabs_pattern_value"
       items={Corex.Content.new([
         %{value: "lorem", label: "Lorem", content: "Consectetur adipiscing elit. Sed sodales ullamcorper tristique."},
@@ -410,7 +384,6 @@ defmodule E2eWeb.Demos.TabsDemo do
       id="tabs-patterns-controlled"
       class="tabs w-full"
       value={@value}
-      controlled
       on_value_change="tabs_pattern_value"
       items={E2eWeb.Demos.TabsDemo.basic_items()}
     />
@@ -515,77 +488,6 @@ defmodule E2eWeb.Demos.TabsDemo do
       value="lorem"
       items={E2eWeb.Demos.TabsDemo.basic_items()}
     />
-    """
-  end
-
-  def styling_variant_code do
-    ~S"""
-    <.tabs class="tabs" value="lorem" items={Corex.Content.new([
-      %{value: "lorem", label: "Lorem", content: "Consectetur adipiscing elit. Sed sodales ullamcorper tristique."},
-      %{value: "duis", label: "Duis", content: "Nullam eget vestibulum ligula, at interdum tellus."},
-      %{value: "donec", label: "Donec", content: "Congue molestie ipsum gravida a. Sed ac eros luctus."}
-    ])} />
-    <.tabs class="tabs ui-solid" value="lorem" items={Corex.Content.new([
-      %{value: "lorem", label: "Lorem", content: "Consectetur adipiscing elit. Sed sodales ullamcorper tristique."},
-      %{value: "duis", label: "Duis", content: "Nullam eget vestibulum ligula, at interdum tellus."},
-      %{value: "donec", label: "Donec", content: "Congue molestie ipsum gravida a. Sed ac eros luctus."}
-    ])} />
-    """
-  end
-
-  def styling_variant_example(assigns) do
-    ~H"""
-    <div class="flex flex-wrap gap-space-xl items-start w-full max-w-4xl">
-      <.tabs
-        id="tabs-style-variant-subtle"
-        class="tabs"
-        value="lorem"
-        items={E2eWeb.Demos.TabsDemo.basic_items()}
-      />
-      <.tabs
-        id="tabs-style-variant-solid"
-        class="tabs ui-solid"
-        value="lorem"
-        items={E2eWeb.Demos.TabsDemo.basic_items()}
-      />
-    </div>
-    """
-  end
-
-  def styling_variant_matrix_code do
-    items = ~S|items={Corex.Content.new([
-      %{value: "lorem", label: "Lorem", content: "Consectetur adipiscing elit. Sed sodales ullamcorper tristique."},
-      %{value: "duis", label: "Duis", content: "Nullam eget vestibulum ligula, at interdum tellus."},
-      %{value: "donec", label: "Donec", content: "Congue molestie ipsum gravida a. Sed ac eros luctus."}
-    ])}|
-
-    for semantic <- DemoScales.styling_semantic_axis_steps("tabs"),
-        variant <- DemoScales.styling_variant_axis_steps("tabs") do
-      class = DemoScales.join_matrix_modifiers("tabs", semantic.modifier, variant.modifier)
-      ~s(<.tabs class="#{class}" value="lorem" #{items} />)
-    end
-    |> DemoScales.join_code()
-  end
-
-  def styling_variant_matrix_example(assigns) do
-    assigns =
-      assigns
-      |> assign(:matrix_semantics, DemoScales.styling_semantic_axis_steps("tabs"))
-      |> assign(:matrix_variants, DemoScales.styling_variant_axis_steps("tabs"))
-
-    ~H"""
-    <div class="w-full overflow-x-auto scrollbar scrollbar--sm">
-      <div class="grid grid-cols-4 gap-space items-start min-w-max">
-        <div :for={semantic <- @matrix_semantics} class="contents">
-          <.tabs
-            :for={variant <- @matrix_variants}
-            class={DemoScales.join_matrix_modifiers("tabs", semantic.modifier, variant.modifier)}
-            value="lorem"
-            items={E2eWeb.Demos.TabsDemo.basic_items()}
-          />
-        </div>
-      </div>
-    </div>
     """
   end
 

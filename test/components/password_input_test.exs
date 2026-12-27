@@ -135,8 +135,8 @@ defmodule Corex.PasswordInputTest do
       }
 
       result = Connect.props(assigns)
-      assert result["data-default-visible"] == ""
-      refute Map.has_key?(result, "data-visible")
+      assert result["data-visible"] == "true"
+      refute Map.has_key?(result, "data-default-visible")
     end
 
     test "omits default-visible when not visible" do
@@ -208,7 +208,7 @@ defmodule Corex.PasswordInputTest do
           on_visibility_change: "vis_evt"
         )
 
-      assert html =~ "data-default-visible"
+      assert html =~ "data-visible"
       assert html =~ "data-readonly"
       assert html =~ "data-required"
     end

@@ -5,12 +5,8 @@ defmodule Corex.Listbox do
 
   ## Anatomy
 
-  <!-- tabs-open -->
-
-  ### Minimal
-
   ```heex
-  <.listbox class="listbox" items={
+  <.listbox id="listbox-1" class="listbox" items={
     Corex.List.new([
       %{label: "France", value: "fra"},
       %{label: "Belgium", value: "bel"},
@@ -24,321 +20,8 @@ defmodule Corex.Listbox do
   </.listbox>
   ```
 
-  ### With indicator
-
-  ```heex
-  <.listbox class="listbox" items={
-    Corex.List.new([
-      %{label: "France", value: "fra"},
-      %{label: "Belgium", value: "bel"},
-      %{label: "Germany", value: "deu"},
-      %{label: "Netherlands", value: "nld"},
-      %{label: "Switzerland", value: "che"},
-      %{label: "Austria", value: "aut"}
-    ])
-  }>
-    <:label>Choose a country</:label>
-    <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
-  </.listbox>
-  ```
-
-  ### Grouped
-
-  ```heex
-  <.listbox class="listbox" items={
-    Corex.List.new([
-      %{label: "France", value: "fra", group: "Europe"},
-      %{label: "Belgium", value: "bel", group: "Europe"},
-      %{label: "Germany", value: "deu", group: "Europe"},
-      %{label: "Japan", value: "jpn", group: "Asia"},
-      %{label: "China", value: "chn", group: "Asia"},
-      %{label: "USA", value: "usa", group: "North America"}
-    ])
-  }>
-    <:label>Choose a country</:label>
-    <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
-  </.listbox>
-  ```
-
-  ### Custom item slot
-
-  Requires [Flagpack](https://hex.pm/packages/flagpack). Use `:item` with `:let={%{item: entry}}`.
-
-  ```heex
-  <.listbox class="listbox" items={
-    Corex.List.new([
-      %{label: "France", value: "fra"},
-      %{label: "Belgium", value: "bel"},
-      %{label: "Germany", value: "deu"},
-      %{label: "Netherlands", value: "nld"},
-      %{label: "Switzerland", value: "che"},
-      %{label: "Austria", value: "aut"}
-    ])
-  }>
-    <:label>Country of residence</:label>
-    <:item :let={%{item: entry}}>
-      <% Code.ensure_loaded!(Flagpack) %>
-      <Flagpack.flag name={String.to_existing_atom(to_string(entry.value))} />
-      {entry.label}
-    </:item>
-    <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
-  </.listbox>
-  ```
-
-  <!-- tabs-close -->
-
-  ## API
-
-  Requires a stable `id` on `<.listbox>`.
-
-  | Function | Action | Returns |
-  | -------- | ------ | ------- |
-  | [`set_value/2`](#set_value/2) | Set selection (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_value/3`](#set_value/3) | Set selection (server) | `socket` |
-  | [`value/1`](#value/1) | Read selection (client) | `%Phoenix.LiveView.JS{}` |
-  | [`value/2`](#value/2) | Read selection (client, opts) | `%Phoenix.LiveView.JS{}` |
-  | [`value/3`](#value/3) | Read selection (server) | `socket` |
-  | [`value/4`](#value/4) | Read selection (server, opts) | `socket` |
-
-  <!-- tabs-open -->
-
-  ### set_value
-
-  ```heex
-  <.action phx-click={Corex.Listbox.set_value("listbox-api-sv-client", ["bel"])} class="button ui-size-sm">
-    Belgium
-  </.action>
-  <.listbox id="listbox-api-sv-client" class="listbox" items={
-    Corex.List.new([
-      %{label: "France", value: "fra"},
-      %{label: "Belgium", value: "bel"},
-      %{label: "Germany", value: "deu"}
-    ])
-  }>
-    <:label>Choose a country</:label>
-    <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
-  </.listbox>
-  ```
-
-  ```elixir
-  def handle_event("listbox_api_set_value", _params, socket) do
-    {:noreply, Corex.Listbox.set_value(socket, "listbox-api-sv-server", ["bel"])}
-  end
-  ```
-
-  ### value
-
-  ```heex
-  <.action phx-click={Corex.Listbox.value("listbox-api-val-client")} class="button ui-size-sm">
-    Read selection
-  </.action>
-  ```
-
-  ```elixir
-  def handle_event("listbox_api_value_server", _params, socket) do
-    {:noreply, Corex.Listbox.value(socket, "listbox-api-val-server")}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ## Events
-
-  ### Server events
-
-  | Event | When | Payload |
-  | ----- | ---- | ------- |
-  | `on_value_change="listbox_value_changed"` | Selection changes | `%{"id" => id, "value" => values}` — list of selected value strings |
-
-  <!-- tabs-open -->
-
-  ### on_value_change
-
-  ```heex
-  <.listbox
-    class="listbox"
-    items={
-      Corex.List.new([
-        %{label: "France", value: "fra"},
-        %{label: "Belgium", value: "bel"},
-        %{label: "Germany", value: "deu"}
-      ])
-    }
-    on_value_change="listbox_value_changed"
-  >
-    <:label>Choose a country</:label>
-    <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
-  </.listbox>
-  ```
-
-  ```elixir
-  def handle_event("listbox_value_changed", %{"id" => id, "value" => value}, socket) do
-    {:noreply, assign(socket, :selected, value)}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ### Client events
-
-  | Event | When | `event.detail` |
-  | ----- | ---- | -------------- |
-  | `on_value_change_client="listbox-value-changed"` | Selection changes | `id`, `value`, `items` |
-
-  <!-- tabs-open -->
-
-  ### on_value_change_client
-
-  ```heex
-  <.listbox
-    id="listbox-events-client"
-    class="listbox"
-    items={
-      Corex.List.new([
-        %{label: "France", value: "fra"},
-        %{label: "Belgium", value: "bel"},
-        %{label: "Germany", value: "deu"}
-      ])
-    }
-    on_value_change_client="listbox-value-changed"
-  >
-    <:label>Choose a country</:label>
-    <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
-  </.listbox>
-  ```
-
-  ```javascript
-  document.getElementById("listbox-events-client")?.addEventListener("listbox-value-changed", (event) => {
-    console.log(event.detail);
-  });
-  ```
-
-  <!-- tabs-close -->
-
-  ## Patterns
-
-  <!-- tabs-open -->
-
-  ### Dynamic items
-
-  Grow or shrink options at runtime by updating a list assign and passing `Corex.List.new(@items)` as `items`. Listbox options are rebuilt from props after morph (not a LiveView stream consumer); use `Phoenix.LiveView.stream/3` only with components that render `@streams.*` (for example `data_table`).
-
-  ```elixir
-  defmodule MyAppWeb.ListboxDynamicLive do
-    use MyAppWeb, :live_view
-
-    def mount(_params, _session, socket) do
-      initial = [
-        %{value: "1", label: "Apple"},
-        %{value: "2", label: "Banana"},
-        %{value: "3", label: "Cherry"}
-      ]
-
-      {:ok, socket |> assign(:items, initial) |> assign(:next_id, 4)}
-    end
-
-    def handle_event("add_item", _params, socket) do
-      id = to_string(socket.assigns.next_id)
-      item = %{value: id, label: "Item " <> id}
-
-      {:noreply,
-       socket
-       |> assign(:items, socket.assigns.items ++ [item])
-       |> assign(:next_id, socket.assigns.next_id + 1)}
-    end
-
-    def render(assigns) do
-      ~H"""
-      <.listbox id="patterns-dynamic" class="listbox" items={Corex.List.new(@items)}>
-        <:label>Choose an item</:label>
-        <:empty>No items</:empty>
-        <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
-      </.listbox>
-      """
-    end
-  end
-  ```
-
-  ### Controlled
-
-  ```heex
-  <.listbox
-    class="listbox"
-    controlled
-    value={@value}
-    on_value_change="listbox_controlled_changed"
-    items={
-      Corex.List.new([
-        %{label: "France", value: "fra"},
-        %{label: "Belgium", value: "bel"},
-        %{label: "Germany", value: "deu"}
-      ])
-    }
-  >
-    <:label>Choose a country</:label>
-    <:item_indicator><.heroicon name="hero-check" /></:item_indicator>
-  </.listbox>
-  ```
-
-  ```elixir
-  def handle_event("listbox_controlled_changed", %{"value" => value}, socket) do
-    {:noreply, assign(socket, :value, value)}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ## Style
-
-  Import `listbox.css` and stack modifiers on the host (`class` on `<.listbox>`). Use Tailwind `max-w-*` on the root for width caps.
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Variant** (`ui-solid`), **Size** (`ui-size-sm` … `ui-size-xl`), **Radius** (`ui-rounded-*`), **Max height** (`ui-max-height-*` on the host; clamps content). See the [modifier guide](modifiers.html).
-
-  Variant modifiers control unselected item surface treatment. Selected items keep semantic fill. Default is subtle; add `listbox ui-solid` for filled rows.
-
-  <!-- tabs-open -->
-
-  ### Semantic
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `listbox` |
-  | Accent | `listbox ui-accent` |
-  | Brand | `listbox ui-brand` |
-  | Alert | `listbox ui-alert` |
-  | Info | `listbox ui-info` |
-  | Success | `listbox ui-success` |
-
-  ### Variant
-
-  Visual treatment of unselected items.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Subtle (default) | `listbox` or `listbox ui-accent` |
-  | Solid | `listbox ui-accent ui-solid` |
-
-  ### Size
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | SM | `listbox ui-size-sm` |
-  | MD | `listbox ui-size-md` |
-  | LG | `listbox ui-size-lg` |
-  | XL | `listbox ui-size-xl` |
-
-  ### Max height
-
-  Opt-in clamp on the list content. Example: `listbox ui-max-height-sm`.
-
-  <!-- tabs-close -->
-
+  Events, forms, API, and styling live in the [listbox guide](components/listbox.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
 
@@ -348,13 +31,8 @@ defmodule Corex.Listbox do
 
   import Corex.Component, only: [form_control_attrs: 1]
 
-  alias Phoenix.LiveView
-
-  alias Phoenix.LiveView.JS
-
   alias Corex.Listbox.Connect
-
-  alias Corex.Selectors
+  alias Corex.Spec.Commands
 
   form_control_attrs(
     except: [:controlled, :disabled],
@@ -373,8 +51,7 @@ defmodule Corex.Listbox do
       "Items from `Corex.List.new/1`, or plain maps with `:label` (see `Corex.List` for the full contract)"
   )
 
-  attr(:value, :list, default: [], doc: "Selected value(s)")
-  attr(:controlled, :boolean, default: false, doc: "Whether the listbox is controlled")
+  attr(:value, :list, default: nil, doc: "Selected value(s)")
   attr(:disabled, :boolean, default: false, doc: "Whether the listbox is disabled")
   attr(:dir, :string, default: nil, values: [nil, "ltr", "rtl"], doc: "Text direction")
 
@@ -448,11 +125,12 @@ defmodule Corex.Listbox do
       |> Enum.reject(fn {group, _} -> is_nil(group) end)
 
     items_json = Corex.Dataset.encode_json(items)
-    value = coerce_string_list(assigns[:value] || [])
+    raw_value = assigns[:value]
+    value = coerce_string_list(raw_value || [])
 
     assigns =
       assigns
-      |> Corex.FormField.assign_stable_id("listbox")
+      |> Corex.FormField.require_id!("Corex component (listbox)")
       |> assign(:value, value)
       |> assign(:items, items)
       |> assign(:items_json, items_json)
@@ -467,8 +145,7 @@ defmodule Corex.Listbox do
           id: assigns.id,
           items: items,
           items_json: items_json,
-          value: value,
-          controlled: assigns.controlled,
+          value: raw_value,
           disabled: assigns.disabled,
           dir: assigns.dir,
           orientation: assigns.orientation,
@@ -491,7 +168,7 @@ defmodule Corex.Listbox do
       {@rest}
       {@connect_props}
     >
-      <div {Connect.mounted_root(%{id: @id, dir: @dir, orientation: @orientation})}>
+      <div {Connect.root(%{id: @id, dir: @dir, orientation: @orientation})}>
         <input
           :if={@name && @selection_mode == "single"}
           type="hidden"
@@ -508,18 +185,18 @@ defmodule Corex.Listbox do
           value={v}
           data-listbox-hidden-input={@id}
         />
-         <label {Connect.mounted_label(%{id: @id, dir: @dir, orientation: @orientation})}>
+         <label {Connect.label(%{id: @id, dir: @dir, orientation: @orientation})}>
           {if @label != [], do: render_slot(@label), else: @aria_label}
         </label>
-        <div phx-mounted={Connect.ignore_content(%{id: @id, dir: @dir, orientation: @orientation})} {content_attrs(@id, @dir, @orientation)}>
-          <div phx-mounted={Connect.ignore_list(%{id: @id, dir: @dir, orientation: @orientation})} {list_attrs(@id, @dir, @orientation, @label != [] || @aria_label != nil)}>
+        <div {content_attrs(@id, @dir, @orientation)}>
+          <div {list_attrs(@id, @dir, @orientation, @label != [] || @aria_label != nil)}>
           <div :if={@items == [] && @empty != []} data-listbox-empty>
             {render_slot(@empty)}
           </div>
-          <div :for={{group_id, group_entries} <- @grouped_items} {Connect.mounted_item_group(%{id: @id, group_id: group_id, dir: @dir, orientation: @orientation})}>
-            <div {Connect.mounted_item_group_label(%{id: @id, html_for: group_id, dir: @dir, orientation: @orientation})}>{group_id}</div>
-            <div :for={entry <- group_entries} phx-mounted={Connect.ignore_item(%{id: @id, item: entry, value: entry_value(entry), dir: @dir, orientation: @orientation})} {item_attrs(@id, entry, @dir, @orientation)}>
-              <span {Connect.mounted_item_text(%{id: @id, item: entry, orientation: @orientation})}>
+          <div :for={{group_id, group_entries} <- @grouped_items} {Connect.item_group(%{id: @id, group_id: group_id, dir: @dir, orientation: @orientation})}>
+            <div {Connect.item_group_label(%{id: @id, group_id: group_id, html_for: group_id, dir: @dir, orientation: @orientation})}>{group_id}</div>
+            <div :for={entry <- group_entries} {item_attrs(@id, entry, @dir, @orientation)}>
+              <span {Connect.item_text(%{id: @id, item: entry, orientation: @orientation})}>
                 <%= if @item == [] do %>
                   {entry[:label]}
                 <% else %>
@@ -527,15 +204,15 @@ defmodule Corex.Listbox do
                 <% end %>
               </span>
               <span
-                {Connect.mounted_item_indicator(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}
+                {Connect.item_indicator(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}
                 hidden={!entry_selected?(entry, @value)}
               >
                 {if @item_indicator != [], do: render_slot(@item_indicator), else: nil}
               </span>
             </div>
           </div>
-          <div :for={entry <- if(@has_groups, do: [], else: @items)} phx-mounted={Connect.ignore_item(%{id: @id, item: entry, value: entry_value(entry), dir: @dir, orientation: @orientation})} {item_attrs(@id, entry, @dir, @orientation)}>
-            <span {Connect.mounted_item_text(%{id: @id, item: entry, orientation: @orientation})}>
+          <div :for={entry <- if(@has_groups, do: [], else: @items)} {item_attrs(@id, entry, @dir, @orientation)}>
+            <span {Connect.item_text(%{id: @id, item: entry, orientation: @orientation})}>
               <%= if @item == [] do %>
                 {entry[:label]}
               <% else %>
@@ -543,7 +220,7 @@ defmodule Corex.Listbox do
               <% end %>
             </span>
             <span
-              {Connect.mounted_item_indicator(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}
+              {Connect.item_indicator(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}
               hidden={!entry_selected?(entry, @value)}
             >
               {if @item_indicator != [], do: render_slot(@item_indicator), else: nil}
@@ -592,91 +269,38 @@ defmodule Corex.Listbox do
 
   defp listbox_field_value(_value), do: []
 
-  api_doc(~S"""
-  Set the listbox selection from `phx-click`. Dispatches `corex:listbox:set-value` with `detail.value` (string list, wrapped if a single scalar is passed internally).
-
-  ```heex
-  <.action phx-click={Corex.Listbox.set_value("my-listbox", ["fra"])}>Choose France</.action>
-  <.listbox id="my-listbox" class="listbox" items={
-    Corex.List.new([
-      %{label: "France", value: "fra"},
-      %{label: "Belgium", value: "bel"}
-    ])
-  }>
-    <:label>Country</:label>
-  </.listbox>
-  ```
-
-  ```javascript
-  document.getElementById("my-listbox")?.dispatchEvent(
-    new CustomEvent("corex:listbox:set-value", {
-      bubbles: false,
-      detail: { value: ["fra"] },
-    })
-  );
-  ```
-  """)
+  api_doc(
+    "Set the listbox selection from `phx-click`. Dispatches `corex:listbox:set-value` with `detail.value` (string list, wrapped if a single scalar is passed internally)."
+  )
 
   @spec set_value(String.t(), term()) :: Phoenix.LiveView.JS.t()
   @spec set_value(Phoenix.LiveView.Socket.t(), String.t(), term()) ::
           Phoenix.LiveView.Socket.t()
   def set_value(listbox_id, value) when is_binary(listbox_id) do
-    JS.dispatch("corex:listbox:set-value",
-      to: Selectors.css_id(listbox_id),
-      detail: %{value: coerce_string_list(List.wrap(value), "Corex.Listbox.set_value/2")},
-      bubbles: false
-    )
+    Commands.dispatch(listbox_id, "listbox", :set_value, %{
+      value: coerce_string_list(List.wrap(value), "Corex.Listbox.set_value/2")
+    })
   end
 
-  api_doc(~S"""
-  Set the listbox selection from `handle_event` (`listbox_set_value`).
-
-  ```elixir
-  def handle_event("pick_country", %{"code" => c}, socket) do
-    {:noreply, Corex.Listbox.set_value(socket, "my-listbox", [c])}
-  end
-  ```
-  """)
+  api_doc("Set the listbox selection from `handle_event` (`listbox_set_value`).")
 
   def set_value(socket, listbox_id, value)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(listbox_id) do
-    LiveView.push_event(socket, "listbox_set_value", %{
+    Commands.push(socket, "listbox", :set_value, %{
       id: listbox_id,
       value: coerce_string_list(List.wrap(value), "Corex.Listbox.set_value/2")
     })
   end
 
-  api_doc(~S"""
-  Read selected values from `phx-click`. Dispatches `corex:listbox:value`. Optional `respond_to:` `:server`, `:client`, or `:both`.
-
-  | | Reply | Payload |
-  | - | ----- | ------- |
-  | Server | `listbox_value_response` | `%{"id" => id, "value" => selection}` |
-  | Client | `listbox-value` on the root | same fields in `detail` |
-
-  ```heex
-  <.action phx-click={Corex.Listbox.value("my-listbox")}>Read selection</.action>
-  <.listbox id="my-listbox" class="listbox" items={Corex.List.new([%{label: "A", value: "a"}])}>
-    <:label>Pick</:label>
-  </.listbox>
-  ```
-
-  ```elixir
-  def handle_event("listbox_value_response", %{"id" => _, "value" => v}, socket) do
-    {:noreply, assign(socket, :picked, v)}
-  end
-  ```
-  """)
+  api_doc(
+    "Read selected values from `phx-click`. Dispatches `corex:listbox:value`. Optional `respond_to:` `:server`, `:client`, or `:both`."
+  )
 
   @spec value(String.t()) :: Phoenix.LiveView.JS.t()
   @spec value(String.t(), keyword()) :: Phoenix.LiveView.JS.t()
   @spec value(Phoenix.LiveView.Socket.t(), String.t(), keyword()) :: Phoenix.LiveView.Socket.t()
   def value(listbox_id, opts) when is_binary(listbox_id) and is_list(opts) do
-    JS.dispatch("corex:listbox:value",
-      to: Selectors.css_id(listbox_id),
-      detail: respond_to_fields(opts),
-      bubbles: false
-    )
+    Commands.dispatch(listbox_id, "listbox", :value, respond_to_fields(opts))
   end
 
   def value(socket, listbox_id)
@@ -687,25 +311,16 @@ defmodule Corex.Listbox do
   api_doc("Same as [`value/2`](#value/2) with default `respond_to:`.")
   def value(listbox_id) when is_binary(listbox_id), do: value(listbox_id, [])
 
-  api_doc(~S"""
-  Read selected values from `handle_event` (`listbox_value`). Same replies as [`value/2`](#value/2).
-
-  | Reply | Payload |
-  | ----- | ------- |
-  | `listbox_value_response` | `%{"id" => id, "value" => selection}` |
-
-  ```elixir
-  def handle_event("read_listbox", _, socket) do
-    {:noreply, Corex.Listbox.value(socket, "my-listbox", respond_to: :server)}
-  end
-  ```
-  """)
+  api_doc(
+    "Read selected values from `handle_event` (`listbox_value`). Same replies as [`value/2`](#value/2)."
+  )
 
   def value(socket, listbox_id, opts)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(listbox_id) and is_list(opts) do
-    LiveView.push_event(
+    Commands.push(
       socket,
-      "listbox_value",
+      "listbox",
+      :value,
       Map.merge(%{id: listbox_id}, respond_to_fields(opts))
     )
   end

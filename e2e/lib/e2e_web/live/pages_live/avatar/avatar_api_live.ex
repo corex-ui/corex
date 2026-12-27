@@ -35,17 +35,17 @@ defmodule E2eWeb.AvatarApiLive do
     {:noreply, Corex.Avatar.loaded(socket, @id_loaded_server, respond_to: :server)}
   end
 
-  def handle_event("avatar_loaded_response", %{"id" => id, "loaded" => loaded}, socket) do
+  def handle_event("corex:avatar:loaded-response", %{"id" => id, "loaded" => loaded}, socket) do
     desc = "#{id}\n#{inspect(loaded)}"
 
     {:noreply,
-     Corex.Toast.create(socket, "layout-toast", "avatar_loaded_response", desc, :info,
+     Corex.Toast.create(socket, "layout-toast", "corex:avatar:loaded-response", desc, :info,
        duration: 5000
      )}
   end
 
   def handle_event("avatar_loaded_dom", %{"id" => id, "loaded" => loaded}, socket) do
-    desc = "avatar-loaded (client)\n#{id}\n#{inspect(loaded)}"
+    desc = "corex:avatar:loaded (client)\n#{id}\n#{inspect(loaded)}"
 
     {:noreply,
      Corex.Toast.create(socket, "layout-toast", "avatar_loaded_dom", desc, :info, duration: 5000)}
@@ -217,7 +217,7 @@ defmodule E2eWeb.AvatarApiLive do
         <script :type={Phoenix.LiveView.ColocatedHook} name=".AvatarApiLoadedDomToast">
           export default {
             mounted() {
-              this.el.addEventListener("avatar-loaded", (event) => {
+              this.el.addEventListener("corex:avatar:loaded", (event) => {
                 const d = event.detail || {};
                 this.pushEvent("avatar_loaded_dom", { id: d.id, loaded: d.loaded });
               });

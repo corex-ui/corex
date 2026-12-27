@@ -4,7 +4,7 @@ defmodule E2eWeb.SwitchModel do
     anatomy  - click control, assert data-state flipped
     api      - binding Off/On, assert host data-state
     events   - server log growth + value mention
-    patterns - controlled click, assert root checked
+    patterns - click, assert root checked
     form     - submit, validation errors
   """
 

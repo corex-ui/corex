@@ -26,5 +26,33 @@
       },
       "id": "{{id}}:indicator"
     }
+  },
+  "props": {
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "pressed": {
+      "attr": "pressed",
+      "kind": "boolean",
+      "assign": "pressed",
+      "defaultAttr": "defaultPressed",
+      "control": true,
+      "default": false
+    }
+  },
+  "commands": {
+    "set_pressed": {
+      "api": "setPressed",
+      "payload": [
+        "pressed"
+      ]
+    },
+    "toggle_pressed": {
+      "api": "togglePressed",
+      "payload": []
+    }
   }
 }

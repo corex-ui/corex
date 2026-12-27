@@ -38,5 +38,68 @@
       },
       "id": "{{id}}:{{value}}"
     }
+  },
+  "props": {
+    "deselectable": {
+      "attr": "deselectable",
+      "kind": "boolean",
+      "assign": "deselectable",
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "loopFocus": {
+      "attr": "loopFocus",
+      "kind": "boolean",
+      "assign": "loopFocus",
+      "default": true
+    },
+    "multiple": {
+      "attr": "multiple",
+      "kind": "boolean",
+      "assign": "multiple",
+      "default": false
+    },
+    "orientation": {
+      "attr": "orientation",
+      "kind": "string",
+      "assign": "orientation"
+    },
+    "rovingFocus": {
+      "attr": "rovingFocus",
+      "kind": "boolean",
+      "assign": "rovingFocus",
+      "default": true
+    },
+    "value": {
+      "attr": "value",
+      "kind": "stringList",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true,
+      "default": []
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "value": {
+      "query": [
+        "value"
+      ]
+    }
   }
 }

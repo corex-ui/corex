@@ -1,24 +1,4 @@
 defmodule E2eWeb.Demos.DocExamples do
-  def code_content_items do
-    ~S"""
-    Corex.Content.new([
-      %{label: "Lorem ipsum dolor sit amet", content: "Consectetur adipiscing elit. Sed sodales ullamcorper tristique."},
-      %{label: "Duis dictum gravida odio ac pharetra?", content: "Nullam eget vestibulum ligula, at interdum tellus."},
-      %{label: "Donec condimentum ex mi", content: "Congue molestie ipsum gravida a. Sed ac eros luctus."}
-    ])
-    """
-  end
-
-  def code_tabs_items do
-    ~S"""
-    Corex.Content.new([
-      %{value: "lorem", label: "Lorem", content: "Consectetur adipiscing elit. Sed sodales ullamcorper tristique."},
-      %{value: "duis", label: "Duis", content: "Nullam eget vestibulum ligula, at interdum tellus."},
-      %{value: "donec", label: "Donec", content: "Congue molestie ipsum gravida a. Sed ac eros luctus."}
-    ])
-    """
-  end
-
   def code_carousel_gallery_items do
     ~S"""
     [
@@ -31,26 +11,6 @@ defmodule E2eWeb.Demos.DocExamples do
     """
   end
 
-  def code_list_items do
-    ~S"""
-    Corex.List.new([
-      %{label: "France", value: "fra"},
-      %{label: "Belgium", value: "bel"},
-      %{label: "Germany", value: "deu"}
-    ])
-    """
-  end
-
-  def code_list_items_grouped do
-    ~S"""
-    Corex.List.new([
-      %{label: "Apple", value: "apple", group: "Fruit"},
-      %{label: "Banana", value: "banana", group: "Fruit"},
-      %{label: "Carrot", value: "carrot", group: "Vegetable"}
-    ])
-    """
-  end
-
   def code_radio_items do
     ~S"""
     [
@@ -58,43 +18,6 @@ defmodule E2eWeb.Demos.DocExamples do
       %{value: "duis", label: "Duis dictum gravida odio ac pharetra?"},
       %{value: "donec", label: "Donec condimentum ex mi"}
     ]
-    """
-  end
-
-  def code_tree_items do
-    ~S"""
-    Corex.Tree.new([
-      %{
-        label: "Components",
-        value: "components",
-        children: [
-          %{label: "Accordion", value: "accordion"},
-          %{label: "Checkbox", value: "checkbox"},
-          %{label: "Tree view", value: "tree-view"}
-        ]
-      },
-      %{label: "Form", value: "form"},
-      %{label: "Tree", value: "tree", children: [%{label: "Tree.Item", value: "tree-item"}]}
-    ])
-    """
-  end
-
-  def code_form_changeset_stub do
-    ~S"""
-    defmodule MyApp.Profile do
-      use Ecto.Schema
-      import Ecto.Changeset
-
-      embedded_schema do
-        field :accepted, :boolean, default: false
-      end
-
-      def changeset(profile, attrs) do
-        profile
-        |> cast(attrs, [:accepted])
-        |> validate_required([:accepted])
-      end
-    end
     """
   end
 
@@ -168,40 +91,8 @@ defmodule E2eWeb.Demos.DocExamples do
     ])
   end
 
-  def list_items do
-    Corex.List.new([
-      %{label: "Apple", value: "apple"},
-      %{label: "Banana", value: "banana"},
-      %{label: "Cherry", value: "cherry"}
-    ])
-  end
-
-  def list_items_grouped do
-    Corex.List.new([
-      %{label: "Apple", value: "apple", group: "Fruit"},
-      %{label: "Banana", value: "banana", group: "Fruit"},
-      %{label: "Carrot", value: "carrot", group: "Vegetable"}
-    ])
-  end
-
   def pagination_defaults do
     %{count: 100, page_size: 10, page: 1}
-  end
-
-  def tree_items do
-    Corex.Tree.new([
-      %{
-        label: "Components",
-        value: "components",
-        children: [
-          %{label: "Accordion", value: "accordion"},
-          %{label: "Checkbox", value: "checkbox"},
-          %{label: "Tree view", value: "tree-view"}
-        ]
-      },
-      %{label: "Form", value: "form"},
-      %{label: "Tree", value: "tree", children: [%{label: "Tree.Item", value: "tree-item"}]}
-    ])
   end
 
   def radio_items do

@@ -1,7 +1,5 @@
 defmodule Corex.Slider.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -23,8 +21,7 @@ defmodule Corex.Slider.Connect do
   alias Corex.Spec.Connect
 
   alias Corex.FormField
-
-  defp orientation(assigns), do: Map.get(assigns, :orientation, "horizontal")
+  alias Corex.Slider.Props
 
   @spec format_number(number()) :: String.t()
   def format_number(v) when is_integer(v), do: Integer.to_string(v)
@@ -36,9 +33,6 @@ defmodule Corex.Slider.Connect do
       :erlang.float_to_binary(v, [:compact, decimals: 4])
     end
   end
-
-  defp format_optional_number(nil), do: nil
-  defp format_optional_number(value), do: format_number(value)
 
   @spec encode_number_list([number()]) :: String.t()
   def encode_number_list(values) when is_list(values), do: Corex.Json.encode!(values)
@@ -161,43 +155,35 @@ defmodule Corex.Slider.Connect do
     "#{placement}:var(--slider-thumb-offset-#{index});transform:var(--slider-thumb-transform);position:absolute;"
   end
 
-  @spec props(map()) :: map()
-  def props(assigns) do
-    values = effective_values(Map.get(assigns, :value))
-    formatted = encode_number_list(values)
-    value_dataset = FormField.default_value_dataset(assigns, formatted)
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
 
-    %{
-      "id" => Map.get(assigns, :id),
-      "data-default-value" => value_dataset,
-      "data-value" => nil,
-      "data-min" => format_number(Map.get(assigns, :min, 0)),
-      "data-max" => format_number(Map.get(assigns, :max, 100)),
-      "data-step" => format_number(Map.get(assigns, :step, 1)),
-      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
-      "data-readonly" => presence_attr(Map.get(assigns, :read_only)),
-      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+  def props(assigns) when is_map(assigns) do
+    values = effective_values(Map.get(assigns, :value))
+    assigns = normalize_value_assign(assigns, values)
+
+    "slider"
+    |> Spec.Dataset.write(assigns)
+    |> Map.merge(%{
       "data-required" => presence_attr(Map.get(assigns, :required)),
       "data-range" => presence_attr(length(values) > 1),
-      "data-name" => Map.get(assigns, :name),
-      "data-form" => Map.get(assigns, :form),
-      "data-dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "horizontal"),
       "data-origin" => Map.get(assigns, :origin, "start"),
       "data-on-value-change" => Map.get(assigns, :on_value_change),
       "data-on-value-change-client" => Map.get(assigns, :on_value_change_client),
       "data-on-value-change-end" => Map.get(assigns, :on_value_change_end),
       "data-on-value-change-end-client" => Map.get(assigns, :on_value_change_end_client)
-    }
-    |> maybe_put("data-large-step", format_optional_number(Map.get(assigns, :large_step)))
-    |> maybe_put("data-thumb-alignment", Map.get(assigns, :thumb_alignment))
-    |> maybe_put(
-      "data-min-steps-between-thumbs",
-      format_optional_number(Map.get(assigns, :min_steps_between_thumbs))
-    )
-    |> maybe_put("data-thumb-collision-behavior", Map.get(assigns, :thumb_collision_behavior))
+    })
     |> maybe_put_submit_name(Map.get(assigns, :submit_name))
     |> FormField.put_form_field_attrs(assigns)
+  end
+
+  defp normalize_value_assign(assigns, values) do
+    if Spec.Dataset.present?(assigns, :value) do
+      Map.put(assigns, :value, values)
+    else
+      assigns
+    end
   end
 
   defp maybe_put_submit_name(attrs, nil), do: attrs
@@ -313,7 +299,7 @@ defmodule Corex.Slider.Connect do
     max = Map.get(assigns, :max, 100)
     value = Map.get(assigns, :value, 0)
 
-    Connect.part("slider", :thumb, assigns, %{
+    Connect.part("slider", :thumb, Map.put_new(assigns, :index, index), %{
       "data-index" => Integer.to_string(index),
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => orient,

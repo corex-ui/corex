@@ -1,18 +1,16 @@
 import { describe, expect, it, vi } from "vitest";
 import {
-  PHX_HAS_FOCUSED,
   dispatchFormInputEvents,
   hiddenInputPropsWithoutChecked,
   hiddenInputPropsWithoutValue,
-  isFormFieldUsed,
   markUsed,
-  setArrayValues,
   setScalarValue,
   syncCheckableHiddenInput,
   syncCheckedHiddenInput,
   syncFormInput,
   syncHiddenInputValue,
-} from "../../lib/phoenix-form-bridge";
+} from "../../lib/form/scalar";
+import { isFormFieldUsed, setArrayValues } from "../../lib/form/array";
 
 describe("phoenix-form-bridge re-exports", () => {
   it("exposes leaf form sync helpers", () => {
@@ -25,7 +23,6 @@ describe("phoenix-form-bridge re-exports", () => {
     expect(typeof syncCheckedHiddenInput).toBe("function");
     expect(typeof dispatchFormInputEvents).toBe("function");
     expect(typeof isFormFieldUsed).toBe("function");
-    expect(PHX_HAS_FOCUSED).toBe("phx-has-focused");
   });
 
   it("aliases markUsed setScalarValue syncFormInput", () => {

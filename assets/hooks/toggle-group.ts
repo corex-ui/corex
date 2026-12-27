@@ -3,13 +3,12 @@ import type { ValueChangeDetails, Props } from "@zag-js/toggle-group";
 import type { Orientation } from "@zag-js/types";
 
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
-import { bindProps, readUpdatedProps, type SpecBindings } from "../lib/prop-bindings";
+import { bindProps, readUpdatedProps, requireBindings } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 
-const VALUE_BINDINGS: SpecBindings = {
-  bindings: [{ prop: "value", attr: "value", defaultAttr: "defaultValue", kind: "stringList" }],
-};
+const BINDINGS = requireBindings(SPEC_BINDINGS["toggle-group"], "toggle-group");
 import { idMatches, notifyChange, readPayloadId } from "../lib/respond-to";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { zagHook } from "../lib/zag-hook";
 
 type ToggleGroupHookState = {
   toggleGroup?: ToggleGroup;
@@ -33,16 +32,17 @@ export function readToggleGroupPayloadValue(payload: unknown): string[] | undefi
   return undefined;
 }
 
-const ToggleGroupHook = createZagLiveHook<ToggleGroupHookState, ToggleGroup>({
+const ToggleGroupHook = zagHook<ToggleGroupHookState, ToggleGroup>({
   key: "toggleGroup",
-  controlledKeys: ["value"],
+  scope: "toggle-group",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
     const props: Props = {
       id: el.id,
-      ...bindProps(el, VALUE_BINDINGS),
+      ...bindProps(el, BINDINGS),
       deselectable: getBoolean(el, "deselectable"),
       loopFocus: getBoolean(el, "loopFocus"),
       rovingFocus: getBoolean(el, "rovingFocus"),
@@ -69,16 +69,16 @@ const ToggleGroupHook = createZagLiveHook<ToggleGroupHookState, ToggleGroup>({
       toggleGroup.api.setValue(value);
     });
 
-    server.add("toggle_group_set_value", (payload: unknown) => {
+    server.add("corex:toggle-group:set-value", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       const value = readToggleGroupPayloadValue(payload);
       if (value) toggleGroup.api.setValue(value);
     });
 
-    server.add("toggle-group:value", (payload: unknown) => {
+    server.add("corex:toggle-group:value", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       if (!canPush()) return;
-      hook.pushEvent("toggle-group:value_response", {
+      hook.pushEvent("corex:toggle-group:value-response", {
         id: el.id,
         value: toggleGroup.api.value,
       });
@@ -89,7 +89,7 @@ const ToggleGroupHook = createZagLiveHook<ToggleGroupHookState, ToggleGroup>({
 
   update(hook, toggleGroup) {
     toggleGroup.updateProps({
-      ...readUpdatedProps(hook.el, VALUE_BINDINGS, hook.beforeAttrs),
+      ...readUpdatedProps(hook.el, BINDINGS, hook.beforeAttrs),
       deselectable: getBoolean(hook.el, "deselectable"),
       loopFocus: getBoolean(hook.el, "loopFocus"),
       rovingFocus: getBoolean(hook.el, "rovingFocus"),

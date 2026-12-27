@@ -17,7 +17,6 @@ defmodule Test.Support.ConnectProps do
         form: nil,
         required: false,
         value: [],
-        controlled: false,
         dir: "ltr",
         positioning: nil,
         on_value_change: nil,

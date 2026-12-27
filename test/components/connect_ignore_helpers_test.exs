@@ -34,7 +34,7 @@ defmodule Corex.ConnectIgnoreHelpersTest do
       assert %JS{} = ColorConnect.ignore_hidden_input(%{id: id, name: "color"})
 
       assert %JS{} =
-               ColorConnect.ignore_transparency_grid(%{id: id, size: "8px"})
+               ColorConnect.ignore_transparency_grid(%{id: id, size: "8px", variant: "main"})
 
       assert %JS{} =
                ColorConnect.ignore_preset_swatch(%{
@@ -72,7 +72,10 @@ defmodule Corex.ConnectIgnoreHelpersTest do
         assert %JS{} = fun.(base)
       end
 
-      assert %JS{} = FileConnect.ignore_item_group(Map.put(base, :type, "accepted"))
+      assert %JS{} =
+               FileConnect.ignore_item_group(
+                 Map.merge(base, %{type: "accepted", group_id: "accepted"})
+               )
     end
   end
 
@@ -192,7 +195,7 @@ defmodule Corex.ConnectIgnoreHelpersTest do
       dir = "ltr"
 
       assert %JS{} = DateConnect.ignore_root(%{id: id, dir: dir})
-      assert %JS{} = DateConnect.ignore_label(%{id: id, dir: dir})
+      assert %JS{} = DateConnect.ignore_label(%{id: id, dir: dir, index: 0})
       assert %JS{} = DateConnect.ignore_control(%{id: id, dir: dir})
       assert %JS{} = DateConnect.ignore_input(%{id: id, dir: dir})
       assert %JS{} = DateConnect.ignore_trigger(%{id: id, dir: dir})

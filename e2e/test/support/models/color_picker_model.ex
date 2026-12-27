@@ -78,14 +78,15 @@ defmodule E2eWeb.ColorPickerModel do
   end
 
   def click_preset_by_host_id(session, host_dom_id, index) when is_integer(index) do
-    swatch_id = "color-picker:#{host_dom_id}:swatch-trigger:#{index}"
-
     _ =
       execute_script(
         session,
         """
         (function () {
-          const el = document.getElementById(#{Jason.encode!(swatch_id)});
+          const host = document.getElementById(#{Jason.encode!(host_dom_id)});
+          if (!host) return;
+          const triggers = host.querySelectorAll("[data-color-picker-swatch-trigger]");
+          const el = triggers[#{index}];
           if (el) el.click();
         })();
         """,

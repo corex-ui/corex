@@ -4,10 +4,6 @@ defmodule Corex.Accordion do
 
   ## Anatomy
 
-  <!-- tabs-open -->
-
-  ### Minimal
-
   ```heex
   <.accordion
     id="faq"
@@ -21,712 +17,8 @@ defmodule Corex.Accordion do
   />
   ```
 
-  ### With slots
-
-  With `items` and `<:indicator>` slot so every item shares the same indicator markup.
-
-  ```heex
-  <.accordion
-    id="faq"
-  class="accordion"
-  items={
-    Corex.Content.new([
-      %{label: "Lorem ipsum dolor sit amet", content: "Consectetur adipiscing elit."},
-      %{label: "Duis dictum gravida odio ac pharetra?", content: "Nullam eget vestibulum ligula."},
-      %{label: "Donec condimentum ex mi", content: "Congue molestie ipsum gravida a."}
-    ])
-  }
-  >
-  <:indicator>
-    <.heroicon name="hero-chevron-right" />
-  </:indicator>
-  </.accordion>
-  ```
-
-  ### Custom slots
-
-  With `items`, customize each item using slots with `:let={item}` to access the item and its `meta` data
-
-  ```heex
-  <.accordion
-    id="faq"
-    class="accordion"
-    value="lorem"
-    items={
-      Corex.Content.new([
-        %{
-          value: "lorem",
-          label: "Lorem ipsum dolor sit amet",
-          content: "Consectetur adipiscing elit. Sed sodales ullamcorper tristique.",
-          meta: %{indicator: "hero-arrow-long-right", icon: "hero-chat-bubble-left-right"}
-        },
-        %{
-          label: "Duis dictum gravida odio ac pharetra?",
-          content: "Nullam eget vestibulum ligula, at interdum tellus.",
-          meta: %{indicator: "hero-chevron-right", icon: "hero-device-phone-mobile"}
-        },
-        %{
-          value: "donec",
-          label: "Donec condimentum ex mi",
-          content: "Congue molestie ipsum gravida a. Sed ac eros luctus.",
-          disabled: true,
-          meta: %{indicator: "hero-chevron-double-right", icon: "hero-phone"}
-        }
-      ])
-    }
-  >
-    <:trigger :let={item}>
-      <.heroicon name={item.meta.icon} />{item.label}
-    </:trigger>
-    <:content :let={item}><p>{item.content}</p></:content>
-    <:indicator :let={item}>
-      <.heroicon name={item.meta.indicator} />
-    </:indicator>
-  </.accordion>
-  ```
-
-  ### Manual slots
-
-  With an empty `items` list, use multiple `:trigger`, `:content`, and optional `:indicator` slots. 
-
-  Each slot takes a `value` string that ties the three together. 
-
-  ```heex
-  <.accordion
-    id="faq" class="accordion" value="lorem">
-    <:trigger value="lorem">
-      <.heroicon name="hero-chevron-right" /> Lorem ipsum dolor sit amet
-    </:trigger>
-    <:content value="lorem"><p>Consectetur adipiscing elit. Sed sodales ullamcorper tristique.</p></:content>
-    <:indicator value="lorem">
-      <.heroicon name="hero-chevron-down" />
-    </:indicator>
-
-    <:trigger value="duis">
-      <.heroicon name="hero-chevron-right" /> Duis dictum gravida odio ac pharetra?
-    </:trigger>
-    <:content value="duis"><p>Nullam eget vestibulum ligula, at interdum tellus.</p></:content>
-    <:indicator value="duis">
-      <.heroicon name="hero-chevron-down" />
-    </:indicator>
-  </.accordion>
-  ```
-
-  ### Compound
-
-  Take full structural control with the `accordion_root`, `accordion_item`, `accordion_item_trigger`, `accordion_item_content`, and `accordion_item_indicator` sub-components.
-
-  #### Manual items
-
-  ```heex
-  <.accordion
-    id="faq" :let={ctx} compound class="accordion">
-    <.accordion_root ctx={ctx}>
-      <.accordion_item :let={item} ctx={ctx} value="lorem">
-        <.accordion_item_trigger item={item}>
-          Lorem ipsum dolor sit amet
-          <:indicator>
-            <.accordion_item_indicator item={item}>
-              <.heroicon name="hero-chevron-right" />
-            </.accordion_item_indicator>
-          </:indicator>
-        </.accordion_item_trigger>
-        <.accordion_item_content item={item}>
-          <p>Consectetur adipiscing elit. Sed sodales ullamcorper tristique.</p>
-        </.accordion_item_content>
-      </.accordion_item>
-      <.accordion_item :let={item} ctx={ctx} value="duis">
-        <.accordion_item_trigger item={item}>
-          Duis dictum gravida odio ac pharetra?
-          <:indicator>
-            <.accordion_item_indicator item={item}>
-              <.heroicon name="hero-chevron-right" />
-            </.accordion_item_indicator>
-          </:indicator>
-        </.accordion_item_trigger>
-        <.accordion_item_content item={item}>
-          <p>Nullam eget vestibulum ligula, at interdum tellus.</p>
-        </.accordion_item_content>
-      </.accordion_item>
-      <.accordion_item :let={item} ctx={ctx} value="donec">
-        <.accordion_item_trigger item={item}>
-          Donec condimentum ex mi
-          <:indicator>
-            <.accordion_item_indicator item={item}>
-              <.heroicon name="hero-chevron-right" />
-            </.accordion_item_indicator>
-          </:indicator>
-        </.accordion_item_trigger>
-        <.accordion_item_content item={item}>
-          <p>Congue molestie ipsum gravida a. Sed ac eros luctus.</p>
-        </.accordion_item_content>
-      </.accordion_item>
-    </.accordion_root>
-  </.accordion>
-  ```
-
-  #### From a list
-
-  ```heex
-  <.accordion :let={ctx} compound id="faq" class="accordion">
-    <.accordion_root ctx={ctx}>
-      <.accordion_item :for={entry <- @items} :let={item} ctx={ctx} value={entry.value}>
-        <.accordion_item_trigger item={item}>
-          {entry.label}
-          <:indicator>
-            <.accordion_item_indicator item={item}>
-              <.heroicon name="hero-chevron-right" />
-            </.accordion_item_indicator>
-          </:indicator>
-        </.accordion_item_trigger>
-        <.accordion_item_content item={item}>
-          <p>{entry.content}</p>
-        </.accordion_item_content>
-      </.accordion_item>
-    </.accordion_root>
-  </.accordion>
-  ```
-
-  <!-- tabs-close -->
-
-  ## API
-
-  Requires a stable `id` on `<.accordion
-    id="faq">`.
-
-  | Function | Action | Returns |
-  | -------- | ------ | ------- |
-  | [`set_value/2`](#set_value/2) | Set open items (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_value/3`](#set_value/3) | Set open items (server) | `socket` |
-  | [`value/2`](#value/2) | Read open items (client) | `%Phoenix.LiveView.JS{}` |
-  | [`value/3`](#value/3) | Read open items (server) | `socket` |
-  | [`focused/2`](#focused/2) | Read focused item (client) | `%Phoenix.LiveView.JS{}` |
-  | [`focused/3`](#focused/3) | Read focused item (server) | `socket` |
-  | [`item_state/3`](#item_state/3) | Read one item state (client) | `%Phoenix.LiveView.JS{}` |
-  | [`item_state/4`](#item_state/4) | Read one item state (server) | `socket` |
-
-  ## Events
-
-  Pick an event name and pass it to `on_*` on `<.accordion
-    id="faq">`.
-
-  ### Server events
-
-  | Event | When | Payload |
-  | ----- | ---- | ------- |
-  | `on_value_change="items_changed"` | Open items change | `%{"id" => id, "value" => values}` — list of open item `value` strings |
-  | `on_focus_change="focus_changed"` | Focused item changes | `%{"id" => id, "value" => value}` — item `value` or `nil` |
-
-  <!-- tabs-open -->
-
-  ### on_value_change
-
-  ```heex
-  <.accordion
-    id="faq"
-    class="accordion"
-    on_value_change="items_changed"
-    items={
-      Corex.Content.new([
-        %{label: "Lorem ipsum dolor sit amet", content: "Consectetur adipiscing elit."},
-        %{label: "Duis dictum gravida odio ac pharetra?", content: "Nullam eget vestibulum ligula."},
-        %{label: "Donec condimentum ex mi", content: "Congue molestie ipsum gravida a."}
-      ])
-    }
-  >
-    <:indicator><.heroicon name="hero-chevron-right" /></:indicator>
-  </.accordion>
-  ```
-
-  ```elixir
-  def handle_event("items_changed", %{"id" => _id, "value" => values}, socket) do
-    {:noreply, assign(socket, :open_items, values)}
-  end
-  ```
-
-  ### on_focus_change
-
-  ```heex
-  <.accordion
-    id="faq"
-    class="accordion"
-    on_focus_change="focus_changed"
-    items={
-      Corex.Content.new([
-        %{label: "Lorem ipsum dolor sit amet", content: "Consectetur adipiscing elit."},
-        %{label: "Duis dictum gravida odio ac pharetra?", content: "Nullam eget vestibulum ligula."},
-        %{label: "Donec condimentum ex mi", content: "Congue molestie ipsum gravida a."}
-      ])
-    }
-  >
-    <:indicator><.heroicon name="hero-chevron-right" /></:indicator>
-  </.accordion>
-  ```
-
-  ```elixir
-  def handle_event("focus_changed", %{"id" => _id, "value" => item}, socket) do
-    {:noreply, assign(socket, :focused_item, item)}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ### Client events
-
-  | Event | When | `event.detail` |
-  | ----- | ---- | -------------- |
-  | `on_value_change_client="items-changed"` | Open items change | `id`, `value`, `previousValue`, `added`, `removed` |
-  | `on_focus_change_client="focus-changed"` | Focused item changes | `id`, `value` |
-
-  <!-- tabs-open -->
-
-  ### on_value_change_client
-
-  ```heex
-  <.accordion
-    id="faq"
-    class="accordion"
-    on_value_change_client="items-changed"
-    items={
-      Corex.Content.new([
-        %{label: "Lorem ipsum dolor sit amet", content: "Consectetur adipiscing elit."},
-        %{label: "Duis dictum gravida odio ac pharetra?", content: "Nullam eget vestibulum ligula."},
-        %{label: "Donec condimentum ex mi", content: "Congue molestie ipsum gravida a."}
-      ])
-    }
-  >
-    <:indicator><.heroicon name="hero-chevron-right" /></:indicator>
-  </.accordion>
-  ```
-
-  ```javascript
-  document.getElementById("faq")?.addEventListener("items-changed", (e) => {
-    console.log(e.detail.value, e.detail.added, e.detail.removed);
-  });
-  ```
-
-  ### on_focus_change_client
-
-  ```heex
-  <.accordion
-    id="faq"
-    class="accordion"
-    on_focus_change_client="focus-changed"
-    items={
-      Corex.Content.new([
-        %{label: "Lorem ipsum dolor sit amet", content: "Consectetur adipiscing elit."},
-        %{label: "Duis dictum gravida odio ac pharetra?", content: "Nullam eget vestibulum ligula."},
-        %{label: "Donec condimentum ex mi", content: "Congue molestie ipsum gravida a."}
-      ])
-    }
-  >
-    <:indicator><.heroicon name="hero-chevron-right" /></:indicator>
-  </.accordion>
-  ```
-
-  ```javascript
-  document.getElementById("faq")?.addEventListener("focus-changed", (e) => {
-    console.log(e.detail.value);
-  });
-  ```
-
-  <!-- tabs-close -->
-
-  ## Patterns
-
-  <!-- tabs-open -->
-
-  ### Async
-
-  If `items` are not ready in `mount/3`—for example they load from the database or an external service—use `assign_async/3`, render inside `<.async_result>`, and put `<.accordion_skeleton>` in the `:loading` slot while the async assign is still pending.
-
-  ```elixir
-  defmodule MyAppWeb.AccordionAsyncLive do
-    use MyAppWeb, :live_view
-
-    def mount(_params, _session, socket) do
-      socket =
-        socket
-        |> assign_async(:accordion, fn ->
-          items =
-            Corex.Content.new([
-              %{
-                value: "lorem",
-                label: "Lorem ipsum dolor sit amet",
-                content: "Consectetur adipiscing elit. Sed sodales ullamcorper tristique.",
-                disabled: true
-              },
-              %{
-                value: "duis",
-                label: "Duis dictum gravida odio ac pharetra?",
-                content: "Nullam eget vestibulum ligula, at interdum tellus."
-              },
-              %{
-                value: "donec",
-                label: "Donec condimentum ex mi",
-                content: "Congue molestie ipsum gravida a. Sed ac eros luctus."
-              }
-            ])
-
-          {:ok, %{accordion: %{items: items, value: ["duis", "donec"]}}}
-        end)
-
-      {:ok, socket}
-    end
-
-    def render(assigns) do
-      ~H"""
-      <.async_result :let={accordion} assign={@accordion}>
-        <:loading>
-          <.accordion_skeleton count={3} class="accordion" />
-        </:loading>
-        <:failed>Could not load accordion.</:failed>
-        <.accordion
-          id="async-accordion"
-          class="accordion"
-          items={accordion.items}
-          value={accordion.value}
-        />
-      </.async_result>
-      """
-    end
-  end
-  ```
-
-  ### Controlled
-
-  For server-owned open state—validation, forms, or rules that must run before items open—set `controlled`, bind `value`, and handle `on_value_change` in LiveView so assigns stay the source of truth.
-
-  ```elixir
-  defmodule MyAppWeb.AccordionLive do
-    use MyAppWeb, :live_view
-
-    def mount(_params, _session, socket) do
-      {:ok, assign(socket, :accordion_value, ["lorem"])}
-    end
-
-    def handle_event("accordion_value_changed", %{"id" => _id, "value" => value}, socket) do
-      {:noreply, assign(socket, :accordion_value, value)}
-    end
-
-    def render(assigns) do
-      ~H"""
-      <.accordion
-        id="my-accordion"
-        controlled
-        value={@accordion_value}
-        on_value_change="accordion_value_changed"
-        class="accordion"
-        items={
-          Corex.Content.new([
-            %{
-              value: "lorem",
-              label: "Lorem ipsum dolor sit amet",
-              content: "Consectetur adipiscing elit."
-            },
-            %{
-              value: "duis",
-              label: "Duis dictum gravida odio ac pharetra?",
-              content: "Nullam eget vestibulum ligula."
-            }
-          ])
-        }
-      />
-      """
-    end
-  end
-  ```
-
-  ### Dynamic items
-
-  Grow or shrink panels at runtime by updating a list assign and passing it as `items`. Accordion panels are DOM parts (not a LiveView stream consumer); use `Phoenix.LiveView.stream/3` only with components that render `@streams.*` (for example `data_table`).
-
-  ```elixir
-  defmodule MyAppWeb.AccordionDynamicLive do
-    use MyAppWeb, :live_view
-
-    @initial_items [
-      %{value: "1", label: "Lorem ipsum", content: "Consectetur adipiscing elit."},
-      %{value: "2", label: "Duis dictum", content: "Nullam eget vestibulum ligula."},
-      %{value: "3", label: "Donec condimentum", content: "Congue molestie ipsum gravida a."}
-    ]
-
-    def mount(_params, _session, socket) do
-      {:ok, socket |> assign(:items, @initial_items) |> assign(:next_id, 4)}
-    end
-
-    def handle_event("add_item", _params, socket) do
-      id = to_string(socket.assigns.next_id)
-      item = %{value: id, label: "Item #{id}", content: "Content for item #{id}."}
-
-      {:noreply,
-       socket
-       |> assign(:items, socket.assigns.items ++ [item])
-       |> assign(:next_id, socket.assigns.next_id + 1)}
-    end
-
-    def handle_event("reset", _params, socket) do
-      {:noreply, socket |> assign(:items, @initial_items) |> assign(:next_id, 4)}
-    end
-
-    def render(assigns) do
-      ~H"""
-      <.accordion id="dynamic-accordion" class="accordion" items={Corex.Content.new(@items)} />
-      """
-    end
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ## Animation
-
-  <!-- tabs-open -->
-
-  ### JS
-
-
-
-  ```heex
-  <.accordion
-    id="faq"
-    class="accordion"
-    animation="js"
-    animation_options={%Corex.Animation.Height{duration: 0.3, easing: "ease-out", opacity_start: 0, opacity_end: 1}}
-    items={
-      Corex.Content.new([
-        %{
-          label: "Lorem ipsum dolor sit amet",
-          content: "Consectetur adipiscing elit. Sed sodales ullamcorper tristique."
-        },
-        %{
-          label: "Duis dictum gravida odio ac pharetra?",
-          content: "Nullam eget vestibulum ligula, at interdum tellus."
-        },
-        %{
-          label: "Donec condimentum ex mi",
-          content: "Congue molestie ipsum gravida a. Sed ac eros luctus."
-        }
-      ])
-    }
-  >
-    <:indicator>
-      <.heroicon name="hero-chevron-right" />
-    </:indicator>
-  </.accordion>
-  ```
-
-  ### Instant
-
-  Items open and close immediately. Content visibility uses the native `hidden` attribute; there is no height animation.
-
-  ```heex
-  <.accordion
-    id="faq"
-    class="accordion"
-    animation="instant"
-    items={
-      Corex.Content.new([
-        %{
-          label: "Lorem ipsum dolor sit amet",
-          content: "Consectetur adipiscing elit. Sed sodales ullamcorper tristique."
-        },
-        %{
-          label: "Duis dictum gravida odio ac pharetra?",
-          content: "Nullam eget vestibulum ligula, at interdum tellus."
-        },
-        %{
-          label: "Donec condimentum ex mi",
-          content: "Congue molestie ipsum gravida a. Sed ac eros luctus."
-        }
-      ])
-    }
-  >
-    <:indicator>
-      <.heroicon name="hero-chevron-right" />
-    </:indicator>
-  </.accordion>
-  ```
-
-  ### Custom (Motion)
-
-  Set `animation="custom"` and `on_value_change_client` to run Motion (or any JS) on open and close. Content stays in the DOM (`hidden` is not toggled). Each change fires a `CustomEvent` on the accordion with:
-
-      // event.detail — AccordionChangedDetail
-      { id, value, previousValue, added, removed }
-
-  `added` and `removed` list which item values opened or closed so you can animate only those items. Register the listener after mount (and again after LiveView navigation if the DOM is replaced).
-
-  ```heex
-  <.accordion
-    id="faq"
-    class="accordion"
-    animation="custom"
-    on_value_change_client="my-accordion-changed"
-    items={
-      Corex.Content.new([
-        %{
-          label: "Lorem ipsum dolor sit amet",
-          content: "Consectetur adipiscing elit. Sed sodales ullamcorper tristique."
-        },
-        %{
-          label: "Duis dictum gravida odio ac pharetra?",
-          content: "Nullam eget vestibulum ligula, at interdum tellus."
-        },
-        %{
-          label: "Donec condimentum ex mi",
-          content: "Congue molestie ipsum gravida a. Sed ac eros luctus."
-        }
-      ])
-    }
-  >
-    <:indicator>
-      <.heroicon name="hero-chevron-right" />
-    </:indicator>
-  </.accordion>
-  ```
-
-  ```javascript
-  import { animate } from "motion"
-  import {
-    findAccordionContent,
-    animateHeightOpen,
-    animateHeightClose,
-  } from "corex"
-
-  const reducedMotion = () =>
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-
-  document.addEventListener("my-accordion-changed", (e) => {
-    const root = document.getElementById(e.detail.id)
-    if (!root) return
-    e.detail.added.forEach((v) => {
-      const el = findAccordionContent(root, v)
-      if (!el) return
-      animateHeightOpen(el, { animator: animate, duration: 0.55, easing: [0.16, 1, 0.3, 1] })
-      if (!reducedMotion()) {
-        animate(
-          el,
-          { filter: ["blur(12px)", "blur(0px)"], scale: [0.96, 1] },
-          { duration: 0.6, easing: [0.16, 1, 0.3, 1] },
-        )
-      }
-    })
-    e.detail.removed.forEach((v) => {
-      const el = findAccordionContent(root, v)
-      if (!el) return
-      animateHeightClose(el, { animator: animate, duration: 0.32, easing: [0.7, 0, 0.84, 0] })
-      if (!reducedMotion()) {
-        animate(
-          el,
-          { filter: ["blur(0px)", "blur(10px)"], scale: [1, 0.97] },
-          { duration: 0.3, easing: "ease-in" },
-        )
-      }
-    })
-  })
-  ```
-
-  <!-- tabs-close -->
-
-  ## Style
-
-  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `accordion.css`, then set `class="accordion"` on `<.accordion
-    id="faq">`.
-
-  ```css
-  [data-accordion-root] {}
-  [data-accordion-item] {}
-  [data-accordion-item-trigger] {}
-  [data-accordion-item-text] {}
-  [data-accordion-item-content] {}
-  [data-accordion-item-indicator] {}
-  ```
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  Stack modifiers on the host (`class` on `<.accordion
-    id="faq">`). Combine axes, for example `accordion ui-accent ui-size-lg` or `accordion ui-info`.
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Variant** (`ui-solid`), **Size** (`ui-size-sm` … `ui-size-xl`), **Radius** (`ui-rounded-*`), **Max height** (`ui-max-height-*` on the host; clamps content). See the [modifier guide](modifiers.html).
-
-  Semantic modifiers set palette variables on triggers. Variant modifiers control surface treatment. Default open triggers use a neutral selected surface with semantic text ink; add `ui-solid` for a filled open trigger.
-
-  <!-- tabs-open -->
-
-  ### Semantic
-
-  Palette variables for trigger ink and fill. Does not change open trigger treatment by itself.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `accordion` |
-  | Accent | `accordion ui-accent` |
-  | Brand | `accordion ui-brand` |
-  | Alert | `accordion ui-alert` |
-  | Info | `accordion ui-info` |
-  | Success | `accordion ui-success` |
-
-  ### Variant
-
-  Visual treatment of item triggers. Combine with a semantic modifier for palette-driven ink and fill.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Subtle (default) | `accordion` or `accordion ui-accent` |
-  | Solid | `accordion ui-accent ui-solid` |
-
-  ### Size
-
-  Trigger padding, gap, min-height, and content spacing.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `accordion` |
-  | SM | `accordion ui-size-sm` |
-  | MD | `accordion ui-size-md` |
-  | LG | `accordion ui-size-lg` |
-  | XL | `accordion ui-size-xl` |
-
-  ### Max height
-
-  Opt-in clamp on `item-content`. Example: `accordion ui-max-height-sm`.
-
-  ### Rounded
-
-  Corner radius on trigger and content.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `accordion` |
-  | None | `accordion ui-rounded-none` |
-  | SM | `accordion ui-rounded-sm` |
-  | MD | `accordion ui-rounded-md` |
-  | LG | `accordion ui-rounded-lg` |
-  | XL | `accordion ui-rounded-xl` |
-  | Full | `accordion ui-rounded-full` |
-
-  ### Max width
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `accordion` |
-  | None | `accordion max-w-none` |
-  | 5XS | `accordion max-w-5xs` |
-  | 2XS | `accordion max-w-2xs` |
-  | XS | `accordion max-w-xs` |
-  | SM | `accordion max-w-sm` |
-  | MD | `accordion max-w-md` |
-  | LG | `accordion max-w-lg` |
-  | XL | `accordion max-w-xl` |
-  | 2XL | `accordion max-w-2xl` |
-  | 5XL | `accordion max-w-5xl` |
-
-  <!-- tabs-close -->
+  Events, forms, API, and styling live in the [accordion guide](components/accordion.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
 
@@ -743,7 +35,7 @@ defmodule Corex.Accordion do
   attr(:id, :string,
     required: false,
     doc:
-      "DOM id on the accordion root. Used by `set_value`, `value`, `focused`, and `item_state`. Optional; derived from :name when present, otherwise a prefixed random id (pass a stable :id when using controlled or server on_* handlers)."
+      "DOM id on the accordion root. Required unless :field is set. Used by `set_value`, `value`, `focused`, and `item_state`."
   )
 
   attr(:items, :list,
@@ -752,20 +44,14 @@ defmodule Corex.Accordion do
   )
 
   attr(:value, :any,
-    default: [],
-    doc:
-      "Initial or controlled open state: one string or a list of strings (`value` of each item)."
+    default: nil,
+    doc: "Initial or open state: one string or a list of strings (`value` of each item)."
   )
 
   attr(:compound, :boolean,
     default: false,
     doc:
       "Enable compound mode. Use with :let={ctx} and sub-components to fully control structure."
-  )
-
-  attr(:controlled, :boolean,
-    default: false,
-    doc: "When true, LiveView owns open items via `value` and `on_value_change`."
   )
 
   attr(:collapsible, :boolean, default: true, doc: "Whether the accordion is collapsible")
@@ -964,7 +250,7 @@ defmodule Corex.Accordion do
   def accordion(assigns) do
     assigns =
       assigns
-      |> Corex.FormField.assign_stable_id("accordion")
+      |> Corex.FormField.require_id!("Corex component (accordion)")
       |> update(:value, &accordion_value_list/1)
       |> then(fn assigns ->
         if not assigns.compound and Enum.empty?(assigns.items) and
@@ -980,7 +266,7 @@ defmodule Corex.Accordion do
 
     ctx = %{
       id: assigns.id,
-      values: assigns.value,
+      values: assigns.value || [],
       orientation: assigns.orientation,
       dir: assigns.dir,
       animation: assigns.animation
@@ -995,7 +281,6 @@ defmodule Corex.Accordion do
       {Corex.Hook.loading()}
       {Connect.props(%{
         id: @id,
-        controlled: @controlled,
         value: @value,
         collapsible: @collapsible,
         multiple: @multiple,
@@ -1014,7 +299,7 @@ defmodule Corex.Accordion do
     {if @compound do render_slot(@inner_block, @ctx) end}
 
     <div :if={not @compound}
-        {Connect.mounted_root(%{id: @id, orientation: @orientation, dir: @dir})}
+        {Connect.root(%{id: @id, orientation: @orientation, dir: @dir})}
         >
         <.accordion_item
           :for={panel <- @panels}
@@ -1080,7 +365,7 @@ defmodule Corex.Accordion do
 
     ~H"""
     <div
-      {Connect.mounted_root(@root)}
+      {Connect.root(@root)}
       {@rest}
     >
       {render_slot(@inner_block)}
@@ -1122,7 +407,7 @@ defmodule Corex.Accordion do
     assigns = assign(assigns, :item, item)
 
     ~H"""
-    <div {Connect.mounted_item(@item)} {@rest}>
+    <div {Connect.item(@item)} {@rest}>
       {render_slot(@inner_block, @item)}
     </div>
     """
@@ -1144,8 +429,8 @@ defmodule Corex.Accordion do
 
   def accordion_item_trigger(assigns) do
     ~H"""
-    <h3 {Connect.mounted_item_header(@item)}>
-      <button {Connect.mounted_item_trigger(@item)} {@rest}>
+    <h3 {Connect.item_header(@item)}>
+      <button {Connect.item_trigger(@item)} {@rest}>
         <span data-accordion-item-text>
           {render_slot(@inner_block)}
         </span>
@@ -1172,7 +457,7 @@ defmodule Corex.Accordion do
 
   def accordion_item_indicator(assigns) do
     ~H"""
-    <span {Connect.mounted_item_indicator(@item)} {@rest}>
+    <span {Connect.item_indicator(@item)} {@rest}>
       {render_slot(@inner_block)}
     </span>
     """
@@ -1206,7 +491,6 @@ defmodule Corex.Accordion do
 
     ~H"""
     <div
-      phx-mounted={Connect.ignore_item_content(@item)}
       {Connect.item_content(@item, @resolved_animation)}
       {@rest}
     >
@@ -1254,91 +538,24 @@ defmodule Corex.Accordion do
     """
   end
 
-  api_doc(~S"""
-  Open or close items from `phx-click`. Pass a list (`["lorem"]`), a comma string (`"lorem,donec"`), or `[]` to close all.
-
-  ```heex
-  <.action phx-click={Corex.Accordion.set_value("my-accordion", "lorem")}>Open Lorem</.action>
-  <.action phx-click={Corex.Accordion.set_value("my-accordion", [])}>Close all</.action>
-  <.accordion id="my-accordion" class="accordion" items={Corex.Content.new([
-    %{value: "lorem", label: "Lorem", content: "Lorem body."},
-    %{value: "duis", label: "Duis", content: "Duis body."},
-    %{value: "donec", label: "Donec", content: "Donec body."}
-  ])}>
-    <:indicator><.heroicon name="hero-chevron-right" /></:indicator>
-  </.accordion>
-  ```
-
-  ```javascript
-  document.getElementById("my-accordion")?.dispatchEvent(
-    new CustomEvent("corex:accordion:set-value", {
-      bubbles: false,
-      detail: { value: ["lorem"] }
-    })
-  );
-  ```
-  """)
+  api_doc(
+    "Open or close items from `phx-click`. Pass a list, a comma string, or an empty list to close all."
+  )
 
   @spec set_value(String.t(), term()) :: Phoenix.LiveView.JS.t()
   @spec set_value(Phoenix.LiveView.Socket.t(), String.t(), term()) ::
           Phoenix.LiveView.Socket.t()
   defdelegate set_value(accordion_id, value), to: Api
 
-  api_doc(~S"""
-  Open or close items from `handle_event`. Pushes `accordion_set_value` (no reply event).
-
-  ```heex
-  <.action phx-click="open_lorem" phx-value-value="lorem">Open Lorem</.action>
-  <.accordion id="my-accordion" class="accordion" items={Corex.Content.new([
-    %{value: "lorem", label: "Lorem", content: "Lorem body."},
-    %{value: "duis", label: "Duis", content: "Duis body."},
-    %{value: "donec", label: "Donec", content: "Donec body."}
-  ])}><:indicator><.heroicon name="hero-chevron-right" /></:indicator></.accordion>
-  ```
-
-  ```elixir
-  def handle_event("open_lorem", %{"value" => value}, socket) do
-    {:noreply, Corex.Accordion.set_value(socket, "my-accordion", value)}
-  end
-  ```
-  """)
+  api_doc(
+    "Open or close items from `handle_event`. Pushes `accordion_set_value` (no reply event)."
+  )
 
   defdelegate set_value(socket, accordion_id, value), to: Api
 
-  api_doc(~S"""
-  Read open items from `phx-click`. Dispatches `corex:accordion:value`. Optional `respond_to:` `:server` (default), `:client`, or `:both`.
-
-  | | Reply | Payload |
-  | - | ----- | ------- |
-  | Server | `accordion_value_response` | `%{"id" => id, "value" => values}` |
-  | Client | `accordion-value` on the accordion | `detail`: `id`, `value` |
-
-  ```heex
-  <.action phx-click={Corex.Accordion.value("my-accordion", respond_to: :both)}>Which items are open?</.action>
-  <.accordion id="my-accordion" class="accordion" items={Corex.Content.new([
-    %{value: "lorem", label: "Lorem", content: "Lorem body."},
-    %{value: "duis", label: "Duis", content: "Duis body."},
-    %{value: "donec", label: "Donec", content: "Donec body."}
-  ])}><:indicator><.heroicon name="hero-chevron-right" /></:indicator></.accordion>
-  ```
-
-  ```javascript
-  document.getElementById("my-accordion")?.dispatchEvent(
-    new CustomEvent("corex:accordion:value", {
-      bubbles: false,
-      detail: { respond_to: "both" }
-    })
-  );
-  ```
-
-  ```elixir
-  def handle_event("accordion_value_response", %{"id" => _id, "value" => values}, socket) do
-    {:noreply, assign(socket, :open_items, values)}
-  end
-  ```
-
-  `values` is a list of open item `value` strings, or `nil`.
-  """)
+  api_doc(
+    "Read open items from `phx-click`. Dispatches `corex:accordion:value`. Optional `respond_to:` `:server` (default), `:client`, or `:both`."
+  )
 
   @spec value(String.t()) :: Phoenix.LiveView.JS.t()
   @spec value(String.t(), keyword()) :: Phoenix.LiveView.JS.t()
@@ -1352,67 +569,15 @@ defmodule Corex.Accordion do
 
   def value(accordion_id) when is_binary(accordion_id), do: Api.value(accordion_id)
 
-  api_doc(~S"""
-  Read open items from `handle_event` (`accordion_value`). Same replies as [`value/2`](#value/2).
-
-  | Reply | Payload |
-  | ----- | ------- |
-  | `accordion_value_response` | `%{"id" => id, "value" => values}` |
-
-  ```heex
-  <.action phx-click="read_items">Which items are open?</.action>
-  <.accordion id="my-accordion" class="accordion" items={Corex.Content.new([
-    %{value: "lorem", label: "Lorem", content: "Lorem body."},
-    %{value: "duis", label: "Duis", content: "Duis body."},
-    %{value: "donec", label: "Donec", content: "Donec body."}
-  ])}><:indicator><.heroicon name="hero-chevron-right" /></:indicator></.accordion>
-  ```
-
-  ```elixir
-  def handle_event("read_items", _params, socket) do
-    {:noreply, Corex.Accordion.value(socket, "my-accordion", respond_to: :server)}
-  end
-
-  def handle_event("accordion_value_response", %{"id" => _id, "value" => values}, socket) do
-    {:noreply, assign(socket, :open_items, values)}
-  end
-  ```
-  """)
+  api_doc(
+    "Read open items from `handle_event` (`accordion_value`). Same replies as [`value/2`](#value/2)."
+  )
 
   defdelegate value(socket, accordion_id, opts), to: Api
 
-  api_doc(~S"""
-  Read the focused item from `phx-click`. Dispatches `corex:accordion:focused`. Optional `respond_to:` `:server` (default), `:client`, or `:both`.
-
-  | | Reply | Payload |
-  | - | ----- | ------- |
-  | Server | `accordion_focused_response` | `%{"id" => id, "value" => value}` |
-  | Client | `accordion-focused` on the accordion | `detail`: `id`, `value` |
-
-  ```heex
-  <.action phx-click={Corex.Accordion.focused("my-accordion", respond_to: :both)}>Focused item</.action>
-  <.accordion id="my-accordion" class="accordion" items={Corex.Content.new([
-    %{value: "lorem", label: "Lorem", content: "Lorem body."},
-    %{value: "duis", label: "Duis", content: "Duis body."},
-    %{value: "donec", label: "Donec", content: "Donec body."}
-  ])}><:indicator><.heroicon name="hero-chevron-right" /></:indicator></.accordion>
-  ```
-
-  ```javascript
-  document.getElementById("my-accordion")?.dispatchEvent(
-    new CustomEvent("corex:accordion:focused", {
-      bubbles: false,
-      detail: { respond_to: "both" }
-    })
-  );
-  ```
-
-  ```elixir
-  def handle_event("accordion_focused_response", %{"id" => _id, "value" => item}, socket) do
-    {:noreply, assign(socket, :focused_item, item)}
-  end
-  ```
-  """)
+  api_doc(
+    "Read the focused item from `phx-click`. Dispatches `corex:accordion:focused`. Optional `respond_to:` `:server` (default), `:client`, or `:both`."
+  )
 
   @spec focused(String.t()) :: Phoenix.LiveView.JS.t()
   @spec focused(String.t(), keyword()) :: Phoenix.LiveView.JS.t()
@@ -1426,67 +591,15 @@ defmodule Corex.Accordion do
 
   def focused(accordion_id) when is_binary(accordion_id), do: Api.focused(accordion_id)
 
-  api_doc(~S"""
-  Read the focused item from `handle_event` (`accordion_focused`). Same replies as [`focused/2`](#focused/2).
-
-  | Reply | Payload |
-  | ----- | ------- |
-  | `accordion_focused_response` | `%{"id" => id, "value" => value}` |
-
-  ```heex
-  <.action phx-click="read_focus">Focused item</.action>
-  <.accordion id="my-accordion" class="accordion" items={Corex.Content.new([
-    %{value: "lorem", label: "Lorem", content: "Lorem body."},
-    %{value: "duis", label: "Duis", content: "Duis body."},
-    %{value: "donec", label: "Donec", content: "Donec body."}
-  ])}><:indicator><.heroicon name="hero-chevron-right" /></:indicator></.accordion>
-  ```
-
-  ```elixir
-  def handle_event("read_focus", _params, socket) do
-    {:noreply, Corex.Accordion.focused(socket, "my-accordion", respond_to: :server)}
-  end
-
-  def handle_event("accordion_focused_response", %{"id" => _id, "value" => item}, socket) do
-    {:noreply, assign(socket, :focused_item, item)}
-  end
-  ```
-  """)
+  api_doc(
+    "Read the focused item from `handle_event` (`accordion_focused`). Same replies as [`focused/2`](#focused/2)."
+  )
 
   defdelegate focused(socket, accordion_id, opts), to: Api
 
-  api_doc(~S"""
-  Read expanded, focused, and disabled state for one item from `phx-click`. Dispatches `corex:accordion:item-state`. Optional `disabled:` and `respond_to:` `:server` (default), `:client`, or `:both`.
-
-  | | Reply | Payload |
-  | - | ----- | ------- |
-  | Server | `accordion_item_state_response` | `%{"id" => id, "value" => value, "state" => %{"expanded" => bool, "focused" => bool, "disabled" => bool}}` |
-  | Client | `accordion-item-state` on the accordion | `detail`: `id`, `value`, `state` |
-
-  ```heex
-  <.action phx-click={Corex.Accordion.item_state("my-accordion", "lorem", respond_to: :both)}>State for Lorem</.action>
-  <.accordion id="my-accordion" class="accordion" items={Corex.Content.new([
-    %{value: "lorem", label: "Lorem", content: "Lorem body."},
-    %{value: "duis", label: "Duis", content: "Duis body."},
-    %{value: "donec", label: "Donec", content: "Donec body."}
-  ])}><:indicator><.heroicon name="hero-chevron-right" /></:indicator></.accordion>
-  ```
-
-  ```javascript
-  document.getElementById("my-accordion")?.dispatchEvent(
-    new CustomEvent("corex:accordion:item-state", {
-      bubbles: false,
-      detail: { value: "lorem", respond_to: "both" }
-    })
-  );
-  ```
-
-  ```elixir
-  def handle_event("accordion_item_state_response", %{"id" => _id, "value" => item, "state" => state}, socket) do
-    {:noreply, assign(socket, :item_state, {item, state})}
-  end
-  ```
-  """)
+  api_doc(
+    "Read expanded, focused, and disabled state for one item from `phx-click`. Dispatches `corex:accordion:item-state`. Optional `disabled:` and `respond_to:` `:server` (default), `:client`, or `:both`."
+  )
 
   @spec item_state(String.t(), String.t()) :: Phoenix.LiveView.JS.t()
   @spec item_state(String.t(), String.t(), keyword()) :: Phoenix.LiveView.JS.t()
@@ -1505,32 +618,9 @@ defmodule Corex.Accordion do
       when is_binary(accordion_id) and is_binary(item_value),
       do: Api.item_state(accordion_id, item_value)
 
-  api_doc(~S"""
-  Read item state from `handle_event` (`accordion_item_state`). Same replies as [`item_state/3`](#item_state/3).
-
-  | Reply | Payload |
-  | ----- | ------- |
-  | `accordion_item_state_response` | `%{"id" => id, "value" => value, "state" => %{"expanded" => bool, "focused" => bool, "disabled" => bool}}` |
-
-  ```heex
-  <.action phx-click="read_lorem">State for Lorem</.action>
-  <.accordion id="my-accordion" class="accordion" items={Corex.Content.new([
-    %{value: "lorem", label: "Lorem", content: "Lorem body."},
-    %{value: "duis", label: "Duis", content: "Duis body."},
-    %{value: "donec", label: "Donec", content: "Donec body."}
-  ])}><:indicator><.heroicon name="hero-chevron-right" /></:indicator></.accordion>
-  ```
-
-  ```elixir
-  def handle_event("read_lorem", _params, socket) do
-    {:noreply, Corex.Accordion.item_state(socket, "my-accordion", "lorem", respond_to: :server)}
-  end
-
-  def handle_event("accordion_item_state_response", %{"id" => _id, "value" => item, "state" => state}, socket) do
-    {:noreply, assign(socket, :item_state, {item, state})}
-  end
-  ```
-  """)
+  api_doc(
+    "Read item state from `handle_event` (`accordion_item_state`). Same replies as [`item_state/3`](#item_state/3)."
+  )
 
   defdelegate item_state(socket, accordion_id, item_value, opts), to: Api
 

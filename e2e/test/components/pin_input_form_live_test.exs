@@ -42,12 +42,12 @@ defmodule E2eWeb.PinInputFormLiveTest do
     |> form("#pin-input-live-form-ecto")
     |> render_submit(%{"pin_ecto" => %{"pin" => "4242"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: pin=\"4242\"",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: pin=\"4242\"",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 end

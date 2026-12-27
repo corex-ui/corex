@@ -92,7 +92,7 @@ defmodule E2eWeb.ToggleTest do
   end
 
   describe "api" do
-    feature "server  -  Pressed and Not pressed drive controlled toggle", %{session: session} do
+    feature "server  -  Pressed and Not pressed drive toggle", %{session: session} do
       section = "toggle-api-server"
 
       session

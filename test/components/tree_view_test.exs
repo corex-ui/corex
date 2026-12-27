@@ -682,12 +682,12 @@ defmodule Corex.TreeViewTest do
 
       result = Connect.props(assigns)
       assert result["data-tree"] == Json.encode!(@zag_root)
-      assert result["data-default-expanded-value"] == ~S(["node-1"])
-      assert result["data-default-selected-value"] == ~S(["node-2"])
-      refute Map.has_key?(result, "data-expanded-value")
-      refute Map.has_key?(result, "data-selected-value")
+      assert result["data-expanded-value"] == ~S(["node-1"])
+      assert result["data-selected-value"] == ~S(["node-2"])
+      refute Map.has_key?(result, "data-default-expanded-value")
+      refute Map.has_key?(result, "data-default-selected-value")
       refute Map.has_key?(result, "data-controlled")
-      assert result["data-typeahead"] == "true"
+      assert result["data-typeahead"] == ""
     end
 
     test "returns props with redirect false" do
@@ -706,7 +706,7 @@ defmodule Corex.TreeViewTest do
       result = Connect.props(assigns)
       assert result["data-tree"] == Json.encode!(@zag_root)
       assert result["data-redirect"] == nil
-      assert result["data-typeahead"] == "true"
+      assert result["data-typeahead"] == ""
     end
 
     test "returns data-typeahead false when disabled" do
@@ -760,8 +760,8 @@ defmodule Corex.TreeViewTest do
       html = render_component(&CorexTest.ComponentHelpers.render_tree_view_with_defaults/1, [])
       assert html =~ ~r/data-tree-view-/
       refute html =~ "data-controlled"
-      refute html =~ "data-expanded-value"
-      refute html =~ "data-selected-value"
+      refute html =~ ~r/\bdata-expanded-value=/
+      refute html =~ ~r/\bdata-selected-value=/
     end
 
     test "tree_view_skeleton renders loading markup" do

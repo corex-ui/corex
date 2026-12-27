@@ -1,12 +1,11 @@
 defmodule Corex.FloatingPanel do
   @moduledoc ~S'''
   Draggable floating panel for Phoenix LiveView. Behavior follows [Zag.js Floating Panel](https://zagjs.com/components/react/floating-panel).
+
   ## Anatomy
 
-  ### Basic
-
   ```heex
-  <.floating_panel class="floating-panel">
+  <.floating_panel id="floating-panel-1" class="floating-panel">
     <:trigger class="button ui-size-sm">
       <span data-closed>Open panel</span>
       <span data-open>Close panel</span>
@@ -33,97 +32,8 @@ defmodule Corex.FloatingPanel do
   </.floating_panel>
   ```
 
-  Required slots: `:trigger`, `:title`, `:close_trigger`, `:content`.
-
-  Set **`class`** on **`:trigger`** to style the outer trigger button (e.g. `button ui-size-sm`).
-
-  Use **`data-open`** and **`data-closed`** on elements inside `:trigger` to swap label when the panel is open vs closed (see default rules in `floating-panel.css`). You can also target **`[data-floating-panel-trigger][data-state="open"]`** / **`closed`** with your own selectors.
-
-  Optional slots: `:minimize_trigger`, `:maximize_trigger`, `:default_trigger`. Omit them to hide the minimize, maximize, and restore controls.
-
-  Set **`position={%Corex.Point{}}` or `position={%{x: n, y: n}}`** for a fixed initial Zag `Point` (**`data-default-position`** / **`defaultPosition`**). If **`position`** is set, it overrides anchor placement.
-
-  Set **`size={%{width:, height:}}`** for initial dimensions (**`data-default-size`** / Zag **`defaultSize`**). Use **`value_size`** for a controlled current size (**`data-size`** / Zag **`size`**).
-
-  Optional **`positioning={%Corex.Positioning{}}`** sets **`data-position-*`** for the client hook. When **`position`** is omitted, the hook passes Zag **`getAnchorPosition`** from placement and boundary (e.g. **`placement: "bottom-start"`** and **`gutter: 16`** for a bottom corner). Do not rely on both **`position`** and **`positioning`** for the same panel; prefer **`position`** for explicit pixels, **`positioning`** for placement rules.
-
-  ## API
-
-  Requires a stable `id` on `<.floating_panel>`.
-
-  | Function | Action | Returns |
-  | -------- | ------ | ------- |
-  | [`set_open/2`](#set_open/2) | Set open state (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_open/3`](#set_open/3) | Set open state (server) | `socket` |
-
-  ## Events
-
-  Pick an event name and pass it to `on_*` on `<.floating_panel>`.
-
-  ### Server events
-
-  | Event | When | Payload |
-  | ----- | ---- | ------- |
-  | `on_open_change="panel_open_changed"` | Open state changes | `%{"id" => id, "open" => boolean}` |
-  | `on_position_change="panel_position_changed"` | Position changes | `%{"id" => id, ...}` |
-  | `on_size_change="panel_size_changed"` | Size changes | `%{"id" => id, ...}` |
-  | `on_stage_change="panel_stage_changed"` | Stage changes | `%{"id" => id, ...}` |
-
-  ### Client events
-
-  | Event | When | `event.detail` |
-  | ----- | ---- | -------------- |
-  | `on_open_change_client="panel-open-changed"` | Open state changes | `id`, `open` |
-  | `on_position_change_client="panel-position-changed"` | Position changes | `id`, ... |
-  | `on_size_change_client="panel-size-changed"` | Size changes | `id`, ... |
-  | `on_stage_change_client="panel-stage-changed"` | Stage changes | `id`, ... |
-
-  ## Style
-
-  Use data attributes to target elements:
-
-  ```css
-  [data-floating-panel-root] {}
-  [data-floating-panel-trigger] {}
-  [data-floating-panel-positioner] {}
-  [data-floating-panel-content] {}
-  [data-floating-panel-title] {}
-  [data-floating-panel-header] {}
-  [data-floating-panel-body] {}
-  [data-floating-panel-drag-trigger] {}
-  [data-floating-panel-resize-trigger] {}
-  [data-floating-panel-close-trigger] {}
-  [data-floating-panel-control] {}
-  [data-floating-panel-stage-trigger] {}
-  ```
-
-  If you wish to use the default Corex styling, you can use the class `floating-panel` on the component.
-  This requires the `corex_design` dependency and `mix corex.design.build`; import the component css file.
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  You can then use modifiers
-
-  ```heex
-  <.floating_panel class="floating-panel ui-accent ui-size-lg">
-    <:trigger>
-      <span data-closed>Closed</span>
-      <span data-open>Open</span>
-    </:trigger>
-    <:title>Title</:title>
-    <:close_trigger>Close</:close_trigger>
-    <:content>Body</:content>
-  </.floating_panel>
-  ```
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Variant** (`ui-solid`), **Size** (`ui-size-sm` … `ui-size-xl`), **Radius** (`ui-rounded-*`). See the [modifier guide](modifiers.html).
-
-  Semantic modifiers set palette variables on the trigger and panel body. Variant modifiers control trigger and panel surface treatment. Default is subtle; add `floating-panel ui-solid` for a filled trigger or panel.
-
+  Events, forms, API, and styling live in the [floating_panel guide](components/floating_panel.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
 
@@ -133,9 +43,7 @@ defmodule Corex.FloatingPanel do
   alias Corex.FloatingPanel.Translation
   alias Corex.Point
   alias Corex.Positioning
-  alias Corex.Selectors
-  alias Phoenix.LiveView
-  alias Phoenix.LiveView.JS
+  alias Corex.Spec.Commands
 
   @resize_axes ~W(n e w s ne se sw nw)
   @stages ~W(minimized maximized default)
@@ -155,7 +63,7 @@ defmodule Corex.FloatingPanel do
   )
 
   attr(:size, :map, default: nil, doc: "Zag defaultSize; sets data-default-size on the hook root")
-  attr(:value_size, :map, default: nil, doc: "Zag controlled size; sets data-size when present")
+  attr(:value_size, :map, default: nil, doc: "Zag size; sets data-size when present")
 
   attr(:position, :any,
     default: nil,
@@ -235,7 +143,7 @@ defmodule Corex.FloatingPanel do
 
     assigns =
       assigns
-      |> Corex.FormField.assign_stable_id("floating-panel")
+      |> Corex.FormField.require_id!("Corex component (floating-panel)")
       |> assign_new(:dir, fn -> "ltr" end)
       |> assign(:translation, translation)
       |> assign(:resize_axes, @resize_axes)
@@ -276,43 +184,43 @@ defmodule Corex.FloatingPanel do
         on_stage_change_client: @on_stage_change_client
       })}
     >
-      <div {Connect.mounted_root(%{id: @id, dir: @dir, orientation: @orientation})}>
+      <div {Connect.root(%{id: @id, dir: @dir, orientation: @orientation})}>
         <button
           type="button"
           class={Map.get(@trigger_entry || %{}, :class)}
-          {Connect.mounted_trigger(%{id: @id, dir: @dir, orientation: @orientation})}
+          {Connect.trigger(%{id: @id, dir: @dir, orientation: @orientation})}
         >
           {render_slot(@trigger_entry)}
         </button>
-        <div {Connect.mounted_positioner(%{id: @id, dir: @dir, orientation: @orientation})}>
-          <div {Connect.mounted_content(%{id: @id, dir: @dir, orientation: @orientation})}>
-            <div {Connect.mounted_drag_trigger(%{id: @id, dir: @dir, orientation: @orientation})}>
-              <div {Connect.mounted_header(%{id: @id, dir: @dir, orientation: @orientation})}>
-                <div {Connect.mounted_title(%{id: @id, dir: @dir, orientation: @orientation})} class={Map.get(Enum.at(@title, 0), :class)}>
+        <div {Connect.positioner(%{id: @id, dir: @dir, orientation: @orientation})}>
+          <div {Connect.content(%{id: @id, dir: @dir, orientation: @orientation})}>
+            <div {Connect.drag_trigger(%{id: @id, dir: @dir, orientation: @orientation})}>
+              <div {Connect.header(%{id: @id, dir: @dir, orientation: @orientation})}>
+                <div {Connect.title(%{id: @id, dir: @dir, orientation: @orientation})} class={Map.get(Enum.at(@title, 0), :class)}>
                   {render_slot(@title)}
                 </div>
-                <div {Connect.mounted_control(%{id: @id, dir: @dir, orientation: @orientation})}>
-                  <button :if={@minimize_trigger != []} type="button" {Connect.mounted_stage_trigger(%{id: @id, stage: "minimized", dir: @dir, orientation: @orientation})} aria-label={@translation.minimize}>
+                <div {Connect.control(%{id: @id, dir: @dir, orientation: @orientation})}>
+                  <button :if={@minimize_trigger != []} type="button" {Connect.stage_trigger(%{id: @id, stage: "minimized", dir: @dir, orientation: @orientation})} aria-label={@translation.minimize}>
                     {render_slot(@minimize_trigger)}
                   </button>
-                  <button :if={@maximize_trigger != []} type="button" {Connect.mounted_stage_trigger(%{id: @id, stage: "maximized", dir: @dir, orientation: @orientation})} aria-label={@translation.maximize}>
+                  <button :if={@maximize_trigger != []} type="button" {Connect.stage_trigger(%{id: @id, stage: "maximized", dir: @dir, orientation: @orientation})} aria-label={@translation.maximize}>
                     {render_slot(@maximize_trigger)}
                   </button>
-                  <button :if={@default_trigger != []} type="button" {Connect.mounted_stage_trigger(%{id: @id, stage: "default", dir: @dir, orientation: @orientation})} aria-label={@translation.restore}>
+                  <button :if={@default_trigger != []} type="button" {Connect.stage_trigger(%{id: @id, stage: "default", dir: @dir, orientation: @orientation})} aria-label={@translation.restore}>
                     {render_slot(@default_trigger)}
                   </button>
-                  <button type="button" {Connect.mounted_close_trigger(%{id: @id, dir: @dir, orientation: @orientation})} aria-label={@translation.close}>
+                  <button type="button" {Connect.close_trigger(%{id: @id, dir: @dir, orientation: @orientation})} aria-label={@translation.close}>
                     {render_slot(@close_trigger)}
                   </button>
                 </div>
               </div>
             </div>
-            <div {Connect.mounted_body(%{id: @id, dir: @dir, orientation: @orientation})}>
+            <div {Connect.body(%{id: @id, dir: @dir, orientation: @orientation})}>
               {render_slot(@content)}
             </div>
             <div
               :for={axis <- @resize_axes}
-              {Connect.mounted_resize_trigger(%{id: @id, axis: axis, dir: @dir, orientation: @orientation})}
+              {Connect.resize_trigger(%{id: @id, axis: axis, dir: @dir, orientation: @orientation})}
             />
           </div>
         </div>
@@ -321,65 +229,22 @@ defmodule Corex.FloatingPanel do
     """
   end
 
-  api_doc(~S"""
-  Set open state from a control (`phx-click`).
-
-  ```heex
-  <.action phx-click={Corex.FloatingPanel.set_open("my-floating-panel", true)}>Open</.action>
-  <.floating_panel id="my-floating-panel" class="floating-panel">
-    <:trigger class="button ui-size-sm"><span>Open</span></:trigger>
-    <:title>Panel</:title>
-    <:close_trigger><.heroicon name="hero-x-mark" class="icon" /></:close_trigger>
-    <:content><p>Content.</p></:content>
-  </.floating_panel>
-  ```
-
-  ```javascript
-  document.getElementById("my-floating-panel")?.dispatchEvent(
-    new CustomEvent("corex:floating-panel:set-open", {
-      bubbles: false,
-      detail: { open: true },
-    })
-  );
-  ```
-  """)
+  api_doc("Set open state from a control (`phx-click`).")
 
   @spec set_open(String.t(), boolean()) :: Phoenix.LiveView.JS.t()
   @spec set_open(Phoenix.LiveView.Socket.t(), String.t(), boolean()) ::
           Phoenix.LiveView.Socket.t()
   def set_open(floating_panel_id, open)
       when is_binary(floating_panel_id) and is_boolean(open) do
-    JS.dispatch("corex:floating-panel:set-open",
-      to: Selectors.css_id(floating_panel_id),
-      detail: %{open: open},
-      bubbles: false
-    )
+    Commands.dispatch(floating_panel_id, "floating-panel", :set_open, %{open: open})
   end
 
-  api_doc(~S"""
-  Set open state from `handle_event`.
-
-  ```heex
-  <.action phx-click="open_panel">Open</.action>
-  <.floating_panel id="my-floating-panel" class="floating-panel">
-    <:trigger class="button ui-size-sm"><span>Open</span></:trigger>
-    <:title>Panel</:title>
-    <:close_trigger><.heroicon name="hero-x-mark" class="icon" /></:close_trigger>
-    <:content><p>Content.</p></:content>
-  </.floating_panel>
-  ```
-
-  ```elixir
-  def handle_event("open_panel", _, socket) do
-    {:noreply, Corex.FloatingPanel.set_open(socket, "my-floating-panel", true)}
-  end
-  ```
-  """)
+  api_doc("Set open state from `handle_event`.")
 
   def set_open(socket, floating_panel_id, open)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(floating_panel_id) and
              is_boolean(open) do
-    LiveView.push_event(socket, "floating_panel_set_open", %{
+    Commands.push(socket, "floating-panel", :set_open, %{
       floating_panel_id: floating_panel_id,
       open: open
     })

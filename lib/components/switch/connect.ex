@@ -1,7 +1,5 @@
 defmodule Corex.Switch.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -18,9 +16,12 @@ defmodule Corex.Switch.Connect do
   alias Corex.Spec.Connect
 
   alias Corex.Checkable.Connect, as: CheckableConnect
+  alias Corex.Switch.Props
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
     CheckableConnect.props(assigns, "switch")
   end
 

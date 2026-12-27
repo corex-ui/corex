@@ -3,7 +3,7 @@ import { connect, machine, anatomy, type Props, type Api } from "@zag-js/number-
 import { Component, corexPart, type SchemaOf, withSpecIds } from "../lib/core";
 import { getNumber } from "../lib/util";
 import { resolveNumberInputSubmitValue } from "../lib/number-input-format";
-import { syncHiddenInputValue } from "../lib/value-form-sync";
+import { syncHiddenInputValue } from "../lib/form/scalar";
 
 type Schema = SchemaOf<typeof machine>;
 

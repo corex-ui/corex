@@ -1,7 +1,5 @@
 defmodule Corex.Menu.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -25,6 +23,7 @@ defmodule Corex.Menu.Connect do
 
   alias Corex.Connect.ItemNav
 
+  alias Corex.Menu.Props
   alias Phoenix.LiveView.JS
 
   @spec ignore_hook(String.t()) :: JS.t()
@@ -32,12 +31,17 @@ defmodule Corex.Menu.Connect do
     JS.ignore_attributes(["data-loading"], to: Selectors.css_id("#{id}"))
   end
 
-  @spec props(map() | map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("menu", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     positioning = Map.get(assigns, :positioning, %Corex.Positioning{})
 
     base = %{
-      "id" => Map.get(assigns, :id),
       "data-close-on-select" => presence_attr(Map.get(assigns, :close_on_select)),
       "data-loop-focus" => presence_attr(Map.get(assigns, :loop_focus)),
       "data-typeahead" => presence_attr(Map.get(assigns, :typeahead)),

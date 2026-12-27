@@ -1,51 +1,47 @@
 import {
   getClickInteraction,
   trackPopup
-} from "./chunks/chunk-OTWAXN65.mjs";
+} from "./chunks/chunk-WG35H76K.mjs";
 import {
-  isJsAnimation,
-  prepareJsScaleInitialState,
-  readScaleAnimationOptions,
-  runScaleAnimation,
-  stripHiddenFromProps
-} from "./chunks/chunk-3TTWBTSH.mjs";
-import "./chunks/chunk-XWSQJ2K6.mjs";
-import "./chunks/chunk-CGXNHQNC.mjs";
-import {
-  bindOpen,
-  readOpenOrDefault
-} from "./chunks/chunk-DZOOJE2X.mjs";
+  stripHiddenFromProps,
+  syncPresence,
+  usesPresence
+} from "./chunks/chunk-MFCB6CUC.mjs";
+import "./chunks/chunk-5NMYTOUX.mjs";
+import "./chunks/chunk-MEY7FCK6.mjs";
 import {
   getDismissableLayerAttrs,
   getDismissableLayerStyle,
   isDismissedFromInside
-} from "./chunks/chunk-MS556G77.mjs";
-import "./chunks/chunk-QW53NIRO.mjs";
-import "./chunks/chunk-IAMLXHUD.mjs";
-import "./chunks/chunk-TQP7BMWF.mjs";
-import "./chunks/chunk-WRY7JOVA.mjs";
-import "./chunks/chunk-SI5TSDRV.mjs";
-import {
-  idMatches,
-  notifyChange,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-XZWD6BGR.mjs";
+import "./chunks/chunk-W7YX3QUV.mjs";
+import "./chunks/chunk-CP6JUCUQ.mjs";
+import "./chunks/chunk-Q3U7LV3R.mjs";
+import "./chunks/chunk-PXDJQMJH.mjs";
 import {
   AnimationFrame,
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
+  bindProps,
   canPushEvent,
   createAnatomy,
   createMachine,
-  createZagLiveHook,
   dataAttr,
   escapeSelectorValue,
   getBoolean,
   getDir,
   getString,
+  idMatches,
+  isAttrPresent,
   isFunction,
-  partSelector
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  notifyChange,
+  partSelector,
+  readPayloadId,
+  requireBindings,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+dialog@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dialog/dist/dialog.anatomy.mjs
 var anatomy = createAnatomy("dialog").parts("trigger", "backdrop", "positioner", "content", "title", "description", "closeTrigger");
@@ -434,24 +430,24 @@ function syncDialogContentAriaRefs(rootEl, contentEl) {
 var parts2 = anatomy.build();
 var Dialog = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("dialog", props));
   }
   initApi() {
     return this.zagConnect(connect);
   }
   render() {
     const rootEl = this.el;
-    const animation = rootEl.dataset.animation ?? "instant";
+    const animated = usesPresence(rootEl);
     const triggerEl = this.queryPart(parts2.trigger, { root: rootEl });
     if (triggerEl) this.spreadProps(triggerEl, this.api.getTriggerProps());
     const backdropEl = this.queryPart(parts2.backdrop, { root: rootEl });
     if (backdropEl) {
       const rawBackdrop = this.api.getBackdropProps();
-      if (animation === "instant") {
+      if (!animated) {
         this.spreadProps(backdropEl, rawBackdrop);
-      } else if (animation === "js" || animation === "custom") {
+      } else {
         this.spreadProps(backdropEl, stripHiddenFromProps(rawBackdrop));
-        backdropEl.removeAttribute("hidden");
+        syncPresence(backdropEl, this.api.open);
       }
     }
     const positionerEl = this.queryPart(parts2.positioner, { root: rootEl });
@@ -459,14 +455,11 @@ var Dialog = class extends Component {
     const contentEl = this.queryPart(parts2.content, { root: rootEl });
     if (contentEl) {
       const rawContent = this.api.getContentProps();
-      if (animation === "instant") {
+      if (!animated) {
         this.spreadProps(contentEl, rawContent);
-      } else if (animation === "js" || animation === "custom") {
+      } else {
         this.spreadProps(contentEl, stripHiddenFromProps(rawContent));
-        contentEl.removeAttribute("hidden");
-        if (!this.api.open) {
-          contentEl.style.removeProperty("pointer-events");
-        }
+        syncPresence(contentEl, this.api.open);
       }
       syncDialogContentAriaRefs(rootEl, contentEl);
     }
@@ -490,22 +483,13 @@ function resolveFocusElement(root, id) {
 }
 
 // hooks/dialog.ts
-var parts3 = anatomy.build();
-var DIALOG_SCALE_SELECTOR = "[data-dialog-backdrop], [data-dialog-content]";
+var OPEN_BINDINGS = requireBindings(SPEC_BINDINGS.dialog, "dialog");
 function readDialogLayoutProps(el) {
   const role = getString(el, "role", ["dialog", "alertdialog"]) ?? "dialog";
   const initialFocusId = getString(el, "initialFocus");
   const finalFocusId = getString(el, "finalFocus");
   return {
     id: el.id,
-    ids: {
-      trigger: (value) => value ? `dialog:${el.id}:trigger:${value}` : `dialog:${el.id}:trigger`,
-      positioner: `dialog:${el.id}:positioner`,
-      backdrop: `dialog:${el.id}:backdrop`,
-      content: `dialog:${el.id}:content`,
-      title: `dialog:${el.id}:title`,
-      description: `dialog:${el.id}:description`
-    },
     role,
     modal: getBoolean(el, "modal"),
     closeOnInteractOutside: getBoolean(el, "closeOnInteractOutside"),
@@ -517,33 +501,23 @@ function readDialogLayoutProps(el) {
     finalFocusEl: finalFocusId ? () => resolveFocusElement(el, finalFocusId) : void 0
   };
 }
-function runDialogScaleTransitions(el, isOpen) {
-  const opts = readScaleAnimationOptions(el);
-  const blockRoot = opts.blockInteraction ? el : void 0;
-  const backdrop = el.querySelector(partSelector(parts3.backdrop));
-  const content = el.querySelector(partSelector(parts3.content));
-  if (backdrop) runScaleAnimation(backdrop, isOpen, opts, blockRoot);
-  if (content) runScaleAnimation(content, isOpen, opts, blockRoot);
-}
-function runDialogScaleIfJs(el, isOpen) {
-  if (!isJsAnimation(el)) return;
-  runDialogScaleTransitions(el, isOpen);
-}
-var DialogHook = createZagLiveHook({
+var DialogHook = zagHook({
   key: "dialog",
+  scope: "dialog",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const self = hook;
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
-    self.lastOpen = readOpenOrDefault(el);
+    self.lastOpen = isAttrPresent(el, "open") ? getBoolean(el, "open") : getBoolean(el, "defaultOpen");
     const dialog = new Dialog(el, {
       ...readDialogLayoutProps(el),
-      ...bindOpen(el),
+      ...bindProps(el, OPEN_BINDINGS),
       "aria-label": dialogInitialAriaLabel(el),
       onOpenChange: (details) => {
-        const controlled = getBoolean(el, "controlled");
-        const previousOpen = controlled ? readOpenOrDefault(el) : self.lastOpen ?? false;
+        const controlled = isAttrPresent(el, "open");
+        const previousOpen = controlled ? getBoolean(el, "open") : self.lastOpen ?? false;
         if (!controlled) {
           self.lastOpen = details.open;
         }
@@ -560,55 +534,28 @@ var DialogHook = createZagLiveHook({
           serverEventName: getString(el, "onOpenChange"),
           clientEventName: getString(el, "onOpenChangeClient")
         });
-        if (isJsAnimation(el) && !getBoolean(el, "controlled")) {
-          runDialogScaleTransitions(el, details.open);
-        }
       }
-    });
-    prepareJsScaleInitialState(el, DIALOG_SCALE_SELECTOR, (sub) => {
-      if (sub.dataset.part === "backdrop") return { scale: false };
     });
     dom.add("corex:dialog:set-open", (event) => {
       const { open } = event.detail;
       dialog.api.setOpen(open);
     });
-    server.add("dialog_set_open", (payload) => {
+    server.add("corex:dialog:set-open", (payload) => {
       if (!payload || typeof payload !== "object") return;
       const o = payload;
       if (!idMatches(el.id, readPayloadId(payload))) return;
       if (typeof o.open === "boolean") dialog.api.setOpen(o.open);
     });
-    server.add("dialog_open", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      if (!canPush()) return;
-      hook.pushEvent("dialog_open_response", {
-        id: el.id,
-        value: dialog.api.open
-      });
-    });
     return dialog;
-  },
-  beforeUpdate(hook) {
-    const { el } = hook;
-    if (getBoolean(el, "controlled") && isJsAnimation(el)) {
-      hook.previousOpen = getBoolean(el, "open");
-    }
   },
   update(hook, dialog) {
     const { el } = hook;
     const layout = readDialogLayoutProps(el);
-    if (!getBoolean(el, "controlled")) {
+    if (!isAttrPresent(el, "open")) {
       dialog.updateProps(layout);
       return;
     }
-    const nextOpen = getBoolean(el, "open") ?? false;
-    const prevOpen = hook.previousOpen ?? hook.lastOpen ?? false;
-    hook.previousOpen = void 0;
-    hook.lastOpen = nextOpen;
-    dialog.updateProps({ ...layout, open: nextOpen });
-    if (nextOpen !== prevOpen) {
-      runDialogScaleIfJs(el, nextOpen);
-    }
+    dialog.updateProps({ ...layout, open: getBoolean(el, "open") ?? false });
   }
 });
 export {

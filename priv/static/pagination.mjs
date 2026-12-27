@@ -1,29 +1,28 @@
 import {
   isAllowedRedirectDestination
-} from "./chunks/chunk-C6S26R7F.mjs";
-import {
-  idMatches,
-  notifyChange,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-ORB3TABY.mjs";
 import {
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
   canPushEvent,
   cloneTemplateChildren,
   createAnatomy,
   createMachine,
-  createZagLiveHook,
   dataAttr,
-  getBoolean,
-  getDir,
   getNumber,
   getString,
+  idMatches,
   isNumber,
   isOpeningInNewTab,
   memo,
-  mergeWithDefault
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  mergeWithDefault,
+  notifyChange,
+  readPayloadId,
+  specBind,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+pagination@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/pagination/dist/pagination.anatomy.mjs
 var anatomy = createAnatomy("pagination").parts("root", "item", "ellipsis", "firstTrigger", "previousTrigger", "nextTrigger", "lastTrigger");
@@ -464,7 +463,7 @@ function corexPaginationConnect(service, normalize) {
 var parts2 = anatomy.build();
 var Pagination = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("pagination", props));
   }
   initApi() {
     return this.zagConnect(corexPaginationConnect);
@@ -625,10 +624,8 @@ function paginationPropsBase(el, pushEvent, canPush) {
   const count = getNumber(el, "count") ?? 0;
   return {
     id: el.id,
+    ...specBind("pagination", el, SPEC_BINDINGS["pagination"]),
     count,
-    siblingCount: getNumber(el, "siblingCount"),
-    boundaryCount: getNumber(el, "boundaryCount"),
-    dir: getDir(el),
     type: triggerType,
     translations: uniquePaginationTranslations(el, parsePaginationTranslations(el)),
     getPageUrl: buildGetPageUrl(el),
@@ -655,30 +652,18 @@ function paginationPropsBase(el, pushEvent, canPush) {
   };
 }
 function buildPaginationProps(el, pushEvent, canPush) {
-  const controlled = getBoolean(el, "controlled");
-  const controlledPageSize = getBoolean(el, "controlledPageSize");
-  return {
-    ...paginationPropsBase(el, pushEvent, canPush),
-    ...controlled ? { page: getNumber(el, "page") } : { defaultPage: getNumber(el, "defaultPage") ?? getNumber(el, "page") },
-    ...controlledPageSize ? { pageSize: getNumber(el, "pageSize") } : {
-      defaultPageSize: getNumber(el, "defaultPageSize") ?? getNumber(el, "pageSize")
-    }
-  };
+  return paginationPropsBase(el, pushEvent, canPush);
 }
 function buildPaginationPropsForUpdate(el, pushEvent, canPush) {
-  const controlled = getBoolean(el, "controlled");
-  const controlledPageSize = getBoolean(el, "controlledPageSize");
   const base = paginationPropsBase(el, pushEvent, canPush);
   delete base.onPageChange;
   delete base.onPageSizeChange;
-  return {
-    ...base,
-    ...controlled ? { page: getNumber(el, "page") } : {},
-    ...controlledPageSize ? { pageSize: getNumber(el, "pageSize") } : {}
-  };
+  return base;
 }
-var PaginationHook = createZagLiveHook({
+var PaginationHook = zagHook({
   key: "pagination",
+  scope: "pagination",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -704,29 +689,29 @@ var PaginationHook = createZagLiveHook({
     dom.add("corex:pagination:go-to-last-page", () => {
       pagination.api.goToLastPage();
     });
-    server.add("pagination_set_page", (payload) => {
+    server.add("corex:pagination:set-page", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       const page = readPayloadPage(payload);
       if (page != null) pagination.api.setPage(page);
     });
-    server.add("pagination_set_page_size", (payload) => {
+    server.add("corex:pagination:set-page-size", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       const pageSize = readPayloadPageSize(payload);
       if (pageSize != null) pagination.api.setPageSize(pageSize);
     });
-    server.add("pagination_go_to_next_page", (payload) => {
+    server.add("corex:pagination:go-to-next-page", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       pagination.api.goToNextPage();
     });
-    server.add("pagination_go_to_prev_page", (payload) => {
+    server.add("corex:pagination:go-to-prev-page", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       pagination.api.goToPreviousPage();
     });
-    server.add("pagination_go_to_first_page", (payload) => {
+    server.add("corex:pagination:go-to-first-page", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       pagination.api.goToFirstPage();
     });
-    server.add("pagination_go_to_last_page", (payload) => {
+    server.add("corex:pagination:go-to-last-page", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       pagination.api.goToLastPage();
     });

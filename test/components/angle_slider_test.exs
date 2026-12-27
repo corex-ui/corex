@@ -180,8 +180,8 @@ defmodule Corex.AngleSliderTest do
       assert m["data-disabled"] == ""
       assert m["data-readonly"] == ""
       assert m["data-invalid"] == ""
-      assert m["data-default-value"] == "30"
-      assert m["data-value"] == nil
+      assert m["data-value"] == "30"
+      assert m["data-default-value"] == nil
       assert m["data-on-value-change"] == "a"
       assert m["data-orientation"] == "horizontal"
     end

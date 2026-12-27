@@ -35,7 +35,6 @@ defmodule E2eWeb.Demos.SwitchDemo do
     ~S"""
     <.switch
       class="switch"
-      controlled
       checked={@checked}
       on_checked_change="patterns_checked"
     >
@@ -53,67 +52,6 @@ defmodule E2eWeb.Demos.SwitchDemo do
     def handle_event("patterns_checked", %{"checked" => checked}, socket) do
       {:noreply, assign(socket, :checked, checked == true or checked == "true")}
     end
-    """
-  end
-
-  def styling_variant_code do
-    ~S"""
-    <.switch class="switch" checked>
-      <:label>Subtle (default)</:label>
-    </.switch>
-    <.switch class="switch ui-solid" checked>
-      <:label>Solid</:label>
-    </.switch>
-
-    """
-  end
-
-  def styling_variant_example(assigns) do
-    ~H"""
-    <div class="flex flex-wrap gap-space-xl items-start w-full max-w-4xl">
-      <.switch id="switch-style-variant-subtle" class="switch" checked>
-        <:label>Subtle (default)</:label>
-      </.switch>
-      <.switch id="switch-style-variant-solid" class="switch ui-solid" checked>
-        <:label>Solid</:label>
-      </.switch>
-    </div>
-    """
-  end
-
-  def styling_variant_matrix_code do
-    for semantic <- DemoScales.styling_semantic_axis_steps("switch"),
-        variant <- DemoScales.styling_variant_axis_steps("switch") do
-      class = DemoScales.join_matrix_modifiers("switch", semantic.modifier, variant.modifier)
-
-      ~s(<.switch class="#{class}" checked>
-        <:label>#{semantic.label}</:label>
-      </.switch>)
-    end
-    |> DemoScales.join_code()
-  end
-
-  def styling_variant_matrix_example(assigns) do
-    assigns =
-      assigns
-      |> assign(:matrix_semantics, DemoScales.styling_semantic_axis_steps("switch"))
-      |> assign(:matrix_variants, DemoScales.styling_variant_axis_steps("switch"))
-
-    ~H"""
-    <div class="w-full overflow-x-auto scrollbar scrollbar--sm">
-      <div class="grid grid-cols-4 gap-space items-start min-w-max">
-        <div :for={{semantic, semantic_index} <- Enum.with_index(@matrix_semantics)} class="contents">
-          <.switch
-            :for={{variant, variant_index} <- Enum.with_index(@matrix_variants)}
-            id={"switch-matrix-#{semantic_index}-#{variant_index}"}
-            class={DemoScales.join_matrix_modifiers("switch", semantic.modifier, variant.modifier)}
-            checked
-          >
-            <:label>{semantic.label}</:label>
-          </.switch>
-        </div>
-      </div>
-    </div>
     """
   end
 
@@ -200,56 +138,6 @@ defmodule E2eWeb.Demos.SwitchDemo do
       </.switch>
       <.switch id="switch-style-c-success" class="switch ui-success" checked>
         <:label>Success</:label>
-      </.switch>
-    </div>
-    """
-  end
-
-  def styling_rounded_code do
-    ~S"""
-    <.switch class="switch ui-rounded-none" checked>
-      <:label>None</:label>
-    </.switch>
-    <.switch class="switch ui-rounded-sm" checked>
-      <:label>SM</:label>
-    </.switch>
-    <.switch class="switch ui-rounded-md" checked>
-      <:label>MD</:label>
-    </.switch>
-    <.switch class="switch ui-rounded-lg" checked>
-      <:label>LG</:label>
-    </.switch>
-    <.switch class="switch ui-rounded-xl" checked>
-      <:label>XL</:label>
-    </.switch>
-    <.switch class="switch ui-rounded-full" checked>
-      <:label>Full</:label>
-    </.switch>
-    """
-  end
-
-  def styling_rounded_example(assigns) do
-    _ = assigns
-
-    ~H"""
-    <div class="flex flex-wrap gap-space-xl items-start w-full max-w-4xl">
-      <.switch id="switch-style-rounded-none" class="switch ui-rounded-none" checked>
-        <:label>None</:label>
-      </.switch>
-      <.switch id="switch-style-rounded-sm" class="switch ui-rounded-sm" checked>
-        <:label>SM</:label>
-      </.switch>
-      <.switch id="switch-style-rounded-md" class="switch ui-rounded-md" checked>
-        <:label>MD</:label>
-      </.switch>
-      <.switch id="switch-style-rounded-lg" class="switch ui-rounded-lg" checked>
-        <:label>LG</:label>
-      </.switch>
-      <.switch id="switch-style-rounded-xl" class="switch ui-rounded-xl" checked>
-        <:label>XL</:label>
-      </.switch>
-      <.switch id="switch-style-rounded-full" class="switch ui-rounded-full" checked>
-        <:label>Full</:label>
       </.switch>
     </div>
     """
@@ -525,25 +413,6 @@ defmodule E2eWeb.Demos.SwitchDemo do
     }
   end
 
-  def api_client_binding_code, do: api_set_checked_client_binding_heex()
-
-  def api_client_binding_example(assigns) do
-    ~H"""
-    <div class="flex flex-wrap gap-space-sm mb-space-lg">
-      <.action phx-click={Corex.Switch.set_checked(@id, true)} class="button ui-size-sm">On</.action>
-      <.action phx-click={Corex.Switch.set_checked(@id, false)} class="button ui-size-sm">
-        Off
-      </.action>
-      <.action phx-click={Corex.Switch.toggle_checked(@id)} class="button ui-size-sm">
-        Toggle
-      </.action>
-    </div>
-    <.switch id={@id} class="switch">
-      <:label>Power</:label>
-    </.switch>
-    """
-  end
-
   def events_server_heex do
     ~S"""
     <.switch class="switch" on_checked_change="switch_changed">
@@ -583,22 +452,6 @@ defmodule E2eWeb.Demos.SwitchDemo do
     """
   end
 
-  def patterns_common_code do
-    ~S"""
-    <.switch class="switch">
-      <:label>Option</:label>
-    </.switch>
-    """
-  end
-
-  def patterns_common_example(assigns) do
-    ~H"""
-    <.switch id="switch-pattern" class="switch">
-      <:label>Option</:label>
-    </.switch>
-    """
-  end
-
   def form_ecto do
     ~S"""
     defmodule MyApp.Forms.Preferences do
@@ -621,126 +474,6 @@ defmodule E2eWeb.Demos.SwitchDemo do
         |> validate_acceptance(:notifications, message: "must be accepted to continue")
       end
     end
-    """
-  end
-
-  def form_changeset_heex do
-    ~S"""
-    <.form
-      for={@form}
-      action={~p"/switch/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.switch field={@form[:notifications]} class="switch">
-        <:label>Enable notifications</:label>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.switch>
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  def form_changeset_elixir do
-    ~S"""
-    def form_page(conn, _params) do
-      form =
-        %MyApp.Forms.Preferences{}
-        |> MyApp.Forms.Preferences.changeset(%{})
-        |> Phoenix.Component.to_form(as: :preferences_changeset, id: "switch-changeset-form")
-
-      render(conn, :form_page, form: form)
-    end
-    """
-  end
-
-  def form_validate_heex do
-    ~S"""
-    <.form
-      for={@form}
-      action={~p"/switch/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.switch field={@form[:notifications]} class="switch">
-        <:label>Enable notifications</:label>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.switch>
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  def form_validate_elixir do
-    ~S"""
-    def form_page(conn, _params) do
-      form =
-        %MyApp.Forms.Preferences{}
-        |> MyApp.Forms.Preferences.changeset_validate(%{})
-        |> Phoenix.Component.to_form(as: :preferences_validate, id: "switch-validate-form")
-
-      render(conn, :form_page, form: form)
-    end
-    """
-  end
-
-  attr(:form, :any, required: true)
-
-  def form_preview_controller_changeset(assigns) do
-    ~H"""
-    <.form
-      :let={f}
-      for={@form}
-      action={~p"/switch/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.switch field={f[:notifications]} class="switch">
-        <:label>Enable notifications</:label>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.switch>
-      <.action type="submit" id="switch-changeset-submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  attr(:form, :any, required: true)
-
-  def form_preview_controller_validate(assigns) do
-    ~H"""
-    <.form
-      :let={f}
-      for={@form}
-      action={~p"/switch/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.switch field={f[:notifications]} class="switch">
-        <:label>Enable notifications</:label>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.switch>
-      <.action type="submit" id="switch-validate-submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
     """
   end
 
@@ -777,220 +510,6 @@ defmodule E2eWeb.Demos.SwitchDemo do
 
   def form_native_heex, do: form_doc_native_heex()
   def form_native_elixir, do: form_doc_controller_native_elixir()
-
-  def form_doc_live_changeset_heex do
-    ~S"""
-    <.form
-      for={@form}
-     
-      phx-change="validate"
-      phx-submit="save"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.switch
-        field={@form[:notifications]}
-        class="switch"
-      >
-        <:label>Enable notifications</:label>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.switch>
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  def form_doc_live_changeset_elixir do
-    ~S"""
-    def mount(_params, _session, socket) do
-      form =
-        %MyApp.Forms.Preferences{}
-        |> MyApp.Forms.Preferences.changeset(%{})
-        |> Phoenix.Component.to_form(as: :preferences, id: "switch-form-live")
-
-      {:ok, assign(socket, :form, form)}
-    end
-
-    def handle_event("validate", %{"preferences" => prefs}, socket) do
-      changeset =
-        %MyApp.Forms.Preferences{}
-        |> MyApp.Forms.Preferences.changeset(prefs)
-        |> Map.put(:action, :validate)
-
-      {:noreply,
-       assign(
-         socket,
-         :form,
-         Phoenix.Component.to_form(changeset, action: :validate, as: :preferences, id: "switch-form-live")
-       )}
-    end
-
-    def handle_event("save", %{"preferences" => prefs}, socket) do
-      case MyApp.Forms.Preferences.changeset(%MyApp.Forms.Preferences{}, prefs) do
-        %Ecto.Changeset{valid?: true} = _changeset ->
-          {:noreply,
-           assign(
-             socket,
-             :form,
-             Phoenix.Component.to_form(
-               MyApp.Forms.Preferences.changeset(%MyApp.Forms.Preferences{}, %{}),
-               as: :preferences,
-               id: "switch-form-live"
-             )
-           )}
-
-        changeset ->
-          {:noreply,
-           assign(
-             socket,
-             :form,
-             Phoenix.Component.to_form(changeset, action: :insert, as: :preferences, id: "switch-form-live")
-           )}
-      end
-    end
-    """
-  end
-
-  def form_doc_live_validate_heex do
-    ~S"""
-    <.form
-      for={@form}
-     
-      phx-change="validate_strict"
-      phx-submit="save_strict"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.switch
-        field={@form[:notifications]}
-        class="switch"
-      >
-        <:label>Enable notifications</:label>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.switch>
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  def form_doc_live_validate_elixir do
-    ~S"""
-    def mount(_params, _session, socket) do
-      form =
-        %MyApp.Forms.Preferences{}
-        |> MyApp.Forms.Preferences.changeset_validate(%{})
-        |> Phoenix.Component.to_form(as: :preferences_strict, id: "switch-strict-form-live")
-
-      {:ok, assign(socket, :strict_form, form)}
-    end
-
-    def handle_event("validate_strict", %{"preferences_strict" => params}, socket) do
-      changeset =
-        %MyApp.Forms.Preferences{}
-        |> MyApp.Forms.Preferences.changeset_validate(params)
-        |> Map.put(:action, :validate)
-
-      {:noreply,
-       assign(
-         socket,
-         :strict_form,
-         Phoenix.Component.to_form(changeset,
-           action: :validate,
-           as: :preferences_strict,
-           id: "switch-strict-form-live"
-         )
-       )}
-    end
-
-    def handle_event("save_strict", %{"preferences_strict" => params}, socket) do
-      case MyApp.Forms.Preferences.changeset_validate(%MyApp.Forms.Preferences{}, params) do
-        %Ecto.Changeset{valid?: true} = _changeset ->
-          {:noreply,
-           assign(
-             socket,
-             :strict_form,
-             Phoenix.Component.to_form(
-               MyApp.Forms.Preferences.changeset_validate(%MyApp.Forms.Preferences{}, %{}),
-               as: :preferences_strict,
-               id: "switch-strict-form-live"
-             )
-           )}
-
-        changeset ->
-          {:noreply,
-           assign(
-             socket,
-             :strict_form,
-             Phoenix.Component.to_form(changeset,
-               action: :insert,
-               as: :preferences_strict,
-               id: "switch-strict-form-live"
-             )
-           )}
-      end
-    end
-    """
-  end
-
-  def form_preview_live_changeset(assigns) do
-    ~H"""
-    <.form
-      for={@form}
-      phx-change="validate"
-      phx-submit="save"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.switch
-        field={@form[:notifications]}
-        class="switch"
-        id="switch-form-live-notifications"
-      >
-        <:label>Enable notifications</:label>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.switch>
-      <.action type="submit" id="switch-form-live-submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  def form_preview_live_validate(assigns) do
-    ~H"""
-    <.form
-      for={@form}
-      phx-change="validate_strict"
-      phx-submit="save_strict"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.switch
-        field={@form[:notifications]}
-        class="switch"
-        id="switch-form-live-strict"
-      >
-        <:label>Enable notifications</:label>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.switch>
-      <.action type="submit" id="switch-form-live-strict-submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
 
   def form_preview_controller_native(assigns) do
     _ = assigns
@@ -1165,7 +684,6 @@ defmodule E2eWeb.Demos.SwitchDemo do
         field={@ecto_controlled_form[:notifications]}
         class="switch"
         id="switch-live-form-ecto-controlled-notifications"
-        controlled
       >
         <:label>Enable notifications</:label>
         <:error :let={msg}>
@@ -1315,7 +833,6 @@ defmodule E2eWeb.Demos.SwitchDemo do
         field={@form[:notifications]}
         class="switch"
         id="switch-live-form-ecto-controlled-notifications"
-        controlled
       >
         <:label>Enable notifications</:label>
         <:error :let={msg}>

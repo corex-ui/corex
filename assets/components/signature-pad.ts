@@ -1,7 +1,7 @@
 import { connect, machine, type Props, type Api, anatomy } from "@zag-js/signature-pad";
 import { VanillaMachine } from "@zag-js/vanilla";
 import { Component, type SchemaOf, corexPart, withSpecIds } from "../lib/core";
-import { stripZagSubmitNames } from "../lib/form-field-array-submit";
+import { stripZagSubmitNames } from "../lib/form/array";
 import { getDir, getString } from "../lib/util";
 
 type Schema = SchemaOf<typeof machine>;

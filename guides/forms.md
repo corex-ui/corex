@@ -2,7 +2,7 @@
 
 Corex form components accept `field={@form[:name]}` from [`Phoenix.Component.to_form/2`](https://hexdocs.pm/phoenix_live_view/Phoenix.Component.html#to_form/2). Set the form `id` in `to_form/2` and wrap fields in `<.form for={@form}>`.
 
-The examples below use [`Corex.Checkbox`](Corex.Checkbox.html) and [`Corex.Select`](Corex.Select.html). The same patterns apply to other form components; see each module's **Form** section in Hexdocs.
+The examples below use [`Corex.Checkbox`](Corex.Checkbox.html) and [`Corex.Select`](Corex.Select.html). The same patterns apply to other form components; see each component guide under `guides/components/`.
 
 ## Example schema
 
@@ -98,7 +98,7 @@ end
 
 ## LiveView
 
-Use an Ecto changeset as the source of truth. Add `phx-change` so validation runs as the user edits. On `<.select>`, pass `controlled` when the form is driven by LiveView (see [`Corex.Select`](Corex.Select.html#module-form)).
+Use an Ecto changeset as the source of truth. Add `phx-change` so validation runs as the user edits. On `<.select>`, pass `field={@form[:country]}` when the form is driven by LiveView (see [`Corex.Select`](Corex.Select.html#module-form)).
 
 ```elixir
 def mount(_params, _session, socket) do
@@ -148,7 +148,6 @@ end
   <.select
     field={@form[:country]}
     class="select"
-    controlled
     items={Corex.List.new([
       %{label: "France", value: "fra"},
       %{label: "Belgium", value: "bel"},
@@ -175,11 +174,11 @@ Use `name` on the component when you are not using `to_form/2`. Checkbox values 
 <form action="/register" method="post">
   <input type="hidden" name="_csrf_token" value={Plug.CSRFProtection.get_csrf_token()} />
 
-  <.checkbox name="user[accept_terms]" class="checkbox">
+  <.checkbox id="checkbox" name="user[accept_terms]" class="checkbox">
     <:label>Accept terms</:label>
   </.checkbox>
 
-  <.select
+  <.select id="select-2"
     name="user[country]"
     class="select"
     items={Corex.List.new([
@@ -264,7 +263,6 @@ Pass `field={@form[:name]}` so the component picks up ids, names, and errors.
   field={@form[:country]}
   auto_invalid
   class="select"
-  controlled
   items={Corex.List.new([
     %{label: "France", value: "fra"},
     %{label: "Belgium", value: "bel"},
@@ -293,10 +291,10 @@ Pass `field={@form[:name]}` (or an explicit stable `id`) so LiveView updates kee
 Omit `auto_invalid` (the default) if you only want a custom affordance (for example a tooltip) without `data-invalid` on the host.
 
 ```heex
-<.select field={@form[:country]} class="select relative" controlled>
+<.select field={@form[:country]} class="select relative">
   <:label>Country</:label>
   <:error :let={msg} class="absolute top-0 end-0">
-    <.tooltip class="tooltip ui-size-sm" positioning={%Corex.Positioning{placement: "top-end"}}>
+    <.tooltip id="tooltip" class="tooltip ui-size-sm" positioning={%Corex.Positioning{placement: "top-end"}}>
       <:trigger>
         <.heroicon name="hero-exclamation-circle" class="icon text-ink-alert" />
       </:trigger>

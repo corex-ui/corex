@@ -1,66 +1,58 @@
 import {
   trackPopup
-} from "./chunks/chunk-OTWAXN65.mjs";
+} from "./chunks/chunk-WG35H76K.mjs";
 import {
   formatNumber
 } from "./chunks/chunk-FJFJYKXU.mjs";
-import "./chunks/chunk-RNN5POQZ.mjs";
+import "./chunks/chunk-AWAO67BS.mjs";
 import {
   trackDrag
-} from "./chunks/chunk-IIFX4CRV.mjs";
+} from "./chunks/chunk-OQYR57F5.mjs";
 import {
   disableTextSelection
-} from "./chunks/chunk-XWSQJ2K6.mjs";
-import "./chunks/chunk-OVJO4I7W.mjs";
+} from "./chunks/chunk-5NMYTOUX.mjs";
+import "./chunks/chunk-3VWX5LGG.mjs";
 import "./chunks/chunk-EC2CDZ7M.mjs";
 import {
   getInitialFocus
-} from "./chunks/chunk-CGXNHQNC.mjs";
+} from "./chunks/chunk-MEY7FCK6.mjs";
 import {
   getPlacement,
   getPlacementDetails,
   getPlacementStyles
-} from "./chunks/chunk-YC7JDNXY.mjs";
+} from "./chunks/chunk-PL3R4V7E.mjs";
 import {
   getDismissableLayerAttrs,
   getDismissableLayerStyle,
   isDismissedFromOutside
-} from "./chunks/chunk-MS556G77.mjs";
-import "./chunks/chunk-QW53NIRO.mjs";
+} from "./chunks/chunk-XZWD6BGR.mjs";
+import "./chunks/chunk-W7YX3QUV.mjs";
 import {
   readPositioningOptions
-} from "./chunks/chunk-AHOFB7YW.mjs";
+} from "./chunks/chunk-6XBXV72O.mjs";
 import "./chunks/chunk-WE5UQLGX.mjs";
-import {
-  mountStringBinding,
-  readUpdatedServerString
-} from "./chunks/chunk-PDUCMOD3.mjs";
-import "./chunks/chunk-IAMLXHUD.mjs";
-import "./chunks/chunk-TQP7BMWF.mjs";
+import "./chunks/chunk-CP6JUCUQ.mjs";
+import "./chunks/chunk-Q3U7LV3R.mjs";
 import {
   notifyPhoenixFormChange,
   syncHiddenInputValue
-} from "./chunks/chunk-Z7OL3SC3.mjs";
+} from "./chunks/chunk-C4HPXJE2.mjs";
 import {
   dispatchInputValueEvent,
   setElementValue,
   trackFormControl
-} from "./chunks/chunk-GH2BSGY6.mjs";
-import "./chunks/chunk-WRY7JOVA.mjs";
-import "./chunks/chunk-SI5TSDRV.mjs";
+} from "./chunks/chunk-HB7DKNR2.mjs";
+import "./chunks/chunk-PXDJQMJH.mjs";
 import {
   trackRenderedParts
-} from "./chunks/chunk-PQOQYG4U.mjs";
-import {
-  idMatches,
-  notifyChange,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-WHJHXKLB.mjs";
 import {
   AnimationFrame,
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
   ariaAttr,
+  bindProps,
   canPushEvent,
   clampValue,
   contains,
@@ -68,7 +60,6 @@ import {
   createAnatomy,
   createGuards,
   createMachine,
-  createZagLiveHook,
   dataAttr,
   decimalsOf,
   getBoolean,
@@ -81,20 +72,27 @@ import {
   getRelativePoint,
   getString,
   getValuePercent,
+  idMatches,
   isComposingEvent,
   isFocusOutside,
   isLeftClick,
   isModifierKey,
   mergeWithDefault,
   mod,
+  notifyChange,
   partSelector,
   query,
   queryAll,
+  readPayloadId,
+  readUpdatedProps,
+  requireBindings,
   snapValueToStep,
   toFixedNumber,
   tryCatch,
-  visuallyHiddenStyle
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  visuallyHiddenStyle,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+color-picker@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/color-picker/dist/color-picker.anatomy.mjs
 var anatomy = createAnatomy("color-picker", [
@@ -2897,7 +2895,7 @@ function setValueWithReason({ context, refs }, value, reason) {
 // components/color-picker.ts
 var ColorPicker = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("color-picker", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -3050,6 +3048,7 @@ var ColorPicker = class extends Component {
 };
 
 // hooks/color-picker.ts
+var BINDINGS = requireBindings(SPEC_BINDINGS["color-picker"], "color-picker");
 function tryParseColor(raw, label = "color") {
   try {
     return parse(raw);
@@ -3059,12 +3058,12 @@ function tryParseColor(raw, label = "color") {
   }
 }
 function readColorValueBinding(el) {
-  const binding = mountStringBinding(el, "value", "defaultValue");
-  if ("value" in binding && binding.value) {
+  const binding = bindProps(el, BINDINGS);
+  if ("value" in binding && typeof binding.value === "string" && binding.value) {
     const parsed = tryParseColor(binding.value, "value");
     if (parsed) return { value: parsed };
   }
-  if ("defaultValue" in binding && binding.defaultValue) {
+  if ("defaultValue" in binding && typeof binding.defaultValue === "string" && binding.defaultValue) {
     const parsed = tryParseColor(binding.defaultValue, "defaultValue");
     if (parsed) return { defaultValue: parsed };
   }
@@ -3085,9 +3084,10 @@ function readValueProps(el) {
   const defaultVal = getString(el, "defaultValue");
   return { defaultValue: defaultVal ? tryParseColor(defaultVal, "defaultValue") : void 0 };
 }
-var ColorPickerHook = createZagLiveHook({
+var ColorPickerHook = zagHook({
   key: "colorPicker",
-  controlledKeys: ["value"],
+  scope: "color-picker",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -3192,7 +3192,7 @@ var ColorPickerHook = createZagLiveHook({
       if (!tryParseColor(value, "set-value")) return;
       zag.api.setValue(value);
     });
-    server.add("color_picker_set_value", (payload) => {
+    server.add("corex:color-picker:set-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       if (typeof payload.value !== "string") return;
       if (!tryParseColor(payload.value, "set_value")) return;
@@ -3202,8 +3202,8 @@ var ColorPickerHook = createZagLiveHook({
   },
   update(hook, zag) {
     const el = hook.el;
-    const valuePatch = readUpdatedServerString(el, hook.beforeAttrs);
-    const parsedValue = valuePatch.value !== void 0 && valuePatch.value ? tryParseColor(valuePatch.value, "value") : void 0;
+    const valuePatch = readUpdatedProps(el, BINDINGS, hook.beforeAttrs);
+    const parsedValue = typeof valuePatch.value === "string" && valuePatch.value ? tryParseColor(valuePatch.value, "value") : void 0;
     zag.updateProps({
       name: getString(el, "name"),
       closeOnSelect: getBoolean(el, "closeOnSelect"),

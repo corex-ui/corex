@@ -1,7 +1,5 @@
 defmodule Corex.Pagination.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -15,16 +13,20 @@ defmodule Corex.Pagination.Connect do
   alias Corex.Spec
   alias Corex.Spec.Connect
 
-  alias Corex.Pagination.Translation, as: PaginationTranslation
-
   alias Corex.Selectors
 
+  alias Corex.Pagination.Props
   alias Phoenix.LiveView.JS
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("pagination", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     %{
-      "id" => Map.get(assigns, :id),
       "data-count" => to_string(Map.get(assigns, :count)),
       "data-page" =>
         if(Map.get(assigns, :controlled), do: to_string(Map.get(assigns, :page)), else: nil),
@@ -40,8 +42,6 @@ defmodule Corex.Pagination.Connect do
           do: nil,
           else: to_string(Map.get(assigns, :page_size))
         ),
-      "data-controlled" => presence_attr(Map.get(assigns, :controlled)),
-      "data-controlled-page-size" => presence_attr(Map.get(assigns, :controlled_page_size)),
       "data-sibling-count" => to_string(Map.get(assigns, :sibling_count)),
       "data-boundary-count" => to_string(Map.get(assigns, :boundary_count)),
       "data-type" => Map.get(assigns, :type),
@@ -64,22 +64,8 @@ defmodule Corex.Pagination.Connect do
 
   defp link_base_to(_), do: nil
 
-  defp translation_json(assigns) do
-    case Map.get(assigns, :translation) do
-      %PaginationTranslation{} = t ->
-        t
-        |> PaginationTranslation.to_camel_map()
-        |> Enum.reject(fn {_, v} -> v in [nil, ""] end)
-        |> Map.new()
-        |> then(fn
-          m when map_size(m) == 0 -> nil
-          m -> Corex.Dataset.encode_json(m)
-        end)
-
-      _ ->
-        nil
-    end
-  end
+  defp translation_json(assigns),
+    do: Corex.Translation.dataset_json(Map.get(assigns, :translation))
 
   @spec root(map()) :: map()
   def root(assigns) do
@@ -127,19 +113,17 @@ defmodule Corex.Pagination.Connect do
   end
 
   def ignore_ssr_page_item(a) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("pagination", "item"),
+    JS.ignore_attributes(Spec.ignored_attrs("pagination", "item"),
       to: Selectors.css_id(Spec.id("pagination", :item, %{id: a.id, value: a.page}))
     )
   end
 
   @spec ssr_page_item(map()) :: map()
   def ssr_page_item(a) do
-    %{
-      "data-pagination-item" => a.id,
+    Connect.part("pagination", :item, Map.put(a, :value, a.page), %{
       "data-index" => to_string(a.page),
-      "id" => Spec.id("pagination", :item, %{id: a.id, value: a.page}),
       "type" => if(a.tag == "link", do: nil, else: "button")
-    }
+    })
     |> put_dir_attr_from_assigns(a)
     |> maybe_put_data_selected(a.selected)
     |> maybe_put_aria_current(a.selected)
@@ -149,17 +133,14 @@ defmodule Corex.Pagination.Connect do
   end
 
   def ignore_ssr_ellipsis(a) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("pagination", "ellipsis"),
+    JS.ignore_attributes(Spec.ignored_attrs("pagination", "ellipsis"),
       to: Selectors.css_id(Spec.id("pagination", :ellipsis, %{id: a.id, index: a.index}))
     )
   end
 
   @spec ssr_ellipsis(map()) :: map()
   def ssr_ellipsis(a) do
-    %{
-      "data-pagination-ellipsis" => a.id,
-      "id" => Spec.id("pagination", :ellipsis, %{id: a.id, index: a.index})
-    }
+    Connect.part("pagination", :ellipsis, a)
     |> put_dir_attr_from_assigns(a)
   end
 

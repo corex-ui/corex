@@ -10,7 +10,7 @@ defmodule E2eWeb.RadioGroupTest do
   | api | clear_value (binding), focus (binding), set_value (server), binding mounts, client JS dispatch |
   | events | server log + client log grow, mention value |
   | playground | hook mounts |
-  | patterns | controlled selection |
+  | patterns | selection |
   """
 
   use ExUnit.Case, async: false

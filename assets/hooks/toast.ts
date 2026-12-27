@@ -5,20 +5,24 @@ import type { ActionOptions } from "@zag-js/toast";
 import type { Placement } from "@zag-js/toast";
 import type { Options } from "@zag-js/toast";
 
-import type { RedirectContext } from "../lib/redirect";
+import { performRedirect, type RedirectContext } from "../lib/redirect";
 import { getString, getBoolean, getNumber, generateId } from "../lib/util";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { zagHook } from "../lib/zag-hook";
 
 type ToastActionSpec = {
   label: string;
-  encoded: string;
+  event?: string;
+  value?: Record<string, unknown>;
+  to?: string;
+  mode?: "patch" | "navigate";
+  dismiss?: boolean;
   className?: string;
   labelHtml?: boolean;
 };
 
 type ToastHookRuntime = {
   pushEvent: (event: string, payload?: Record<string, unknown>) => void;
-  execJs: (encoded: string) => void;
+  dismiss: (id: string) => void;
   redirectCtx: RedirectContext;
 };
 
@@ -28,23 +32,24 @@ function asRecord(v: unknown): Record<string, unknown> {
     : {};
 }
 
-export function parseSingleExecJsEffect(raw: unknown): string | null {
-  const o = asRecord(raw);
-  if (o.kind !== "exec_js") return null;
-  const encoded = o.encoded;
-  if (typeof encoded !== "string" || encoded.length === 0) return null;
-  return encoded;
-}
-
 export function parseServerActionSpec(raw: unknown): ToastActionSpec | null {
   const o = asRecord(raw);
   const label = o.label;
   if (typeof label !== "string" || label.length === 0) return null;
-  const effectsRaw = o.effects;
-  if (!Array.isArray(effectsRaw) || effectsRaw.length !== 1) return null;
-  const encoded = parseSingleExecJsEffect(effectsRaw[0]);
-  if (encoded == null) return null;
-  const spec: ToastActionSpec = { label, encoded };
+
+  const spec: ToastActionSpec = { label };
+  const event = o.event;
+  if (typeof event === "string" && event.trim()) spec.event = event.trim();
+  if (o.value != null && typeof o.value === "object" && !Array.isArray(o.value)) {
+    spec.value = o.value as Record<string, unknown>;
+  }
+  const to = o.to;
+  if (typeof to === "string" && to.trim()) spec.to = to.trim();
+  if (o.mode === "navigate" || o.mode === "patch") spec.mode = o.mode;
+  if (o.dismiss === true || o.dismiss === "true") spec.dismiss = true;
+
+  if (!spec.event && !spec.to && !spec.dismiss) return null;
+
   const className = o.class;
   if (typeof className === "string" && className.trim()) {
     spec.className = className.trim();
@@ -55,20 +60,21 @@ export function parseServerActionSpec(raw: unknown): ToastActionSpec | null {
   return spec;
 }
 
-export function parseDomActionSpec(_raw: unknown): ToastActionSpec | null {
-  return null;
-}
-
 export const parseActionSpec = parseServerActionSpec;
 
 function buildZagAction(
   spec: ToastActionSpec,
-  rt: ToastHookRuntime
+  rt: ToastHookRuntime,
+  toastId: string
 ): ActionOptions & { className?: string; labelHtml?: boolean } {
   const action: ActionOptions & { className?: string; labelHtml?: boolean } = {
     label: spec.label,
     onClick: () => {
-      rt.execJs(spec.encoded);
+      if (spec.event) rt.pushEvent(spec.event, spec.value ?? {});
+      if (spec.dismiss) rt.dismiss(toastId);
+      if (spec.to) {
+        performRedirect({ destination: spec.to, mode: spec.mode ?? "patch" }, rt.redirectCtx);
+      }
     },
   };
   if (spec.className) action.className = spec.className;
@@ -187,20 +193,22 @@ function parseToastDuration(duration?: number | string): number | undefined {
   return duration;
 }
 
-function buildRuntime(self: HookInterface<HTMLElement>): ToastHookRuntime {
+function buildRuntime(self: HookInterface<HTMLElement>, groupId: string): ToastHookRuntime {
   return {
     pushEvent: (event, payload) => {
       self.pushEvent(event, payload ?? {});
     },
-    execJs: (encoded) => {
-      self.js().exec(encoded);
+    dismiss: (id) => {
+      getToastStore(groupId)?.dismiss(id);
     },
     redirectCtx: { liveSocket: self.liveSocket },
   };
 }
 
-const ToastHook = createZagLiveHook<ToastHookState, ToastGroupHandle>({
+const ToastHook = zagHook<ToastHookState, ToastGroupHandle>({
   key: "toastGroup",
+  scope: "toast",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
 
@@ -247,22 +255,21 @@ const ToastHook = createZagLiveHook<ToastHookState, ToastGroupHandle>({
       pauseOnPageIdle: getBoolean(el, "pauseOnPageIdle"),
     });
 
-    const rt = buildRuntime(hook);
+    const rt = buildRuntime(hook, hook.groupId);
 
     const buildCreateOptions = (payload: ToastCreatePayload, trusted: boolean): Options => {
-      const spec = trusted
-        ? parseServerActionSpec(payload.action)
-        : parseDomActionSpec(payload.action);
+      const spec = trusted ? parseServerActionSpec(payload.action) : null;
+      const id = payload.id || generateId(undefined, "toast");
       const base: Options = {
         title: payload.title ?? "",
         description: payload.description,
         type: (payload.type as Options["type"]) || "info",
-        id: payload.id || generateId(undefined, "toast"),
+        id,
         duration: parseDuration(payload.duration),
         ...loadingMeta(payload.loading),
       };
       if (spec) {
-        base.action = buildZagAction(spec, rt);
+        base.action = buildZagAction(spec, rt, id);
       }
       const pr = parsePriority(payload.priority);
       if (pr !== undefined) base.priority = pr;
@@ -280,11 +287,9 @@ const ToastHook = createZagLiveHook<ToastHookState, ToastGroupHandle>({
       } else if (payload.loading === false || payload.loading === "false") {
         patch.meta = { loading: false };
       }
-      const spec = trusted
-        ? parseServerActionSpec(payload.action)
-        : parseDomActionSpec(payload.action);
+      const spec = trusted ? parseServerActionSpec(payload.action) : null;
       if (spec) {
-        patch.action = buildZagAction(spec, rt);
+        patch.action = buildZagAction(spec, rt, payload.id);
       } else if (payload.action === null) {
         patch.action = undefined;
       }
@@ -340,10 +345,10 @@ const ToastHook = createZagLiveHook<ToastHookState, ToastGroupHandle>({
       }
     };
 
-    server.add("toast_create", (payload: ToastCreatePayload) => createToast(payload, true));
-    server.add("toast_update", (payload: ToastUpdatePayload) => updateToast(payload, true));
-    server.add("toast_dismiss", handleDismissPayload);
-    server.add("toast_remove", handleRemovePayload);
+    server.add("corex:toast:create", (payload: ToastCreatePayload) => createToast(payload, true));
+    server.add("corex:toast:update", (payload: ToastUpdatePayload) => updateToast(payload, true));
+    server.add("corex:toast:dismiss", handleDismissPayload);
+    server.add("corex:toast:remove", handleRemovePayload);
 
     dom.add<CustomEvent<ToastCreatePayload>>("corex:toast:create", (event) =>
       createToast(event.detail, false)

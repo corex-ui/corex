@@ -1,14 +1,11 @@
 defmodule Corex.DatePicker.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
     scope: "date-picker",
     parts: [
       :root,
-      :label,
       :control,
       :trigger,
       :positioner,
@@ -19,14 +16,13 @@ defmodule Corex.DatePicker.Connect do
   alias Corex.Spec
   alias Corex.Spec.Connect
 
-  alias Corex.DatePicker.Translation, as: DatePickerTranslation
-
   alias Corex.FormField
 
   alias Corex.Positioning
 
   alias Corex.Selectors
 
+  alias Corex.DatePicker.Props
   alias Phoenix.LiveView.JS
 
   defp zag_input_id(id, index), do: Spec.id("date-picker", :input, %{id: id, index: index})
@@ -39,13 +35,38 @@ defmodule Corex.DatePicker.Connect do
   defp zag_view_trigger_id(id, view),
     do: Spec.id("date-picker", :view_trigger, %{id: id, value: view})
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge(
+      "date-picker",
+      normalize_value_assign(assigns),
+      props_raw(assigns)
+    )
+  end
+
+  defp normalize_value_assign(assigns) do
+    case Map.get(assigns, :value) do
+      nil ->
+        assigns
+
+      value when is_list(value) ->
+        Map.put(assigns, :value, iso_values_from_assigns(value))
+
+      value ->
+        case single_default_value(value) do
+          nil -> assigns
+          iso -> Map.put(assigns, :value, [iso])
+        end
+    end
+  end
+
+  defp props_raw(assigns) do
     default_raw = default_value_for_props(assigns)
     default_attr = FormField.default_value_dataset(assigns, default_raw)
 
     %{
-      "id" => Map.get(assigns, :id),
       "data-default-value" => default_attr,
       "data-value" => nil,
       "data-locale" => Map.get(assigns, :locale),
@@ -136,26 +157,8 @@ defmodule Corex.DatePicker.Connect do
   defp maybe_put_submit_name(attrs, nil), do: attrs
   defp maybe_put_submit_name(attrs, name), do: Map.put(attrs, "data-submit-name", name)
 
-  defp translation_json(assigns) do
-    case Map.get(assigns, :translation) do
-      %DatePickerTranslation{} = t ->
-        encode_translation_to_json(t)
-
-      _ ->
-        nil
-    end
-  end
-
-  defp encode_translation_to_json(%DatePickerTranslation{} = t) do
-    t
-    |> DatePickerTranslation.to_camel_map()
-    |> Enum.reject(fn {_, v} -> v in [nil, ""] end)
-    |> Map.new()
-    |> then(fn
-      m when map_size(m) == 0 -> nil
-      m -> Corex.Dataset.encode_json(m)
-    end)
-  end
+  defp translation_json(assigns),
+    do: Corex.Translation.dataset_json(Map.get(assigns, :translation))
 
   @spec root(map()) :: map()
   def root(assigns) do
@@ -168,11 +171,19 @@ defmodule Corex.DatePicker.Connect do
 
   @spec label(map()) :: map()
   def label(assigns) do
-    Connect.part("date-picker", :label, assigns, %{
+    Connect.part("date-picker", :label, Map.put_new(assigns, :index, 0), %{
       "dir" => Map.get(assigns, :dir),
       "htmlFor" => zag_input_id(Map.get(assigns, :id), 0),
       "data-state" => "closed"
     })
+  end
+
+  def ignore_label(assigns) do
+    assigns = Map.put_new(assigns, :index, 0)
+
+    JS.ignore_attributes(Spec.ignored_attrs("date-picker", "label"),
+      to: Selectors.css_id(Spec.id("date-picker", :label, assigns))
+    )
   end
 
   @spec control(map()) :: map()
@@ -195,7 +206,7 @@ defmodule Corex.DatePicker.Connect do
   def ignore_input(assigns) do
     i = input_index(assigns)
 
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("date-picker", "input"),
+    JS.ignore_attributes(Spec.ignored_attrs("date-picker", "input"),
       to: Selectors.css_id(zag_input_id(Map.get(assigns, :id), i))
     )
   end
@@ -269,49 +280,43 @@ defmodule Corex.DatePicker.Connect do
   end
 
   @spec view_prev(%{id: String.t(), view: String.t(), dir: String.t()}) :: map()
-  def view_prev(%{id: id, view: view, dir: dir} = assigns) do
-    %{
-      "data-date-picker-previous-trigger" => id,
+  def view_prev(%{id: _id, view: view, dir: dir} = assigns) do
+    Connect.part("date-picker", :previous_trigger, Map.put(assigns, :value, view), %{
       "type" => "button",
-      "dir" => dir,
-      "id" => Spec.id("date-picker", :previous_trigger, Map.put(assigns, :value, view))
-    }
+      "dir" => dir
+    })
   end
 
   def ignore_view_prev(%{id: id, view: view}) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("date-picker", "previousTrigger"),
+    JS.ignore_attributes(Spec.ignored_attrs("date-picker", "previousTrigger"),
       to: Selectors.css_id(zag_prev_id(id, view))
     )
   end
 
   @spec view_next(%{id: String.t(), view: String.t(), dir: String.t()}) :: map()
-  def view_next(%{id: id, view: view, dir: dir} = assigns) do
-    %{
-      "data-date-picker-next-trigger" => id,
+  def view_next(%{id: _id, view: view, dir: dir} = assigns) do
+    Connect.part("date-picker", :next_trigger, Map.put(assigns, :value, view), %{
       "type" => "button",
-      "dir" => dir,
-      "id" => Spec.id("date-picker", :next_trigger, Map.put(assigns, :value, view))
-    }
+      "dir" => dir
+    })
   end
 
   def ignore_view_next(%{id: id, view: view}) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("date-picker", "nextTrigger"),
+    JS.ignore_attributes(Spec.ignored_attrs("date-picker", "nextTrigger"),
       to: Selectors.css_id(zag_next_id(id, view))
     )
   end
 
   @spec view_trigger(%{id: String.t(), view: String.t(), dir: String.t()}) :: map()
-  def view_trigger(%{id: id, view: view, dir: dir} = assigns) do
-    %{
-      "data-date-picker-view-trigger" => id,
+  def view_trigger(%{id: _id, view: view, dir: dir} = assigns) do
+    Connect.part("date-picker", :view_trigger, Map.put(assigns, :value, view), %{
       "type" => "button",
-      "dir" => dir,
-      "id" => Spec.id("date-picker", :view_trigger, Map.put(assigns, :value, view))
-    }
+      "dir" => dir
+    })
   end
 
   def ignore_view_trigger(%{id: id, view: view}) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("date-picker", "viewTrigger"),
+    JS.ignore_attributes(Spec.ignored_attrs("date-picker", "viewTrigger"),
       to: Selectors.css_id(zag_view_trigger_id(id, view))
     )
   end
@@ -331,7 +336,7 @@ defmodule Corex.DatePicker.Connect do
   end
 
   def ignore_error(assigns) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("date-picker", "root"),
+    JS.ignore_attributes(Spec.ignored_attrs("date-picker", "root"),
       to: Selectors.css_id(error_dom_id(Map.get(assigns, :id), Map.get(assigns, :index)))
     )
   end

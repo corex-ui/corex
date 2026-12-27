@@ -52,90 +52,6 @@ defmodule E2eWeb.Demos.DataTableDemo do
     """
   end
 
-  def anatomy_streaming_code do
-    ~S"""
-    <.data_table id="my-table" class="data-table" rows={@streams.items}>
-      <:col :let={{_id, item}} label="Name">{item.name}</:col>
-    </.data_table>
-    """
-  end
-
-  def anatomy_row_click_code do
-    ~S"""
-    <p :if={@row_clicked}>Row clicked: {@row_clicked}</p>
-    <.data_table
-      id="users-table"
-      class="data-table"
-      rows={@users}
-      row_click={fn user -> JS.push("row_click", value: %{id: user.id, name: user.name}) end}
-    >
-      <:col :let={user} label="Name">{user.name}</:col>
-      <:action :let={user}>
-        <.action class="button ui-size-sm">Edit</.action>
-      </:action>
-    </.data_table>
-    """
-  end
-
-  def anatomy_sortable_code do
-    ~S"""
-    <.data_table id="users-sortable" class="data-table" rows={@users} sort_by={@sort_by} sort_order={@sort_order} on_sort="sort">
-      <:col :let={user} label="ID" name={:id}>{user.id}</:col>
-      <:col :let={user} label="Name" name={:name}>{user.name}</:col>
-      <:sort_icon :let={%{direction: direction}}>
-        <.heroicon name={%{asc: "hero-chevron-up", desc: "hero-chevron-down", none: "hero-chevron-up-down"}[direction]} />
-      </:sort_icon>
-    </.data_table>
-    """
-  end
-
-  def anatomy_selectable_code do
-    ~S"""
-    <.data_table
-      id="users-table"
-      class="data-table"
-      rows={@users}
-      row_id={&"user-#{&1.id}"}
-      selectable={true}
-      selected={@selected}
-      on_select="select"
-      on_select_all="select_all"
-      checkbox_class="checkbox"
-    >
-      <:checkbox_indicator>
-        <.heroicon name="hero-check" />
-      </:checkbox_indicator>
-      <:col :let={user} label="ID" name={:id}>{user.id}</:col>
-      <:col :let={user} label="Name" name={:name}>{user.name}</:col>
-      <:col :let={user} label="Email" name={:email}>{user.email}</:col>
-    </.data_table>
-    """
-  end
-
-  def anatomy_with_database_code do
-    ~S"""
-    <.data_table
-      id="cities-table"
-      class="data-table"
-      rows={@cities}
-      sort_by={@sort_by}
-      sort_order={@sort_order}
-      on_sort="sort"
-    >
-      <:col :let={city} label="Name" name={:name}>{city.name}</:col>
-    </.data_table>
-    <.pagination
-      id="cities-pagination"
-      class="pagination"
-      count={@total}
-      page={@page}
-      page_size={@page_size}
-      controlled
-      on_page_change="page"
-    />
-    """
-  end
-
   def anatomy_with_action_example(assigns) do
     assigns = assign(assigns, :rows, @anatomy_rows)
 
@@ -188,27 +104,6 @@ defmodule E2eWeb.Demos.DataTableDemo do
     </.data_table>
     """
   end
-
-  @style_users [
-    %{id: 1, name: "Alice", email: "alice@example.com", role: "Admin", status: "Active"},
-    %{id: 2, name: "Bob", email: "bob@example.com", role: "User", status: "Inactive"},
-    %{id: 3, name: "Charlie", email: "charlie@example.com", role: "User", status: "Active"},
-    %{id: 4, name: "Diana", email: "diana@example.com", role: "Manager", status: "Active"},
-    %{id: 5, name: "Eve", email: "eve@example.com", role: "Admin", status: "Inactive"},
-    %{id: 6, name: "Frank", email: "frank@example.com", role: "User", status: "Active"},
-    %{id: 7, name: "Grace", email: "grace@example.com", role: "Manager", status: "Active"},
-    %{id: 8, name: "Henry", email: "henry@example.com", role: "User", status: "Inactive"},
-    %{id: 9, name: "Ivy", email: "ivy@example.com", role: "Admin", status: "Active"},
-    %{id: 10, name: "Jack", email: "jack@example.com", role: "User", status: "Active"},
-    %{id: 11, name: "Kate", email: "kate@example.com", role: "Manager", status: "Inactive"},
-    %{id: 12, name: "Leo", email: "leo@example.com", role: "User", status: "Active"},
-    %{id: 13, name: "Mia", email: "mia@example.com", role: "Admin", status: "Active"},
-    %{id: 14, name: "Noah", email: "noah@example.com", role: "User", status: "Inactive"},
-    %{id: 15, name: "Olivia", email: "olivia@example.com", role: "Manager", status: "Active"},
-    %{id: 16, name: "Paul", email: "paul@example.com", role: "User", status: "Active"}
-  ]
-
-  def styling_rows, do: @style_users
 
   def playground_rows, do: @anatomy_rows
 
@@ -696,7 +591,6 @@ defmodule E2eWeb.Demos.DataTableDemo do
       count={@pattern_db_total}
       page={@pattern_db_page}
       page_size={@pattern_db_page_size}
-      controlled
       on_page_change="pattern_db_page"
     >
       <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>

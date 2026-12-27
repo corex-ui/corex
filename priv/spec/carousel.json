@@ -107,7 +107,7 @@
       "paint": {
         "type": "button"
       },
-      "id": "{{id}}:indicator"
+      "id": "{{id}}:indicator:{{index}}"
     },
     "autoplayTrigger": {
       "attrs": {
@@ -126,6 +126,101 @@
         "data-carousel-progress-text": "props"
       },
       "id": "{{id}}:progress-text"
+    }
+  },
+  "props": {
+    "allowMouseDrag": {
+      "attr": "allowMouseDrag",
+      "kind": "boolean",
+      "assign": "allow_mouse_drag",
+      "default": false
+    },
+    "autoSize": {
+      "attr": "autoSize",
+      "kind": "boolean",
+      "assign": "auto_size",
+      "default": false
+    },
+    "count": {
+      "attr": "count",
+      "kind": "number",
+      "assign": "count",
+      "default": 0
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "loop": {
+      "attr": "loop",
+      "kind": "boolean",
+      "assign": "loop",
+      "default": false
+    },
+    "orientation": {
+      "attr": "orientation",
+      "kind": "string",
+      "assign": "orientation"
+    },
+    "page": {
+      "attr": "page",
+      "kind": "number",
+      "assign": "page",
+      "defaultAttr": "defaultPage",
+      "control": true,
+      "default": 1
+    },
+    "playing": {
+      "attr": "playing",
+      "kind": "boolean",
+      "assign": "playing",
+      "defaultAttr": "defaultPlaying",
+      "control": true,
+      "default": false
+    },
+    "slidesPerMove": {
+      "attr": "slidesPerMove",
+      "kind": "string",
+      "assign": "slides_per_move"
+    },
+    "slidesPerPage": {
+      "attr": "slidesPerPage",
+      "kind": "number",
+      "assign": "slides_per_page",
+      "default": 0
+    },
+    "snapType": {
+      "attr": "snapType",
+      "kind": "string",
+      "assign": "snap_type"
+    },
+    "spacing": {
+      "attr": "spacing",
+      "kind": "string",
+      "assign": "spacing"
+    }
+  },
+  "commands": {
+    "play": {
+      "api": "play",
+      "payload": []
+    },
+    "pause": {
+      "api": "pause",
+      "payload": []
+    },
+    "scroll_next": {
+      "api": "scrollNext",
+      "payload": [
+        "instant"
+      ]
+    },
+    "scroll_prev": {
+      "api": "scrollPrev",
+      "payload": [
+        "instant"
+      ]
     }
   }
 }

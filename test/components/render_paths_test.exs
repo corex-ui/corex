@@ -64,7 +64,6 @@ defmodule Corex.ComponentRenderPathsTest do
             ~H"""
             <Tabs.tabs
               id="ctrl-tabs"
-              controlled
               value="tab-1"
               multiple
               items={@items}
@@ -80,7 +79,7 @@ defmodule Corex.ComponentRenderPathsTest do
           }
         )
 
-      assert html =~ "data-controlled"
+      refute html =~ "data-controlled"
     end
   end
 
@@ -159,7 +158,8 @@ defmodule Corex.ComponentRenderPathsTest do
       label = TimerConnect.item_label(%{id: id, type: "hours"})
       assert label["data-timer-item-label"]
 
-      assert %Phoenix.LiveView.JS{} = TimerConnect.ignore_item(%{id: id, type: "seconds"})
+      assert %Phoenix.LiveView.JS{} =
+               TimerConnect.ignore_item(%{id: id, type: "seconds", value: 5})
 
       assert %Phoenix.LiveView.JS{} =
                TimerConnect.ignore_segment(%{id: id, type: "minutes"})

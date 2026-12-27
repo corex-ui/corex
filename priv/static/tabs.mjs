@@ -1,21 +1,11 @@
 import "./chunks/chunk-EC2CDZ7M.mjs";
-import "./chunks/chunk-CGXNHQNC.mjs";
-import {
-  readStringControlledZagProps,
-  readStringControlledZagUpdate
-} from "./chunks/chunk-PDUCMOD3.mjs";
+import "./chunks/chunk-MEY7FCK6.mjs";
 import {
   getFocusables
-} from "./chunks/chunk-WRY7JOVA.mjs";
-import "./chunks/chunk-SI5TSDRV.mjs";
+} from "./chunks/chunk-PXDJQMJH.mjs";
 import {
   resizeObserverBorderBox
-} from "./chunks/chunk-PQOQYG4U.mjs";
-import {
-  idMatches,
-  notifyChange,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-WHJHXKLB.mjs";
 import {
   AnimationFrame,
   Component,
@@ -26,7 +16,6 @@ import {
   contains,
   createAnatomy,
   createSharedMutationObserver,
-  createZagLiveHook,
   dataAttr,
   escapeSelectorValue,
   getDir,
@@ -42,11 +31,15 @@ import {
   isOpeningInNewTab,
   isSafari,
   next,
+  notifyChange,
+  partSelector,
   prev,
   setup,
   toPx,
-  whenNode
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  whenNode,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+tabs@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tabs/dist/tabs.anatomy.mjs
 var anatomy = createAnatomy("tabs").parts("root", "list", "trigger", "content", "indicator");
@@ -714,26 +707,10 @@ function snapIndicator({ context, refs }) {
 var isRectEmpty2 = (rect) => rect == null || rect.width === 0 && rect.height === 0;
 
 // components/tabs.ts
-function tabsDomIds(rootId) {
-  return {
-    root: `tabs-${rootId}-root`,
-    list: `tabs-${rootId}-list`,
-    indicator: `tabs-${rootId}-indicator`,
-    content: (value) => `tabs-${rootId}-content-${value}`,
-    trigger: (value) => `tabs-${rootId}-trigger-${value}`
-  };
-}
 var parts2 = anatomy.build();
 var Tabs = class extends Component {
-  withDomIds(props) {
-    const id = props.id ?? this.el.id;
-    return { ...props, id, ids: tabsDomIds(id) };
-  }
   initMachine(props) {
-    return new VanillaMachine(machine, this.withDomIds(props));
-  }
-  updateProps(props) {
-    return super.updateProps(this.withDomIds(props));
+    return new VanillaMachine(machine, withSpecIds("tabs", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -752,6 +729,8 @@ var Tabs = class extends Component {
       if (!value) return;
       this.spreadProps(triggerEl, this.api.getTriggerProps({ value, disabled }));
     });
+    const indicatorEl = rootEl.querySelector(partSelector(parts2.indicator));
+    if (indicatorEl) this.spreadProps(indicatorEl, this.api.getIndicatorProps());
     const contents = rootEl.querySelectorAll(":scope > [data-tabs-content]");
     contents.forEach((contentEl) => {
       const value = contentEl.dataset.value;
@@ -774,16 +753,14 @@ function readTabsLayoutProps(el) {
     dir: getDir(el)
   };
 }
-var TabsHook = createZagLiveHook({
+var TabsHook = zagHook({
+  scope: "tabs",
   key: "tabs",
-  controlledKeys: ["value"],
-  mount(hook, { dom, server }) {
-    const el = hook.el;
+  component: Tabs,
+  props(el, hook) {
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
-    const tabs = new Tabs(el, {
-      id: el.id,
-      ...readStringControlledZagProps(el, "value", "defaultValue"),
+    return {
       ...readTabsLayoutProps(el),
       onValueChange: (details) => {
         notifyChange({
@@ -805,38 +782,7 @@ var TabsHook = createZagLiveHook({
           clientEventName: getString(el, "onFocusChangeClient")
         });
       }
-    });
-    dom.add("corex:tabs:set-value", (event) => {
-      tabs.api.setValue(event.detail.value);
-    });
-    server.add("tabs_set_value", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      tabs.api.setValue(payload.value);
-    });
-    server.add("tabs_value", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      if (!canPush()) return;
-      hook.pushEvent("tabs_value_response", {
-        id: el.id,
-        value: tabs.api.value
-      });
-    });
-    server.add("tabs_focused_value", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      if (!canPush()) return;
-      hook.pushEvent("tabs_focused_value_response", {
-        id: el.id,
-        value: tabs.api.focusedValue
-      });
-    });
-    return tabs;
-  },
-  update(hook, tabs) {
-    tabs.updateProps({
-      id: hook.el.id,
-      ...readStringControlledZagUpdate(hook.el, "value", "defaultValue", hook.beforeAttrs),
-      ...readTabsLayoutProps(hook.el)
-    });
+    };
   }
 });
 export {

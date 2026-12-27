@@ -1,7 +1,7 @@
 import { connect, machine, type Props, type Api, anatomy } from "@zag-js/slider";
 import { VanillaMachine } from "@zag-js/vanilla";
 import { Component, corexPart, type SchemaOf, partSelector, withSpecIds } from "../lib/core";
-import { syncHiddenInputValue } from "../lib/value-form-sync";
+import { syncHiddenInputValue } from "../lib/form/scalar";
 
 type Schema = SchemaOf<typeof machine>;
 

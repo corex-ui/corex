@@ -111,14 +111,14 @@ the component controlled.
 
 ## Controlled mode
 
-`controlled` now applies per bindable prop rather than per component. In
-practice the attribute and the behaviour are the same: `controlled` plus
-`value` (or `checked`, `open`, `pressed`) means the server owns the state.
-`field` sets that controlled state.
+Passing `value`, `checked`, `open`, `pressed`, `page`, or `page_size` makes
+that prop controlled. The `controlled` attribute is gone. `field` still
+makes the bound value controlled.
 
-What changed is coverage. Components that previously had no controlled mode
-now have it, because the binding is generated from the component spec rather
-than hand-written per component.
+Components that previously had no controlled mode now have it, because the
+binding is generated from the component spec rather than hand-written per
+component. Pagination no longer takes `controlled={:all}`; pass `page`
+and/or `page_size`.
 
 ## Ignore lists are generated
 

@@ -8,7 +8,33 @@ defmodule Corex.Spec.Connect do
   `data-*` key or id behind.
   """
 
+  alias Corex.Selectors
   alias Corex.Spec
+  alias Phoenix.LiveView.JS
+
+  @form_attrs ~W(value checked name disabled form required)
+
+  # Corex-only nodes Zag does not describe. Spec.Ignore used to carry these
+  # lists; Connect.part is now the single ignore source.
+  @custom_ignored %{
+    {"menu", "root"} => ~W(data-state dir data-orientation id data-focus),
+    {"floating-panel", "root"} => ~W(data-state dir data-orientation id data-focus),
+    {"date-picker", "decade"} => ~W(id dir),
+    {"timer", "segment"} => ~W(hidden id data-type),
+    {"clipboard", "copyPart"} =>
+      ~W(data-orientation dir id data-active data-focus data-focus-visible data-hover data-disabled),
+    {"clipboard", "copiedPart"} =>
+      ~W(data-orientation dir id data-active data-focus data-focus-visible data-hover data-disabled),
+    {"collapsible", "closedPart"} => ~W(aria-hidden dir id data-disabled),
+    {"collapsible", "openedPart"} => ~W(aria-hidden dir id data-disabled),
+    {"avatar", "skeleton"} => ~W(id hidden data-state style),
+    {"signature-pad", "path"} => ~W(id d style stroke fill opacity),
+    {"signature-pad", "error"} => ~W(id role aria-live),
+    {"file-upload", "inputSentinel"} => ~W(id type name form value),
+    {"radio-group", "indicator"} => ~W(data-orientation dir id hidden data-focus),
+    {"checkbox", "indeterminate"} =>
+      ~W(hidden data-state dir id data-active data-focus data-focus-visible data-hover data-disabled data-readonly data-invalid data-required)
+  }
 
   @doc """
   Returns the Zag part attribute, spec id, and first-paint structure attrs.
@@ -41,16 +67,63 @@ defmodule Corex.Spec.Connect do
         }
       end
 
-    Map.merge(generated, stringify_keys(attrs))
+    generated
+    |> Map.merge(stringify_keys(attrs))
+    |> put_ignore(scope, zag_part)
+  end
+
+  defp put_ignore(attrs, scope, part) do
+    if Map.has_key?(attrs, "phx-mounted") do
+      attrs
+    else
+      ignored = ignored_for(scope, part)
+
+      case Map.get(attrs, "id") do
+        id when is_binary(id) and id != "" ->
+          Map.put(attrs, "phx-mounted", JS.ignore_attributes(ignored, to: Selectors.css_id(id)))
+
+        _ ->
+          attrs
+      end
+    end
+  end
+
+  defp ignored_for(scope, part) do
+    case Map.fetch(@custom_ignored, {scope, part}) do
+      {:ok, ignored} ->
+        ignored
+
+      :error ->
+        spec = Spec.fetch!(scope)
+        state = Spec.ignored_attrs(scope, part)
+        form = form_attrs_for(spec, part)
+        Enum.uniq(state ++ form) |> Enum.sort()
+    end
+  end
+
+  defp form_attrs_for(spec, part) do
+    if input_part?(part) do
+      known = Spec.attrs(spec, part)
+      Enum.filter(@form_attrs, &(&1 in known))
+    else
+      []
+    end
+  end
+
+  defp input_part?(part) do
+    String.contains?(part, "Input") or part in ["input", "hiddenSelect"]
   end
 
   defp fallback_part_id(id, "root", _assigns), do: "#{id}:root"
 
   defp fallback_part_id(id, part, assigns) do
-    Enum.reduce([:index, :value, :channel, :variant, :qualifier], "#{id}:#{kebab(part)}", fn key,
-                                                                                             acc ->
-      append_fallback_token(acc, Map.get(assigns, key))
-    end)
+    Enum.reduce(
+      [:index, :value, :type, :channel, :variant, :qualifier],
+      "#{id}:#{kebab(part)}",
+      fn key, acc ->
+        append_fallback_token(acc, Map.get(assigns, key))
+      end
+    )
   end
 
   defp append_fallback_token(id, value) when is_binary(value) or is_number(value) do

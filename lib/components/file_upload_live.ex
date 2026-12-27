@@ -8,116 +8,16 @@ defmodule Corex.FileUploadLive do
 
   ## Anatomy
 
-  <!-- tabs-open -->
-
-  ### Minimal
-
   ```heex
-  <form phx-change="validate">
-    <.file_upload_live upload={@uploads.document} upload_name={:document} class="file-upload">
-      <:close>
-        <.heroicon name="hero-x-mark" />
-      </:close>
-    </.file_upload_live>
-  </form>
+  <.file_upload_live upload={@upload} upload_name={:document} class="file-upload">
+    <:close>
+      <.heroicon name="hero-x-mark" />
+    </:close>
+  </.file_upload_live>
   ```
 
-  ### With label
-
-  ```heex
-  <form phx-change="validate">
-    <.file_upload_live upload={@uploads.document} upload_name={:document} class="file-upload">
-      <:label>Files</:label>
-      <:close>
-        <.heroicon name="hero-x-mark" />
-      </:close>
-    </.file_upload_live>
-  </form>
-  ```
-
-  ### Custom slots
-
-  ```heex
-  <form phx-change="validate">
-    <.file_upload_live upload={@uploads.document} upload_name={:document} class="file-upload">
-      <:dropzone>
-        <span>Custom dropzone</span>
-      </:dropzone>
-      <:open>
-        <span>Custom trigger</span>
-      </:open>
-      <:close>
-        <.heroicon name="hero-x-mark" />
-      </:close>
-    </.file_upload_live>
-  </form>
-  ```
-
-  ### Form with submit
-
-  ```heex
-  <form phx-change="validate" phx-submit="save"
-    class="flex flex-col gap-space-lg w-full max-w-xl"
-  >
-    <.file_upload_live upload={@uploads.attachment} upload_name={:attachment} class="file-upload">
-      <:label>Attachment</:label>
-      <:close>
-        <.heroicon name="hero-x-mark" />
-      </:close>
-    </.file_upload_live>
-    <.action type="submit" class="button ui-accent">Submit</.action>
-  </form>
-  ```
-
-  ```elixir
-  def mount(_params, _session, socket) do
-    {:ok,
-     allow_upload(socket, :attachment,
-       accept: ~W(.jpg .jpeg .png .pdf .txt),
-       max_entries: 3,
-       max_file_size: 8_000_000
-     )}
-  end
-
-  def handle_event("validate", _params, socket), do: {:noreply, socket}
-
-  def handle_event("save", _params, socket) do
-    _results =
-      consume_uploaded_entries(socket, :attachment, fn %{path: path}, entry ->
-        File.rm!(path)
-        {:ok, entry.client_name}
-      end)
-
-    {:noreply, socket}
-  end
-
-  def handle_event("file_upload_live_cancel", params, socket) do
-    {:noreply, Corex.FileUploadLive.cancel_upload_from_params(socket, :attachment, params)}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ### LiveView setup
-
-  ```elixir
-  def mount(_params, _session, socket) do
-    {:ok,
-     allow_upload(socket, :document,
-       accept: ~w(.jpg .jpeg .png .pdf),
-       max_entries: 3,
-       max_file_size: 8_000_000
-     )}
-  end
-
-  def handle_event("file_upload_live_cancel", params, socket) do
-    {:noreply, Corex.FileUploadLive.cancel_upload_from_params(socket, :document, params)}
-  end
-  ```
-
-  The `upload_name` atom must match the name passed to `allow_upload/3`. Implement `file_upload_live_cancel` so remove-entry works; optional `cancel_event` on the component overrides the event name.
+  Events, forms, API, and styling live in the [file_upload_live guide](components/file_upload_live.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
 

@@ -7,20 +7,12 @@ import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
 import {
   bindProps,
   parseDatasetValueList,
-  readControlledOrDefaultStringList,
   readUpdatedProps,
-  type SpecBindings,
+  requireBindings,
 } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 
-const VALUE_BINDINGS: SpecBindings = {
-  bindings: [{ prop: "value", attr: "value", defaultAttr: "defaultValue", kind: "stringList" }],
-};
-import {
-  closestPartValue,
-  isJsAnimation,
-  prepareJsHeightInitialState,
-  runHeightOpenTransition,
-} from "../lib/animation";
+const BINDINGS = requireBindings(SPEC_BINDINGS["accordion"], "accordion");
 import {
   parseRespondTo,
   createValueEmitter,
@@ -31,53 +23,12 @@ import {
   type RespondTo,
 } from "../lib/respond-to";
 import { type AccordionChangedDetail, diffStringValues } from "../lib/event-details";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { zagHook } from "../lib/zag-hook";
 
 type AccordionHookState = {
   accordion?: Accordion;
   lastValue?: string[];
 };
-
-const ITEM_CONTENT_SELECTOR = "[data-accordion-item-content]";
-const ITEM_SELECTOR = "[data-accordion-item]";
-const ITEM_TRIGGER_SELECTOR = "[data-accordion-item-trigger]";
-const resolveAccordionValue = closestPartValue(ITEM_SELECTOR);
-
-function enabledAccordionTriggers(root: HTMLElement): HTMLElement[] {
-  const rootPart = root.matches("[data-accordion-root]")
-    ? root
-    : root.querySelector("[data-accordion-root]");
-
-  return [...root.querySelectorAll<HTMLElement>(ITEM_TRIGGER_SELECTOR)].filter(
-    (trigger) =>
-      trigger.closest("[data-accordion-root]") === rootPart &&
-      !trigger.hasAttribute("disabled") &&
-      trigger.getAttribute("aria-disabled") !== "true"
-  );
-}
-
-function moveAccordionFocus(root: HTMLElement, event: KeyboardEvent): void {
-  const target = event.target;
-  if (!(target instanceof HTMLElement) || !target.matches(ITEM_TRIGGER_SELECTOR)) return;
-
-  const triggers = enabledAccordionTriggers(root);
-  const index = triggers.indexOf(target);
-  if (index < 0 || triggers.length === 0) return;
-
-  const orientation = root.dataset.orientation ?? "vertical";
-  const nextKey = orientation === "horizontal" ? "ArrowRight" : "ArrowDown";
-  const prevKey = orientation === "horizontal" ? "ArrowLeft" : "ArrowUp";
-
-  let nextIndex: number | undefined;
-  if (event.key === nextKey) nextIndex = (index + 1) % triggers.length;
-  else if (event.key === prevKey) nextIndex = (index - 1 + triggers.length) % triggers.length;
-  else if (event.key === "Home") nextIndex = 0;
-  else if (event.key === "End") nextIndex = triggers.length - 1;
-  else return;
-
-  event.preventDefault();
-  triggers[nextIndex]?.focus();
-}
 
 export function readAccordionLayoutProps(el: HTMLElement) {
   return {
@@ -89,24 +40,21 @@ export function readAccordionLayoutProps(el: HTMLElement) {
   };
 }
 
-const AccordionHook = createZagLiveHook<AccordionHookState, Accordion>({
+const AccordionHook = zagHook<AccordionHookState, Accordion>({
   key: "accordion",
-  controlledKeys: ["value"],
+  scope: "accordion",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const self = hook as object & HookInterface<HTMLElement> & AccordionHookState;
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
 
-    self.lastValue = readControlledOrDefaultStringList(el, "value", "defaultValue");
-
-    dom.add<KeyboardEvent>("keydown", (event) => {
-      moveAccordionFocus(el, event);
-    });
+    self.lastValue = parseDatasetValueList(el.dataset.value ?? el.dataset.defaultValue);
 
     const accordion = new Accordion(el, {
       id: el.id,
-      ...bindProps(el, VALUE_BINDINGS),
+      ...bindProps(el, BINDINGS),
       collapsible: getBoolean(el, "collapsible"),
       multiple: getBoolean(el, "multiple"),
       orientation: getString<Orientation>(el, "orientation"),
@@ -133,16 +81,6 @@ const AccordionHook = createZagLiveHook<AccordionHookState, Accordion>({
           serverEventName: getString(el, "onValueChange"),
           clientEventName: getString(el, "onValueChangeClient"),
         });
-
-        if (isJsAnimation(el) && !getBoolean(el, "controlled")) {
-          runHeightOpenTransition({
-            el,
-            selector: ITEM_CONTENT_SELECTOR,
-            prevOpen: previousValue,
-            nextOpen: next,
-            resolveValue: resolveAccordionValue,
-          });
-        }
       },
 
       onFocusChange: (details: FocusChangeDetails) => {
@@ -157,20 +95,18 @@ const AccordionHook = createZagLiveHook<AccordionHookState, Accordion>({
       },
     } as Props);
 
-    prepareJsHeightInitialState(el, ITEM_CONTENT_SELECTOR);
-
     const hookApi = { el, pushEvent, canPushServer: canPush };
 
     const emitValue = createValueEmitter(hookApi, {
       getValue: () => accordion.api.value,
-      serverEventName: "accordion_value_response",
-      domEventName: "accordion-value",
+      serverEventName: "corex:accordion:value-response",
+      domEventName: "corex:accordion:value",
     });
 
     const emitFocusedValue = createValueEmitter(hookApi, {
       getValue: () => accordion.api.focusedValue,
-      serverEventName: "accordion_focused_response",
-      domEventName: "accordion-focused",
+      serverEventName: "corex:accordion:focused-response",
+      domEventName: "corex:accordion:focused",
     });
 
     const emitItemState = (itemValue: string, disabled: boolean, respondTo: RespondTo) => {
@@ -180,7 +116,7 @@ const AccordionHook = createZagLiveHook<AccordionHookState, Accordion>({
         respondTo,
         canPushServer: canPush(),
         pushEvent,
-        serverEventName: "accordion_item_state_response",
+        serverEventName: "corex:accordion:item-state-response",
         serverPayload: {
           id: el.id,
           value: itemValue,
@@ -191,7 +127,7 @@ const AccordionHook = createZagLiveHook<AccordionHookState, Accordion>({
           },
         } as Record<string, unknown>,
         el,
-        domEventName: "accordion-item-state",
+        domEventName: "corex:accordion:item-state",
         domDetail: { id: el.id, value: itemValue, state } as Record<string, unknown>,
       });
     };
@@ -218,23 +154,23 @@ const AccordionHook = createZagLiveHook<AccordionHookState, Accordion>({
       }
     );
 
-    server.add("accordion_set_value", (payload: { id?: string; value: string[] }) => {
+    server.add("corex:accordion:set-value", (payload: { id?: string; value: string[] }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       accordion.api.setValue(payload.value);
     });
 
-    server.add("accordion_value", (payload: { id?: string; respond_to?: string }) => {
+    server.add("corex:accordion:value", (payload: { id?: string; respond_to?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitValue(parseRespondTo(payload));
     });
 
-    server.add("accordion_focused", (payload: { id?: string; respond_to?: string }) => {
+    server.add("corex:accordion:focused", (payload: { id?: string; respond_to?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitFocusedValue(parseRespondTo(payload));
     });
 
     server.add(
-      "accordion_item_state",
+      "corex:accordion:item-state",
       (payload: { id?: string; value?: string; disabled?: boolean; respond_to?: string }) => {
         if (!idMatches(el.id, readPayloadId(payload))) return;
         if (typeof payload?.value !== "string" || payload.value === "") return;
@@ -252,22 +188,13 @@ const AccordionHook = createZagLiveHook<AccordionHookState, Accordion>({
   update(hook, accordion) {
     const { el } = hook;
     const layout = readAccordionLayoutProps(el);
-    const valuePatch = readUpdatedProps(el, VALUE_BINDINGS, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, BINDINGS, hook.beforeAttrs);
 
     if ("value" in valuePatch) {
-      const nextValue =
+      hook.lastValue =
         Array.isArray(valuePatch.value) && valuePatch.value.every((v) => typeof v === "string")
           ? valuePatch.value
           : [];
-      const prevValue = parseDatasetValueList(hook.beforeAttrs?.value);
-      runHeightOpenTransition({
-        el,
-        selector: ITEM_CONTENT_SELECTOR,
-        prevOpen: prevValue,
-        nextOpen: nextValue,
-        resolveValue: resolveAccordionValue,
-      });
-      hook.lastValue = nextValue;
     }
 
     const propsApplied = accordion.updateProps({

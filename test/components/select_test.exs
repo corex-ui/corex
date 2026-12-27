@@ -17,9 +17,9 @@ defmodule Corex.SelectTest do
       assert html =~ ~r/data-value="\[&quot;a&quot;\]"/
     end
 
-    test "select with value only in default attr has data-default-value" do
+    test "select with value only in default attr has data-value" do
       html = render_component(&CorexTest.ComponentHelpers.render_select_uncontrolled_value/1, [])
-      assert html =~ ~r/data-default-value="\[&quot;a&quot;\]"/
+      assert html =~ ~r/data-value="\[&quot;a&quot;\]"/
     end
 
     test "with field from form has correct name and id" do
@@ -29,11 +29,11 @@ defmodule Corex.SelectTest do
       assert html =~ ~r/id="user_country:root"/
     end
 
-    test "with field from form renders controlled connect attrs" do
+    test "with field from form renders connect attrs" do
       html = render_component(&CorexTest.ComponentHelpers.render_select_with_field/1, [])
       assert html =~ ~r/data-form-field="true"/
       assert html =~ ~r/data-value="\[\&quot;fra\&quot;\]"/
-      assert html =~ ~r/data-controlled=""/
+      refute html =~ ~r/data-controlled/
     end
 
     test "uses placeholder for aria-label and placeholder span when no selection" do
@@ -113,20 +113,18 @@ defmodule Corex.SelectTest do
       assigns = %{
         id: "test-select",
         items: [%{value: "a", label: "A"}],
-        controlled: false,
         value: [],
         dir: "ltr"
       }
 
       result = Connect.props(Map.merge(ConnectProps.default_select(), assigns))
-      assert result["id"] == "test-select"
+      refute Map.has_key?(result, "id")
     end
 
     test "returns props when controlled" do
       assigns = %{
         id: "test-select",
         items: [%{value: "a", label: "A"}],
-        controlled: true,
         value: ["a"],
         dir: "ltr"
       }
@@ -134,22 +132,20 @@ defmodule Corex.SelectTest do
       result = Connect.props(Map.merge(ConnectProps.default_select(), assigns))
       assert result["data-value"] == ~S(["a"])
       assert result["data-default-value"] == nil
-      assert result["data-controlled"] == ""
     end
 
     test "returns props for form field without controlled" do
       assigns = %{
         id: "test-select",
         items: [%{value: "a", label: "A"}],
-        controlled: false,
         form_field: true,
         value: ["a"],
         dir: "ltr"
       }
 
       result = Connect.props(Map.merge(ConnectProps.default_select(), assigns))
-      assert result["data-default-value"] == "[\"a\"]"
-      assert result["data-value"] == nil
+      assert result["data-value"] == "[\"a\"]"
+      assert result["data-default-value"] == nil
       refute result["data-controlled"]
       assert result["data-form-field"] == "true"
     end
@@ -158,7 +154,6 @@ defmodule Corex.SelectTest do
       assigns = %{
         id: "test-select",
         items: [%{value: "a", label: "A"}],
-        controlled: true,
         form_field: true,
         value: ["a"],
         dir: "ltr"
@@ -167,7 +162,6 @@ defmodule Corex.SelectTest do
       result = Connect.props(Map.merge(ConnectProps.default_select(), assigns))
       assert result["data-value"] == ~S(["a"])
       assert result["data-default-value"] == nil
-      assert result["data-controlled"] == ""
       assert result["data-form-field"] == "true"
     end
 
@@ -175,7 +169,6 @@ defmodule Corex.SelectTest do
       assigns = %{
         id: "test-select",
         items: [%{value: "a", label: "A"}],
-        controlled: false,
         value: [],
         dir: "ltr",
         redirect: true
@@ -189,7 +182,6 @@ defmodule Corex.SelectTest do
       assigns = %{
         id: "test-select",
         items: [%{value: "a", label: "A"}],
-        controlled: false,
         value: [],
         dir: "ltr",
         positioning: %Corex.Positioning{placement: "bottom"}
@@ -203,7 +195,6 @@ defmodule Corex.SelectTest do
       assigns = %{
         id: "test-select",
         items: [%{value: "a", label: "A"}],
-        controlled: false,
         value: [],
         dir: "ltr",
         on_value_change: "phx-value-change"
@@ -217,7 +208,6 @@ defmodule Corex.SelectTest do
       assigns = %{
         id: "test-select",
         items: [%{value: "a", label: "A"}],
-        controlled: false,
         value: [],
         dir: "ltr",
         on_value_change_client: "on-change-client"
@@ -367,7 +357,7 @@ defmodule Corex.SelectTest do
   end
 
   describe "select/1 with options" do
-    test "renders with controlled and multiple" do
+    test "renders with and multiple" do
       html = render_component(&CorexTest.ComponentHelpers.render_select_controlled_multiple/1, [])
       assert html =~ ~r/data-select-/
       assert html =~ ~r/data-select-root/

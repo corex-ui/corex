@@ -16,7 +16,6 @@ const NUMBER_LIST: SpecBindings = {
       attr: "value",
       defaultAttr: "defaultValue",
       kind: "numberList",
-      formFieldSync: true,
     },
   ],
 };
@@ -32,7 +31,6 @@ const CHECKED: SpecBindings = {
       attr: "checked",
       defaultAttr: "defaultChecked",
       kind: "checked",
-      formFieldSync: true,
     },
   ],
 };
@@ -48,12 +46,12 @@ describe("bindProps", () => {
   });
 
   it("passes a controlled prop as value", () => {
-    const node = el({ value: "[20,80]", controlled: "true" });
+    const node = el({ value: "[20,80]" });
     expect(bindProps(node, NUMBER_LIST)).toEqual({ value: [20, 80] });
   });
 
-  it("treats a form field as controlled", () => {
-    const node = el({ value: "[10]", formField: "true" });
+  it("treats a present value attr as controlled", () => {
+    const node = el({ value: "[10]" });
     expect(bindProps(node, NUMBER_LIST)).toEqual({ value: [10] });
   });
 
@@ -63,7 +61,7 @@ describe("bindProps", () => {
   });
 
   it("reads a plain string prop", () => {
-    const node = el({ value: "fra", controlled: "true" });
+    const node = el({ value: "fra" });
     expect(bindProps(node, STRING)).toEqual({ value: "fra" });
   });
 
@@ -80,7 +78,7 @@ describe("bindProps", () => {
     expect(bindProps(el({ defaultPressed: "true" }), PRESSED)).toEqual({
       defaultPressed: true,
     });
-    expect(bindProps(el({ pressed: "true", controlled: "true" }), PRESSED)).toEqual({
+    expect(bindProps(el({ pressed: "true" }), PRESSED)).toEqual({
       pressed: true,
     });
   });
@@ -99,32 +97,32 @@ describe("readUpdatedProps", () => {
   });
 
   it("returns a controlled value that changed", () => {
-    const node = el({ value: "[20,80]", controlled: "true" });
+    const node = el({ value: "[20,80]" });
     const before = snapshotDataset(node, ["value", "defaultValue"]);
     node.dataset.value = "[30,70]";
     expect(readUpdatedProps(node, NUMBER_LIST, before)).toEqual({ value: [30, 70] });
   });
 
   it("returns nothing when the value did not change", () => {
-    const node = el({ value: "[20,80]", controlled: "true" });
+    const node = el({ value: "[20,80]" });
     const before = snapshotDataset(node, ["value", "defaultValue"]);
     expect(readUpdatedProps(node, NUMBER_LIST, before)).toEqual({});
   });
 
   it("treats a missing snapshot as changed", () => {
-    const node = el({ value: "[5]", controlled: "true" });
+    const node = el({ value: "[5]" });
     expect(readUpdatedProps(node, NUMBER_LIST, undefined)).toEqual({ value: [5] });
   });
 
-  it("syncs a form field even when not controlled", () => {
-    const node = el({ value: "[5]", formField: "true" });
+  it("syncs when the value attr is present", () => {
+    const node = el({ value: "[5]" });
     const before = snapshotDataset(node, ["value", "defaultValue"]);
     node.dataset.value = "[6]";
     expect(readUpdatedProps(node, NUMBER_LIST, before)).toEqual({ value: [6] });
   });
 
   it("returns a changed checked value", () => {
-    const node = el({ checked: "false", controlled: "true" });
+    const node = el({ checked: "false" });
     const before = snapshotDataset(node, ["checked"]);
     node.dataset.checked = "true";
     expect(readUpdatedProps(node, CHECKED, before)).toEqual({ checked: true });

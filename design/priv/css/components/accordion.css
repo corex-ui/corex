@@ -117,10 +117,29 @@
  @apply scrollbar scrollbar--sm;
  }
 
+ @keyframes accordion-enter {
+ from {
+ opacity: 0;
+ }
+ to {
+ opacity: 1;
+ }
+ }
+
+ @keyframes accordion-exit {
+ to {
+ opacity: 0;
+ }
+ }
+
+ .accordion[data-animation="js"] [data-accordion-item-content][data-state="open"],
+ .accordion[data-animation="custom"] [data-accordion-item-content][data-state="open"] {
+ animation: accordion-enter 0.15s ease-out;
+ }
+
  .accordion[data-animation="js"] [data-accordion-item-content][data-state="closed"],
  .accordion[data-animation="custom"] [data-accordion-item-content][data-state="closed"] {
- height: 0;
- opacity: 0;
+ animation: accordion-exit 0.1s ease-in;
  overflow: hidden;
  }
 

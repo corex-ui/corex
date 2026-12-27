@@ -87,7 +87,7 @@ defmodule E2eWeb.TimerApiLive do
   end
 
   @impl true
-  def handle_event("timer_state_response", %{"id" => id} = payload, socket)
+  def handle_event("corex:timer:state-response", %{"id" => id} = payload, socket)
       when id in [@id_state_client, @id_state_js, @id_state_server] do
     running = Map.get(payload, "running")
     paused = Map.get(payload, "paused")
@@ -99,7 +99,7 @@ defmodule E2eWeb.TimerApiLive do
       "#{id}\nrunning=#{running} paused=#{paused} progress=#{progress}%\ntime=#{inspect(time)} formatted=#{inspect(formatted)}"
 
     {:noreply,
-     Corex.Toast.create(socket, "layout-toast", "timer_state_response", desc, :info,
+     Corex.Toast.create(socket, "layout-toast", "corex:timer:state-response", desc, :info,
        duration: 5000
      )}
   end

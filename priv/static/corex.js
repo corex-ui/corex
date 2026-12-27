@@ -11,7 +11,7 @@ var Corex = (() => {
   var __typeError = (msg) => {
     throw TypeError(msg);
   };
-  var __defNormalProp = (obj, key2, value) => key2 in obj ? __defProp(obj, key2, { enumerable: true, configurable: true, writable: true, value }) : obj[key2] = value;
+  var __defNormalProp = (obj, key3, value) => key3 in obj ? __defProp(obj, key3, { enumerable: true, configurable: true, writable: true, value }) : obj[key3] = value;
   var __spreadValues = (a, b) => {
     for (var prop in b || (b = {}))
       if (__hasOwnProp.call(b, prop))
@@ -45,14 +45,14 @@ var Corex = (() => {
   };
   var __copyProps = (to, from, except, desc) => {
     if (from && typeof from === "object" || typeof from === "function") {
-      for (let key2 of __getOwnPropNames(from))
-        if (!__hasOwnProp.call(to, key2) && key2 !== except)
-          __defProp(to, key2, { get: () => from[key2], enumerable: !(desc = __getOwnPropDesc(from, key2)) || desc.enumerable });
+      for (let key3 of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key3) && key3 !== except)
+          __defProp(to, key3, { get: () => from[key3], enumerable: !(desc = __getOwnPropDesc(from, key3)) || desc.enumerable });
     }
     return to;
   };
   var __toCommonJS = (mod2) => __copyProps(__defProp({}, "__esModule", { value: true }), mod2);
-  var __publicField = (obj, key2, value) => __defNormalProp(obj, typeof key2 !== "symbol" ? key2 + "" : key2, value);
+  var __publicField = (obj, key3, value) => __defNormalProp(obj, typeof key3 !== "symbol" ? key3 + "" : key3, value);
   var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
   var __async = (__this, __arguments, generator) => {
     return new Promise((resolve, reject) => {
@@ -87,30 +87,30 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-5XOOQWGS.mjs
-  function warn(...a) {
+  // ../priv/static/chunks/chunk-RBNUBLEI.mjs
+  function warn2(...a) {
     const m = a.length === 1 ? a[0] : a[1];
     if ((a.length === 2 ? a[0] : true) && true) console.warn(m);
   }
-  function invariant(...a) {
+  function invariant2(...a) {
     const m = a.length === 1 ? a[0] : a[1];
     if ((a.length === 2 ? a[0] : true) && true) throw new Error(m);
   }
-  function ensure(c, m) {
+  function ensure2(c, m) {
     if (c == null) throw new Error(m());
   }
   function ensureProps(props, keys, scope) {
     let missingKeys = [];
-    for (const key2 of keys) if (props[key2] == null) missingKeys.push(key2);
+    for (const key22 of keys) if (props[key22] == null) missingKeys.push(key22);
     if (missingKeys.length > 0) throw new Error(`[zag-js${scope ? ` > ${scope}` : ""}] missing required props: ${missingKeys.join(", ")}`);
   }
-  function match(key2, record, ...args2) {
+  function match(key22, record, ...args2) {
     var _a4;
-    if (key2 in record) {
-      const fn = record[key2];
-      return isFunction(fn) ? fn(...args2) : fn;
+    if (key22 in record) {
+      const fn = record[key22];
+      return isFunction2(fn) ? fn(...args2) : fn;
     }
-    const error = /* @__PURE__ */ new Error(`No matching key: ${JSON.stringify(key2)} in ${JSON.stringify(Object.keys(record))}`);
+    const error = /* @__PURE__ */ new Error(`No matching key: ${JSON.stringify(key22)} in ${JSON.stringify(Object.keys(record))}`);
     (_a4 = Error.captureStackTrace) == null ? void 0 : _a4.call(Error, error, match);
     throw error;
   }
@@ -118,46 +118,46 @@ var Corex = (() => {
     let result = {};
     for (let props of args2) {
       if (!props) continue;
-      for (let key2 in result) {
-        if (key2.startsWith("on") && typeof result[key2] === "function" && typeof props[key2] === "function") {
-          result[key2] = callAll(props[key2], result[key2]);
+      for (let key22 in result) {
+        if (key22.startsWith("on") && typeof result[key22] === "function" && typeof props[key22] === "function") {
+          result[key22] = callAll(props[key22], result[key22]);
           continue;
         }
-        if (key2 === "className" || key2 === "class") {
-          result[key2] = clsx(result[key2], props[key2]);
+        if (key22 === "className" || key22 === "class") {
+          result[key22] = clsx(result[key22], props[key22]);
           continue;
         }
-        if (key2 === "style") {
-          result[key2] = css(result[key2], props[key2]);
+        if (key22 === "style") {
+          result[key22] = css(result[key22], props[key22]);
           continue;
         }
-        if (key2 === "data-ownedby") {
-          result[key2] = ownedBy(result[key2], props[key2]);
+        if (key22 === "data-ownedby") {
+          result[key22] = ownedBy(result[key22], props[key22]);
           continue;
         }
-        result[key2] = props[key2] !== void 0 ? props[key2] : result[key2];
+        result[key22] = props[key22] !== void 0 ? props[key22] : result[key22];
       }
-      for (let key2 in props) if (result[key2] === void 0) result[key2] = props[key2];
+      for (let key22 in props) if (result[key22] === void 0) result[key22] = props[key22];
       const symbols = Object.getOwnPropertySymbols(props);
       for (let symbol of symbols) result[symbol] = props[symbol];
     }
     return result;
   }
-  function compact(obj) {
-    if (!isPlainObject(obj) || obj === void 0) return obj;
-    const keys = Reflect.ownKeys(obj).filter((key2) => typeof key2 === "string");
+  function compact2(obj) {
+    if (!isPlainObject2(obj) || obj === void 0) return obj;
+    const keys = Reflect.ownKeys(obj).filter((key22) => typeof key22 === "string");
     const filtered = {};
-    for (const key2 of keys) {
-      const value = obj[key2];
-      if (value !== void 0) filtered[key2] = compact(value);
+    for (const key22 of keys) {
+      const value = obj[key22];
+      if (value !== void 0) filtered[key22] = compact2(value);
     }
     return filtered;
   }
   function pick(obj, keys) {
     const filtered = {};
-    for (const key2 of keys) {
-      const value = obj[key2];
-      if (value !== void 0) filtered[key2] = value;
+    for (const key22 of keys) {
+      const value = obj[key22];
+      if (value !== void 0) filtered[key22] = value;
     }
     return filtered;
   }
@@ -165,9 +165,9 @@ var Corex = (() => {
     if (!overrides) return defaults;
     const result = __spreadValues({}, defaults);
     const source = overrides;
-    for (const key2 in source) {
-      const value = source[key2];
-      if (value !== void 0) result[key2] = value;
+    for (const key22 in source) {
+      const value = source[key22];
+      if (value !== void 0) result[key22] = value;
     }
     return result;
   }
@@ -175,12 +175,12 @@ var Corex = (() => {
     const shared5 = createCache();
     const caches = /* @__PURE__ */ new WeakMap();
     const getCache = (depArgs) => {
-      const key2 = depArgs == null ? void 0 : depArgs.refs;
-      if (!key2 || typeof key2 !== "object") return shared5;
-      let cache = caches.get(key2);
+      const key22 = depArgs == null ? void 0 : depArgs.refs;
+      if (!key22 || typeof key22 !== "object") return shared5;
+      let cache = caches.get(key22);
       if (!cache) {
         cache = createCache();
-        caches.set(key2, cache);
+        caches.set(key22, cache);
       }
       return cache;
     };
@@ -188,7 +188,7 @@ var Corex = (() => {
       var _a4;
       const cache = getCache(depArgs);
       const newDeps = getDeps(depArgs);
-      if (!(!cache.ready || newDeps.length !== cache.deps.length || newDeps.some((dep, index) => !isEqual(cache.deps[index], dep)))) return cache.result;
+      if (!(!cache.ready || newDeps.length !== cache.deps.length || newDeps.some((dep, index) => !isEqual3(cache.deps[index], dep)))) return cache.result;
       cache.ready = true;
       cache.deps = newDeps;
       cache.result = fn(newDeps, depArgs);
@@ -196,58 +196,58 @@ var Corex = (() => {
       return cache.result;
     };
   }
-  function createReplaceTracker() {
+  function createReplaceTracker2() {
     const newest = /* @__PURE__ */ new Map();
     return {
-      claim(key2) {
-        const token = Symbol(key2);
-        newest.set(key2, token);
+      claim(key22) {
+        const token = Symbol(key22);
+        newest.set(key22, token);
         return token;
       },
-      isReplaced(key2, token) {
-        return newest.get(key2) !== token;
+      isReplaced(key22, token) {
+        return newest.get(key22) !== token;
       }
     };
   }
-  function joinStatePath(parts48) {
-    return parts48.join(STATE_DELIMITER);
+  function joinStatePath2(parts47) {
+    return parts47.join(STATE_DELIMITER2);
   }
-  function isAbsoluteStatePath(value) {
-    return value.includes(STATE_DELIMITER);
+  function isAbsoluteStatePath2(value) {
+    return value.includes(STATE_DELIMITER2);
   }
-  function isExplicitAbsoluteStatePath(value) {
-    return value.startsWith(ABSOLUTE_PREFIX);
+  function isExplicitAbsoluteStatePath2(value) {
+    return value.startsWith(ABSOLUTE_PREFIX2);
   }
-  function isChildTarget(value) {
-    return value.startsWith(STATE_DELIMITER);
+  function isChildTarget2(value) {
+    return value.startsWith(STATE_DELIMITER2);
   }
-  function stripAbsolutePrefix(value) {
-    return isExplicitAbsoluteStatePath(value) ? value.slice(1) : value;
+  function stripAbsolutePrefix2(value) {
+    return isExplicitAbsoluteStatePath2(value) ? value.slice(1) : value;
   }
-  function appendStatePath(base, segment) {
-    return base ? `${base}${STATE_DELIMITER}${segment}` : segment;
+  function appendStatePath2(base, segment) {
+    return base ? `${base}${STATE_DELIMITER2}${segment}` : segment;
   }
-  function buildStateIndex(machine35) {
+  function buildStateIndex2(machine37) {
     const index = /* @__PURE__ */ new Map();
     const idIndex = /* @__PURE__ */ new Map();
     const visit = (basePath, state2) => {
       index.set(basePath, state2);
       const stateId = state2.id;
       if (stateId) {
-        if (idIndex.has(stateId)) invariant(`[zag-js] Duplicate state id: "${stateId}"`);
+        if (idIndex.has(stateId)) invariant2(`[zag-js] Duplicate state id: "${stateId}"`);
         idIndex.set(stateId, basePath);
       }
       const childStates = state2.states;
       if (!childStates) return;
-      ensure(state2.initial, () => `[zag-js] Compound state "${basePath}" has child states but no "initial" property`);
-      if (!(state2.initial in childStates)) invariant(`[zag-js] Compound state "${basePath}" has initial "${String(state2.initial)}" which is not a child state`);
+      ensure2(state2.initial, () => `[zag-js] Compound state "${basePath}" has child states but no "initial" property`);
+      if (!(state2.initial in childStates)) invariant2(`[zag-js] Compound state "${basePath}" has initial "${String(state2.initial)}" which is not a child state`);
       for (const [childKey, childState] of Object.entries(childStates)) {
         if (!childState) continue;
-        const childPath = appendStatePath(basePath, childKey);
+        const childPath = appendStatePath2(basePath, childKey);
         visit(childPath, childState);
       }
     };
-    for (const [topKey, topState] of Object.entries(machine35.states)) {
+    for (const [topKey, topState] of Object.entries(machine37.states)) {
       if (!topState) continue;
       visit(topKey, topState);
     }
@@ -256,31 +256,31 @@ var Corex = (() => {
       idIndex
     };
   }
-  function ensureStateIndex(machine35) {
-    const cached2 = stateIndexCache.get(machine35);
+  function ensureStateIndex2(machine37) {
+    const cached2 = stateIndexCache2.get(machine37);
     if (cached2) return cached2;
-    const { index, idIndex } = buildStateIndex(machine35);
-    stateIndexCache.set(machine35, index);
-    stateIdIndexCache.set(machine35, idIndex);
+    const { index, idIndex } = buildStateIndex2(machine37);
+    stateIndexCache2.set(machine37, index);
+    stateIdIndexCache2.set(machine37, idIndex);
     return index;
   }
-  function getStatePathById(machine35, stateId) {
+  function getStatePathById2(machine37, stateId) {
     var _a4;
-    ensureStateIndex(machine35);
-    return (_a4 = stateIdIndexCache.get(machine35)) == null ? void 0 : _a4.get(stateId);
+    ensureStateIndex2(machine37);
+    return (_a4 = stateIdIndexCache2.get(machine37)) == null ? void 0 : _a4.get(stateId);
   }
-  function toSegments(value) {
+  function toSegments2(value) {
     if (!value) return [];
-    return String(value).split(STATE_DELIMITER).filter(Boolean);
+    return String(value).split(STATE_DELIMITER2).filter(Boolean);
   }
-  function buildStateChain(machine35, state2) {
-    const stateIndex = ensureStateIndex(machine35);
-    const segments = toSegments(state2);
+  function buildStateChain2(machine37, state2) {
+    const stateIndex = ensureStateIndex2(machine37);
+    const segments = toSegments2(state2);
     const chain = [];
     const statePath = [];
     for (const segment of segments) {
       statePath.push(segment);
-      const path = joinStatePath(statePath);
+      const path = joinStatePath2(statePath);
       const current = stateIndex.get(path);
       if (!current) break;
       chain.push({
@@ -288,34 +288,34 @@ var Corex = (() => {
         state: current
       });
     }
-    if (isDev()) Object.freeze(chain);
+    if (isDev2()) Object.freeze(chain);
     return chain;
   }
-  function getStateChain(machine35, state2) {
-    if (!state2) return EMPTY_CHAIN;
-    let byState = chainCache.get(machine35);
-    if (!byState) chainCache.set(machine35, byState = /* @__PURE__ */ new Map());
+  function getStateChain2(machine37, state2) {
+    if (!state2) return EMPTY_CHAIN2;
+    let byState = chainCache2.get(machine37);
+    if (!byState) chainCache2.set(machine37, byState = /* @__PURE__ */ new Map());
     let chain = byState.get(state2);
     if (!chain) {
-      chain = buildStateChain(machine35, state2);
+      chain = buildStateChain2(machine37, state2);
       byState.set(state2, chain);
     }
     return chain;
   }
-  function resolveAbsoluteStateValue(machine35, value) {
-    const stateIndex = ensureStateIndex(machine35);
-    const segments = toSegments(value);
+  function resolveAbsoluteStateValue2(machine37, value) {
+    const stateIndex = ensureStateIndex2(machine37);
+    const segments = toSegments2(value);
     if (!segments.length) return value;
     const resolved = [];
     for (const segment of segments) {
       resolved.push(segment);
-      const path = joinStatePath(resolved);
+      const path = joinStatePath2(resolved);
       if (!stateIndex.has(path)) return value;
     }
-    let resolvedPath = joinStatePath(resolved);
+    let resolvedPath = joinStatePath2(resolved);
     let current = stateIndex.get(resolvedPath);
     while (current == null ? void 0 : current.initial) {
-      const nextPath = `${resolvedPath}${STATE_DELIMITER}${current.initial}`;
+      const nextPath = `${resolvedPath}${STATE_DELIMITER2}${current.initial}`;
       const nextState = stateIndex.get(nextPath);
       if (!nextState) break;
       resolvedPath = nextPath;
@@ -323,31 +323,31 @@ var Corex = (() => {
     }
     return resolvedPath;
   }
-  function hasStatePath(machine35, value) {
-    return ensureStateIndex(machine35).has(value);
+  function hasStatePath2(machine37, value) {
+    return ensureStateIndex2(machine37).has(value);
   }
-  function resolveStateValue(machine35, value, source) {
+  function resolveStateValue2(machine37, value, source) {
     const stateValue = String(value);
-    if (isExplicitAbsoluteStatePath(stateValue)) {
-      const stateId = stripAbsolutePrefix(stateValue);
-      const statePath = getStatePathById(machine35, stateId);
-      ensure(statePath, () => `[zag-js] Unknown state id: "${stateId}"`);
-      return resolveAbsoluteStateValue(machine35, statePath);
+    if (isExplicitAbsoluteStatePath2(stateValue)) {
+      const stateId = stripAbsolutePrefix2(stateValue);
+      const statePath = getStatePathById2(machine37, stateId);
+      ensure2(statePath, () => `[zag-js] Unknown state id: "${stateId}"`);
+      return resolveAbsoluteStateValue2(machine37, statePath);
     }
-    if (isChildTarget(stateValue) && source) return resolveAbsoluteStateValue(machine35, appendStatePath(source, stateValue.slice(1)));
-    if (!isAbsoluteStatePath(stateValue) && source) {
-      const sourceSegments = toSegments(source);
+    if (isChildTarget2(stateValue) && source) return resolveAbsoluteStateValue2(machine37, appendStatePath2(source, stateValue.slice(1)));
+    if (!isAbsoluteStatePath2(stateValue) && source) {
+      const sourceSegments = toSegments2(source);
       for (let index = sourceSegments.length - 1; index >= 1; index--) {
-        const candidate = appendStatePath(sourceSegments.slice(0, index).join(STATE_DELIMITER), stateValue);
-        if (hasStatePath(machine35, candidate)) return resolveAbsoluteStateValue(machine35, candidate);
+        const candidate = appendStatePath2(sourceSegments.slice(0, index).join(STATE_DELIMITER2), stateValue);
+        if (hasStatePath2(machine37, candidate)) return resolveAbsoluteStateValue2(machine37, candidate);
       }
-      if (hasStatePath(machine35, stateValue)) return resolveAbsoluteStateValue(machine35, stateValue);
+      if (hasStatePath2(machine37, stateValue)) return resolveAbsoluteStateValue2(machine37, stateValue);
     }
-    return resolveAbsoluteStateValue(machine35, stateValue);
+    return resolveAbsoluteStateValue2(machine37, stateValue);
   }
-  function findTransition(machine35, state2, eventType) {
+  function findTransition2(machine37, state2, eventType) {
     var _a4, _b, _c, _d;
-    const chain = getStateChain(machine35, state2);
+    const chain = getStateChain2(machine37, state2);
     for (let index = chain.length - 1; index >= 0; index--) {
       const transition = (_b = (_a4 = chain[index]) == null ? void 0 : _a4.state.on) == null ? void 0 : _b[eventType];
       if (transition) return {
@@ -356,14 +356,14 @@ var Corex = (() => {
       };
     }
     return {
-      transitions: (_d = machine35.on) == null ? void 0 : _d[eventType],
+      transitions: (_d = machine37.on) == null ? void 0 : _d[eventType],
       source: void 0
     };
   }
-  function getExitEnterStates(machine35, prevState, nextState, reenter) {
+  function getExitEnterStates2(machine37, prevState, nextState, reenter) {
     var _a4, _b, _c, _d;
-    const prevChain = prevState ? getStateChain(machine35, prevState) : [];
-    const nextChain = getStateChain(machine35, nextState);
+    const prevChain = prevState ? getStateChain2(machine37, prevState) : [];
+    const nextChain = getStateChain2(machine37, nextState);
     let commonIndex = 0;
     while (commonIndex < prevChain.length && commonIndex < nextChain.length && ((_a4 = prevChain[commonIndex]) == null ? void 0 : _a4.path) === ((_b = nextChain[commonIndex]) == null ? void 0 : _b.path)) commonIndex += 1;
     let exiting = prevChain.slice(commonIndex).reverse();
@@ -378,17 +378,17 @@ var Corex = (() => {
       entering
     };
   }
-  function matchesState(current, value) {
+  function matchesState2(current, value) {
     if (!current) return false;
-    return current === value || current.startsWith(`${value}${STATE_DELIMITER}`);
+    return current === value || current.startsWith(`${value}${STATE_DELIMITER2}`);
   }
-  function tagsFor(machine35, state2) {
-    let byState = tagCache.get(machine35);
-    if (!byState) tagCache.set(machine35, byState = /* @__PURE__ */ new Map());
+  function tagsFor2(machine37, state2) {
+    let byState = tagCache2.get(machine37);
+    if (!byState) tagCache2.set(machine37, byState = /* @__PURE__ */ new Map());
     let tags = byState.get(state2);
     if (!tags) {
       const set = /* @__PURE__ */ new Set();
-      for (const item of getStateChain(machine35, state2)) {
+      for (const item of getStateChain2(machine37, state2)) {
         const list = item.state.tags;
         if (list) for (const tag of list) set.add(tag);
       }
@@ -397,10 +397,10 @@ var Corex = (() => {
     }
     return tags;
   }
-  function hasTag(machine35, state2, tag) {
-    return tagsFor(machine35, state2).has(tag);
+  function hasTag2(machine37, state2, tag) {
+    return tagsFor2(machine37, state2).has(tag);
   }
-  function createGuards() {
+  function createGuards2() {
     return {
       and: (...guards2) => {
         return function andGuard(params) {
@@ -419,14 +419,14 @@ var Corex = (() => {
       }
     };
   }
-  function createMachine(config) {
-    ensureStateIndex(config);
+  function createMachine2(config) {
+    ensureStateIndex2(config);
     return config;
   }
-  function setup() {
-    return __spreadProps(__spreadValues({}, createGuards()), {
+  function setup2() {
+    return __spreadProps(__spreadValues({}, createGuards2()), {
       createMachine: (config) => {
-        return createMachine(config);
+        return createMachine2(config);
       },
       choose: (transitions) => {
         return function chooseFn({ choose: choose5 }) {
@@ -436,30 +436,30 @@ var Corex = (() => {
       }
     });
   }
-  function isRootElement(node) {
-    return ROOT_NODE_NAMES.has(getNodeName(node));
+  function isRootElement2(node) {
+    return ROOT_NODE_NAMES.has(getNodeName2(node));
   }
-  function isEditableElement(el) {
-    if (el == null || !isHTMLElement(el)) return false;
+  function isEditableElement2(el) {
+    if (el == null || !isHTMLElement2(el)) return false;
     try {
-      return isInputElement(el) && el.selectionStart != null || TEXTAREA_SELECT_REGEX.test(el.localName) || el.isContentEditable || el.getAttribute("contenteditable") === "true" || el.getAttribute("contenteditable") === "";
+      return isInputElement2(el) && el.selectionStart != null || TEXTAREA_SELECT_REGEX.test(el.localName) || el.isContentEditable || el.getAttribute("contenteditable") === "true" || el.getAttribute("contenteditable") === "";
     } catch (e) {
       return false;
     }
   }
-  function getParentElement(node) {
+  function getParentElement2(node) {
     const parentNode = node.parentNode;
-    if (isShadowRoot(parentNode)) return parentNode.host;
+    if (isShadowRoot2(parentNode)) return parentNode.host;
     return parentNode;
   }
-  function contains(parent, child) {
+  function contains2(parent, child) {
     var _a4, _b, _c;
     if (!parent || !child) return false;
-    if (!isHTMLElement(parent) || !isNode(child)) return false;
-    if (isHTMLElement(child) && parent === child) return true;
+    if (!isHTMLElement2(parent) || !isNode2(child)) return false;
+    if (isHTMLElement2(child) && parent === child) return true;
     if (parent.contains(child)) return true;
     const rootNode = (_a4 = child.getRootNode) == null ? void 0 : _a4.call(child);
-    if (rootNode && isShadowRoot(rootNode)) {
+    if (rootNode && isShadowRoot2(rootNode)) {
       let next2 = child;
       while (next2) {
         if (parent === next2) return true;
@@ -467,79 +467,79 @@ var Corex = (() => {
       }
     }
     const frameEl = (_c = (_b = child.ownerDocument) == null ? void 0 : _b.defaultView) == null ? void 0 : _c.frameElement;
-    if (frameEl && child.ownerDocument !== parent.ownerDocument) return contains(parent, frameEl);
+    if (frameEl && child.ownerDocument !== parent.ownerDocument) return contains2(parent, frameEl);
     return false;
   }
-  function getDocument(el) {
+  function getDocument2(el) {
     var _a4;
-    if (isDocument(el)) return el;
-    if (isWindow(el)) return el.document;
+    if (isDocument2(el)) return el;
+    if (isWindow2(el)) return el.document;
     return (_a4 = el == null ? void 0 : el.ownerDocument) != null ? _a4 : document;
   }
-  function getDocumentElement(el) {
-    return getDocument(el).documentElement;
+  function getDocumentElement2(el) {
+    return getDocument2(el).documentElement;
   }
-  function getWindow(el) {
+  function getWindow2(el) {
     var _a4, _b, _c;
-    if (isShadowRoot(el)) return getWindow(el.host);
-    if (isDocument(el)) return (_a4 = el.defaultView) != null ? _a4 : window;
-    if (isHTMLElement(el)) return (_c = (_b = el.ownerDocument) == null ? void 0 : _b.defaultView) != null ? _c : window;
+    if (isShadowRoot2(el)) return getWindow2(el.host);
+    if (isDocument2(el)) return (_a4 = el.defaultView) != null ? _a4 : window;
+    if (isHTMLElement2(el)) return (_c = (_b = el.ownerDocument) == null ? void 0 : _b.defaultView) != null ? _c : window;
     return window;
   }
-  function getParentNode(node) {
-    if (getNodeName(node) === "html") return node;
-    const result = node.assignedSlot || node.parentNode || isShadowRoot(node) && node.host || getDocumentElement(node);
-    return isShadowRoot(result) ? result.host : result;
+  function getParentNode2(node) {
+    if (getNodeName2(node) === "html") return node;
+    const result = node.assignedSlot || node.parentNode || isShadowRoot2(node) && node.host || getDocumentElement2(node);
+    return isShadowRoot2(result) ? result.host : result;
   }
   function getVisibleText(node) {
     let text = "";
     for (let child = node.firstChild; child; child = child.nextSibling) if (child.nodeType === TEXT_NODE) text += child.nodeValue;
-    else if (isElement(child) && !isHiddenText(child)) text += getVisibleText(child);
+    else if (isElement2(child) && !isHiddenText(child)) text += getVisibleText(child);
     return text;
   }
-  function getElementText(el) {
+  function getElementText2(el) {
     var _a4;
     const valueText = (_a4 = el.dataset) == null ? void 0 : _a4.valuetext;
     if (valueText) return valueText;
     if (isHiddenText(el)) return "";
     return getVisibleText(el).replace(WHITESPACE_RE, " ").trim() || el.getAttribute("aria-label") || "";
   }
-  function _typeof(o) {
+  function _typeof2(o) {
     "@babel/helpers - typeof";
-    return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
+    return _typeof2 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
       return typeof o2;
     } : function(o2) {
       return o2 && "function" == typeof Symbol && o2.constructor === Symbol && o2 !== Symbol.prototype ? "symbol" : typeof o2;
-    }, _typeof(o);
+    }, _typeof2(o);
   }
-  function toPrimitive(t, e) {
-    if ("object" != _typeof(t) || !t) return t;
+  function toPrimitive2(t, e) {
+    if ("object" != _typeof2(t) || !t) return t;
     var r;
     if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
       var i = r.call(t, e || "default");
-      if ("object" != _typeof(i)) return i;
+      if ("object" != _typeof2(i)) return i;
       throw new TypeError("@@toPrimitive must return a primitive value.");
     }
     return ("string" === e ? String : Number)(t);
   }
-  function toPropertyKey(t) {
-    var i = toPrimitive(t, "string");
-    return "symbol" == _typeof(i) ? i : i + "";
+  function toPropertyKey2(t) {
+    var i = toPrimitive2(t, "string");
+    return "symbol" == _typeof2(i) ? i : i + "";
   }
-  function _defineProperty(e, r, t) {
-    return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+  function _defineProperty2(e, r, t) {
+    return (r = toPropertyKey2(r)) in e ? Object.defineProperty(e, r, {
       value: t,
       enumerable: true,
       configurable: true,
       writable: true
     }) : e[r] = t, e;
   }
-  function raf(fn) {
-    const frame = AnimationFrame.create();
+  function raf2(fn) {
+    const frame = AnimationFrame3.create();
     frame.request(fn);
     return frame.cleanup;
   }
-  function nextTick(fn) {
+  function nextTick2(fn) {
     const cancels = /* @__PURE__ */ new Set();
     const request = (callback) => {
       const id = globalThis.requestAnimationFrame(callback);
@@ -551,7 +551,7 @@ var Corex = (() => {
     };
   }
   function queueBeforeEvent(el, type, cb) {
-    const cancelTimer = raf(() => {
+    const cancelTimer = raf2(() => {
       el.removeEventListener(type, exec, true);
       cb();
     });
@@ -565,7 +565,7 @@ var Corex = (() => {
     });
     return cancelTimer;
   }
-  function getActiveElement(rootNode) {
+  function getActiveElement2(rootNode) {
     let activeElement = rootNode.activeElement;
     while (activeElement == null ? void 0 : activeElement.shadowRoot) {
       const el = activeElement.shadowRoot.activeElement;
@@ -574,29 +574,29 @@ var Corex = (() => {
     }
     return activeElement;
   }
-  function isFocusOutside(activeEl, containers) {
-    if (!activeEl || activeEl === getDocument(activeEl).body) return false;
-    return !containers.some((container) => contains(container, activeEl));
+  function isFocusOutside2(activeEl, containers) {
+    if (!activeEl || activeEl === getDocument2(activeEl).body) return false;
+    return !containers.some((container) => contains2(container, activeEl));
   }
-  function isActiveElement(element) {
+  function isActiveElement2(element) {
     if (!element) return false;
-    return getActiveElement(element.getRootNode()) === element;
+    return getActiveElement2(element.getRootNode()) === element;
   }
-  function queryAll(root, selector) {
+  function queryAll2(root, selector) {
     var _a4;
     return Array.from((_a4 = root == null ? void 0 : root.querySelectorAll(selector)) != null ? _a4 : []);
   }
-  function query(root, selector) {
+  function query2(root, selector) {
     var _a4;
     return (_a4 = root == null ? void 0 : root.querySelector(selector)) != null ? _a4 : null;
   }
-  function escapeSelectorValue(value) {
-    return String(value).replace(SELECTOR_STRING_RE, (char) => char === '"' || char === "\\" ? `\\${char}` : `\\${char.charCodeAt(0).toString(16)} `);
+  function escapeSelectorValue2(value) {
+    return String(value).replace(SELECTOR_STRING_RE2, (char) => char === '"' || char === "\\" ? `\\${char}` : `\\${char.charCodeAt(0).toString(16)} `);
   }
-  function globalStore(key2, init) {
+  function globalStore(key22, init) {
     var _a4;
     const store3 = globalThis;
-    const symbol = Symbol.for(`zag-js.dom-query.${key2}`);
+    const symbol = Symbol.for(`zag-js.dom-query.${key22}`);
     return (_a4 = store3[symbol]) != null ? _a4 : store3[symbol] = init();
   }
   function normalizeOptions(options) {
@@ -614,13 +614,13 @@ var Corex = (() => {
   }
   function createSharedMutationObserver(options) {
     const config = normalizeOptions(options);
-    const key2 = JSON.stringify(config);
+    const key22 = JSON.stringify(config);
     return { observe(target, listener) {
       var _a4;
-      const win = getWindow(target);
-      if (typeof win.MutationObserver !== "function") return noop;
+      const win = getWindow2(target);
+      if (typeof win.MutationObserver !== "function") return noop2;
       const configurations = (_a4 = targets.get(target)) != null ? _a4 : /* @__PURE__ */ new Map();
-      let entry = configurations.get(key2);
+      let entry = configurations.get(key22);
       if (!entry) {
         const listeners = /* @__PURE__ */ new Set();
         const observer = new win.MutationObserver((records) => {
@@ -640,7 +640,7 @@ var Corex = (() => {
           observer,
           listeners
         };
-        configurations.set(key2, entry);
+        configurations.set(key22, entry);
         targets.set(target, configurations);
       }
       const callback = (records) => listener(records);
@@ -648,20 +648,20 @@ var Corex = (() => {
       return () => {
         if (!entry.listeners.delete(callback) || entry.listeners.size > 0) return;
         entry.observer.disconnect();
-        configurations.delete(key2);
+        configurations.delete(key22);
         if (configurations.size === 0) targets.delete(target);
       };
     } };
   }
   function whenNode(nodeOrFn, fn, options = {}) {
-    const { defer: defer2, onMissing, getRootNode: getRootNode2 } = options;
+    const { defer: defer22, onMissing, getRootNode: getRootNode2 } = options;
     const getNode = () => typeof nodeOrFn === "function" ? nodeOrFn() : nodeOrFn;
     const cleanups = [];
-    const setup2 = (node) => {
+    const setup22 = (node) => {
       if (!node) return onMissing == null ? void 0 : onMissing();
       cleanups.push(fn(node));
     };
-    if (!defer2) setup2(getNode());
+    if (!defer22) setup22(getNode());
     else {
       let cancelled = false;
       cleanups.push(() => {
@@ -671,7 +671,7 @@ var Corex = (() => {
         if (cancelled) return;
         const committed = getNode();
         if (committed) {
-          setup2(committed);
+          setup22(committed);
           return;
         }
         let settled = false;
@@ -680,14 +680,14 @@ var Corex = (() => {
           settled = true;
           stopObserving();
           cancelFrame();
-          setup2(node);
+          setup22(node);
         };
         const rootNode = getRootNode2 == null ? void 0 : getRootNode2();
         const stopObserving = rootNode ? childListObserver.observe(rootNode, () => {
           const node = getNode();
           if (node) settle(node);
-        }) : noop;
-        const cancelFrame = raf(() => settle(getNode()));
+        }) : noop2;
+        const cancelFrame = raf2(() => settle(getNode()));
         cleanups.push(stopObserving, cancelFrame);
       });
     }
@@ -695,33 +695,33 @@ var Corex = (() => {
       cleanups.forEach((fn2) => fn2 == null ? void 0 : fn2(...args2));
     };
   }
-  function getComposedPath(event) {
+  function getComposedPath2(event) {
     var _a4, _b, _c, _d;
     return (_d = (_a4 = event.composedPath) == null ? void 0 : _a4.call(event)) != null ? _d : (_c = (_b = event.nativeEvent) == null ? void 0 : _b.composedPath) == null ? void 0 : _c.call(_b);
   }
-  function getEventTarget(event) {
+  function getEventTarget2(event) {
     var _a4, _b;
-    return (_b = (_a4 = getComposedPath(event)) == null ? void 0 : _a4[0]) != null ? _b : event.target;
+    return (_b = (_a4 = getComposedPath2(event)) == null ? void 0 : _a4[0]) != null ? _b : event.target;
   }
-  function getNativeEvent(event) {
+  function getNativeEvent2(event) {
     var _a4;
     return (_a4 = event.nativeEvent) != null ? _a4 : event;
   }
-  function getInputType(event) {
-    return getNativeEvent(event).inputType;
+  function getInputType2(event) {
+    return getNativeEvent2(event).inputType;
   }
-  function addGlobalEvent(target, type, handler, options = {}) {
+  function addGlobalEvent2(target, type, handler, options = {}) {
     let byKey = registry.get(target);
     if (!byKey) {
       byKey = /* @__PURE__ */ new Map();
       registry.set(target, byKey);
     }
-    const key2 = getKey(type, options);
-    let handlers = byKey.get(key2);
+    const key22 = getKey(type, options);
+    let handlers = byKey.get(key22);
     if (!handlers) {
       const set = /* @__PURE__ */ new Set();
       handlers = set;
-      byKey.set(key2, set);
+      byKey.set(key22, set);
       const dispatch = (event) => {
         for (const fn of Array.from(set)) if (set.has(fn)) fn(event);
       };
@@ -733,11 +733,11 @@ var Corex = (() => {
     }
     handlers.add(handler);
     return () => {
-      const set = byKey.get(key2);
+      const set = byKey.get(key22);
       if (!set || !set.delete(handler) || set.size > 0) return;
       target.removeEventListener(type, nativeListeners.get(set), { capture: !!options.capture });
       nativeListeners.delete(set);
-      byKey.delete(key2);
+      byKey.delete(key22);
     };
   }
   function getPlatform() {
@@ -750,7 +750,7 @@ var Corex = (() => {
     return navigator.userAgent;
   }
   function isComposingEvent(event) {
-    return getNativeEvent(event).isComposing || event.keyCode === 229;
+    return getNativeEvent2(event).isComposing || event.keyCode === 229;
   }
   function isCtrlOrMetaKey(e) {
     if (isMac()) return e.metaKey;
@@ -762,22 +762,22 @@ var Corex = (() => {
   function getEventKey(event, options = {}) {
     var _a4;
     const { dir = "ltr", orientation = "horizontal" } = options;
-    let key2 = event.key;
-    key2 = (_a4 = keyMap[key2]) != null ? _a4 : key2;
-    if (dir === "rtl" && orientation === "horizontal" && key2 in rtlKeyMap) key2 = rtlKeyMap[key2];
-    return key2;
+    let key22 = event.key;
+    key22 = (_a4 = keyMap[key22]) != null ? _a4 : key22;
+    if (dir === "rtl" && orientation === "horizontal" && key22 in rtlKeyMap) key22 = rtlKeyMap[key22];
+    return key22;
   }
   function getEventMove(event, options = {}) {
     if (event.isComposing) return null;
-    const key2 = getEventKey(event, options);
-    if (key2 === "Home") return { bound: "min" };
-    if (key2 === "End") return { bound: "max" };
-    if (key2 === "PageUp" || key2 === "PageDown") return {
-      direction: key2 === "PageUp" ? 1 : -1,
+    const key22 = getEventKey(event, options);
+    if (key22 === "Home") return { bound: "min" };
+    if (key22 === "End") return { bound: "max" };
+    if (key22 === "PageUp" || key22 === "PageDown") return {
+      direction: key22 === "PageUp" ? 1 : -1,
       size: "large"
     };
     const { arrows = "all" } = options;
-    const direction = (arrows === "horizontal" ? 0 : key2 === "ArrowUp" ? 1 : key2 === "ArrowDown" ? -1 : 0) || (arrows === "vertical" ? 0 : key2 === "ArrowRight" ? 1 : key2 === "ArrowLeft" ? -1 : 0);
+    const direction = (arrows === "horizontal" ? 0 : key22 === "ArrowUp" ? 1 : key22 === "ArrowDown" ? -1 : 0) || (arrows === "vertical" ? 0 : key22 === "ArrowRight" ? 1 : key22 === "ArrowLeft" ? -1 : 0);
     if (!direction) return null;
     return {
       direction,
@@ -883,7 +883,7 @@ var Corex = (() => {
     const init = getModifierKeys(modifiers);
     const hasModifier = hasModifierKey(init);
     const click = () => {
-      const win = getWindow(el);
+      const win = getWindow2(el);
       if (hasModifier && isWebKit() && isMac() && !isIPad()) el.dispatchEvent(new win.KeyboardEvent("keydown", __spreadValues({
         keyIdentifier: "Enter"
       }, init)));
@@ -1022,36 +1022,36 @@ var Corex = (() => {
   function cross(o, a, b) {
     return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
   }
-  function getComputedStyle2(el) {
-    if (!styleCache.has(el)) styleCache.set(el, getWindow(el).getComputedStyle(el));
-    return styleCache.get(el);
+  function getComputedStyle3(el) {
+    if (!styleCache2.has(el)) styleCache2.set(el, getWindow2(el).getComputedStyle(el));
+    return styleCache2.get(el);
   }
-  function setStyle(el, style) {
-    if (!el) return noop;
-    const prev2 = Object.keys(style).reduce((acc, key2) => {
+  function setStyle2(el, style) {
+    if (!el) return noop2;
+    const prev2 = Object.keys(style).reduce((acc, key22) => {
       var _a4;
-      acc[key2] = (_a4 = el.style[key2]) != null ? _a4 : "";
+      acc[key22] = (_a4 = el.style[key22]) != null ? _a4 : "";
       return acc;
     }, {});
-    if (isEqual2(prev2, style)) return noop;
+    if (isEqual22(prev2, style)) return noop2;
     Object.assign(el.style, style);
     return () => {
       Object.assign(el.style, prev2);
       if (el.style.length === 0) el.removeAttribute("style");
     };
   }
-  function setStyleProperty(el, prop, value) {
-    if (!el) return noop;
+  function setStyleProperty2(el, prop, value) {
+    if (!el) return noop2;
     const prev2 = el.style.getPropertyValue(prop);
-    if (prev2 === value) return noop;
+    if (prev2 === value) return noop2;
     el.style.setProperty(prop, value);
     return () => {
       el.style.setProperty(prop, prev2);
       if (el.style.length === 0) el.removeAttribute("style");
     };
   }
-  function isEqual2(a, b) {
-    return Object.keys(a).every((key2) => a[key2] === b[key2]);
+  function isEqual22(a, b) {
+    return Object.keys(a).every((key22) => a[key22] === b[key22]);
   }
   function getElementRect(el, opts = {}) {
     return createRect(getClientRect(el, opts));
@@ -1065,7 +1065,7 @@ var Corex = (() => {
       width,
       height
     };
-    const { borderLeftWidth, borderTopWidth, borderRightWidth, borderBottomWidth } = getComputedStyle2(el);
+    const { borderLeftWidth, borderTopWidth, borderRightWidth, borderBottomWidth } = getComputedStyle3(el);
     const borderXWidth = sum(borderLeftWidth, borderRightWidth);
     const borderYWidth = sum(borderTopWidth, borderBottomWidth);
     if (excludeBorders) {
@@ -1103,7 +1103,7 @@ var Corex = (() => {
     return rect;
   }
   function waitForAnimationEnd(el, fn) {
-    const frame = AnimationFrame.create();
+    const frame = AnimationFrame3.create();
     let cancelled = false;
     const check = () => {
       const animations = getFiniteAnimations(el);
@@ -1136,64 +1136,64 @@ var Corex = (() => {
   function setAttribute(el, attr, v) {
     const prev2 = el.getAttribute(attr);
     const exists = prev2 != null;
-    if (prev2 === v) return noop;
+    if (prev2 === v) return noop2;
     el.setAttribute(attr, v);
     return () => {
       if (!exists) el.removeAttribute(attr);
       else el.setAttribute(attr, prev2);
     };
   }
-  function createScope(props) {
+  function createScope2(props) {
     const getRootNode2 = () => {
       var _a4, _b;
       return (_b = (_a4 = props.getRootNode) == null ? void 0 : _a4.call(props)) != null ? _b : document;
     };
-    const getDoc = () => getDocument(getRootNode2());
+    const getDoc = () => getDocument2(getRootNode2());
     const getWin = () => {
       var _a4;
       return (_a4 = getDoc().defaultView) != null ? _a4 : window;
     };
-    const getActiveElementFn = () => getActiveElement(getRootNode2());
+    const getActiveElementFn = () => getActiveElement2(getRootNode2());
     const getById = (id) => getRootNode2().getElementById(id);
     const queryFn = (selector) => {
       var _a4;
       return (_a4 = getRootNode2().querySelector(selector)) != null ? _a4 : null;
     };
     const queryAllFn = (selector) => Array.from(getRootNode2().querySelectorAll(selector));
-    const selectorFn = (part) => `[${part.attr}="${escapeSelectorValue(props.id)}"]`;
+    const selectorFn = (part) => `[${part.attr}="${escapeSelectorValue2(props.id)}"]`;
     return __spreadProps(__spreadValues({}, props), {
       getRootNode: getRootNode2,
       getDoc,
       getWin,
       getActiveElement: getActiveElementFn,
-      isActiveElement,
+      isActiveElement: isActiveElement2,
       getById,
       query: queryFn,
       queryAll: queryAllFn,
       selector: selectorFn
     });
   }
-  function watchEffect(deps, setup2) {
+  function watchEffect2(deps, setup22) {
     return {
-      [$watchEffect]: true,
+      [$watchEffect2]: true,
       deps,
-      setup: setup2
+      setup: setup22
     };
   }
-  function isWatchEffect(value) {
-    return typeof value === "object" && value !== null && $watchEffect in value;
+  function isWatchEffect2(value) {
+    return typeof value === "object" && value !== null && $watchEffect2 in value;
   }
-  function getRegistry() {
+  function getRegistry2() {
     var _a4;
     const store3 = globalThis;
-    (_a4 = store3[key]) != null ? _a4 : store3[key] = {
+    (_a4 = store3[key2]) != null ? _a4 : store3[key2] = {
       running: /* @__PURE__ */ new Set(),
       listeners: /* @__PURE__ */ new Set()
     };
-    return store3[key];
+    return store3[key2];
   }
-  function registerMachine(running) {
-    const registry2 = getRegistry();
+  function registerMachine2(running) {
+    const registry2 = getRegistry2();
     registry2.running.add(running);
     registry2.listeners.forEach((listener) => {
       var _a4;
@@ -1207,9 +1207,9 @@ var Corex = (() => {
       });
     };
   }
-  function createNormalizer(fn) {
-    return new Proxy({}, { get(_target, key2) {
-      if (key2 === "style") return (props) => {
+  function createNormalizer2(fn) {
+    return new Proxy({}, { get(_target, key22) {
+      if (key22 === "style") return (props) => {
         return fn({ style: props }).style;
       };
       return fn;
@@ -1226,8 +1226,8 @@ var Corex = (() => {
       listeners: {}
     });
     const { attrs: prevAttrs, handlers, listeners } = spread;
-    const setHandler = (key2, handler) => {
-      const type = key2.slice(2).toLowerCase();
+    const setHandler = (key22, handler) => {
+      const type = key22.slice(2).toLowerCase();
       handlers[type] = handler;
       if (handler && !listeners[type]) {
         listeners[type] = (event) => {
@@ -1240,15 +1240,15 @@ var Corex = (() => {
         delete listeners[type];
       }
     };
-    for (const key2 in prevAttrs) {
-      if (attrs[key2] != null) continue;
-      if (isEvent(key2)) setHandler(key2, void 0);
-      else applyAttr(node, key2, null, prevAttrs[key2]);
+    for (const key22 in prevAttrs) {
+      if (attrs[key22] != null) continue;
+      if (isEvent(key22)) setHandler(key22, void 0);
+      else applyAttr(node, key22, null, prevAttrs[key22]);
     }
-    for (const key2 in attrs) {
-      const value = attrs[key2];
-      if (isEvent(key2)) setHandler(key2, value);
-      else if (value !== prevAttrs[key2]) applyAttr(node, key2, value, prevAttrs[key2]);
+    for (const key22 in attrs) {
+      const value = attrs[key22];
+      if (isEvent(key22)) setHandler(key22, value);
+      else if (value !== prevAttrs[key22]) applyAttr(node, key22, value, prevAttrs[key22]);
     }
     spread.attrs = attrs;
     return function cleanup() {
@@ -1257,7 +1257,7 @@ var Corex = (() => {
       if (nodeSpreads.size === 0) spreads.delete(node);
     };
   }
-  function toArray(v) {
+  function toArray2(v) {
     if (v == null) return [];
     return Array.isArray(v) ? v : [v];
   }
@@ -1298,8 +1298,8 @@ var Corex = (() => {
       return [pass, fail];
     }, [[], []]);
   }
-  function createBindable(onUpdate) {
-    function bindable2(props) {
+  function createBindable2(onUpdate) {
+    function bindable22(props) {
       var _a4, _b;
       const initial = (_a4 = props().value) != null ? _a4 : props().defaultValue;
       if (props().debug) console.log(`[bindable > ${props().debug}] initial`, initial);
@@ -1319,7 +1319,7 @@ var Corex = (() => {
           var _a5;
           const params = props();
           const prev2 = params.value !== void 0 ? params.value : value;
-          const next2 = isFunction(nextValue) ? nextValue(prev2) : nextValue;
+          const next2 = isFunction2(nextValue) ? nextValue(prev2) : nextValue;
           if (params.debug) console.log(`[bindable > ${params.debug}] setValue`, {
             next: next2,
             prev: prev2
@@ -1340,9 +1340,9 @@ var Corex = (() => {
         }
       };
     }
-    bindable2.cleanup = (_fn) => {
+    bindable22.cleanup = (_fn) => {
     };
-    bindable2.ref = (defaultValue) => {
+    bindable22.ref = (defaultValue) => {
       let value = defaultValue;
       return {
         get: () => value,
@@ -1351,41 +1351,41 @@ var Corex = (() => {
         }
       };
     };
-    return bindable2;
+    return bindable22;
   }
-  function createRefs(refs) {
+  function createRefs2(refs) {
     const ref = { current: refs };
     return {
-      get(key2) {
-        return ref.current[key2];
+      get(key22) {
+        return ref.current[key22];
       },
-      set(key2, value) {
-        ref.current[key2] = value;
+      set(key22, value) {
+        ref.current[key22] = value;
       }
     };
   }
-  function mergeMachineProps(prev2, next2) {
+  function mergeMachineProps2(prev2, next2) {
     var _a4;
     if (Object.is(prev2, next2)) return prev2;
-    if (!isPlainObject(prev2) || !isPlainObject(next2)) return next2 === void 0 ? prev2 : next2;
+    if (!isPlainObject2(prev2) || !isPlainObject2(next2)) return next2 === void 0 ? prev2 : next2;
     let result = prev2;
-    const set = (key2, descriptor) => {
-      if (result === prev2) result = Object.defineProperties({}, getOwnPropertyDescriptors(prev2));
-      defineProperty(result, key2, descriptor);
+    const set = (key22, descriptor) => {
+      if (result === prev2) result = Object.defineProperties({}, getOwnPropertyDescriptors2(prev2));
+      defineProperty2(result, key22, descriptor);
     };
-    for (const [key2, descriptor] of Object.entries(getOwnPropertyDescriptors(next2))) {
+    for (const [key22, descriptor] of Object.entries(getOwnPropertyDescriptors2(next2))) {
       if (!descriptor.enumerable) continue;
       if (descriptor.get) {
-        set(key2, descriptor);
+        set(key22, descriptor);
         continue;
       }
       const nextValue = descriptor.value;
       if (nextValue === void 0) continue;
-      const prevIsGetter = !!((_a4 = getOwnPropertyDescriptor(prev2, key2)) == null ? void 0 : _a4.get);
-      const prevValue = prev2[key2];
-      const value = isPlainObject(prevValue) && isPlainObject(nextValue) ? mergeMachineProps(prevValue, nextValue) : nextValue;
+      const prevIsGetter = !!((_a4 = getOwnPropertyDescriptor2(prev2, key22)) == null ? void 0 : _a4.get);
+      const prevValue = prev2[key22];
+      const value = isPlainObject2(prevValue) && isPlainObject2(nextValue) ? mergeMachineProps2(prevValue, nextValue) : nextValue;
       if (!prevIsGetter && Object.is(prevValue, value)) continue;
-      set(key2, {
+      set(key22, {
         value,
         writable: true,
         enumerable: true,
@@ -1394,12 +1394,12 @@ var Corex = (() => {
     }
     return result;
   }
-  function hasGetters(props) {
+  function hasGetters2(props) {
     if (!props || typeof props !== "object") return false;
-    let result = getterCache.get(props);
+    let result = getterCache2.get(props);
     if (result === void 0) {
       result = Object.values(Object.getOwnPropertyDescriptors(props)).some((descriptor) => descriptor.get);
-      getterCache.set(props, result);
+      getterCache2.set(props, result);
     }
     return result;
   }
@@ -1409,6 +1409,30 @@ var Corex = (() => {
   }
   function corexPart(scope, part) {
     return { attr: `data-${scope}-${part}` };
+  }
+  function expandId(template, id, arg) {
+    var _a4, _b, _c, _d, _e;
+    const value = typeof arg === "string" || typeof arg === "number" ? String(arg) : (_c = (_b = (_a4 = arg == null ? void 0 : arg.value) != null ? _a4 : arg == null ? void 0 : arg.id) != null ? _b : arg == null ? void 0 : arg.groupId) != null ? _c : "";
+    const index = typeof arg === "number" ? String(arg) : typeof arg === "object" && arg && "index" in arg ? String((_d = arg.index) != null ? _d : "") : "";
+    const group2 = typeof arg === "object" && arg && "id" in arg ? String((_e = arg.id) != null ? _e : "") : value;
+    return template.split("{{id}}").join(id).split("{{value}}").join(value).split("{{index}}").join(index).split("{{group_id}}").join(group2);
+  }
+  function withSpecIds(scope, props) {
+    var _a4, _b, _c;
+    const id = props.id;
+    if (!id) return props;
+    const current = (_a4 = props.ids) != null ? _a4 : {};
+    const templates = (_b = SPEC_IDS[scope]) != null ? _b : {};
+    const ids = __spreadProps(__spreadValues({}, current), { root: (_c = current.root) != null ? _c : `${id}:root` });
+    for (const [part, template] of Object.entries(templates)) {
+      if (ids[part] != null) continue;
+      if (/\{\{(value|index|group_id)\}\}/.test(template)) {
+        ids[part] = (arg) => expandId(template, id, arg);
+      } else {
+        ids[part] = expandId(template, id);
+      }
+    }
+    return __spreadProps(__spreadValues({}, props), { ids });
   }
   function asAttrs(props) {
     return props;
@@ -1421,7 +1445,7 @@ var Corex = (() => {
     }
     return `#${id}`;
   }
-  function isPlainObject2(value) {
+  function isPlainObject22(value) {
     const proto = Object.getPrototypeOf(value);
     return proto === Object.prototype || proto === null;
   }
@@ -1441,7 +1465,7 @@ var Corex = (() => {
       }
       return out + "]";
     }
-    if (isPlainObject2(value)) {
+    if (isPlainObject22(value)) {
       try {
         return JSON.stringify(value, (_key, nested) => {
           if (typeof nested === "function") return void 0;
@@ -1460,11 +1484,11 @@ var Corex = (() => {
   function stableUpdatePropsKey(props) {
     const keys = Object.keys(props).sort();
     let out = "";
-    for (const key2 of keys) {
-      if (HEAVY_PROP_KEYS.has(key2)) continue;
-      const value = props[key2];
+    for (const key22 of keys) {
+      if (HEAVY_PROP_KEYS.has(key22)) continue;
+      const value = props[key22];
       if (typeof value === "function") continue;
-      out += key2;
+      out += key22;
       out += ":";
       out += stableValueKey(value);
       out += ";";
@@ -1480,8 +1504,8 @@ var Corex = (() => {
     if (fromDoc === "ltr" || fromDoc === "rtl") return fromDoc;
     return "ltr";
   }
-  function getCheckedState(element, key2) {
-    const raw = element.dataset[key2];
+  function getCheckedState(element, key22) {
+    const raw = element.dataset[key22];
     if (raw === "indeterminate") return "indeterminate";
     return raw === "true";
   }
@@ -1533,20 +1557,289 @@ var Corex = (() => {
     if (!Array.isArray(parsed)) return [];
     return parsed.filter((item) => typeof item === "string");
   }
+  function fractionDigitsForStep(step) {
+    var _a4;
+    if (!Number.isFinite(step) || step === Math.trunc(step)) {
+      return null;
+    }
+    const frac = (_a4 = step.toString().split(".")[1]) == null ? void 0 : _a4.replace(/0+$/, "");
+    if (!frac) return null;
+    return Math.min(frac.length, MAX_FRACTION_DIGITS);
+  }
+  function formatOptionsFromStep(step) {
+    const digits = fractionDigitsForStep(step);
+    if (digits === null) {
+      return { useGrouping: true };
+    }
+    return {
+      maximumFractionDigits: digits,
+      minimumFractionDigits: 0,
+      useGrouping: true
+    };
+  }
+  function mergeFormatOptions(step) {
+    return formatOptionsFromStep(step);
+  }
+  function formatSubmitOptions(step) {
+    return __spreadProps(__spreadValues({}, formatOptionsFromStep(step)), { useGrouping: false });
+  }
+  function formatSubmitValue(value, step) {
+    if (value === void 0 || value === null) return "";
+    const trimmed = String(value).trim();
+    if (trimmed === "") return "";
+    const n = typeof value === "number" ? value : Number(trimmed.replace(/,/g, ""));
+    if (Number.isNaN(n)) return trimmed.replace(/,/g, "");
+    return new Intl.NumberFormat("en-US", formatSubmitOptions(step)).format(n);
+  }
+  function resolveNumberInputSubmitValue(valueAsNumber, displayValue, step) {
+    if (valueAsNumber !== void 0 && Number.isFinite(valueAsNumber) && !Number.isNaN(valueAsNumber)) {
+      return formatSubmitValue(valueAsNumber, step);
+    }
+    const stripped = (displayValue != null ? displayValue : "").replace(/,/g, "").trim();
+    if (stripped === "") return "";
+    return formatSubmitValue(stripped, step);
+  }
+  function formatDisplayValue(value, step) {
+    if (value === void 0 || value === null) return "";
+    const trimmed = String(value).trim();
+    if (trimmed === "") return "";
+    const n = typeof value === "number" ? value : Number(trimmed.replace(/,/g, ""));
+    if (Number.isNaN(n)) return trimmed;
+    return new Intl.NumberFormat("en-US", mergeFormatOptions(step)).format(n);
+  }
   function snapshotDataset(el, keys) {
     const snap = {};
-    for (const key2 of keys) {
-      snap[key2] = el.dataset[key2];
+    for (const key22 of keys) {
+      snap[key22] = el.dataset[key22];
     }
     return snap;
   }
-  function datasetKeyChanged(before, el, key2) {
+  function datasetKeyChanged(before, el, key22) {
     if (before === void 0) return true;
-    return before[key2] !== el.dataset[key2];
+    return before[key22] !== el.dataset[key22];
   }
   function anyDatasetKeyChanged(before, el, keys) {
     if (before === void 0) return true;
-    return keys.some((key2) => datasetKeyChanged(before, el, key2));
+    return keys.some((key22) => datasetKeyChanged(before, el, key22));
+  }
+  function requireBindings(spec2, scope) {
+    if (!spec2) throw new Error(`No SPEC_BINDINGS for ${scope}`);
+    return spec2;
+  }
+  function specBind(scope, el, spec2, options = {}) {
+    return bindProps(el, requireBindings(spec2, scope), options);
+  }
+  function isControlled(el, binding) {
+    return el.dataset[binding.attr] !== void 0;
+  }
+  function isAttrPresent(el, attr) {
+    return el.dataset[attr] !== void 0;
+  }
+  function readKind(el, attr, kind) {
+    var _a4;
+    switch (kind) {
+      case "string":
+        return z(getString(el, attr));
+      case "stringList":
+        return (_a4 = getStringList(el, attr)) != null ? _a4 : [];
+      case "number": {
+        const raw = getString(el, attr);
+        if (raw === void 0 || raw.trim() === "") return null;
+        const n = Number(raw.replace(/,/g, ""));
+        return Number.isFinite(n) ? n : null;
+      }
+      case "numberList": {
+        const raw = el.dataset[attr];
+        if (raw === void 0 || raw.trim() === "") return [];
+        try {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.map(Number).filter((n) => Number.isFinite(n));
+        } catch (e) {
+          const n = Number(raw);
+          return Number.isFinite(n) ? [n] : [];
+        }
+      }
+      case "boolean":
+        return getBoolean(el, attr);
+      case "checked":
+        return getCheckedState(el, attr);
+    }
+  }
+  function bindProps(el, spec2, options = {}) {
+    var _a4, _b;
+    const out = {};
+    for (const binding of spec2.bindings) {
+      if (!binding.defaultAttr) {
+        if (el.dataset[binding.attr] === void 0 && binding.kind !== "boolean") continue;
+        let value2 = readKind(el, binding.attr, binding.kind);
+        const format2 = (_a4 = options.format) == null ? void 0 : _a4[binding.prop];
+        if (format2 && typeof value2 === "string") value2 = format2(value2);
+        if (value2 !== null && value2 !== void 0) out[binding.prop] = value2;
+        continue;
+      }
+      const controlled = isControlled(el, binding);
+      const attr = controlled ? binding.attr : binding.defaultAttr;
+      let value = readKind(el, attr, binding.kind);
+      const format = (_b = options.format) == null ? void 0 : _b[binding.prop];
+      if (format && typeof value === "string") value = format(value);
+      if (value === null || value === void 0) continue;
+      if (controlled) {
+        out[binding.prop] = value;
+      } else {
+        const name = binding.prop;
+        out[`default${name.charAt(0).toUpperCase()}${name.slice(1)}`] = value;
+      }
+    }
+    return out;
+  }
+  function readUpdatedProps(el, spec2, before, options = {}) {
+    var _a4;
+    const out = {};
+    for (const binding of spec2.bindings) {
+      if (binding.defaultAttr && !isControlled(el, binding)) continue;
+      const keys = [binding.attr, binding.defaultAttr].filter((k) => Boolean(k));
+      if (!anyDatasetKeyChanged(before, el, keys)) continue;
+      let value = readKind(el, binding.attr, binding.kind);
+      const format = (_a4 = options.format) == null ? void 0 : _a4[binding.prop];
+      if (format && typeof value === "string") value = format(value);
+      out[binding.prop] = value;
+    }
+    return out;
+  }
+  function numberFormat(step) {
+    return (raw) => formatDisplayValue(raw, step);
+  }
+  function parseDatasetValueList(raw) {
+    if (raw === void 0) return [];
+    const trimmed = raw.trim();
+    if (trimmed === "") return [];
+    if (trimmed.startsWith("[")) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed) && parsed.every((item) => typeof item === "string")) {
+          return parsed;
+        }
+        return [];
+      } catch (e) {
+        return [];
+      }
+    }
+    return trimmed.split(",").map((v) => v.trim()).filter((v) => v.length > 0);
+  }
+  function checkedChangePayload(el, details) {
+    return {
+      id: el.id,
+      checked: details.checked
+    };
+  }
+  function parseRespondTo(source) {
+    var _a4, _b, _c;
+    if (source && typeof source === "object") {
+      const o = source;
+      const raw = (_c = (_b = (_a4 = o.respond_to) != null ? _a4 : o.respondTo) != null ? _b : typeof o["respond_to"] === "string" ? o["respond_to"] : void 0) != null ? _c : typeof o["respondTo"] === "string" ? o["respondTo"] : void 0;
+      if (raw === "server" || raw === "client" || raw === "both") return raw;
+    }
+    return "server";
+  }
+  function idMatches(elId, payloadId, opts) {
+    if (payloadId === void 0 || payloadId === null || payloadId === "") {
+      return (opts == null ? void 0 : opts.broadcast) === true;
+    }
+    return elId === payloadId;
+  }
+  function readPayloadStringArray(payload) {
+    var _a4;
+    if (!payload || typeof payload !== "object") return void 0;
+    const o = payload;
+    const v = (_a4 = o.value) != null ? _a4 : o["value"];
+    if (Array.isArray(v) && v.every((x) => typeof x === "string")) return v;
+    return void 0;
+  }
+  function readPayloadVisible(payload) {
+    var _a4;
+    if (!payload || typeof payload !== "object") return void 0;
+    const o = payload;
+    const v = (_a4 = o.visible) != null ? _a4 : o["visible"];
+    if (v === true || v === "true" || v === 1) return true;
+    if (v === false || v === "false" || v === 0) return false;
+    return void 0;
+  }
+  function readPayloadId(payload) {
+    if (!payload || typeof payload !== "object") return;
+    const o = payload;
+    let generic;
+    for (const k of Object.keys(o)) {
+      const v = o[k];
+      if (typeof v !== "string" || v === "") continue;
+      if (k === "id" || k === "Id") {
+        generic = v;
+      } else if (k.includes("_id") || k.length > 2 && k.endsWith("Id")) {
+        return v;
+      }
+    }
+    return generic;
+  }
+  function readPayloadValue(payload) {
+    var _a4;
+    if (!payload || typeof payload !== "object") return "";
+    const o = payload;
+    const v = (_a4 = o.value) != null ? _a4 : o["value"];
+    if (v === void 0 || v === null) return "";
+    return String(v);
+  }
+  function notifyChange(args2) {
+    const { el, canPushServer, pushEvent, payload, serverEventName, clientEventName } = args2;
+    if (serverEventName && canPushServer) {
+      pushEvent(serverEventName, __spreadValues({}, payload));
+    }
+    if (clientEventName) {
+      el.dispatchEvent(
+        new CustomEvent(clientEventName, {
+          bubbles: true,
+          detail: payload
+        })
+      );
+    }
+  }
+  function createValueEmitter(hook, options) {
+    return (respondTo) => {
+      var _a4;
+      const payload = options.getPayload ? options.getPayload() : { id: hook.el.id, value: (_a4 = options.getValue) == null ? void 0 : _a4.call(options) };
+      emitResponse({
+        respondTo,
+        canPushServer: hook.canPushServer(),
+        pushEvent: hook.pushEvent,
+        serverEventName: options.serverEventName,
+        serverPayload: payload,
+        el: hook.el,
+        domEventName: options.domEventName,
+        domDetail: payload
+      });
+    };
+  }
+  function emitResponse(args2) {
+    const {
+      respondTo,
+      canPushServer,
+      pushEvent,
+      serverEventName,
+      serverPayload,
+      el,
+      domEventName,
+      domDetail
+    } = args2;
+    if (respondTo !== "client" && canPushServer) {
+      pushEvent(serverEventName, serverPayload);
+    }
+    if (respondTo !== "server") {
+      el.dispatchEvent(
+        new CustomEvent(domEventName, {
+          bubbles: true,
+          detail: domDetail
+        })
+      );
+    }
   }
   function createDomEventRegistry(target) {
     const entries = [];
@@ -1578,19 +1871,6 @@ var Corex = (() => {
       }
     };
   }
-  function datasetDigest(el) {
-    const keys = Object.keys(el.dataset).sort();
-    let out = "";
-    for (const key2 of keys) {
-      const value = el.dataset[key2];
-      if (value === void 0) continue;
-      out += key2;
-      out += "=";
-      out += value;
-      out += ";";
-    }
-    return out;
-  }
   function createZagLiveHook(config) {
     const componentOf = (hook) => hook[config.key];
     const withComponent = (hook, fn) => {
@@ -1614,10 +1894,10 @@ var Corex = (() => {
       },
       beforeUpdate(_toEl) {
         var _a4;
-        if (config.controlledKeys) {
-          this.beforeAttrs = snapshotDataset(this.el, config.controlledKeys);
+        const keys = keysForScope(config.scope);
+        if (keys) {
+          this.beforeAttrs = snapshotDataset(this.el, keys);
         }
-        this.propsDigest = datasetDigest(this.el);
         (_a4 = config.beforeUpdate) == null ? void 0 : _a4.call(config, this);
       },
       updated() {
@@ -1657,41 +1937,229 @@ var Corex = (() => {
       }
     };
   }
-  var isDev, isArray, isBoolean, isObjectLike, isObject, isNumber, isString, isFunction, isNull, isPromiseLike, hasProp, baseGetTag, fnToString, objectCtorString, isPlainObject, isReactElement, isVueElement, isFrameworkElement, runIfFn, cast, identity, noop, callAll, uuid, tryCatch, clsx, ownedBy, CSS_REGEX, serialize, css, hasOwn, isEqual, createCache, STATE_DELIMITER, ABSOLUTE_PREFIX, EMPTY_CHAIN, stateIndexCache, stateIdIndexCache, chainCache, tagCache, MachineStatus, INIT_STATE, ELEMENT_NODE, DOCUMENT_NODE, DOCUMENT_FRAGMENT_NODE, TEXT_NODE, isElement, isHTMLElement, isDocument, isWindow, getNodeName, ROOT_NODE_NAMES, isNode, isShadowRoot, isInputElement, isFileInputElement, isAnchorElement, isElementVisible, TEXTAREA_SELECT_REGEX, WHITESPACE_RE, isHiddenText, AnimationFrame, SELECTOR_STRING_RE, targets, childListObserver, addDomEvent, registry, nativeListeners, getKey, isDom, pt, ua, vn, IPHONE_REGEX, IPAD_REGEX, MAC_REGEX, APPLE_VENDOR_REGEX, FIREFOX_REGEX, CHROME_REGEX, WEBKIT_REGEX, ANDROID_REGEX, isTouchDevice, isIPhone, isIPad, isIos, isApple, isMac, isSafari, isFirefox, isChrome, isWebKit, isAndroid, isModifierKey, keyMap, rtlKeyMap, pageKeys, arrowKeys, floor, round, min, max, isNaN2, nan, mod, wrap, isValueWithinRange, clampValue, clampPercent, LOG_SCALE, scaleFns, getValuePercent, getPercentValue, decimalsOf, toFixedNumber, roundTo, trimFloat, snapToGrid, roundToStepPrecision, roundToDpr, snapValueToStep, snapValueToStepDirection, setValueAtIndex, getValueRanges, decimalOp, incrementValue, decrementValue, toPx, isLeftClick, isContextMenuEvent, isTouchEvent, POPUP_DIRECTION_TOLERANCE, isSizeEqual, isPointEqual, ZERO_POINT, createPoint, subtractPoints, MAX_Z_INDEX, styleCache, visuallyHiddenStyle, px, sum, Timeout, AnimationFrameTimeout, AnimationFrameInterval, Microtask, REDUCED_MOTION_QUERY, dataAttr, ariaAttr, getByOwnerId, isOwnedBy, $watchEffect, key, propMap, caseSensitiveSvgAttrs, normalizeProps, spreads, assignableProps, isEvent, getAttributeName, toCssProperty, applyStyle, applyAttr, diff, addOrRemove, bindable, defineProperty, getOwnPropertyDescriptor, getOwnPropertyDescriptors, defer, getterCache, VanillaMachine, HEAVY_PROP_KEYS, objectRefIds, nextObjectRefId, Component, DIR_VALUES, getString, getStringList, getNumber, getBoolean, getBooleanValue, generateId, REGISTRIES, createAnatomy, toKebabCase, isEmpty;
-  var init_chunk_5XOOQWGS = __esm({
-    "../priv/static/chunks/chunk-5XOOQWGS.mjs"() {
+  function keysForScope(scope) {
+    var _a4, _b;
+    if (!scope) return void 0;
+    const bindings = (_b = (_a4 = SPEC_BINDINGS[scope]) == null ? void 0 : _a4.bindings) != null ? _b : [];
+    const keys = /* @__PURE__ */ new Set();
+    for (const binding of bindings) {
+      if (!binding.defaultAttr) continue;
+      keys.add(binding.attr);
+      keys.add(binding.defaultAttr);
+    }
+    return keys.size > 0 ? [...keys] : void 0;
+  }
+  function commandEvent(scope, name) {
+    return `corex:${scope}:${name.split("_").join("-")}`;
+  }
+  function readBoundProps(scope, el, format) {
+    const bindings = requireBindings(SPEC_BINDINGS[scope], scope);
+    return __spreadValues(__spreadValues({
+      id: el.id
+    }, bindProps(el, bindings, format ? { format } : {})), el.dataset.dir !== void 0 || getDir(el) ? { dir: getDir(el) } : {});
+  }
+  function readPatchedProps(scope, el, before, format) {
+    const bindings = requireBindings(SPEC_BINDINGS[scope], scope);
+    return __spreadValues(__spreadValues({
+      id: el.id
+    }, layoutProps(el, bindings, format)), readUpdatedProps(el, bindings, before, format ? { format } : {}));
+  }
+  function layoutProps(el, bindings, format) {
+    const layout = {
+      bindings: bindings.bindings.filter((binding) => !binding.defaultAttr)
+    };
+    return __spreadValues(__spreadValues({}, bindProps(el, layout, format ? { format } : {})), el.dataset.dir !== void 0 || getDir(el) ? { dir: getDir(el) } : {});
+  }
+  function wireSpecCommands(scope, el, component, registries, hook, skip = []) {
+    var _a4;
+    const commands = (_a4 = SPEC_COMMANDS[scope]) != null ? _a4 : [];
+    const skipped = new Set(skip);
+    for (const command of commands) {
+      if (skipped.has(command.name)) continue;
+      const eventName = commandEvent(scope, command.name);
+      if (command.query) {
+        wireQuery(scope, el, component, registries, hook, command, eventName);
+        continue;
+      }
+      if (!command.api) continue;
+      registries.dom.add(eventName, (event) => {
+        applyApiCommand(el, component, command, event.detail);
+      });
+      registries.server.add(eventName, (payload) => {
+        applyApiCommand(el, component, command, payload);
+      });
+    }
+  }
+  function wireQuery(_scope, el, component, registries, hook, command, eventName) {
+    const emit = createValueEmitter(
+      {
+        el,
+        pushEvent: hook.pushEvent.bind(hook),
+        canPushServer: () => canPushEvent(hook.liveSocket)
+      },
+      {
+        getPayload: () => queryPayload(el, component, command),
+        serverEventName: `${eventName}-response`,
+        domEventName: eventName
+      }
+    );
+    registries.dom.add(eventName, (event) => {
+      emit(parseRespondTo(event.detail));
+    });
+    registries.server.add(eventName, (payload) => {
+      if (!targetsHost(el, payload)) return;
+      emit(parseRespondTo(payload));
+    });
+  }
+  function queryPayload(el, component, command) {
+    var _a4, _b;
+    const payload = { id: el.id };
+    for (const field of (_a4 = command.query) != null ? _a4 : []) {
+      payload[field] = component.api[field];
+    }
+    if (((_b = command.query) != null ? _b : []).length === 1) {
+      payload.value = component.api[command.query[0]];
+    }
+    return payload;
+  }
+  function applyApiCommand(el, component, command, payload) {
+    var _a4;
+    if (command.name === "set_checked_many") {
+      if (!payload || typeof payload !== "object") return;
+      const ids = payload.ids;
+      if (!Array.isArray(ids) || !ids.includes(el.id)) return;
+      const checked = payload.checked;
+      callApi(component, command.api, [checked]);
+      return;
+    }
+    if (!targetsHost(el, payload) && !isDomBroadcast(payload)) return;
+    const fields = (_a4 = command.payload) != null ? _a4 : [];
+    const args2 = fields.filter((field) => field !== "ids").map((field) => readPayloadField(payload, field));
+    callApi(component, command.api, args2);
+  }
+  function callApi(component, name, args2) {
+    const fromApi = component.api[name];
+    if (typeof fromApi === "function") {
+      fromApi.apply(component.api, args2);
+      return;
+    }
+    const fromComponent = component[name];
+    if (typeof fromComponent === "function") {
+      fromComponent.apply(component, args2);
+    }
+  }
+  function readPayloadField(payload, field) {
+    if (!payload || typeof payload !== "object") return void 0;
+    const record = payload;
+    if (field in record) return record[field];
+    const snake = field.replace(/[A-Z]/g, (ch) => `_${ch.toLowerCase()}`);
+    if (snake in record) return record[snake];
+    return void 0;
+  }
+  function targetsHost(el, payload) {
+    return idMatches(el.id, readPayloadId(payload), { broadcast: true });
+  }
+  function isDomBroadcast(payload) {
+    return payload == null || typeof payload === "object" && readPayloadId(payload) == null;
+  }
+  function zagHook(config) {
+    var _a4;
+    const skip = (_a4 = config.skip) != null ? _a4 : [];
+    const auto = config.commands !== false && Boolean(config.component);
+    return createZagLiveHook({
+      key: config.key,
+      scope: config.scope,
+      mount(hook, registries) {
+        var _a5, _b;
+        if (config.mount) {
+          const component2 = config.mount(hook, registries);
+          if (component2 && auto) {
+            wireSpecCommands(
+              config.scope,
+              hook.el,
+              component2,
+              registries,
+              hook,
+              skip
+            );
+          }
+          return component2;
+        }
+        if (!config.component) return;
+        const extra = (_b = (_a5 = config.props) == null ? void 0 : _a5.call(config, hook.el, hook, void 0)) != null ? _b : {};
+        const component = new config.component(hook.el, __spreadValues(__spreadValues({}, readBoundProps(config.scope, hook.el, config.format)), extra));
+        if (auto) {
+          wireSpecCommands(
+            config.scope,
+            hook.el,
+            component,
+            registries,
+            hook,
+            skip
+          );
+        }
+        return component;
+      },
+      afterInit: config.afterInit,
+      beforeUpdate: config.beforeUpdate,
+      update(hook, component) {
+        var _a5, _b;
+        if (config.update) {
+          config.update(hook, component);
+          return;
+        }
+        const extra = (_b = (_a5 = config.props) == null ? void 0 : _a5.call(config, hook.el, hook, component)) != null ? _b : {};
+        const patch = __spreadValues(__spreadValues({}, readPatchedProps(config.scope, hook.el, hook.beforeAttrs, config.format)), stripCallbacks(extra));
+        component.updateProps(patch);
+      },
+      destroy: config.destroy,
+      disconnected: config.disconnected,
+      reconnected: config.reconnected
+    });
+  }
+  function stripCallbacks(props) {
+    const out = {};
+    for (const [key22, value] of Object.entries(props)) {
+      if (typeof value === "function") continue;
+      out[key22] = value;
+    }
+    return out;
+  }
+  var isDev2, isArray2, isBoolean, isObjectLike2, isObject2, isNumber, isString2, isFunction2, isNull, isPromiseLike, hasProp2, baseGetTag2, fnToString2, objectCtorString2, isPlainObject2, isReactElement2, isVueElement2, isFrameworkElement2, runIfFn2, cast, identity2, noop2, callAll, uuid, tryCatch, clsx, ownedBy, CSS_REGEX, serialize, css, hasOwn2, isEqual3, createCache, STATE_DELIMITER2, ABSOLUTE_PREFIX2, EMPTY_CHAIN2, stateIndexCache2, stateIdIndexCache2, chainCache2, tagCache2, MachineStatus2, INIT_STATE2, ELEMENT_NODE2, DOCUMENT_NODE2, DOCUMENT_FRAGMENT_NODE2, TEXT_NODE, isElement2, isHTMLElement2, isDocument2, isWindow2, getNodeName2, ROOT_NODE_NAMES, isNode2, isShadowRoot2, isInputElement2, isFileInputElement2, isAnchorElement2, isElementVisible2, TEXTAREA_SELECT_REGEX, WHITESPACE_RE, isHiddenText, AnimationFrame3, SELECTOR_STRING_RE2, targets, childListObserver, addDomEvent2, registry, nativeListeners, getKey, isDom, pt, ua, vn, IPHONE_REGEX, IPAD_REGEX, MAC_REGEX, APPLE_VENDOR_REGEX, FIREFOX_REGEX, CHROME_REGEX, WEBKIT_REGEX, ANDROID_REGEX, isTouchDevice, isIPhone, isIPad, isIos, isApple, isMac, isSafari, isFirefox, isChrome, isWebKit, isAndroid, isModifierKey, keyMap, rtlKeyMap, pageKeys, arrowKeys, floor, round, min, max, isNaN2, nan, mod, wrap, isValueWithinRange, clampValue, clampPercent, LOG_SCALE, scaleFns, getValuePercent, getPercentValue, decimalsOf, toFixedNumber, roundTo, trimFloat, snapToGrid, roundToStepPrecision, roundToDpr, snapValueToStep, snapValueToStepDirection, setValueAtIndex, getValueRanges, decimalOp, incrementValue, decrementValue, toPx, isLeftClick, isContextMenuEvent, isTouchEvent, POPUP_DIRECTION_TOLERANCE, isSizeEqual, isPointEqual, ZERO_POINT, createPoint, subtractPoints, MAX_Z_INDEX2, styleCache2, visuallyHiddenStyle2, px, sum, Timeout3, AnimationFrameTimeout2, AnimationFrameInterval2, Microtask2, REDUCED_MOTION_QUERY, dataAttr, ariaAttr, getByOwnerId, isOwnedBy, $watchEffect2, key2, propMap2, caseSensitiveSvgAttrs2, normalizeProps2, spreads, assignableProps, isEvent, getAttributeName, toCssProperty, applyStyle, applyAttr, diff, addOrRemove, bindable2, defineProperty2, getOwnPropertyDescriptor2, getOwnPropertyDescriptors2, defer2, getterCache2, VanillaMachine2, SPEC_IDS, HEAVY_PROP_KEYS, objectRefIds, nextObjectRefId, Component, DIR_VALUES, getString, getStringList, getNumber, getBoolean, getBooleanValue, generateId, MAX_FRACTION_DIGITS, z, SPEC_BINDINGS, SPEC_COMMANDS, REGISTRIES, createAnatomy, toKebabCase, isEmpty;
+  var init_chunk_RBNUBLEI = __esm({
+    "../priv/static/chunks/chunk-RBNUBLEI.mjs"() {
       "use strict";
-      isDev = () => true;
-      isArray = (v) => Array.isArray(v);
+      isDev2 = () => true;
+      isArray2 = (v) => Array.isArray(v);
       isBoolean = (v) => v === true || v === false;
-      isObjectLike = (v) => v != null && typeof v === "object";
-      isObject = (v) => isObjectLike(v) && !isArray(v);
+      isObjectLike2 = (v) => v != null && typeof v === "object";
+      isObject2 = (v) => isObjectLike2(v) && !isArray2(v);
       isNumber = (v) => typeof v === "number" && !Number.isNaN(v);
-      isString = (v) => typeof v === "string";
-      isFunction = (v) => typeof v === "function";
+      isString2 = (v) => typeof v === "string";
+      isFunction2 = (v) => typeof v === "function";
       isNull = (v) => v == null;
-      isPromiseLike = (v) => v != null && isFunction(v.then);
-      hasProp = (obj, prop) => Object.prototype.hasOwnProperty.call(obj, prop);
-      baseGetTag = (v) => Object.prototype.toString.call(v);
-      fnToString = Function.prototype.toString;
-      objectCtorString = fnToString.call(Object);
-      isPlainObject = (v) => {
-        if (!isObjectLike(v) || baseGetTag(v) != "[object Object]" || isFrameworkElement(v)) return false;
+      isPromiseLike = (v) => v != null && isFunction2(v.then);
+      hasProp2 = (obj, prop) => Object.prototype.hasOwnProperty.call(obj, prop);
+      baseGetTag2 = (v) => Object.prototype.toString.call(v);
+      fnToString2 = Function.prototype.toString;
+      objectCtorString2 = fnToString2.call(Object);
+      isPlainObject2 = (v) => {
+        if (!isObjectLike2(v) || baseGetTag2(v) != "[object Object]" || isFrameworkElement2(v)) return false;
         const proto = Object.getPrototypeOf(v);
         if (proto === null) return true;
-        const Ctor = hasProp(proto, "constructor") && proto.constructor;
-        return typeof Ctor == "function" && Ctor instanceof Ctor && fnToString.call(Ctor) == objectCtorString;
+        const Ctor = hasProp2(proto, "constructor") && proto.constructor;
+        return typeof Ctor == "function" && Ctor instanceof Ctor && fnToString2.call(Ctor) == objectCtorString2;
       };
-      isReactElement = (x) => typeof x === "object" && x !== null && "$$typeof" in x && "props" in x;
-      isVueElement = (x) => typeof x === "object" && x !== null && "__v_isVNode" in x;
-      isFrameworkElement = (x) => isReactElement(x) || isVueElement(x);
-      runIfFn = (v, ...a) => {
+      isReactElement2 = (x) => typeof x === "object" && x !== null && "$$typeof" in x && "props" in x;
+      isVueElement2 = (x) => typeof x === "object" && x !== null && "__v_isVNode" in x;
+      isFrameworkElement2 = (x) => isReactElement2(x) || isVueElement2(x);
+      runIfFn2 = (v, ...a) => {
         var _a4;
         return (_a4 = typeof v === "function" ? v(...a) : v) != null ? _a4 : void 0;
       };
       cast = (v) => v;
-      identity = (v) => v();
-      noop = () => {
+      identity2 = (v) => v();
+      noop2 = () => {
       };
       callAll = (...fns) => (...a) => {
         fns.forEach(function(fn) {
@@ -1756,28 +2224,28 @@ var Corex = (() => {
         return res;
       };
       css = (a, b) => {
-        if (isString(a)) {
-          if (isString(b)) return `${a};${b}`;
+        if (isString2(a)) {
+          if (isString2(b)) return `${a};${b}`;
           a = serialize(a);
-        } else if (isString(b)) b = serialize(b);
+        } else if (isString2(b)) b = serialize(b);
         return Object.assign({}, a != null ? a : {}, b != null ? b : {});
       };
-      hasOwn = Object.prototype.hasOwnProperty;
-      isEqual = (a, b) => {
+      hasOwn2 = Object.prototype.hasOwnProperty;
+      isEqual3 = (a, b) => {
         if (Object.is(a, b)) return true;
         if (a == null || b == null) return false;
         if (typeof a.isEqual === "function" && typeof b.isEqual === "function") return a.isEqual(b);
         if (Array.isArray(a) && Array.isArray(b)) {
           if (a.length !== b.length) return false;
-          for (let i = 0; i < a.length; i++) if (!isEqual(a[i], b[i])) return false;
+          for (let i = 0; i < a.length; i++) if (!isEqual3(a[i], b[i])) return false;
           return true;
         }
         if (typeof a !== "object" || typeof b !== "object") return false;
         const keys = Object.keys(b);
         if (Object.keys(a).length !== keys.length) return false;
         for (let i = 0; i < keys.length; i++) {
-          const key2 = keys[i];
-          if (!hasOwn.call(a, key2) || !isEqual(a[key2], b[key2])) return false;
+          const key22 = keys[i];
+          if (!hasOwn2.call(a, key22) || !isEqual3(a[key22], b[key22])) return false;
         }
         return true;
       };
@@ -1786,31 +2254,31 @@ var Corex = (() => {
         deps: [],
         result: void 0
       });
-      STATE_DELIMITER = ".";
-      ABSOLUTE_PREFIX = "#";
-      EMPTY_CHAIN = [];
-      Object.freeze(EMPTY_CHAIN);
-      stateIndexCache = /* @__PURE__ */ new WeakMap();
-      stateIdIndexCache = /* @__PURE__ */ new WeakMap();
-      chainCache = /* @__PURE__ */ new WeakMap();
-      tagCache = /* @__PURE__ */ new WeakMap();
-      MachineStatus = /* @__PURE__ */ (function(MachineStatus2) {
-        MachineStatus2["NotStarted"] = "Not Started";
-        MachineStatus2["Started"] = "Started";
-        MachineStatus2["Stopped"] = "Stopped";
-        return MachineStatus2;
+      STATE_DELIMITER2 = ".";
+      ABSOLUTE_PREFIX2 = "#";
+      EMPTY_CHAIN2 = [];
+      Object.freeze(EMPTY_CHAIN2);
+      stateIndexCache2 = /* @__PURE__ */ new WeakMap();
+      stateIdIndexCache2 = /* @__PURE__ */ new WeakMap();
+      chainCache2 = /* @__PURE__ */ new WeakMap();
+      tagCache2 = /* @__PURE__ */ new WeakMap();
+      MachineStatus2 = /* @__PURE__ */ (function(MachineStatus22) {
+        MachineStatus22["NotStarted"] = "Not Started";
+        MachineStatus22["Started"] = "Started";
+        MachineStatus22["Stopped"] = "Stopped";
+        return MachineStatus22;
       })({});
-      INIT_STATE = "__init__";
-      ELEMENT_NODE = 1;
-      DOCUMENT_NODE = 9;
-      DOCUMENT_FRAGMENT_NODE = 11;
+      INIT_STATE2 = "__init__";
+      ELEMENT_NODE2 = 1;
+      DOCUMENT_NODE2 = 9;
+      DOCUMENT_FRAGMENT_NODE2 = 11;
       TEXT_NODE = 3;
-      isElement = (el) => isObject(el) && el.nodeType === ELEMENT_NODE && typeof el.nodeName === "string";
-      isHTMLElement = (el) => isObject(el) && el.nodeType === ELEMENT_NODE && typeof el.nodeName === "string";
-      isDocument = (el) => isObject(el) && el.nodeType === DOCUMENT_NODE;
-      isWindow = (el) => isObject(el) && el === el.window;
-      getNodeName = (node) => {
-        if (isHTMLElement(node)) return node.localName || "";
+      isElement2 = (el) => isObject2(el) && el.nodeType === ELEMENT_NODE2 && typeof el.nodeName === "string";
+      isHTMLElement2 = (el) => isObject2(el) && el.nodeType === ELEMENT_NODE2 && typeof el.nodeName === "string";
+      isDocument2 = (el) => isObject2(el) && el.nodeType === DOCUMENT_NODE2;
+      isWindow2 = (el) => isObject2(el) && el === el.window;
+      getNodeName2 = (node) => {
+        if (isHTMLElement2(node)) return node.localName || "";
         return "#document";
       };
       ROOT_NODE_NAMES = /* @__PURE__ */ new Set([
@@ -1818,23 +2286,23 @@ var Corex = (() => {
         "body",
         "#document"
       ]);
-      isNode = (el) => isObject(el) && el.nodeType !== void 0;
-      isShadowRoot = (el) => isNode(el) && el.nodeType === DOCUMENT_FRAGMENT_NODE && "host" in el;
-      isInputElement = (el) => isHTMLElement(el) && el.localName === "input";
-      isFileInputElement = (el) => isInputElement(el) && el.type === "file";
-      isAnchorElement = (el) => !!(el == null ? void 0 : el.matches("a[href]"));
-      isElementVisible = (el) => {
-        if (!isHTMLElement(el)) return false;
+      isNode2 = (el) => isObject2(el) && el.nodeType !== void 0;
+      isShadowRoot2 = (el) => isNode2(el) && el.nodeType === DOCUMENT_FRAGMENT_NODE2 && "host" in el;
+      isInputElement2 = (el) => isHTMLElement2(el) && el.localName === "input";
+      isFileInputElement2 = (el) => isInputElement2(el) && el.type === "file";
+      isAnchorElement2 = (el) => !!(el == null ? void 0 : el.matches("a[href]"));
+      isElementVisible2 = (el) => {
+        if (!isHTMLElement2(el)) return false;
         return el.offsetWidth > 0 || el.offsetHeight > 0 || el.getClientRects().length > 0;
       };
       TEXTAREA_SELECT_REGEX = /^(textarea|select)$/;
       WHITESPACE_RE = /\s+/g;
       isHiddenText = (el) => el.hasAttribute("hidden") || el.getAttribute("aria-hidden") === "true";
-      AnimationFrame = class AnimationFrame2 {
+      AnimationFrame3 = class AnimationFrame22 {
         constructor() {
-          _defineProperty(this, "id", null);
-          _defineProperty(this, "cleanupFn", void 0);
-          _defineProperty(this, "cancel", () => {
+          _defineProperty2(this, "id", null);
+          _defineProperty2(this, "cleanupFn", void 0);
+          _defineProperty2(this, "cancel", () => {
             var _a4;
             if (this.id !== null) {
               globalThis.cancelAnimationFrame(this.id);
@@ -1843,12 +2311,12 @@ var Corex = (() => {
             (_a4 = this.cleanupFn) == null ? void 0 : _a4.call(this);
             this.cleanupFn = void 0;
           });
-          _defineProperty(this, "cleanup", () => {
+          _defineProperty2(this, "cleanup", () => {
             this.cancel();
           });
         }
         static create() {
-          return new AnimationFrame2();
+          return new AnimationFrame22();
         }
         request(fn) {
           this.cancel();
@@ -1861,13 +2329,13 @@ var Corex = (() => {
           return this.id !== null;
         }
       };
-      SELECTOR_STRING_RE = /[\x00-\x1f\x7f"\\]/g;
+      SELECTOR_STRING_RE2 = /[\x00-\x1f\x7f"\\]/g;
       targets = /* @__PURE__ */ new WeakMap();
       childListObserver = /* @__PURE__ */ createSharedMutationObserver({
         childList: true,
         subtree: true
       });
-      addDomEvent = (target, eventName, handler, options) => {
+      addDomEvent2 = (target, eventName, handler, options) => {
         const node = typeof target === "function" ? target() : target;
         node == null ? void 0 : node.addEventListener(eventName, handler, options);
         return () => {
@@ -2036,9 +2504,9 @@ var Corex = (() => {
         if (!b) return a;
         return createPoint(a.x - b.x, a.y - b.y);
       };
-      MAX_Z_INDEX = 2147483647;
-      styleCache = /* @__PURE__ */ new WeakMap();
-      visuallyHiddenStyle = {
+      MAX_Z_INDEX2 = 2147483647;
+      styleCache2 = /* @__PURE__ */ new WeakMap();
+      visuallyHiddenStyle2 = {
         border: "0",
         clip: "rect(0 0 0 0)",
         height: "1px",
@@ -2052,17 +2520,17 @@ var Corex = (() => {
       };
       px = (v) => parseFloat(v.replace("px", ""));
       sum = (...vals) => vals.reduce((sum2, v) => sum2 + (v ? px(v) : 0), 0);
-      Timeout = class Timeout2 {
+      Timeout3 = class Timeout22 {
         constructor() {
-          _defineProperty(this, "id", null);
-          _defineProperty(this, "cancel", () => {
+          _defineProperty2(this, "id", null);
+          _defineProperty2(this, "cancel", () => {
             if (this.id === null) return;
             clearTimeout(this.id);
             this.id = null;
           });
         }
         static create() {
-          return new Timeout2();
+          return new Timeout22();
         }
         start(delay, fn) {
           this.cancel();
@@ -2075,17 +2543,17 @@ var Corex = (() => {
           return this.id !== null;
         }
       };
-      AnimationFrameTimeout = class AnimationFrameTimeout2 {
+      AnimationFrameTimeout2 = class AnimationFrameTimeout22 {
         constructor() {
-          _defineProperty(this, "id", null);
-          _defineProperty(this, "cancel", () => {
+          _defineProperty2(this, "id", null);
+          _defineProperty2(this, "cancel", () => {
             if (this.id === null) return;
             globalThis.cancelAnimationFrame(this.id);
             this.id = null;
           });
         }
         static create() {
-          return new AnimationFrameTimeout2();
+          return new AnimationFrameTimeout22();
         }
         start(delay, fn) {
           this.cancel();
@@ -2104,17 +2572,17 @@ var Corex = (() => {
           return this.id !== null;
         }
       };
-      AnimationFrameInterval = class AnimationFrameInterval2 {
+      AnimationFrameInterval2 = class AnimationFrameInterval22 {
         constructor() {
-          _defineProperty(this, "id", null);
-          _defineProperty(this, "cancel", () => {
+          _defineProperty2(this, "id", null);
+          _defineProperty2(this, "cancel", () => {
             if (this.id === null) return;
             globalThis.cancelAnimationFrame(this.id);
             this.id = null;
           });
         }
         static create() {
-          return new AnimationFrameInterval2();
+          return new AnimationFrameInterval22();
         }
         /** Calls `fn` with the time since the previous call */
         start(interval, fn) {
@@ -2133,15 +2601,15 @@ var Corex = (() => {
           return this.id !== null;
         }
       };
-      Microtask = class Microtask2 {
+      Microtask2 = class Microtask22 {
         constructor() {
-          _defineProperty(this, "pending", null);
-          _defineProperty(this, "cancel", () => {
+          _defineProperty2(this, "pending", null);
+          _defineProperty2(this, "cancel", () => {
             this.pending = null;
           });
         }
         static create() {
-          return new Microtask2();
+          return new Microtask22();
         }
         request(fn) {
           const queued = this.pending !== null;
@@ -2160,11 +2628,11 @@ var Corex = (() => {
       REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
       dataAttr = (guard) => guard ? "" : void 0;
       ariaAttr = (guard) => guard ? "true" : void 0;
-      getByOwnerId = (id) => `[data-ownedby~="${escapeSelectorValue(String(id))}"]`;
+      getByOwnerId = (id) => `[data-ownedby~="${escapeSelectorValue2(String(id))}"]`;
       isOwnedBy = (el, id) => !!(el == null ? void 0 : el.matches(getByOwnerId(id)));
-      $watchEffect = Symbol.for("zag.watchEffect");
-      key = Symbol.for("zag-js.machine-registry");
-      propMap = {
+      $watchEffect2 = Symbol.for("zag.watchEffect");
+      key2 = Symbol.for("zag-js.machine-registry");
+      propMap2 = {
         onFocus: "onFocusin",
         onBlur: "onFocusout",
         onChange: "onInput",
@@ -2174,15 +2642,15 @@ var Corex = (() => {
         defaultValue: "value",
         defaultChecked: "checked"
       };
-      caseSensitiveSvgAttrs = /* @__PURE__ */ new Set(["viewBox", "preserveAspectRatio"]);
-      normalizeProps = createNormalizer((props) => {
+      caseSensitiveSvgAttrs2 = /* @__PURE__ */ new Set(["viewBox", "preserveAspectRatio"]);
+      normalizeProps2 = createNormalizer2((props) => {
         var _a4;
         const result = {};
         for (const prop in props) {
           const value = props[prop];
           if (value === void 0) continue;
-          const key2 = (_a4 = propMap[prop]) != null ? _a4 : prop;
-          result[caseSensitiveSvgAttrs.has(key2) ? key2 : key2.toLowerCase()] = value;
+          const key22 = (_a4 = propMap2[prop]) != null ? _a4 : prop;
+          result[caseSensitiveSvgAttrs2.has(key22) ? key22 : key22.toLowerCase()] = value;
         }
         return result;
       });
@@ -2192,21 +2660,21 @@ var Corex = (() => {
         "checked",
         "selected"
       ]);
-      isEvent = (key2) => key2.startsWith("on");
+      isEvent = (key22) => key22.startsWith("on");
       getAttributeName = (node, name) => {
-        return (node.tagName === "svg" || node.namespaceURI === "http://www.w3.org/2000/svg") && caseSensitiveSvgAttrs.has(name) ? name : name.toLowerCase();
+        return (node.tagName === "svg" || node.namespaceURI === "http://www.w3.org/2000/svg") && caseSensitiveSvgAttrs2.has(name) ? name : name.toLowerCase();
       };
-      toCssProperty = (key2) => key2.startsWith("--") ? key2 : key2.replace(/[A-Z]/g, (match2) => `-${match2.toLowerCase()}`);
+      toCssProperty = (key22) => key22.startsWith("--") ? key22 : key22.replace(/[A-Z]/g, (match2) => `-${match2.toLowerCase()}`);
       applyStyle = (node, prevStyle, nextStyle) => {
         if (typeof nextStyle === "string") return node.setAttribute("style", nextStyle);
         if (nextStyle == null && typeof prevStyle === "string") return node.removeAttribute("style");
         const style = node.style;
         if (style == null) return;
-        for (const key2 in prevStyle) if ((nextStyle == null ? void 0 : nextStyle[key2]) == null) style.removeProperty(toCssProperty(key2));
-        for (const key2 in nextStyle) {
-          const value = nextStyle[key2];
-          if (value == null) style.removeProperty(toCssProperty(key2));
-          else style.setProperty(toCssProperty(key2), String(value));
+        for (const key22 in prevStyle) if ((nextStyle == null ? void 0 : nextStyle[key22]) == null) style.removeProperty(toCssProperty(key22));
+        for (const key22 in nextStyle) {
+          const value = nextStyle[key22];
+          if (value == null) style.removeProperty(toCssProperty(key22));
+          else style.setProperty(toCssProperty(key22), String(value));
         }
       };
       applyAttr = (node, name, value, prev2) => {
@@ -2223,11 +2691,11 @@ var Corex = (() => {
         return a.filter((t) => !set.has(t));
       };
       addOrRemove = (v, item) => v.includes(item) ? v.filter((t) => t !== item) : [...v, item];
-      bindable = createBindable();
-      ({ defineProperty, getOwnPropertyDescriptor, getOwnPropertyDescriptors } = Object);
-      defer = (fn) => queueMicrotask(fn);
-      getterCache = /* @__PURE__ */ new WeakMap();
-      VanillaMachine = class {
+      bindable2 = createBindable2();
+      ({ defineProperty: defineProperty2, getOwnPropertyDescriptor: getOwnPropertyDescriptor2, getOwnPropertyDescriptors: getOwnPropertyDescriptors2 } = Object);
+      defer2 = (fn) => queueMicrotask(fn);
+      getterCache2 = /* @__PURE__ */ new WeakMap();
+      VanillaMachine2 = class {
         start() {
           this.lifecycle.start();
         }
@@ -2237,9 +2705,9 @@ var Corex = (() => {
         updateProps(newProps) {
           this.lifecycle.updateProps(newProps);
         }
-        constructor(machine35, userProps = {}) {
+        constructor(machine37, userProps = {}) {
           var _a4, _b, _c;
-          let status = MachineStatus.NotStarted;
+          let status = MachineStatus2.NotStarted;
           let pendingEvents = [];
           let event = { type: "" };
           let previousEvent = event;
@@ -2249,19 +2717,19 @@ var Corex = (() => {
           const effects = /* @__PURE__ */ new Map();
           const trackers = [];
           let subscriptions = [];
-          const replaceTracker = createReplaceTracker();
+          const replaceTracker = createReplaceTracker2();
           let baseProps;
           const propSources = [];
-          if (isFunction(userProps)) propSources.push(userProps);
+          if (isFunction2(userProps)) propSources.push(userProps);
           else baseProps = userProps;
           const debug = (...args2) => {
-            if (machine35.debug) console.log(...args2);
+            if (machine37.debug) console.log(...args2);
           };
           const getUserProps = () => {
             let props = baseProps;
             for (const source of propSources) {
-              const next2 = runIfFn(source);
-              props = props ? mergeMachineProps(props, next2) : next2;
+              const next2 = runIfFn2(source);
+              props = props ? mergeMachineProps2(props, next2) : next2;
             }
             return props;
           };
@@ -2270,44 +2738,44 @@ var Corex = (() => {
             previous: () => previousEvent
           });
           const getState = () => __spreadProps(__spreadValues({}, state2), {
-            matches: (...values) => values.some((value) => matchesState(state2.get(), value)),
-            hasTag: (tag) => hasTag(machine35, state2.get(), tag)
+            matches: (...values) => values.some((value) => matchesState2(state2.get(), value)),
+            hasTag: (tag) => hasTag2(machine37, state2.get(), tag)
           });
           const schedule = () => {
             if (scheduled2) return;
             scheduled2 = true;
-            defer(() => {
+            defer2(() => {
               scheduled2 = false;
-              if (status !== MachineStatus.Stopped) publish();
+              if (status !== MachineStatus2.Stopped) publish();
             });
           };
-          const bindable2 = createBindable(schedule);
-          const { id, ids, getRootNode: getRootNode2 } = runIfFn(userProps);
-          const scope = createScope({
+          const bindable22 = createBindable2(schedule);
+          const { id, ids, getRootNode: getRootNode2 } = runIfFn2(userProps);
+          const scope = createScope2({
             id,
             ids,
             getRootNode: getRootNode2
           });
           let lastProps;
           let lastResolved;
-          const prop = (key2) => {
+          const prop = (key22) => {
             var _a5, _b2;
             const props = getUserProps();
-            if (props !== lastProps || hasGetters(props)) {
-              lastResolved = (_b2 = (_a5 = machine35.props) == null ? void 0 : _a5.call(machine35, {
-                props: compact(props),
+            if (props !== lastProps || hasGetters2(props)) {
+              lastResolved = (_b2 = (_a5 = machine37.props) == null ? void 0 : _a5.call(machine37, {
+                props: compact2(props),
                 scope
               })) != null ? _b2 : props;
               lastProps = props;
             }
-            return lastResolved[key2];
+            return lastResolved[key22];
           };
-          const context = (_a4 = machine35.context) == null ? void 0 : _a4.call(machine35, {
+          const context = (_a4 = machine37.context) == null ? void 0 : _a4.call(machine37, {
             prop,
-            bindable: bindable2,
+            bindable: bindable22,
             scope,
             flush(fn) {
-              defer(fn);
+              defer2(fn);
             },
             getContext: () => ctx,
             getComputed: () => computed,
@@ -2315,14 +2783,14 @@ var Corex = (() => {
             getEvent
           });
           const ctx = {
-            get: (key2) => context == null ? void 0 : context[key2].get(),
-            set: (key2, value) => context == null ? void 0 : context[key2].set(value),
-            initial: (key2) => context == null ? void 0 : context[key2].initial,
-            hash: (key2) => context == null ? void 0 : context[key2].hash(context == null ? void 0 : context[key2].get())
+            get: (key22) => context == null ? void 0 : context[key22].get(),
+            set: (key22, value) => context == null ? void 0 : context[key22].set(value),
+            initial: (key22) => context == null ? void 0 : context[key22].initial,
+            hash: (key22) => context == null ? void 0 : context[key22].hash(context == null ? void 0 : context[key22].get())
           };
-          const computed = (key2) => {
-            ensure(machine35.computed, () => true ? "[zag-js] No computed object found on machine" : "");
-            return machine35.computed[key2]({
+          const computed = (key22) => {
+            ensure2(machine37.computed, () => true ? "[zag-js] No computed object found on machine" : "");
+            return machine37.computed[key22]({
               context: ctx,
               event: getEvent(),
               prop,
@@ -2331,53 +2799,53 @@ var Corex = (() => {
               computed
             });
           };
-          const refs = createRefs((_c = (_b = machine35.refs) == null ? void 0 : _b.call(machine35, {
+          const refs = createRefs2((_c = (_b = machine37.refs) == null ? void 0 : _b.call(machine37, {
             prop,
             context: ctx
           })) != null ? _c : {});
           const getImpl = (kind, name) => {
             var _a5, _b2;
-            const fn = (_b2 = (_a5 = machine35.implementations) == null ? void 0 : _a5[kind]) == null ? void 0 : _b2[name];
-            if (!fn) warn(`[zag-js] No implementation found for ${kind.slice(0, -1)} "${JSON.stringify(name)}"`);
+            const fn = (_b2 = (_a5 = machine37.implementations) == null ? void 0 : _a5[kind]) == null ? void 0 : _b2[name];
+            if (!fn) warn2(`[zag-js] No implementation found for ${kind.slice(0, -1)} "${JSON.stringify(name)}"`);
             return fn;
           };
           const action = (keys) => {
-            const names2 = isFunction(keys) ? keys(getParams()) : keys;
+            const names2 = isFunction2(keys) ? keys(getParams()) : keys;
             if (!names2) return;
             const fns = names2.map((name) => getImpl("actions", name));
             for (const fn of fns) fn == null ? void 0 : fn(getParams());
           };
           const guard = (str) => {
             var _a5;
-            if (isFunction(str)) return str(getParams());
+            if (isFunction2(str)) return str(getParams());
             return (_a5 = getImpl("guards", str)) == null ? void 0 : _a5(getParams());
           };
-          const choose5 = (transitions) => toArray(transitions).find((t) => {
-            if (isString(t.guard)) return !!guard(t.guard);
-            if (isFunction(t.guard)) return t.guard(getParams());
+          const choose5 = (transitions) => toArray2(transitions).find((t) => {
+            if (isString2(t.guard)) return !!guard(t.guard);
+            if (isFunction2(t.guard)) return t.guard(getParams());
             return !t.guard;
           });
           const startEffects = (path, keys) => {
-            const names2 = isFunction(keys) ? keys(getParams()) : keys;
+            const names2 = isFunction2(keys) ? keys(getParams()) : keys;
             if (!names2) return;
             for (const name of names2) {
               const fn = getImpl("effects", name);
               if (!fn) continue;
               const result = fn(__spreadProps(__spreadValues({}, getParams()), {
-                watchEffect
+                watchEffect: watchEffect2
               }));
               const record = {
                 id: ++effectId,
                 path,
                 cleanup: void 0
               };
-              if (isWatchEffect(result)) {
+              if (isWatchEffect2(result)) {
                 record.deps = result.deps;
                 record.setup = result.setup;
                 const cleanup = result.setup();
-                record.cleanup = isFunction(cleanup) ? cleanup : void 0;
+                record.cleanup = isFunction2(cleanup) ? cleanup : void 0;
                 record.values = result.deps.map((d) => d());
-              } else if (isFunction(result)) record.cleanup = result;
+              } else if (isFunction2(result)) record.cleanup = result;
               effects.set(record.id, record);
             }
           };
@@ -2395,17 +2863,17 @@ var Corex = (() => {
               const deps = record.deps;
               if (!deps) continue;
               const next2 = deps.map((d) => d());
-              if (!next2.some((value, index) => !isEqual(record.values[index], value))) continue;
+              if (!next2.some((value, index) => !isEqual3(record.values[index], value))) continue;
               record.values = next2;
               (_a5 = record.cleanup) == null ? void 0 : _a5.call(record, "restart");
               const cleanup = record.setup();
-              record.cleanup = isFunction(cleanup) ? cleanup : void 0;
+              record.cleanup = isFunction2(cleanup) ? cleanup : void 0;
             }
           };
           const callTrackers = () => {
             for (const { deps, fn } of trackers) {
               const next2 = deps.map((dep) => dep());
-              if (!isEqual(fn.prev, next2)) {
+              if (!isEqual3(fn.prev, next2)) {
                 fn();
                 fn.prev = next2;
               }
@@ -2417,25 +2885,25 @@ var Corex = (() => {
             for (const fn of subscriptions) fn(this.service);
           };
           const send = (nextEvent) => {
-            if (status !== MachineStatus.Started) {
+            if (status !== MachineStatus2.Started) {
               pendingEvents == null ? void 0 : pendingEvents.push(nextEvent);
               return;
             }
-            const key2 = nextEvent == null ? void 0 : nextEvent.replaces;
-            const token = key2 ? replaceTracker.claim(key2) : void 0;
-            defer(() => {
+            const key22 = nextEvent == null ? void 0 : nextEvent.replaces;
+            const token = key22 ? replaceTracker.claim(key22) : void 0;
+            defer2(() => {
               var _a5;
               if (!nextEvent) return;
-              if (key2 && token && replaceTracker.isReplaced(key2, token)) return;
+              if (key22 && token && replaceTracker.isReplaced(key22, token)) return;
               previousEvent = event;
               event = nextEvent;
               if (true) debug("send", nextEvent);
               const currentState = state2.get();
-              const { transitions, source } = findTransition(machine35, currentState, nextEvent.type);
+              const { transitions, source } = findTransition2(machine37, currentState, nextEvent.type);
               const next2 = choose5(transitions);
               if (!next2) return;
               transition = next2;
-              const target = resolveStateValue(machine35, (_a5 = next2.target) != null ? _a5 : currentState, source);
+              const target = resolveStateValue2(machine37, (_a5 = next2.target) != null ? _a5 : currentState, source);
               if (true) debug("transition", next2);
               if (target !== currentState) state2.set(target);
               else if (next2.reenter) state2.invoke(currentState, currentState);
@@ -2459,14 +2927,14 @@ var Corex = (() => {
             },
             refs,
             computed,
-            flush: identity,
+            flush: identity2,
             scope,
             choose: choose5
           });
-          const state2 = bindable2(() => ({
-            defaultValue: resolveStateValue(machine35, machine35.initialState({ prop })),
+          const state2 = bindable22(() => ({
+            defaultValue: resolveStateValue2(machine37, machine37.initialState({ prop })),
             onChange: (nextState, prevState) => {
-              const { exiting, entering } = getExitEnterStates(machine35, prevState, nextState, transition == null ? void 0 : transition.reenter);
+              const { exiting, entering } = getExitEnterStates2(machine37, prevState, nextState, transition == null ? void 0 : transition.reenter);
               exiting.forEach((item) => stopEffects(item.path));
               exiting.forEach((item) => {
                 var _a5;
@@ -2477,9 +2945,9 @@ var Corex = (() => {
                 var _a5;
                 return startEffects(item.path, (_a5 = item.state) == null ? void 0 : _a5.effects);
               });
-              if (prevState === INIT_STATE) {
-                action(machine35.entry);
-                startEffects(INIT_STATE, machine35.effects);
+              if (prevState === INIT_STATE2) {
+                action(machine37.entry);
+                startEffects(INIT_STATE2, machine37.effects);
               }
               entering.forEach((item) => {
                 var _a5;
@@ -2498,15 +2966,15 @@ var Corex = (() => {
           let unregister;
           const start = () => {
             var _a5;
-            status = MachineStatus.Started;
+            status = MachineStatus2.Started;
             if (true) debug("initializing...");
-            state2.invoke(state2.initial, INIT_STATE);
-            (_a5 = machine35.watch) == null ? void 0 : _a5.call(machine35, getParams());
+            state2.invoke(state2.initial, INIT_STATE2);
+            (_a5 = machine37.watch) == null ? void 0 : _a5.call(machine37, getParams());
             const events = pendingEvents;
             pendingEvents = null;
             events == null ? void 0 : events.forEach((event2) => send(event2));
-            unregister = registerMachine({
-              machine: machine35,
+            unregister = registerMachine2({
+              machine: machine37,
               getService: () => this.service,
               subscribe: (fn) => this.subscribe(() => fn())
             });
@@ -2520,9 +2988,9 @@ var Corex = (() => {
             });
             effects.clear();
             transition = null;
-            action(machine35.exit);
+            action(machine37.exit);
             subscriptions = [];
-            status = MachineStatus.Stopped;
+            status = MachineStatus2.Stopped;
             if (true) debug("unmounting...");
           };
           this.subscribe = (fn) => {
@@ -2533,15 +3001,15 @@ var Corex = (() => {
             };
           };
           const updateProps = (newProps) => {
-            if (isFunction(newProps)) propSources.push(newProps);
-            else if (propSources.length === 0) baseProps = mergeMachineProps(baseProps, newProps);
+            if (isFunction2(newProps)) propSources.push(newProps);
+            else if (propSources.length === 0) baseProps = mergeMachineProps2(baseProps, newProps);
             else {
               const lastIndex = propSources.length - 1;
               const previous = propSources[lastIndex];
-              if (isFunction(previous)) {
-                const patch = mergeMachineProps({}, newProps);
+              if (isFunction2(previous)) {
+                const patch = mergeMachineProps2({}, newProps);
                 if (patch && Object.keys(patch).length > 0) propSources.push(patch);
-              } else propSources[lastIndex] = mergeMachineProps(previous, newProps);
+              } else propSources[lastIndex] = mergeMachineProps2(previous, newProps);
             }
             publish();
           };
@@ -2561,6 +3029,388 @@ var Corex = (() => {
             event: getEvent(),
             getStatus: () => status
           }) });
+        }
+      };
+      SPEC_IDS = {
+        accordion: {
+          item: "{{id}}:item:{{value}}",
+          itemContent: "{{id}}:content:{{value}}",
+          itemHeader: "{{id}}:item-header:{{value}}",
+          itemIndicator: "{{id}}:item-indicator:{{value}}",
+          itemTrigger: "{{id}}:trigger:{{value}}",
+          root: "{{id}}:root"
+        },
+        "angle-slider": {
+          control: "{{id}}:control",
+          hiddenInput: "{{id}}:input",
+          label: "{{id}}:label",
+          marker: "{{id}}:marker",
+          markerGroup: "{{id}}:marker-group",
+          root: "{{id}}:root",
+          thumb: "{{id}}:thumb",
+          track: "{{id}}:track",
+          valueText: "{{id}}:value-text"
+        },
+        avatar: {
+          fallback: "{{id}}:fallback",
+          image: "{{id}}:image",
+          root: "{{id}}:root"
+        },
+        carousel: {
+          autoplayTrigger: "{{id}}:autoplay-trigger",
+          control: "{{id}}:control",
+          indicator: "{{id}}:indicator",
+          indicatorGroup: "{{id}}:indicator-group",
+          item: "{{id}}:item:{{index}}",
+          nextTrigger: "{{id}}:next-trigger",
+          previousTrigger: "{{id}}:previous-trigger",
+          progressText: "{{id}}:progress-text",
+          root: "{{id}}:root",
+          viewport: "{{id}}:viewport"
+        },
+        checkbox: {
+          control: "{{id}}:control",
+          hiddenInput: "{{id}}:input",
+          indicator: "{{id}}:indicator",
+          label: "{{id}}:label",
+          root: "{{id}}:root"
+        },
+        clipboard: {
+          control: "{{id}}:control",
+          indicator: "{{id}}:indicator",
+          input: "{{id}}:input",
+          label: "{{id}}:label",
+          root: "{{id}}:root",
+          trigger: "{{id}}:trigger"
+        },
+        collapsible: {
+          content: "{{id}}:content",
+          indicator: "{{id}}:indicator",
+          root: "{{id}}:root",
+          trigger: "{{id}}:trigger"
+        },
+        "color-picker": {
+          area: "{{id}}:area",
+          areaBackground: "{{id}}:area-background",
+          areaThumb: "{{id}}:area-thumb",
+          channelInput: "{{id}}:channel-input:{{channel}}:{{qualifier}}",
+          channelSlider: "{{id}}:channel-slider:{{channel}}",
+          channelSliderLabel: "{{id}}:channel-slider-label:{{channel}}",
+          channelSliderThumb: "{{id}}:slider-thumb:{{channel}}",
+          channelSliderTrack: "{{id}}:channel-slider-track:{{channel}}",
+          channelSliderValueText: "{{id}}:channel-slider-value-text:{{channel}}",
+          content: "{{id}}:content",
+          control: "{{id}}:control",
+          eyeDropperTrigger: "{{id}}:eye-dropper-trigger",
+          formatSelect: "{{id}}:format-select",
+          formatTrigger: "{{id}}:format-trigger",
+          gamutOverlay: "{{id}}:gamut-overlay",
+          hiddenInput: "{{id}}:hidden-input",
+          label: "{{id}}:label",
+          positioner: "{{id}}:positioner",
+          root: "{{id}}:root",
+          swatch: "{{id}}:swatch:{{variant}}:{{value}}",
+          swatchGroup: "{{id}}:swatch-group",
+          swatchIndicator: "{{id}}:swatch-indicator",
+          swatchTrigger: "{{id}}:swatch-trigger",
+          transparencyGrid: "{{id}}:transparency-grid:{{variant}}",
+          trigger: "{{id}}:trigger",
+          valueText: "{{id}}:value-text"
+        },
+        combobox: {
+          chip: "{{id}}:chip:{{value}}",
+          chipGroup: "{{id}}:chip-group",
+          chipRemoveTrigger: "{{id}}:chip-remove-trigger",
+          clearTrigger: "{{id}}:clear-trigger",
+          content: "{{id}}:content",
+          control: "{{id}}:control",
+          empty: "{{id}}:empty",
+          hiddenInput: "{{id}}:hidden-input",
+          input: "{{id}}:input",
+          item: "{{id}}:option:{{value}}",
+          itemGroup: "{{id}}:optgroup:{{group_id}}",
+          itemGroupLabel: "{{id}}:optgroup-label:{{group_id}}",
+          itemIndicator: "{{id}}:item-indicator:{{value}}",
+          itemText: "{{id}}:item-text:{{value}}",
+          label: "{{id}}:label",
+          list: "{{id}}:list",
+          positioner: "{{id}}:positioner",
+          root: "{{id}}:root",
+          separator: "{{id}}:separator",
+          trigger: "{{id}}:trigger"
+        },
+        "date-picker": {
+          clearTrigger: "{{id}}:clear-trigger",
+          content: "{{id}}:content",
+          control: "{{id}}:control",
+          input: "{{id}}:input:{{index}}",
+          label: "{{id}}:label:{{index}}",
+          monthSelect: "{{id}}:month-select",
+          nextTrigger: "{{id}}:next:{{value}}",
+          positioner: "{{id}}:positioner",
+          presetTrigger: "{{id}}:preset-trigger",
+          previousTrigger: "{{id}}:previous:{{value}}",
+          rangeText: "{{id}}:range-text",
+          root: "{{id}}:root",
+          table: "{{id}}:table:{{value}}",
+          tableBody: "{{id}}:table-body",
+          tableCell: "{{id}}:table-cell",
+          tableCellTrigger: "{{id}}:table-cell-trigger",
+          tableHead: "{{id}}:table-head",
+          tableHeader: "{{id}}:table-header",
+          tableRow: "{{id}}:table-row",
+          trigger: "{{id}}:trigger",
+          view: "{{id}}:view",
+          viewControl: "{{id}}:view-control",
+          viewTrigger: "{{id}}:view:{{value}}",
+          yearSelect: "{{id}}:year-select"
+        },
+        dialog: {
+          backdrop: "{{id}}:backdrop",
+          closeTrigger: "{{id}}:close-trigger",
+          content: "{{id}}:content",
+          description: "{{id}}:description",
+          positioner: "{{id}}:positioner",
+          title: "{{id}}:title",
+          trigger: "{{id}}:trigger"
+        },
+        editable: {
+          input: "{{id}}:input",
+          preview: "{{id}}:preview"
+        },
+        "file-upload": {
+          clearTrigger: "{{id}}:clear-trigger",
+          dropzone: "{{id}}:dropzone",
+          hiddenInput: "{{id}}:input",
+          item: "{{id}}:item",
+          itemGroup: "{{id}}:item-group:{{group_id}}",
+          itemName: "{{id}}:item-name",
+          itemPreview: "{{id}}:item-preview",
+          itemPreviewImage: "{{id}}:item-preview-image",
+          itemRemoveTrigger: "{{id}}:item-remove-trigger",
+          itemSizeText: "{{id}}:item-size-text",
+          label: "{{id}}:label",
+          root: "{{id}}:root",
+          trigger: "{{id}}:trigger"
+        },
+        "floating-panel": {
+          body: "{{id}}:body",
+          closeTrigger: "{{id}}:close-trigger",
+          content: "{{id}}:content",
+          control: "{{id}}:control",
+          dragTrigger: "{{id}}:drag-trigger",
+          header: "{{id}}:header",
+          positioner: "{{id}}:positioner",
+          resizeTrigger: "{{id}}:resize-trigger",
+          stageTrigger: "{{id}}:stage-trigger",
+          title: "{{id}}:title",
+          trigger: "{{id}}:trigger"
+        },
+        listbox: {
+          content: "{{id}}:content",
+          empty: "{{id}}:empty",
+          input: "{{id}}:input",
+          item: "{{id}}:item:{{value}}",
+          itemGroup: "{{id}}:item-group:{{group_id}}",
+          itemGroupLabel: "{{id}}:item-group-label:{{group_id}}",
+          itemIndicator: "{{id}}:item-indicator:{{value}}",
+          itemText: "{{id}}:item-text:{{value}}",
+          label: "{{id}}:label",
+          list: "{{id}}:list",
+          root: "{{id}}:root",
+          valueText: "{{id}}:value-text"
+        },
+        marquee: {
+          content: "{{id}}:content:{{index}}",
+          edge: "{{id}}:edge",
+          item: "{{id}}:item",
+          root: "{{id}}:root",
+          viewport: "{{id}}:viewport"
+        },
+        menu: {
+          arrow: "{{id}}:arrow",
+          arrowTip: "{{id}}:arrow-tip",
+          content: "{{id}}:content",
+          contextTrigger: "{{id}}:context-trigger",
+          empty: "{{id}}:empty",
+          indicator: "{{id}}:indicator",
+          input: "{{id}}:input",
+          item: "{{id}}:{{value}}",
+          itemGroup: "{{id}}:group:{{group_id}}",
+          itemGroupLabel: "{{id}}:group-label:{{group_id}}",
+          itemIndicator: "{{id}}:item-indicator:{{value}}",
+          itemText: "{{id}}:item-text:{{value}}",
+          list: "{{id}}:list",
+          positioner: "{{id}}:positioner",
+          separator: "{{id}}:separator",
+          trigger: "{{id}}:trigger",
+          triggerItem: "{{id}}:trigger-item",
+          viewport: "{{id}}:viewport"
+        },
+        "number-input": {
+          control: "{{id}}:control",
+          decrementTrigger: "{{id}}:decrement-trigger",
+          hiddenInput: "{{id}}:hidden-input",
+          incrementTrigger: "{{id}}:increment-trigger",
+          input: "{{id}}:input",
+          label: "{{id}}:label",
+          root: "{{id}}:root",
+          scrubber: "{{id}}:scrubber",
+          scrubberCursor: "{{id}}:scrubber-cursor",
+          valueText: "{{id}}:value-text"
+        },
+        pagination: {
+          ellipsis: "{{id}}:ellipsis:{{index}}",
+          firstTrigger: "{{id}}:first-trigger",
+          item: "{{id}}:item:{{value}}",
+          lastTrigger: "{{id}}:last-trigger",
+          nextTrigger: "{{id}}:next-trigger",
+          previousTrigger: "{{id}}:previous-trigger",
+          root: "{{id}}:root"
+        },
+        "password-input": {
+          control: "{{id}}:control",
+          indicator: "{{id}}:indicator",
+          input: "{{id}}:input",
+          label: "{{id}}:label",
+          root: "{{id}}:root",
+          visibilityTrigger: "{{id}}:visibility-trigger"
+        },
+        "pin-input": {
+          control: "{{id}}:control",
+          hiddenInput: "{{id}}:hidden",
+          input: "{{id}}:{{index}}",
+          label: "{{id}}:label",
+          root: "{{id}}:root"
+        },
+        "radio-group": {
+          hiddenInput: "{{id}}:radio-input:{{value}}",
+          item: "{{id}}:radio:{{value}}",
+          itemControl: "{{id}}:item-control:{{value}}",
+          itemText: "{{id}}:radio-label:{{value}}",
+          label: "{{id}}:label",
+          root: "{{id}}:root"
+        },
+        select: {
+          clearTrigger: "{{id}}:clear-trigger",
+          content: "{{id}}:content",
+          control: "{{id}}:control",
+          empty: "{{id}}:empty",
+          hiddenSelect: "{{id}}:select",
+          indicator: "{{id}}:indicator",
+          input: "{{id}}:input",
+          item: "{{id}}:option:{{value}}",
+          itemGroup: "{{id}}:optgroup:{{group_id}}",
+          itemGroupLabel: "{{id}}:optgroup-label:{{group_id}}",
+          itemIndicator: "{{id}}:item-indicator:{{value}}",
+          itemText: "{{id}}:item-text:{{value}}",
+          label: "{{id}}:label",
+          list: "{{id}}:list",
+          positioner: "{{id}}:positioner",
+          root: "{{id}}:root",
+          scrollArrow: "{{id}}:scroll-arrow",
+          trigger: "{{id}}:trigger",
+          valueText: "{{id}}:value-text"
+        },
+        "signature-pad": {
+          clearTrigger: "{{id}}:clear-trigger",
+          control: "{{id}}:control",
+          guide: "{{id}}:guide",
+          hiddenInput: "{{id}}:input",
+          label: "{{id}}:label",
+          root: "{{id}}:root",
+          segment: "{{id}}:segment",
+          segmentPath: "{{id}}:segment-path"
+        },
+        slider: {
+          control: "{{id}}:control",
+          draggingIndicator: "{{id}}:dragging-indicator",
+          hiddenInput: "{{id}}:input:{{index}}",
+          label: "{{id}}:label",
+          marker: "{{id}}:marker",
+          markerGroup: "{{id}}:marker-group",
+          range: "{{id}}:range",
+          root: "{{id}}:root",
+          thumb: "{{id}}:thumb:{{index}}",
+          track: "{{id}}:track",
+          valueText: "{{id}}:value-text"
+        },
+        switch: {
+          control: "{{id}}:control",
+          hiddenInput: "{{id}}:input",
+          label: "{{id}}:label",
+          root: "{{id}}:root",
+          thumb: "{{id}}:thumb"
+        },
+        tabs: {
+          content: "{{id}}:content:{{value}}",
+          indicator: "{{id}}:indicator",
+          list: "{{id}}:list",
+          root: "{{id}}:root",
+          trigger: "{{id}}:trigger:{{value}}"
+        },
+        "tags-input": {
+          clearTrigger: "{{id}}:clear-trigger",
+          control: "{{id}}:control",
+          hiddenInput: "{{id}}:hidden-input",
+          input: "{{id}}:input",
+          item: "{{id}}:item:{{index}}",
+          itemInput: "{{id}}:tag:{{value}}:{{index}}-input",
+          itemPreview: "{{id}}:tag:{{value}}:{{index}}",
+          itemRemoveTrigger: "{{id}}:item-remove-trigger:{{index}}",
+          itemText: "{{id}}:item-text:{{index}}",
+          label: "{{id}}:label",
+          root: "{{id}}:root"
+        },
+        timer: {
+          actionTrigger: "{{id}}:action-trigger",
+          area: "{{id}}:area",
+          control: "{{id}}:control",
+          item: "{{id}}:item:{{value}}",
+          itemLabel: "{{id}}:item-label",
+          itemValue: "{{id}}:item-value:{{value}}",
+          root: "{{id}}:root",
+          separator: "{{id}}:separator"
+        },
+        toast: {
+          actionTrigger: "{{id}}:action-trigger",
+          closeTrigger: "{{id}}:close-trigger",
+          content: "{{id}}:content",
+          description: "{{id}}:description",
+          group: "{{id}}:group",
+          root: "{{id}}:root",
+          title: "{{id}}:title"
+        },
+        toggle: {
+          indicator: "{{id}}:indicator",
+          root: "{{id}}:root"
+        },
+        "toggle-group": {
+          item: "{{id}}:{{value}}",
+          root: "{{id}}:root"
+        },
+        tooltip: {
+          arrow: "{{id}}:arrow",
+          arrowTip: "{{id}}:arrow-tip",
+          content: "{{id}}:content",
+          positioner: "{{id}}:positioner",
+          trigger: "{{id}}:trigger",
+          viewport: "{{id}}:viewport"
+        },
+        "tree-view": {
+          cell: "{{id}}:cell:{{value}}",
+          indentGuide: "{{id}}:indent-guide:{{value}}",
+          label: "{{id}}:label",
+          node: "{{id}}:node:{{value}}",
+          nodeCheckbox: "{{id}}:node-checkbox:{{value}}",
+          nodeExpandTrigger: "{{id}}:node-expand-trigger:{{value}}",
+          nodeGroup: "{{id}}:node-group:{{value}}",
+          nodeGroupContent: "{{id}}:node-group-content:{{value}}",
+          nodeIndicator: "{{id}}:node-indicator:{{value}}",
+          nodeRenameInput: "{{id}}:rename-input:{{value}}",
+          nodeText: "{{id}}:node-text:{{value}}",
+          root: "{{id}}:root",
+          tree: "{{id}}:tree"
         }
       };
       HEAVY_PROP_KEYS = /* @__PURE__ */ new Set(["collection"]);
@@ -2623,14 +3473,14 @@ var Corex = (() => {
           return root.querySelector(partSelector(part, (_b = options == null ? void 0 : options.direct) != null ? _b : false));
         }
         updateProps(props, opts) {
-          const key2 = stableUpdatePropsKey(props);
-          if (!(opts == null ? void 0 : opts.force) && key2 === this.lastUpdatePropsKey) return false;
-          this.lastUpdatePropsKey = key2;
+          const key22 = stableUpdatePropsKey(props);
+          if (!(opts == null ? void 0 : opts.force) && key22 === this.lastUpdatePropsKey) return false;
+          this.lastUpdatePropsKey = key22;
           this.machine.updateProps(props);
           return true;
         }
         zagConnect(connectFn) {
-          return connectFn(this.machine.service, normalizeProps);
+          return connectFn(this.machine.service, normalizeProps2);
         }
       };
       DIR_VALUES = ["ltr", "rtl"];
@@ -2668,9 +3518,9 @@ var Corex = (() => {
       };
       getBoolean = (element, attrName) => {
         const dashName = attrName.replace(/([A-Z])/g, "-$1").toLowerCase();
-        const key2 = `data-${dashName}`;
-        if (!element.hasAttribute(key2)) return false;
-        const raw = element.getAttribute(key2);
+        const key22 = `data-${dashName}`;
+        if (!element.hasAttribute(key22)) return false;
+        const raw = element.getAttribute(key22);
         if (raw === "false" || raw === "0") return false;
         return true;
       };
@@ -2682,17 +3532,2568 @@ var Corex = (() => {
         if (element == null ? void 0 : element.id) return element.id;
         return `${fallbackId}-${Math.random().toString(36).substring(2, 9)}`;
       };
+      MAX_FRACTION_DIGITS = 10;
+      z = (s) => s === void 0 ? null : s;
+      SPEC_BINDINGS = {
+        accordion: {
+          bindings: [
+            {
+              prop: "collapsible",
+              attr: "collapsible",
+              kind: "boolean"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "hiddenUntilFound",
+              attr: "hiddenUntilFound",
+              kind: "boolean"
+            },
+            {
+              prop: "multiple",
+              attr: "multiple",
+              kind: "boolean"
+            },
+            {
+              prop: "orientation",
+              attr: "orientation",
+              kind: "string"
+            },
+            {
+              prop: "value",
+              attr: "value",
+              kind: "stringList",
+              defaultAttr: "defaultValue"
+            }
+          ]
+        },
+        "angle-slider": {
+          bindings: [
+            {
+              prop: "aria-label",
+              attr: "aria-label",
+              kind: "string"
+            },
+            {
+              prop: "aria-labelledby",
+              attr: "aria-labelledby",
+              kind: "string"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "invalid",
+              attr: "invalid",
+              kind: "boolean"
+            },
+            {
+              prop: "name",
+              attr: "name",
+              kind: "string"
+            },
+            {
+              prop: "readOnly",
+              attr: "readonly",
+              kind: "boolean"
+            },
+            {
+              prop: "step",
+              attr: "step",
+              kind: "number"
+            },
+            {
+              prop: "value",
+              attr: "value",
+              kind: "number",
+              defaultAttr: "defaultValue"
+            }
+          ]
+        },
+        avatar: {
+          bindings: [
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            }
+          ]
+        },
+        carousel: {
+          bindings: [
+            {
+              prop: "allowMouseDrag",
+              attr: "allowMouseDrag",
+              kind: "boolean"
+            },
+            {
+              prop: "autoSize",
+              attr: "autoSize",
+              kind: "boolean"
+            },
+            {
+              prop: "count",
+              attr: "count",
+              kind: "number"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "loop",
+              attr: "loop",
+              kind: "boolean"
+            },
+            {
+              prop: "orientation",
+              attr: "orientation",
+              kind: "string"
+            },
+            {
+              prop: "page",
+              attr: "page",
+              kind: "number",
+              defaultAttr: "defaultPage"
+            },
+            {
+              prop: "playing",
+              attr: "playing",
+              kind: "boolean",
+              defaultAttr: "defaultPlaying"
+            },
+            {
+              prop: "slidesPerMove",
+              attr: "slidesPerMove",
+              kind: "string"
+            },
+            {
+              prop: "slidesPerPage",
+              attr: "slidesPerPage",
+              kind: "number"
+            },
+            {
+              prop: "snapType",
+              attr: "snapType",
+              kind: "string"
+            },
+            {
+              prop: "spacing",
+              attr: "spacing",
+              kind: "string"
+            }
+          ]
+        },
+        checkbox: {
+          bindings: [
+            {
+              prop: "checked",
+              attr: "checked",
+              kind: "checked",
+              defaultAttr: "defaultChecked"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "form",
+              attr: "form",
+              kind: "string"
+            },
+            {
+              prop: "invalid",
+              attr: "invalid",
+              kind: "boolean"
+            },
+            {
+              prop: "name",
+              attr: "name",
+              kind: "string"
+            },
+            {
+              prop: "readOnly",
+              attr: "readonly",
+              kind: "boolean"
+            },
+            {
+              prop: "required",
+              attr: "required",
+              kind: "boolean"
+            },
+            {
+              prop: "value",
+              attr: "value",
+              kind: "string"
+            }
+          ]
+        },
+        clipboard: {
+          bindings: [
+            {
+              prop: "timeout",
+              attr: "timeout",
+              kind: "number"
+            },
+            {
+              prop: "value",
+              attr: "value",
+              kind: "string",
+              defaultAttr: "defaultValue"
+            }
+          ]
+        },
+        collapsible: {
+          bindings: [
+            {
+              prop: "collapsedHeight",
+              attr: "collapsedHeight",
+              kind: "string"
+            },
+            {
+              prop: "collapsedWidth",
+              attr: "collapsedWidth",
+              kind: "string"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "hiddenUntilFound",
+              attr: "hiddenUntilFound",
+              kind: "boolean"
+            },
+            {
+              prop: "open",
+              attr: "open",
+              kind: "boolean",
+              defaultAttr: "defaultOpen"
+            }
+          ]
+        },
+        "color-picker": {
+          bindings: [
+            {
+              prop: "closeOnSelect",
+              attr: "closeOnSelect",
+              kind: "boolean"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "format",
+              attr: "format",
+              kind: "string",
+              defaultAttr: "defaultFormat"
+            },
+            {
+              prop: "inline",
+              attr: "inline",
+              kind: "boolean"
+            },
+            {
+              prop: "invalid",
+              attr: "invalid",
+              kind: "boolean"
+            },
+            {
+              prop: "locale",
+              attr: "locale",
+              kind: "string"
+            },
+            {
+              prop: "name",
+              attr: "name",
+              kind: "string"
+            },
+            {
+              prop: "open",
+              attr: "open",
+              kind: "boolean",
+              defaultAttr: "defaultOpen"
+            },
+            {
+              prop: "parentId",
+              attr: "parentId",
+              kind: "string"
+            },
+            {
+              prop: "readOnly",
+              attr: "readonly",
+              kind: "boolean"
+            },
+            {
+              prop: "required",
+              attr: "required",
+              kind: "boolean"
+            },
+            {
+              prop: "value",
+              attr: "value",
+              kind: "string",
+              defaultAttr: "defaultValue"
+            }
+          ]
+        },
+        combobox: {
+          bindings: [
+            {
+              prop: "allowCustomValue",
+              attr: "allowCustomValue",
+              kind: "boolean"
+            },
+            {
+              prop: "autoFocus",
+              attr: "autoFocus",
+              kind: "boolean"
+            },
+            {
+              prop: "autoHighlight",
+              attr: "autoHighlight",
+              kind: "boolean"
+            },
+            {
+              prop: "closeOnSelect",
+              attr: "closeOnSelect",
+              kind: "boolean"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "form",
+              attr: "form",
+              kind: "string"
+            },
+            {
+              prop: "highlightedValue",
+              attr: "highlightedValue",
+              kind: "string",
+              defaultAttr: "defaultHighlightedValue"
+            },
+            {
+              prop: "inline",
+              attr: "inline",
+              kind: "boolean"
+            },
+            {
+              prop: "inputValue",
+              attr: "inputValue",
+              kind: "string",
+              defaultAttr: "defaultInputValue"
+            },
+            {
+              prop: "invalid",
+              attr: "invalid",
+              kind: "boolean"
+            },
+            {
+              prop: "loading",
+              attr: "loading",
+              kind: "boolean"
+            },
+            {
+              prop: "loopFocus",
+              attr: "loopFocus",
+              kind: "boolean"
+            },
+            {
+              prop: "maxSelected",
+              attr: "maxSelected",
+              kind: "number"
+            },
+            {
+              prop: "multiple",
+              attr: "multiple",
+              kind: "boolean"
+            },
+            {
+              prop: "name",
+              attr: "name",
+              kind: "string"
+            },
+            {
+              prop: "open",
+              attr: "open",
+              kind: "boolean",
+              defaultAttr: "defaultOpen"
+            },
+            {
+              prop: "openOnClick",
+              attr: "openOnClick",
+              kind: "boolean"
+            },
+            {
+              prop: "openOnKeyPress",
+              attr: "openOnKeyPress",
+              kind: "boolean"
+            },
+            {
+              prop: "pageSize",
+              attr: "pageSize",
+              kind: "number"
+            },
+            {
+              prop: "placeholder",
+              attr: "placeholder",
+              kind: "string"
+            },
+            {
+              prop: "popupType",
+              attr: "popupType",
+              kind: "string"
+            },
+            {
+              prop: "readOnly",
+              attr: "readonly",
+              kind: "boolean"
+            },
+            {
+              prop: "required",
+              attr: "required",
+              kind: "boolean"
+            },
+            {
+              prop: "selectionBehavior",
+              attr: "selectionBehavior",
+              kind: "string"
+            },
+            {
+              prop: "value",
+              attr: "value",
+              kind: "stringList",
+              defaultAttr: "defaultValue"
+            }
+          ]
+        },
+        "date-picker": {
+          bindings: [
+            {
+              prop: "allowOutsideDaySelection",
+              attr: "allowOutsideDaySelection",
+              kind: "boolean"
+            },
+            {
+              prop: "allowUnavailableInRange",
+              attr: "allowUnavailableInRange",
+              kind: "boolean"
+            },
+            {
+              prop: "closeOnSelect",
+              attr: "closeOnSelect",
+              kind: "boolean"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "fixedWeeks",
+              attr: "fixedWeeks",
+              kind: "boolean"
+            },
+            {
+              prop: "focusedValue",
+              attr: "focusedValue",
+              kind: "string",
+              defaultAttr: "defaultFocusedValue"
+            },
+            {
+              prop: "inline",
+              attr: "inline",
+              kind: "boolean"
+            },
+            {
+              prop: "invalid",
+              attr: "invalid",
+              kind: "boolean"
+            },
+            {
+              prop: "locale",
+              attr: "locale",
+              kind: "string"
+            },
+            {
+              prop: "maxSelectedDates",
+              attr: "maxSelectedDates",
+              kind: "number"
+            },
+            {
+              prop: "maxView",
+              attr: "maxView",
+              kind: "string"
+            },
+            {
+              prop: "minView",
+              attr: "minView",
+              kind: "string"
+            },
+            {
+              prop: "name",
+              attr: "name",
+              kind: "string"
+            },
+            {
+              prop: "numOfMonths",
+              attr: "numOfMonths",
+              kind: "number"
+            },
+            {
+              prop: "open",
+              attr: "open",
+              kind: "boolean",
+              defaultAttr: "defaultOpen"
+            },
+            {
+              prop: "openOnClick",
+              attr: "openOnClick",
+              kind: "boolean"
+            },
+            {
+              prop: "parentId",
+              attr: "parentId",
+              kind: "string"
+            },
+            {
+              prop: "placeholder",
+              attr: "placeholder",
+              kind: "string"
+            },
+            {
+              prop: "readOnly",
+              attr: "readonly",
+              kind: "boolean"
+            },
+            {
+              prop: "required",
+              attr: "required",
+              kind: "boolean"
+            },
+            {
+              prop: "selectionMode",
+              attr: "selectionMode",
+              kind: "string"
+            },
+            {
+              prop: "showWeekNumbers",
+              attr: "showWeekNumbers",
+              kind: "boolean"
+            },
+            {
+              prop: "startOfWeek",
+              attr: "startOfWeek",
+              kind: "number"
+            },
+            {
+              prop: "timeZone",
+              attr: "timeZone",
+              kind: "string"
+            },
+            {
+              prop: "value",
+              attr: "value",
+              kind: "stringList",
+              defaultAttr: "defaultValue"
+            },
+            {
+              prop: "view",
+              attr: "view",
+              kind: "string",
+              defaultAttr: "defaultView"
+            }
+          ]
+        },
+        dialog: {
+          bindings: [
+            {
+              prop: "aria-label",
+              attr: "aria-label",
+              kind: "string"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "modal",
+              attr: "modal",
+              kind: "string"
+            },
+            {
+              prop: "open",
+              attr: "open",
+              kind: "boolean",
+              defaultAttr: "defaultOpen"
+            },
+            {
+              prop: "parentId",
+              attr: "parentId",
+              kind: "string"
+            },
+            {
+              prop: "role",
+              attr: "role",
+              kind: "string"
+            },
+            {
+              prop: "triggerValue",
+              attr: "triggerValue",
+              kind: "string",
+              defaultAttr: "defaultTriggerValue"
+            }
+          ]
+        },
+        editable: {
+          bindings: [
+            {
+              prop: "activationMode",
+              attr: "activationMode",
+              kind: "string"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "editingValue",
+              attr: "editingValue",
+              kind: "string",
+              defaultAttr: "defaultEditingValue"
+            }
+          ]
+        },
+        "file-upload": {
+          bindings: [
+            {
+              prop: "allowDrop",
+              attr: "allowDrop",
+              kind: "boolean"
+            },
+            {
+              prop: "capture",
+              attr: "capture",
+              kind: "string"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "directory",
+              attr: "directory",
+              kind: "boolean"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "form",
+              attr: "form",
+              kind: "string"
+            },
+            {
+              prop: "invalid",
+              attr: "invalid",
+              kind: "boolean"
+            },
+            {
+              prop: "locale",
+              attr: "locale",
+              kind: "string"
+            },
+            {
+              prop: "maxFiles",
+              attr: "maxFiles",
+              kind: "number"
+            },
+            {
+              prop: "maxFileSize",
+              attr: "maxFileSize",
+              kind: "number"
+            },
+            {
+              prop: "minFileSize",
+              attr: "minFileSize",
+              kind: "number"
+            },
+            {
+              prop: "multiple",
+              attr: "multiple",
+              kind: "boolean"
+            },
+            {
+              prop: "name",
+              attr: "name",
+              kind: "string"
+            },
+            {
+              prop: "pageDropBehavior",
+              attr: "pageDropBehavior",
+              kind: "string"
+            },
+            {
+              prop: "readOnly",
+              attr: "readonly",
+              kind: "boolean"
+            },
+            {
+              prop: "required",
+              attr: "required",
+              kind: "boolean"
+            }
+          ]
+        },
+        "floating-panel": {
+          bindings: [
+            {
+              prop: "allowOverflow",
+              attr: "allowOverflow",
+              kind: "boolean"
+            },
+            {
+              prop: "closeOnEscape",
+              attr: "closeOnEscapeKeyDown",
+              kind: "boolean"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "draggable",
+              attr: "draggable",
+              kind: "boolean"
+            },
+            {
+              prop: "gridSize",
+              attr: "gridSize",
+              kind: "number"
+            },
+            {
+              prop: "lockAspectRatio",
+              attr: "lockAspectRatio",
+              kind: "boolean"
+            },
+            {
+              prop: "open",
+              attr: "open",
+              kind: "boolean",
+              defaultAttr: "defaultOpen"
+            },
+            {
+              prop: "persistRect",
+              attr: "persistRect",
+              kind: "boolean"
+            },
+            {
+              prop: "resizable",
+              attr: "resizable",
+              kind: "boolean"
+            },
+            {
+              prop: "strategy",
+              attr: "strategy",
+              kind: "string"
+            }
+          ]
+        },
+        listbox: {
+          bindings: [
+            {
+              prop: "deselectable",
+              attr: "deselectable",
+              kind: "boolean"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "disallowSelectAll",
+              attr: "disallowSelectAll",
+              kind: "boolean"
+            },
+            {
+              prop: "highlightedValue",
+              attr: "highlightedValue",
+              kind: "string",
+              defaultAttr: "defaultHighlightedValue"
+            },
+            {
+              prop: "loopFocus",
+              attr: "loopFocus",
+              kind: "boolean"
+            },
+            {
+              prop: "orientation",
+              attr: "orientation",
+              kind: "string"
+            },
+            {
+              prop: "pageSize",
+              attr: "pageSize",
+              kind: "number"
+            },
+            {
+              prop: "selectionMode",
+              attr: "selectionMode",
+              kind: "string"
+            },
+            {
+              prop: "selectOnHighlight",
+              attr: "selectOnHighlight",
+              kind: "boolean"
+            },
+            {
+              prop: "typeahead",
+              attr: "typeahead",
+              kind: "boolean"
+            },
+            {
+              prop: "value",
+              attr: "value",
+              kind: "stringList",
+              defaultAttr: "defaultValue"
+            }
+          ]
+        },
+        marquee: {
+          bindings: [
+            {
+              prop: "autoFill",
+              attr: "autoFill",
+              kind: "boolean"
+            },
+            {
+              prop: "delay",
+              attr: "delay",
+              kind: "number"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "loopCount",
+              attr: "loopCount",
+              kind: "number"
+            },
+            {
+              prop: "pauseOnInteraction",
+              attr: "pauseOnInteraction",
+              kind: "boolean"
+            },
+            {
+              prop: "playing",
+              attr: "playing",
+              kind: "boolean",
+              defaultAttr: "defaultPlaying"
+            },
+            {
+              prop: "reverse",
+              attr: "reverse",
+              kind: "boolean"
+            },
+            {
+              prop: "side",
+              attr: "side",
+              kind: "string"
+            },
+            {
+              prop: "spacing",
+              attr: "spacing",
+              kind: "string"
+            },
+            {
+              prop: "speed",
+              attr: "speed",
+              kind: "number"
+            }
+          ]
+        },
+        menu: {
+          bindings: [
+            {
+              prop: "aria-label",
+              attr: "aria-label",
+              kind: "string"
+            },
+            {
+              prop: "autoHighlight",
+              attr: "autoHighlight",
+              kind: "string"
+            },
+            {
+              prop: "closeOnSelect",
+              attr: "closeOnSelect",
+              kind: "boolean"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "highlightedValue",
+              attr: "highlightedValue",
+              kind: "string",
+              defaultAttr: "defaultHighlightedValue"
+            },
+            {
+              prop: "loopFocus",
+              attr: "loopFocus",
+              kind: "boolean"
+            },
+            {
+              prop: "modal",
+              attr: "modal",
+              kind: "boolean"
+            },
+            {
+              prop: "open",
+              attr: "open",
+              kind: "boolean",
+              defaultAttr: "defaultOpen"
+            },
+            {
+              prop: "pageSize",
+              attr: "pageSize",
+              kind: "number"
+            },
+            {
+              prop: "parentId",
+              attr: "parentId",
+              kind: "string"
+            },
+            {
+              prop: "popupType",
+              attr: "popupType",
+              kind: "string"
+            },
+            {
+              prop: "triggerValue",
+              attr: "triggerValue",
+              kind: "string",
+              defaultAttr: "defaultTriggerValue"
+            },
+            {
+              prop: "typeahead",
+              attr: "typeahead",
+              kind: "boolean"
+            }
+          ]
+        },
+        "number-input": {
+          bindings: [
+            {
+              prop: "allowMouseWheel",
+              attr: "allowMouseWheel",
+              kind: "boolean"
+            },
+            {
+              prop: "allowOutOfRange",
+              attr: "allowOutOfRange",
+              kind: "boolean"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "focusInputOnChange",
+              attr: "focusInputOnChange",
+              kind: "boolean"
+            },
+            {
+              prop: "form",
+              attr: "form",
+              kind: "string"
+            },
+            {
+              prop: "inputMode",
+              attr: "inputMode",
+              kind: "string"
+            },
+            {
+              prop: "invalid",
+              attr: "invalid",
+              kind: "boolean"
+            },
+            {
+              prop: "largeStep",
+              attr: "largeStep",
+              kind: "number"
+            },
+            {
+              prop: "locale",
+              attr: "locale",
+              kind: "string"
+            },
+            {
+              prop: "max",
+              attr: "max",
+              kind: "number"
+            },
+            {
+              prop: "min",
+              attr: "min",
+              kind: "number"
+            },
+            {
+              prop: "name",
+              attr: "name",
+              kind: "string"
+            },
+            {
+              prop: "pattern",
+              attr: "pattern",
+              kind: "string"
+            },
+            {
+              prop: "readOnly",
+              attr: "readonly",
+              kind: "boolean"
+            },
+            {
+              prop: "required",
+              attr: "required",
+              kind: "boolean"
+            },
+            {
+              prop: "scrubberDirection",
+              attr: "scrubberDirection",
+              kind: "string"
+            },
+            {
+              prop: "scrubberPixelSensitivity",
+              attr: "scrubberPixelSensitivity",
+              kind: "number"
+            },
+            {
+              prop: "scrubberTeleportDistance",
+              attr: "scrubberTeleportDistance",
+              kind: "number"
+            },
+            {
+              prop: "smallStep",
+              attr: "smallStep",
+              kind: "number"
+            },
+            {
+              prop: "snapOnStep",
+              attr: "snapOnStep",
+              kind: "boolean"
+            },
+            {
+              prop: "spinOnPress",
+              attr: "spinOnPress",
+              kind: "boolean"
+            },
+            {
+              prop: "step",
+              attr: "step",
+              kind: "number"
+            },
+            {
+              prop: "value",
+              attr: "value",
+              kind: "number",
+              defaultAttr: "defaultValue"
+            }
+          ]
+        },
+        pagination: {
+          bindings: [
+            {
+              prop: "boundaryCount",
+              attr: "boundaryCount",
+              kind: "number"
+            },
+            {
+              prop: "count",
+              attr: "count",
+              kind: "number"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "page",
+              attr: "page",
+              kind: "number",
+              defaultAttr: "defaultPage"
+            },
+            {
+              prop: "pageSize",
+              attr: "pageSize",
+              kind: "number",
+              defaultAttr: "defaultPageSize"
+            },
+            {
+              prop: "siblingCount",
+              attr: "siblingCount",
+              kind: "number"
+            },
+            {
+              prop: "type",
+              attr: "type",
+              kind: "string"
+            }
+          ]
+        },
+        "password-input": {
+          bindings: [
+            {
+              prop: "autoComplete",
+              attr: "autoComplete",
+              kind: "string"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "ignorePasswordManagers",
+              attr: "ignorePasswordManagers",
+              kind: "boolean"
+            },
+            {
+              prop: "invalid",
+              attr: "invalid",
+              kind: "boolean"
+            },
+            {
+              prop: "name",
+              attr: "name",
+              kind: "string"
+            },
+            {
+              prop: "readOnly",
+              attr: "readonly",
+              kind: "boolean"
+            },
+            {
+              prop: "required",
+              attr: "required",
+              kind: "boolean"
+            },
+            {
+              prop: "visible",
+              attr: "visible",
+              kind: "boolean",
+              defaultAttr: "defaultVisible"
+            }
+          ]
+        },
+        "pin-input": {
+          bindings: [
+            {
+              prop: "autoFocus",
+              attr: "autoFocus",
+              kind: "boolean"
+            },
+            {
+              prop: "autoSubmit",
+              attr: "autoSubmit",
+              kind: "boolean"
+            },
+            {
+              prop: "count",
+              attr: "count",
+              kind: "number"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "form",
+              attr: "form",
+              kind: "string"
+            },
+            {
+              prop: "inputMode",
+              attr: "inputMode",
+              kind: "string"
+            },
+            {
+              prop: "invalid",
+              attr: "invalid",
+              kind: "boolean"
+            },
+            {
+              prop: "mask",
+              attr: "mask",
+              kind: "boolean"
+            },
+            {
+              prop: "name",
+              attr: "name",
+              kind: "string"
+            },
+            {
+              prop: "otp",
+              attr: "otp",
+              kind: "boolean"
+            },
+            {
+              prop: "pattern",
+              attr: "pattern",
+              kind: "string"
+            },
+            {
+              prop: "readOnly",
+              attr: "readonly",
+              kind: "boolean"
+            },
+            {
+              prop: "required",
+              attr: "required",
+              kind: "boolean"
+            },
+            {
+              prop: "validationType",
+              attr: "validationType",
+              kind: "string"
+            },
+            {
+              prop: "value",
+              attr: "value",
+              kind: "stringList",
+              defaultAttr: "defaultValue"
+            }
+          ]
+        },
+        "radio-group": {
+          bindings: [
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "form",
+              attr: "form",
+              kind: "string"
+            },
+            {
+              prop: "invalid",
+              attr: "invalid",
+              kind: "boolean"
+            },
+            {
+              prop: "name",
+              attr: "name",
+              kind: "string"
+            },
+            {
+              prop: "orientation",
+              attr: "orientation",
+              kind: "string"
+            },
+            {
+              prop: "readOnly",
+              attr: "readonly",
+              kind: "boolean"
+            },
+            {
+              prop: "required",
+              attr: "required",
+              kind: "boolean"
+            },
+            {
+              prop: "value",
+              attr: "value",
+              kind: "string",
+              defaultAttr: "defaultValue"
+            }
+          ]
+        },
+        select: {
+          bindings: [
+            {
+              prop: "alignItemWithTrigger",
+              attr: "alignItemWithTrigger",
+              kind: "boolean"
+            },
+            {
+              prop: "autoComplete",
+              attr: "autoComplete",
+              kind: "string"
+            },
+            {
+              prop: "closeOnSelect",
+              attr: "closeOnSelect",
+              kind: "boolean"
+            },
+            {
+              prop: "deselectable",
+              attr: "deselectable",
+              kind: "boolean"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "form",
+              attr: "form",
+              kind: "string"
+            },
+            {
+              prop: "highlightedValue",
+              attr: "highlightedValue",
+              kind: "string",
+              defaultAttr: "defaultHighlightedValue"
+            },
+            {
+              prop: "invalid",
+              attr: "invalid",
+              kind: "boolean"
+            },
+            {
+              prop: "loopFocus",
+              attr: "loopFocus",
+              kind: "boolean"
+            },
+            {
+              prop: "maxSelected",
+              attr: "maxSelected",
+              kind: "number"
+            },
+            {
+              prop: "multiple",
+              attr: "multiple",
+              kind: "boolean"
+            },
+            {
+              prop: "name",
+              attr: "name",
+              kind: "string"
+            },
+            {
+              prop: "open",
+              attr: "open",
+              kind: "boolean",
+              defaultAttr: "defaultOpen"
+            },
+            {
+              prop: "pageSize",
+              attr: "pageSize",
+              kind: "number"
+            },
+            {
+              prop: "popupType",
+              attr: "popupType",
+              kind: "string"
+            },
+            {
+              prop: "readOnly",
+              attr: "readonly",
+              kind: "boolean"
+            },
+            {
+              prop: "required",
+              attr: "required",
+              kind: "boolean"
+            },
+            {
+              prop: "value",
+              attr: "value",
+              kind: "stringList",
+              defaultAttr: "defaultValue"
+            }
+          ]
+        },
+        "signature-pad": {
+          bindings: [
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "invalid",
+              attr: "invalid",
+              kind: "boolean"
+            },
+            {
+              prop: "name",
+              attr: "name",
+              kind: "string"
+            },
+            {
+              prop: "paths",
+              attr: "paths",
+              kind: "stringList",
+              defaultAttr: "defaultPaths"
+            },
+            {
+              prop: "readOnly",
+              attr: "readonly",
+              kind: "boolean"
+            },
+            {
+              prop: "required",
+              attr: "required",
+              kind: "boolean"
+            }
+          ]
+        },
+        slider: {
+          bindings: [
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "form",
+              attr: "form",
+              kind: "string"
+            },
+            {
+              prop: "invalid",
+              attr: "invalid",
+              kind: "boolean"
+            },
+            {
+              prop: "largeStep",
+              attr: "largeStep",
+              kind: "number"
+            },
+            {
+              prop: "max",
+              attr: "max",
+              kind: "number"
+            },
+            {
+              prop: "min",
+              attr: "min",
+              kind: "number"
+            },
+            {
+              prop: "minStepsBetweenThumbs",
+              attr: "minStepsBetweenThumbs",
+              kind: "number"
+            },
+            {
+              prop: "name",
+              attr: "name",
+              kind: "string"
+            },
+            {
+              prop: "orientation",
+              attr: "orientation",
+              kind: "string"
+            },
+            {
+              prop: "origin",
+              attr: "origin",
+              kind: "string"
+            },
+            {
+              prop: "readOnly",
+              attr: "readonly",
+              kind: "boolean"
+            },
+            {
+              prop: "step",
+              attr: "step",
+              kind: "number"
+            },
+            {
+              prop: "thumbAlignment",
+              attr: "thumbAlignment",
+              kind: "string"
+            },
+            {
+              prop: "thumbCollisionBehavior",
+              attr: "thumbCollisionBehavior",
+              kind: "string"
+            },
+            {
+              prop: "value",
+              attr: "value",
+              kind: "numberList",
+              defaultAttr: "defaultValue"
+            }
+          ]
+        },
+        switch: {
+          bindings: [
+            {
+              prop: "checked",
+              attr: "checked",
+              kind: "checked",
+              defaultAttr: "defaultChecked"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "form",
+              attr: "form",
+              kind: "string"
+            },
+            {
+              prop: "invalid",
+              attr: "invalid",
+              kind: "boolean"
+            },
+            {
+              prop: "label",
+              attr: "label",
+              kind: "string"
+            },
+            {
+              prop: "name",
+              attr: "name",
+              kind: "string"
+            },
+            {
+              prop: "readOnly",
+              attr: "readonly",
+              kind: "boolean"
+            },
+            {
+              prop: "required",
+              attr: "required",
+              kind: "boolean"
+            },
+            {
+              prop: "value",
+              attr: "value",
+              kind: "string"
+            }
+          ]
+        },
+        tabs: {
+          bindings: [
+            {
+              prop: "activationMode",
+              attr: "activationMode",
+              kind: "string"
+            },
+            {
+              prop: "deselectable",
+              attr: "deselectable",
+              kind: "boolean"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "loopFocus",
+              attr: "loopFocus",
+              kind: "boolean"
+            },
+            {
+              prop: "orientation",
+              attr: "orientation",
+              kind: "string"
+            },
+            {
+              prop: "previewOnHover",
+              attr: "previewOnHover",
+              kind: "boolean"
+            },
+            {
+              prop: "value",
+              attr: "value",
+              kind: "string",
+              defaultAttr: "defaultValue"
+            },
+            {
+              prop: "virtualFocus",
+              attr: "virtualFocus",
+              kind: "boolean"
+            }
+          ]
+        },
+        "tags-input": {
+          bindings: [
+            {
+              prop: "addOnPaste",
+              attr: "addOnPaste",
+              kind: "boolean"
+            },
+            {
+              prop: "allowDuplicates",
+              attr: "allowDuplicates",
+              kind: "boolean"
+            },
+            {
+              prop: "allowOverflow",
+              attr: "allowOverflow",
+              kind: "boolean"
+            },
+            {
+              prop: "autoFocus",
+              attr: "autoFocus",
+              kind: "boolean"
+            },
+            {
+              prop: "blurBehavior",
+              attr: "blurBehavior",
+              kind: "string"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "editable",
+              attr: "editable",
+              kind: "boolean"
+            },
+            {
+              prop: "form",
+              attr: "form",
+              kind: "string"
+            },
+            {
+              prop: "inputValue",
+              attr: "inputValue",
+              kind: "string",
+              defaultAttr: "defaultInputValue"
+            },
+            {
+              prop: "invalid",
+              attr: "invalid",
+              kind: "boolean"
+            },
+            {
+              prop: "max",
+              attr: "max",
+              kind: "number"
+            },
+            {
+              prop: "maxLength",
+              attr: "maxLength",
+              kind: "number"
+            },
+            {
+              prop: "name",
+              attr: "name",
+              kind: "string"
+            },
+            {
+              prop: "placeholder",
+              attr: "placeholder",
+              kind: "string"
+            },
+            {
+              prop: "readOnly",
+              attr: "readonly",
+              kind: "boolean"
+            },
+            {
+              prop: "required",
+              attr: "required",
+              kind: "boolean"
+            },
+            {
+              prop: "value",
+              attr: "value",
+              kind: "stringList",
+              defaultAttr: "defaultValue"
+            }
+          ]
+        },
+        timer: {
+          bindings: [
+            {
+              prop: "autoStart",
+              attr: "autoStart",
+              kind: "boolean"
+            },
+            {
+              prop: "countdown",
+              attr: "countdown",
+              kind: "boolean"
+            },
+            {
+              prop: "interval",
+              attr: "interval",
+              kind: "number"
+            },
+            {
+              prop: "startMs",
+              attr: "startMs",
+              kind: "number"
+            },
+            {
+              prop: "targetMs",
+              attr: "targetMs",
+              kind: "number"
+            }
+          ]
+        },
+        toast: {
+          bindings: [
+            {
+              prop: "announce",
+              attr: "announce",
+              kind: "string"
+            },
+            {
+              prop: "closable",
+              attr: "closable",
+              kind: "boolean"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "duration",
+              attr: "duration",
+              kind: "number"
+            },
+            {
+              prop: "gap",
+              attr: "gap",
+              kind: "number"
+            },
+            {
+              prop: "index",
+              attr: "index",
+              kind: "number"
+            },
+            {
+              prop: "priority",
+              attr: "priority",
+              kind: "number"
+            },
+            {
+              prop: "removeDelay",
+              attr: "removeDelay",
+              kind: "number"
+            }
+          ]
+        },
+        toggle: {
+          bindings: [
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "pressed",
+              attr: "pressed",
+              kind: "boolean",
+              defaultAttr: "defaultPressed"
+            }
+          ]
+        },
+        "toggle-group": {
+          bindings: [
+            {
+              prop: "deselectable",
+              attr: "deselectable",
+              kind: "boolean"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "loopFocus",
+              attr: "loopFocus",
+              kind: "boolean"
+            },
+            {
+              prop: "multiple",
+              attr: "multiple",
+              kind: "boolean"
+            },
+            {
+              prop: "orientation",
+              attr: "orientation",
+              kind: "string"
+            },
+            {
+              prop: "rovingFocus",
+              attr: "rovingFocus",
+              kind: "boolean"
+            },
+            {
+              prop: "value",
+              attr: "value",
+              kind: "stringList",
+              defaultAttr: "defaultValue"
+            }
+          ]
+        },
+        tooltip: {
+          bindings: [
+            {
+              prop: "closeDelay",
+              attr: "closeDelay",
+              kind: "number"
+            },
+            {
+              prop: "closeOnClick",
+              attr: "closeOnClick",
+              kind: "boolean"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "disabled",
+              attr: "disabled",
+              kind: "boolean"
+            },
+            {
+              prop: "interactive",
+              attr: "interactive",
+              kind: "boolean"
+            },
+            {
+              prop: "open",
+              attr: "open",
+              kind: "boolean",
+              defaultAttr: "defaultOpen"
+            },
+            {
+              prop: "openDelay",
+              attr: "openDelay",
+              kind: "number"
+            },
+            {
+              prop: "triggerValue",
+              attr: "triggerValue",
+              kind: "string",
+              defaultAttr: "defaultTriggerValue"
+            }
+          ]
+        },
+        "tree-view": {
+          bindings: [
+            {
+              prop: "checkedValue",
+              attr: "checkedValue",
+              kind: "stringList",
+              defaultAttr: "defaultCheckedValue"
+            },
+            {
+              prop: "dir",
+              attr: "dir",
+              kind: "string"
+            },
+            {
+              prop: "expandedValue",
+              attr: "expandedValue",
+              kind: "stringList",
+              defaultAttr: "defaultExpandedValue"
+            },
+            {
+              prop: "expandOnClick",
+              attr: "expandOnClick",
+              kind: "boolean"
+            },
+            {
+              prop: "focusedValue",
+              attr: "focusedValue",
+              kind: "string",
+              defaultAttr: "defaultFocusedValue"
+            },
+            {
+              prop: "selectedValue",
+              attr: "selectedValue",
+              kind: "stringList",
+              defaultAttr: "defaultSelectedValue"
+            },
+            {
+              prop: "selectionMode",
+              attr: "selectionMode",
+              kind: "string"
+            },
+            {
+              prop: "typeahead",
+              attr: "typeahead",
+              kind: "boolean"
+            }
+          ]
+        }
+      };
+      SPEC_COMMANDS = {
+        accordion: [
+          {
+            name: "focused",
+            query: ["focusedValue"]
+          },
+          {
+            name: "item_state",
+            query: ["itemState"]
+          },
+          {
+            name: "set_value",
+            api: "setValue",
+            payload: ["value"]
+          },
+          {
+            name: "value",
+            query: ["value"]
+          }
+        ],
+        "angle-slider": [
+          {
+            name: "set_value",
+            api: "setValue",
+            payload: ["value"]
+          },
+          {
+            name: "value",
+            query: ["value"]
+          }
+        ],
+        avatar: [
+          {
+            name: "loaded",
+            query: ["loaded"]
+          },
+          {
+            name: "set_src",
+            api: "setSrc",
+            payload: ["src"]
+          }
+        ],
+        carousel: [
+          {
+            name: "pause",
+            api: "pause",
+            payload: []
+          },
+          {
+            name: "play",
+            api: "play",
+            payload: []
+          },
+          {
+            name: "scroll_next",
+            api: "scrollNext",
+            payload: ["instant"]
+          },
+          {
+            name: "scroll_prev",
+            api: "scrollPrev",
+            payload: ["instant"]
+          }
+        ],
+        checkbox: [
+          {
+            name: "set_checked",
+            api: "setChecked",
+            payload: ["checked"]
+          },
+          {
+            name: "set_checked_many",
+            api: "setChecked",
+            payload: ["ids", "checked"]
+          },
+          {
+            name: "toggle_checked",
+            api: "toggleChecked",
+            payload: []
+          }
+        ],
+        clipboard: [
+          {
+            name: "copy",
+            api: "copy",
+            payload: []
+          },
+          {
+            name: "set_value",
+            api: "setValue",
+            payload: ["value"]
+          }
+        ],
+        collapsible: [
+          {
+            name: "open",
+            query: ["open", "disabled"]
+          },
+          {
+            name: "set_open",
+            api: "setOpen",
+            payload: ["open"]
+          }
+        ],
+        "color-picker": [
+          {
+            name: "set_value",
+            api: "setValue",
+            payload: ["value"]
+          }
+        ],
+        combobox: [
+          {
+            name: "set_open",
+            api: "setOpen",
+            payload: ["open"]
+          },
+          {
+            name: "set_value",
+            api: "setValue",
+            payload: ["value"]
+          }
+        ],
+        "date-picker": [
+          {
+            name: "set_value",
+            api: "setValue",
+            payload: ["value"]
+          }
+        ],
+        dialog: [
+          {
+            name: "set_open",
+            api: "setOpen",
+            payload: ["open"]
+          }
+        ],
+        editable: [
+          {
+            name: "set_value",
+            api: "setValue",
+            payload: ["value"]
+          }
+        ],
+        "file-upload": [
+          {
+            name: "clear_files",
+            api: "clearFiles",
+            payload: []
+          },
+          {
+            name: "clear_rejected",
+            api: "clearRejectedFiles",
+            payload: []
+          },
+          {
+            name: "open",
+            api: "openFilePicker",
+            payload: []
+          }
+        ],
+        "floating-panel": [
+          {
+            name: "set_open",
+            api: "setOpen",
+            payload: ["open"]
+          }
+        ],
+        listbox: [
+          {
+            name: "set_value",
+            api: "setValue",
+            payload: ["value"]
+          },
+          {
+            name: "value",
+            query: ["value"]
+          }
+        ],
+        marquee: [
+          {
+            name: "pause",
+            api: "pause",
+            payload: []
+          },
+          {
+            name: "resume",
+            api: "resume",
+            payload: []
+          },
+          {
+            name: "toggle_pause",
+            api: "togglePause",
+            payload: []
+          }
+        ],
+        menu: [
+          {
+            name: "set_open",
+            api: "setOpen",
+            payload: ["open"]
+          }
+        ],
+        "number-input": [
+          {
+            name: "clear_value",
+            api: "clearValue",
+            payload: []
+          },
+          {
+            name: "decrement",
+            api: "decrement",
+            payload: []
+          },
+          {
+            name: "focus",
+            api: "focus",
+            payload: []
+          },
+          {
+            name: "increment",
+            api: "increment",
+            payload: []
+          },
+          {
+            name: "set_to_max",
+            api: "setToMax",
+            payload: []
+          },
+          {
+            name: "set_to_min",
+            api: "setToMin",
+            payload: []
+          },
+          {
+            name: "set_value",
+            api: "setValue",
+            payload: ["value"]
+          },
+          {
+            name: "state",
+            query: ["value", "focused"]
+          }
+        ],
+        pagination: [
+          {
+            name: "go_to_first_page",
+            api: "goToFirstPage",
+            payload: []
+          },
+          {
+            name: "go_to_last_page",
+            api: "goToLastPage",
+            payload: []
+          },
+          {
+            name: "go_to_next_page",
+            api: "goToNextPage",
+            payload: []
+          },
+          {
+            name: "go_to_prev_page",
+            api: "goToPreviousPage",
+            payload: []
+          },
+          {
+            name: "set_page",
+            api: "setPage",
+            payload: ["page"]
+          },
+          {
+            name: "set_page_size",
+            api: "setPageSize",
+            payload: ["pageSize"]
+          }
+        ],
+        "password-input": [
+          {
+            name: "focus",
+            api: "focus",
+            payload: []
+          },
+          {
+            name: "set_visible",
+            api: "setVisible",
+            payload: ["visible"]
+          },
+          {
+            name: "toggle_visible",
+            api: "toggleVisible",
+            payload: []
+          }
+        ],
+        "pin-input": [
+          {
+            name: "clear",
+            api: "clearValue",
+            payload: []
+          },
+          {
+            name: "set_value",
+            api: "setValue",
+            payload: ["value"]
+          },
+          {
+            name: "value",
+            query: ["value"]
+          }
+        ],
+        "radio-group": [
+          {
+            name: "clear_value",
+            api: "clearValue",
+            payload: []
+          },
+          {
+            name: "focus",
+            api: "focus",
+            payload: []
+          },
+          {
+            name: "set_value",
+            api: "setValue",
+            payload: ["value"]
+          },
+          {
+            name: "value",
+            query: ["value"]
+          }
+        ],
+        select: [
+          {
+            name: "set_open",
+            api: "setOpen",
+            payload: ["open"]
+          },
+          {
+            name: "set_value",
+            api: "setValue",
+            payload: ["value"]
+          }
+        ],
+        "signature-pad": [
+          {
+            name: "clear",
+            api: "clear",
+            payload: []
+          }
+        ],
+        slider: [
+          {
+            name: "decrement",
+            api: "decrement",
+            payload: ["index"]
+          },
+          {
+            name: "increment",
+            api: "increment",
+            payload: ["index"]
+          },
+          {
+            name: "set_thumb_value",
+            api: "setThumbValue",
+            payload: ["index", "value"]
+          },
+          {
+            name: "set_value",
+            api: "setValue",
+            payload: ["value"]
+          },
+          {
+            name: "value",
+            query: ["value"]
+          }
+        ],
+        switch: [
+          {
+            name: "set_checked",
+            api: "setChecked",
+            payload: ["checked"]
+          },
+          {
+            name: "toggle_checked",
+            api: "toggleChecked",
+            payload: []
+          }
+        ],
+        tabs: [
+          {
+            name: "set_value",
+            api: "setValue",
+            payload: ["value"]
+          }
+        ],
+        "tags-input": [
+          {
+            name: "add_value",
+            api: "addValue",
+            payload: ["value"]
+          },
+          {
+            name: "clear_value",
+            api: "clearValue",
+            payload: []
+          },
+          {
+            name: "remove_value",
+            api: "removeValue",
+            payload: ["value"]
+          },
+          {
+            name: "set_value",
+            api: "setValue",
+            payload: ["value"]
+          }
+        ],
+        timer: [
+          {
+            name: "pause",
+            api: "pause",
+            payload: []
+          },
+          {
+            name: "reset",
+            api: "reset",
+            payload: []
+          },
+          {
+            name: "restart",
+            api: "restart",
+            payload: []
+          },
+          {
+            name: "resume",
+            api: "resume",
+            payload: []
+          },
+          {
+            name: "start",
+            api: "start",
+            payload: []
+          },
+          {
+            name: "state",
+            query: ["time", "running"]
+          }
+        ],
+        toast: [
+          {
+            name: "create",
+            api: "create",
+            payload: ["toast"]
+          },
+          {
+            name: "dismiss",
+            api: "dismiss",
+            payload: ["id"]
+          },
+          {
+            name: "remove",
+            api: "remove",
+            payload: ["id"]
+          },
+          {
+            name: "update",
+            api: "update",
+            payload: ["toast"]
+          }
+        ],
+        toggle: [
+          {
+            name: "set_pressed",
+            api: "setPressed",
+            payload: ["pressed"]
+          },
+          {
+            name: "toggle_pressed",
+            api: "togglePressed",
+            payload: []
+          }
+        ],
+        "toggle-group": [
+          {
+            name: "set_value",
+            api: "setValue",
+            payload: ["value"]
+          },
+          {
+            name: "value",
+            query: ["value"]
+          }
+        ],
+        tooltip: [
+          {
+            name: "set_open",
+            api: "setOpen",
+            payload: ["open"]
+          }
+        ],
+        "tree-view": [
+          {
+            name: "expanded_value",
+            query: ["expandedValue"]
+          },
+          {
+            name: "set_expanded_value",
+            api: "setExpandedValue",
+            payload: ["value"]
+          },
+          {
+            name: "set_selected_value",
+            api: "setSelectedValue",
+            payload: ["value"]
+          },
+          {
+            name: "value",
+            query: ["selectedValue"]
+          }
+        ]
+      };
       REGISTRIES = Symbol("corex:zag-hook-registries");
-      createAnatomy = (name, parts48 = []) => ({
+      createAnatomy = (name, parts47 = []) => ({
         parts: (...values) => {
-          if (isEmpty(parts48)) return createAnatomy(name, values);
+          if (isEmpty(parts47)) return createAnatomy(name, values);
           throw new Error("createAnatomy().parts(...) should only be called once. Did you mean to use .extendWith(...) ?");
         },
-        extendWith: (...values) => createAnatomy(name, [...parts48, ...values]),
-        omit: (...values) => createAnatomy(name, parts48.filter((part) => !values.includes(part))),
-        rename: (newName) => createAnatomy(newName, parts48),
-        keys: () => parts48,
-        build: () => [...new Set(parts48)].reduce((prev2, part) => {
+        extendWith: (...values) => createAnatomy(name, [...parts47, ...values]),
+        omit: (...values) => createAnatomy(name, parts47.filter((part) => !values.includes(part))),
+        rename: (newName) => createAnatomy(newName, parts47),
+        keys: () => parts47,
+        build: () => [...new Set(parts47)].reduce((prev2, part) => {
           const attrName = `data-${toKebabCase(name)}-${toKebabCase(part)}`;
           return Object.assign(prev2, { [part]: {
             selector: [`&[${attrName}]`, `& [${attrName}]`].join(", "),
@@ -2708,706 +6109,335 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-3TTWBTSH.mjs
-  function prefersReducedMotion2() {
-    return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  }
-  function readRequiredAttrString(el, dataAttr2, label, fallback) {
-    const raw = el.getAttribute(dataAttr2);
-    if (raw === null) {
-      console.warn(`[corex] missing ${label} on #${el.id}, using default`);
-      return fallback;
-    }
-    return raw;
-  }
-  function readRequiredAttrNumber(el, dataAttr2, label, fallback) {
-    const raw = el.getAttribute(dataAttr2);
-    if (raw === null) {
-      console.warn(`[corex] missing ${label} on #${el.id}, using default`);
-      return fallback;
-    }
-    const n = parseFloat(raw);
-    if (Number.isNaN(n)) {
-      console.warn(`[corex] invalid ${label} on #${el.id}, using default`);
-      return fallback;
-    }
-    return n;
-  }
-  function readHeightAnimationOptions(el) {
+  // ../priv/static/chunks/chunk-MFCB6CUC.mjs
+  function connect2(service, _normalize) {
+    const { state: state2, send, context } = service;
+    const present = state2.matches("mounted", "unmountSuspended");
     return {
-      duration: readRequiredAttrNumber(
-        el,
-        "data-anim-height-duration",
-        "data-anim-height-duration",
-        200
-      ),
-      easing: readRequiredAttrString(
-        el,
-        "data-anim-height-easing",
-        "data-anim-height-easing",
-        "ease"
-      ),
-      opacityStart: readRequiredAttrNumber(
-        el,
-        "data-anim-height-opacity-start",
-        "data-anim-height-opacity-start",
-        0
-      ),
-      opacityEnd: readRequiredAttrNumber(
-        el,
-        "data-anim-height-opacity-end",
-        "data-anim-height-opacity-end",
-        1
-      ),
-      blockInteraction: getBooleanValue(el, "animHeightBlockInteraction") !== false
+      skip: !context.get("initial"),
+      present,
+      setNode(node) {
+        if (!node) return;
+        send({
+          type: "NODE.SET",
+          node
+        });
+      },
+      unmount() {
+        send({ type: "UNMOUNT" });
+      }
     };
   }
-  function readScaleAnimationOptions(el) {
-    return {
-      duration: readRequiredAttrNumber(
-        el,
-        "data-anim-scale-duration",
-        "data-anim-scale-duration",
-        200
-      ),
-      easing: readRequiredAttrString(el, "data-anim-scale-easing", "data-anim-scale-easing", "ease"),
-      opacityStart: readRequiredAttrNumber(
-        el,
-        "data-anim-scale-opacity-start",
-        "data-anim-scale-opacity-start",
-        0
-      ),
-      opacityEnd: readRequiredAttrNumber(
-        el,
-        "data-anim-scale-opacity-end",
-        "data-anim-scale-opacity-end",
-        1
-      ),
-      scaleStart: readRequiredAttrNumber(
-        el,
-        "data-anim-transform-scale-start",
-        "data-anim-transform-scale-start",
-        0.95
-      ),
-      scaleEnd: readRequiredAttrNumber(
-        el,
-        "data-anim-transform-scale-end",
-        "data-anim-transform-scale-end",
-        1
-      ),
-      blockInteraction: getBooleanValue(el, "animScaleBlockInteraction") !== false
-    };
+  function getAnimationName2(styles) {
+    return (styles == null ? void 0 : styles.animationName) || "none";
   }
-  function beginRootPointerBlock(root) {
+  function supportsAnimations2(node) {
+    return typeof node.getAnimations === "function";
+  }
+  function isCssAnimation2(animation) {
+    return "animationName" in animation;
+  }
+  function isRunning2(animation) {
+    return animation.playState === "running";
+  }
+  function getCssAnimations2(node) {
+    if (!supportsAnimations2(node)) return [];
+    return node.getAnimations().filter(isCssAnimation2);
+  }
+  function hasRunningCssAnimation2(node) {
+    return getCssAnimations2(node).some(isRunning2);
+  }
+  function hasRunningAnimation2(node, animationName) {
+    if (!node || !supportsAnimations2(node)) return true;
+    const names2 = animationName.split(",").map((name) => name.trim());
+    return node.getAnimations().some((animation) => {
+      if (!isRunning2(animation)) return false;
+      return !isCssAnimation2(animation) || names2.includes(animation.animationName);
+    });
+  }
+  function getExitDuration2(styles) {
     var _a4;
-    const c = ((_a4 = rootPointerBlockCount.get(root)) != null ? _a4 : 0) + 1;
-    rootPointerBlockCount.set(root, c);
-    if (c === 1) {
-      root.style.pointerEvents = "none";
+    if (!styles) return;
+    const durations = parseTimes2(styles.animationDuration);
+    const delays = parseTimes2(styles.animationDelay);
+    const counts = (styles.animationIterationCount || "1").split(",").map((v) => Number.parseFloat(v) || 1);
+    let max4 = 0;
+    for (let i = 0; i < durations.length; i++) {
+      const total = ((_a4 = delays[i % delays.length]) != null ? _a4 : 0) + durations[i] * counts[i % counts.length];
+      max4 = Math.max(max4, total);
     }
+    return max4 + EXIT_BUFFER_MS2;
   }
-  function endRootPointerBlock(root) {
-    var _a4;
-    const c = ((_a4 = rootPointerBlockCount.get(root)) != null ? _a4 : 0) - 1;
-    if (c <= 0) {
-      rootPointerBlockCount.delete(root);
-      root.style.removeProperty("pointer-events");
-    } else {
-      rootPointerBlockCount.set(root, c);
-    }
-  }
-  function applyScaleClosedStyles(el, opts, features) {
-    const isBackdrop = el.hasAttribute("data-dialog-backdrop");
-    const sc = (features == null ? void 0 : features.scale) !== false && !isBackdrop && (opts.scaleStart !== opts.scaleEnd || opts.scaleStart !== 1 || opts.scaleEnd !== 1);
-    el.style.opacity = String(opts.opacityStart);
-    if (sc) {
-      el.style.transform = `scale(${opts.scaleStart})`;
-    } else {
-      el.style.removeProperty("transform");
-    }
-  }
-  function applyHeightClosedStyles(el, opts) {
-    el.style.opacity = String(opts.opacityStart);
-    el.style.height = "0px";
-    el.style.overflow = "hidden";
-    el.style.removeProperty("transform");
+  function parseTimes2(value) {
+    if (!value) return [0];
+    return value.split(",").map((v) => {
+      const n = Number.parseFloat(v);
+      if (Number.isNaN(n)) return 0;
+      return v.trim().endsWith("ms") ? n : n * 1e3;
+    });
   }
   function stripHiddenFromProps(props) {
     const next2 = __spreadValues({}, props);
     delete next2.hidden;
     return next2;
   }
-  function clearOpenStyles(el) {
-    el.style.opacity = "";
-    el.style.height = "";
-    el.style.overflow = "";
-    el.style.removeProperty("transform");
-  }
-  function prepareInitialHeightState(rootEl, selector, opts) {
-    rootEl.querySelectorAll(selector).forEach((el) => {
-      if (el.dataset.state === "open") {
-        clearOpenStyles(el);
-      } else {
-        applyHeightClosedStyles(el, opts);
-      }
-    });
-  }
-  function prepareInitialScaleState(rootEl, selector, opts, closedStyleFor) {
-    rootEl.querySelectorAll(selector).forEach((el) => {
-      if (el.dataset.state === "open") {
-        clearOpenStyles(el);
-      } else {
-        applyScaleClosedStyles(el, opts, closedStyleFor == null ? void 0 : closedStyleFor(el));
-      }
-    });
-  }
-  function runOpenStateTransitionsHeight(args2) {
-    const { rootEl, selector, opts, isOpen, wasOpen } = args2;
-    const blockRoot = opts.blockInteraction ? rootEl : void 0;
-    rootEl.querySelectorAll(selector).forEach((el) => {
-      const previouslyOpen = wasOpen ? wasOpen(el) : el.dataset.state === "open";
-      const nowOpen = isOpen(el);
-      if (previouslyOpen === nowOpen) return;
-      runHeightPanelAnimation(el, nowOpen, opts, blockRoot);
-    });
-  }
-  function isJsAnimation(el) {
-    return el.dataset.animation === "js";
-  }
-  function isInOpenValueList(value, openValues) {
-    return !!value && openValues.includes(value);
-  }
-  function contentDatasetValue(contentEl) {
-    return contentEl.dataset.value;
-  }
-  function closestPartValue(itemSelector2) {
-    return (contentEl) => {
-      var _a4;
-      return (_a4 = contentEl.closest(itemSelector2)) == null ? void 0 : _a4.dataset.value;
-    };
-  }
-  function runHeightOpenTransition(args2) {
-    const { el, selector, prevOpen, nextOpen, resolveValue } = args2;
-    if (!isJsAnimation(el)) return;
-    runOpenStateTransitionsHeight({
-      rootEl: el,
-      selector,
-      opts: readHeightAnimationOptions(el),
-      wasOpen: (node) => isInOpenValueList(resolveValue(node), prevOpen),
-      isOpen: (node) => isInOpenValueList(resolveValue(node), nextOpen)
-    });
-  }
-  function prepareJsHeightInitialState(el, selector) {
-    if (!isJsAnimation(el)) return;
-    prepareInitialHeightState(el, selector, readHeightAnimationOptions(el));
-  }
-  function prepareJsScaleInitialState(el, selector, closedStyleFor) {
-    if (!isJsAnimation(el)) return;
-    prepareInitialScaleState(el, selector, readScaleAnimationOptions(el), closedStyleFor);
-  }
-  function runHeightPanelAnimation(targetEl, isOpening, opts, blockRoot) {
-    targetEl.getAnimations().forEach((a) => a.cancel());
-    const fromOp = isOpening ? opts.opacityStart : opts.opacityEnd;
-    const toOp = isOpening ? opts.opacityEnd : opts.opacityStart;
-    targetEl.style.overflow = "hidden";
-    targetEl.style.height = "auto";
-    const fullHeight = `${targetEl.scrollHeight}px`;
-    if (prefersReducedMotion2()) {
-      targetEl.style.opacity = String(toOp);
-      targetEl.style.height = isOpening ? fullHeight : "0px";
-      if (!isOpening) {
-        targetEl.style.height = "0px";
-      } else {
-        targetEl.style.removeProperty("height");
-        targetEl.style.removeProperty("overflow");
-        targetEl.style.removeProperty("opacity");
-      }
-      return targetEl.animate([], { duration: 0 });
-    }
-    targetEl.style.height = isOpening ? "0px" : fullHeight;
-    const fromFrame = {
-      opacity: fromOp,
-      height: isOpening ? "0px" : fullHeight
-    };
-    const toFrame = {
-      opacity: toOp,
-      height: isOpening ? fullHeight : "0px"
-    };
-    if (blockRoot && opts.blockInteraction) {
-      beginRootPointerBlock(blockRoot);
-    }
-    const anim = targetEl.animate([fromFrame, toFrame], {
-      duration: opts.duration * 1e3,
-      easing: opts.easing,
-      fill: "forwards"
-    });
-    let finished = false;
-    const finish = () => {
-      if (finished) return;
-      finished = true;
-      anim.cancel();
-      if (blockRoot && opts.blockInteraction) {
-        endRootPointerBlock(blockRoot);
-      }
-      if (isOpening) {
-        targetEl.style.height = "auto";
-        targetEl.style.opacity = "";
-        targetEl.style.overflow = "";
-      } else {
-        targetEl.style.height = "0px";
-        targetEl.style.opacity = String(opts.opacityStart);
-        targetEl.style.overflow = "hidden";
-      }
-    };
-    anim.onfinish = () => {
-      finish();
-    };
-    anim.oncancel = () => {
-      finish();
-    };
-    return anim;
-  }
-  function runScaleAnimation(targetEl, isOpening, opts, blockRoot) {
-    targetEl.getAnimations().forEach((a) => a.cancel());
-    if (prefersReducedMotion2()) {
-      if (isOpening) {
-        targetEl.style.removeProperty("opacity");
-        targetEl.style.removeProperty("transform");
-      } else {
-        targetEl.style.opacity = String(opts.opacityStart);
-        targetEl.style.transform = `scale(${opts.scaleStart})`;
-      }
-      return targetEl.animate([], { duration: 0 });
-    }
-    const isBackdrop = targetEl.hasAttribute("data-dialog-backdrop");
-    const useScale = !isBackdrop && (opts.scaleStart !== opts.scaleEnd || opts.scaleStart !== 1 || opts.scaleEnd !== 1);
-    const fromOp = isOpening ? opts.opacityStart : opts.opacityEnd;
-    const toOp = isOpening ? opts.opacityEnd : opts.opacityStart;
-    const fromS = isOpening ? opts.scaleStart : opts.scaleEnd;
-    const toS = isOpening ? opts.scaleEnd : opts.scaleStart;
-    const fromFrame = { opacity: fromOp };
-    const toFrame = { opacity: toOp };
-    if (useScale) {
-      fromFrame.transform = `scale(${fromS})`;
-      toFrame.transform = `scale(${toS})`;
-    }
-    if (blockRoot && opts.blockInteraction) {
-      beginRootPointerBlock(blockRoot);
-    }
-    const anim = targetEl.animate([fromFrame, toFrame], {
-      duration: opts.duration * 1e3,
-      easing: opts.easing,
-      fill: "forwards"
-    });
-    let finished = false;
-    const finish = () => {
-      if (finished) return;
-      finished = true;
-      anim.cancel();
-      if (blockRoot && opts.blockInteraction) {
-        endRootPointerBlock(blockRoot);
-      }
-      if (isOpening) {
-        targetEl.style.opacity = "";
-        targetEl.style.removeProperty("transform");
-      } else {
-        targetEl.style.opacity = String(opts.opacityStart);
-        if (isBackdrop) {
-          targetEl.style.removeProperty("transform");
-        } else if (useScale) {
-          targetEl.style.transform = `scale(${opts.scaleStart})`;
-        } else {
-          targetEl.style.removeProperty("transform");
-        }
-      }
-    };
-    anim.onfinish = () => {
-      finish();
-    };
-    anim.oncancel = () => {
-      finish();
-    };
-    return anim;
-  }
-  var rootPointerBlockCount;
-  var init_chunk_3TTWBTSH = __esm({
-    "../priv/static/chunks/chunk-3TTWBTSH.mjs"() {
-      "use strict";
-      init_chunk_5XOOQWGS();
-      rootPointerBlockCount = /* @__PURE__ */ new WeakMap();
-    }
-  });
-
-  // ../priv/static/chunks/chunk-SI5TSDRV.mjs
-  function fractionDigitsForStep(step) {
+  function usesPresence2(el) {
     var _a4;
-    if (!Number.isFinite(step) || step === Math.trunc(step)) {
-      return null;
-    }
-    const frac = (_a4 = step.toString().split(".")[1]) == null ? void 0 : _a4.replace(/0+$/, "");
-    if (!frac) return null;
-    return Math.min(frac.length, MAX_FRACTION_DIGITS);
+    const animation = (_a4 = el.dataset.animation) != null ? _a4 : "instant";
+    return animation !== "instant";
   }
-  function formatOptionsFromStep(step) {
-    const digits = fractionDigitsForStep(step);
-    if (digits === null) {
-      return { useGrouping: true };
-    }
-    return {
-      maximumFractionDigits: digits,
-      minimumFractionDigits: 0,
-      useGrouping: true
-    };
-  }
-  function mergeFormatOptions(step) {
-    return formatOptionsFromStep(step);
-  }
-  function formatSubmitOptions(step) {
-    return __spreadProps(__spreadValues({}, formatOptionsFromStep(step)), { useGrouping: false });
-  }
-  function formatSubmitValue(value, step) {
-    if (value === void 0 || value === null) return "";
-    const trimmed = String(value).trim();
-    if (trimmed === "") return "";
-    const n = typeof value === "number" ? value : Number(trimmed.replace(/,/g, ""));
-    if (Number.isNaN(n)) return trimmed.replace(/,/g, "");
-    return new Intl.NumberFormat("en-US", formatSubmitOptions(step)).format(n);
-  }
-  function resolveNumberInputSubmitValue(valueAsNumber, displayValue, step) {
-    if (valueAsNumber !== void 0 && Number.isFinite(valueAsNumber) && !Number.isNaN(valueAsNumber)) {
-      return formatSubmitValue(valueAsNumber, step);
-    }
-    const stripped = (displayValue != null ? displayValue : "").replace(/,/g, "").trim();
-    if (stripped === "") return "";
-    return formatSubmitValue(stripped, step);
-  }
-  function formatDisplayValue(value, step) {
-    if (value === void 0 || value === null) return "";
-    const trimmed = String(value).trim();
-    if (trimmed === "") return "";
-    const n = typeof value === "number" ? value : Number(trimmed.replace(/,/g, ""));
-    if (Number.isNaN(n)) return trimmed;
-    return new Intl.NumberFormat("en-US", mergeFormatOptions(step)).format(n);
-  }
-  var MAX_FRACTION_DIGITS;
-  var init_chunk_SI5TSDRV = __esm({
-    "../priv/static/chunks/chunk-SI5TSDRV.mjs"() {
-      "use strict";
-      MAX_FRACTION_DIGITS = 10;
-    }
-  });
-
-  // ../priv/static/chunks/chunk-PDUCMOD3.mjs
-  function readStringControlledZagProps(el, valueKey, defaultKey) {
-    return mountStringBinding(el, valueKey, defaultKey);
-  }
-  function readStringControlledZagUpdate(el, valueKey, _defaultKey, before) {
-    if (!isZagValueControlled(el)) {
-      return {};
-    }
-    if (!datasetKeyChanged(before, el, valueKey)) {
-      return {};
-    }
-    return { value: z(getString(el, valueKey)) };
-  }
-  function parseDatasetValueList(raw) {
-    if (raw === void 0) return [];
-    const trimmed = raw.trim();
-    if (trimmed === "") return [];
-    if (trimmed.startsWith("[")) {
-      try {
-        const parsed = JSON.parse(trimmed);
-        if (Array.isArray(parsed) && parsed.every((item) => typeof item === "string")) {
-          return parsed;
-        }
-        return [];
-      } catch (e) {
-        return [];
-      }
-    }
-    return trimmed.split(",").map((v) => v.trim()).filter((v) => v.length > 0);
-  }
-  function getJsonStringList(el, datasetKey) {
-    const raw = el.dataset[datasetKey];
-    if (raw === void 0) return void 0;
-    if (!raw || raw.trim() === "") return [];
-    const trimmed = raw.trim();
-    if (!trimmed.startsWith("[")) return void 0;
-    return parseDatasetValueList(raw);
-  }
-  function readFormFieldServerPaths(el, datasetKey = "defaultPaths") {
-    if (!getBoolean(el, "formField")) {
-      return void 0;
-    }
-    const json = getJsonStringList(el, datasetKey);
-    if (json !== void 0) return json;
-    const raw = el.dataset[datasetKey];
-    if (!raw) return [];
-    return raw.split("\n").map((line) => line.trim()).filter(Boolean);
-  }
-  function isZagValueControlled(el) {
-    return getBoolean(el, "controlled");
-  }
-  function readDatasetStringList(el, datasetKey) {
-    return parseDatasetValueList(el.dataset[datasetKey]);
-  }
-  function readUpdatedServerStringList(el, before) {
-    if (!isZagValueControlled(el)) {
-      return {};
-    }
-    if (!datasetKeyChanged(before, el, "value")) {
-      return {};
-    }
-    return { value: readDatasetStringList(el, "value") };
-  }
-  function mountStringListBinding(el) {
-    if (getBoolean(el, "controlled")) {
-      return { value: readDatasetStringList(el, "value") };
-    }
-    return { defaultValue: readDatasetStringList(el, "defaultValue") };
-  }
-  function readUpdatedServerString(el, before) {
-    if (!isZagValueControlled(el)) {
-      return {};
-    }
-    if (!datasetKeyChanged(before, el, "value")) {
-      return {};
-    }
-    return { value: z(getString(el, "value")) };
-  }
-  function mountStringBinding(el, valueKey, defaultKey) {
-    if (getBoolean(el, "controlled")) {
-      return { value: z(getString(el, valueKey)) };
-    }
-    return { defaultValue: z(getString(el, defaultKey)) };
-  }
-  function isZagCheckedControlled(el) {
-    return getBoolean(el, "controlled");
-  }
-  function readUpdatedServerChecked(el, before) {
-    if (!isZagCheckedControlled(el)) {
-      return {};
-    }
-    if (!datasetKeyChanged(before, el, "checked")) {
-      return {};
-    }
-    return { checked: getCheckedState(el, "checked") };
-  }
-  function mountCheckedBinding(el) {
-    if (getBoolean(el, "controlled")) {
-      return { checked: getCheckedState(el, "checked") };
-    }
-    return { defaultChecked: getCheckedState(el, "defaultChecked") };
-  }
-  function readDatasetTagsList(el, datasetKey) {
-    const raw = datasetKey === "tags" ? el.dataset.tags : el.dataset.defaultTags;
-    if (!raw || raw.trim() === "") return [];
-    try {
-      const v = JSON.parse(raw);
-      return Array.isArray(v) && v.every((x) => typeof x === "string") ? v : [];
-    } catch (e) {
-      return [];
-    }
-  }
-  function mountTagsBinding(el) {
-    if (isZagValueControlled(el)) {
-      return { value: readDatasetTagsList(el, "tags") };
-    }
-    return { defaultValue: readDatasetTagsList(el, "defaultTags") };
-  }
-  function numberInputStep(el) {
-    var _a4;
-    return (_a4 = getNumber(el, "step")) != null ? _a4 : 1;
-  }
-  function readUpdatedServerNumber(el, before) {
-    var _a4;
-    const step = numberInputStep(el);
-    const base = { step };
-    const sync = getBoolean(el, "controlled") || getBoolean(el, "formField");
-    if (!sync) {
-      return base;
-    }
-    if (!anyDatasetKeyChanged(before, el, ["value", "defaultValue"])) {
-      return base;
-    }
-    const raw = (_a4 = getString(el, "value")) != null ? _a4 : getBoolean(el, "formField") ? getString(el, "defaultValue") : void 0;
-    if (raw === void 0) {
-      return base;
-    }
-    if (raw === "") {
-      return __spreadProps(__spreadValues({}, base), { value: "" });
-    }
-    return __spreadProps(__spreadValues({}, base), {
-      value: formatDisplayValue(raw, step)
-    });
-  }
-  function mountNumberBinding(el) {
-    const step = numberInputStep(el);
-    if (getBoolean(el, "controlled")) {
-      const raw = getString(el, "value");
-      const value = raw !== void 0 && raw !== "" ? formatDisplayValue(raw, step) : void 0;
-      return { value, step };
-    }
-    const rawDefault = getString(el, "defaultValue");
-    const defaultValue = rawDefault !== void 0 && rawDefault !== "" ? formatDisplayValue(rawDefault, step) : void 0;
-    return { defaultValue, step };
-  }
-  function readStringListControlledZagUpdate(el, _valueKey, _defaultValueKey, before) {
-    return readUpdatedServerStringList(el, before);
-  }
-  function readStringListControlledZagProps(el, _valueKey, _defaultValueKey) {
-    return mountStringListBinding(el);
-  }
-  function readControlledOrDefaultStringList(el, valueKey, defaultValueKey) {
-    var _a4;
-    return (_a4 = getBoolean(el, "controlled") ? getStringList(el, valueKey) : getStringList(el, defaultValueKey)) != null ? _a4 : [];
-  }
-  var z;
-  var init_chunk_PDUCMOD3 = __esm({
-    "../priv/static/chunks/chunk-PDUCMOD3.mjs"() {
-      "use strict";
-      init_chunk_SI5TSDRV();
-      init_chunk_5XOOQWGS();
-      z = (s) => s === void 0 ? null : s;
-    }
-  });
-
-  // ../priv/static/chunks/chunk-EAQ6WQNO.mjs
-  function checkedChangePayload(el, details) {
-    return {
-      id: el.id,
-      checked: details.checked
-    };
-  }
-  function parseRespondTo(source) {
-    var _a4, _b, _c;
-    if (source && typeof source === "object") {
-      const o = source;
-      const raw = (_c = (_b = (_a4 = o.respond_to) != null ? _a4 : o.respondTo) != null ? _b : typeof o["respond_to"] === "string" ? o["respond_to"] : void 0) != null ? _c : typeof o["respondTo"] === "string" ? o["respondTo"] : void 0;
-      if (raw === "server" || raw === "client" || raw === "both") return raw;
-    }
-    return "server";
-  }
-  function idMatches(elId, payloadId, opts) {
-    if (payloadId === void 0 || payloadId === null || payloadId === "") {
-      return (opts == null ? void 0 : opts.broadcast) === true;
-    }
-    return elId === payloadId;
-  }
-  function readPayloadChecked(payload) {
-    var _a4;
-    if (!payload || typeof payload !== "object") return void 0;
-    const o = payload;
-    const c = (_a4 = o.checked) != null ? _a4 : o["checked"];
-    if (c === true || c === "true" || c === 1) return true;
-    if (c === false || c === "false" || c === 0) return false;
-    return void 0;
-  }
-  function readPayloadPressed(payload) {
-    var _a4;
-    if (!payload || typeof payload !== "object") return void 0;
-    const o = payload;
-    const p = (_a4 = o.pressed) != null ? _a4 : o["pressed"];
-    if (p === true || p === "true" || p === 1) return true;
-    if (p === false || p === "false" || p === 0) return false;
-    return void 0;
-  }
-  function readPayloadStringArray(payload) {
-    var _a4;
-    if (!payload || typeof payload !== "object") return void 0;
-    const o = payload;
-    const v = (_a4 = o.value) != null ? _a4 : o["value"];
-    if (Array.isArray(v) && v.every((x) => typeof x === "string")) return v;
-    return void 0;
-  }
-  function readPayloadVisible(payload) {
-    var _a4;
-    if (!payload || typeof payload !== "object") return void 0;
-    const o = payload;
-    const v = (_a4 = o.visible) != null ? _a4 : o["visible"];
-    if (v === true || v === "true" || v === 1) return true;
-    if (v === false || v === "false" || v === 0) return false;
-    return void 0;
-  }
-  function readPayloadId(payload) {
-    if (!payload || typeof payload !== "object") return;
-    const o = payload;
-    let generic;
-    for (const k of Object.keys(o)) {
-      const v = o[k];
-      if (typeof v !== "string" || v === "") continue;
-      if (k === "id" || k === "Id") {
-        generic = v;
-      } else if (k.includes("_id") || k.length > 2 && k.endsWith("Id")) {
-        return v;
-      }
-    }
-    return generic;
-  }
-  function readPayloadValue(payload) {
-    var _a4;
-    if (!payload || typeof payload !== "object") return "";
-    const o = payload;
-    const v = (_a4 = o.value) != null ? _a4 : o["value"];
-    if (v === void 0 || v === null) return "";
-    return String(v);
-  }
-  function notifyChange(args2) {
-    const { el, canPushServer, pushEvent, payload, serverEventName, clientEventName } = args2;
-    if (serverEventName && canPushServer) {
-      pushEvent(serverEventName, __spreadValues({}, payload));
-    }
-    if (clientEventName) {
-      el.dispatchEvent(
-        new CustomEvent(clientEventName, {
-          bubbles: true,
-          detail: payload
-        })
-      );
-    }
-  }
-  function createValueEmitter(hook, options) {
-    return (respondTo) => {
-      var _a4;
-      const payload = options.getPayload ? options.getPayload() : { id: hook.el.id, value: (_a4 = options.getValue) == null ? void 0 : _a4.call(options) };
-      emitResponse({
-        respondTo,
-        canPushServer: hook.canPushServer(),
-        pushEvent: hook.pushEvent,
-        serverEventName: options.serverEventName,
-        serverPayload: payload,
-        el: hook.el,
-        domEventName: options.domEventName,
-        domDetail: payload
+  function syncPresence2(node, present) {
+    let handle = handles2.get(node);
+    if (!handle) {
+      const service = new VanillaMachine2(machine2, {
+        present
       });
-    };
-  }
-  function emitResponse(args2) {
-    const {
-      respondTo,
-      canPushServer,
-      pushEvent,
-      serverEventName,
-      serverPayload,
-      el,
-      domEventName,
-      domDetail
-    } = args2;
-    if (respondTo !== "client" && canPushServer) {
-      pushEvent(serverEventName, serverPayload);
+      service.start();
+      const api = connect2(service.service, normalizeProps2);
+      api.setNode(node);
+      const unsubscribe = service.subscribe(() => {
+        const next2 = handles2.get(node);
+        if (!next2) return;
+        next2.api = connect2(service.service, normalizeProps2);
+        applyPresence2(node, next2.api, next2.present);
+      });
+      handle = { machine: service, api, unsubscribe, present };
+      handles2.set(node, handle);
+    } else if (handle.present !== present) {
+      handle.present = present;
+      handle.machine.updateProps({ present });
+      handle.api = connect2(handle.machine.service, normalizeProps2);
     }
-    if (respondTo !== "server") {
-      el.dispatchEvent(
-        new CustomEvent(domEventName, {
-          bubbles: true,
-          detail: domDetail
-        })
-      );
-    }
+    applyPresence2(node, handle.api, present);
+    return handle.api;
   }
-  var init_chunk_EAQ6WQNO = __esm({
-    "../priv/static/chunks/chunk-EAQ6WQNO.mjs"() {
+  function applyPresence2(node, api, present) {
+    node.hidden = !api.present;
+    if (api.skip) {
+      node.removeAttribute("data-state");
+      return;
+    }
+    node.dataset.state = present ? "open" : "closed";
+  }
+  var machine2, EXIT_BUFFER_MS2, handles2;
+  var init_chunk_MFCB6CUC = __esm({
+    "../priv/static/chunks/chunk-MFCB6CUC.mjs"() {
       "use strict";
+      init_chunk_RBNUBLEI();
+      machine2 = createMachine2({
+        props({ props }) {
+          return __spreadProps(__spreadValues({}, props), {
+            present: !!props.present
+          });
+        },
+        initialState({ prop }) {
+          return prop("present") ? "mounted" : "unmounted";
+        },
+        refs() {
+          return {
+            node: null,
+            styles: null,
+            unmountFrame: AnimationFrame3.create(),
+            prevAnimationFrame: AnimationFrame3.create()
+          };
+        },
+        context({ bindable: bindable3 }) {
+          return {
+            unmountAnimationName: bindable3(() => ({ defaultValue: null })),
+            prevAnimationName: bindable3(() => ({ defaultValue: null })),
+            present: bindable3(() => ({ defaultValue: false })),
+            initial: bindable3(() => ({
+              sync: true,
+              defaultValue: false
+            }))
+          };
+        },
+        exit: ["cancelFrames", "cleanupNode"],
+        watch({ track, prop, send }) {
+          track([() => prop("present")], () => {
+            send({ type: "PRESENCE.CHANGED" });
+          });
+        },
+        on: {
+          "NODE.SET": { actions: ["setupNode"] },
+          "PRESENCE.CHANGED": { actions: ["setInitial", "syncPresence"] }
+        },
+        states: {
+          mounted: {
+            effects: ["trackEnterAnimation"],
+            on: {
+              UNMOUNT: {
+                target: "unmounted",
+                actions: ["clearPrevAnimationName", "invokeOnExitComplete"]
+              },
+              "UNMOUNT.SUSPEND": { target: "unmountSuspended" }
+            }
+          },
+          unmountSuspended: {
+            effects: ["trackExitAnimation"],
+            on: {
+              MOUNT: {
+                target: "mounted",
+                actions: ["setPrevAnimationName"]
+              },
+              UNMOUNT: {
+                target: "unmounted",
+                actions: ["clearPrevAnimationName", "invokeOnExitComplete"]
+              }
+            }
+          },
+          unmounted: { on: { MOUNT: {
+            target: "mounted",
+            actions: ["setPrevAnimationName"]
+          } } }
+        },
+        implementations: {
+          actions: {
+            setInitial: ({ context }) => {
+              if (context.get("initial")) return;
+              queueMicrotask(() => {
+                context.set("initial", true);
+              });
+            },
+            invokeOnExitComplete: ({ prop, refs }) => {
+              var _a4;
+              (_a4 = prop("onExitComplete")) == null ? void 0 : _a4();
+              const node = refs.get("node");
+              if (!node) return;
+              const event = new (getWindow2(node)).CustomEvent("exitcomplete", { bubbles: false });
+              node.dispatchEvent(event);
+            },
+            setupNode: ({ refs, event }) => {
+              if (refs.get("node") === event.node) return;
+              refs.set("node", event.node);
+              refs.set("styles", getComputedStyle3(event.node));
+            },
+            cancelFrames: ({ refs }) => {
+              refs.get("unmountFrame").cancel();
+              refs.get("prevAnimationFrame").cancel();
+            },
+            cleanupNode: ({ refs }) => {
+              refs.set("node", null);
+              refs.set("styles", null);
+            },
+            syncPresence: ({ context, refs, send, prop }) => {
+              const presentProp = prop("present");
+              if (presentProp) return send({
+                type: "MOUNT",
+                src: "presence.changed"
+              });
+              const node = refs.get("node");
+              if (!presentProp && (node == null ? void 0 : node.ownerDocument.visibilityState) === "hidden") return send({
+                type: "UNMOUNT",
+                src: "visibilitychange"
+              });
+              refs.get("unmountFrame").request(() => {
+                var _a4, _b;
+                if (prop("present")) return;
+                const animationName = getAnimationName2(refs.get("styles"));
+                context.set("unmountAnimationName", animationName);
+                if (animationName === "none" || animationName === context.get("prevAnimationName") || ((_a4 = refs.get("styles")) == null ? void 0 : _a4.display) === "none" || ((_b = refs.get("styles")) == null ? void 0 : _b.animationDuration) === "0s" || !hasRunningAnimation2(refs.get("node"), animationName)) send({
+                  type: "UNMOUNT",
+                  src: "presence.changed"
+                });
+                else send({ type: "UNMOUNT.SUSPEND" });
+              });
+            },
+            setPrevAnimationName: ({ context, refs }) => {
+              refs.get("prevAnimationFrame").request(() => {
+                context.set("prevAnimationName", getAnimationName2(refs.get("styles")));
+              });
+            },
+            clearPrevAnimationName: ({ context }) => {
+              context.set("prevAnimationName", null);
+            }
+          },
+          effects: {
+            trackEnterAnimation: ({ context, refs, prop }) => {
+              if (!prop("onEnterComplete") || !context.get("initial")) return;
+              let cancel;
+              const track = () => {
+                cancel = raf2(() => {
+                  var _a4;
+                  const node = refs.get("node");
+                  if (!node || !node.isConnected) {
+                    track();
+                    return;
+                  }
+                  const styles = getComputedStyle3(node);
+                  if (getAnimationName2(styles) === "none" || styles.display === "none" || styles.animationDuration === "0s") {
+                    (_a4 = prop("onEnterComplete")) == null ? void 0 : _a4();
+                    return;
+                  }
+                  const cleanup = () => {
+                    node.removeEventListener("animationend", onSettle);
+                    node.removeEventListener("animationcancel", onSettle);
+                  };
+                  const onSettle = (event) => {
+                    var _a5;
+                    if (getEventTarget2(event) !== node || !prop("present") || hasRunningCssAnimation2(node)) return;
+                    cleanup();
+                    (_a5 = prop("onEnterComplete")) == null ? void 0 : _a5();
+                  };
+                  node.addEventListener("animationend", onSettle);
+                  node.addEventListener("animationcancel", onSettle);
+                  return cleanup;
+                });
+              };
+              track();
+              return () => cancel == null ? void 0 : cancel();
+            },
+            trackExitAnimation: ({ context, refs, send, prop }) => {
+              const node = refs.get("node");
+              if (!node) return;
+              const onStart = (event) => {
+                if (getEventTarget2(event) === node) context.set("prevAnimationName", getAnimationName2(refs.get("styles")));
+              };
+              const onEnd = (event) => {
+                const animationName = getAnimationName2(refs.get("styles"));
+                if (getEventTarget2(event) === node && animationName === context.get("unmountAnimationName") && !prop("present") && !hasRunningCssAnimation2(node)) send({
+                  type: "UNMOUNT",
+                  src: "animationend"
+                });
+              };
+              const onCancel = (event) => {
+                if (getEventTarget2(event) === node && !prop("present") && !hasRunningCssAnimation2(node)) send({
+                  type: "UNMOUNT",
+                  src: "animationcancel"
+                });
+              };
+              const onAnimationCancel = () => {
+                if (!prop("present") && !hasRunningCssAnimation2(node)) send({
+                  type: "UNMOUNT",
+                  src: "animationcancel"
+                });
+              };
+              const animations = getCssAnimations2(node);
+              animations.forEach((animation) => animation.addEventListener("cancel", onAnimationCancel));
+              node.addEventListener("animationstart", onStart);
+              node.addEventListener("animationcancel", onCancel);
+              node.addEventListener("animationend", onEnd);
+              const cleanupStyles = setStyle2(node, { animationFillMode: "forwards" });
+              const exitTimeout = Timeout3.create();
+              const duration = getExitDuration2(refs.get("styles"));
+              if (duration != null) exitTimeout.start(duration, () => send({
+                type: "UNMOUNT",
+                src: "timeout"
+              }));
+              return () => {
+                exitTimeout.cancel();
+                animations.forEach((animation) => animation.removeEventListener("cancel", onAnimationCancel));
+                node.removeEventListener("animationstart", onStart);
+                node.removeEventListener("animationcancel", onCancel);
+                node.removeEventListener("animationend", onEnd);
+                nextTick2(() => cleanupStyles());
+              };
+            }
+          }
+        }
+      });
+      EXIT_BUFFER_MS2 = 50;
+      handles2 = /* @__PURE__ */ new WeakMap();
     }
   });
 
@@ -3417,7 +6447,7 @@ var Corex = (() => {
     Accordion: () => AccordionHook,
     readAccordionLayoutProps: () => readAccordionLayoutProps
   });
-  function connect(service, normalize2) {
+  function connect3(service, normalize2) {
     const { send, context, prop, scope } = service;
     const focusedValue = context.get("focusedValue");
     const value = context.get("value");
@@ -3538,31 +6568,6 @@ var Corex = (() => {
   function getValueChangeReason(event) {
     return event.src;
   }
-  function enabledAccordionTriggers(root) {
-    const rootPart = root.matches("[data-accordion-root]") ? root : root.querySelector("[data-accordion-root]");
-    return [...root.querySelectorAll(ITEM_TRIGGER_SELECTOR)].filter(
-      (trigger) => trigger.closest("[data-accordion-root]") === rootPart && !trigger.hasAttribute("disabled") && trigger.getAttribute("aria-disabled") !== "true"
-    );
-  }
-  function moveAccordionFocus(root, event) {
-    var _a4, _b;
-    const target = event.target;
-    if (!(target instanceof HTMLElement) || !target.matches(ITEM_TRIGGER_SELECTOR)) return;
-    const triggers = enabledAccordionTriggers(root);
-    const index = triggers.indexOf(target);
-    if (index < 0 || triggers.length === 0) return;
-    const orientation = (_a4 = root.dataset.orientation) != null ? _a4 : "vertical";
-    const nextKey = orientation === "horizontal" ? "ArrowRight" : "ArrowDown";
-    const prevKey = orientation === "horizontal" ? "ArrowLeft" : "ArrowUp";
-    let nextIndex2;
-    if (event.key === nextKey) nextIndex2 = (index + 1) % triggers.length;
-    else if (event.key === prevKey) nextIndex2 = (index - 1 + triggers.length) % triggers.length;
-    else if (event.key === "Home") nextIndex2 = 0;
-    else if (event.key === "End") nextIndex2 = triggers.length - 1;
-    else return;
-    event.preventDefault();
-    (_b = triggers[nextIndex2]) == null ? void 0 : _b.focus();
-  }
   function readAccordionLayoutProps(el) {
     return {
       id: el.id,
@@ -3572,16 +6577,13 @@ var Corex = (() => {
       dir: getDir(el)
     };
   }
-  var anatomy, parts, getItemId, getItemContentId, getItemTriggerId, getRootEl, getItemContentEls, syncHiddenUntilFound, restoreHiddenUntilFound, and, not, machine, parts2, Accordion, ITEM_CONTENT_SELECTOR, ITEM_SELECTOR, ITEM_TRIGGER_SELECTOR, resolveAccordionValue, AccordionHook;
+  var anatomy, parts, getItemId, getItemContentId, getItemTriggerId, getRootEl, getItemContentEls, syncHiddenUntilFound, restoreHiddenUntilFound, and, not, machine3, parts2, Accordion, BINDINGS, AccordionHook;
   var init_accordion = __esm({
     "../priv/static/accordion.mjs"() {
       "use strict";
       init_chunk_JDGMEOQK();
-      init_chunk_3TTWBTSH();
-      init_chunk_PDUCMOD3();
-      init_chunk_SI5TSDRV();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_MFCB6CUC();
+      init_chunk_RBNUBLEI();
       anatomy = createAnatomy("accordion").parts("root", "item", "itemHeader", "itemTrigger", "itemContent", "itemIndicator");
       parts = anatomy.build();
       getItemId = (ctx, value) => {
@@ -3598,8 +6600,8 @@ var Corex = (() => {
       };
       getRootEl = (ctx) => ctx.query(ctx.selector(parts.root));
       getItemContentEls = (ctx) => {
-        const ownerId = escapeSelectorValue(ctx.id);
-        return queryAll(getRootEl(ctx), `[${parts.itemContent.attr}="${ownerId}"]`);
+        const ownerId = escapeSelectorValue2(ctx.id);
+        return queryAll2(getRootEl(ctx), `[${parts.itemContent.attr}="${ownerId}"]`);
       };
       syncHiddenUntilFound = (ctx) => {
         getItemContentEls(ctx).forEach((contentEl) => {
@@ -3613,8 +6615,8 @@ var Corex = (() => {
           contentEl.setAttribute("hidden", "until-found");
         });
       };
-      ({ and, not } = createGuards());
-      machine = createMachine({
+      ({ and, not } = createGuards2());
+      machine3 = createMachine2({
         props({ props }) {
           return __spreadValues({
             collapsible: true,
@@ -3627,11 +6629,11 @@ var Corex = (() => {
           return "idle";
         },
         refs() {
-          return { syncFrame: AnimationFrame.create() };
+          return { syncFrame: AnimationFrame3.create() };
         },
-        context({ prop, bindable: bindable2, getEvent }) {
+        context({ prop, bindable: bindable3, getEvent }) {
           return {
-            focusedValue: bindable2(() => ({
+            focusedValue: bindable3(() => ({
               defaultValue: null,
               sync: true,
               onChange(value) {
@@ -3639,7 +6641,7 @@ var Corex = (() => {
                 (_a4 = prop("onFocusChange")) == null ? void 0 : _a4({ value });
               }
             })),
-            value: bindable2(() => ({
+            value: bindable3(() => ({
               defaultValue: prop("defaultValue"),
               value: prop("value"),
               hash: (value) => value.join(","),
@@ -3689,14 +6691,14 @@ var Corex = (() => {
         implementations: {
           effects: { trackBeforeMatch({ scope, prop, context, send }) {
             if (!prop("hiddenUntilFound")) return;
-            const revertTimer = Timeout.create();
-            const revertFrame = AnimationFrame.create();
-            const frameCleanup = raf(() => {
+            const revertTimer = Timeout3.create();
+            const revertFrame = AnimationFrame3.create();
+            const frameCleanup = raf2(() => {
               syncHiddenUntilFound(scope);
               const rootEl = getRootEl(scope);
               if (!rootEl) return;
               const onBeforeMatch = (event) => {
-                const contentEl = getEventTarget(event);
+                const contentEl = getEventTarget2(event);
                 if (!contentEl || contentEl.getAttribute(parts.itemContent.attr) !== scope.id) return;
                 const value = contentEl.dataset.value;
                 const disabled = contentEl.hasAttribute("data-disabled");
@@ -3709,7 +6711,7 @@ var Corex = (() => {
                   revertFrame.request(() => restoreHiddenUntilFound(scope, context.get("value")));
                 });
               };
-              return addDomEvent(rootEl, "beforematch", onBeforeMatch, true);
+              return addDomEvent2(rootEl, "beforematch", onBeforeMatch, true);
             });
             return () => {
               frameCleanup();
@@ -3752,17 +6754,17 @@ var Corex = (() => {
       parts2 = anatomy.build();
       Accordion = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine, props);
+          return new VanillaMachine2(machine3, withSpecIds("accordion", props));
         }
         initApi() {
-          return this.zagConnect(connect);
+          return this.zagConnect(connect3);
         }
         render() {
-          var _a4, _b;
+          var _a4;
           const rootEl = (_a4 = this.queryPart(parts2.root)) != null ? _a4 : this.el;
           this.spreadProps(rootEl, this.api.getRootProps());
           const itemEls = rootEl.querySelectorAll(partSelector(parts2.item));
-          const animation = (_b = this.el.dataset.animation) != null ? _b : "instant";
+          const animated = usesPresence2(this.el);
           for (const itemEl of itemEls) {
             if (itemEl.closest(partSelector(parts2.root)) !== rootEl) continue;
             const value = itemEl.dataset.value;
@@ -3779,47 +6781,43 @@ var Corex = (() => {
             }
             const contentEl = this.queryPart(parts2.itemContent, { root: itemEl });
             if (contentEl) {
-              if (animation === "instant") {
+              if (!animated) {
                 this.spreadProps(contentEl, this.api.getItemContentProps({ value, disabled }));
-              } else if (animation === "js" || animation === "custom") {
+              } else {
                 this.spreadProps(
                   contentEl,
                   stripHiddenFromProps(
                     this.api.getItemContentProps({ value, disabled })
                   )
                 );
-                contentEl.removeAttribute("hidden");
+                syncPresence2(contentEl, this.api.value.includes(value));
               }
             }
           }
         }
       };
-      ITEM_CONTENT_SELECTOR = "[data-accordion-item-content]";
-      ITEM_SELECTOR = "[data-accordion-item]";
-      ITEM_TRIGGER_SELECTOR = "[data-accordion-item-trigger]";
-      resolveAccordionValue = closestPartValue(ITEM_SELECTOR);
-      AccordionHook = createZagLiveHook({
+      BINDINGS = requireBindings(SPEC_BINDINGS["accordion"], "accordion");
+      AccordionHook = zagHook({
         key: "accordion",
-        controlledKeys: ["value"],
+        scope: "accordion",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
+          var _a4;
           const el = hook.el;
           const self = hook;
           const pushEvent = hook.pushEvent.bind(hook);
           const canPush = () => canPushEvent(hook.liveSocket);
-          self.lastValue = readControlledOrDefaultStringList(el, "value", "defaultValue");
-          dom2.add("keydown", (event) => {
-            moveAccordionFocus(el, event);
-          });
+          self.lastValue = parseDatasetValueList((_a4 = el.dataset.value) != null ? _a4 : el.dataset.defaultValue);
           const accordion = new Accordion(el, __spreadProps(__spreadValues({
             id: el.id
-          }, readStringListControlledZagProps(el, "value", "defaultValue")), {
+          }, bindProps(el, BINDINGS)), {
             collapsible: getBoolean(el, "collapsible"),
             multiple: getBoolean(el, "multiple"),
             orientation: getString(el, "orientation"),
             dir: getDir(el),
             onValueChange: (details) => {
-              var _a4, _b;
-              const next2 = (_a4 = details.value) != null ? _a4 : [];
+              var _a5, _b;
+              const next2 = (_a5 = details.value) != null ? _a5 : [];
               const previousValue = (_b = self.lastValue) != null ? _b : [];
               const { added, removed } = diffStringValues(next2, previousValue);
               self.lastValue = next2;
@@ -3838,39 +6836,29 @@ var Corex = (() => {
                 serverEventName: getString(el, "onValueChange"),
                 clientEventName: getString(el, "onValueChangeClient")
               });
-              if (isJsAnimation(el) && !getBoolean(el, "controlled")) {
-                runHeightOpenTransition({
-                  el,
-                  selector: ITEM_CONTENT_SELECTOR,
-                  prevOpen: previousValue,
-                  nextOpen: next2,
-                  resolveValue: resolveAccordionValue
-                });
-              }
             },
             onFocusChange: (details) => {
-              var _a4;
+              var _a5;
               notifyChange({
                 el,
                 canPushServer: canPush(),
                 pushEvent,
-                payload: { id: el.id, value: (_a4 = details.value) != null ? _a4 : null },
+                payload: { id: el.id, value: (_a5 = details.value) != null ? _a5 : null },
                 serverEventName: getString(el, "onFocusChange"),
                 clientEventName: getString(el, "onFocusChangeClient")
               });
             }
           }));
-          prepareJsHeightInitialState(el, ITEM_CONTENT_SELECTOR);
           const hookApi = { el, pushEvent, canPushServer: canPush };
           const emitValue = createValueEmitter(hookApi, {
             getValue: () => accordion.api.value,
-            serverEventName: "accordion_value_response",
-            domEventName: "accordion-value"
+            serverEventName: "corex:accordion:value-response",
+            domEventName: "corex:accordion:value"
           });
           const emitFocusedValue = createValueEmitter(hookApi, {
             getValue: () => accordion.api.focusedValue,
-            serverEventName: "accordion_focused_response",
-            domEventName: "accordion-focused"
+            serverEventName: "corex:accordion:focused-response",
+            domEventName: "corex:accordion:focused"
           });
           const emitItemState = (itemValue2, disabled, respondTo) => {
             const props = { value: itemValue2, disabled };
@@ -3879,7 +6867,7 @@ var Corex = (() => {
               respondTo,
               canPushServer: canPush(),
               pushEvent,
-              serverEventName: "accordion_item_state_response",
+              serverEventName: "corex:accordion:item-state-response",
               serverPayload: {
                 id: el.id,
                 value: itemValue2,
@@ -3890,7 +6878,7 @@ var Corex = (() => {
                 }
               },
               el,
-              domEventName: "accordion-item-state",
+              domEventName: "corex:accordion:item-state",
               domDetail: { id: el.id, value: itemValue2, state: state2 }
             });
           };
@@ -3912,20 +6900,20 @@ var Corex = (() => {
               emitItemState(v, (d == null ? void 0 : d.disabled) === true, parseRespondTo(d));
             }
           );
-          server.add("accordion_set_value", (payload) => {
+          server.add("corex:accordion:set-value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             accordion.api.setValue(payload.value);
           });
-          server.add("accordion_value", (payload) => {
+          server.add("corex:accordion:value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             emitValue(parseRespondTo(payload));
           });
-          server.add("accordion_focused", (payload) => {
+          server.add("corex:accordion:focused", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             emitFocusedValue(parseRespondTo(payload));
           });
           server.add(
-            "accordion_item_state",
+            "corex:accordion:item-state",
             (payload) => {
               if (!idMatches(el.id, readPayloadId(payload))) return;
               if (typeof (payload == null ? void 0 : payload.value) !== "string" || payload.value === "") return;
@@ -3938,26 +6926,11 @@ var Corex = (() => {
           accordion.updateProps(readAccordionLayoutProps(accordion.el));
         },
         update(hook, accordion) {
-          var _a4, _b;
           const { el } = hook;
           const layout = readAccordionLayoutProps(el);
-          const valuePatch = readStringListControlledZagUpdate(
-            el,
-            "value",
-            "defaultValue",
-            hook.beforeAttrs
-          );
+          const valuePatch = readUpdatedProps(el, BINDINGS, hook.beforeAttrs);
           if ("value" in valuePatch) {
-            const nextValue = (_a4 = valuePatch.value) != null ? _a4 : [];
-            const prevValue = parseDatasetValueList((_b = hook.beforeAttrs) == null ? void 0 : _b.value);
-            runHeightOpenTransition({
-              el,
-              selector: ITEM_CONTENT_SELECTOR,
-              prevOpen: prevValue,
-              nextOpen: nextValue,
-              resolveValue: resolveAccordionValue
-            });
-            hook.lastValue = nextValue;
+            hook.lastValue = Array.isArray(valuePatch.value) && valuePatch.value.every((v) => typeof v === "string") ? valuePatch.value : [];
           }
           const propsApplied = accordion.updateProps(__spreadValues(__spreadValues({}, layout), valuePatch));
           if (!propsApplied) {
@@ -3968,7 +6941,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-RNN5POQZ.mjs
+  // ../priv/static/chunks/chunk-AWAO67BS.mjs
   function requestPointerLock(doc, fn) {
     const body = doc.body;
     const supported = "pointerLockElement" in doc || "mozPointerLockElement" in doc;
@@ -3986,20 +6959,20 @@ var Corex = (() => {
       body.requestPointerLock();
     } catch (e) {
     }
-    const cleanups = [addDomEvent(doc, "pointerlockchange", onPointerChange, false), addDomEvent(doc, "pointerlockerror", onPointerError, false)];
+    const cleanups = [addDomEvent2(doc, "pointerlockchange", onPointerChange, false), addDomEvent2(doc, "pointerlockerror", onPointerError, false)];
     return () => {
       cleanups.forEach((cleanup) => cleanup());
       doc.exitPointerLock();
     };
   }
-  var init_chunk_RNN5POQZ = __esm({
-    "../priv/static/chunks/chunk-RNN5POQZ.mjs"() {
+  var init_chunk_AWAO67BS = __esm({
+    "../priv/static/chunks/chunk-AWAO67BS.mjs"() {
       "use strict";
-      init_chunk_5XOOQWGS();
+      init_chunk_RBNUBLEI();
     }
   });
 
-  // ../priv/static/chunks/chunk-XWSQJ2K6.mjs
+  // ../priv/static/chunks/chunk-5NMYTOUX.mjs
   function disableTextSelectionImpl(options = {}) {
     const { target, doc } = options;
     const docNode = doc != null ? doc : document;
@@ -4026,7 +6999,7 @@ var Corex = (() => {
       if (shared.state !== "disabled") return;
       shared.state = "restoring";
       setTimeout(() => {
-        nextTick(() => {
+        nextTick2(() => {
           if (shared.state === "restoring") {
             if (rootEl.style.webkitUserSelect === "none") rootEl.style.webkitUserSelect = shared.userSelect || "";
             shared.userSelect = "";
@@ -4042,8 +7015,8 @@ var Corex = (() => {
     }
   }
   function disableTextSelection(options = {}) {
-    const _a4 = options, { defer: defer2, target } = _a4, restOptions = __objRest(_a4, ["defer", "target"]);
-    const func = defer2 ? raf : (v) => v();
+    const _a4 = options, { defer: defer3, target } = _a4, restOptions = __objRest(_a4, ["defer", "target"]);
+    const func = defer3 ? raf2 : (v) => v();
     const cleanups = [];
     cleanups.push(func(() => {
       const node = typeof target === "function" ? target() : target;
@@ -4062,16 +7035,16 @@ var Corex = (() => {
     if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return false;
     try {
       const range2 = selection.getRangeAt(0);
-      return contains(el, range2.commonAncestorContainer) || contains(el, selection.anchorNode) || contains(el, selection.focusNode) || ((_a4 = range2.intersectsNode) == null ? void 0 : _a4.call(range2, el)) === true;
+      return contains2(el, range2.commonAncestorContainer) || contains2(el, selection.anchorNode) || contains2(el, selection.focusNode) || ((_a4 = range2.intersectsNode) == null ? void 0 : _a4.call(range2, el)) === true;
     } catch (e) {
       return false;
     }
   }
   var shared;
-  var init_chunk_XWSQJ2K6 = __esm({
-    "../priv/static/chunks/chunk-XWSQJ2K6.mjs"() {
+  var init_chunk_5NMYTOUX = __esm({
+    "../priv/static/chunks/chunk-5NMYTOUX.mjs"() {
       "use strict";
-      init_chunk_5XOOQWGS();
+      init_chunk_RBNUBLEI();
       shared = globalStore("text-selection@1", () => ({
         state: "default",
         userSelect: "",
@@ -4080,21 +7053,21 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-OVJO4I7W.mjs
+  // ../priv/static/chunks/chunk-3VWX5LGG.mjs
   function suppressNextClick(doc, options = {}) {
     const { untilRelease, pointerId } = options;
-    const timeout = Timeout.create();
+    const timeout = Timeout3.create();
     const isOurs = (event) => pointerId == null || !("pointerId" in event) || event.pointerId === pointerId;
-    const cleanups = [addGlobalEvent(doc, "click", (event) => {
+    const cleanups = [addGlobalEvent2(doc, "click", (event) => {
       if (!isOurs(event)) return;
       event.preventDefault();
       event.stopPropagation();
       cleanup();
-    }, { capture: true }), addGlobalEvent(doc, "pointerdown", (event) => isOurs(event) && cleanup(), { capture: true })];
+    }, { capture: true }), addGlobalEvent2(doc, "pointerdown", (event) => isOurs(event) && cleanup(), { capture: true })];
     const afterRelease = () => timeout.start(CLICK_AFTER_RELEASE, cleanup);
     if (untilRelease) {
       const onRelease = (event) => isOurs(event) && afterRelease();
-      cleanups.push(addGlobalEvent(doc, "pointerup", onRelease, { capture: true }), addGlobalEvent(doc, "pointercancel", onRelease, { capture: true }));
+      cleanups.push(addGlobalEvent2(doc, "pointerup", onRelease, { capture: true }), addGlobalEvent2(doc, "pointercancel", onRelease, { capture: true }));
     } else afterRelease();
     function cleanup() {
       timeout.cancel();
@@ -4103,15 +7076,15 @@ var Corex = (() => {
     return cleanup;
   }
   var CLICK_AFTER_RELEASE;
-  var init_chunk_OVJO4I7W = __esm({
-    "../priv/static/chunks/chunk-OVJO4I7W.mjs"() {
+  var init_chunk_3VWX5LGG = __esm({
+    "../priv/static/chunks/chunk-3VWX5LGG.mjs"() {
       "use strict";
-      init_chunk_5XOOQWGS();
+      init_chunk_RBNUBLEI();
       CLICK_AFTER_RELEASE = 100;
     }
   });
 
-  // ../priv/static/chunks/chunk-IIFX4CRV.mjs
+  // ../priv/static/chunks/chunk-OQYR57F5.mjs
   function createVelocity() {
     let samples = [];
     return {
@@ -4153,9 +7126,9 @@ var Corex = (() => {
   function trackDrag(doc, options) {
     var _a4;
     const { startPoint, pointerId, threshold = 0, canStart, cancelOnEscape, capture, lock, input = "pointer" } = options;
-    const transform2 = (_a4 = options.transformPoint) != null ? _a4 : identity2;
-    const win = getWindow(doc);
-    const frame = AnimationFrame.create();
+    const transform2 = (_a4 = options.transformPoint) != null ? _a4 : identity3;
+    const win = getWindow2(doc);
+    const frame = AnimationFrame3.create();
     const velocity = createVelocity();
     const start = transform2(startPoint);
     const state2 = {
@@ -4313,7 +7286,7 @@ var Corex = (() => {
     });
     const capturePhase = { capture: true };
     const pointerListeners = () => [
-      addGlobalEvent(doc, "pointermove", (event) => {
+      addGlobalEvent2(doc, "pointermove", (event) => {
         if (!isOurs(event)) return;
         if (event.pointerType === "mouse" && event.buttons === 0) send({
           type: "RELEASE",
@@ -4324,18 +7297,18 @@ var Corex = (() => {
           event
         });
       }, capturePhase),
-      addGlobalEvent(doc, "pointerup", (event) => {
+      addGlobalEvent2(doc, "pointerup", (event) => {
         if (isOurs(event)) send({
           type: "RELEASE",
           event
         });
       }, capturePhase),
-      addGlobalEvent(doc, "pointercancel", (event) => {
+      addGlobalEvent2(doc, "pointercancel", (event) => {
         if (isOurs(event)) cancel(event);
       }, capturePhase)
     ];
     const touchListeners = () => [
-      addGlobalEvent(doc, "touchmove", (event) => {
+      addGlobalEvent2(doc, "touchmove", (event) => {
         const touch = event.touches[0];
         if (!touch) return;
         send({
@@ -4347,7 +7320,7 @@ var Corex = (() => {
         capture: true,
         passive: false
       }),
-      addGlobalEvent(doc, "touchend", (event) => {
+      addGlobalEvent2(doc, "touchend", (event) => {
         const touch = event.changedTouches[0];
         if (!touch || event.touches.length > 0) return;
         send({
@@ -4355,12 +7328,12 @@ var Corex = (() => {
           event: fromTouch(event, touch, pointerId)
         });
       }, capturePhase),
-      addGlobalEvent(doc, "touchcancel", cancel, capturePhase)
+      addGlobalEvent2(doc, "touchcancel", cancel, capturePhase)
     ];
     const cleanups = [
       ...input === "touch" ? touchListeners() : pointerListeners(),
-      addGlobalEvent(win, "blur", cancel),
-      addGlobalEvent(doc, "contextmenu", cancel, capturePhase)
+      addGlobalEvent2(win, "blur", cancel),
+      addGlobalEvent2(doc, "contextmenu", cancel, capturePhase)
     ];
     if (cancelOnEscape) {
       const onKeyDown = (event) => {
@@ -4369,7 +7342,7 @@ var Corex = (() => {
           event
         });
       };
-      cleanups.push(addGlobalEvent(doc, "keydown", onKeyDown, capturePhase));
+      cleanups.push(addGlobalEvent2(doc, "keydown", onKeyDown, capturePhase));
     }
     if (state2.phase === "dragging") begin(void 0);
     return stop;
@@ -4404,26 +7377,21 @@ var Corex = (() => {
     } catch (e) {
     }
   }
-  var WINDOW, STALE, DRAG_DISTANCE, identity2;
-  var init_chunk_IIFX4CRV = __esm({
-    "../priv/static/chunks/chunk-IIFX4CRV.mjs"() {
+  var WINDOW, STALE, DRAG_DISTANCE, identity3;
+  var init_chunk_OQYR57F5 = __esm({
+    "../priv/static/chunks/chunk-OQYR57F5.mjs"() {
       "use strict";
-      init_chunk_XWSQJ2K6();
-      init_chunk_OVJO4I7W();
-      init_chunk_5XOOQWGS();
+      init_chunk_5NMYTOUX();
+      init_chunk_3VWX5LGG();
+      init_chunk_RBNUBLEI();
       WINDOW = 100;
       STALE = 50;
       DRAG_DISTANCE = 3;
-      identity2 = (point) => point;
+      identity3 = (point) => point;
     }
   });
 
-  // ../priv/static/chunks/chunk-Z7OL3SC3.mjs
-  function reapplyLiveViewValueInputUsage(input) {
-    const p = input;
-    if (!p.phxPrivate) p.phxPrivate = {};
-    p.phxPrivate[PHX_HAS_FOCUSED] = true;
-  }
+  // ../priv/static/chunks/chunk-C4HPXJE2.mjs
   function dispatchFormInputEvents(input, options = {}) {
     input.dispatchEvent(new Event("input", { bubbles: true }));
     if (options.change !== false) {
@@ -4432,9 +7400,6 @@ var Corex = (() => {
   }
   function syncCheckedHiddenInput(input, checked, options = {}) {
     input.checked = checked;
-    if (options.markUsed !== false) {
-      reapplyLiveViewValueInputUsage(input);
-    }
     dispatchFormInputEvents(input, options);
   }
   function notifyPhoenixFormChange(input, value, options = {}) {
@@ -4451,137 +7416,18 @@ var Corex = (() => {
       return;
     }
     (_a4 = options.onTouched) == null ? void 0 : _a4.call(options);
-    if (options.markUsed !== false) {
-      reapplyLiveViewValueInputUsage(input);
-    }
     if (options.dispatch === false) {
       return;
     }
     dispatchFormInputEvents(input, { change: options.change });
   }
-  function syncLiveViewFormInput(input, getValue, onTouched) {
+  function markUsed(_input) {
+  }
+  function setScalarValue(input, value, options = {}) {
+    notifyPhoenixFormChange(input, value, options);
+  }
+  function syncFormInput(input, getValue, onTouched) {
     notifyPhoenixFormChange(input, getValue(), { onTouched });
-  }
-  function isFormFieldUsed(el, userTouched = false) {
-    return userTouched || getBoolean(el, "fieldUsed") === true;
-  }
-  function padValues(values, fixedLength) {
-    const out = values.map((v) => String(v));
-    while (out.length < fixedLength) out.push("");
-    return out.slice(0, fixedLength);
-  }
-  function arrayInputId(scope, hostId, index) {
-    return index === "empty" ? `${scope}:${hostId}:array-input-empty` : `${scope}:${hostId}:array-input-${index}`;
-  }
-  function createArrayInput(scope, submitName, hostEl, value, empty, index) {
-    const input = document.createElement("input");
-    input.type = "hidden";
-    input.id = arrayInputId(scope, hostEl.id, index);
-    input.setAttribute(`data-${scope}-array-input`, "");
-    if (empty) input.setAttribute("data-empty", "true");
-    if (submitName) {
-      input.name = submitName;
-      associateInputWithFormIfOutside(input, hostEl);
-    }
-    input.value = value;
-    return input;
-  }
-  function syncArrayInputsInPlace(container, scope, submitName, hostEl, values, fieldTouched) {
-    var _a4;
-    const existing = Array.from(
-      container.querySelectorAll(`[data-${scope}-array-input]`)
-    );
-    if (values.length === 0) {
-      existing.forEach((node) => node.remove());
-      const empty = createArrayInput(
-        scope,
-        fieldTouched ? submitName : void 0,
-        hostEl,
-        "",
-        true,
-        "empty"
-      );
-      container.appendChild(empty);
-      return empty;
-    }
-    const emptyNodes = existing.filter((n) => n.hasAttribute("data-empty"));
-    emptyNodes.forEach((n) => n.remove());
-    let valueNodes = existing.filter((n) => !n.hasAttribute("data-empty"));
-    while (valueNodes.length < values.length) {
-      const input = createArrayInput(
-        scope,
-        fieldTouched ? submitName : void 0,
-        hostEl,
-        "",
-        false,
-        valueNodes.length
-      );
-      container.appendChild(input);
-      valueNodes = Array.from(
-        container.querySelectorAll(`[data-${scope}-array-input]:not([data-empty])`)
-      );
-    }
-    while (valueNodes.length > values.length) {
-      const last = valueNodes[valueNodes.length - 1];
-      last == null ? void 0 : last.remove();
-      valueNodes = valueNodes.slice(0, -1);
-    }
-    valueNodes.forEach((input, index) => {
-      var _a5;
-      input.id = arrayInputId(scope, hostEl.id, index);
-      input.value = (_a5 = values[index]) != null ? _a5 : "";
-      if (fieldTouched) {
-        input.name = submitName;
-        associateInputWithFormIfOutside(input, hostEl);
-      } else {
-        input.removeAttribute("name");
-        input.removeAttribute("form");
-      }
-    });
-    return (_a4 = valueNodes[valueNodes.length - 1]) != null ? _a4 : null;
-  }
-  function syncArrayHiddenInputsForPhoenix(el, values, options = {}) {
-    var _a4, _b, _c, _d;
-    const scope = (_a4 = options.scope) != null ? _a4 : "tags-input";
-    const submitName = (_b = options.submitName) != null ? _b : getString(el, "submitName");
-    if (!submitName) return;
-    const fixedLength = options.fixedLength;
-    const padded = fixedLength !== void 0 ? padValues(values, fixedLength) : values.map((v) => String(v));
-    const fieldTouched = isFormFieldUsed(el, options.fieldTouched === true);
-    const allEmpty = padded.length > 0 && padded.every((v) => String(v).trim() === "");
-    const normalized = fixedLength !== void 0 && fieldTouched && allEmpty ? [] : padded;
-    const container = el.querySelector(`[data-${scope}-array-inputs]`);
-    if (!container) return;
-    const notifyInput = syncArrayInputsInPlace(
-      container,
-      scope,
-      submitName,
-      el,
-      normalized,
-      fieldTouched
-    );
-    if (fieldTouched) {
-      container.querySelectorAll(
-        `[data-${scope}-array-input][name="${CSS.escape(submitName)}"]`
-      ).forEach((input) => reapplyLiveViewValueInputUsage(input));
-    }
-    const notifyLiveView = (_c = options.notifyLiveView) != null ? _c : false;
-    if (!notifyLiveView || !notifyInput) return;
-    (_d = options.onTouched) == null ? void 0 : _d.call(options);
-    notifyPhoenixFormChange(notifyInput, notifyInput.value, {
-      onTouched: void 0,
-      force: true
-    });
-  }
-  function bindArrayFieldSubmitIntent(hostEl, onPrepareSubmit) {
-    const form = hostEl.closest("form");
-    if (!form) return () => {
-    };
-    const handler = () => {
-      onPrepareSubmit();
-    };
-    form.addEventListener("submit", handler, { capture: true });
-    return () => form.removeEventListener("submit", handler, { capture: true });
   }
   function hiddenInputPropsWithoutChecked(props) {
     const rest = __spreadValues({}, props);
@@ -4607,28 +7453,14 @@ var Corex = (() => {
     inputEl.value = value;
     syncInputFormAssociation(inputEl, hostEl);
   }
-  function markUsed(input) {
-    reapplyLiveViewValueInputUsage(input);
-  }
-  function setScalarValue(input, value, options = {}) {
-    notifyPhoenixFormChange(input, value, options);
-  }
-  function setArrayValues(el, values, options = {}) {
-    syncArrayHiddenInputsForPhoenix(el, values, options);
-  }
-  function syncFormInput(input, getValue, onTouched) {
-    syncLiveViewFormInput(input, getValue, onTouched);
-  }
-  var PHX_HAS_FOCUSED;
-  var init_chunk_Z7OL3SC3 = __esm({
-    "../priv/static/chunks/chunk-Z7OL3SC3.mjs"() {
+  var init_chunk_C4HPXJE2 = __esm({
+    "../priv/static/chunks/chunk-C4HPXJE2.mjs"() {
       "use strict";
-      init_chunk_5XOOQWGS();
-      PHX_HAS_FOCUSED = "phx-has-focused";
+      init_chunk_RBNUBLEI();
     }
   });
 
-  // ../priv/static/chunks/chunk-GH2BSGY6.mjs
+  // ../priv/static/chunks/chunk-HB7DKNR2.mjs
   function isInternalChangeEvent(e) {
     return Object.prototype.hasOwnProperty.call(e, INTERNAL_CHANGE_EVENT);
   }
@@ -4640,7 +7472,7 @@ var Corex = (() => {
   function getDescriptor(el, options) {
     var _a4;
     const { type = "HTMLInputElement", property = "value" } = options;
-    const proto = getWindow(el)[type].prototype;
+    const proto = getWindow2(el)[type].prototype;
     return (_a4 = Object.getOwnPropertyDescriptor(proto, property)) != null ? _a4 : {};
   }
   function getElementType(el) {
@@ -4671,7 +7503,7 @@ var Corex = (() => {
   function dispatchInputValueEvent(el, options) {
     const { value, bubbles = true } = options;
     if (!el) return;
-    const win = getWindow(el);
+    const win = getWindow2(el);
     if (!(el instanceof win.HTMLInputElement)) return;
     setElementValue(el, `${value}`);
     const event = new win.Event("input", { bubbles });
@@ -4680,7 +7512,7 @@ var Corex = (() => {
   function dispatchInputCheckedEvent(el, options) {
     const { checked, bubbles = true } = options;
     if (!el) return;
-    const win = getWindow(el);
+    const win = getWindow2(el);
     if (!(el instanceof win.HTMLInputElement)) return;
     setElementChecked(el, checked);
     const event = new win.Event("click", { bubbles });
@@ -4693,7 +7525,7 @@ var Corex = (() => {
     if (!el) return;
     const form = isFormElement(el) ? el.form : el.closest("form");
     if (!form) return;
-    return addGlobalEvent(form, "reset", (event) => {
+    return addGlobalEvent2(form, "reset", (event) => {
       if (!event.defaultPrevented) callback();
     }, { passive: true });
   }
@@ -4722,10 +7554,10 @@ var Corex = (() => {
     return () => cleanups.forEach((cleanup) => cleanup == null ? void 0 : cleanup());
   }
   var INTERNAL_CHANGE_EVENT, fieldsetDisabledObserver;
-  var init_chunk_GH2BSGY6 = __esm({
-    "../priv/static/chunks/chunk-GH2BSGY6.mjs"() {
+  var init_chunk_HB7DKNR2 = __esm({
+    "../priv/static/chunks/chunk-HB7DKNR2.mjs"() {
       "use strict";
-      init_chunk_5XOOQWGS();
+      init_chunk_RBNUBLEI();
       INTERNAL_CHANGE_EVENT = Symbol.for("zag.changeEvent");
       fieldsetDisabledObserver = /* @__PURE__ */ createSharedMutationObserver({ attributeFilter: ["disabled"] });
     }
@@ -4765,7 +7597,7 @@ var Corex = (() => {
   function snapAngleToStep(value, step) {
     return snapValueToStep(value, 0, 359, step);
   }
-  function connect2(service, normalize2) {
+  function connect4(service, normalize2) {
     const { state: state2, send, context, prop, computed, scope } = service;
     const dragging = state2.matches("dragging");
     const value = context.get("value");
@@ -4863,7 +7695,7 @@ var Corex = (() => {
             const point = getEventPoint(event);
             const controlEl = event.currentTarget;
             const thumbEl = getThumbEl(scope);
-            const composedPath = getNativeEvent(event).composedPath();
+            const composedPath = getNativeEvent2(event).composedPath();
             const isOverThumb = thumbEl && composedPath.includes(thumbEl);
             let angularOffset = null;
             if (isOverThumb) angularOffset = getAngle(controlEl, point) - value;
@@ -5004,20 +7836,17 @@ var Corex = (() => {
   function shouldGateHiddenName(el) {
     return Boolean(formSubmitName(el)) && getString(el, "name") === void 0;
   }
-  var anatomy2, parts3, getThumbId, getHiddenInputId, getLabelId, getHiddenInputEl, getControlEl, getThumbEl, machine2, parts22, AngleSlider, AngleSliderHook;
+  var anatomy2, parts3, getThumbId, getHiddenInputId, getLabelId, getHiddenInputEl, getControlEl, getThumbEl, machine4, parts22, AngleSlider, BINDINGS2, AngleSliderHook;
   var init_angle_slider = __esm({
     "../priv/static/angle-slider.mjs"() {
       "use strict";
-      init_chunk_RNN5POQZ();
-      init_chunk_IIFX4CRV();
-      init_chunk_XWSQJ2K6();
-      init_chunk_OVJO4I7W();
-      init_chunk_PDUCMOD3();
-      init_chunk_Z7OL3SC3();
-      init_chunk_GH2BSGY6();
-      init_chunk_SI5TSDRV();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_AWAO67BS();
+      init_chunk_OQYR57F5();
+      init_chunk_5NMYTOUX();
+      init_chunk_3VWX5LGG();
+      init_chunk_C4HPXJE2();
+      init_chunk_HB7DKNR2();
+      init_chunk_RBNUBLEI();
       anatomy2 = createAnatomy("angle-slider").parts("root", "label", "thumb", "valueText", "control", "track", "markerGroup", "marker", "hiddenInput");
       parts3 = anatomy2.build();
       getThumbId = (ctx) => {
@@ -5035,7 +7864,7 @@ var Corex = (() => {
       getHiddenInputEl = (ctx) => ctx.getById(getHiddenInputId(ctx));
       getControlEl = (ctx) => ctx.query(ctx.selector(parts3.control));
       getThumbEl = (ctx) => ctx.query(ctx.selector(parts3.thumb));
-      machine2 = createMachine({
+      machine4 = createMachine2({
         props({ props }) {
           var _a4, _b, _c;
           return __spreadProps(__spreadValues({
@@ -5047,8 +7876,8 @@ var Corex = (() => {
             readOnly: props.readOnly || ((_c = props.field) == null ? void 0 : _c.readOnly)
           });
         },
-        context({ prop, bindable: bindable2, getEvent }) {
-          return { value: bindable2(() => ({
+        context({ prop, bindable: bindable3, getEvent }) {
+          return { value: bindable3(() => ({
             defaultValue: prop("defaultValue"),
             value: prop("value"),
             onChange(value) {
@@ -5066,7 +7895,7 @@ var Corex = (() => {
           return {
             thumbDragOffset: null,
             pointerReason: void 0,
-            focusFrame: AnimationFrame.create()
+            focusFrame: AnimationFrame3.create()
           };
         },
         computed: {
@@ -5220,10 +8049,10 @@ var Corex = (() => {
       parts22 = anatomy2.build();
       AngleSlider = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine2, props);
+          return new VanillaMachine2(machine4, withSpecIds("angle-slider", props));
         }
         initApi() {
-          return this.zagConnect(connect2);
+          return this.zagConnect(connect4);
         }
         render() {
           var _a4, _b;
@@ -5274,9 +8103,11 @@ var Corex = (() => {
           });
         }
       };
-      AngleSliderHook = createZagLiveHook({
+      BINDINGS2 = requireBindings(SPEC_BINDINGS["angle-slider"], "angle-slider");
+      AngleSliderHook = zagHook({
         key: "angleSlider",
-        controlledKeys: ["value", "defaultValue"],
+        scope: "angle-slider",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           const pushEvent = hook.pushEvent.bind(hook);
@@ -5284,7 +8115,7 @@ var Corex = (() => {
           hook.fieldTouched = getBoolean(el, "fieldUsed") === true;
           const zag = new AngleSlider(el, __spreadProps(__spreadValues({
             id: el.id
-          }, mountNumberBinding(el)), {
+          }, bindProps(el, BINDINGS2)), {
             disabled: getBoolean(el, "disabled"),
             readOnly: getBoolean(el, "readonly"),
             invalid: getBoolean(el, "invalid"),
@@ -5321,7 +8152,7 @@ var Corex = (() => {
               respondTo,
               canPushServer: canPush(),
               pushEvent,
-              serverEventName: "angle_slider_value_response",
+              serverEventName: "corex:angle-slider:value-response",
               serverPayload: {
                 id: el.id,
                 value: zag.api.value,
@@ -5329,7 +8160,7 @@ var Corex = (() => {
                 dragging: zag.api.dragging
               },
               el,
-              domEventName: "angle-slider-value",
+              domEventName: "corex:angle-slider:value",
               domDetail: {
                 id: el.id,
                 value: zag.api.value,
@@ -5346,12 +8177,12 @@ var Corex = (() => {
           dom2.add("corex:angle-slider:value", (event) => {
             emitValue(parseRespondTo(event.detail));
           });
-          server.add("angle_slider_set_value", (payload) => {
+          server.add("corex:angle-slider:set-value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.setValue(payload.value);
             queueFormBubblingInputForPhoenix(el, () => zag, { markUsed: false });
           });
-          server.add("angle_slider_value", (payload) => {
+          server.add("corex:angle-slider:value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             emitValue(parseRespondTo(payload));
           });
@@ -5367,7 +8198,7 @@ var Corex = (() => {
         update(hook, zag) {
           var _a4;
           const el = hook.el;
-          const valuePatch = readUpdatedServerNumber(el, hook.beforeAttrs);
+          const valuePatch = readUpdatedProps(el, BINDINGS2, hook.beforeAttrs);
           if (getBoolean(el, "fieldUsed")) {
             hook.fieldTouched = true;
           }
@@ -5389,17 +8220,17 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-PQOQYG4U.mjs
+  // ../priv/static/chunks/chunk-WHJHXKLB.mjs
   function createSharedIntersectionObserver(options = {}) {
-    const key2 = getKey2(options);
+    const key3 = getKey2(options);
     return { observe(target, listener) {
       var _a4, _b, _c;
-      const win = getWindow(target);
-      if (typeof win.IntersectionObserver !== "function") return noop;
-      const root = (_a4 = options.root) != null ? _a4 : getDocument(target);
+      const win = getWindow2(target);
+      if (typeof win.IntersectionObserver !== "function") return noop2;
+      const root = (_a4 = options.root) != null ? _a4 : getDocument2(target);
       const byKey = (_b = observers.get(root)) != null ? _b : /* @__PURE__ */ new Map();
       observers.set(root, byKey);
-      let entry = byKey.get(key2);
+      let entry = byKey.get(key3);
       if (!entry) {
         const listeners2 = /* @__PURE__ */ new Map();
         entry = {
@@ -5409,7 +8240,7 @@ var Corex = (() => {
           }, options),
           listeners: listeners2
         };
-        byKey.set(key2, entry);
+        byKey.set(key3, entry);
       }
       const { observer, listeners } = entry;
       const targetListeners = (_c = listeners.get(target)) != null ? _c : /* @__PURE__ */ new Set();
@@ -5424,19 +8255,19 @@ var Corex = (() => {
         observer.unobserve(target);
         if (listeners.size > 0) return;
         observer.disconnect();
-        byKey.delete(key2);
+        byKey.delete(key3);
         if (byKey.size === 0) observers.delete(root);
       };
     } };
   }
   function trackRenderedParts(options) {
-    const { getContainerEl, getRootNode, parts: parts48, onChange } = options;
-    const keys = Object.keys(parts48);
+    const { getContainerEl, getRootNode: getRootNode2, parts: parts47, onChange } = options;
+    const keys = Object.keys(parts47);
     let prev2;
     const sync = () => {
       const next2 = {};
-      for (const key2 of keys) next2[key2] = !!parts48[key2]();
-      if (prev2 && keys.every((key2) => prev2[key2] === next2[key2])) return;
+      for (const key3 of keys) next2[key3] = !!parts47[key3]();
+      if (prev2 && keys.every((key3) => prev2[key3] === next2[key3])) return;
       prev2 = next2;
       onChange(next2);
     };
@@ -5449,10 +8280,10 @@ var Corex = (() => {
       stopObserving = childListObserver2.observe(containerEl, sync);
       return true;
     };
-    const cancelFrame = raf(() => {
+    const cancelFrame = raf2(() => {
       if (observeContainer()) return;
       sync();
-      const rootNode = getRootNode == null ? void 0 : getRootNode();
+      const rootNode = getRootNode2 == null ? void 0 : getRootNode2();
       if (rootNode) stopObserving = childListObserver2.observe(rootNode, observeContainer);
     });
     return () => {
@@ -5476,8 +8307,8 @@ var Corex = (() => {
       return observer;
     };
     const observe = (element, listener) => {
-      const win = getWindow(element);
-      if (typeof win.ResizeObserver !== "function") return noop;
+      const win = getWindow2(element);
+      if (typeof win.ResizeObserver !== "function") return noop2;
       let elementListeners = listeners.get(element) || /* @__PURE__ */ new Set();
       elementListeners.add(listener);
       listeners.set(element, elementListeners);
@@ -5502,10 +8333,10 @@ var Corex = (() => {
     };
   }
   var observers, getKey2, childListObserver2, resizeObserverContentBox, resizeObserverBorderBox;
-  var init_chunk_PQOQYG4U = __esm({
-    "../priv/static/chunks/chunk-PQOQYG4U.mjs"() {
+  var init_chunk_WHJHXKLB = __esm({
+    "../priv/static/chunks/chunk-WHJHXKLB.mjs"() {
       "use strict";
-      init_chunk_5XOOQWGS();
+      init_chunk_RBNUBLEI();
       observers = /* @__PURE__ */ new WeakMap();
       getKey2 = ({ rootMargin = "0px", threshold = 0 }) => `${rootMargin}|${Array.isArray(threshold) ? threshold.join(",") : threshold}`;
       childListObserver2 = /* @__PURE__ */ createSharedMutationObserver({
@@ -5523,7 +8354,7 @@ var Corex = (() => {
     Avatar: () => AvatarHook,
     statusPayload: () => statusPayload
   });
-  function connect3(service, normalize2) {
+  function connect5(service, normalize2) {
     const { send, prop, scope } = service;
     const status = getStatus(service);
     const loaded = status === "loaded";
@@ -5599,13 +8430,12 @@ var Corex = (() => {
   function statusPayload(el, details) {
     return { id: el.id, status: details.status };
   }
-  var anatomy3, parts4, getRootEl2, getImageEl, imageObserver, machine3, parts23, Avatar, avatarParts, AvatarHook;
+  var anatomy3, parts4, getRootEl2, getImageEl, imageObserver, machine5, parts23, Avatar, avatarParts, AvatarHook;
   var init_avatar = __esm({
     "../priv/static/avatar.mjs"() {
       "use strict";
-      init_chunk_PQOQYG4U();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_WHJHXKLB();
+      init_chunk_RBNUBLEI();
       anatomy3 = createAnatomy("avatar").parts("root", "image", "fallback");
       parts4 = anatomy3.build();
       getRootEl2 = (ctx) => ctx.query(ctx.selector(parts4.root));
@@ -5615,7 +8445,7 @@ var Corex = (() => {
         subtree: true,
         attributeFilter: ["src", "srcset"]
       });
-      machine3 = createMachine({
+      machine5 = createMachine2({
         initialState() {
           return "loading";
         },
@@ -5691,10 +8521,10 @@ var Corex = (() => {
       parts23 = anatomy3.build();
       Avatar = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine3, props);
+          return new VanillaMachine2(machine5, withSpecIds("avatar", props));
         }
         initApi() {
-          return this.zagConnect(connect3);
+          return this.zagConnect(connect5);
         }
         render() {
           var _a4;
@@ -5715,15 +8545,18 @@ var Corex = (() => {
         }
       };
       avatarParts = anatomy3.build();
-      AvatarHook = createZagLiveHook({
+      AvatarHook = zagHook({
         key: "avatar",
+        scope: "avatar",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           const pushEvent = hook.pushEvent.bind(hook);
           const canPush = () => canPushEvent(hook.liveSocket);
           const initialSrc = getString(el, "src");
-          const zag = new Avatar(el, {
-            id: el.id,
+          const zag = new Avatar(el, __spreadProps(__spreadValues({
+            id: el.id
+          }, specBind("avatar", el, SPEC_BINDINGS["avatar"])), {
             dir: getString(el, "dir"),
             onStatusChange: (details) => {
               const flat = statusPayload(el, details);
@@ -5736,14 +8569,14 @@ var Corex = (() => {
                 clientEventName: getString(el, "onStatusChangeClient")
               });
             }
-          });
+          }));
           hook.lastSrc = initialSrc;
           const emitLoaded = createValueEmitter(
             { el, pushEvent, canPushServer: canPush },
             {
               getPayload: () => ({ id: el.id, loaded: zag.api.loaded }),
-              serverEventName: "avatar_loaded_response",
-              domEventName: "avatar-loaded"
+              serverEventName: "corex:avatar:loaded-response",
+              domEventName: "corex:avatar:loaded"
             }
           );
           dom2.add("corex:avatar:set-src", (event) => {
@@ -5757,13 +8590,13 @@ var Corex = (() => {
           dom2.add("corex:avatar:loaded", (event) => {
             emitLoaded(parseRespondTo(event.detail));
           });
-          server.add("avatar_set_src", (payload) => {
+          server.add("corex:avatar:set-src", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             setAvatarSrc(el, payload.src);
             hook.lastSrc = payload.src;
             el.dataset.src = payload.src;
           });
-          server.add("avatar_loaded", (payload) => {
+          server.add("corex:avatar:loaded", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             emitLoaded(parseRespondTo(payload));
           });
@@ -5786,20 +8619,20 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-WRY7JOVA.mjs
+  // ../priv/static/chunks/chunk-PXDJQMJH.mjs
   function parseTabIndex(el) {
     const attr = el.getAttribute("tabindex");
     if (!attr) return NaN;
     return parseInt(attr, 10);
   }
   function isRadioInput(element) {
-    return isInputElement(element) && element.type === "radio";
+    return isInputElement2(element) && element.type === "radio";
   }
   function isTabbableRadio(element) {
     var _a4;
     if (!isRadioInput(element) || !element.name) return true;
     if (element.checked) return true;
-    const selector = `input[type="radio"][name="${escapeSelectorValue(element.name)}"]`;
+    const selector = `input[type="radio"][name="${escapeSelectorValue2(element.name)}"]`;
     const scope = (_a4 = element.form) != null ? _a4 : element.getRootNode();
     const group2 = Array.from(scope.querySelectorAll(selector)).filter((radio) => radio.form === element.form && isFocusable(radio));
     const checked = group2.find((radio) => radio.checked);
@@ -5847,8 +8680,8 @@ var Corex = (() => {
     return allElements;
   }
   function isFocusable(element) {
-    if (!isHTMLElement(element) || element.closest("[inert]")) return false;
-    return element.matches(focusableSelector) && isElementVisible(element);
+    if (!isHTMLElement2(element) || element.closest("[inert]")) return false;
+    return element.matches(focusableSelector) && isElementVisible2(element);
   }
   function getFocusTarget(root, target) {
     let el = target;
@@ -5882,16 +8715,16 @@ var Corex = (() => {
     return tabbableElements;
   }
   function isTabbable(el) {
-    if (isHTMLElement(el) && el.tabIndex > 0) return true;
+    if (isHTMLElement2(el) && el.tabIndex > 0) return true;
     if (!isFocusable(el) || hasNegativeTabIndex(el)) return false;
     return isTabbableRadio(el);
   }
   function isInteractiveDescendant(container, target) {
-    if (!container || !isElement(target) || !contains(container, target)) return false;
+    if (!container || !isElement2(target) || !contains2(container, target)) return false;
     let el = target;
     while (el && el !== container) {
       if (isTabbable(el)) return true;
-      el = getParentElement(el);
+      el = getParentElement2(el);
     }
     return false;
   }
@@ -5909,7 +8742,7 @@ var Corex = (() => {
     const step = backward ? -1 : 1;
     for (let i = index + step; i >= 0 && i < tabbables.length; i += step) {
       const el2 = tabbables[i];
-      if (excluded.some((node) => contains(node, el2))) continue;
+      if (excluded.some((node) => contains2(node, el2))) continue;
       if (el2.closest("[aria-hidden=true]")) continue;
       return el2;
     }
@@ -5917,16 +8750,16 @@ var Corex = (() => {
   }
   function getTabIndex(node) {
     if (node.tabIndex < 0) {
-      if ((NATURALLY_TABBABLE_REGEX.test(node.localName) || isEditableElement(node)) && !hasTabIndex(node)) return 0;
+      if ((NATURALLY_TABBABLE_REGEX.test(node.localName) || isEditableElement2(node)) && !hasTabIndex(node)) return 0;
     }
     return node.tabIndex;
   }
   var isFrame, NATURALLY_TABBABLE_REGEX, hasTabIndex, hasNegativeTabIndex, focusableSelector, getFocusables;
-  var init_chunk_WRY7JOVA = __esm({
-    "../priv/static/chunks/chunk-WRY7JOVA.mjs"() {
+  var init_chunk_PXDJQMJH = __esm({
+    "../priv/static/chunks/chunk-PXDJQMJH.mjs"() {
       "use strict";
-      init_chunk_5XOOQWGS();
-      isFrame = (el) => isHTMLElement(el) && el.tagName === "IFRAME";
+      init_chunk_RBNUBLEI();
+      isFrame = (el) => isHTMLElement2(el) && el.tagName === "IFRAME";
       NATURALLY_TABBABLE_REGEX = /^(audio|video|details)$/;
       hasTabIndex = (el) => !Number.isNaN(parseTabIndex(el));
       hasNegativeTabIndex = (el) => parseTabIndex(el) < 0;
@@ -5935,7 +8768,7 @@ var Corex = (() => {
         if (!container) return [];
         const { includeContainer = false, getShadowRoot } = options;
         const elements = Array.from(container.querySelectorAll(focusableSelector));
-        if ((includeContainer == true || includeContainer == "if-empty" && elements.length === 0) && isHTMLElement(container) && isFocusable(container)) elements.unshift(container);
+        if ((includeContainer == true || includeContainer == "if-empty" && elements.length === 0) && isHTMLElement2(container) && isFocusable(container)) elements.unshift(container);
         const focusableElements = [];
         for (const element of elements) {
           if (!isFocusable(element)) continue;
@@ -5952,7 +8785,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-CGXNHQNC.mjs
+  // ../priv/static/chunks/chunk-MEY7FCK6.mjs
   function getInitialFocus(options) {
     const { root, getInitialEl, filter: filter2, enabled = true } = options;
     if (!enabled) return false;
@@ -5966,53 +8799,53 @@ var Corex = (() => {
     const container = event.currentTarget;
     if (!container) return false;
     const [firstTabbable, lastTabbable] = getTabbableEdges(container);
-    if (isActiveElement(firstTabbable) && event.shiftKey) return false;
-    if (isActiveElement(lastTabbable) && !event.shiftKey) return false;
+    if (isActiveElement2(firstTabbable) && event.shiftKey) return false;
+    if (isActiveElement2(lastTabbable) && !event.shiftKey) return false;
     if (!firstTabbable && !lastTabbable) return false;
     return true;
   }
-  var init_chunk_CGXNHQNC = __esm({
-    "../priv/static/chunks/chunk-CGXNHQNC.mjs"() {
+  var init_chunk_MEY7FCK6 = __esm({
+    "../priv/static/chunks/chunk-MEY7FCK6.mjs"() {
       "use strict";
-      init_chunk_WRY7JOVA();
-      init_chunk_5XOOQWGS();
+      init_chunk_PXDJQMJH();
+      init_chunk_RBNUBLEI();
     }
   });
 
-  // ../priv/static/chunks/chunk-IAMLXHUD.mjs
+  // ../priv/static/chunks/chunk-CP6JUCUQ.mjs
   function getNearestOverflowAncestor(el) {
-    const parentNode = getParentNode(el);
-    if (isRootElement(parentNode)) return getDocument(parentNode).body;
-    if (isHTMLElement(parentNode) && isOverflowElement(parentNode)) return parentNode;
+    const parentNode = getParentNode2(el);
+    if (isRootElement2(parentNode)) return getDocument2(parentNode).body;
+    if (isHTMLElement2(parentNode) && isOverflowElement(parentNode)) return parentNode;
     return getNearestOverflowAncestor(parentNode);
   }
   function getOverflowAncestors(el, list = []) {
     const scrollableAncestor = getNearestOverflowAncestor(el);
     const isBody = scrollableAncestor === el.ownerDocument.body;
-    const win = getWindow(scrollableAncestor);
+    const win = getWindow2(scrollableAncestor);
     if (isBody) return list.concat(win, win.visualViewport || [], isOverflowElement(scrollableAncestor) ? scrollableAncestor : []);
     return list.concat(scrollableAncestor, getOverflowAncestors(scrollableAncestor, []));
   }
   function isOverflowElement(el) {
-    const { overflow, overflowX, overflowY, display } = getComputedStyle2(el);
+    const { overflow, overflowX, overflowY, display } = getComputedStyle3(el);
     return OVERFLOW_RE.test(overflow + overflowY + overflowX) && !nonOverflowValues.has(display);
   }
   function isScrollable(el, options = {}) {
     const { axis } = options;
-    const { overflowX, overflowY } = getComputedStyle2(el);
+    const { overflowX, overflowY } = getComputedStyle3(el);
     const x = axis !== "y" && SCROLL_RE.test(overflowX) && el.scrollWidth > el.clientWidth;
     const y = axis !== "x" && SCROLL_RE.test(overflowY) && el.scrollHeight > el.clientHeight;
     return x || y;
   }
   function canScrollAxis(el, axis) {
-    const style = getComputedStyle2(el);
+    const style = getComputedStyle3(el);
     return USER_SCROLL_RE.test(axis === "x" ? style.overflowX : style.overflowY);
   }
   var OVERFLOW_RE, nonOverflowValues, SCROLL_RE, USER_SCROLL_RE;
-  var init_chunk_IAMLXHUD = __esm({
-    "../priv/static/chunks/chunk-IAMLXHUD.mjs"() {
+  var init_chunk_CP6JUCUQ = __esm({
+    "../priv/static/chunks/chunk-CP6JUCUQ.mjs"() {
       "use strict";
-      init_chunk_5XOOQWGS();
+      init_chunk_RBNUBLEI();
       OVERFLOW_RE = /auto|scroll|overlay|hidden|clip/;
       nonOverflowValues = /* @__PURE__ */ new Set(["inline", "contents"]);
       SCROLL_RE = /auto|scroll|overlay|hidden/;
@@ -6020,10 +8853,10 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-HPKGPDNM.mjs
+  // ../priv/static/chunks/chunk-YDKKHXY5.mjs
   function scrollIntoView(el, options) {
     const { rootEl, block = "start", behavior } = options || {};
-    if (!el || !rootEl || !contains(rootEl, el)) return;
+    if (!el || !rootEl || !contains2(rootEl, el)) return;
     if (!isScrollable(rootEl)) return;
     if (block === "nearest") {
       scrollToNearest(el, {
@@ -6045,16 +8878,16 @@ var Corex = (() => {
       scale2 = rootEl.offsetHeight ? rootRect.height / rootEl.offsetHeight : 1;
       distance3 = (elRect.top - rootRect.top) / scale2 - rootEl.clientTop;
     }
-    const padding = getLength(getComputedStyle2(rootEl).scrollPaddingTop, rootEl.clientHeight);
-    const margin = getNumericStyle(getComputedStyle2(el).scrollMarginTop);
+    const padding = getLength(getComputedStyle3(rootEl).scrollPaddingTop, rootEl.clientHeight);
+    const margin = getNumericStyle(getComputedStyle3(el).scrollMarginTop);
     const space = rootEl.clientHeight - elRect.height / scale2;
     const offset3 = block === "center" ? space / 2 : block === "end" ? space : padding + margin;
     const maxScroll = rootEl.scrollHeight - rootEl.clientHeight;
     return Math.min(Math.max(rootEl.scrollTop + distance3 - offset3, 0), maxScroll);
   }
   function getNearestScrollOffset(el, rootEl) {
-    if (!el || !rootEl || !contains(rootEl, el)) return null;
-    const win = getWindow(rootEl);
+    if (!el || !rootEl || !contains2(rootEl, el)) return null;
+    const win = getWindow2(rootEl);
     const rootRect = rootEl.getBoundingClientRect();
     const elRect = el.getBoundingClientRect();
     const rootStyle = win.getComputedStyle(rootEl);
@@ -6086,8 +8919,8 @@ var Corex = (() => {
     return 0;
   }
   function trackScrollEnd(target, fn, options = {}) {
-    const { delay = 150, immediate = false, capture = false, timeout = Timeout.create() } = options;
-    const native = "onscrollend" in getWindow(target);
+    const { delay = 150, immediate = false, capture = false, timeout = Timeout3.create() } = options;
+    const native = "onscrollend" in getWindow2(target);
     const state2 = {
       touching: false,
       deferred: false,
@@ -6095,7 +8928,7 @@ var Corex = (() => {
       wheeling: false,
       held: false
     };
-    const wheelTimeout = Timeout.create();
+    const wheelTimeout = Timeout3.create();
     function send(input) {
       switch (input.type) {
         case "SCROLL":
@@ -6133,7 +8966,7 @@ var Corex = (() => {
       }
     }
     function isStillScrolling() {
-      for (const scroller of state2.scrolling) if (isNode(scroller) && !scroller.isConnected) state2.scrolling.delete(scroller);
+      for (const scroller of state2.scrolling) if (isNode2(scroller) && !scroller.isConnected) state2.scrolling.delete(scroller);
       return state2.scrolling.size > 0;
     }
     function wait() {
@@ -6150,7 +8983,7 @@ var Corex = (() => {
     function report() {
       timeout.start(0, end);
     }
-    const doc = getDocument(target);
+    const doc = getDocument2(target);
     const touchEnd = (event) => {
       if (event.touches.length === 0) send({
         type: "TOUCH",
@@ -6158,33 +8991,33 @@ var Corex = (() => {
       });
     };
     const cleanups = [
-      addGlobalEvent(target, "scroll", (event) => send({
+      addGlobalEvent2(target, "scroll", (event) => send({
         type: "SCROLL",
         scroller: event.target
       }), {
         capture,
         passive: true
       }),
-      addGlobalEvent(target, "touchstart", () => send({
+      addGlobalEvent2(target, "touchstart", () => send({
         type: "TOUCH",
         down: true
       }), {
         capture,
         passive: true
       }),
-      addGlobalEvent(target, "wheel", () => send({ type: "WHEEL" }), {
+      addGlobalEvent2(target, "wheel", () => send({ type: "WHEEL" }), {
         capture,
         passive: true
       }),
-      addGlobalEvent(doc, "touchend", touchEnd, { passive: true }),
-      addGlobalEvent(doc, "touchcancel", touchEnd, { passive: true })
+      addGlobalEvent2(doc, "touchend", touchEnd, { passive: true }),
+      addGlobalEvent2(doc, "touchcancel", touchEnd, { passive: true })
     ];
     if (native) {
       const onEnd = (event) => send({
         type: "NATIVE_END",
         scroller: event.target
       });
-      cleanups.push(addGlobalEvent(target, "scrollend", onEnd, { capture }));
+      cleanups.push(addGlobalEvent2(target, "scrollend", onEnd, { capture }));
     }
     if (immediate) wait();
     return () => {
@@ -6194,12 +9027,12 @@ var Corex = (() => {
     };
   }
   var getBehavior, getNumericStyle, getLength;
-  var init_chunk_HPKGPDNM = __esm({
-    "../priv/static/chunks/chunk-HPKGPDNM.mjs"() {
+  var init_chunk_YDKKHXY5 = __esm({
+    "../priv/static/chunks/chunk-YDKKHXY5.mjs"() {
       "use strict";
-      init_chunk_IAMLXHUD();
-      init_chunk_5XOOQWGS();
-      getBehavior = (el, behavior) => behavior === "smooth" && prefersReducedMotion(getWindow(el)) ? "instant" : behavior;
+      init_chunk_CP6JUCUQ();
+      init_chunk_RBNUBLEI();
+      getBehavior = (el, behavior) => behavior === "smooth" && prefersReducedMotion(getWindow2(el)) ? "instant" : behavior;
       getNumericStyle = (value) => {
         const numericValue = Number.parseFloat(value);
         return Number.isNaN(numericValue) ? 0 : numericValue;
@@ -6211,13 +9044,13 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-LGQNYI4H.mjs
+  // ../priv/static/chunks/chunk-PQ7TNQFE.mjs
   function canScrollOn(el, vertical) {
     if (!canScrollAxis(el, vertical ? "y" : "x")) return false;
     return vertical ? el.scrollHeight > el.clientHeight + 1 : el.scrollWidth > el.clientWidth + 1;
   }
   function canScrollWithFinger(target, container, direction) {
-    if (!isHTMLElement(target)) return false;
+    if (!isHTMLElement2(target)) return false;
     const vertical = direction === "up" || direction === "down";
     let room = 0;
     for (let el = target; el; el = el.parentElement) {
@@ -6231,11 +9064,11 @@ var Corex = (() => {
     return room > SCROLL_SLACK;
   }
   var SCROLL_SLACK;
-  var init_chunk_LGQNYI4H = __esm({
-    "../priv/static/chunks/chunk-LGQNYI4H.mjs"() {
+  var init_chunk_PQ7TNQFE = __esm({
+    "../priv/static/chunks/chunk-PQ7TNQFE.mjs"() {
       "use strict";
-      init_chunk_IAMLXHUD();
-      init_chunk_5XOOQWGS();
+      init_chunk_CP6JUCUQ();
+      init_chunk_RBNUBLEI();
       SCROLL_SLACK = 0.5;
     }
   });
@@ -6276,7 +9109,7 @@ var Corex = (() => {
         return "interaction";
     }
   }
-  function connect4(service, normalize2) {
+  function connect6(service, normalize2) {
     const { state: state2, context, computed, send, scope, prop } = service;
     const isPlaying = state2.matches("autoplay");
     const isDragging = state2.matches("dragging");
@@ -6407,18 +9240,18 @@ var Corex = (() => {
           dir: prop("dir"),
           "aria-live": isPlaying ? "off" : "polite",
           onFocus(event) {
-            if (!contains(event.currentTarget, getEventTarget(event))) return;
+            if (!contains2(event.currentTarget, getEventTarget2(event))) return;
             send({ type: "VIEWPORT.FOCUS" });
           },
           onBlur(event) {
-            if (contains(event.currentTarget, event.relatedTarget)) return;
+            if (contains2(event.currentTarget, event.relatedTarget)) return;
             send({ type: "VIEWPORT.BLUR" });
           },
           onMouseDown(event) {
             if (event.defaultPrevented) return;
             if (!prop("allowMouseDrag")) return;
             if (!isLeftClick(event)) return;
-            const target = getEventTarget(event);
+            const target = getEventTarget2(event);
             if (isFocusable(target) && target !== event.currentTarget) return;
             event.preventDefault();
             send({
@@ -6635,7 +9468,7 @@ var Corex = (() => {
     };
   }
   function getScrollPadding(element) {
-    const style = getComputedStyle2(element);
+    const style = getComputedStyle3(element);
     const width = element.offsetWidth;
     const height = element.offsetHeight;
     const pad = (side, size3) => toPx2(style.getPropertyValue(`scroll-padding-${side}`), size3);
@@ -6668,7 +9501,7 @@ var Corex = (() => {
     };
     for (const child of subtree ? parent.querySelectorAll("*") : parent.children) {
       const rect = child.getBoundingClientRect();
-      const [alignY, alignX = alignY] = getComputedStyle2(child).getPropertyValue("scroll-snap-align").split(" ");
+      const [alignY, alignX = alignY] = getComputedStyle3(child).getPropertyValue("scroll-snap-align").split(" ");
       for (const axis of AXES) {
         const x = axis === "x";
         const align = x ? alignX : alignY;
@@ -6730,7 +9563,7 @@ var Corex = (() => {
     return (_a4 = resolveScrollSnapPositions(parent)[axis].find((v) => predicate(v.node))) == null ? void 0 : _a4.position;
   }
   function getClosestSnapIndex(snapPoints, position) {
-    return snapPoints.reduce((closest, point, index) => Math.abs(point - position) < Math.abs(snapPoints[closest] - position) ? index : closest, 0);
+    return snapPoints.reduce((closest2, point, index) => Math.abs(point - position) < Math.abs(snapPoints[closest2] - position) ? index : closest2, 0);
   }
   function getReleaseSnapIndex(snapPoints, position, velocity = 0) {
     if (!velocity) return getClosestSnapIndex(snapPoints, position);
@@ -6742,30 +9575,30 @@ var Corex = (() => {
     });
     return target === -1 ? getClosestSnapIndex(snapPoints, position) : target;
   }
-  function _typeof2(o) {
+  function _typeof3(o) {
     "@babel/helpers - typeof";
-    return _typeof2 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
+    return _typeof3 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
       return typeof o2;
     } : function(o2) {
       return o2 && "function" == typeof Symbol && o2.constructor === Symbol && o2 !== Symbol.prototype ? "symbol" : typeof o2;
-    }, _typeof2(o);
+    }, _typeof3(o);
   }
-  function toPrimitive2(t, e) {
-    if ("object" != _typeof2(t) || !t) return t;
+  function toPrimitive3(t, e) {
+    if ("object" != _typeof3(t) || !t) return t;
     var r;
     if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
       var i = r.call(t, e || "default");
-      if ("object" != _typeof2(i)) return i;
+      if ("object" != _typeof3(i)) return i;
       throw new TypeError("@@toPrimitive must return a primitive value.");
     }
     return ("string" === e ? String : Number)(t);
   }
-  function toPropertyKey2(t) {
-    var i = toPrimitive2(t, "string");
-    return "symbol" == _typeof2(i) ? i : i + "";
+  function toPropertyKey3(t) {
+    var i = toPrimitive3(t, "string");
+    return "symbol" == _typeof3(i) ? i : i + "";
   }
-  function _defineProperty2(e, r, t) {
-    return (r = toPropertyKey2(r)) in e ? Object.defineProperty(e, r, {
+  function _defineProperty3(e, r, t) {
+    return (r = toPropertyKey3(r)) in e ? Object.defineProperty(e, r, {
       value: t,
       enumerable: true,
       configurable: true,
@@ -6835,22 +9668,21 @@ var Corex = (() => {
     }
     return false;
   }
-  var anatomy4, parts5, getItemId2, getViewportId, getNextTriggerId, getPreviousTriggerId, getViewportEl, getItemEl, getItemEls, isCloneEl, isSlideEl, isFirstSlideEl, getIndicatorEl, syncCloneTabIndex, syncTabIndex, getLoopLength, getSlidesPerMove, getCloneCount, isSnapTarget, getPageForIndex, FLICK_VELOCITY, FLICK_DISTANCE, getFlickVelocity, defaultTranslations, getDirection, toPx2, clamp, AXES, ALIGNS, ALIGN_FACTOR, Countdown, EPSILON, getLapOffset, getCopies, getNearest, slideListObserver, DRIFT_THRESHOLD, machine4, parts24, Carousel, CarouselHook;
+  var anatomy4, parts5, getItemId2, getViewportId, getNextTriggerId, getPreviousTriggerId, getViewportEl, getItemEl, getItemEls, isCloneEl, isSlideEl, isFirstSlideEl, getIndicatorEl, syncCloneTabIndex, syncTabIndex, getLoopLength, getSlidesPerMove, getCloneCount, isSnapTarget, getPageForIndex, FLICK_VELOCITY, FLICK_DISTANCE, getFlickVelocity, defaultTranslations, getDirection, toPx2, clamp, AXES, ALIGNS, ALIGN_FACTOR, Countdown, EPSILON, getLapOffset, getCopies, getNearest, slideListObserver, DRIFT_THRESHOLD, machine6, parts24, Carousel, CarouselHook;
   var init_carousel = __esm({
     "../priv/static/carousel.mjs"() {
       "use strict";
-      init_chunk_RNN5POQZ();
-      init_chunk_IIFX4CRV();
-      init_chunk_XWSQJ2K6();
-      init_chunk_OVJO4I7W();
-      init_chunk_CGXNHQNC();
-      init_chunk_HPKGPDNM();
-      init_chunk_LGQNYI4H();
-      init_chunk_IAMLXHUD();
-      init_chunk_WRY7JOVA();
-      init_chunk_PQOQYG4U();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_AWAO67BS();
+      init_chunk_OQYR57F5();
+      init_chunk_5NMYTOUX();
+      init_chunk_3VWX5LGG();
+      init_chunk_MEY7FCK6();
+      init_chunk_YDKKHXY5();
+      init_chunk_PQ7TNQFE();
+      init_chunk_CP6JUCUQ();
+      init_chunk_PXDJQMJH();
+      init_chunk_WHJHXKLB();
+      init_chunk_RBNUBLEI();
       anatomy4 = createAnatomy("carousel").parts("root", "viewport", "item", "control", "nextTrigger", "previousTrigger", "indicatorGroup", "indicator", "autoplayTrigger", "progressText");
       parts5 = anatomy4.build();
       getItemId2 = (ctx, index) => {
@@ -6871,13 +9703,13 @@ var Corex = (() => {
       };
       getViewportEl = (ctx) => ctx.query(ctx.selector(parts5.viewport));
       getItemEl = (ctx, index) => ctx.query(`${ctx.selector(parts5.item)}[data-index="${index}"]:not([data-clone])`);
-      getItemEls = (ctx) => queryAll(getViewportEl(ctx), `[${parts5.item.attr}]:not([data-clone])`);
+      getItemEls = (ctx) => queryAll2(getViewportEl(ctx), `[${parts5.item.attr}]:not([data-clone])`);
       isCloneEl = (el) => el.hasAttribute("data-clone");
       isSlideEl = (el, index) => el.dataset.index === String(index) && !isCloneEl(el);
       isFirstSlideEl = (el) => isSlideEl(el, 0);
       getIndicatorEl = (ctx, page) => ctx.query(`${ctx.selector(parts5.indicator)}[data-index="${page}"]`);
       syncCloneTabIndex = (ctx) => {
-        const clones = queryAll(getViewportEl(ctx), `[${parts5.item.attr}][data-clone]`);
+        const clones = queryAll2(getViewportEl(ctx), `[${parts5.item.attr}][data-clone]`);
         for (const clone of clones) for (const el of getTabbables(clone)) el.tabIndex = -1;
       };
       syncTabIndex = (ctx) => {
@@ -6888,7 +9720,7 @@ var Corex = (() => {
       };
       getLoopLength = (ctx, horizontal) => {
         const first = getItemEl(ctx, 0);
-        const copy = queryAll(getViewportEl(ctx), `[${parts5.item.attr}][data-index="0"][data-clone]`).find((el) => first && first.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+        const copy = queryAll2(getViewportEl(ctx), `[${parts5.item.attr}][data-index="0"][data-clone]`).find((el) => first && first.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
         if (!first || !copy) return 0;
         return horizontal ? copy.offsetLeft - first.offsetLeft : copy.offsetTop - first.offsetTop;
       };
@@ -6911,7 +9743,7 @@ var Corex = (() => {
         autoplayStop: "Stop slide rotation",
         progressText: ({ page, totalPages }) => `${page} / ${totalPages}`
       };
-      getDirection = (element) => getComputedStyle2(element).direction;
+      getDirection = (element) => getComputedStyle3(element).direction;
       toPx2 = (raw, size3) => (parseFloat(raw) || 0) * (raw.includes("%") ? size3 / 100 : 1);
       clamp = (value, max4) => Math.max(0, Math.min(max4, value));
       AXES = ["x", "y"];
@@ -6927,9 +9759,9 @@ var Corex = (() => {
       };
       Countdown = class Countdown2 {
         constructor() {
-          _defineProperty2(this, "timeout", Timeout.create());
-          _defineProperty2(this, "startedAt", 0);
-          _defineProperty2(this, "elapsed", 0);
+          _defineProperty3(this, "timeout", Timeout3.create());
+          _defineProperty3(this, "startedAt", 0);
+          _defineProperty3(this, "elapsed", 0);
         }
         static create() {
           return new Countdown2();
@@ -6966,7 +9798,7 @@ var Corex = (() => {
         subtree: true
       });
       DRIFT_THRESHOLD = 1;
-      machine4 = createMachine({
+      machine6 = createMachine2({
         props({ props }) {
           ensureProps(props, ["count"], "carousel");
           return __spreadValues({
@@ -6987,10 +9819,10 @@ var Corex = (() => {
         },
         refs() {
           return {
-            scrollEndTimeout: Timeout.create(),
+            scrollEndTimeout: Timeout3.create(),
             autoplayCountdown: Countdown.create(),
-            scrollFrame: AnimationFrame.create(),
-            focusFrame: AnimationFrame.create(),
+            scrollFrame: AnimationFrame3.create(),
+            focusFrame: AnimationFrame3.create(),
             loop: {
               length: 0,
               snapPoints: []
@@ -7002,9 +9834,9 @@ var Corex = (() => {
           var _a4;
           return ((_a4 = prop("playing")) != null ? _a4 : prop("defaultPlaying")) ? "autoplay" : "idle";
         },
-        context({ prop, bindable: bindable2, getContext, getEvent }) {
+        context({ prop, bindable: bindable3, getContext, getEvent }) {
           return {
-            page: bindable2(() => ({
+            page: bindable3(() => ({
               defaultValue: prop("defaultPage"),
               value: prop("page"),
               onChange(page) {
@@ -7018,9 +9850,9 @@ var Corex = (() => {
                 });
               }
             })),
-            pageSnapPoints: bindable2(() => ({ defaultValue: prop("autoSize") ? Array.from({ length: prop("count") }, (_, i) => i) : getPageSnapPoints(prop("count"), prop("slidesPerMove"), prop("slidesPerPage")) })),
-            slidesInView: bindable2(() => ({ defaultValue: [] })),
-            mounted: bindable2(() => ({ defaultValue: false }))
+            pageSnapPoints: bindable3(() => ({ defaultValue: prop("autoSize") ? Array.from({ length: prop("count") }, (_, i) => i) : getPageSnapPoints(prop("count"), prop("slidesPerMove"), prop("slidesPerPage")) })),
+            slidesInView: bindable3(() => ({ defaultValue: [] })),
+            mounted: bindable3(() => ({ defaultValue: false }))
           };
         },
         computed: {
@@ -7031,11 +9863,11 @@ var Corex = (() => {
           autoplayInterval: ({ prop }) => {
             var _a4;
             const autoPlay = prop("autoPlay");
-            return (_a4 = isObject(autoPlay) ? autoPlay.delay : void 0) != null ? _a4 : 4e3;
+            return (_a4 = isObject2(autoPlay) ? autoPlay.delay : void 0) != null ? _a4 : 4e3;
           },
           pauseOnHover: ({ prop }) => {
             const autoPlay = prop("autoPlay");
-            return !isObject(autoPlay) || autoPlay.pauseOnHover !== false;
+            return !isObject2(autoPlay) || autoPlay.pauseOnHover !== false;
           }
         },
         watch({ track, action, context, prop, send, flush }) {
@@ -7329,7 +10161,7 @@ var Corex = (() => {
                 syncCloneTabIndex(scope);
                 syncTabIndex(scope);
               };
-              const microtask = Microtask.create();
+              const microtask = Microtask2.create();
               const refresh = () => {
                 microtask.request(() => {
                   send({ type: "SNAP.REFRESH" });
@@ -7342,11 +10174,11 @@ var Corex = (() => {
             trackSlideResize({ scope, send }) {
               const el = getViewportEl(scope);
               if (!el) return;
-              const microtask = Microtask.create();
+              const microtask = Microtask2.create();
               const refresh = () => microtask.request(() => send({ type: "SNAP.REFRESH" }));
-              const cancelInitialSync = raf(() => {
+              const cancelInitialSync = raf2(() => {
                 send({ type: "SNAP.REFRESH" });
-                return raf(() => send({
+                return raf2(() => send({
                   type: "PAGE.SCROLL",
                   instant: true
                 }));
@@ -7389,8 +10221,8 @@ var Corex = (() => {
                 timeout: refs.get("scrollEndTimeout")
               });
             },
-            trackLoopJump({ scope, refs, context, computed, prop, watchEffect: watchEffect2 }) {
-              return watchEffect2([() => prop("loop")], () => {
+            trackLoopJump({ scope, refs, context, computed, prop, watchEffect: watchEffect3 }) {
+              return watchEffect3([() => prop("loop")], () => {
                 const el = getViewportEl(scope);
                 if (!el || !prop("loop")) return;
                 return trackScrollEnd(el, () => {
@@ -7461,14 +10293,14 @@ var Corex = (() => {
                     });
                 }
               };
-              return addDomEvent(scope.getWin(), "keydown", onKeyDown, { capture: true });
+              return addDomEvent2(scope.getWin(), "keydown", onKeyDown, { capture: true });
             },
             trackDocumentVisibility({ scope, send }) {
               const doc = scope.getDoc();
               const onVisibilityChange = () => {
                 send({ type: doc.visibilityState === "visible" ? "DOC.VISIBLE" : "DOC.HIDDEN" });
               };
-              return addGlobalEvent(doc, "visibilitychange", onVisibilityChange);
+              return addGlobalEvent2(doc, "visibilitychange", onVisibilityChange);
             }
           },
           actions: {
@@ -7705,10 +10537,10 @@ var Corex = (() => {
       parts24 = anatomy4.build();
       Carousel = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine4, props);
+          return new VanillaMachine2(machine6, withSpecIds("carousel", props));
         }
         initApi() {
-          return this.zagConnect(connect4);
+          return this.zagConnect(connect6);
         }
         updateProps(props) {
           const applied = super.updateProps(props);
@@ -7754,8 +10586,10 @@ var Corex = (() => {
           itemEl.inert = itemEl.getAttribute("aria-hidden") === "true";
         }
       };
-      CarouselHook = createZagLiveHook({
+      CarouselHook = zagHook({
         key: "carousel",
+        scope: "carousel",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           const pushEvent = hook.pushEvent.bind(hook);
@@ -7764,22 +10598,15 @@ var Corex = (() => {
           if (slideCount == null || slideCount < 1) {
             return;
           }
-          const zag = new Carousel(el, {
-            id: el.id,
-            count: slideCount,
-            defaultPage: readCorexPage(el, "defaultPage"),
-            dir: getDir(el),
-            orientation: getString(el, "orientation"),
-            slidesPerPage: getNumber(el, "slidesPerPage"),
+          const zag = new Carousel(el, __spreadProps(__spreadValues(__spreadValues(__spreadProps(__spreadValues({
+            id: el.id
+          }, specBind("carousel", el, SPEC_BINDINGS["carousel"])), {
+            count: slideCount
+          }), el.dataset.page !== void 0 ? { page: readCorexPage(el, "page") } : {}), el.dataset.defaultPage !== void 0 ? { defaultPage: readCorexPage(el, "defaultPage") } : {}), {
             slidesPerMove: getString(el, "slidesPerMove") === "auto" ? "auto" : getNumber(el, "slidesPerMove"),
-            loop: getBoolean(el, "loop"),
             autoPlay: getBoolean(el, "autoplay") ? { delay: getNumber(el, "autoplayDelay") } : false,
-            allowMouseDrag: getBoolean(el, "allowMouseDrag"),
-            spacing: getString(el, "spacing"),
             itemSpacing: getString(el, "padding"),
             inViewThreshold: getNumber(el, "inViewThreshold"),
-            snapType: getString(el, "snapType"),
-            autoSize: getBoolean(el, "autoSize"),
             onPageChange: (details) => {
               notifyChange({
                 el,
@@ -7794,7 +10621,7 @@ var Corex = (() => {
                 clientEventName: getString(el, "onPageChangeClient")
               });
             }
-          });
+          }));
           dom2.add("corex:carousel:play", () => {
             zag.api.play();
           });
@@ -7807,19 +10634,19 @@ var Corex = (() => {
           dom2.add("corex:carousel:scroll-prev", (event) => {
             zag.api.scrollPrevious(readInstant(event.detail));
           });
-          server.add("carousel_play", (payload) => {
+          server.add("corex:carousel:play", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.play();
           });
-          server.add("carousel_pause", (payload) => {
+          server.add("corex:carousel:pause", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.pause();
           });
-          server.add("carousel_scroll_next", (payload) => {
+          server.add("corex:carousel:scroll-next", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.scrollNext(readInstant(payload));
           });
-          server.add("carousel_scroll_prev", (payload) => {
+          server.add("corex:carousel:scroll-prev", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.scrollPrevious(readInstant(payload));
           });
@@ -7828,32 +10655,26 @@ var Corex = (() => {
         update(hook, zag) {
           const slideCount = getNumber(hook.el, "slideCount");
           if (slideCount == null || slideCount < 1) return;
-          zag.updateProps({
-            id: hook.el.id,
-            count: slideCount,
-            dir: getDir(hook.el),
-            orientation: getString(hook.el, "orientation"),
-            slidesPerPage: getNumber(hook.el, "slidesPerPage"),
+          zag.updateProps(__spreadProps(__spreadValues(__spreadProps(__spreadValues({
+            id: hook.el.id
+          }, specBind("carousel", hook.el, SPEC_BINDINGS["carousel"])), {
+            count: slideCount
+          }), hook.el.dataset.page !== void 0 ? { page: readCorexPage(hook.el, "page") } : {}), {
             slidesPerMove: getString(hook.el, "slidesPerMove") === "auto" ? "auto" : getNumber(hook.el, "slidesPerMove"),
-            loop: getBoolean(hook.el, "loop"),
             autoPlay: getBoolean(hook.el, "autoplay") ? { delay: getNumber(hook.el, "autoplayDelay") } : false,
-            allowMouseDrag: getBoolean(hook.el, "allowMouseDrag"),
-            spacing: getString(hook.el, "spacing"),
             itemSpacing: getString(hook.el, "padding"),
-            inViewThreshold: getNumber(hook.el, "inViewThreshold"),
-            snapType: getString(hook.el, "snapType"),
-            autoSize: getBoolean(hook.el, "autoSize")
-          });
+            inViewThreshold: getNumber(hook.el, "inViewThreshold")
+          }));
         }
       });
     }
   });
 
-  // ../priv/static/chunks/chunk-MMEKNY5T.mjs
+  // ../priv/static/chunks/chunk-AELDXOWT.mjs
   function trackLongPress(doc, options) {
     const { startPoint, pointerId, target, delay = 500, interval, tolerance = 10, onHold } = options;
-    const win = getWindow(doc);
-    const timer = Timeout.create();
+    const win = getWindow2(doc);
+    const timer = Timeout3.create();
     const state2 = {
       phase: "pressed",
       count: 0,
@@ -7921,51 +10742,51 @@ var Corex = (() => {
     }
     const capturePhase = { capture: true };
     const cleanups = [
-      addGlobalEvent(doc, "pointermove", (event) => {
+      addGlobalEvent2(doc, "pointermove", (event) => {
         if (isOurs(event)) send({
           type: "MOVE",
           event
         });
       }, capturePhase),
-      addGlobalEvent(doc, "pointerup", (event) => {
+      addGlobalEvent2(doc, "pointerup", (event) => {
         if (isOurs(event)) send({
           type: "RELEASE",
           event
         });
       }, capturePhase),
-      addGlobalEvent(doc, "pointercancel", (event) => {
+      addGlobalEvent2(doc, "pointercancel", (event) => {
         if (isOurs(event)) send({
           type: "CANCEL",
           event
         });
       }, capturePhase),
-      addGlobalEvent(win, "blur", (event) => send({
+      addGlobalEvent2(win, "blur", (event) => send({
         type: "CANCEL",
         event
       })),
-      addGlobalEvent(doc, "scroll", (event) => {
+      addGlobalEvent2(doc, "scroll", (event) => {
         const node = event.target;
-        if (!target || !node || node === doc || contains(node, target)) send({
+        if (!target || !node || node === doc || contains2(node, target)) send({
           type: "CANCEL",
           event
         });
       }, capturePhase),
-      addGlobalEvent(win, "contextmenu", (event) => event.preventDefault(), capturePhase)
+      addGlobalEvent2(win, "contextmenu", (event) => event.preventDefault(), capturePhase)
     ];
-    if (target) cleanups.push(addGlobalEvent(target, "pointerleave", () => send({ type: "LEAVE" })), addGlobalEvent(target, "pointerenter", () => send({ type: "ENTER" })));
+    if (target) cleanups.push(addGlobalEvent2(target, "pointerleave", () => send({ type: "LEAVE" })), addGlobalEvent2(target, "pointerenter", () => send({ type: "ENTER" })));
     timer.start(delay, () => send({ type: "TIMER" }));
     return stop;
   }
   function trackPress(options) {
     const { pointerNode, keyboardNode = pointerNode, onPress, onPressStart, onPressEnd, isValidKey: isValidKey2 = (e) => e.key === "Enter" } = options;
-    if (!pointerNode) return noop;
-    const win = getWindow(pointerNode);
+    if (!pointerNode) return noop2;
+    const win = getWindow2(pointerNode);
     const state2 = {
       phase: "idle",
       pointerId: null
     };
-    let removePointerListeners = noop;
-    let removeKeyListeners = noop;
+    let removePointerListeners = noop2;
+    let removeKeyListeners = noop2;
     const pointerDetails = (event) => ({
       pointerType: event.pointerType || "mouse",
       point: getEventPoint(event),
@@ -7992,7 +10813,7 @@ var Corex = (() => {
           state2.phase = "pointer";
           state2.pointerId = event.pointerId;
           removePointerListeners = addPointerListeners();
-          if (isActiveElement(keyboardNode) && event.pointerType === "mouse") event.preventDefault();
+          if (isActiveElement2(keyboardNode) && event.pointerType === "mouse") event.preventDefault();
           onPressStart == null ? void 0 : onPressStart(pointerDetails(event));
           return;
         }
@@ -8001,7 +10822,7 @@ var Corex = (() => {
           endPointerPress();
           const details = pointerDetails(input.event);
           onPressEnd == null ? void 0 : onPressEnd(details);
-          if (contains(pointerNode, getEventTarget(input.event))) onPress == null ? void 0 : onPress(details);
+          if (contains2(pointerNode, getEventTarget2(input.event))) onPress == null ? void 0 : onPress(details);
           return;
         }
         case "POINTER_CANCEL":
@@ -8015,7 +10836,7 @@ var Corex = (() => {
           return;
         case "BLUR":
           removeKeyListeners();
-          removeKeyListeners = noop;
+          removeKeyListeners = noop2;
           if (state2.phase !== "key") return;
           state2.phase = "idle";
           onPressEnd == null ? void 0 : onPressEnd(keyDetails(input.event));
@@ -8039,16 +10860,16 @@ var Corex = (() => {
       state2.phase = "idle";
       state2.pointerId = null;
       removePointerListeners();
-      removePointerListeners = noop;
+      removePointerListeners = noop2;
     }
     const isOurs = (event) => event.pointerId === state2.pointerId;
     function addPointerListeners() {
-      return callAll(addGlobalEvent(win, "pointerup", (event) => {
+      return callAll(addGlobalEvent2(win, "pointerup", (event) => {
         if (isOurs(event)) send({
           type: "POINTER_UP",
           event
         });
-      }), addGlobalEvent(win, "pointercancel", (event) => {
+      }), addGlobalEvent2(win, "pointercancel", (event) => {
         if (isOurs(event)) send({
           type: "POINTER_CANCEL",
           event
@@ -8056,22 +10877,22 @@ var Corex = (() => {
       }));
     }
     function addKeyListeners() {
-      return callAll(addDomEvent(keyboardNode, "keydown", (event) => send({
+      return callAll(addDomEvent2(keyboardNode, "keydown", (event) => send({
         type: "KEY_DOWN",
         event
-      })), addDomEvent(keyboardNode, "keyup", (event) => send({
+      })), addDomEvent2(keyboardNode, "keyup", (event) => send({
         type: "KEY_UP",
         event
-      })), addDomEvent(keyboardNode, "blur", (event) => send({
+      })), addDomEvent2(keyboardNode, "blur", (event) => send({
         type: "BLUR",
         event
       })));
     }
-    const removeStartListeners = callAll(addDomEvent(pointerNode, "pointerdown", (event) => send({
+    const removeStartListeners = callAll(addDomEvent2(pointerNode, "pointerdown", (event) => send({
       type: "POINTER_DOWN",
       event
-    })), addDomEvent(keyboardNode, "focus", () => send({ type: "FOCUS" })));
-    if (isActiveElement(keyboardNode)) send({ type: "FOCUS" });
+    })), addDomEvent2(keyboardNode, "focus", () => send({ type: "FOCUS" })));
+    if (isActiveElement2(keyboardNode)) send({ type: "FOCUS" });
     return () => {
       removeStartListeners();
       removePointerListeners();
@@ -8080,11 +10901,11 @@ var Corex = (() => {
     };
   }
   var LONG_PRESS_STYLE;
-  var init_chunk_MMEKNY5T = __esm({
-    "../priv/static/chunks/chunk-MMEKNY5T.mjs"() {
+  var init_chunk_AELDXOWT = __esm({
+    "../priv/static/chunks/chunk-AELDXOWT.mjs"() {
       "use strict";
-      init_chunk_OVJO4I7W();
-      init_chunk_5XOOQWGS();
+      init_chunk_3VWX5LGG();
+      init_chunk_RBNUBLEI();
       LONG_PRESS_STYLE = {
         WebkitTouchCallout: "none",
         WebkitUserSelect: "none",
@@ -8093,107 +10914,15 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-DZOOJE2X.mjs
-  function isControlled(el, binding) {
-    if (getBoolean(el, "controlled")) return true;
-    return binding.formFieldSync === true && getBoolean(el, "formField");
-  }
-  function readKind(el, attr, kind) {
-    var _a4;
-    switch (kind) {
-      case "string":
-        return z2(getString(el, attr));
-      case "stringList":
-        return (_a4 = getStringList(el, attr)) != null ? _a4 : [];
-      case "number": {
-        const raw = getString(el, attr);
-        if (raw === void 0 || raw.trim() === "") return null;
-        const n = Number(raw.replace(/,/g, ""));
-        return Number.isFinite(n) ? n : null;
-      }
-      case "numberList": {
-        const raw = el.dataset[attr];
-        if (raw === void 0 || raw.trim() === "") return [];
-        try {
-          const parsed = JSON.parse(raw);
-          if (!Array.isArray(parsed)) return [];
-          return parsed.map(Number).filter((n) => Number.isFinite(n));
-        } catch (e) {
-          const n = Number(raw);
-          return Number.isFinite(n) ? [n] : [];
-        }
-      }
-      case "boolean":
-        return getBoolean(el, attr);
-      case "checked":
-        return getCheckedState(el, attr);
-    }
-  }
-  function bindProps(el, spec2, options = {}) {
-    var _a4, _b;
-    const out = {};
-    for (const binding of spec2.bindings) {
-      const controlled = isControlled(el, binding);
-      const attr = controlled ? binding.attr : (_a4 = binding.defaultAttr) != null ? _a4 : binding.attr;
-      let value = readKind(el, attr, binding.kind);
-      const format = (_b = options.format) == null ? void 0 : _b[binding.prop];
-      if (format && typeof value === "string") value = format(value);
-      if (controlled) {
-        out[binding.prop] = value;
-      } else {
-        const name = binding.prop;
-        out[`default${name.charAt(0).toUpperCase()}${name.slice(1)}`] = value;
-      }
-    }
-    return out;
-  }
-  function readUpdatedProps(el, spec2, before, options = {}) {
-    var _a4;
-    const out = {};
-    for (const binding of spec2.bindings) {
-      if (!isControlled(el, binding)) continue;
-      const keys = [binding.attr, binding.defaultAttr].filter((k) => Boolean(k));
-      if (!anyDatasetKeyChanged(before, el, keys)) continue;
-      let value = readKind(el, binding.attr, binding.kind);
-      const format = (_a4 = options.format) == null ? void 0 : _a4[binding.prop];
-      if (format && typeof value === "string") value = format(value);
-      out[binding.prop] = value;
-    }
-    return out;
-  }
-  function bindOpen(el) {
-    return getBoolean(el, "controlled") ? { value: getBoolean(el, "open") } : { defaultValue: getBoolean(el, "defaultOpen") };
-  }
-  function readUpdatedOpen(el, before) {
-    if (!getBoolean(el, "controlled")) return {};
-    if (!datasetKeyChanged(before, el, "open")) return {};
-    return { open: getBoolean(el, "open") };
-  }
-  function readOpenOrDefault(el) {
-    return getBoolean(el, "controlled") ? getBoolean(el, "open") : getBoolean(el, "defaultOpen");
-  }
-  function numberFormat(step) {
-    return (raw) => formatDisplayValue(raw, step);
-  }
-  var z2;
-  var init_chunk_DZOOJE2X = __esm({
-    "../priv/static/chunks/chunk-DZOOJE2X.mjs"() {
-      "use strict";
-      init_chunk_SI5TSDRV();
-      init_chunk_5XOOQWGS();
-      z2 = (s) => s === void 0 ? null : s;
-    }
-  });
-
-  // ../priv/static/chunks/chunk-TQP7BMWF.mjs
+  // ../priv/static/chunks/chunk-Q3U7LV3R.mjs
   function isValidKey(e) {
     return !(e.metaKey || !isMac() && e.altKey || e.ctrlKey || e.key === "Control" || e.key === "Shift" || e.key === "Meta");
   }
   function isKeyboardFocusEvent(isTextInput, modality, e) {
-    const eventTarget = e ? getEventTarget(e) : null;
-    const doc = getDocument(eventTarget);
-    const win = getWindow(eventTarget);
-    const activeElement = getActiveElement(doc);
+    const eventTarget = e ? getEventTarget2(e) : null;
+    const doc = getDocument2(eventTarget);
+    const win = getWindow2(eventTarget);
+    const activeElement = getActiveElement2(doc);
     isTextInput = isTextInput || activeElement instanceof win.HTMLInputElement && !nonTextInputTypes.has(activeElement == null ? void 0 : activeElement.type) || activeElement instanceof win.HTMLTextAreaElement || activeElement instanceof win.HTMLElement && activeElement.isContentEditable;
     return !(isTextInput && modality === "keyboard" && e instanceof win.KeyboardEvent && !Reflect.has(FOCUS_VISIBLE_INPUT_KEYS, e.key));
   }
@@ -8230,22 +10959,22 @@ var Corex = (() => {
       return;
     }
     state.pendingLabelControl = null;
-    const target = getEventTarget(e);
+    const target = getEventTarget2(e);
     const label = target == null ? void 0 : target.closest("label");
     const control = label == null ? void 0 : label.control;
     if (!label || !control || control.matches(":disabled")) return;
     const interactive = target == null ? void 0 : target.closest(interactiveContentSelector);
     if (interactive && label.contains(interactive) && interactive !== control) return;
-    if (control !== getActiveElement(label.ownerDocument)) state.pendingLabelControl = control;
+    if (control !== getActiveElement2(label.ownerDocument)) state.pendingLabelControl = control;
   }
   function handleFocusEvent(e) {
-    const target = getEventTarget(e);
+    const target = getEventTarget2(e);
     const isLabelActivationFocus = target === state.pendingLabelControl;
-    if (isWindow(target)) {
+    if (isWindow2(target)) {
       state.hasBlurredWindowRecently = true;
       return;
     }
-    if (isDocument(target) || !e.isTrusted) return;
+    if (isDocument2(target) || !e.isTrusted) return;
     if (!state.hasEventBeforeFocus && !isLabelActivationFocus && !state.hasBlurredWindowRecently) {
       state.modality = "virtual";
       triggerChangeHandlers("virtual", e);
@@ -8292,9 +11021,9 @@ var Corex = (() => {
     }
   }
   function setupGlobalFocusEvents(root) {
-    if (typeof window === "undefined" || state.listenerMap.get(getWindow(root))) return;
-    const win = getWindow(root);
-    const doc = getDocument(root);
+    if (typeof window === "undefined" || state.listenerMap.get(getWindow2(root))) return;
+    const win = getWindow2(root);
+    const doc = getDocument2(root);
     const focusData = patchFocusMethod(win);
     const pointerEvents2 = typeof win.PointerEvent !== "undefined" ? [
       "pointerdown",
@@ -8306,13 +11035,13 @@ var Corex = (() => {
       "mouseup"
     ];
     const cleanups = [
-      addDomEvent(doc, "keydown", handleKeyboardEvent, true),
-      addDomEvent(doc, "keyup", handleKeyboardEvent, true),
-      addDomEvent(doc, "click", handleClickEvent, true),
-      addDomEvent(win, "focus", handleFocusEvent, true),
-      addDomEvent(win, "blur", handleWindowBlur, false),
-      ...pointerEvents2.map((type) => addDomEvent(doc, type, handlePointerEvent, true)),
-      addDomEvent(win, "beforeunload", () => tearDownWindowFocusTracking(root), { once: true })
+      addDomEvent2(doc, "keydown", handleKeyboardEvent, true),
+      addDomEvent2(doc, "keyup", handleKeyboardEvent, true),
+      addDomEvent2(doc, "click", handleClickEvent, true),
+      addDomEvent2(win, "focus", handleFocusEvent, true),
+      addDomEvent2(win, "blur", handleWindowBlur, false),
+      ...pointerEvents2.map((type) => addDomEvent2(doc, type, handlePointerEvent, true)),
+      addDomEvent2(win, "beforeunload", () => tearDownWindowFocusTracking(root), { once: true })
     ];
     state.listenerMap.set(win, __spreadProps(__spreadValues({}, focusData), {
       cleanup: () => cleanups.forEach((fn) => fn())
@@ -8351,10 +11080,10 @@ var Corex = (() => {
     };
   }
   var nonTextInputTypes, interactiveContentSelector, state, listenerMap, FOCUS_VISIBLE_INPUT_KEYS, tearDownWindowFocusTracking;
-  var init_chunk_TQP7BMWF = __esm({
-    "../priv/static/chunks/chunk-TQP7BMWF.mjs"() {
+  var init_chunk_Q3U7LV3R = __esm({
+    "../priv/static/chunks/chunk-Q3U7LV3R.mjs"() {
       "use strict";
-      init_chunk_5XOOQWGS();
+      init_chunk_RBNUBLEI();
       nonTextInputTypes = /* @__PURE__ */ new Set([
         "checkbox",
         "radio",
@@ -8397,7 +11126,7 @@ var Corex = (() => {
       };
       tearDownWindowFocusTracking = (root) => {
         var _a4, _b;
-        const win = getWindow(root);
+        const win = getWindow2(root);
         const listenerData = state.listenerMap.get(win);
         if (!listenerData) return;
         if (listenerData.focus || listenerData.descriptor) try {
@@ -8420,7 +11149,7 @@ var Corex = (() => {
     Checkbox: () => CheckboxHook,
     checkedChangePayload: () => checkedChangePayload
   });
-  function connect5(service, normalize2) {
+  function connect7(service, normalize2) {
     const { send, context, prop, computed, scope } = service;
     const rendered = context.get("rendered");
     const disabled = computed("disabled");
@@ -8486,7 +11215,7 @@ var Corex = (() => {
             });
           },
           onClick(event) {
-            if (getEventTarget(event) === getHiddenInputEl2(scope)) event.stopPropagation();
+            if (getEventTarget2(event) === getHiddenInputEl2(scope)) event.stopPropagation();
           }
         }));
       },
@@ -8526,7 +11255,7 @@ var Corex = (() => {
           name: prop("name"),
           form: prop("form"),
           value: prop("value"),
-          style: visuallyHiddenStyle,
+          style: visuallyHiddenStyle2,
           onFocus() {
             const focusVisible2 = isFocusVisible();
             send({
@@ -8547,7 +11276,7 @@ var Corex = (() => {
             });
           },
           onClick(event) {
-            if (isInternalChangeEvent(getNativeEvent(event))) return;
+            if (isInternalChangeEvent(getNativeEvent2(event))) return;
             if (readOnly) {
               event.preventDefault();
               return;
@@ -8582,20 +11311,17 @@ var Corex = (() => {
   function isChecked(checked) {
     return isIndeterminate(checked) ? false : !!checked;
   }
-  var anatomy5, parts6, getLabelId2, getHiddenInputId2, getRootEl3, getHiddenInputEl2, getLabelEl, syncHiddenInput, not2, machine5, parts25, Checkbox, BINDINGS, CheckboxHook;
+  var anatomy5, parts6, getLabelId2, getHiddenInputId2, getRootEl3, getHiddenInputEl2, getLabelEl, syncHiddenInput, not2, machine7, parts25, Checkbox, CheckboxHook;
   var init_checkbox = __esm({
     "../priv/static/checkbox.mjs"() {
       "use strict";
-      init_chunk_MMEKNY5T();
-      init_chunk_OVJO4I7W();
-      init_chunk_DZOOJE2X();
-      init_chunk_TQP7BMWF();
-      init_chunk_Z7OL3SC3();
-      init_chunk_GH2BSGY6();
-      init_chunk_SI5TSDRV();
-      init_chunk_PQOQYG4U();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_AELDXOWT();
+      init_chunk_3VWX5LGG();
+      init_chunk_Q3U7LV3R();
+      init_chunk_C4HPXJE2();
+      init_chunk_HB7DKNR2();
+      init_chunk_WHJHXKLB();
+      init_chunk_RBNUBLEI();
       anatomy5 = createAnatomy("checkbox").parts("root", "label", "control", "indicator", "hiddenInput");
       parts6 = anatomy5.build();
       getLabelId2 = (ctx) => {
@@ -8615,8 +11341,8 @@ var Corex = (() => {
         setElementChecked(inputEl, checked === true);
         inputEl.indeterminate = checked === "indeterminate";
       };
-      ({ not: not2 } = createGuards());
-      machine5 = createMachine({
+      ({ not: not2 } = createGuards2());
+      machine7 = createMachine2({
         props({ props }) {
           var _a4, _b, _c, _d, _e;
           return __spreadProps(__spreadValues({
@@ -8632,9 +11358,9 @@ var Corex = (() => {
         initialState() {
           return "ready";
         },
-        context({ prop, bindable: bindable2 }) {
+        context({ prop, bindable: bindable3 }) {
           return {
-            checked: bindable2(() => ({
+            checked: bindable3(() => ({
               defaultValue: prop("defaultChecked"),
               value: prop("checked"),
               onChange(checked) {
@@ -8642,12 +11368,12 @@ var Corex = (() => {
                 (_a4 = prop("onCheckedChange")) == null ? void 0 : _a4({ checked });
               }
             })),
-            fieldsetDisabled: bindable2(() => ({ defaultValue: false })),
-            focusVisible: bindable2(() => ({ defaultValue: false })),
-            active: bindable2(() => ({ defaultValue: false })),
-            focused: bindable2(() => ({ defaultValue: false })),
-            hovered: bindable2(() => ({ defaultValue: false })),
-            rendered: bindable2(() => ({ defaultValue: { label: true } }))
+            fieldsetDisabled: bindable3(() => ({ defaultValue: false })),
+            focusVisible: bindable3(() => ({ defaultValue: false })),
+            active: bindable3(() => ({ defaultValue: false })),
+            focused: bindable3(() => ({ defaultValue: false })),
+            hovered: bindable3(() => ({ defaultValue: false })),
+            rendered: bindable3(() => ({ defaultValue: { label: true } }))
           };
         },
         entry: ["syncInputElement"],
@@ -8731,7 +11457,7 @@ var Corex = (() => {
           },
           actions: {
             setContext({ context, event }) {
-              for (const key2 in event.context) context.set(key2, event.context[key2]);
+              for (const key3 in event.context) context.set(key3, event.context[key3]);
             },
             syncInputElement({ context, scope }) {
               syncHiddenInput(scope, context.get("checked"));
@@ -8766,10 +11492,10 @@ var Corex = (() => {
       parts25 = anatomy5.build();
       Checkbox = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine5, props);
+          return new VanillaMachine2(machine7, withSpecIds("checkbox", props));
         }
         initApi() {
-          return this.zagConnect(connect5);
+          return this.zagConnect(connect7);
         }
         render() {
           const rootEl = this.queryPart(parts25.root);
@@ -8802,35 +11528,14 @@ var Corex = (() => {
           }
         }
       };
-      BINDINGS = {
-        bindings: [
-          {
-            prop: "checked",
-            attr: "checked",
-            defaultAttr: "defaultChecked",
-            kind: "checked",
-            formFieldSync: true
-          }
-        ]
-      };
-      CheckboxHook = createZagLiveHook({
+      CheckboxHook = zagHook({
+        scope: "checkbox",
         key: "checkbox",
-        controlledKeys: ["checked"],
-        mount(hook, { dom: dom2, server }) {
-          const el = hook.el;
+        component: Checkbox,
+        props(el, hook) {
           const pushEvent = hook.pushEvent.bind(hook);
           const canPush = () => canPushEvent(hook.liveSocket);
-          const zagCheckbox = new Checkbox(el, __spreadProps(__spreadValues({
-            id: el.id
-          }, bindProps(el, BINDINGS)), {
-            disabled: getBoolean(el, "disabled"),
-            name: getString(el, "name"),
-            form: getString(el, "form"),
-            value: getString(el, "value"),
-            dir: getDir(el),
-            invalid: getBoolean(el, "invalid"),
-            required: getBoolean(el, "required"),
-            readOnly: getBoolean(el, "readonly"),
+          return {
             onCheckedChange: (details) => {
               notifyChange({
                 el,
@@ -8847,86 +11552,7 @@ var Corex = (() => {
                 syncCheckedHiddenInput(input, details.checked === true, { markUsed: false });
               }
             }
-          }));
-          dom2.add("corex:checkbox:set-checked", (event) => {
-            const { checked } = event.detail;
-            zagCheckbox.api.setChecked(checked);
-          });
-          dom2.add("corex:checkbox:toggle-checked", () => {
-            zagCheckbox.api.toggleChecked();
-          });
-          server.add("checkbox_set_checked", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            const checked = readPayloadChecked(payload);
-            if (typeof checked === "boolean") zagCheckbox.api.setChecked(checked);
-          });
-          server.add("checkbox_set_checked_many", (payload) => {
-            if (!payload || typeof payload !== "object") return;
-            const ids = payload.ids;
-            if (!Array.isArray(ids) || !ids.includes(el.id)) return;
-            const checked = readPayloadChecked(payload);
-            if (typeof checked === "boolean") zagCheckbox.api.setChecked(checked);
-          });
-          server.add("checkbox_toggle_checked", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            zagCheckbox.api.toggleChecked();
-          });
-          const emitCheckedState = (respondTo, serverEventName, domEventName, value) => {
-            const detail = { id: el.id, value };
-            emitResponse({
-              respondTo,
-              canPushServer: canPush(),
-              pushEvent,
-              serverEventName,
-              serverPayload: detail,
-              el,
-              domEventName,
-              domDetail: detail
-            });
           };
-          server.add("checkbox_checked", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            emitCheckedState(
-              parseRespondTo(payload),
-              "checkbox_checked_response",
-              "corex:checkbox:checked",
-              zagCheckbox.api.checked
-            );
-          });
-          server.add("checkbox_focused", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            emitCheckedState(
-              parseRespondTo(payload),
-              "checkbox_focused_response",
-              "corex:checkbox:focused",
-              zagCheckbox.api.focused
-            );
-          });
-          server.add("checkbox_disabled", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            emitCheckedState(
-              parseRespondTo(payload),
-              "checkbox_disabled_response",
-              "corex:checkbox:disabled",
-              zagCheckbox.api.disabled
-            );
-          });
-          return zagCheckbox;
-        },
-        update(hook, zagCheckbox) {
-          const checkedPatch = readUpdatedProps(hook.el, BINDINGS, hook.beforeAttrs);
-          zagCheckbox.updateProps(__spreadProps(__spreadValues({
-            id: hook.el.id
-          }, "checked" in checkedPatch ? { checked: checkedPatch.checked } : {}), {
-            disabled: getBoolean(hook.el, "disabled"),
-            name: getString(hook.el, "name"),
-            form: getString(hook.el, "form"),
-            value: getString(hook.el, "value"),
-            dir: getDir(hook.el),
-            invalid: getBoolean(hook.el, "invalid"),
-            required: getBoolean(hook.el, "required"),
-            readOnly: getBoolean(hook.el, "readonly")
-          }));
         }
       });
     }
@@ -8938,7 +11564,7 @@ var Corex = (() => {
     Clipboard: () => ClipboardHook,
     copyPayload: () => copyPayload
   });
-  function connect6(service, normalize2) {
+  function connect8(service, normalize2) {
     const { state: state2, send, context, scope, prop } = service;
     const copied = state2.matches("copied");
     const translations = mergeWithDefault(defaultTranslations2, prop("translations"));
@@ -9020,13 +11646,12 @@ var Corex = (() => {
   function copyPayload(el, value) {
     return { id: el.id, value };
   }
-  var anatomy6, parts7, getInputId, getLabelId3, getInputEl, writeToClipboard, defaultTranslations2, machine6, parts26, Clipboard, ClipboardHook;
+  var anatomy6, parts7, getInputId, getLabelId3, getInputEl, writeToClipboard, defaultTranslations2, machine8, parts26, Clipboard, ClipboardHook;
   var init_clipboard = __esm({
     "../priv/static/clipboard.mjs"() {
       "use strict";
-      init_chunk_GH2BSGY6();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_HB7DKNR2();
+      init_chunk_RBNUBLEI();
       anatomy6 = createAnatomy("clipboard").parts("root", "control", "trigger", "indicator", "input", "label");
       parts7 = anatomy6.build();
       getInputId = (ctx) => {
@@ -9044,7 +11669,7 @@ var Corex = (() => {
         return clipboard.writeText(value);
       };
       defaultTranslations2 = { triggerLabel: (copied) => copied ? "Copied to clipboard" : "Copy to clipboard" };
-      machine6 = createMachine({
+      machine8 = createMachine2({
         props({ props }) {
           return __spreadValues({
             timeout: 3e3,
@@ -9054,8 +11679,8 @@ var Corex = (() => {
         initialState() {
           return "idle";
         },
-        context({ prop, bindable: bindable2 }) {
-          return { value: bindable2(() => ({
+        context({ prop, bindable: bindable3 }) {
+          return { value: bindable3(() => ({
             defaultValue: prop("defaultValue"),
             value: prop("value"),
             onChange(value) {
@@ -9099,7 +11724,7 @@ var Corex = (() => {
         },
         implementations: {
           effects: { waitForTimeout({ prop, send }) {
-            const timeout = Timeout.create();
+            const timeout = Timeout3.create();
             timeout.start(prop("timeout"), () => send({ type: "COPY.DONE" }));
             return timeout.cancel;
           } },
@@ -9139,10 +11764,10 @@ var Corex = (() => {
       parts26 = anatomy6.build();
       Clipboard = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine6, props);
+          return new VanillaMachine2(machine8, withSpecIds("clipboard", props));
         }
         initApi() {
-          return this.zagConnect(connect6);
+          return this.zagConnect(connect8);
         }
         render() {
           const rootEl = this.queryPart(parts26.root);
@@ -9177,20 +11802,18 @@ var Corex = (() => {
           }
         }
       };
-      ClipboardHook = createZagLiveHook({
+      ClipboardHook = zagHook({
+        scope: "clipboard",
         key: "clipboard",
-        mount(hook, { dom: dom2, server }) {
-          const el = hook.el;
+        component: Clipboard,
+        props(el, hook) {
           const pushEvent = hook.pushEvent.bind(hook);
           const canPush = () => canPushEvent(hook.liveSocket);
-          const clipboard = new Clipboard(el, {
-            id: el.id,
-            timeout: getNumber(el, "timeout"),
-            defaultValue: getString(el, "defaultValue"),
+          return {
             onStatusChange: (details) => {
-              var _a4;
+              var _a4, _b;
               if ((details == null ? void 0 : details.copied) !== true) return;
-              const value = (_a4 = clipboard.api.value) != null ? _a4 : getString(el, "defaultValue");
+              const value = (_b = (_a4 = hook.clipboard) == null ? void 0 : _a4.api.value) != null ? _b : getString(el, "defaultValue");
               notifyChange({
                 el,
                 canPushServer: canPush(),
@@ -9200,34 +11823,7 @@ var Corex = (() => {
                 clientEventName: getString(el, "onCopyClient")
               });
             }
-          });
-          dom2.add("corex:clipboard:copy", () => {
-            clipboard.api.copy();
-          });
-          dom2.add("corex:clipboard:set-value", (event) => {
-            var _a4;
-            const v = (_a4 = event.detail) == null ? void 0 : _a4.value;
-            if (typeof v === "string") clipboard.api.setValue(v);
-          });
-          server.add("clipboard_copy", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            clipboard.api.copy();
-          });
-          server.add("clipboard_set_value", (payload) => {
-            var _a4;
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            if (!payload || typeof payload !== "object") return;
-            const o = payload;
-            const v = (_a4 = o.value) != null ? _a4 : o["value"];
-            if (typeof v === "string") clipboard.api.setValue(v);
-          });
-          return clipboard;
-        },
-        update(hook, clipboard) {
-          clipboard.updateProps({
-            id: hook.el.id,
-            timeout: getNumber(hook.el, "timeout")
-          });
+          };
         }
       });
     }
@@ -9239,7 +11835,7 @@ var Corex = (() => {
     Collapsible: () => CollapsibleHook,
     openChangePayload: () => openChangePayload
   });
-  function connect7(service, normalize2) {
+  function connect9(service, normalize2) {
     const { state: state2, send, context, scope, prop } = service;
     const visible = state2.matches("open") || state2.matches("closing");
     const open = state2.matches("open");
@@ -9364,17 +11960,14 @@ var Corex = (() => {
       open: details.open
     };
   }
-  var anatomy7, parts8, getContentId, getTriggerId, getContentEl, contentObserver, machine7, parts27, Collapsible, CollapsibleHook;
+  var anatomy7, parts8, getContentId, getTriggerId, getContentEl, contentObserver, machine9, parts27, Collapsible, CollapsibleHook;
   var init_collapsible = __esm({
     "../priv/static/collapsible.mjs"() {
       "use strict";
-      init_chunk_CGXNHQNC();
-      init_chunk_DZOOJE2X();
-      init_chunk_WRY7JOVA();
-      init_chunk_SI5TSDRV();
-      init_chunk_PQOQYG4U();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_MEY7FCK6();
+      init_chunk_PXDJQMJH();
+      init_chunk_WHJHXKLB();
+      init_chunk_RBNUBLEI();
       anatomy7 = createAnatomy("collapsible").parts("root", "trigger", "content", "indicator");
       parts8 = anatomy7.build();
       getContentId = (ctx) => {
@@ -9390,20 +11983,20 @@ var Corex = (() => {
         childList: true,
         subtree: true
       });
-      machine7 = createMachine({
+      machine9 = createMachine2({
         initialState({ prop }) {
           return prop("open") || prop("defaultOpen") ? "open" : "closed";
         },
-        context({ bindable: bindable2 }) {
+        context({ bindable: bindable3 }) {
           return {
-            size: bindable2(() => ({
+            size: bindable3(() => ({
               defaultValue: {
                 height: 0,
                 width: 0
               },
               sync: true
             })),
-            initial: bindable2(() => ({ defaultValue: false }))
+            initial: bindable3(() => ({ defaultValue: false }))
           };
         },
         refs() {
@@ -9496,16 +12089,16 @@ var Corex = (() => {
           effects: {
             trackEnterAnimation: ({ send, scope }) => {
               let cleanup;
-              const rafCleanup = raf(() => {
+              const rafCleanup = raf2(() => {
                 const contentEl = getContentEl(scope);
                 if (!contentEl) return;
-                const animationName = getComputedStyle2(contentEl).animationName;
+                const animationName = getComputedStyle3(contentEl).animationName;
                 if (!animationName || animationName === "none") {
                   send({ type: "animation.end" });
                   return;
                 }
                 const onEnd = (event) => {
-                  if (getEventTarget(event) === contentEl) send({ type: "animation.end" });
+                  if (getEventTarget2(event) === contentEl) send({ type: "animation.end" });
                 };
                 contentEl.addEventListener("animationend", onEnd);
                 cleanup = () => {
@@ -9519,22 +12112,22 @@ var Corex = (() => {
             },
             trackExitAnimation: ({ send, scope }) => {
               let cleanup;
-              const rafCleanup = raf(() => {
+              const rafCleanup = raf2(() => {
                 const contentEl = getContentEl(scope);
                 if (!contentEl) return;
-                const animationName = getComputedStyle2(contentEl).animationName;
+                const animationName = getComputedStyle3(contentEl).animationName;
                 if (!animationName || animationName === "none") {
                   send({ type: "animation.end" });
                   return;
                 }
                 const onEnd = (event) => {
-                  if (getEventTarget(event) === contentEl) send({ type: "animation.end" });
+                  if (getEventTarget2(event) === contentEl) send({ type: "animation.end" });
                 };
                 contentEl.addEventListener("animationend", onEnd);
-                const restoreStyles = setStyle(contentEl, { animationFillMode: "forwards" });
+                const restoreStyles = setStyle2(contentEl, { animationFillMode: "forwards" });
                 cleanup = () => {
                   contentEl.removeEventListener("animationend", onEnd);
-                  nextTick(() => restoreStyles());
+                  nextTick2(() => restoreStyles());
                 };
               });
               return () => {
@@ -9545,9 +12138,9 @@ var Corex = (() => {
             trackBeforeMatch: ({ scope, prop, refs, send }) => {
               if (!prop("hiddenUntilFound") || prop("disabled")) return;
               let active = true;
-              const revertTimer = Timeout.create();
-              const revertFrame = AnimationFrame.create();
-              const frameCleanup = raf(() => {
+              const revertTimer = Timeout3.create();
+              const revertFrame = AnimationFrame3.create();
+              const frameCleanup = raf2(() => {
                 const contentEl = getContentEl(scope);
                 if (!contentEl) return;
                 if (contentEl.hidden) contentEl.setAttribute("hidden", "until-found");
@@ -9565,7 +12158,7 @@ var Corex = (() => {
                     });
                   });
                 };
-                return addDomEvent(contentEl, "beforematch", onBeforeMatch);
+                return addDomEvent2(contentEl, "beforematch", onBeforeMatch);
               });
               return () => {
                 active = false;
@@ -9623,7 +12216,7 @@ var Corex = (() => {
             computeSize: ({ refs, scope, context }) => {
               var _a4;
               (_a4 = refs.get("cleanup")) == null ? void 0 : _a4();
-              const rafCleanup = raf(() => {
+              const rafCleanup = raf2(() => {
                 const contentEl = getContentEl(scope);
                 if (!contentEl) return;
                 const hidden = contentEl.hidden;
@@ -9670,10 +12263,10 @@ var Corex = (() => {
       parts27 = anatomy7.build();
       Collapsible = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine7, props);
+          return new VanillaMachine2(machine9, withSpecIds("collapsible", props));
         }
         initApi() {
-          return this.zagConnect(connect7);
+          return this.zagConnect(connect9);
         }
         render() {
           const orientation = this.el.dataset.orientation;
@@ -9694,18 +12287,14 @@ var Corex = (() => {
           }
         }
       };
-      CollapsibleHook = createZagLiveHook({
+      CollapsibleHook = zagHook({
+        scope: "collapsible",
         key: "collapsible",
-        controlledKeys: ["open"],
-        mount(hook, { dom: dom2, server }) {
-          const el = hook.el;
+        component: Collapsible,
+        props(el, hook) {
           const pushEvent = hook.pushEvent.bind(hook);
           const canPush = () => canPushEvent(hook.liveSocket);
-          const collapsible = new Collapsible(el, __spreadProps(__spreadValues({
-            id: el.id
-          }, bindOpen(el)), {
-            disabled: getBoolean(el, "disabled"),
-            dir: getDir(el),
+          return {
             onOpenChange: (details) => {
               notifyChange({
                 el,
@@ -9716,69 +12305,13 @@ var Corex = (() => {
                 clientEventName: getString(el, "onOpenChangeClient")
               });
             }
-          }));
-          const emitOpen = createValueEmitter(
-            { el, pushEvent, canPushServer: canPush },
-            {
-              getPayload: () => ({
-                id: el.id,
-                open: collapsible.api.open,
-                disabled: collapsible.api.disabled
-              }),
-              serverEventName: "collapsible_open_response",
-              domEventName: "collapsible-open"
-            }
-          );
-          dom2.add("corex:collapsible:set-open", (event) => {
-            collapsible.api.setOpen(event.detail.open);
-          });
-          dom2.add("corex:collapsible:open", (event) => {
-            emitOpen(parseRespondTo(event.detail));
-          });
-          server.add("collapsible_set_open", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            collapsible.api.setOpen(payload.open);
-          });
-          server.add("collapsible_open", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            emitOpen(parseRespondTo(payload));
-          });
-          return collapsible;
-        },
-        update(hook, collapsible) {
-          const openPatch = readUpdatedOpen(hook.el, hook.beforeAttrs);
-          collapsible.updateProps(__spreadProps(__spreadValues({
-            id: hook.el.id
-          }, openPatch), {
-            disabled: getBoolean(hook.el, "disabled"),
-            dir: getDir(hook.el)
-          }));
+          };
         }
       });
     }
   });
 
-  // ../priv/static/chunks/chunk-VGUWRO4T.mjs
-  function hasArraySubmitName(el) {
-    return getString(el, "submitName") !== void 0;
-  }
-  function stripZagSubmitNames(el, scope, parts48 = ["hidden-input"]) {
-    if (!hasArraySubmitName(el)) return;
-    for (const part of parts48) {
-      el.querySelectorAll(`[data-${scope}-${part}]`).forEach((node) => {
-        node.removeAttribute("name");
-        node.removeAttribute("form");
-      });
-    }
-  }
-  var init_chunk_VGUWRO4T = __esm({
-    "../priv/static/chunks/chunk-VGUWRO4T.mjs"() {
-      "use strict";
-      init_chunk_5XOOQWGS();
-    }
-  });
-
-  // ../priv/static/chunks/chunk-YC7JDNXY.mjs
+  // ../priv/static/chunks/chunk-PL3R4V7E.mjs
   function getPlacementDetails(placement) {
     if (!placement) return {
       side: void 0,
@@ -10068,43 +12601,43 @@ var Corex = (() => {
   function hasWindow() {
     return typeof window !== "undefined";
   }
-  function getNodeName2(node) {
-    if (isNode2(node)) {
+  function getNodeName3(node) {
+    if (isNode3(node)) {
       return (node.nodeName || "").toLowerCase();
     }
     return "#document";
   }
-  function getWindow2(node) {
+  function getWindow22(node) {
     var _node$ownerDocument;
     return (node == null || (_node$ownerDocument = node.ownerDocument) == null ? void 0 : _node$ownerDocument.defaultView) || window;
   }
-  function getDocumentElement2(node) {
+  function getDocumentElement3(node) {
     var _ref;
-    return (_ref = (isNode2(node) ? node.ownerDocument : node.document) || window.document) == null ? void 0 : _ref.documentElement;
+    return (_ref = (isNode3(node) ? node.ownerDocument : node.document) || window.document) == null ? void 0 : _ref.documentElement;
   }
-  function isNode2(value) {
+  function isNode3(value) {
     if (!hasWindow()) {
       return false;
     }
-    return value instanceof Node || value instanceof getWindow2(value).Node;
+    return value instanceof Node || value instanceof getWindow22(value).Node;
   }
-  function isElement2(value) {
+  function isElement3(value) {
     if (!hasWindow()) {
       return false;
     }
-    return value instanceof Element || value instanceof getWindow2(value).Element;
+    return value instanceof Element || value instanceof getWindow22(value).Element;
   }
-  function isHTMLElement2(value) {
+  function isHTMLElement22(value) {
     if (!hasWindow()) {
       return false;
     }
-    return value instanceof HTMLElement || value instanceof getWindow2(value).HTMLElement;
+    return value instanceof HTMLElement || value instanceof getWindow22(value).HTMLElement;
   }
-  function isShadowRoot2(value) {
+  function isShadowRoot3(value) {
     if (!hasWindow() || typeof ShadowRoot === "undefined") {
       return false;
     }
-    return value instanceof ShadowRoot || value instanceof getWindow2(value).ShadowRoot;
+    return value instanceof ShadowRoot || value instanceof getWindow22(value).ShadowRoot;
   }
   function isOverflowElement2(element) {
     const {
@@ -10116,7 +12649,7 @@ var Corex = (() => {
     return /auto|scroll|overlay|hidden|clip/.test(overflow + overflowY + overflowX) && display !== "inline" && display !== "contents";
   }
   function isTableElement(element) {
-    return /^(table|td|th)$/.test(getNodeName2(element));
+    return /^(table|td|th)$/.test(getNodeName3(element));
   }
   function isTopLayer(element) {
     try {
@@ -10132,18 +12665,18 @@ var Corex = (() => {
     }
   }
   function isContainingBlock(elementOrCss) {
-    const css2 = isElement2(elementOrCss) ? getComputedStyle22(elementOrCss) : elementOrCss;
+    const css2 = isElement3(elementOrCss) ? getComputedStyle22(elementOrCss) : elementOrCss;
     return isNotNone(css2.transform) || isNotNone(css2.translate) || isNotNone(css2.scale) || isNotNone(css2.rotate) || isNotNone(css2.perspective) || !isWebKit2() && (isNotNone(css2.backdropFilter) || isNotNone(css2.filter)) || willChangeRe.test(css2.willChange || "") || containRe.test(css2.contain || "");
   }
   function getContainingBlock(element) {
-    let currentNode = getParentNode2(element);
-    while (isHTMLElement2(currentNode) && !isLastTraversableNode(currentNode)) {
+    let currentNode = getParentNode3(element);
+    while (isHTMLElement22(currentNode) && !isLastTraversableNode(currentNode)) {
       if (isContainingBlock(currentNode)) {
         return currentNode;
       } else if (isTopLayer(currentNode)) {
         return null;
       }
-      currentNode = getParentNode2(currentNode);
+      currentNode = getParentNode3(currentNode);
     }
     return null;
   }
@@ -10154,13 +12687,13 @@ var Corex = (() => {
     return isWebKitValue;
   }
   function isLastTraversableNode(node) {
-    return /^(html|body|#document)$/.test(getNodeName2(node));
+    return /^(html|body|#document)$/.test(getNodeName3(node));
   }
   function getComputedStyle22(element) {
-    return getWindow2(element).getComputedStyle(element);
+    return getWindow22(element).getComputedStyle(element);
   }
   function getNodeScroll(element) {
-    if (isElement2(element)) {
+    if (isElement3(element)) {
       return {
         scrollLeft: element.scrollLeft,
         scrollTop: element.scrollTop
@@ -10171,25 +12704,25 @@ var Corex = (() => {
       scrollTop: element.scrollY
     };
   }
-  function getParentNode2(node) {
-    if (getNodeName2(node) === "html") {
+  function getParentNode3(node) {
+    if (getNodeName3(node) === "html") {
       return node;
     }
     const result = (
       // Step into the shadow DOM of the parent of a slotted node.
       node.assignedSlot || // DOM Element detected.
       node.parentNode || // ShadowRoot detected.
-      isShadowRoot2(node) && node.host || // Fallback.
-      getDocumentElement2(node)
+      isShadowRoot3(node) && node.host || // Fallback.
+      getDocumentElement3(node)
     );
-    return isShadowRoot2(result) ? result.host : result;
+    return isShadowRoot3(result) ? result.host : result;
   }
   function getNearestOverflowAncestor2(node) {
-    const parentNode = getParentNode2(node);
+    const parentNode = getParentNode3(node);
     if (isLastTraversableNode(parentNode)) {
       return node.ownerDocument ? node.ownerDocument.body : node.body;
     }
-    if (isHTMLElement2(parentNode) && isOverflowElement2(parentNode)) {
+    if (isHTMLElement22(parentNode) && isOverflowElement2(parentNode)) {
       return parentNode;
     }
     return getNearestOverflowAncestor2(parentNode);
@@ -10204,7 +12737,7 @@ var Corex = (() => {
     }
     const scrollableAncestor = getNearestOverflowAncestor2(node);
     const isBody = scrollableAncestor === ((_node$ownerDocument2 = node.ownerDocument) == null ? void 0 : _node$ownerDocument2.body);
-    const win = getWindow2(scrollableAncestor);
+    const win = getWindow22(scrollableAncestor);
     if (isBody) {
       const frameElement = getFrameElement(win);
       return list.concat(win, win.visualViewport || [], isOverflowElement2(scrollableAncestor) ? scrollableAncestor : [], frameElement && traverseIframes ? getOverflowAncestors2(frameElement) : []);
@@ -10219,7 +12752,7 @@ var Corex = (() => {
     const css2 = getComputedStyle22(element);
     let width = parseFloat(css2.width) || 0;
     let height = parseFloat(css2.height) || 0;
-    const hasOffset = isHTMLElement2(element);
+    const hasOffset = isHTMLElement22(element);
     const offsetWidth = hasOffset ? element.offsetWidth : width;
     const offsetHeight = hasOffset ? element.offsetHeight : height;
     const shouldFallback = round2(width) !== offsetWidth || round2(height) !== offsetHeight;
@@ -10234,11 +12767,11 @@ var Corex = (() => {
     };
   }
   function unwrapElement(element) {
-    return !isElement2(element) ? element.contextElement : element;
+    return !isElement3(element) ? element.contextElement : element;
   }
   function getScale2(element) {
     const domElement = unwrapElement(element);
-    if (!isHTMLElement2(domElement)) {
+    if (!isHTMLElement22(domElement)) {
       return createCoords(1);
     }
     const rect = domElement.getBoundingClientRect();
@@ -10261,7 +12794,7 @@ var Corex = (() => {
     };
   }
   function getVisualOffsets(element) {
-    const win = getWindow2(element);
+    const win = getWindow22(element);
     if (!isWebKit2() || !win.visualViewport) {
       return noOffsets;
     }
@@ -10274,7 +12807,7 @@ var Corex = (() => {
     if (isFixed === void 0) {
       isFixed = false;
     }
-    if (!floatingOffsetParent || isFixed && floatingOffsetParent !== getWindow2(element)) {
+    if (!floatingOffsetParent || isFixed && floatingOffsetParent !== getWindow22(element)) {
       return false;
     }
     return isFixed;
@@ -10291,7 +12824,7 @@ var Corex = (() => {
     let scale2 = createCoords(1);
     if (includeScale) {
       if (offsetParent) {
-        if (isElement2(offsetParent)) {
+        if (isElement3(offsetParent)) {
           scale2 = getScale2(offsetParent);
         }
       } else {
@@ -10304,8 +12837,8 @@ var Corex = (() => {
     let width = clientRect.width / scale2.x;
     let height = clientRect.height / scale2.y;
     if (domElement) {
-      const win = getWindow2(domElement);
-      const offsetWin = offsetParent && isElement2(offsetParent) ? getWindow2(offsetParent) : offsetParent;
+      const win = getWindow22(domElement);
+      const offsetWin = offsetParent && isElement3(offsetParent) ? getWindow22(offsetParent) : offsetParent;
       let currentWin = win;
       let currentIFrame = getFrameElement(currentWin);
       while (currentIFrame && offsetParent && offsetWin !== currentWin) {
@@ -10320,7 +12853,7 @@ var Corex = (() => {
         height *= iframeScale.y;
         x += left;
         y += top;
-        currentWin = getWindow2(currentIFrame);
+        currentWin = getWindow22(currentIFrame);
         currentIFrame = getFrameElement(currentWin);
       }
     }
@@ -10334,7 +12867,7 @@ var Corex = (() => {
   function getWindowScrollBarX(element, rect) {
     const leftScroll = getNodeScroll(element).scrollLeft;
     if (!rect) {
-      return getBoundingClientRect(getDocumentElement2(element)).left + leftScroll;
+      return getBoundingClientRect(getDocumentElement3(element)).left + leftScroll;
     }
     return rect.left + leftScroll;
   }
@@ -10355,7 +12888,7 @@ var Corex = (() => {
       strategy
     } = _ref;
     const isFixed = strategy === "fixed";
-    const documentElement = getDocumentElement2(offsetParent);
+    const documentElement = getDocumentElement3(offsetParent);
     const topLayer = elements ? isTopLayer(elements.floating) : false;
     if (offsetParent === documentElement || topLayer && isFixed) {
       return rect;
@@ -10366,9 +12899,9 @@ var Corex = (() => {
     };
     let scale2 = createCoords(1);
     const offsets = createCoords(0);
-    const isOffsetParentAnElement = isHTMLElement2(offsetParent);
+    const isOffsetParentAnElement = isHTMLElement22(offsetParent);
     if (isOffsetParentAnElement || !isOffsetParentAnElement && !isFixed) {
-      if (getNodeName2(offsetParent) !== "body" || isOverflowElement2(documentElement)) {
+      if (getNodeName3(offsetParent) !== "body" || isOverflowElement2(documentElement)) {
         scroll = getNodeScroll(offsetParent);
       }
       if (isOffsetParentAnElement) {
@@ -10390,7 +12923,7 @@ var Corex = (() => {
     return Array.from(element.getClientRects());
   }
   function getDocumentRect(element) {
-    const html = getDocumentElement2(element);
+    const html = getDocumentElement3(element);
     const scroll = getNodeScroll(element);
     const body = element.ownerDocument.body;
     const width = max2(html.scrollWidth, html.clientWidth, body.scrollWidth, body.clientWidth);
@@ -10408,8 +12941,8 @@ var Corex = (() => {
     };
   }
   function getViewportRect2(element, strategy) {
-    const win = getWindow2(element);
-    const html = getDocumentElement2(element);
+    const win = getWindow22(element);
+    const html = getDocumentElement3(element);
     const visualViewport = win.visualViewport;
     let width = html.clientWidth;
     let height = html.clientHeight;
@@ -10448,7 +12981,7 @@ var Corex = (() => {
     const clientRect = getBoundingClientRect(element, true, strategy === "fixed");
     const top = clientRect.top + element.clientTop;
     const left = clientRect.left + element.clientLeft;
-    const scale2 = isHTMLElement2(element) ? getScale2(element) : createCoords(1);
+    const scale2 = isHTMLElement22(element) ? getScale2(element) : createCoords(1);
     const width = element.clientWidth * scale2.x;
     const height = element.clientHeight * scale2.y;
     const x = left * scale2.x;
@@ -10465,8 +12998,8 @@ var Corex = (() => {
     if (clippingAncestor === "viewport") {
       rect = getViewportRect2(element, strategy);
     } else if (clippingAncestor === "document") {
-      rect = getDocumentRect(getDocumentElement2(element));
-    } else if (isElement2(clippingAncestor)) {
+      rect = getDocumentRect(getDocumentElement3(element));
+    } else if (isElement3(clippingAncestor)) {
       rect = getInnerBoundingClientRect(clippingAncestor, strategy);
     } else {
       const visualOffsets = getVisualOffsets(element);
@@ -10480,8 +13013,8 @@ var Corex = (() => {
     return rectToClientRect(rect);
   }
   function hasFixedPositionAncestor(element, stopNode) {
-    const parentNode = getParentNode2(element);
-    if (parentNode === stopNode || !isElement2(parentNode) || isLastTraversableNode(parentNode)) {
+    const parentNode = getParentNode3(element);
+    if (parentNode === stopNode || !isElement3(parentNode) || isLastTraversableNode(parentNode)) {
       return false;
     }
     return getComputedStyle22(parentNode).position === "fixed" || hasFixedPositionAncestor(parentNode, stopNode);
@@ -10491,11 +13024,11 @@ var Corex = (() => {
     if (cachedResult) {
       return cachedResult;
     }
-    let result = getOverflowAncestors2(element, [], false).filter((el) => isElement2(el) && getNodeName2(el) !== "body");
+    let result = getOverflowAncestors2(element, [], false).filter((el) => isElement3(el) && getNodeName3(el) !== "body");
     let currentContainingBlockComputedStyle = null;
     const elementIsFixed = getComputedStyle22(element).position === "fixed";
-    let currentNode = elementIsFixed ? getParentNode2(element) : element;
-    while (isElement2(currentNode) && !isLastTraversableNode(currentNode)) {
+    let currentNode = elementIsFixed ? getParentNode3(element) : element;
+    while (isElement3(currentNode) && !isLastTraversableNode(currentNode)) {
       const computedStyle = getComputedStyle22(currentNode);
       const currentNodeIsContaining = isContainingBlock(currentNode);
       if (!currentNodeIsContaining && computedStyle.position === "fixed") {
@@ -10507,7 +13040,7 @@ var Corex = (() => {
       } else {
         currentContainingBlockComputedStyle = computedStyle;
       }
-      currentNode = getParentNode2(currentNode);
+      currentNode = getParentNode3(currentNode);
     }
     cache.set(element, result);
     return result;
@@ -10551,8 +13084,8 @@ var Corex = (() => {
     };
   }
   function getRectRelativeToOffsetParent(element, offsetParent, strategy) {
-    const isOffsetParentAnElement = isHTMLElement2(offsetParent);
-    const documentElement = getDocumentElement2(offsetParent);
+    const isOffsetParentAnElement = isHTMLElement22(offsetParent);
+    const documentElement = getDocumentElement3(offsetParent);
     const isFixed = strategy === "fixed";
     const rect = getBoundingClientRect(element, true, isFixed, offsetParent);
     let scroll = {
@@ -10564,7 +13097,7 @@ var Corex = (() => {
       offsets.x = getWindowScrollBarX(documentElement);
     }
     if (isOffsetParentAnElement || !isOffsetParentAnElement && !isFixed) {
-      if (getNodeName2(offsetParent) !== "body" || isOverflowElement2(documentElement)) {
+      if (getNodeName3(offsetParent) !== "body" || isOverflowElement2(documentElement)) {
         scroll = getNodeScroll(offsetParent);
       }
       if (isOffsetParentAnElement) {
@@ -10592,30 +13125,30 @@ var Corex = (() => {
     return getComputedStyle22(element).position === "static";
   }
   function getTrueOffsetParent(element, polyfill) {
-    if (!isHTMLElement2(element) || getComputedStyle22(element).position === "fixed") {
+    if (!isHTMLElement22(element) || getComputedStyle22(element).position === "fixed") {
       return null;
     }
     if (polyfill) {
       return polyfill(element);
     }
     let rawOffsetParent = element.offsetParent;
-    if (getDocumentElement2(element) === rawOffsetParent) {
+    if (getDocumentElement3(element) === rawOffsetParent) {
       rawOffsetParent = rawOffsetParent.ownerDocument.body;
     }
     return rawOffsetParent;
   }
   function getOffsetParent(element, polyfill) {
-    const win = getWindow2(element);
+    const win = getWindow22(element);
     if (isTopLayer(element)) {
       return win;
     }
-    if (!isHTMLElement2(element)) {
-      let svgOffsetParent = getParentNode2(element);
+    if (!isHTMLElement22(element)) {
+      let svgOffsetParent = getParentNode3(element);
       while (svgOffsetParent && !isLastTraversableNode(svgOffsetParent)) {
-        if (isElement2(svgOffsetParent) && !isStaticPositioned(svgOffsetParent)) {
+        if (isElement3(svgOffsetParent) && !isStaticPositioned(svgOffsetParent)) {
           return svgOffsetParent;
         }
-        svgOffsetParent = getParentNode2(svgOffsetParent);
+        svgOffsetParent = getParentNode3(svgOffsetParent);
       }
       return win;
     }
@@ -10637,7 +13170,7 @@ var Corex = (() => {
   function observeMove(element, onMove) {
     let io = null;
     let timeoutId;
-    const root = getDocumentElement2(element);
+    const root = getDocumentElement3(element);
     function cleanup() {
       var _io;
       clearTimeout(timeoutId);
@@ -10806,10 +13339,10 @@ var Corex = (() => {
       return anchor.getBoundingClientRect();
     };
     return {
-      contextElement: isHTMLElement(anchorElement) ? anchorElement : anchorElement == null ? void 0 : anchorElement.contextElement,
+      contextElement: isHTMLElement2(anchorElement) ? anchorElement : anchorElement == null ? void 0 : anchorElement.contextElement,
       getBoundingClientRect: getRect,
       getClientRects: () => {
-        if (isHTMLElement(anchorElement) && !getAnchorRect) return anchorElement.getClientRects();
+        if (isHTMLElement2(anchorElement) && !getAnchorRect) return anchorElement.getClientRects();
         return [getRect()];
       }
     };
@@ -10879,7 +13412,7 @@ var Corex = (() => {
       const { hasAlign } = getPlacementDetails(placement);
       const shift3 = !hasAlign ? opts.shift : void 0;
       const crossAxis = (_d = (_c = opts.offset) == null ? void 0 : _c.crossAxis) != null ? _d : shift3;
-      return compact({
+      return compact2({
         crossAxis,
         mainAxis,
         alignmentAxis: opts.shift
@@ -10969,7 +13502,7 @@ var Corex = (() => {
     return opts;
   }
   function createStyleCleanup(el, props) {
-    if (!el) return noop;
+    if (!el) return noop2;
     const prev2 = new Map(props.map((prop) => [prop, el.style.getPropertyValue(prop)]));
     return () => {
       prev2.forEach((value, prop) => {
@@ -10981,7 +13514,7 @@ var Corex = (() => {
   }
   function anchorIdentity(anchor) {
     if (anchor == null) return null;
-    if (isHTMLElement(anchor)) return anchor;
+    if (isHTMLElement2(anchor)) return anchor;
     if (typeof anchor === "object" && anchor && "contextElement" in anchor && anchor.contextElement) return anchor.contextElement;
     return anchor;
   }
@@ -11042,7 +13575,7 @@ var Corex = (() => {
     let lastY;
     let lastAnchorForObserve = void 0;
     let lastFloatingForObserve = void 0;
-    let cancelAutoUpdate = noop;
+    let cancelAutoUpdate = noop2;
     const autoUpdateOptions = getAutoUpdateOptions(options.listeners);
     function syncAutoUpdateObservers() {
       if (!options.listeners) return;
@@ -11078,7 +13611,7 @@ var Corex = (() => {
           strategy
         });
         if (disposed || request !== currentRequest) return;
-        const win = getWindow(floating);
+        const win = getWindow2(floating);
         const x = roundByDpr(win, pos.x);
         const y = roundByDpr(win, pos.y);
         onComplete == null ? void 0 : onComplete(__spreadProps(__spreadValues({}, pos), {
@@ -11131,8 +13664,8 @@ var Corex = (() => {
     return Object.assign(cleanup, { update: runUpdate });
   }
   function getPlacement(referenceOrFn, floatingOrFn, opts = {}) {
-    const _a4 = opts, { defer: defer2 } = _a4, options = __objRest(_a4, ["defer"]);
-    const func = defer2 ? raf : (v) => v();
+    const _a4 = opts, { defer: defer3 } = _a4, options = __objRest(_a4, ["defer"]);
+    const func = defer3 ? raf2 : (v) => v();
     const cleanups = [];
     let session;
     cleanups.push(func(() => {
@@ -11182,10 +13715,10 @@ var Corex = (() => {
     };
   }
   var sides, min2, max2, round2, floor2, createCoords, oppositeSideMap, lrPlacement, rlPlacement, tbPlacement, btPlacement, MAX_RESET_COUNT, computePosition, arrow, flip, hide, originSides, offset, shift, limitShift, size, willChangeRe, containRe, isNotNone, isWebKitValue, noOffsets, SCROLLBAR_MAX, getElementRects, platform, offset2, shift2, flip2, size2, hide2, arrow2, limitShift2, computePosition2, toVar, cssVars, clamp22, getSideAxis2, rectMiddleware, shiftArrowMiddleware, defaultOptions, floatingStyleProps, arrowStyleProps, ARROW_FLOATING_STYLE;
-  var init_chunk_YC7JDNXY = __esm({
-    "../priv/static/chunks/chunk-YC7JDNXY.mjs"() {
+  var init_chunk_PL3R4V7E = __esm({
+    "../priv/static/chunks/chunk-PL3R4V7E.mjs"() {
       "use strict";
-      init_chunk_5XOOQWGS();
+      init_chunk_RBNUBLEI();
       sides = ["top", "right", "bottom", "left"];
       min2 = Math.min;
       max2 = Math.max;
@@ -11795,14 +14328,14 @@ var Corex = (() => {
       };
       platform = {
         convertOffsetParentRelativeRectToViewportRelativeRect,
-        getDocumentElement: getDocumentElement2,
+        getDocumentElement: getDocumentElement3,
         getClippingRect,
         getOffsetParent,
         getElementRects,
         getClientRects,
         getDimensions,
         getScale: getScale2,
-        isElement: isElement2,
+        isElement: isElement3,
         isRTL
       };
       offset2 = offset;
@@ -11905,11 +14438,11 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-QW53NIRO.mjs
+  // ../priv/static/chunks/chunk-W7YX3QUV.mjs
   function getElementById(node, id) {
     var _a4, _b, _c;
     const root = node.getRootNode();
-    return (_c = (_b = isDocument(root) || isShadowRoot(root) ? root.getElementById(id) : null) != null ? _b : (_a4 = node.ownerDocument) == null ? void 0 : _a4.getElementById(id)) != null ? _c : null;
+    return (_c = (_b = isDocument2(root) || isShadowRoot2(root) ? root.getElementById(id) : null) != null ? _b : (_a4 = node.ownerDocument) == null ? void 0 : _a4.getElementById(id)) != null ? _c : null;
   }
   function isControlledElement(container, element) {
     const visitedIds = /* @__PURE__ */ new Set();
@@ -11982,10 +14515,10 @@ var Corex = (() => {
   function isControlledByExpandedController(element) {
     var _a4, _b;
     if (!element.id) return false;
-    const escapedId = escapeSelectorValue(element.id);
+    const escapedId = escapeSelectorValue2(element.id);
     const selector = `[aria-controls~="${escapedId}"][aria-expanded="true"], [aria-controls="${escapedId}"][aria-expanded="true"]`;
     const root = element.getRootNode();
-    const controller = (_b = (_a4 = isDocument(root) || isShadowRoot(root) ? root : null) == null ? void 0 : _a4.querySelector(selector)) != null ? _b : element.ownerDocument.querySelector(selector);
+    const controller = (_b = (_a4 = isDocument2(root) || isShadowRoot2(root) ? root : null) == null ? void 0 : _a4.querySelector(selector)) != null ? _b : element.ownerDocument.querySelector(selector);
     return Boolean(controller && isInteractiveContainerElement(element));
   }
   function getWindowFrames(win) {
@@ -12046,7 +14579,7 @@ var Corex = (() => {
     };
   }
   function isComposedPathFocusable(composedPath) {
-    for (const node of composedPath) if (isHTMLElement(node) && isFocusable(node)) return true;
+    for (const node of composedPath) if (isHTMLElement2(node) && isFocusable(node)) return true;
     return false;
   }
   function isEventPointWithin(node, event) {
@@ -12075,19 +14608,19 @@ var Corex = (() => {
     return onScrollbarY || onScrollbarX;
   }
   function trackInteractOutsideImpl(node, options) {
-    const { exclude, onInteractOutside, defer: defer2, followControlledElements = true } = options;
+    const { exclude, onInteractOutside, defer: defer3, followControlledElements = true } = options;
     if (!node) return;
-    const doc = getDocument(node);
-    const win = getWindow(node);
+    const doc = getDocument2(node);
+    const win = getWindow2(node);
     const frames = getWindowFrames(win);
     const parentWin = getParentWindow(win);
     function isEventOutside(event, target) {
-      if (!isHTMLElement(target)) return false;
+      if (!isHTMLElement2(target)) return false;
       if (!target.isConnected) return false;
-      if (contains(node, target)) return false;
+      if (contains2(node, target)) return false;
       if (isEventPointWithin(node, event)) return false;
       if (followControlledElements && isControlledElement(node, target)) return false;
-      const triggerEl = doc.querySelector(`[aria-controls~="${escapeSelectorValue(node.id)}"]`);
+      const triggerEl = doc.querySelector(`[aria-controls~="${escapeSelectorValue2(node.id)}"]`);
       if (triggerEl) {
         if (isEventWithinScrollbar(event, getNearestOverflowAncestor(triggerEl))) return false;
       }
@@ -12095,12 +14628,12 @@ var Corex = (() => {
       return !(exclude == null ? void 0 : exclude(target));
     }
     function isExcluded(target) {
-      return isHTMLElement(target) && !!(exclude == null ? void 0 : exclude(target));
+      return isHTMLElement2(target) && !!(exclude == null ? void 0 : exclude(target));
     }
-    const isInShadowRoot = isShadowRoot(node.getRootNode());
-    const pointerFrame = AnimationFrame.create();
-    const focusFrame = AnimationFrame.create();
-    const timer = Timeout.create();
+    const isInShadowRoot = isShadowRoot2(node.getRootNode());
+    const pointerFrame = AnimationFrame3.create();
+    const focusFrame = AnimationFrame3.create();
+    const timer = Timeout3.create();
     const state2 = {
       phase: "idle",
       clickCleanups: [],
@@ -12110,9 +14643,9 @@ var Corex = (() => {
       switch (input.type) {
         case "POINTER_DOWN":
           state2.phase = "pressed";
-          state2.pressExcluded = isExcluded(getEventTarget(input.event));
+          state2.pressExcluded = isExcluded(getEventTarget2(input.event));
           if (input.event.pointerType === "touch") return armClick(input.event);
-          return reportPointer(input.event, getEventTarget(input.event));
+          return reportPointer(input.event, getEventTarget2(input.event));
         case "POINTER_UP":
           state2.phase = "idle";
           return;
@@ -12129,7 +14662,7 @@ var Corex = (() => {
     }
     function armClick(pressEvent) {
       clearClick();
-      const pressTarget = getEventTarget(pressEvent);
+      const pressTarget = getEventTarget2(pressEvent);
       const onClick = (event) => send({
         type: "CLICK",
         pressEvent,
@@ -12137,7 +14670,7 @@ var Corex = (() => {
         event
       });
       state2.clickCleanups = [
-        addDomEvent(doc, "click", onClick, { once: true }),
+        addDomEvent2(doc, "click", onClick, { once: true }),
         parentWin.addEventListener("click", onClick, { once: true }),
         frames.addEventListener("click", onClick, { once: true })
       ];
@@ -12151,7 +14684,7 @@ var Corex = (() => {
       const evt = clickEvent != null ? clickEvent : pressEvent;
       const composedPath = (_b = (_a4 = evt == null ? void 0 : evt.composedPath) == null ? void 0 : _a4.call(evt)) != null ? _b : [evt == null ? void 0 : evt.target];
       const target = isInShadowRoot ? composedPath[0] : pressTarget;
-      const schedule = defer2 && !isTouchDevice() ? (fn) => pointerFrame.request(fn) : run;
+      const schedule = defer3 && !isTouchDevice() ? (fn) => pointerFrame.request(fn) : run;
       const pressExcluded = state2.pressExcluded;
       schedule(() => {
         if (pressExcluded || !isEventOutside(pressEvent, target)) return;
@@ -12164,8 +14697,8 @@ var Corex = (() => {
     function reportFocus(event) {
       var _a4, _b;
       const composedPath = (_b = (_a4 = event == null ? void 0 : event.composedPath) == null ? void 0 : _a4.call(event)) != null ? _b : [event == null ? void 0 : event.target];
-      const target = isInShadowRoot ? composedPath[0] : getEventTarget(event);
-      (defer2 ? (fn) => focusFrame.request(fn) : run)(() => {
+      const target = isInShadowRoot ? composedPath[0] : getEventTarget2(event);
+      (defer3 ? (fn) => focusFrame.request(fn) : run)(() => {
         if (!isEventOutside(event, target)) return;
         const details = createDetails("focus", event, target);
         details.focusable = isFocusable(target);
@@ -12184,9 +14717,9 @@ var Corex = (() => {
     });
     const cleanups = [];
     timer.start(0, () => {
-      cleanups.push(addDomEvent(doc, "pointerdown", onPointerDown, true), parentWin.addEventListener("pointerdown", onPointerDown, true), frames.addEventListener("pointerdown", onPointerDown, true), addDomEvent(doc, "pointerup", onPointerUp), addDomEvent(win, "pointerup", onPointerUp), addDomEvent(doc, "pointercancel", onPointerCancel), addDomEvent(win, "pointercancel", onPointerCancel));
+      cleanups.push(addDomEvent2(doc, "pointerdown", onPointerDown, true), parentWin.addEventListener("pointerdown", onPointerDown, true), frames.addEventListener("pointerdown", onPointerDown, true), addDomEvent2(doc, "pointerup", onPointerUp), addDomEvent2(win, "pointerup", onPointerUp), addDomEvent2(doc, "pointercancel", onPointerCancel), addDomEvent2(win, "pointercancel", onPointerCancel));
     });
-    if (!isTouchDevice()) cleanups.push(addDomEvent(doc, "focusin", onFocusIn, true), parentWin.addEventListener("focusin", onFocusIn, true), frames.addEventListener("focusin", onFocusIn, true));
+    if (!isTouchDevice()) cleanups.push(addDomEvent2(doc, "focusin", onFocusIn, true), parentWin.addEventListener("focusin", onFocusIn, true), frames.addEventListener("focusin", onFocusIn, true));
     return () => {
       timer.cancel();
       pointerFrame.cancel();
@@ -12215,8 +14748,8 @@ var Corex = (() => {
     };
   }
   function trackInteractOutside(nodeOrFn, options) {
-    const { defer: defer2 } = options;
-    const func = defer2 ? raf : (v) => v();
+    const { defer: defer3 } = options;
+    const func = defer3 ? raf2 : (v) => v();
     const cleanups = [];
     cleanups.push(func(() => {
       const node = typeof nodeOrFn === "function" ? nodeOrFn() : nodeOrFn;
@@ -12227,12 +14760,12 @@ var Corex = (() => {
     };
   }
   var INTERACTIVE_CONTAINER_ROLE, isInteractiveContainerRole, getAriaControls, isPointerEvent;
-  var init_chunk_QW53NIRO = __esm({
-    "../priv/static/chunks/chunk-QW53NIRO.mjs"() {
+  var init_chunk_W7YX3QUV = __esm({
+    "../priv/static/chunks/chunk-W7YX3QUV.mjs"() {
       "use strict";
-      init_chunk_IAMLXHUD();
-      init_chunk_WRY7JOVA();
-      init_chunk_5XOOQWGS();
+      init_chunk_CP6JUCUQ();
+      init_chunk_PXDJQMJH();
+      init_chunk_RBNUBLEI();
       INTERACTIVE_CONTAINER_ROLE = /* @__PURE__ */ new Set([
         "menu",
         "listbox",
@@ -12251,7 +14784,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-MS556G77.mjs
+  // ../priv/static/chunks/chunk-XZWD6BGR.mjs
   function isDismissable(dismissable, details) {
     if (typeof dismissable === "function") return dismissable(details);
     if (details.reason === "parent-close") return true;
@@ -12261,7 +14794,7 @@ var Corex = (() => {
     return {
       reason,
       event,
-      target: event ? getEventTarget(event) : null,
+      target: event ? getEventTarget2(event) : null,
       focusable: false,
       contextmenu: false
     };
@@ -12287,7 +14820,7 @@ var Corex = (() => {
       if (event.isComposing) return;
       fn == null ? void 0 : fn(event);
     };
-    return addDomEvent(getDocument(node), "keydown", handleKeyDown, { capture: true });
+    return addDomEvent2(getDocument2(node), "keydown", handleKeyDown, { capture: true });
   }
   function isPointerBlocking(layer) {
     const value = layer.pointerBlocking;
@@ -12340,7 +14873,7 @@ var Corex = (() => {
       syncPersistentLayers(doc, shouldBlock);
       if (shouldBlock === body.hasAttribute("data-inert")) return;
       if (shouldBlock) {
-        restoreBody.set(body, setStyle(body, { pointerEvents: "none" }));
+        restoreBody.set(body, setStyle2(body, { pointerEvents: "none" }));
         body.setAttribute("data-inert", "");
         return;
       }
@@ -12350,19 +14883,19 @@ var Corex = (() => {
     });
   }
   function syncPointerEvents(node) {
-    syncBodyPointerEvents(getDocument(node));
+    syncBodyPointerEvents(getDocument2(node));
   }
   function disablePointerEventsOutside(node, persistentElements) {
-    const doc = getDocument(node);
+    const doc = getDocument2(node);
     const cleanups = [];
     syncBodyPointerEvents(doc);
     const unblockedEls = /* @__PURE__ */ new Set();
     const unblockPersistentElements = () => {
       persistentElements == null ? void 0 : persistentElements.forEach((getEl) => {
         const el = getEl();
-        if (!isHTMLElement(el) || unblockedEls.has(el)) return;
+        if (!isHTMLElement2(el) || unblockedEls.has(el)) return;
         unblockedEls.add(el);
-        cleanups.push(setStyle(el, { pointerEvents: "auto" }));
+        cleanups.push(setStyle2(el, { pointerEvents: "auto" }));
       });
     };
     unblockPersistentElements();
@@ -12415,9 +14948,9 @@ var Corex = (() => {
     function exclude(target) {
       var _a4;
       const _containers = resolveExcluded();
-      const persistentElements = (_a4 = options.persistentElements) == null ? void 0 : _a4.map((fn) => fn()).filter(isHTMLElement);
+      const persistentElements = (_a4 = options.persistentElements) == null ? void 0 : _a4.map((fn) => fn()).filter(isHTMLElement2);
       if (persistentElements) _containers.push(...persistentElements);
-      return _containers.some((node2) => contains(node2, target)) || layerStack.isInNestedLayer(node, target);
+      return _containers.some((node2) => contains2(node2, target)) || layerStack.isInNestedLayer(node, target);
     }
     const cleanups = [
       isPointerBlocking(layer) ? disablePointerEventsOutside(node, options.persistentElements) : void 0,
@@ -12440,7 +14973,7 @@ var Corex = (() => {
     return whenNode(nodeOrFn, (node) => trackDismissableElementImpl(node, options, openingEl), {
       defer: options.defer,
       getRootNode: options.getRootNode,
-      onMissing: warnOnMissingNode ? () => warn("[zag-js > dismissable] node is `null` or `undefined`") : void 0
+      onMissing: warnOnMissingNode ? () => warn2("[zag-js > dismissable] node is `null` or `undefined`") : void 0
     });
   }
   function trackPersistentLayer(nodeOrFn, options = {}) {
@@ -12454,7 +14987,7 @@ var Corex = (() => {
     }, {
       defer: options.defer,
       getRootNode: options.getRootNode,
-      onMissing: () => warn("[zag-js > dismissable] persistent layer node is `null` or `undefined`")
+      onMissing: () => warn2("[zag-js > dismissable] persistent layer node is `null` or `undefined`")
     });
   }
   function getDismissableLayerAttrs(layer) {
@@ -12473,11 +15006,11 @@ var Corex = (() => {
     return style;
   }
   var shared2, layerStack, childListObserver3, restoreBody, unblocked, scheduled;
-  var init_chunk_MS556G77 = __esm({
-    "../priv/static/chunks/chunk-MS556G77.mjs"() {
+  var init_chunk_XZWD6BGR = __esm({
+    "../priv/static/chunks/chunk-XZWD6BGR.mjs"() {
       "use strict";
-      init_chunk_QW53NIRO();
-      init_chunk_5XOOQWGS();
+      init_chunk_W7YX3QUV();
+      init_chunk_RBNUBLEI();
       shared2 = globalStore("layer-stack@2", () => ({
         layers: [],
         persistentLayers: [],
@@ -12542,7 +15075,7 @@ var Corex = (() => {
           for (let i = this.count() - 1; i >= 0; i--) {
             const candidate = this.layers[i];
             if (this.dismissing.has(candidate.node) || descendants.has(candidate)) continue;
-            if (!origins || origins.some((origin) => contains(candidate.node, origin))) return candidate;
+            if (!origins || origins.some((origin) => contains2(candidate.node, origin))) return candidate;
           }
         },
         /** Top-level layers that opened from inside the new layer become its children. */
@@ -12551,7 +15084,7 @@ var Corex = (() => {
           const ancestors = new Set(ancestorIds(layer, indexById(this.layers)));
           const adopted = this.layers.filter((other) => {
             var _a4;
-            return !other.parentId && !other.explicitParent && !ancestors.has(other.id) && ((_a4 = other.origins) == null ? void 0 : _a4.some((origin) => origin && origin !== layer.node && contains(layer.node, origin)));
+            return !other.parentId && !other.explicitParent && !ancestors.has(other.id) && ((_a4 = other.origins) == null ? void 0 : _a4.some((origin) => origin && origin !== layer.node && contains2(layer.node, origin)));
           });
           adopted.forEach((child) => child.parentId = layer.id);
           return adopted;
@@ -12591,7 +15124,7 @@ var Corex = (() => {
           return [...depth.keys()].sort((a, b) => depth.get(a) - depth.get(b));
         },
         isInNestedLayer(node, target) {
-          return this.getNestedLayers(node).some((layer) => contains(layer.node, target));
+          return this.getNestedLayers(node).some((layer) => contains2(layer.node, target));
         },
         /** Focus leaving a closing descendant shouldn't dismiss its ancestors. */
         isClosingAncestor(node) {
@@ -12600,7 +15133,7 @@ var Corex = (() => {
           return !!id && this.closingAncestors.has(id);
         },
         isInPersistentLayer(target) {
-          return this.persistentLayers.some((node) => contains(node, target));
+          return this.persistentLayers.some((node) => contains2(node, target));
         },
         add(layer) {
           var _a4, _b, _c, _d;
@@ -12653,7 +15186,7 @@ var Corex = (() => {
           else {
             for (const id of ancestorIds(layer, indexById(this.layers))) this.closingAncestors.add(id);
             (_a4 = shared2.cancelClosingAncestors) == null ? void 0 : _a4.call(shared2);
-            shared2.cancelClosingAncestors = nextTick(() => {
+            shared2.cancelClosingAncestors = nextTick2(() => {
               shared2.cancelClosingAncestors = void 0;
               this.closingAncestors.clear();
             });
@@ -12701,7 +15234,7 @@ var Corex = (() => {
               nestedCount,
               blocked: index < highestBlockingIndex
             };
-            if (!isEqual(layer.snapshot, snapshot)) publishSnapshot(layer, snapshot);
+            if (!isEqual3(layer.snapshot, snapshot)) publishSnapshot(layer, snapshot);
           });
           this.notify();
         },
@@ -12742,7 +15275,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-744JC3ZM.mjs
+  // ../priv/static/chunks/chunk-AYOJ76DH.mjs
   function isCaretAtStart(input) {
     if (!input) return false;
     try {
@@ -12766,7 +15299,7 @@ var Corex = (() => {
     return value.slice(0, selectionStart) + (data != null ? data : "") + value.slice(selectionEnd);
   }
   function recordCursor(inputEl) {
-    if (!inputEl || !isActiveElement(inputEl)) return;
+    if (!inputEl || !isActiveElement2(inputEl)) return;
     try {
       const { selectionStart: start, selectionEnd: end, value } = inputEl;
       if (start == null || end == null) return void 0;
@@ -12780,7 +15313,7 @@ var Corex = (() => {
     }
   }
   function restoreCursor(inputEl, selection) {
-    if (!inputEl || !isActiveElement(inputEl)) return;
+    if (!inputEl || !isActiveElement2(inputEl)) return;
     if (!selection) {
       const len = inputEl.value.length;
       inputEl.setSelectionRange(len, len);
@@ -12829,14 +15362,146 @@ var Corex = (() => {
     }
     return newValue.length;
   }
-  var init_chunk_744JC3ZM = __esm({
-    "../priv/static/chunks/chunk-744JC3ZM.mjs"() {
+  var init_chunk_AYOJ76DH = __esm({
+    "../priv/static/chunks/chunk-AYOJ76DH.mjs"() {
       "use strict";
-      init_chunk_5XOOQWGS();
+      init_chunk_RBNUBLEI();
     }
   });
 
-  // ../priv/static/chunks/chunk-AHOFB7YW.mjs
+  // ../priv/static/chunks/chunk-57I6UAAW.mjs
+  function isFormFieldUsed(el, userTouched = false) {
+    return userTouched || getBoolean(el, "fieldUsed") === true;
+  }
+  function padValues(values, fixedLength) {
+    const out = values.map((v) => String(v));
+    while (out.length < fixedLength) out.push("");
+    return out.slice(0, fixedLength);
+  }
+  function arrayInputId(scope, hostId, index) {
+    return index === "empty" ? `${scope}:${hostId}:array-input-empty` : `${scope}:${hostId}:array-input-${index}`;
+  }
+  function createArrayInput(scope, submitName, hostEl, value, empty, index) {
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.id = arrayInputId(scope, hostEl.id, index);
+    input.setAttribute(`data-${scope}-array-input`, "");
+    if (empty) input.setAttribute("data-empty", "true");
+    if (submitName) {
+      input.name = submitName;
+      associateInputWithFormIfOutside(input, hostEl);
+    }
+    input.value = value;
+    return input;
+  }
+  function syncArrayInputsInPlace(container, scope, submitName, hostEl, values, _fieldTouched) {
+    var _a4;
+    const existing = Array.from(
+      container.querySelectorAll(`[data-${scope}-array-input]`)
+    );
+    if (values.length === 0) {
+      existing.forEach((node) => node.remove());
+      const empty = createArrayInput(scope, submitName, hostEl, "", true, "empty");
+      container.appendChild(empty);
+      return empty;
+    }
+    const emptyNodes = existing.filter((n) => n.hasAttribute("data-empty"));
+    emptyNodes.forEach((n) => n.remove());
+    let valueNodes = existing.filter((n) => !n.hasAttribute("data-empty"));
+    while (valueNodes.length < values.length) {
+      const input = createArrayInput(scope, submitName, hostEl, "", false, valueNodes.length);
+      container.appendChild(input);
+      valueNodes = Array.from(
+        container.querySelectorAll(`[data-${scope}-array-input]:not([data-empty])`)
+      );
+    }
+    while (valueNodes.length > values.length) {
+      const last = valueNodes[valueNodes.length - 1];
+      last == null ? void 0 : last.remove();
+      valueNodes = valueNodes.slice(0, -1);
+    }
+    valueNodes.forEach((input, index) => {
+      var _a5;
+      input.id = arrayInputId(scope, hostEl.id, index);
+      input.value = (_a5 = values[index]) != null ? _a5 : "";
+      input.name = submitName;
+      associateInputWithFormIfOutside(input, hostEl);
+    });
+    return (_a4 = valueNodes[valueNodes.length - 1]) != null ? _a4 : null;
+  }
+  function syncArrayHiddenInputsForPhoenix(el, values, options = {}) {
+    var _a4, _b, _c, _d;
+    const scope = (_a4 = options.scope) != null ? _a4 : "tags-input";
+    const submitName = (_b = options.submitName) != null ? _b : getString(el, "submitName");
+    if (!submitName) return;
+    const fixedLength = options.fixedLength;
+    const padded = fixedLength !== void 0 ? padValues(values, fixedLength) : values.map((v) => String(v));
+    const fieldTouched = isFormFieldUsed(el, options.fieldTouched === true);
+    const allEmpty = padded.length > 0 && padded.every((v) => String(v).trim() === "");
+    const normalized = fixedLength !== void 0 && fieldTouched && allEmpty ? [] : padded;
+    const container = el.querySelector(`[data-${scope}-array-inputs]`);
+    if (!container) return;
+    const notifyInput = syncArrayInputsInPlace(
+      container,
+      scope,
+      submitName,
+      el,
+      normalized,
+      fieldTouched
+    );
+    const notifyLiveView = (_c = options.notifyLiveView) != null ? _c : false;
+    if (!notifyLiveView || !notifyInput) return;
+    (_d = options.onTouched) == null ? void 0 : _d.call(options);
+    notifyPhoenixFormChange(notifyInput, notifyInput.value, {
+      onTouched: void 0,
+      force: true
+    });
+  }
+  function setArrayValues(el, values, options = {}) {
+    syncArrayHiddenInputsForPhoenix(el, values, options);
+  }
+  function bindArrayFieldSubmitIntent(hostEl, onPrepareSubmit) {
+    const form = hostEl.closest("form");
+    if (!form) return () => {
+    };
+    const handler = () => {
+      onPrepareSubmit();
+    };
+    form.addEventListener("submit", handler, { capture: true });
+    return () => form.removeEventListener("submit", handler, { capture: true });
+  }
+  function hasArraySubmitName(el) {
+    return getString(el, "submitName") !== void 0;
+  }
+  function stripZagSubmitNames(el, scope, parts47 = ["hidden-input"]) {
+    if (!hasArraySubmitName(el)) return;
+    for (const part of parts47) {
+      el.querySelectorAll(`[data-${scope}-${part}]`).forEach((node) => {
+        node.removeAttribute("name");
+        node.removeAttribute("form");
+      });
+    }
+  }
+  function syncTagsArrayInputsForPhoenix(el, values, onTouched, opts = {}) {
+    setArrayValues(el, values, {
+      onTouched,
+      scope: "tags-input",
+      notifyLiveView: opts.notifyLiveView,
+      fieldTouched: opts.fieldTouched === true
+    });
+  }
+  function syncTagsInputFormForPhoenix(el, values, onTouched, opts = {}) {
+    syncTagsArrayInputsForPhoenix(el, values, onTouched, opts);
+  }
+  var init_chunk_57I6UAAW = __esm({
+    "../priv/static/chunks/chunk-57I6UAAW.mjs"() {
+      "use strict";
+      init_chunk_C4HPXJE2();
+      init_chunk_RBNUBLEI();
+    }
+  });
+
+  // ../priv/static/chunks/chunk-6XBXV72O.mjs
   function readFlipAttr(el) {
     const raw = el.dataset.positionFlip;
     if (raw == null) return void 0;
@@ -12881,14 +15546,14 @@ var Corex = (() => {
     if (hideWhenDetached !== void 0) options.hideWhenDetached = hideWhenDetached;
     return Object.keys(options).length > 0 ? options : void 0;
   }
-  var init_chunk_AHOFB7YW = __esm({
-    "../priv/static/chunks/chunk-AHOFB7YW.mjs"() {
+  var init_chunk_6XBXV72O = __esm({
+    "../priv/static/chunks/chunk-6XBXV72O.mjs"() {
       "use strict";
-      init_chunk_5XOOQWGS();
+      init_chunk_RBNUBLEI();
     }
   });
 
-  // ../priv/static/chunks/chunk-LOSW7PLQ.mjs
+  // ../priv/static/chunks/chunk-N7RO4C6C.mjs
   function getUsers(doc) {
     let map = users.get(doc);
     if (!map) users.set(doc, map = /* @__PURE__ */ new Map());
@@ -13001,10 +15666,10 @@ var Corex = (() => {
     };
   }
   var getId, DEBUG_ID, DEBUG_STYLES, CLEAR_DELAY, MIN_DELAY, INITIAL_DELAY, HIDDEN_STYLES, readyAt, users, writers;
-  var init_chunk_LOSW7PLQ = __esm({
-    "../priv/static/chunks/chunk-LOSW7PLQ.mjs"() {
+  var init_chunk_N7RO4C6C = __esm({
+    "../priv/static/chunks/chunk-N7RO4C6C.mjs"() {
       "use strict";
-      init_chunk_5XOOQWGS();
+      init_chunk_RBNUBLEI();
       getId = (level) => `__live-region-${level}__`;
       DEBUG_ID = "__live-region-debug__";
       DEBUG_STYLES = "position:fixed;inset-inline:0;bottom:0;z-index:2147483647;padding:12px 16px;background:black;color:white;font-size:14px;line-height:20px;text-align:center;pointer-events:none;";
@@ -13036,11 +15701,11 @@ var Corex = (() => {
   function cached(Ctor) {
     const cache = /* @__PURE__ */ new Map();
     return (locale, options) => {
-      const key2 = locale + (options ? JSON.stringify(Object.entries(options).sort()) : "");
-      let formatter = cache.get(key2);
+      const key3 = locale + (options ? JSON.stringify(Object.entries(options).sort()) : "");
+      let formatter = cache.get(key3);
       if (!formatter) {
         formatter = new Ctor(locale, options);
-        cache.set(key2, formatter);
+        cache.set(key3, formatter);
       }
       return formatter;
     };
@@ -13068,7 +15733,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-A2K7H5C6.mjs
+  // ../priv/static/chunks/chunk-Y6C3YNLM.mjs
   function createFilter(options) {
     const _a4 = options || {}, { locale = "en-US" } = _a4, rest = __objRest(_a4, ["locale"]);
     const collator = createCollator(locale, __spreadValues({
@@ -13115,7 +15780,7 @@ var Corex = (() => {
       substring = normalize2(substring);
       return collator.compare(string.slice(-substring.length), substring) === 0;
     }
-    function contains2(string, substring) {
+    function contains3(string, substring) {
       if (substring.length === 0) return true;
       string = normalize2(string);
       substring = normalize2(substring);
@@ -13126,35 +15791,35 @@ var Corex = (() => {
     return {
       startsWith,
       endsWith,
-      contains: contains2,
+      contains: contains3,
       prefixLength
     };
   }
   function createTypeahead(options = {}) {
     const { timeout = 350 } = options;
-    let query2 = "";
+    let query3 = "";
     let timer;
     function reset() {
-      query2 = "";
+      query3 = "";
       clearTimeout(timer);
       timer = void 0;
     }
     return {
-      type(key2) {
-        if (key2.length !== 1 || key2 === " " && !query2) return "";
+      type(key3) {
+        if (key3.length !== 1 || key3 === " " && !query3) return "";
         clearTimeout(timer);
         timer = setTimeout(reset, timeout);
-        query2 += key2;
-        return query2;
+        query3 += key3;
+        return query3;
       },
-      typing: () => query2 !== "",
+      typing: () => query3 !== "",
       reset
     };
   }
-  function findByText(items, query2, options) {
+  function findByText(items, query3, options) {
     var _a4;
     const { activeIndex, itemToString, isItemDisabled } = options;
-    if (!query2 || !items.length) return void 0;
+    if (!query3 || !items.length) return void 0;
     filter != null ? filter : filter = createFilter({ sensitivity: "base" });
     const scan = (text, start, skipActive) => {
       for (let i = 0; i < items.length; i++) {
@@ -13165,37 +15830,37 @@ var Corex = (() => {
         if (filter.startsWith(itemToString(item).trim(), text)) return item;
       }
     };
-    const chars = Array.from(query2);
+    const chars = Array.from(query3);
     const stay = Math.max(activeIndex, 0);
     const next2 = activeIndex < 0 ? 0 : activeIndex + 1;
-    if (chars.length === 1) return scan(query2, next2, true);
-    if (chars.every((char) => char === chars[0])) return (_a4 = scan(query2, stay, false)) != null ? _a4 : scan(chars[0], next2, true);
-    return scan(query2, stay, false);
+    if (chars.length === 1) return scan(query3, next2, true);
+    if (chars.every((char) => char === chars[0])) return (_a4 = scan(query3, stay, false)) != null ? _a4 : scan(chars[0], next2, true);
+    return scan(query3, stay, false);
   }
-  function _typeof3(o) {
+  function _typeof4(o) {
     "@babel/helpers - typeof";
-    return _typeof3 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
+    return _typeof4 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
       return typeof o2;
     } : function(o2) {
       return o2 && "function" == typeof Symbol && o2.constructor === Symbol && o2 !== Symbol.prototype ? "symbol" : typeof o2;
-    }, _typeof3(o);
+    }, _typeof4(o);
   }
-  function toPrimitive3(t, e) {
-    if ("object" != _typeof3(t) || !t) return t;
+  function toPrimitive4(t, e) {
+    if ("object" != _typeof4(t) || !t) return t;
     var r;
     if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
       var i = r.call(t, e || "default");
-      if ("object" != _typeof3(i)) return i;
+      if ("object" != _typeof4(i)) return i;
       throw new TypeError("@@toPrimitive must return a primitive value.");
     }
     return ("string" === e ? String : Number)(t);
   }
-  function toPropertyKey3(t) {
-    var i = toPrimitive3(t, "string");
-    return "symbol" == _typeof3(i) ? i : i + "";
+  function toPropertyKey4(t) {
+    var i = toPrimitive4(t, "string");
+    return "symbol" == _typeof4(i) ? i : i + "";
   }
-  function _defineProperty3(e, r, t) {
-    return (r = toPropertyKey3(r)) in e ? Object.defineProperty(e, r, {
+  function _defineProperty4(e, r, t) {
+    return (r = toPropertyKey4(r)) in e ? Object.defineProperty(e, r, {
       value: t,
       enumerable: true,
       configurable: true,
@@ -13372,9 +16037,9 @@ var Corex = (() => {
     }
     const path = [];
     let parent = 0;
-    for (const key2 of value) {
+    for (const key3 of value) {
       let child = parent + 1;
-      while (child < data.subtreeEnd[parent] && data.values[child] !== key2) child = data.subtreeEnd[child];
+      while (child < data.subtreeEnd[parent] && data.values[child] !== key3) child = data.subtreeEnd[child];
       if (child >= data.subtreeEnd[parent]) break;
       path.push(data.siblingIndex[child]);
       parent = child;
@@ -13578,22 +16243,22 @@ var Corex = (() => {
     let found = false;
     for (let index = 1; index < data.nodes.length; index++) {
       const node = data.nodes[index];
-      const key2 = data.values[index];
+      const key3 = data.values[index];
       if (skip({
         node,
-        value: key2,
+        value: key3,
         indexPath: getTreeIndexPathAt(tree, index)
       })) {
-        if (step === 1 && key2 === value) found = true;
+        if (step === 1 && key3 === value) found = true;
         index = data.subtreeEnd[index] - 1;
         continue;
       }
-      if (step === -1 && key2 === value) return previous;
+      if (step === -1 && key3 === value) return previous;
       if (!tree.getNodeDisabled(node)) {
         if (found) return node;
         previous = node;
       }
-      if (step === 1 && key2 === value) found = true;
+      if (step === 1 && key3 === value) found = true;
     }
   }
   function getNextTreeNode(tree, value, options = {}) {
@@ -13855,16 +16520,16 @@ var Corex = (() => {
     return [...checked];
   }
   var PUNCTUATION, MAX, filter, isTypeaheadKey, _Symbol$iterator, own, has, valueOf, labelOf, disabledOf, MAP_SCAN_PASSES, ListCollection, GridCollection, Selection, getNextTreeSibling, getPreviousTreeSibling, treeIndex, IndexedTree, valueOf2, childrenOf, countOf, disabledOf2, stringOf;
-  var init_chunk_A2K7H5C6 = __esm({
-    "../priv/static/chunks/chunk-A2K7H5C6.mjs"() {
+  var init_chunk_Y6C3YNLM = __esm({
+    "../priv/static/chunks/chunk-Y6C3YNLM.mjs"() {
       "use strict";
       init_chunk_4YBCP5B3();
-      init_chunk_5XOOQWGS();
+      init_chunk_RBNUBLEI();
       PUNCTUATION = new RegExp("\\p{P}", "gu");
       MAX = "\uFFFF";
       isTypeaheadKey = (event) => event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey;
       own = Object.prototype.hasOwnProperty;
-      has = (item, key2) => item != null && typeof item === "object" && !Array.isArray(item) && own.call(item, key2);
+      has = (item, key3) => item != null && typeof item === "object" && !Array.isArray(item) && own.call(item, key3);
       valueOf = (item) => typeof item === "string" ? item : has(item, "value") ? item.value : "";
       labelOf = (item) => typeof item === "string" ? item : has(item, "label") ? item.label : valueOf(item);
       disabledOf = (item) => has(item, "disabled") && !!item.disabled;
@@ -13873,13 +16538,13 @@ var Corex = (() => {
       ListCollection = class ListCollection2 {
         constructor(options) {
           this.options = options;
-          _defineProperty3(
+          _defineProperty4(
             this,
             /** The items in the collection. Treat as immutable. */
             "items",
             void 0
           );
-          _defineProperty3(this, "cache", null);
+          _defineProperty4(this, "cache", null);
           this.items = [...options.items];
         }
         getCache() {
@@ -13902,7 +16567,7 @@ var Corex = (() => {
         }
         /** Check if the collection is equal to another collection */
         isEqual(other) {
-          return isEqual(this.items, other.items);
+          return isEqual3(this.items, other.items);
         }
         /** Function to update the collection items */
         setItems(items) {
@@ -14015,10 +16680,10 @@ var Corex = (() => {
           if (!groupBy) return [["", [...this.items]]];
           const groups = /* @__PURE__ */ new Map();
           this.items.forEach((item, index) => {
-            const key2 = groupBy(item, index);
-            const group2 = groups.get(key2);
+            const key3 = groupBy(item, index);
+            const group2 = groups.get(key3);
             if (group2) group2.push(item);
-            else groups.set(key2, [item]);
+            else groups.set(key3, [item]);
           });
           const entries = Array.from(groups);
           if (groupSort) entries.sort(([a], [b]) => compareGroups(groupSort, a, b));
@@ -14080,9 +16745,9 @@ var Corex = (() => {
           return this.items.findIndex((item) => this.getItemValue(item) === value);
         }
         /** The value of the next item whose text starts with `query`, relative to the active value */
-        findByText(query2, options = {}) {
+        findByText(query3, options = {}) {
           const { activeValue } = options;
-          const item = findByText(this.getOrderedItems(), query2, {
+          const item = findByText(this.getOrderedItems(), query3, {
             activeIndex: activeValue != null ? this.indexOf(activeValue) : -1,
             itemToString: (item2) => {
               var _a4;
@@ -14093,11 +16758,11 @@ var Corex = (() => {
           return item ? this.getItemValue(item) : null;
         }
         /** The value of the first enabled item whose text starts with `query`, as decided by `startsWith` */
-        findByPrefix(query2, startsWith) {
-          if (!query2) return null;
+        findByPrefix(query3, startsWith) {
+          if (!query3) return null;
           const item = this.getOrderedItems().find((item2) => {
             var _a4;
-            return !this.getItemDisabled(item2) && startsWith((_a4 = this.stringifyItem(item2)) != null ? _a4 : "", query2);
+            return !this.getItemDisabled(item2) && startsWith((_a4 = this.stringifyItem(item2)) != null ? _a4 : "", query3);
           });
           return item ? this.getItemValue(item) : null;
         }
@@ -14240,8 +16905,8 @@ var Corex = (() => {
       GridCollection = class GridCollection2 extends ListCollection {
         constructor(options) {
           super(options);
-          _defineProperty3(this, "columnCount", void 0);
-          _defineProperty3(this, "layout", null);
+          _defineProperty4(this, "columnCount", void 0);
+          _defineProperty4(this, "layout", null);
           this.columnCount = Math.max(1, Math.floor(options.columnCount) || 1);
         }
         createCollection(items) {
@@ -14354,8 +17019,8 @@ var Corex = (() => {
       Selection = class Selection2 extends Set {
         constructor(values = []) {
           super(values);
-          _defineProperty3(this, "selectionMode", "single");
-          _defineProperty3(this, "deselectable", true);
+          _defineProperty4(this, "selectionMode", "single");
+          _defineProperty4(this, "deselectable", true);
         }
         copy() {
           const clone = new Selection2([...this]);
@@ -14391,8 +17056,8 @@ var Corex = (() => {
           if (this.selectionMode === "single") return this.replaceSelection(collection5, targetValue);
           const selection = this.copy();
           const rangeEnd = currentValue != null ? currentValue : Array.from(this).pop();
-          for (let key2 of collection5.getValueRange(anchorValue, rangeEnd != null ? rangeEnd : targetValue)) selection.delete(key2);
-          for (let key2 of collection5.getValueRange(targetValue, anchorValue)) if (this.canSelect(collection5, key2)) selection.add(key2);
+          for (let key3 of collection5.getValueRange(anchorValue, rangeEnd != null ? rangeEnd : targetValue)) selection.delete(key3);
+          for (let key3 of collection5.getValueRange(targetValue, anchorValue)) if (this.canSelect(collection5, key3)) selection.add(key3);
           return selection;
         }
         toggleSelection(collection5, value) {
@@ -14438,7 +17103,7 @@ var Corex = (() => {
           return selection;
         }
         isEqual(other) {
-          return isEqual(Array.from(this), Array.from(other));
+          return isEqual3(Array.from(this), Array.from(other));
         }
       };
       getNextTreeSibling = (tree, path) => sibling(tree, path, 1);
@@ -14449,7 +17114,7 @@ var Corex = (() => {
           return typeof value === "string" ? getTreeIndexPath(this, value) : getTreeIndexPath(this, value);
         }
         isEqual(other) {
-          return isEqual(this.rootNode, other.rootNode);
+          return isEqual3(this.rootNode, other.rootNode);
         }
         getVisibleNodes(expanded) {
           return getVisibleTreeNodes(this, expanded);
@@ -14577,7 +17242,7 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-C6S26R7F.mjs
+  // ../priv/static/chunks/chunk-ORB3TABY.mjs
   function stripLeadingC0AndSpace(destination) {
     let i = 0;
     while (i < destination.length && destination.charCodeAt(i) <= 32) {
@@ -14641,17 +17306,17 @@ var Corex = (() => {
     return true;
   }
   var REDIRECT_MODES, SCHEME_PREFIX;
-  var init_chunk_C6S26R7F = __esm({
-    "../priv/static/chunks/chunk-C6S26R7F.mjs"() {
+  var init_chunk_ORB3TABY = __esm({
+    "../priv/static/chunks/chunk-ORB3TABY.mjs"() {
       "use strict";
-      init_chunk_5XOOQWGS();
+      init_chunk_RBNUBLEI();
       REDIRECT_MODES = ["href", "patch", "navigate"];
       SCHEME_PREFIX = /^[a-zA-Z][a-zA-Z0-9+.-]*:/;
     }
   });
 
-  // ../priv/static/chunks/chunk-M3AV7ZSA.mjs
-  function connect8(service, normalize2) {
+  // ../priv/static/chunks/chunk-GK7YGSJZ.mjs
+  function connect10(service, normalize2) {
     const { context, prop, scope, computed, send, refs } = service;
     const disabled = prop("disabled");
     const collection22 = prop("collection");
@@ -14693,7 +17358,7 @@ var Corex = (() => {
       if (cached2) return cached2;
       const itemDisabled = collection22.getItemDisabled(props.item);
       const value2 = collection22.getItemValue(props.item);
-      ensure(value2, () => `[zag-js] No value found for item ${JSON.stringify(props.item)}`);
+      ensure2(value2, () => `[zag-js] No value found for item ${JSON.stringify(props.item)}`);
       const highlighted = highlightedValue === value2;
       const state2 = {
         value: value2,
@@ -14835,7 +17500,7 @@ var Corex = (() => {
           onKeyDown(event) {
             if (event.defaultPrevented) return;
             if (isComposingEvent(event)) return;
-            const nativeEvent = getNativeEvent(event);
+            const nativeEvent = getNativeEvent2(event);
             const forwardEvent = () => {
               var _a5;
               event.preventDefault();
@@ -15028,8 +17693,8 @@ var Corex = (() => {
           onKeyDown(event) {
             if (!interactive) return;
             if (event.defaultPrevented) return;
-            const target = getEventTarget(event);
-            if (!contains(event.currentTarget, getEventTarget(event))) return;
+            const target = getEventTarget2(event);
+            if (!contains2(event.currentTarget, getEventTarget2(event))) return;
             const shiftKey = event.shiftKey;
             const loop = !!prop("loopFocus");
             const keyMap2 = {
@@ -15090,7 +17755,7 @@ var Corex = (() => {
                 });
               },
               Home(event2) {
-                if (isEditableElement(target)) return;
+                if (isEditableElement2(target)) return;
                 event2.preventDefault();
                 const nextValue = navigate3().first;
                 send({
@@ -15101,7 +17766,7 @@ var Corex = (() => {
                 });
               },
               End(event2) {
-                if (isEditableElement(target)) return;
+                if (isEditableElement2(target)) return;
                 event2.preventDefault();
                 const nextValue = navigate3().last;
                 send({
@@ -15173,13 +17838,13 @@ var Corex = (() => {
                 }
               }
             };
-            const key2 = getEventKey(event, { dir: prop("dir") });
-            const exec = key2 === "a" && !isCtrlOrMetaKey(event) ? void 0 : keyMap2[key2];
+            const key3 = getEventKey(event, { dir: prop("dir") });
+            const exec = key3 === "a" && !isCtrlOrMetaKey(event) ? void 0 : keyMap2[key3];
             if (exec) {
               exec(event);
               return;
             }
-            if (isEditableElement(target)) return;
+            if (isEditableElement2(target)) return;
             if (isTypeaheadKey(event) && prop("typeahead")) {
               send({
                 type: "CONTENT.TYPEAHEAD",
@@ -15316,15 +17981,15 @@ var Corex = (() => {
     state2.lastItemsJson = result.json;
     return result;
   }
-  var anatomy8, parts9, collection, gridCollection, SELECT_ALL_VALUE, getContentId2, getListId, getLabelId4, getItemId3, getItemGroupId, getItemGroupLabelId, getListEl, getInputEl2, getSelectAllEl, getItemEl2, isShown, activeDescendantObserver, createMachine2, machine8, diff2;
-  var init_chunk_M3AV7ZSA = __esm({
-    "../priv/static/chunks/chunk-M3AV7ZSA.mjs"() {
+  var anatomy8, parts9, collection, gridCollection, SELECT_ALL_VALUE, getContentId2, getListId, getLabelId4, getItemId3, getItemGroupId, getItemGroupLabelId, getListEl, getInputEl2, getSelectAllEl, getItemEl2, isShown, activeDescendantObserver, createMachine3, machine10, diff2;
+  var init_chunk_GK7YGSJZ = __esm({
+    "../priv/static/chunks/chunk-GK7YGSJZ.mjs"() {
       "use strict";
-      init_chunk_A2K7H5C6();
-      init_chunk_C6S26R7F();
-      init_chunk_HPKGPDNM();
-      init_chunk_TQP7BMWF();
-      init_chunk_5XOOQWGS();
+      init_chunk_Y6C3YNLM();
+      init_chunk_ORB3TABY();
+      init_chunk_YDKKHXY5();
+      init_chunk_Q3U7LV3R();
+      init_chunk_RBNUBLEI();
       anatomy8 = createAnatomy("listbox").parts("empty", "label", "input", "item", "itemText", "itemIndicator", "itemGroup", "itemGroupLabel", "content", "list", "root", "valueText");
       parts9 = anatomy8.build();
       collection = (options) => {
@@ -15370,11 +18035,11 @@ var Corex = (() => {
       getListEl = (ctx) => ctx.query(ctx.selector(parts9.list));
       getInputEl2 = (ctx) => ctx.query(ctx.selector(parts9.input));
       getSelectAllEl = (ctx) => ctx.query(`${ctx.selector(parts9.item)}[data-type="select-all"]`);
-      getItemEl2 = (ctx, id) => id === "@@select-all" ? getSelectAllEl(ctx) : ctx.query(`${ctx.selector(parts9.item)}[data-value="${escapeSelectorValue(id)}"]`);
+      getItemEl2 = (ctx, id) => id === "@@select-all" ? getSelectAllEl(ctx) : ctx.query(`${ctx.selector(parts9.item)}[data-value="${escapeSelectorValue2(id)}"]`);
       isShown = (el) => !!el && !el.hidden;
       activeDescendantObserver = /* @__PURE__ */ createSharedMutationObserver({ attributeFilter: ["data-activedescendant"] });
-      ({ createMachine: createMachine2 } = setup());
-      machine8 = createMachine2({
+      ({ createMachine: createMachine3 } = setup2());
+      machine10 = createMachine3({
         props({ props }) {
           return __spreadValues({
             loopFocus: false,
@@ -15387,15 +18052,15 @@ var Corex = (() => {
             selectionMode: "single"
           }, props);
         },
-        context({ prop, bindable: bindable2, getContext, getEvent, getRefs }) {
+        context({ prop, bindable: bindable3, getContext, getEvent, getRefs }) {
           var _a4, _b;
           const initialValue = (_b = (_a4 = prop("value")) != null ? _a4 : prop("defaultValue")) != null ? _b : [];
           const initialSelectedItems = prop("collection").findMany(initialValue);
           return {
-            value: bindable2(() => ({
+            value: bindable3(() => ({
               defaultValue: prop("defaultValue"),
               value: prop("value"),
-              isEqual,
+              isEqual: isEqual3,
               onChange(value) {
                 var _a5, _b2;
                 const context = getContext();
@@ -15421,7 +18086,7 @@ var Corex = (() => {
                 });
               }
             })),
-            highlightedValue: bindable2(() => ({
+            highlightedValue: bindable3(() => ({
               defaultValue: prop("defaultHighlightedValue") || null,
               value: prop("highlightedValue"),
               sync: true,
@@ -15435,14 +18100,14 @@ var Corex = (() => {
                 });
               }
             })),
-            highlightedItem: bindable2(() => ({ defaultValue: null })),
-            selectedItemMap: bindable2(() => {
+            highlightedItem: bindable3(() => ({ defaultValue: null })),
+            selectedItemMap: bindable3(() => {
               return { defaultValue: createSelectedItemMap({
                 selectedItems: initialSelectedItems,
                 collection: prop("collection")
               }) };
             }),
-            focused: bindable2(() => ({
+            focused: bindable3(() => ({
               sync: true,
               defaultValue: false
             }))
@@ -15559,7 +18224,7 @@ var Corex = (() => {
                 const itemEl = getItemEl2(scope, highlightedValue);
                 scrollToNearest(itemEl, { rootEl: listEl2 });
               };
-              const rafCleanup = raf(() => {
+              const rafCleanup = raf2(() => {
                 setInteractionModality("virtual");
                 exec(true);
               });
@@ -15783,7 +18448,7 @@ var Corex = (() => {
   var combobox_exports = {};
   __export(combobox_exports, {
     Combobox: () => ComboboxHook,
-    comboboxValueBinding: () => mountStringListBinding,
+    comboboxValueBinding: () => comboboxValueBinding,
     formatComboboxHiddenValue: () => formatComboboxHiddenValue,
     selectedItemLabel: () => selectedItemLabel,
     syncComboboxHiddenInputForPhoenix: () => syncComboboxHiddenInputForPhoenix,
@@ -15796,7 +18461,7 @@ var Corex = (() => {
       return ((_a4 = collection22.stringifyItem(item)) == null ? void 0 : _a4.toLocaleLowerCase()) === needle;
     });
   }
-  function connect9(service, normalize2) {
+  function connect11(service, normalize2) {
     var _a4;
     const { context, prop, state: state2, send, scope, computed } = service;
     const rendered = context.get("rendered");
@@ -15851,7 +18516,7 @@ var Corex = (() => {
       if (cached2) return cached2;
       const itemDisabled = collection22.getItemDisabled(props.item);
       const value = collection22.getItemValue(props.item);
-      ensure(value, () => `[zag-js] No value found for item ${JSON.stringify(props.item)}`);
+      ensure2(value, () => `[zag-js] No value found for item ${JSON.stringify(props.item)}`);
       const selected = (selectedValues != null ? selectedValues : selectedValues = new Set(context.get("value"))).has(value);
       const state22 = {
         value,
@@ -16095,7 +18760,7 @@ var Corex = (() => {
           defaultValue: computed("hiddenInputValue"),
           "aria-hidden": true,
           tabIndex: -1,
-          style: visuallyHiddenStyle,
+          style: visuallyHiddenStyle2,
           onFocus() {
             focus();
           }
@@ -16251,7 +18916,7 @@ var Corex = (() => {
                 if (open && (hasHighlight || willBeRejected)) event2.preventDefault();
                 if (highlightedValue == null) return;
                 const itemEl = getItemEl3(scope, highlightedValue);
-                if (isAnchorElement(itemEl)) (_a6 = prop("navigate")) == null ? void 0 : _a6({
+                if (isAnchorElement2(itemEl)) (_a6 = prop("navigate")) == null ? void 0 : _a6({
                   value: highlightedValue,
                   node: itemEl,
                   href: itemEl.href,
@@ -16757,6 +19422,9 @@ var Corex = (() => {
       return { translations: defaults };
     }
   }
+  function comboboxValueBinding(el) {
+    return bindProps(el, BINDINGS3);
+  }
   function formatComboboxHiddenValue(el, values) {
     var _a4;
     const list = values.map((v) => String(v));
@@ -16805,27 +19473,10 @@ var Corex = (() => {
   function zagForm(el) {
     return getString(el, "form");
   }
-  function optionalBooleanProp(el, key2) {
-    const value = getBooleanValue(el, key2);
+  function optionalBooleanProp(el, key3) {
+    const value = getBooleanValue(el, key3);
     if (value === void 0) return {};
-    return { [key2]: value };
-  }
-  function comboboxDomIds(id) {
-    return {
-      root: `combobox:${id}`,
-      label: `combobox:${id}:label`,
-      control: `combobox:${id}:control`,
-      input: `combobox:${id}:input`,
-      trigger: `combobox:${id}:toggle-btn`,
-      clearTrigger: `combobox:${id}:clear-btn`,
-      positioner: `combobox:${id}:popper`,
-      content: `combobox:${id}:content`,
-      list: `combobox:${id}:list`,
-      hiddenInput: `${id}-hidden-value`,
-      item: (value) => `combobox:${id}:option:${value}`,
-      itemGroup: (groupId) => `combobox:${id}:optgroup:${groupId}`,
-      itemGroupLabel: (groupId) => `combobox:${id}:optgroup-label:${groupId}`
-    };
+    return { [key3]: value };
   }
   function buildComboboxProps(el, pushEvent, canPush, liveSocket, getCombobox, markFieldTouched) {
     var _a4;
@@ -16833,7 +19484,6 @@ var Corex = (() => {
     const selectionBehavior = (_a4 = getString(el, "selectionBehavior")) != null ? _a4 : "replace";
     return __spreadProps(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues({
       id: el.id,
-      ids: comboboxDomIds(el.id),
       disabled: getBoolean(el, "disabled"),
       placeholder: getString(el, "placeholder"),
       alwaysSubmitOnEnter: getBoolean(el, "alwaysSubmitOnEnter"),
@@ -16945,34 +19595,31 @@ var Corex = (() => {
     delete rest.onSelect;
     return rest;
   }
-  var anatomy9, parts10, collection2, getLabelId5, getInputId2, getContentId3, getListId2, getTriggerId2, getItemGroupId2, getItemGroupLabelId2, getHiddenInputId3, getItemId4, getChipId, getRootEl4, getChipGroupEl, getChipEls, getContentEl2, getListEl2, getHiddenInputEl3, getInputEl3, getPositionerEl, getControlEl2, getTriggerEl, getClearTriggerEl, getSelectAllEl2, isShown2, getItemContainerEl, getItemEl3, focusInputEl, focusTriggerEl, syncInputValue, setHiddenInputValue, getLabelEl2, warnOnMissingHiddenInputs, defaultTranslations3, SELECT_ALL_VALUE2, CREATE_VALUE, isPinnedValue, and2, not3, createMachine3, choose, RESULTS_ANNOUNCEMENT_DELAY, activeDescendantObserver2, machine9, parts28, Combobox, parts32, ComboboxHook;
+  var anatomy9, parts10, collection2, getLabelId5, getInputId2, getContentId3, getListId2, getTriggerId2, getItemGroupId2, getItemGroupLabelId2, getHiddenInputId3, getItemId4, getChipId, getRootEl4, getChipGroupEl, getChipEls, getContentEl2, getListEl2, getHiddenInputEl3, getInputEl3, getPositionerEl, getControlEl2, getTriggerEl, getClearTriggerEl, getSelectAllEl2, isShown2, getItemContainerEl, getItemEl3, focusInputEl, focusTriggerEl, syncInputValue, setHiddenInputValue, getLabelEl2, warnOnMissingHiddenInputs, defaultTranslations3, SELECT_ALL_VALUE2, CREATE_VALUE, isPinnedValue, and2, not3, createMachine4, choose, RESULTS_ANNOUNCEMENT_DELAY, activeDescendantObserver2, machine11, parts28, Combobox, BINDINGS3, parts32, ComboboxHook;
   var init_combobox = __esm({
     "../priv/static/combobox.mjs"() {
       "use strict";
-      init_chunk_VGUWRO4T();
-      init_chunk_YC7JDNXY();
-      init_chunk_MS556G77();
-      init_chunk_744JC3ZM();
-      init_chunk_QW53NIRO();
-      init_chunk_AHOFB7YW();
-      init_chunk_LOSW7PLQ();
-      init_chunk_M3AV7ZSA();
-      init_chunk_A2K7H5C6();
-      init_chunk_C6S26R7F();
+      init_chunk_PL3R4V7E();
+      init_chunk_XZWD6BGR();
+      init_chunk_AYOJ76DH();
+      init_chunk_W7YX3QUV();
+      init_chunk_57I6UAAW();
+      init_chunk_6XBXV72O();
+      init_chunk_N7RO4C6C();
+      init_chunk_GK7YGSJZ();
+      init_chunk_Y6C3YNLM();
+      init_chunk_ORB3TABY();
       init_chunk_4YBCP5B3();
       init_chunk_WE5UQLGX();
-      init_chunk_PDUCMOD3();
-      init_chunk_HPKGPDNM();
-      init_chunk_LGQNYI4H();
-      init_chunk_IAMLXHUD();
-      init_chunk_TQP7BMWF();
-      init_chunk_Z7OL3SC3();
-      init_chunk_GH2BSGY6();
-      init_chunk_WRY7JOVA();
-      init_chunk_SI5TSDRV();
-      init_chunk_PQOQYG4U();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_YDKKHXY5();
+      init_chunk_PQ7TNQFE();
+      init_chunk_CP6JUCUQ();
+      init_chunk_Q3U7LV3R();
+      init_chunk_C4HPXJE2();
+      init_chunk_HB7DKNR2();
+      init_chunk_PXDJQMJH();
+      init_chunk_WHJHXKLB();
+      init_chunk_RBNUBLEI();
       anatomy9 = createAnatomy("combobox").parts("empty", "root", "clearTrigger", "content", "control", "input", "item", "itemGroup", "itemGroupLabel", "itemIndicator", "itemText", "label", "list", "positioner", "separator", "trigger", "chipGroup", "chip", "chipRemoveTrigger", "hiddenInput");
       parts10 = anatomy9.build();
       collection2 = (options) => {
@@ -17040,8 +19687,8 @@ var Corex = (() => {
       };
       getItemEl3 = (ctx, value) => {
         if (value == null) return null;
-        const selector = `[role=option][data-value="${escapeSelectorValue(value)}"]`;
-        return query(getItemContainerEl(ctx), selector);
+        const selector = `[role=option][data-value="${escapeSelectorValue2(value)}"]`;
+        return query2(getItemContainerEl(ctx), selector);
       };
       focusInputEl = (ctx) => {
         const inputEl = getInputEl3(ctx);
@@ -17069,12 +19716,12 @@ var Corex = (() => {
         if (!name) return;
         const inputEl = getHiddenInputEl3(ctx);
         if (!inputEl) {
-          warn("[zag-js/combobox] `name` is set but the hidden input isn't rendered. Render `getHiddenInputProps()`.");
+          warn2("[zag-js/combobox] `name` is set but the hidden input isn't rendered. Render `getHiddenInputProps()`.");
           return;
         }
         if (!multiple || value.length === 0) return;
-        const valueInputEls = queryAll((_a4 = inputEl.form) != null ? _a4 : ctx.getDoc(), `input[type="hidden"][name="${escapeSelectorValue(name)}"]`);
-        warn(valueInputEls.length === 0, "[zag-js/combobox] No values are submitted. With `multiple`, render `getHiddenInputProps({ value })` for each value.");
+        const valueInputEls = queryAll2((_a4 = inputEl.form) != null ? _a4 : ctx.getDoc(), `input[type="hidden"][name="${escapeSelectorValue2(name)}"]`);
+        warn2(valueInputEls.length === 0, "[zag-js/combobox] No values are submitted. With `multiple`, render `getHiddenInputProps({ value })` for each value.");
       };
       defaultTranslations3 = {
         triggerLabel: "Toggle suggestions",
@@ -17092,13 +19739,13 @@ var Corex = (() => {
       SELECT_ALL_VALUE2 = "@@select-all";
       CREATE_VALUE = "@@create";
       isPinnedValue = (value) => value === "@@select-all" || value === "@@create";
-      ({ and: and2, not: not3, createMachine: createMachine3, choose } = setup());
+      ({ and: and2, not: not3, createMachine: createMachine4, choose } = setup2());
       RESULTS_ANNOUNCEMENT_DELAY = 1e3;
       activeDescendantObserver2 = /* @__PURE__ */ createSharedMutationObserver({
         subtree: true,
         attributeFilter: ["aria-activedescendant"]
       });
-      machine9 = createMachine3({
+      machine11 = createMachine4({
         props({ props }) {
           var _a4, _b, _c, _d;
           return __spreadProps(__spreadValues({
@@ -17137,12 +19784,12 @@ var Corex = (() => {
             liveRegion: null,
             resultsRegion: null,
             chipRegion: null,
-            finalFocusFrame: AnimationFrame.create(),
-            highlightFrame: AnimationFrame.create(),
-            initialFocusFrame: AnimationFrame.create(),
-            reconcileFrame: AnimationFrame.create(),
-            chipFocusFrame: AnimationFrame.create(),
-            warnFrame: AnimationFrame.create(),
+            finalFocusFrame: AnimationFrame3.create(),
+            highlightFrame: AnimationFrame3.create(),
+            initialFocusFrame: AnimationFrame3.create(),
+            reconcileFrame: AnimationFrame3.create(),
+            chipFocusFrame: AnimationFrame3.create(),
+            warnFrame: AnimationFrame3.create(),
             autoHighlightPending: false,
             createController: null,
             clearedValue: null
@@ -17161,19 +19808,19 @@ var Corex = (() => {
           "trackFormControlState",
           "warnOnMissingHiddenInputs"
         ],
-        context({ prop, bindable: bindable2, getContext, getEvent, getRefs }) {
+        context({ prop, bindable: bindable3, getContext, getEvent, getRefs }) {
           var _a4, _b;
           const initialValue = (_b = (_a4 = prop("value")) != null ? _a4 : prop("defaultValue")) != null ? _b : [];
           const initialSelectedItems = prop("collection").findMany(initialValue);
           return {
-            rendered: bindable2(() => ({ defaultValue: { label: true } })),
-            layer: bindable2(() => ({ defaultValue: null })),
-            fieldsetDisabled: bindable2(() => ({ defaultValue: false })),
-            currentPlacement: bindable2(() => ({ defaultValue: void 0 })),
-            value: bindable2(() => ({
+            rendered: bindable3(() => ({ defaultValue: { label: true } })),
+            layer: bindable3(() => ({ defaultValue: null })),
+            fieldsetDisabled: bindable3(() => ({ defaultValue: false })),
+            currentPlacement: bindable3(() => ({ defaultValue: void 0 })),
+            value: bindable3(() => ({
               defaultValue: prop("defaultValue"),
               value: prop("value"),
-              isEqual,
+              isEqual: isEqual3,
               hash(value) {
                 return value.join(",");
               },
@@ -17203,7 +19850,7 @@ var Corex = (() => {
                 });
               }
             })),
-            highlightedValue: bindable2(() => ({
+            highlightedValue: bindable3(() => ({
               defaultValue: prop("defaultHighlightedValue") || null,
               value: prop("highlightedValue"),
               onChange(value) {
@@ -17216,7 +19863,7 @@ var Corex = (() => {
                 });
               }
             })),
-            inputValue: bindable2(() => {
+            inputValue: bindable3(() => {
               let inputValue = prop("inputValue") || prop("defaultInputValue");
               const value = prop("value") || prop("defaultValue");
               if (!inputValue.trim() && !prop("multiple")) {
@@ -17241,13 +19888,13 @@ var Corex = (() => {
                 }
               };
             }),
-            highlightedItem: bindable2(() => {
+            highlightedItem: bindable3(() => {
               const highlightedValue = prop("highlightedValue");
               return { defaultValue: prop("collection").find(highlightedValue) };
             }),
-            createPending: bindable2(() => ({ defaultValue: false })),
-            createError: bindable2(() => ({ defaultValue: void 0 })),
-            selectedItemMap: bindable2(() => {
+            createPending: bindable3(() => ({ defaultValue: false })),
+            createError: bindable3(() => ({ defaultValue: void 0 })),
+            selectedItemMap: bindable3(() => {
               return { defaultValue: createSelectedItemMap({
                 selectedItems: initialSelectedItems,
                 collection: prop("collection")
@@ -17792,7 +20439,7 @@ var Corex = (() => {
               });
             },
             warnOnMissingHiddenInputs({ context, prop, scope }) {
-              const frame = AnimationFrame.create();
+              const frame = AnimationFrame3.create();
               frame.request(() => {
                 warnOnMissingHiddenInputs(scope, prop("name"), context.get("value"), !!prop("multiple"));
               });
@@ -17873,7 +20520,7 @@ var Corex = (() => {
                   return;
                 }
                 const itemEl = getItemEl3(scope, highlightedValue);
-                const raf_cleanup = raf(() => {
+                const raf_cleanup = raf2(() => {
                   if (immediate) scrollIntoView(itemEl, {
                     rootEl: listEl,
                     block: "center"
@@ -17882,7 +20529,7 @@ var Corex = (() => {
                 });
                 cleanups.push(raf_cleanup);
               };
-              const rafCleanup = raf(() => {
+              const rafCleanup = raf2(() => {
                 scrollListToTop({
                   prop,
                   scope
@@ -17952,7 +20599,7 @@ var Corex = (() => {
               context.set("inputValue", inputValue);
             },
             scrollToHighlightedItem({ context, prop, scope }) {
-              nextTick(() => {
+              nextTick2(() => {
                 const highlightedValue = context.get("highlightedValue");
                 if (highlightedValue == null) return;
                 const itemEl = getItemEl3(scope, highlightedValue);
@@ -18427,7 +21074,7 @@ var Corex = (() => {
         }
         initMachine(props) {
           const getCollection = () => this.getCollection();
-          return new VanillaMachine(machine9, __spreadProps(__spreadValues({}, props), {
+          return new VanillaMachine2(machine11, __spreadProps(__spreadValues({}, withSpecIds("combobox", props)), {
             get collection() {
               return getCollection();
             },
@@ -18460,7 +21107,7 @@ var Corex = (() => {
           }));
         }
         initApi() {
-          return this.zagConnect(connect9);
+          return this.zagConnect(connect11);
         }
         getItemValue(item) {
           var _a4, _b;
@@ -18502,8 +21149,8 @@ var Corex = (() => {
             (el) => el instanceof HTMLElement && el.hasAttribute(`data-combobox-${part}`) && !el.hasAttribute("data-template")
           );
         }
-        removeListParts(listEl, parts48) {
-          for (const part of parts48) {
+        removeListParts(listEl, parts47) {
+          for (const part of parts47) {
             this.listPartElements(listEl, part).forEach((el) => el.remove());
           }
         }
@@ -18742,6 +21389,7 @@ var Corex = (() => {
           this.spreadProps(root, this.api.getRootProps());
           const hiddenInput2 = this.queryPart(corexPart("combobox", "hidden-input"));
           if (hiddenInput2) {
+            this.spreadProps(hiddenInput2, this.api.getHiddenInputProps());
             const valueStr = this.hiddenInputValue();
             if (hiddenInput2.value !== valueStr) hiddenInput2.value = valueStr;
             if (getString(this.el, "submitName")) {
@@ -18749,7 +21397,7 @@ var Corex = (() => {
               hiddenInput2.removeAttribute("form");
             }
           }
-          stripZagSubmitNames(this.el, "combobox", ["hidden-input", "input"]);
+          stripZagSubmitNames(this.el, "combobox", ["input"]);
           const staticParts = [
             [parts28.label, () => this.api.getLabelProps()],
             [parts28.control, () => this.api.getControlProps()],
@@ -18775,10 +21423,12 @@ var Corex = (() => {
           this.applyItemProps();
         }
       };
+      BINDINGS3 = requireBindings(SPEC_BINDINGS["combobox"], "combobox");
       parts32 = anatomy9.build();
-      ComboboxHook = createZagLiveHook({
+      ComboboxHook = zagHook({
         key: "combobox",
-        controlledKeys: ["value"],
+        scope: "combobox",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           var _a4;
           const el = hook.el;
@@ -18802,7 +21452,7 @@ var Corex = (() => {
             hook.liveSocket,
             () => comboboxRef,
             markFieldTouched
-          )), mountStringListBinding(el));
+          )), bindProps(el, BINDINGS3));
           const combobox = new Combobox(el, props, allItems, hasGroups);
           comboboxRef = combobox;
           dom2.add("corex:combobox:set-value", (event) => {
@@ -18811,11 +21461,11 @@ var Corex = (() => {
           dom2.add("corex:combobox:set-open", (event) => {
             combobox.api.setOpen(event.detail.open);
           });
-          server.add("combobox_set_value", (payload) => {
+          server.add("corex:combobox:set-value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             combobox.api.setValue(payload.value);
           });
-          server.add("combobox_set_open", (payload) => {
+          server.add("corex:combobox:set-open", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             if (typeof payload.open !== "boolean") return;
             combobox.api.setOpen(payload.open);
@@ -18832,7 +21482,7 @@ var Corex = (() => {
           const membershipChanged = itemsChanged && prevMembership !== nextMembership;
           const pushEvent = hook.pushEvent.bind(hook);
           const canPush = () => canPushEvent(hook.liveSocket);
-          const valuePatch = readUpdatedServerStringList(hook.el, hook.beforeAttrs);
+          const valuePatch = readUpdatedProps(hook.el, BINDINGS3, hook.beforeAttrs);
           const propsApplied = combobox.updateProps(
             __spreadValues(__spreadValues({}, comboboxMachineDomPropsForUpdate(
               hook.el,
@@ -18860,14 +21510,14 @@ var Corex = (() => {
     }
   });
 
-  // ../priv/static/chunks/chunk-OTWAXN65.mjs
+  // ../priv/static/chunks/chunk-WG35H76K.mjs
   function getClickInteraction(event, pointerType) {
     if (event.detail === 0) return "keyboard";
     if (pointerType) return pointerType;
     return isIos() ? "touch" : "mouse";
   }
   function trapFocus(el, options = {}) {
-    const _a4 = options, { getRootNode } = _a4, trapOptions = __objRest(_a4, ["getRootNode"]);
+    const _a4 = options, { getRootNode: getRootNode2 } = _a4, trapOptions = __objRest(_a4, ["getRootNode"]);
     const elements = Array.isArray(el) ? el : [el];
     const resolve = (e) => typeof e === "function" ? e() : e;
     let trap;
@@ -18884,19 +21534,19 @@ var Corex = (() => {
         delayInitialFocus: false,
         fallbackFocus: primaryEl
       }, trapOptions), {
-        document: getDocument(primaryEl)
+        document: getDocument2(primaryEl)
       }));
       try {
         trap.activate();
       } catch (e) {
       }
     };
-    const cancelFrame = raf(activate);
+    const cancelFrame = raf2(activate);
     const cancelEarly = whenNode(() => resolve(elements[0]), (node) => {
-      if (isElementVisible(node)) activate();
+      if (isElementVisible2(node)) activate();
     }, {
       defer: true,
-      getRootNode
+      getRootNode: getRootNode2
     });
     return function destroy(options2) {
       trap == null ? void 0 : trap.deactivate(options2);
@@ -18926,7 +21576,7 @@ var Corex = (() => {
     (_a4 = locks[locks.length - 1]) == null ? void 0 : _a4.resume();
   }
   function inertOutside(targetsOrFn, options = {}) {
-    const { defer: defer2 = true } = options;
+    const { defer: defer3 = true } = options;
     const readElements = () => {
       return (typeof targetsOrFn === "function" ? targetsOrFn() : targetsOrFn).filter(Boolean);
     };
@@ -18939,7 +21589,7 @@ var Corex = (() => {
         attribute: supportsInert() ? "inert" : "aria-hidden"
       });
     };
-    const cancel = defer2 ? raf(start) : (start(), void 0);
+    const cancel = defer3 ? raf2(start) : (start(), void 0);
     return Object.assign(() => {
       cancel == null ? void 0 : cancel();
       walk == null ? void 0 : walk();
@@ -18960,21 +21610,21 @@ var Corex = (() => {
     }
     const max4 = el.scrollWidth - el.clientWidth;
     if (max4 < 1) return false;
-    const left = getComputedStyle2(el).direction === "rtl" ? el.scrollLeft + max4 : el.scrollLeft;
+    const left = getComputedStyle3(el).direction === "rtl" ? el.scrollLeft + max4 : el.scrollLeft;
     return delta > 0 ? left > 0 : Math.ceil(left) < max4;
   }
   function canGestureScroll(path, axis, delta) {
     for (const node of path) {
-      if (!isHTMLElement(node) || isRootElement(node)) continue;
+      if (!isHTMLElement2(node) || isRootElement2(node)) continue;
       if (isRangeInput(node)) return true;
       if (canScrollToward(node, axis, delta)) return true;
     }
     return false;
   }
   function isSelectingText(doc, target) {
-    if (!isHTMLElement(target)) return false;
+    if (!isHTMLElement2(target)) return false;
     const active = doc.activeElement;
-    if (active && contains(active, target) && typeof active.selectionStart === "number") return active.selectionStart !== active.selectionEnd;
+    if (active && contains2(active, target) && typeof active.selectionStart === "number") return active.selectionStart !== active.selectionEnd;
     return hasSelectionWithin(doc, target);
   }
   function preventTouchScroll(doc) {
@@ -19008,15 +21658,15 @@ var Corex = (() => {
       }
     }
     function begin(touch, event) {
-      state2.phase = isSelectingText(doc, getEventTarget(event)) ? "selecting" : "tracking";
+      state2.phase = isSelectingText(doc, getEventTarget2(event)) ? "selecting" : "tracking";
       state2.id = touch.identifier;
       state2.x = touch.clientX;
       state2.y = touch.clientY;
       state2.axis = void 0;
       releaseContain();
       for (const node of event.composedPath()) {
-        if (!isHTMLElement(node) || isRootElement(node) || !isScrollContainer(node)) continue;
-        state2.restoreContain.push(setStyle(node, { overscrollBehavior: "contain" }));
+        if (!isHTMLElement2(node) || isRootElement2(node) || !isScrollContainer(node)) continue;
+        state2.restoreContain.push(setStyle2(node, { overscrollBehavior: "contain" }));
       }
     }
     function move2(touch, event) {
@@ -19035,13 +21685,13 @@ var Corex = (() => {
       state2.restoreContain.forEach((fn) => fn());
       state2.restoreContain = [];
     }
-    const cleanups = [addDomEvent(doc, "touchstart", (event) => send({
+    const cleanups = [addDomEvent2(doc, "touchstart", (event) => send({
       type: "START",
       event
     }), {
       passive: true,
       capture: true
-    }), addDomEvent(doc, "touchmove", (event) => send({
+    }), addDomEvent2(doc, "touchmove", (event) => send({
       type: "MOVE",
       event
     }), {
@@ -19058,39 +21708,39 @@ var Corex = (() => {
     return isOverflowElement(documentElement) ? documentElement : body;
   }
   function isPageLocked(doc) {
-    return LOCKED_OVERFLOW.test(getComputedStyle2(getViewportScroller(doc)).overflowY);
+    return LOCKED_OVERFLOW.test(getComputedStyle3(getViewportScroller(doc)).overflowY);
   }
   function hasStableGutter(el) {
     var _a4;
-    return ((_a4 = getComputedStyle2(el).scrollbarGutter) == null ? void 0 : _a4.startsWith("stable")) === true;
+    return ((_a4 = getComputedStyle3(el).scrollbarGutter) == null ? void 0 : _a4.startsWith("stable")) === true;
   }
   function getScrollbarSide(html) {
     return Math.round(html.getBoundingClientRect().left) + html.scrollLeft ? "Left" : "Right";
   }
   function lockStyles(doc) {
-    const win = getWindow(doc);
+    const win = getWindow2(doc);
     const { documentElement: html, body } = doc;
     const scroller = getViewportScroller(doc);
     const width = html.offsetWidth;
     const scrollbarWidth = Math.max(0, win.innerWidth - html.clientWidth);
     const needsGutter = scrollbarWidth > 0 && !hasStableGutter(html) && !hasStableGutter(body);
     const side = needsGutter ? getScrollbarSide(html) : "Right";
-    const padding = needsGutter ? parseFloat(getComputedStyle2(scroller)[`padding${side}`]) || 0 : 0;
-    const cleanups = [setStyle(scroller, {
+    const padding = needsGutter ? parseFloat(getComputedStyle3(scroller)[`padding${side}`]) || 0 : 0;
+    const cleanups = [setStyle2(scroller, {
       overflowX: "hidden",
       overflowY: "hidden"
-    }), setStyle(html, { overscrollBehaviorY: "none" })];
+    }), setStyle2(html, { overscrollBehaviorY: "none" })];
     let shift3 = 0;
     if (needsGutter) {
-      const restoreGutter = setStyle(html, { scrollbarGutter: "stable" });
+      const restoreGutter = setStyle2(html, { scrollbarGutter: "stable" });
       if (html.offsetWidth === width) cleanups.push(restoreGutter);
       else {
         restoreGutter();
-        cleanups.push(setStyle(scroller, { [`padding${side}`]: `${padding + scrollbarWidth}px` }));
+        cleanups.push(setStyle2(scroller, { [`padding${side}`]: `${padding + scrollbarWidth}px` }));
         shift3 = scrollbarWidth;
       }
     }
-    cleanups.push(setStyleProperty(html, "--scrollbar-width", `${shift3}px`));
+    cleanups.push(setStyleProperty2(html, "--scrollbar-width", `${shift3}px`));
     return () => {
       for (let i = cleanups.length - 1; i >= 0; i--) cleanups[i]();
     };
@@ -19110,7 +21760,7 @@ var Corex = (() => {
     } else cleanupStyles = lockStyles(doc);
     const ios = isIos();
     const cleanupTouch = ios ? preventTouchScroll(doc) : void 0;
-    const win = getWindow(doc);
+    const win = getWindow2(doc);
     const { scrollX, scrollY } = win;
     body.setAttribute(LOCK_ATTR, "");
     return () => {
@@ -19156,9 +21806,9 @@ var Corex = (() => {
       if (event.key !== "Tab" || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
       const trigger = resolveElement(opener);
       const content = resolveElement(popup);
-      const active = getActiveElement(doc);
+      const active = getActiveElement2(doc);
       if (!trigger || !content || !active) return;
-      const inside = contains(content, active) || event.composedPath().includes(content);
+      const inside = contains2(content, active) || event.composedPath().includes(content);
       if (active === trigger && event.shiftKey) return;
       if (!inside && active !== trigger && !event.shiftKey) return;
       const stops = getTabOrder([content]);
@@ -19190,7 +21840,7 @@ var Corex = (() => {
       const adjacent = position < 0 ? void 0 : stops[position + (event.shiftKey ? -1 : 1)];
       if (adjacent && (active.tabIndex > 0 || adjacent.tabIndex > 0)) moveFocus(event, adjacent);
     }
-    return addGlobalEvent(doc, "keydown", onKeyDown);
+    return addGlobalEvent2(doc, "keydown", onKeyDown);
   }
   function moveFocus(event, target) {
     event.preventDefault();
@@ -19206,7 +21856,7 @@ var Corex = (() => {
     function walk(elements2, stops2) {
       var _a4;
       for (const element of elements2) {
-        if (!isHTMLElement(element) || element === exclude || element.hasAttribute("inert")) continue;
+        if (!isHTMLElement2(element) || element === exclude || element.hasAttribute("inert")) continue;
         const shadowRoot = element.shadowRoot;
         const slot = element.localName === "slot" ? element : null;
         const canTabToElement = !(shadowRoot == null ? void 0 : shadowRoot.delegatesFocus) && isTabbable(element) && !element.matches(":disabled") && (element.tabIndex <= 0 || isFocusable(element));
@@ -19261,15 +21911,15 @@ var Corex = (() => {
     };
     const getDoc = () => {
       var _a5, _b2, _c2;
-      return getDocument((_c2 = (_b2 = (_a5 = options.getRootNode) == null ? void 0 : _a5.call(options)) != null ? _b2 : getContentEl12()) != null ? _c2 : document);
+      return getDocument2((_c2 = (_b2 = (_a5 = options.getRootNode) == null ? void 0 : _a5.call(options)) != null ? _b2 : getContentEl12()) != null ? _c2 : document);
     };
     const getFocusRoot = () => {
       var _a5;
       const root = (_a5 = options.getRootNode) == null ? void 0 : _a5.call(options);
-      return isShadowRoot(root) ? root : getDoc();
+      return isShadowRoot2(root) ? root : getDoc();
     };
-    const captureFrame = AnimationFrame.create();
-    const focusFrame = AnimationFrame.create();
+    const captureFrame = AnimationFrame3.create();
+    const focusFrame = AnimationFrame3.create();
     const cleanups = [];
     const restart = takeRestart(getLayerEl2());
     let focusedBeforeOpen = (_c = restart == null ? void 0 : restart.focusedBeforeOpen) != null ? _c : null;
@@ -19290,7 +21940,7 @@ var Corex = (() => {
       onLayerChange: (snapshot) => read2().onLayerChange(snapshot),
       exclude: () => {
         var _a5, _b2, _c2;
-        return compact2((_c2 = (_b2 = (_a5 = read2()).getTriggerEls) == null ? void 0 : _b2.call(_a5)) != null ? _c2 : []);
+        return compact3((_c2 = (_b2 = (_a5 = read2()).getTriggerEls) == null ? void 0 : _b2.call(_a5)) != null ? _c2 : []);
       },
       persistentElements: options.persistentElements,
       dismissable: (details) => isDismissable(read2().dismissable, details),
@@ -19302,7 +21952,7 @@ var Corex = (() => {
     const getLiveEls = () => {
       const layerEl = getLayerEl2();
       const owned = layerEl ? layerStack.getNestedLayers(layerEl).map((layer) => layer.node) : [];
-      const persistent = layerStack.persistentLayers.filter((node) => node.isConnected && getDocument(node) === getDoc());
+      const persistent = layerStack.persistentLayers.filter((node) => node.isConnected && getDocument2(node) === getDoc());
       return [...owned, ...persistent];
     };
     const inert = effects.inert ? inertOutside(() => {
@@ -19340,13 +21990,13 @@ var Corex = (() => {
       if (el) el.focus({ preventScroll: true });
     });
     if (effects.lockScroll) cleanups.push(lockScroll(getDoc()));
-    if (preserveTabOrder) cleanups.push(raf(() => {
+    if (preserveTabOrder) cleanups.push(raf2(() => {
       var _a5, _b2;
       const contentEl = getContentEl12();
       if (!contentEl) return;
       const stopTabExit = trackTabExit(contentEl, onTabExit);
       const triggerEl = (_b2 = (_a5 = read2()).getOpeningElement) == null ? void 0 : _b2.call(_a5);
-      if (!isHTMLElement(triggerEl) || contains(triggerEl.parentElement, contentEl)) return stopTabExit;
+      if (!isHTMLElement2(triggerEl) || contains2(triggerEl.parentElement, contentEl)) return stopTabExit;
       const stopTabOrder = trackPopupTabOrder(getContentEl12, triggerEl);
       return () => {
         stopTabOrder();
@@ -19355,7 +22005,7 @@ var Corex = (() => {
     }));
     function getFocusedEl() {
       var _a5;
-      return (_a5 = getActiveElement(getFocusRoot())) != null ? _a5 : getActiveElement(getDoc());
+      return (_a5 = getActiveElement2(getFocusRoot())) != null ? _a5 : getActiveElement2(getDoc());
     }
     function onTabExit(originalEvent, target) {
       const layerEl = getLayerEl2();
@@ -19373,7 +22023,7 @@ var Corex = (() => {
     }
     function getFocusedOutsideContent() {
       const activeEl = getFocusedEl();
-      return activeEl && activeEl !== getDoc().body && !contains(getContentEl12(), activeEl) ? activeEl : null;
+      return activeEl && activeEl !== getDoc().body && !contains2(getContentEl12(), activeEl) ? activeEl : null;
     }
     function captureFocusedBeforeOpen() {
       const activeEl = getFocusedOutsideContent();
@@ -19381,7 +22031,7 @@ var Corex = (() => {
     }
     function resolveInitialFocus() {
       const contentEl = getContentEl12();
-      if (!contentEl || contains(contentEl, getFocusedEl())) return false;
+      if (!contentEl || contains2(contentEl, getFocusedEl())) return false;
       const { initialFocusEl, getOpenInteraction } = read2();
       if (initialFocusEl == null && (getOpenInteraction == null ? void 0 : getOpenInteraction()) === "touch") return contentEl;
       const el = initialFocusEl === false ? false : getInitialFocus({
@@ -19399,7 +22049,7 @@ var Corex = (() => {
       let target = finalFocusEl == null ? void 0 : finalFocusEl();
       if (!target) {
         const opener = getOpeningElement == null ? void 0 : getOpeningElement();
-        target = isHTMLElement(opener) ? opener : getTriggerEls4 == null ? void 0 : getTriggerEls4()[0];
+        target = isHTMLElement2(opener) ? opener : getTriggerEls4 == null ? void 0 : getTriggerEls4()[0];
       }
       const targets2 = [
         target,
@@ -19408,10 +22058,10 @@ var Corex = (() => {
         focusedAtOpen
       ];
       scheduleReturnFocus(doc, targets2, () => {
-        if (isFocusOutside(getFocusedEl(), [contentEl])) return true;
+        if (isFocusOutside2(getFocusedEl(), [contentEl])) return true;
         const focusVisible = getInteractionModality() === "keyboard";
         for (const el of targets2) {
-          if (!(el == null ? void 0 : el.isConnected) || contains(contentEl, el)) continue;
+          if (!(el == null ? void 0 : el.isConnected) || contains2(contentEl, el)) continue;
           el.focus({
             preventScroll: true,
             focusVisible
@@ -19438,20 +22088,20 @@ var Corex = (() => {
   }
   function trackTabExit(content, onExit) {
     const doc = content.ownerDocument;
-    const timer = Timeout.create();
-    const frame = AnimationFrame.create();
+    const timer = Timeout3.create();
+    const frame = AnimationFrame3.create();
     let tabKey;
-    const stopKeyDown = addGlobalEvent(content, "keydown", (event) => {
+    const stopKeyDown = addGlobalEvent2(content, "keydown", (event) => {
       if (event.key !== "Tab" || event.altKey || event.ctrlKey || event.metaKey) return;
       tabKey = event;
       timer.start(0, () => {
         tabKey = void 0;
       });
     });
-    const stopFocusOut = addGlobalEvent(content, "focusout", (event) => {
+    const stopFocusOut = addGlobalEvent2(content, "focusout", (event) => {
       if (!tabKey || tabKey.defaultPrevented || event.relatedTarget) return;
       frame.request(() => {
-        if (getActiveElement(doc) === doc.body) onExit(event, doc.body);
+        if (getActiveElement2(doc) === doc.body) onExit(event, doc.body);
       });
     });
     return () => {
@@ -19492,7 +22142,7 @@ var Corex = (() => {
     const previous = pendingReturnFocus.get(doc);
     previous == null ? void 0 : previous.cancel();
     const attempts = [attempt, ...(_a4 = previous == null ? void 0 : previous.attempts) != null ? _a4 : []];
-    const cancel = raf(() => {
+    const cancel = raf2(() => {
       pendingReturnFocus.delete(doc);
       attempts.some((tryFocus) => tryFocus());
     });
@@ -19502,21 +22152,21 @@ var Corex = (() => {
       targets: [...targets2, ...(_b = previous == null ? void 0 : previous.targets) != null ? _b : []]
     });
   }
-  function compact2(items) {
+  function compact3(items) {
     return items.filter((item) => item != null);
   }
   var containerObserver, activeFocusTraps, sharedTrapStack, FocusTrap, isKeyboardEvent, isTabEvent, isKeyForward, isKeyBackward, isEscapeEvent, isSelectableInput, shared3, expandedObserver, getHost, correctTargets, getShadowScopes, KEEP_SELECTOR, isIgnoredNode, applyAttributeToOthers, walkTreeOutside, supportsInert, LOCK_ATTR, LOCKED_OVERFLOW, lockMap, attributeObserver, pendingReturnFocus, restarts;
-  var init_chunk_OTWAXN65 = __esm({
-    "../priv/static/chunks/chunk-OTWAXN65.mjs"() {
+  var init_chunk_WG35H76K = __esm({
+    "../priv/static/chunks/chunk-WG35H76K.mjs"() {
       "use strict";
-      init_chunk_XWSQJ2K6();
-      init_chunk_CGXNHQNC();
-      init_chunk_MS556G77();
-      init_chunk_QW53NIRO();
-      init_chunk_IAMLXHUD();
-      init_chunk_TQP7BMWF();
-      init_chunk_WRY7JOVA();
-      init_chunk_5XOOQWGS();
+      init_chunk_5NMYTOUX();
+      init_chunk_MEY7FCK6();
+      init_chunk_XZWD6BGR();
+      init_chunk_W7YX3QUV();
+      init_chunk_CP6JUCUQ();
+      init_chunk_Q3U7LV3R();
+      init_chunk_PXDJQMJH();
+      init_chunk_RBNUBLEI();
       containerObserver = /* @__PURE__ */ createSharedMutationObserver({
         subtree: true,
         childList: true,
@@ -19569,10 +22219,10 @@ var Corex = (() => {
           return this.state.paused;
         }
         constructor(elements, options) {
-          _defineProperty(this, "trapStack", void 0);
-          _defineProperty(this, "config", void 0);
-          _defineProperty(this, "doc", void 0);
-          _defineProperty(this, "state", {
+          _defineProperty2(this, "trapStack", void 0);
+          _defineProperty2(this, "config", void 0);
+          _defineProperty2(this, "doc", void 0);
+          _defineProperty2(this, "state", {
             containers: [],
             containerGroups: [],
             tabbableGroups: [],
@@ -19582,15 +22232,15 @@ var Corex = (() => {
             paused: false,
             recentNavEvent: void 0
           });
-          _defineProperty(this, "initialFocusTimer", Timeout.create());
-          _defineProperty(this, "returnFocusTimer", Timeout.create());
-          _defineProperty(this, "lastInteractionType", "keyboard");
-          _defineProperty(this, "portalContainers", /* @__PURE__ */ new Set());
-          _defineProperty(this, "listenerCleanups", []);
-          _defineProperty(this, "handleFocus", (event) => {
-            const target = getEventTarget(event);
+          _defineProperty2(this, "initialFocusTimer", Timeout3.create());
+          _defineProperty2(this, "returnFocusTimer", Timeout3.create());
+          _defineProperty2(this, "lastInteractionType", "keyboard");
+          _defineProperty2(this, "portalContainers", /* @__PURE__ */ new Set());
+          _defineProperty2(this, "listenerCleanups", []);
+          _defineProperty2(this, "handleFocus", (event) => {
+            const target = getEventTarget2(event);
             const targetContained = this.findContainerIndex(target, event) >= 0;
-            if (targetContained || isDocument(target)) {
+            if (targetContained || isDocument2(target)) {
               if (targetContained) this.state.mostRecentlyFocusedNode = target;
             } else {
               event.stopImmediatePropagation();
@@ -19625,26 +22275,26 @@ var Corex = (() => {
             }
             this.state.recentNavEvent = void 0;
           });
-          _defineProperty(this, "handlePointerDown", (event) => {
+          _defineProperty2(this, "handlePointerDown", (event) => {
             this.lastInteractionType = "pointer";
-            const target = getEventTarget(event);
+            const target = getEventTarget2(event);
             if (this.findContainerIndex(target, event) >= 0) return;
-            if (runIfFn(this.config.clickOutsideDeactivates, event)) {
+            if (runIfFn2(this.config.clickOutsideDeactivates, event)) {
               this.deactivate({ returnFocus: this.config.returnFocusOnDeactivate });
               return;
             }
-            if (runIfFn(this.config.allowOutsideClick, event)) return;
+            if (runIfFn2(this.config.allowOutsideClick, event)) return;
             event.preventDefault();
           });
-          _defineProperty(this, "handleClick", (event) => {
-            const target = getEventTarget(event);
+          _defineProperty2(this, "handleClick", (event) => {
+            const target = getEventTarget2(event);
             if (this.findContainerIndex(target, event) >= 0) return;
-            if (runIfFn(this.config.clickOutsideDeactivates, event)) return;
-            if (runIfFn(this.config.allowOutsideClick, event)) return;
+            if (runIfFn2(this.config.clickOutsideDeactivates, event)) return;
+            if (runIfFn2(this.config.allowOutsideClick, event)) return;
             event.preventDefault();
             event.stopImmediatePropagation();
           });
-          _defineProperty(this, "handleTabKey", (event) => {
+          _defineProperty2(this, "handleTabKey", (event) => {
             this.lastInteractionType = "keyboard";
             if (this.config.isKeyForward(event) || this.config.isKeyBackward(event)) {
               this.state.recentNavEvent = event;
@@ -19658,14 +22308,14 @@ var Corex = (() => {
               this.tryFocus(destinationNode);
             }
           });
-          _defineProperty(this, "handleEscapeKey", (event) => {
-            if (isEscapeEvent(event) && runIfFn(this.config.escapeDeactivates, event) !== false) {
+          _defineProperty2(this, "handleEscapeKey", (event) => {
+            if (isEscapeEvent(event) && runIfFn2(this.config.escapeDeactivates, event) !== false) {
               event.preventDefault();
               this.deactivate();
             }
           });
-          _defineProperty(this, "stopObserving", []);
-          _defineProperty(this, "handleMutations", (mutations) => {
+          _defineProperty2(this, "stopObserving", []);
+          _defineProperty2(this, "handleMutations", (mutations) => {
             if (mutations.some((mutation) => {
               return Array.from(mutation.removedNodes).some((node) => node === this.state.mostRecentlyFocusedNode);
             })) this.tryFocus(this.getInitialFocusNode());
@@ -19684,7 +22334,7 @@ var Corex = (() => {
               this.updatePortalContainers();
             }
           });
-          _defineProperty(this, "updateObservedNodes", () => {
+          _defineProperty2(this, "updateObservedNodes", () => {
             this.stopObserving.forEach((stop) => stop());
             this.stopObserving = [];
             if (this.state.active && !this.state.paused) {
@@ -19696,11 +22346,11 @@ var Corex = (() => {
               });
             }
           });
-          _defineProperty(this, "getInitialFocusNode", () => {
+          _defineProperty2(this, "getInitialFocusNode", () => {
             let node = this.getNodeForOption("initialFocus", { hasFallback: true });
             if (node === false) return false;
             if (node === void 0 || node && !isFocusable(node)) {
-              const activeElement = getActiveElement(this.doc);
+              const activeElement = getActiveElement2(this.doc);
               if (activeElement && this.findContainerIndex(activeElement) >= 0) node = activeElement;
               else {
                 const firstTabbableGroup = this.state.tabbableGroups[0];
@@ -19712,9 +22362,9 @@ var Corex = (() => {
             if (!node || !node.isConnected) throw new Error("Your focus-trap needs to have at least one focusable element");
             return node;
           });
-          _defineProperty(this, "tryFocus", (node, focusOptions) => {
+          _defineProperty2(this, "tryFocus", (node, focusOptions) => {
             if (node === false) return;
-            if (node === getActiveElement(this.doc)) return;
+            if (node === getActiveElement2(this.doc)) return;
             if (!node || !node.focus) {
               this.tryFocus(this.getInitialFocusNode());
               return;
@@ -19725,7 +22375,7 @@ var Corex = (() => {
             this.state.mostRecentlyFocusedNode = node;
             if (isSelectableInput(node)) node.select();
           });
-          _defineProperty(this, "deactivate", (deactivateOptions) => {
+          _defineProperty2(this, "deactivate", (deactivateOptions) => {
             if (!this.state.active) return this;
             const options2 = __spreadValues({
               onDeactivate: this.config.onDeactivate,
@@ -19761,7 +22411,7 @@ var Corex = (() => {
             finishDeactivation();
             return this;
           });
-          _defineProperty(this, "pause", (pauseOptions) => {
+          _defineProperty2(this, "pause", (pauseOptions) => {
             if (this.state.paused || !this.state.active) return this;
             const onPause = this.getOption(pauseOptions, "onPause");
             const onPostPause = this.getOption(pauseOptions, "onPostPause");
@@ -19772,7 +22422,7 @@ var Corex = (() => {
             onPostPause == null ? void 0 : onPostPause();
             return this;
           });
-          _defineProperty(this, "unpause", (unpauseOptions) => {
+          _defineProperty2(this, "unpause", (unpauseOptions) => {
             if (!this.state.paused || !this.state.active) return this;
             const onUnpause = this.getOption(unpauseOptions, "onUnpause");
             const onPostUnpause = this.getOption(unpauseOptions, "onPostUnpause");
@@ -19791,20 +22441,20 @@ var Corex = (() => {
             onPostUnpause == null ? void 0 : onPostUnpause();
             return this;
           });
-          _defineProperty(this, "updateContainerElements", (containerElements) => {
+          _defineProperty2(this, "updateContainerElements", (containerElements) => {
             this.state.containers = Array.isArray(containerElements) ? containerElements.filter(Boolean) : [containerElements].filter(Boolean);
             if (this.state.active) this.updateTabbableNodes();
             this.updateObservedNodes();
             return this;
           });
-          _defineProperty(this, "getReturnFocusNode", (previousActiveElement) => {
+          _defineProperty2(this, "getReturnFocusNode", (previousActiveElement) => {
             const node = this.getNodeForOption("setReturnFocus", { params: [previousActiveElement] });
             return node ? node : node === false ? false : previousActiveElement;
           });
-          _defineProperty(this, "getOption", (configOverrideOptions, optionName, configOptionName) => {
+          _defineProperty2(this, "getOption", (configOverrideOptions, optionName, configOptionName) => {
             return configOverrideOptions && configOverrideOptions[optionName] !== void 0 ? configOverrideOptions[optionName] : this.config[configOptionName || optionName];
           });
-          _defineProperty(this, "getNodeForOption", (optionName, { hasFallback = false, params = [] } = {}) => {
+          _defineProperty2(this, "getNodeForOption", (optionName, { hasFallback = false, params = [] } = {}) => {
             let optionValue = this.config[optionName];
             if (typeof optionValue === "function") optionValue = optionValue(...params);
             if (optionValue === true) optionValue = void 0;
@@ -19825,9 +22475,9 @@ var Corex = (() => {
             }
             return node;
           });
-          _defineProperty(this, "findNextNavNode", (opts) => {
+          _defineProperty2(this, "findNextNavNode", (opts) => {
             const { event, isBackward = false } = opts;
-            const target = opts.target || getEventTarget(event);
+            const target = opts.target || getEventTarget2(event);
             this.updateTabbableNodes();
             let destinationNode = null;
             const persistentEl = isFocusable(target) && !isTabbable(target) && !this.state.containers.some((c) => c.contains(target)) ? this.getPersistentElement(target, event) : void 0;
@@ -19869,7 +22519,7 @@ var Corex = (() => {
             isKeyForward,
             isKeyBackward
           }, options);
-          this.doc = config.document || getDocument(Array.isArray(elements) ? elements[0] : elements);
+          this.doc = config.document || getDocument2(Array.isArray(elements) ? elements[0] : elements);
           this.config = config;
           this.updateContainerElements(elements);
         }
@@ -19890,7 +22540,7 @@ var Corex = (() => {
           const elements = typeof option === "function" ? option() : option == null ? void 0 : option.map((getEl) => getEl());
           if (!elements || elements.length === 0) return void 0;
           const composedPath = typeof (event == null ? void 0 : event.composedPath) === "function" ? event.composedPath() : void 0;
-          return (_a4 = elements.find((el) => contains(el, element) || el != null && (composedPath == null ? void 0 : composedPath.includes(el)))) != null ? _a4 : void 0;
+          return (_a4 = elements.find((el) => contains2(el, element) || el != null && (composedPath == null ? void 0 : composedPath.includes(el)))) != null ? _a4 : void 0;
         }
         updateTabbableNodes() {
           this.state.containerGroups = this.state.containers.map((container) => {
@@ -19929,19 +22579,19 @@ var Corex = (() => {
         attachListeners() {
           if (!this.state.active) return;
           activeFocusTraps.activateTrap(this.trapStack, this);
-          this.listenerCleanups.push(addDomEvent(this.doc, "focusin", this.handleFocus, true), addDomEvent(this.doc, "mousedown", this.handlePointerDown, {
+          this.listenerCleanups.push(addDomEvent2(this.doc, "focusin", this.handleFocus, true), addDomEvent2(this.doc, "mousedown", this.handlePointerDown, {
             capture: true,
             passive: false
-          }), addDomEvent(this.doc, "touchstart", this.handlePointerDown, {
+          }), addDomEvent2(this.doc, "touchstart", this.handlePointerDown, {
             capture: true,
             passive: false
-          }), addDomEvent(this.doc, "click", this.handleClick, {
+          }), addDomEvent2(this.doc, "click", this.handleClick, {
             capture: true,
             passive: false
-          }), addDomEvent(this.doc, "keydown", this.handleTabKey, {
+          }), addDomEvent2(this.doc, "keydown", this.handleTabKey, {
             capture: true,
             passive: false
-          }), addDomEvent(this.doc, "keydown", this.handleEscapeKey));
+          }), addDomEvent2(this.doc, "keydown", this.handleEscapeKey));
           return this;
         }
         commitInitialFocus() {
@@ -19963,7 +22613,7 @@ var Corex = (() => {
         }
         isSafeToOverrideFocus() {
           const containers = [this, ...this.trapStack].flatMap((trap) => trap.state.containers);
-          return !isFocusOutside(getActiveElement(this.doc), containers);
+          return !isFocusOutside2(getActiveElement2(this.doc), containers);
         }
         activate(activateOptions) {
           if (this.state.active) return this;
@@ -19973,7 +22623,7 @@ var Corex = (() => {
           if (!checkCanFocusTrap) this.updateTabbableNodes();
           this.state.active = true;
           this.state.paused = false;
-          this.state.nodeFocusedBeforeActivation = getActiveElement(this.doc);
+          this.state.nodeFocusedBeforeActivation = getActiveElement2(this.doc);
           onActivate == null ? void 0 : onActivate();
           const finishActivation = () => {
             if (checkCanFocusTrap) this.updateTabbableNodes();
@@ -20007,7 +22657,7 @@ var Corex = (() => {
       });
       getHost = (node) => {
         const root = node.getRootNode();
-        return isShadowRoot(root) ? root.host : null;
+        return isShadowRoot2(root) ? root.host : null;
       };
       correctTargets = (parent, originals) => {
         const targets2 = [];
@@ -20026,13 +22676,13 @@ var Corex = (() => {
         };
       };
       getShadowScopes = (parent, targets2) => {
-        const parentRoot = isShadowRoot(parent) ? parent : parent.getRootNode();
+        const parentRoot = isShadowRoot2(parent) ? parent : parent.getRootNode();
         const scopes = /* @__PURE__ */ new Map();
         targets2.forEach((target) => {
           const path = [];
           let node = target;
           let root = node.getRootNode();
-          while (isShadowRoot(root) && root !== parentRoot) {
+          while (isShadowRoot2(root) && root !== parentRoot) {
             path.push([root, node]);
             node = root.host;
             if (targets2.some((other) => other.contains(node))) return;
@@ -20069,7 +22719,7 @@ var Corex = (() => {
         });
         targets2.forEach((target) => {
           keep(target);
-          if (followControlledElements && isHTMLElement(target)) findControlledElements(target, (controlledElement) => {
+          if (followControlledElements && isHTMLElement2(target)) findControlledElements(target, (controlledElement) => {
             keep(controlledElement);
             elementsToStop.add(controlledElement);
           });
@@ -20134,7 +22784,7 @@ var Corex = (() => {
           return scopes.map(([root]) => root);
         };
         const onChange = (records) => {
-          if (records.some(({ target }) => isElement(target) && !target.closest(hiddenSelector))) sync();
+          if (records.some(({ target }) => isElement2(target) && !target.closest(hiddenSelector))) sync();
         };
         const sync = () => {
           const scopeRoots = apply();
@@ -20193,30 +22843,30 @@ var Corex = (() => {
     ColorPicker: () => ColorPickerHook,
     readValueProps: () => readValueProps
   });
-  function _typeof4(o) {
+  function _typeof5(o) {
     "@babel/helpers - typeof";
-    return _typeof4 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
+    return _typeof5 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
       return typeof o2;
     } : function(o2) {
       return o2 && "function" == typeof Symbol && o2.constructor === Symbol && o2 !== Symbol.prototype ? "symbol" : typeof o2;
-    }, _typeof4(o);
+    }, _typeof5(o);
   }
-  function toPrimitive4(t, e) {
-    if ("object" != _typeof4(t) || !t) return t;
+  function toPrimitive5(t, e) {
+    if ("object" != _typeof5(t) || !t) return t;
     var r;
     if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
       var i = r.call(t, e || "default");
-      if ("object" != _typeof4(i)) return i;
+      if ("object" != _typeof5(i)) return i;
       throw new TypeError("@@toPrimitive must return a primitive value.");
     }
     return ("string" === e ? String : Number)(t);
   }
-  function toPropertyKey4(t) {
-    var i = toPrimitive4(t, "string");
-    return "symbol" == _typeof4(i) ? i : i + "";
+  function toPropertyKey5(t) {
+    var i = toPrimitive5(t, "string");
+    return "symbol" == _typeof5(i) ? i : i + "";
   }
-  function _defineProperty4(e, r, t) {
-    return (r = toPropertyKey4(r)) in e ? Object.defineProperty(e, r, {
+  function _defineProperty5(e, r, t) {
+    return (r = toPropertyKey5(r)) in e ? Object.defineProperty(e, r, {
       value: t,
       enumerable: true,
       configurable: true,
@@ -20380,9 +23030,9 @@ var Corex = (() => {
       xChannel,
       yChannel
     });
-    const z3 = color.getChannelValue(zChannel);
+    const z2 = color.getChannelValue(zChannel);
     const { minValue, maxValue } = color.getChannelRange(zChannel);
-    const alpha = (z3 - minValue) / (maxValue - minValue);
+    const alpha = (z2 - minValue) / (maxValue - minValue);
     const sides2 = ["top", dirProp === "rtl" ? "left" : "right"];
     const format = color.getFormat();
     const at = (flip3) => [sides2[Number(flip3)], sides2[Number(!flip3)]];
@@ -20402,7 +23052,7 @@ var Corex = (() => {
         const [a, b] = at(xChannel === (zChannel === "red" ? "green" : "red"));
         const rgb = (x, y) => {
           const v = [x, y];
-          v.splice(index, 0, z3);
+          v.splice(index, 0, z2);
           return `rgb(${v.join(",")})`;
         };
         return {
@@ -20414,10 +23064,10 @@ var Corex = (() => {
         const [a, b] = at(xChannel !== "saturation");
         const background = format === "hsla" ? [`linear-gradient(to ${a}, hsla(0,0%,0%,1) 0%, hsla(0,0%,0%,0) 50%, hsla(0,0%,100%,0) 50%, hsla(0,0%,100%,1) 100%)`, `linear-gradient(to ${b},hsl(0,0%,50%),hsla(0,0%,50%,0))`] : [`linear-gradient(to ${a},hsl(0,0%,0%),hsla(0,0%,0%,0))`, `linear-gradient(to ${b},hsl(0,0%,100%),hsla(0,0%,100%,0))`];
         const base = displayP3 && format === "hsba" ? getDisplayP3HsbCss(new ColorValue("hsba", [
-          z3,
+          z2,
           100,
           100
-        ], 1)) : `hsl(${z3}, 100%, 50%)`;
+        ], 1)) : `hsl(${z2}, 100%, 50%)`;
         return {
           areaStyles: {},
           areaGradientStyles: { background: [...background, base].join(",") }
@@ -20452,7 +23102,7 @@ var Corex = (() => {
       case "lightness": {
         if (format === "oklab") {
           const [a2, b2] = at(xChannel === "b");
-          const l = z3 === 0 ? "none" : `${(z3 * 100).toFixed(2)}%`;
+          const l = z2 === 0 ? "none" : `${(z2 * 100).toFixed(2)}%`;
           const mask = `linear-gradient(to ${b2}, black, transparent)`;
           const plane = (y) => `linear-gradient(to ${a2} in oklab, oklab(${l} -100% ${y}), oklab(${l} 100% ${y}))`;
           return {
@@ -20467,7 +23117,7 @@ var Corex = (() => {
         const [a, b] = at(xChannel === "hue");
         return {
           areaStyles: {},
-          areaGradientStyles: { backgroundImage: [`linear-gradient(to ${b},hsl(0,0%,${z3}%),hsla(0,0%,${z3}%,0))`, `linear-gradient(to ${a},${hueStops((h) => `hsl(${h},100%,${z3}%)`, 360)})`].join(",") }
+          areaGradientStyles: { backgroundImage: [`linear-gradient(to ${b},hsl(0,0%,${z2}%),hsla(0,0%,${z2}%,0))`, `linear-gradient(to ${a},${hueStops((h) => `hsl(${h},100%,${z2}%)`, 360)})`].join(",") }
         };
       }
     }
@@ -20693,12 +23343,12 @@ var Corex = (() => {
     if (!space || tokens.length !== 3) return;
     const v = tokens.map((t) => t.toLowerCase() === "none" ? 0 : cssValue(t));
     if (v.some((n) => n === void 0)) return;
-    const [x, y, z3] = v;
+    const [x, y, z2] = v;
     const pct = (i, of, n) => tokens[i].endsWith("%") ? n * of : n;
     switch (space) {
       case "hwb": {
         const w = tokens[1].endsWith("%") ? y : y / 100;
-        const b = tokens[2].endsWith("%") ? z3 : z3 / 100;
+        const b = tokens[2].endsWith("%") ? z2 : z2 / 100;
         const total = w + b;
         const brightness = total >= 1 ? w / total : 1 - b;
         const saturation = total >= 1 || brightness === 0 ? 0 : 1 - w / brightness;
@@ -20712,19 +23362,19 @@ var Corex = (() => {
         return new ColorValue("rgba", [
           x,
           y,
-          z3
+          z2
         ].map((n) => clampValue(n * 255, 0, 255)), alpha);
       case "lab":
         return okFromLinear(labToLinearRgb([
           pct(0, 100, x),
           pct(1, 125, y),
-          pct(2, 125, z3)
+          pct(2, 125, z2)
         ]), alpha);
       case "lch": {
         const lab = fromPolar([
           pct(0, 100, x),
           pct(1, 150, y),
-          z3
+          z2
         ]);
         return okFromLinear(labToLinearRgb(lab), alpha).toFormat("oklch");
       }
@@ -20733,7 +23383,7 @@ var Corex = (() => {
     return toLinear2 && okFromLinear(toLinear2([
       x,
       y,
-      z3
+      z2
     ]), alpha);
   }
   function isValidHex(value) {
@@ -20829,7 +23479,7 @@ var Corex = (() => {
     if (channel === "css") return void 0;
     return getChannelColor(color, channel).getChannelRange(channel);
   }
-  function connect10(service, normalize2) {
+  function connect12(service, normalize2) {
     var _a4;
     const { context, send, prop, computed, state: state2, scope, refs } = service;
     const layer = context.get("layer");
@@ -21006,7 +23656,7 @@ var Corex = (() => {
           onClick(event) {
             var _a5;
             event.preventDefault();
-            (_a5 = query(getControlEl3(scope), "[data-channel=hex]")) == null ? void 0 : _a5.focus({ preventScroll: true });
+            (_a5 = query2(getControlEl3(scope), "[data-channel=hex]")) == null ? void 0 : _a5.focus({ preventScroll: true });
           }
         }));
       },
@@ -21202,9 +23852,9 @@ var Corex = (() => {
           onKeyDown(event) {
             if (event.defaultPrevented) return;
             if (!interactive) return;
-            const key2 = getEventKey(event, { dir });
-            if (key2 === "Escape") event.stopPropagation();
-            const move2 = AREA_KEYS[key2];
+            const key3 = getEventKey(event, { dir });
+            if (key3 === "Escape") event.stopPropagation();
+            const move2 = AREA_KEYS[key3];
             if (move2) {
               const isX = move2.axis === "x";
               const step = move2.page ? (isX ? xRange : yRange).pageSize : getEventStep(event);
@@ -21214,7 +23864,7 @@ var Corex = (() => {
                 step: move2.direction * step,
                 src: "keyboard"
               });
-            } else if (key2 !== "Escape") return;
+            } else if (key3 !== "Escape") return;
             event.preventDefault();
           }
         }));
@@ -21478,7 +24128,7 @@ var Corex = (() => {
           readOnly,
           required,
           id: getHiddenInputId4(scope),
-          style: visuallyHiddenStyle,
+          style: visuallyHiddenStyle2,
           defaultValue: valueAsString
         }));
       },
@@ -21667,12 +24317,12 @@ var Corex = (() => {
     }
   }
   function readColorValueBinding(el) {
-    const binding = mountStringBinding(el, "value", "defaultValue");
-    if ("value" in binding && binding.value) {
+    const binding = bindProps(el, BINDINGS4);
+    if ("value" in binding && typeof binding.value === "string" && binding.value) {
       const parsed = tryParseColor(binding.value, "value");
       if (parsed) return { value: parsed };
     }
-    if ("defaultValue" in binding && binding.defaultValue) {
+    if ("defaultValue" in binding && typeof binding.defaultValue === "string" && binding.defaultValue) {
       const parsed = tryParseColor(binding.defaultValue, "defaultValue");
       if (parsed) return { defaultValue: parsed };
     }
@@ -21693,32 +24343,29 @@ var Corex = (() => {
     const defaultVal = getString(el, "defaultValue");
     return { defaultValue: defaultVal ? tryParseColor(defaultVal, "defaultValue") : void 0 };
   }
-  var anatomy10, parts11, clamp01, toLinear, fromLinear, mul, RGB_LMS, LMS_LAB, LAB_LMS, LMS_RGB, P3_SRGB, XYZ_SRGB, D50_D65, D50_WHITE, KAPPA, EPSILON2, SRGB_P3, linearRgbToP3, xyzToLinearRgb, xyzD50ToLinearRgb, p3ToLinearRgb, labToLinearRgb, fromPolar, linearRgbToOklab, oklabToLinearRgb, oklchToOklab, OKLCH_ACHROMATIC, oklabToOklch, isLinearRgbInSrgbGamut, hsvToRgb, isDisplayP3HsvInSrgbGamut, spec, PERCENT_FORMAT, OK_FORMAT, HUE, PERCENT, ALPHA, BYTE, OK_ALPHA, OK_LIGHTNESS, OK_AB, f2, f4, hex, hueCss, okCss, SPACES, FORMAT_OF, read, hueRgb, hslToRgb, hsbToRgb, rgbToHsl, rgbToHsb, clip, labToRgb, rgbToLab, HUB, ColorValue, isHsx, HUES, hueStops, hueStrip, masked, RAINBOW, gamutRows, HUES2, NAMES, names, getNamedColor, NUMBER, HEX, LINEAR, okFromLinear, parseColor, normalizeColor, HEX_DIGITS, valuesOf, oklabOf, distance, isInSrgbGamut, JND, EPSILON22, GAMUTS, inRange, clip2, hasHue, HEX_RANGE, getLabelId6, getHiddenInputId4, getTriggerId3, getContentId4, getAreaThumbId, getChannelSliderThumbId, getContentEl3, getAreaThumbEl, getChannelSliderThumbEl, getFormatSelectEl, getHiddenInputEl4, getAreaEl, getAreaValueFromPoint, getControlEl3, getTriggerEl2, getPositionerEl2, getChannelSliderTrackEl, getChannelSliderValueFromPoint, getChannelInputEls, getRootEl5, getLabelEl3, channelLabels, defaultTranslations4, AREA_KEYS, formats, getNextFormat, parse, and3, hashObject, DEFAULT_COLOR, OPEN, OPEN_ON, machine10, ColorPicker, ColorPickerHook;
+  var anatomy10, parts11, clamp01, toLinear, fromLinear, mul, RGB_LMS, LMS_LAB, LAB_LMS, LMS_RGB, P3_SRGB, XYZ_SRGB, D50_D65, D50_WHITE, KAPPA, EPSILON2, SRGB_P3, linearRgbToP3, xyzToLinearRgb, xyzD50ToLinearRgb, p3ToLinearRgb, labToLinearRgb, fromPolar, linearRgbToOklab, oklabToLinearRgb, oklchToOklab, OKLCH_ACHROMATIC, oklabToOklch, isLinearRgbInSrgbGamut, hsvToRgb, isDisplayP3HsvInSrgbGamut, spec, PERCENT_FORMAT, OK_FORMAT, HUE, PERCENT, ALPHA, BYTE, OK_ALPHA, OK_LIGHTNESS, OK_AB, f2, f4, hex, hueCss, okCss, SPACES, FORMAT_OF, read, hueRgb, hslToRgb, hsbToRgb, rgbToHsl, rgbToHsb, clip, labToRgb, rgbToLab, HUB, ColorValue, isHsx, HUES, hueStops, hueStrip, masked, RAINBOW, gamutRows, HUES2, NAMES, names, getNamedColor, NUMBER, HEX, LINEAR, okFromLinear, parseColor, normalizeColor, HEX_DIGITS, valuesOf, oklabOf, distance, isInSrgbGamut, JND, EPSILON22, GAMUTS, inRange, clip2, hasHue, HEX_RANGE, getLabelId6, getHiddenInputId4, getTriggerId3, getContentId4, getAreaThumbId, getChannelSliderThumbId, getContentEl3, getAreaThumbEl, getChannelSliderThumbEl, getFormatSelectEl, getHiddenInputEl4, getAreaEl, getAreaValueFromPoint, getControlEl3, getTriggerEl2, getPositionerEl2, getChannelSliderTrackEl, getChannelSliderValueFromPoint, getChannelInputEls, getRootEl5, getLabelEl3, channelLabels, defaultTranslations4, AREA_KEYS, formats, getNextFormat, parse, and3, hashObject, DEFAULT_COLOR, OPEN, OPEN_ON, machine12, ColorPicker, BINDINGS4, ColorPickerHook;
   var init_color_picker = __esm({
     "../priv/static/color-picker.mjs"() {
       "use strict";
-      init_chunk_OTWAXN65();
+      init_chunk_WG35H76K();
       init_chunk_FJFJYKXU();
-      init_chunk_RNN5POQZ();
-      init_chunk_IIFX4CRV();
-      init_chunk_XWSQJ2K6();
-      init_chunk_OVJO4I7W();
-      init_chunk_CGXNHQNC();
-      init_chunk_YC7JDNXY();
-      init_chunk_MS556G77();
-      init_chunk_QW53NIRO();
-      init_chunk_AHOFB7YW();
+      init_chunk_AWAO67BS();
+      init_chunk_OQYR57F5();
+      init_chunk_5NMYTOUX();
+      init_chunk_3VWX5LGG();
+      init_chunk_MEY7FCK6();
+      init_chunk_PL3R4V7E();
+      init_chunk_XZWD6BGR();
+      init_chunk_W7YX3QUV();
+      init_chunk_6XBXV72O();
       init_chunk_WE5UQLGX();
-      init_chunk_PDUCMOD3();
-      init_chunk_IAMLXHUD();
-      init_chunk_TQP7BMWF();
-      init_chunk_Z7OL3SC3();
-      init_chunk_GH2BSGY6();
-      init_chunk_WRY7JOVA();
-      init_chunk_SI5TSDRV();
-      init_chunk_PQOQYG4U();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_CP6JUCUQ();
+      init_chunk_Q3U7LV3R();
+      init_chunk_C4HPXJE2();
+      init_chunk_HB7DKNR2();
+      init_chunk_PXDJQMJH();
+      init_chunk_WHJHXKLB();
+      init_chunk_RBNUBLEI();
       anatomy10 = createAnatomy("color-picker", [
         "root",
         "label",
@@ -21751,10 +24398,10 @@ var Corex = (() => {
       clamp01 = (x) => x < 0 ? 0 : x > 1 ? 1 : x;
       toLinear = (c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
       fromLinear = (c) => c <= 31308e-7 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
-      mul = (m, [x, y, z3]) => [
-        m[0] * x + m[1] * y + m[2] * z3,
-        m[3] * x + m[4] * y + m[5] * z3,
-        m[6] * x + m[7] * y + m[8] * z3
+      mul = (m, [x, y, z2]) => [
+        m[0] * x + m[1] * y + m[2] * z2,
+        m[3] * x + m[4] * y + m[5] * z2,
+        m[6] * x + m[7] * y + m[8] * z2
       ];
       RGB_LMS = [
         0.4122214708,
@@ -21858,12 +24505,12 @@ var Corex = (() => {
       labToLinearRgb = ([L, a, b]) => {
         const y = (L + 16) / 116;
         const x = a / 500 + y;
-        const z3 = y - b / 200;
+        const z2 = y - b / 200;
         const f = (t) => t ** 3 > EPSILON2 ? t ** 3 : (116 * t - 16) / KAPPA;
         return xyzD50ToLinearRgb([
           f(x) * D50_WHITE[0],
           (L > KAPPA * EPSILON2 ? y ** 3 : L / KAPPA) * D50_WHITE[1],
-          f(z3) * D50_WHITE[2]
+          f(z2) * D50_WHITE[2]
         ]);
       };
       fromPolar = ([L, C, H]) => {
@@ -22136,7 +24783,7 @@ var Corex = (() => {
         constructor(f, values, alpha) {
           this.f = f;
           this.alpha = alpha;
-          _defineProperty4(this, "v", void 0);
+          _defineProperty5(this, "v", void 0);
           this.v = values;
         }
         spec(channel) {
@@ -22165,11 +24812,11 @@ var Corex = (() => {
         }
         toJSON() {
           const [a, b, c, alpha] = SPACES[this.f].json;
-          const [x, y, z3] = this.v.map(read);
+          const [x, y, z2] = this.v.map(read);
           return {
             [a]: x,
             [b]: y,
-            [c]: z3,
+            [c]: z2,
             [alpha]: this.alpha
           };
         }
@@ -22235,7 +24882,7 @@ var Corex = (() => {
           const a = this.toJSON();
           const b = color.toJSON();
           const keys = Object.keys(a);
-          return keys.length === Object.keys(b).length && keys.every((key2) => a[key2] === b[key2]) && this.alpha === color.getChannelValue("alpha");
+          return keys.length === Object.keys(b).length && keys.every((key3) => a[key3] === b[key3]) && this.alpha === color.getChannelValue("alpha");
         }
       };
       isHsx = (format) => format === "hsla" || format === "hsba";
@@ -22272,9 +24919,9 @@ var Corex = (() => {
         if (!names) {
           names = /* @__PURE__ */ new Map();
           for (const entry of NAMES.split(",")) {
-            const [key2, value] = entry.split(":");
-            names.set(key2, `#${value}`);
-            if (key2.includes("gray")) names.set(key2.replace("gray", "grey"), `#${value}`);
+            const [key3, value] = entry.split(":");
+            names.set(key3, `#${value}`);
+            if (key3.includes("gray")) names.set(key3.replace("gray", "grey"), `#${value}`);
           }
         }
         return names.get(name);
@@ -22384,7 +25031,7 @@ var Corex = (() => {
         };
       };
       getChannelInputEls = (ctx) => {
-        return [...queryAll(getContentEl3(ctx), "input[data-channel]"), ...queryAll(getControlEl3(ctx), "input[data-channel]")];
+        return [...queryAll2(getContentEl3(ctx), "input[data-channel]"), ...queryAll2(getControlEl3(ctx), "input[data-channel]")];
       };
       getRootEl5 = (ctx) => ctx.query(ctx.selector(parts11.root));
       getLabelEl3 = (ctx) => ctx.getById(getLabelId6(ctx));
@@ -22463,11 +25110,11 @@ var Corex = (() => {
       parse = (colorString) => {
         return parseColor(colorString);
       };
-      ({ and: and3 } = createGuards());
+      ({ and: and3 } = createGuards2());
       hashObject = (obj) => {
         var _a4;
         let hash = "";
-        for (const key2 in obj) hash += `${key2}:${(_a4 = obj[key2]) != null ? _a4 : ""};`;
+        for (const key3 in obj) hash += `${key3}:${(_a4 = obj[key3]) != null ? _a4 : ""};`;
         return hash;
       };
       DEFAULT_COLOR = parse("#000000");
@@ -22486,7 +25133,7 @@ var Corex = (() => {
         OPEN,
         "TRIGGER.CLICK": OPEN
       };
-      machine10 = createMachine({
+      machine12 = createMachine2({
         props({ props }) {
           var _a4, _b, _c, _d, _e, _f;
           const color = (_b = (_a4 = props.value) != null ? _a4 : props.defaultValue) != null ? _b : DEFAULT_COLOR;
@@ -22511,16 +25158,16 @@ var Corex = (() => {
         refs() {
           return {
             valueReason: void 0,
-            focusFrame: AnimationFrame.create(),
-            inputSyncFrame: AnimationFrame.create(),
-            formatSyncFrame: AnimationFrame.create(),
+            focusFrame: AnimationFrame3.create(),
+            inputSyncFrame: AnimationFrame3.create(),
+            formatSyncFrame: AnimationFrame3.create(),
             channelDraft: null
           };
         },
-        context({ prop, bindable: bindable2, getContext, getEvent, getRefs }) {
+        context({ prop, bindable: bindable3, getContext, getEvent, getRefs }) {
           return {
-            layer: bindable2(() => ({ defaultValue: null })),
-            value: bindable2(() => {
+            layer: bindable3(() => ({ defaultValue: null })),
+            value: bindable3(() => {
               var _a4, _b, _c;
               return {
                 defaultValue: fitGamut(prop, prop("defaultValue").toFormat((_a4 = prop("format")) != null ? _a4 : prop("defaultFormat"))),
@@ -22543,7 +25190,7 @@ var Corex = (() => {
                 }
               };
             }),
-            format: bindable2(() => ({
+            format: bindable3(() => ({
               defaultValue: prop("defaultFormat"),
               value: prop("format"),
               onChange(format) {
@@ -22555,17 +25202,17 @@ var Corex = (() => {
                 });
               }
             })),
-            activeId: bindable2(() => ({ defaultValue: null })),
-            activeChannel: bindable2(() => ({ defaultValue: null })),
-            activeOrientation: bindable2(() => ({ defaultValue: null })),
-            areaColor: bindable2(() => ({ defaultValue: null })),
-            areaDragPosition: bindable2(() => ({ defaultValue: null })),
-            sliderDragPercent: bindable2(() => ({ defaultValue: null })),
-            fieldsetDisabled: bindable2(() => ({ defaultValue: false })),
-            rendered: bindable2(() => ({ defaultValue: { label: true } })),
-            restoreFocus: bindable2(() => ({ defaultValue: true })),
-            platform: bindable2(() => ({ defaultValue: { supportsEyeDropper: false } })),
-            currentPlacement: bindable2(() => ({ defaultValue: void 0 }))
+            activeId: bindable3(() => ({ defaultValue: null })),
+            activeChannel: bindable3(() => ({ defaultValue: null })),
+            activeOrientation: bindable3(() => ({ defaultValue: null })),
+            areaColor: bindable3(() => ({ defaultValue: null })),
+            areaDragPosition: bindable3(() => ({ defaultValue: null })),
+            sliderDragPercent: bindable3(() => ({ defaultValue: null })),
+            fieldsetDisabled: bindable3(() => ({ defaultValue: false })),
+            rendered: bindable3(() => ({ defaultValue: { label: true } })),
+            restoreFocus: bindable3(() => ({ defaultValue: true })),
+            platform: bindable3(() => ({ defaultValue: { supportsEyeDropper: false } })),
+            currentPlacement: bindable3(() => ({ defaultValue: void 0 }))
           };
         },
         computed: {
@@ -22899,7 +25546,7 @@ var Corex = (() => {
             },
             clearContentChannelDraft({ refs, scope }) {
               const draft = refs.get("channelDraft");
-              if (draft && contains(getContentEl3(scope), draft.el)) refs.set("channelDraft", null);
+              if (draft && contains2(getContentEl3(scope), draft.el)) refs.set("channelDraft", null);
             },
             syncInputElements({ context, scope, refs }) {
               syncChannelInputs(refs, scope, context.get("value"));
@@ -22973,7 +25620,7 @@ var Corex = (() => {
               const focusOptions = getReturnFocusOptions(event);
               refs.get("focusFrame").request(() => {
                 var _a4, _b;
-                if (isFocusOutside(scope.getActiveElement(), [contentEl])) return;
+                if (isFocusOutside2(scope.getActiveElement(), [contentEl])) return;
                 (_b = (_a4 = finalFocusEl == null ? void 0 : finalFocusEl()) != null ? _a4 : getTriggerEl2(scope)) == null ? void 0 : _b.focus(focusOptions);
               });
             },
@@ -23024,10 +25671,10 @@ var Corex = (() => {
       });
       ColorPicker = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine10, props);
+          return new VanillaMachine2(machine12, withSpecIds("color-picker", props));
         }
         initApi() {
-          return this.zagConnect(connect10);
+          return this.zagConnect(connect12);
         }
         reassertSwatchColor(swatchEl, colorValue) {
           var _a4, _b;
@@ -23177,9 +25824,11 @@ var Corex = (() => {
           });
         }
       };
-      ColorPickerHook = createZagLiveHook({
+      BINDINGS4 = requireBindings(SPEC_BINDINGS["color-picker"], "color-picker");
+      ColorPickerHook = zagHook({
         key: "colorPicker",
-        controlledKeys: ["value"],
+        scope: "color-picker",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           const pushEvent = hook.pushEvent.bind(hook);
@@ -23284,7 +25933,7 @@ var Corex = (() => {
             if (!tryParseColor(value, "set-value")) return;
             zag.api.setValue(value);
           });
-          server.add("color_picker_set_value", (payload) => {
+          server.add("corex:color-picker:set-value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             if (typeof payload.value !== "string") return;
             if (!tryParseColor(payload.value, "set_value")) return;
@@ -23294,8 +25943,8 @@ var Corex = (() => {
         },
         update(hook, zag) {
           const el = hook.el;
-          const valuePatch = readUpdatedServerString(el, hook.beforeAttrs);
-          const parsedValue = valuePatch.value !== void 0 && valuePatch.value ? tryParseColor(valuePatch.value, "value") : void 0;
+          const valuePatch = readUpdatedProps(el, BINDINGS4, hook.beforeAttrs);
+          const parsedValue = typeof valuePatch.value === "string" && valuePatch.value ? tryParseColor(valuePatch.value, "value") : void 0;
           zag.updateProps(__spreadValues({
             name: getString(el, "name"),
             closeOnSelect: getBoolean(el, "closeOnSelect"),
@@ -23744,7 +26393,7 @@ var Corex = (() => {
   }
   function $435a2ceaa8778ed8$export$3e2544e88a25bff8(duration) {
     let inverseDuration = {};
-    for (let key2 in duration) if (typeof duration[key2] === "number") inverseDuration[key2] = -duration[key2];
+    for (let key3 in duration) if (typeof duration[key3] === "number") inverseDuration[key3] = -duration[key3];
     return inverseDuration;
   }
   function $435a2ceaa8778ed8$export$4e2d2ead65e5f7e3(date, duration) {
@@ -24063,11 +26712,11 @@ var Corex = (() => {
   function alignCenter(date, duration, locale, min4, max4) {
     const halfDuration = {};
     for (let prop in duration) {
-      const key2 = prop;
-      const value = duration[key2];
+      const key3 = prop;
+      const value = duration[key3];
       if (value == null) continue;
-      halfDuration[key2] = Math.floor(value / 2);
-      if (halfDuration[key2] > 0 && value % 2 === 0) halfDuration[key2]--;
+      halfDuration[key3] = Math.floor(value / 2);
+      if (halfDuration[key3] > 0 && value % 2 === 0) halfDuration[key3]--;
     }
     return constrainStart(date, alignStart(date, duration, locale).subtract(halfDuration), duration, locale, min4, max4);
   }
@@ -24152,7 +26801,7 @@ var Corex = (() => {
   }
   function getUnitDuration(duration) {
     let clone = __spreadValues({}, duration);
-    for (let key2 in clone) clone[key2] = 1;
+    for (let key3 in clone) clone[key3] = 1;
     return clone;
   }
   function getEndDate(startDate, duration) {
@@ -24571,7 +27220,7 @@ var Corex = (() => {
     var _a4;
     return (_a4 = prop("timeZone")) != null ? _a4 : $ad063034c8620db8$export$aa8b41735afcabd2();
   }
-  function connect11(service, normalize2) {
+  function connect13(service, normalize2) {
     var _a4;
     const { state: state2, context, prop, send, computed, scope } = service;
     const layer = context.get("layer");
@@ -24725,8 +27374,8 @@ var Corex = (() => {
     const todayValue = context.get("today");
     function getDayTableCellState(props) {
       const { value, disabled: disabled2, visibleRange = computed("visibleRange") } = props;
-      const key2 = `${value.calendar.identifier}|${value}|${visibleRange.start}|${!!disabled2}`;
-      const cached2 = dayCellStates.get(key2);
+      const key3 = `${value.calendar.identifier}|${value}|${visibleRange.start}|${!!disabled2}`;
+      const cached2 = dayCellStates.get(key3);
       if (cached2) return cached2;
       const unitDuration = getUnitDuration(computed("visibleDuration"));
       const allowOutsideDaySelection = prop("allowOutsideDaySelection");
@@ -24764,7 +27413,7 @@ var Corex = (() => {
         firstInHoveredRange: isFirstInHoveredRange,
         lastInHoveredRange: isLastInHoveredRange
       };
-      dayCellStates.set(key2, cellState);
+      dayCellStates.set(key3, cellState);
       return cellState;
     }
     function getTableId$1(props) {
@@ -25538,7 +28187,7 @@ var Corex = (() => {
           placeholder: prop("placeholder") || getInputPlaceholder(locale, translations.placeholder(locale)),
           defaultValue: (_c = computed("valueAsString")[index]) != null ? _c : "",
           onBeforeInput(event) {
-            const { data } = getNativeEvent(event);
+            const { data } = getNativeEvent2(event);
             if (!isValidCharacter(data, separator, locale)) event.preventDefault();
           },
           onClick(event) {
@@ -25585,7 +28234,7 @@ var Corex = (() => {
             }
           },
           onInput(event) {
-            if (isInternalChangeEvent(getNativeEvent(event))) return;
+            if (isInternalChangeEvent(getNativeEvent2(event))) return;
             const value = event.currentTarget.value;
             send({
               type: "INPUT.CHANGE",
@@ -25785,13 +28434,13 @@ var Corex = (() => {
     var _a4;
     const d = el.dataset;
     let out = "";
-    for (const key2 of DATE_PICKER_UPDATE_ATTR_KEYS) {
-      out += key2;
+    for (const key3 of DATE_PICKER_UPDATE_ATTR_KEYS) {
+      out += key3;
       out += "=";
-      if (DATE_PICKER_PRESENCE_ATTR_KEYS.has(key2)) {
-        out += el.hasAttribute(dataAttrName(key2)) ? "1" : "0";
+      if (DATE_PICKER_PRESENCE_ATTR_KEYS.has(key3)) {
+        out += el.hasAttribute(dataAttrName(key3)) ? "1" : "0";
       } else {
-        out += (_a4 = d[key2]) != null ? _a4 : "";
+        out += (_a4 = d[key3]) != null ? _a4 : "";
       }
       out += ";";
     }
@@ -25857,7 +28506,7 @@ var Corex = (() => {
     if (fromApi.length > 0) return fromApi;
     const fromHidden = hiddenValueInputIsoList(el);
     if (fromHidden.length > 0) return fromHidden;
-    return readDatasetStringList(el, "value");
+    return parseDatasetValueList(el.dataset.value);
   }
   function applyServerIsoToZagIfNeeded(datePickerInstance, isoList) {
     const current = isoListFromValues(datePickerInstance.api.value);
@@ -25899,30 +28548,28 @@ var Corex = (() => {
   function resolveCloseOnSelect(el) {
     return getBoolean(el, "closeOnSelect");
   }
-  var anatomy11, parts12, $93635573935797de$var$EPOCH, $93635573935797de$var$daysInMonth, $93635573935797de$export$80ee6245ec4f29ec, $d2ca8165c9aa885a$export$7a5acbd77d414bd9, $ad063034c8620db8$var$DAY_MAP, $ad063034c8620db8$var$localTimeZone, $ad063034c8620db8$var$localTimeZoneOverride, $ad063034c8620db8$var$cachedRegions, $ad063034c8620db8$var$cachedWeekInfo, $ad063034c8620db8$var$WEEKEND_DATA, $d07e34cce18680fd$var$formattersByTimeZone, $d07e34cce18680fd$var$DAYMILLIS, $435a2ceaa8778ed8$var$ONE_HOUR, $58246871e4652552$var$DATE_RE, $58246871e4652552$var$ABSOLUTE_RE, $58246871e4652552$var$requiredDurationTimeGroups, $58246871e4652552$var$requiredDurationGroups, _type, _a, $2aaf608024c21ca1$export$99faa760c7908e4f, _type2, _a2, $2aaf608024c21ca1$export$ca871e8dbb80966f, _type3, _a3, $2aaf608024c21ca1$export$d3b7288e7994edea, $12a3c853105e5a70$var$formatterCache, $12a3c853105e5a70$export$ad991b66133851cf, $12a3c853105e5a70$var$hour12Preferences, $12a3c853105e5a70$var$_hasBuggyHour12Behavior, $12a3c853105e5a70$var$_hasBuggyResolvedHourCycle, daysOfTheWeek, DEFAULT_MIN_YEAR, DEFAULT_MAX_YEAR, FUTURE_YEAR_COERCION, digitsCache, isDigit, isValidCharacter, ensureValidCharacters, separatorCache, isValidYear, isValidMonth, isValidDay, getLabelId7, getTableId, getContentId5, getCellTriggerId, getPreviousTriggerId2, getNextTriggerId2, getViewTriggerId, getInputId3, getTriggerId4, getMonthSelectId, getYearSelectId, getFocusedCell, getTriggerEl3, getContentEl4, getInputEls, getYearSelectEl, getMonthSelectEl, getClearTriggerEl2, getPositionerEl3, getControlEl4, focusInputEl2, isValidDate, defaultTranslations5, views, getVisibleRangeText, and4, machine11, normalizeValue, preserveTime, pickViewLabel, formatWeek, parts29, DatePicker, DATE_PICKER_UPDATE_ATTR_KEYS, DATE_PICKER_PRESENCE_ATTR_KEYS, DatePickerHook;
+  var anatomy11, parts12, $93635573935797de$var$EPOCH, $93635573935797de$var$daysInMonth, $93635573935797de$export$80ee6245ec4f29ec, $d2ca8165c9aa885a$export$7a5acbd77d414bd9, $ad063034c8620db8$var$DAY_MAP, $ad063034c8620db8$var$localTimeZone, $ad063034c8620db8$var$localTimeZoneOverride, $ad063034c8620db8$var$cachedRegions, $ad063034c8620db8$var$cachedWeekInfo, $ad063034c8620db8$var$WEEKEND_DATA, $d07e34cce18680fd$var$formattersByTimeZone, $d07e34cce18680fd$var$DAYMILLIS, $435a2ceaa8778ed8$var$ONE_HOUR, $58246871e4652552$var$DATE_RE, $58246871e4652552$var$ABSOLUTE_RE, $58246871e4652552$var$requiredDurationTimeGroups, $58246871e4652552$var$requiredDurationGroups, _type, _a, $2aaf608024c21ca1$export$99faa760c7908e4f, _type2, _a2, $2aaf608024c21ca1$export$ca871e8dbb80966f, _type3, _a3, $2aaf608024c21ca1$export$d3b7288e7994edea, $12a3c853105e5a70$var$formatterCache, $12a3c853105e5a70$export$ad991b66133851cf, $12a3c853105e5a70$var$hour12Preferences, $12a3c853105e5a70$var$_hasBuggyHour12Behavior, $12a3c853105e5a70$var$_hasBuggyResolvedHourCycle, daysOfTheWeek, DEFAULT_MIN_YEAR, DEFAULT_MAX_YEAR, FUTURE_YEAR_COERCION, digitsCache, isDigit, isValidCharacter, ensureValidCharacters, separatorCache, isValidYear, isValidMonth, isValidDay, getLabelId7, getTableId, getContentId5, getCellTriggerId, getPreviousTriggerId2, getNextTriggerId2, getViewTriggerId, getInputId3, getTriggerId4, getMonthSelectId, getYearSelectId, getFocusedCell, getTriggerEl3, getContentEl4, getInputEls, getYearSelectEl, getMonthSelectEl, getClearTriggerEl2, getPositionerEl3, getControlEl4, focusInputEl2, isValidDate, defaultTranslations5, views, getVisibleRangeText, and4, machine13, normalizeValue, preserveTime, pickViewLabel, formatWeek, parts29, DatePicker, BINDINGS5, DATE_PICKER_UPDATE_ATTR_KEYS, DATE_PICKER_PRESENCE_ATTR_KEYS, DatePickerHook;
   var init_date_picker = __esm({
     "../priv/static/date-picker.mjs"() {
       "use strict";
-      init_chunk_OTWAXN65();
-      init_chunk_RNN5POQZ();
-      init_chunk_IIFX4CRV();
-      init_chunk_XWSQJ2K6();
-      init_chunk_OVJO4I7W();
-      init_chunk_CGXNHQNC();
-      init_chunk_YC7JDNXY();
-      init_chunk_MS556G77();
-      init_chunk_QW53NIRO();
-      init_chunk_AHOFB7YW();
-      init_chunk_LOSW7PLQ();
-      init_chunk_PDUCMOD3();
-      init_chunk_IAMLXHUD();
-      init_chunk_TQP7BMWF();
-      init_chunk_Z7OL3SC3();
-      init_chunk_GH2BSGY6();
-      init_chunk_WRY7JOVA();
-      init_chunk_SI5TSDRV();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_WG35H76K();
+      init_chunk_AWAO67BS();
+      init_chunk_OQYR57F5();
+      init_chunk_5NMYTOUX();
+      init_chunk_3VWX5LGG();
+      init_chunk_MEY7FCK6();
+      init_chunk_PL3R4V7E();
+      init_chunk_XZWD6BGR();
+      init_chunk_W7YX3QUV();
+      init_chunk_57I6UAAW();
+      init_chunk_6XBXV72O();
+      init_chunk_N7RO4C6C();
+      init_chunk_CP6JUCUQ();
+      init_chunk_Q3U7LV3R();
+      init_chunk_C4HPXJE2();
+      init_chunk_HB7DKNR2();
+      init_chunk_PXDJQMJH();
+      init_chunk_RBNUBLEI();
       anatomy11 = createAnatomy("date-picker").parts("clearTrigger", "content", "control", "input", "label", "monthSelect", "nextTrigger", "positioner", "presetTrigger", "previousTrigger", "rangeText", "root", "table", "tableBody", "tableCell", "tableCellTrigger", "tableHead", "tableHeader", "tableRow", "trigger", "view", "viewControl", "viewTrigger", "yearSelect");
       parts12 = anatomy11.build();
       $93635573935797de$var$EPOCH = 1721426;
@@ -26529,10 +29176,10 @@ var Corex = (() => {
         var _a4, _b;
         return (_b = (_a4 = ctx.ids) == null ? void 0 : _a4.yearSelect) != null ? _b : `${ctx.id}:year-select`;
       };
-      getFocusedCell = (ctx, view) => query(getContentEl4(ctx), `[${parts12.tableCellTrigger.attr}][data-view=${view}][data-focus]:not([data-outside-range])`);
+      getFocusedCell = (ctx, view) => query2(getContentEl4(ctx), `[${parts12.tableCellTrigger.attr}][data-view=${view}][data-focus]:not([data-outside-range])`);
       getTriggerEl3 = (ctx) => ctx.query(ctx.selector(parts12.trigger));
       getContentEl4 = (ctx) => ctx.query(ctx.selector(parts12.content));
-      getInputEls = (ctx) => queryAll(getControlEl4(ctx), `[${parts12.input.attr}]`);
+      getInputEls = (ctx) => queryAll2(getControlEl4(ctx), `[${parts12.input.attr}]`);
       getYearSelectEl = (ctx) => ctx.query(ctx.selector(parts12.yearSelect));
       getMonthSelectEl = (ctx) => ctx.query(ctx.selector(parts12.monthSelect));
       getClearTriggerEl2 = (ctx) => ctx.query(ctx.selector(parts12.clearTrigger));
@@ -26655,8 +29302,8 @@ var Corex = (() => {
           formatted: selectionMode === "range" ? `${start} - ${end}` : start
         };
       });
-      ({ and: and4 } = createGuards());
-      machine11 = createMachine({
+      ({ and: and4 } = createGuards2());
+      machine13 = createMachine2({
         props({ props }) {
           var _a4, _b, _c, _d;
           const locale = props.locale || "en-US";
@@ -26722,15 +29369,15 @@ var Corex = (() => {
         refs() {
           return {
             announcer: void 0,
-            syncFrame: AnimationFrame.create(),
-            focusFrame: AnimationFrame.create(),
-            cellFocusFrame: AnimationFrame.create()
+            syncFrame: AnimationFrame3.create(),
+            focusFrame: AnimationFrame3.create(),
+            cellFocusFrame: AnimationFrame3.create()
           };
         },
-        context({ prop, bindable: bindable2, getContext, getEvent }) {
+        context({ prop, bindable: bindable3, getContext, getEvent }) {
           return {
-            layer: bindable2(() => ({ defaultValue: null })),
-            focusedValue: bindable2(() => ({
+            layer: bindable3(() => ({ defaultValue: null })),
+            focusedValue: bindable3(() => ({
               defaultValue: prop("defaultFocusedValue"),
               value: prop("focusedValue"),
               isEqual: isDateEqual,
@@ -26750,8 +29397,8 @@ var Corex = (() => {
                 });
               }
             })),
-            fieldsetDisabled: bindable2(() => ({ defaultValue: false })),
-            value: bindable2(() => ({
+            fieldsetDisabled: bindable3(() => ({ defaultValue: false })),
+            value: bindable3(() => ({
               defaultValue: prop("defaultValue"),
               value: prop("value"),
               isEqual: isDateArrayEqual,
@@ -26772,7 +29419,7 @@ var Corex = (() => {
                 });
               }
             })),
-            inputValue: bindable2(() => ({
+            inputValue: bindable3(() => ({
               defaultValue: {
                 index: 0,
                 value: ""
@@ -26780,19 +29427,19 @@ var Corex = (() => {
               isEqual: (a, b) => a.index === (b == null ? void 0 : b.index) && a.value === (b == null ? void 0 : b.value),
               hash: (a) => `${a.index}:${a.value}`
             })),
-            activeIndex: bindable2(() => ({
+            activeIndex: bindable3(() => ({
               defaultValue: 0,
               sync: true
             })),
-            hoveredValue: bindable2(() => ({
+            hoveredValue: bindable3(() => ({
               defaultValue: null,
               isEqual: isDateEqual
             })),
-            today: bindable2(() => ({
+            today: bindable3(() => ({
               defaultValue: prop("timeZone") ? getTodayDate(prop("timeZone")) : null,
               isEqual: isDateEqual
             })),
-            view: bindable2(() => ({
+            view: bindable3(() => ({
               defaultValue: prop("defaultView"),
               value: prop("view"),
               onChange(value) {
@@ -26800,7 +29447,7 @@ var Corex = (() => {
                 (_a4 = prop("onViewChange")) == null ? void 0 : _a4({ view: value });
               }
             })),
-            startValue: bindable2(() => {
+            startValue: bindable3(() => {
               const focusedValue = prop("focusedValue") || prop("defaultFocusedValue");
               return {
                 defaultValue: alignDate(focusedValue, "start", { months: prop("numOfMonths") }, prop("locale")),
@@ -26808,8 +29455,8 @@ var Corex = (() => {
                 hash: (v) => v.toString()
               };
             }),
-            currentPlacement: bindable2(() => ({ defaultValue: void 0 })),
-            restoreFocus: bindable2(() => ({ defaultValue: false }))
+            currentPlacement: bindable3(() => ({ defaultValue: void 0 })),
+            restoreFocus: bindable3(() => ({ defaultValue: false }))
           };
         },
         computed: {
@@ -27732,7 +30379,7 @@ var Corex = (() => {
               const focusOptions = getReturnFocusOptions2(event);
               refs.get("focusFrame").request(() => {
                 var _a4, _b;
-                if (isFocusOutside(scope.getActiveElement(), [contentEl])) return;
+                if (isFocusOutside2(scope.getActiveElement(), [contentEl])) return;
                 (_b = (_a4 = finalFocusEl == null ? void 0 : finalFocusEl()) != null ? _a4 : getTriggerEl3(scope)) == null ? void 0 : _b.focus(focusOptions);
               });
             },
@@ -27757,7 +30404,7 @@ var Corex = (() => {
               if (finalFocusEl === false) return;
               const contentEl = getContentEl4(scope);
               refs.get("focusFrame").request(() => {
-                if (isFocusOutside(scope.getActiveElement(), [contentEl])) return;
+                if (isFocusOutside2(scope.getActiveElement(), [contentEl])) return;
                 const element = finalFocusEl == null ? void 0 : finalFocusEl();
                 if (element) element.focus({ preventScroll: true });
                 else focusInputEl2(scope);
@@ -27989,10 +30636,10 @@ var Corex = (() => {
           });
         }
         initMachine(props) {
-          return new VanillaMachine(machine11, props);
+          return new VanillaMachine2(machine13, withSpecIds("date-picker", props));
         }
         initApi() {
-          return this.zagConnect(connect11);
+          return this.zagConnect(connect13);
         }
         ensureTableRow(tbody, rowIndex) {
           var _a4;
@@ -28048,6 +30695,7 @@ var Corex = (() => {
           for (let i = 0; i < inputs.length; i += 1) {
             const inputEl = inputs[i];
             this.spreadProps(inputEl, this.api.getInputProps({ index: i }));
+            inputEl.removeAttribute("name");
             if (inputEl.getAttribute("value") !== inputEl.value) {
               inputEl.setAttribute("value", inputEl.value);
             }
@@ -28152,6 +30800,7 @@ var Corex = (() => {
           }
         }
       };
+      BINDINGS5 = requireBindings(SPEC_BINDINGS["date-picker"], "date-picker");
       DATE_PICKER_UPDATE_ATTR_KEYS = [
         "dir",
         "locale",
@@ -28206,9 +30855,10 @@ var Corex = (() => {
         "positionFitViewport",
         "positionHideWhenDetached"
       ]);
-      DatePickerHook = createZagLiveHook({
+      DatePickerHook = zagHook({
         key: "datePicker",
-        controlledKeys: ["value"],
+        scope: "date-picker",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           hook.fieldTouched = false;
@@ -28219,7 +30869,7 @@ var Corex = (() => {
           const max4 = getString(el, "max");
           const parseList = (v) => tryParseDateList(v);
           const parseOne = (v) => v ? tryParseDate(v, "focusedValue") : void 0;
-          const valueBinding = mountStringListBinding(el);
+          const valueBinding = bindProps(el, BINDINGS5);
           const initialIsoList = "value" in valueBinding ? valueBinding.value : valueBinding.defaultValue;
           const datePickerInstance = new DatePicker(el, __spreadProps(__spreadValues(__spreadProps(__spreadValues({
             id: el.id
@@ -28255,7 +30905,7 @@ var Corex = (() => {
           }), resolveZagDatePickerTranslations(el)), {
             onValueChange: (details) => {
               const isoList2 = isoListFromValues(details.value);
-              const isMountEcho = hook.fieldTouched !== true && sameStringList(isoList2, initialIsoList);
+              const isMountEcho = hook.fieldTouched !== true && sameStringList(isoList2, initialIsoList != null ? initialIsoList : []);
               if (!isMountEcho) {
                 hook.fieldTouched = true;
               }
@@ -28336,12 +30986,15 @@ var Corex = (() => {
           } else {
             syncDatePickerValueInput(el, isoList.length > 0 ? isoList.join(",") : "", false);
           }
-          server.add("date_picker_set_value", (payload) => {
-            const targetId = payload.date_picker_id;
-            if (!targetId || targetId !== el.id) return;
-            const parsed = tryParseDate(payload.value, "set_value");
-            if (parsed) datePickerInstance.api.setValue([parsed]);
-          });
+          server.add(
+            "corex:date-picker:set-value",
+            (payload) => {
+              const targetId = payload.date_picker_id;
+              if (!targetId || targetId !== el.id) return;
+              const parsed = tryParseDate(payload.value, "set_value");
+              if (parsed) datePickerInstance.api.setValue([parsed]);
+            }
+          );
           dom2.add("corex:date-picker:set-value", (event) => {
             var _a4;
             const value = (_a4 = event.detail) == null ? void 0 : _a4.value;
@@ -28361,7 +31014,7 @@ var Corex = (() => {
           hook.lastUpdateAttrsKey = attrsKey;
           const min4 = getString(el, "min");
           const max4 = getString(el, "max");
-          const valuePatch = readUpdatedServerStringList(el, hook.beforeAttrs);
+          const valuePatch = readUpdatedProps(el, BINDINGS5, hook.beforeAttrs);
           const locale = getString(el, "locale");
           const localeChanged = hook.locale !== void 0 && hook.locale !== locale;
           hook.locale = locale;
@@ -28386,7 +31039,7 @@ var Corex = (() => {
             maxView: getString(el, "maxView"),
             inline: getBoolean(el, "inline"),
             positioning: readPositioningOptions(el)
-          }, resolveZagDatePickerTranslations(el)), valuePatch.value !== void 0 ? { value: tryParseDateList(valuePatch.value) } : {}));
+          }, resolveZagDatePickerTranslations(el)), Array.isArray(valuePatch.value) && valuePatch.value.every((v) => typeof v === "string") ? { value: tryParseDateList(valuePatch.value) } : {}));
           const currentValue = zag.api.value;
           if (localeChanged && (currentValue == null ? void 0 : currentValue.length)) {
             zag.api.setValue(currentValue);
@@ -28414,7 +31067,7 @@ var Corex = (() => {
     Dialog: () => DialogHook,
     readDialogLayoutProps: () => readDialogLayoutProps
   });
-  function connect12(service, normalize2) {
+  function connect14(service, normalize2) {
     const { state: state2, send, context, prop, scope, refs } = service;
     const ariaLabel = prop("aria-label");
     const open = state2.matches("open");
@@ -28613,14 +31266,6 @@ var Corex = (() => {
     const finalFocusId = getString(el, "finalFocus");
     return {
       id: el.id,
-      ids: {
-        trigger: (value) => value ? `dialog:${el.id}:trigger:${value}` : `dialog:${el.id}:trigger`,
-        positioner: `dialog:${el.id}:positioner`,
-        backdrop: `dialog:${el.id}:backdrop`,
-        content: `dialog:${el.id}:content`,
-        title: `dialog:${el.id}:title`,
-        description: `dialog:${el.id}:description`
-      },
       role,
       modal: getBoolean(el, "modal"),
       closeOnInteractOutside: getBoolean(el, "closeOnInteractOutside"),
@@ -28632,35 +31277,20 @@ var Corex = (() => {
       finalFocusEl: finalFocusId ? () => resolveFocusElement(el, finalFocusId) : void 0
     };
   }
-  function runDialogScaleTransitions(el, isOpen) {
-    const opts = readScaleAnimationOptions(el);
-    const blockRoot = opts.blockInteraction ? el : void 0;
-    const backdrop = el.querySelector(partSelector(parts33.backdrop));
-    const content = el.querySelector(partSelector(parts33.content));
-    if (backdrop) runScaleAnimation(backdrop, isOpen, opts, blockRoot);
-    if (content) runScaleAnimation(content, isOpen, opts, blockRoot);
-  }
-  function runDialogScaleIfJs(el, isOpen) {
-    if (!isJsAnimation(el)) return;
-    runDialogScaleTransitions(el, isOpen);
-  }
-  var anatomy12, parts13, getContentId6, getTriggerId5, getTitleId, getDescriptionId, getContentEl5, getTriggerEl4, getTitleEl, getDescriptionEl, getCloseTriggerEl, getTriggerEls, getActiveTriggerEl, getReturnFocusEl, machine12, parts210, Dialog, parts33, DIALOG_SCALE_SELECTOR, DialogHook;
+  var anatomy12, parts13, getContentId6, getTriggerId5, getTitleId, getDescriptionId, getContentEl5, getTriggerEl4, getTitleEl, getDescriptionEl, getCloseTriggerEl, getTriggerEls, getActiveTriggerEl, getReturnFocusEl, machine14, parts210, Dialog, OPEN_BINDINGS, DialogHook;
   var init_dialog = __esm({
     "../priv/static/dialog.mjs"() {
       "use strict";
-      init_chunk_OTWAXN65();
-      init_chunk_3TTWBTSH();
-      init_chunk_XWSQJ2K6();
-      init_chunk_CGXNHQNC();
-      init_chunk_DZOOJE2X();
-      init_chunk_MS556G77();
-      init_chunk_QW53NIRO();
-      init_chunk_IAMLXHUD();
-      init_chunk_TQP7BMWF();
-      init_chunk_WRY7JOVA();
-      init_chunk_SI5TSDRV();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_WG35H76K();
+      init_chunk_MFCB6CUC();
+      init_chunk_5NMYTOUX();
+      init_chunk_MEY7FCK6();
+      init_chunk_XZWD6BGR();
+      init_chunk_W7YX3QUV();
+      init_chunk_CP6JUCUQ();
+      init_chunk_Q3U7LV3R();
+      init_chunk_PXDJQMJH();
+      init_chunk_RBNUBLEI();
       anatomy12 = createAnatomy("dialog").parts("trigger", "backdrop", "positioner", "content", "title", "description", "closeTrigger");
       parts13 = anatomy12.build();
       getContentId6 = (ctx) => {
@@ -28670,7 +31300,7 @@ var Corex = (() => {
       getTriggerId5 = (ctx, value) => {
         var _a4;
         const customId = (_a4 = ctx.ids) == null ? void 0 : _a4.trigger;
-        if (customId != null) return isFunction(customId) ? customId(value) : customId;
+        if (customId != null) return isFunction2(customId) ? customId(value) : customId;
         return value ? `${ctx.id}:trigger:${value}` : `${ctx.id}:trigger`;
       };
       getTitleId = (ctx) => {
@@ -28689,7 +31319,7 @@ var Corex = (() => {
       getTriggerEls = (ctx) => ctx.queryAll(ctx.selector(parts13.trigger));
       getActiveTriggerEl = (ctx, value) => {
         if (value == null) return getTriggerEls(ctx)[0];
-        return ctx.query(`${ctx.selector(parts13.trigger)}[data-value="${escapeSelectorValue(value)}"]`);
+        return ctx.query(`${ctx.selector(parts13.trigger)}[data-value="${escapeSelectorValue2(value)}"]`);
       };
       getReturnFocusEl = (ctx, options) => {
         var _a4, _b;
@@ -28701,7 +31331,7 @@ var Corex = (() => {
         }
         return (_b = getTriggerEls(ctx)[0]) != null ? _b : null;
       };
-      machine12 = createMachine({
+      machine14 = createMachine2({
         props({ props, scope }) {
           var _a4;
           const initialFocusEl = props.role === "alertdialog" ? () => getCloseTriggerEl(scope) : void 0;
@@ -28715,14 +31345,14 @@ var Corex = (() => {
         initialState({ prop }) {
           return prop("open") || prop("defaultOpen") ? "open" : "closed";
         },
-        context({ bindable: bindable2, prop, scope }) {
+        context({ bindable: bindable3, prop, scope }) {
           return {
-            layer: bindable2(() => ({ defaultValue: null })),
-            rendered: bindable2(() => ({ defaultValue: {
+            layer: bindable3(() => ({ defaultValue: null })),
+            rendered: bindable3(() => ({ defaultValue: {
               title: true,
               description: true
             } })),
-            triggerValue: bindable2(() => {
+            triggerValue: bindable3(() => {
               var _a4;
               return {
                 defaultValue: (_a4 = prop("defaultTriggerValue")) != null ? _a4 : null,
@@ -28741,7 +31371,7 @@ var Corex = (() => {
         },
         refs() {
           return {
-            renderedFrame: AnimationFrame.create(),
+            renderedFrame: AnimationFrame3.create(),
             triggerPointerType: null,
             openInteraction: null
           };
@@ -28796,8 +31426,8 @@ var Corex = (() => {
         },
         implementations: {
           guards: { isOpenControlled: ({ prop }) => prop("open") != void 0 },
-          effects: { trackPopup({ scope, send, prop, context, watchEffect: watchEffect2, refs }) {
-            return watchEffect2([() => prop("modal")], () => trackPopup(() => getContentEl5(scope), () => ({
+          effects: { trackPopup({ scope, send, prop, context, watchEffect: watchEffect3, refs }) {
+            return watchEffect3([() => prop("modal")], () => trackPopup(() => getContentEl5(scope), () => ({
               type: "dialog",
               modal: prop("modal"),
               id: scope.id,
@@ -28868,25 +31498,24 @@ var Corex = (() => {
       parts210 = anatomy12.build();
       Dialog = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine12, props);
+          return new VanillaMachine2(machine14, withSpecIds("dialog", props));
         }
         initApi() {
-          return this.zagConnect(connect12);
+          return this.zagConnect(connect14);
         }
         render() {
-          var _a4;
           const rootEl = this.el;
-          const animation = (_a4 = rootEl.dataset.animation) != null ? _a4 : "instant";
+          const animated = usesPresence2(rootEl);
           const triggerEl = this.queryPart(parts210.trigger, { root: rootEl });
           if (triggerEl) this.spreadProps(triggerEl, this.api.getTriggerProps());
           const backdropEl = this.queryPart(parts210.backdrop, { root: rootEl });
           if (backdropEl) {
             const rawBackdrop = this.api.getBackdropProps();
-            if (animation === "instant") {
+            if (!animated) {
               this.spreadProps(backdropEl, rawBackdrop);
-            } else if (animation === "js" || animation === "custom") {
+            } else {
               this.spreadProps(backdropEl, stripHiddenFromProps(rawBackdrop));
-              backdropEl.removeAttribute("hidden");
+              syncPresence2(backdropEl, this.api.open);
             }
           }
           const positionerEl = this.queryPart(parts210.positioner, { root: rootEl });
@@ -28894,14 +31523,11 @@ var Corex = (() => {
           const contentEl = this.queryPart(parts210.content, { root: rootEl });
           if (contentEl) {
             const rawContent = this.api.getContentProps();
-            if (animation === "instant") {
+            if (!animated) {
               this.spreadProps(contentEl, rawContent);
-            } else if (animation === "js" || animation === "custom") {
+            } else {
               this.spreadProps(contentEl, stripHiddenFromProps(rawContent));
-              contentEl.removeAttribute("hidden");
-              if (!this.api.open) {
-                contentEl.style.removeProperty("pointer-events");
-              }
+              syncPresence2(contentEl, this.api.open);
             }
             syncDialogContentAriaRefs(rootEl, contentEl);
           }
@@ -28913,22 +31539,23 @@ var Corex = (() => {
           if (closeTriggerEl) this.spreadProps(closeTriggerEl, this.api.getCloseTriggerProps());
         }
       };
-      parts33 = anatomy12.build();
-      DIALOG_SCALE_SELECTOR = "[data-dialog-backdrop], [data-dialog-content]";
-      DialogHook = createZagLiveHook({
+      OPEN_BINDINGS = requireBindings(SPEC_BINDINGS.dialog, "dialog");
+      DialogHook = zagHook({
         key: "dialog",
+        scope: "dialog",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           const self = hook;
           const pushEvent = hook.pushEvent.bind(hook);
           const canPush = () => canPushEvent(hook.liveSocket);
-          self.lastOpen = readOpenOrDefault(el);
-          const dialog = new Dialog(el, __spreadProps(__spreadValues(__spreadValues({}, readDialogLayoutProps(el)), bindOpen(el)), {
+          self.lastOpen = isAttrPresent(el, "open") ? getBoolean(el, "open") : getBoolean(el, "defaultOpen");
+          const dialog = new Dialog(el, __spreadProps(__spreadValues(__spreadValues({}, readDialogLayoutProps(el)), bindProps(el, OPEN_BINDINGS)), {
             "aria-label": dialogInitialAriaLabel(el),
             onOpenChange: (details) => {
               var _a4;
-              const controlled = getBoolean(el, "controlled");
-              const previousOpen = controlled ? readOpenOrDefault(el) : (_a4 = self.lastOpen) != null ? _a4 : false;
+              const controlled = isAttrPresent(el, "open");
+              const previousOpen = controlled ? getBoolean(el, "open") : (_a4 = self.lastOpen) != null ? _a4 : false;
               if (!controlled) {
                 self.lastOpen = details.open;
               }
@@ -28945,56 +31572,29 @@ var Corex = (() => {
                 serverEventName: getString(el, "onOpenChange"),
                 clientEventName: getString(el, "onOpenChangeClient")
               });
-              if (isJsAnimation(el) && !getBoolean(el, "controlled")) {
-                runDialogScaleTransitions(el, details.open);
-              }
             }
           }));
-          prepareJsScaleInitialState(el, DIALOG_SCALE_SELECTOR, (sub2) => {
-            if (sub2.dataset.part === "backdrop") return { scale: false };
-          });
           dom2.add("corex:dialog:set-open", (event) => {
             const { open } = event.detail;
             dialog.api.setOpen(open);
           });
-          server.add("dialog_set_open", (payload) => {
+          server.add("corex:dialog:set-open", (payload) => {
             if (!payload || typeof payload !== "object") return;
             const o = payload;
             if (!idMatches(el.id, readPayloadId(payload))) return;
             if (typeof o.open === "boolean") dialog.api.setOpen(o.open);
           });
-          server.add("dialog_open", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            if (!canPush()) return;
-            hook.pushEvent("dialog_open_response", {
-              id: el.id,
-              value: dialog.api.open
-            });
-          });
           return dialog;
         },
-        beforeUpdate(hook) {
-          const { el } = hook;
-          if (getBoolean(el, "controlled") && isJsAnimation(el)) {
-            hook.previousOpen = getBoolean(el, "open");
-          }
-        },
         update(hook, dialog) {
-          var _a4, _b, _c;
+          var _a4;
           const { el } = hook;
           const layout = readDialogLayoutProps(el);
-          if (!getBoolean(el, "controlled")) {
+          if (!isAttrPresent(el, "open")) {
             dialog.updateProps(layout);
             return;
           }
-          const nextOpen = (_a4 = getBoolean(el, "open")) != null ? _a4 : false;
-          const prevOpen = (_c = (_b = hook.previousOpen) != null ? _b : hook.lastOpen) != null ? _c : false;
-          hook.previousOpen = void 0;
-          hook.lastOpen = nextOpen;
-          dialog.updateProps(__spreadProps(__spreadValues({}, layout), { open: nextOpen }));
-          if (nextOpen !== prevOpen) {
-            runDialogScaleIfJs(el, nextOpen);
-          }
+          dialog.updateProps(__spreadProps(__spreadValues({}, layout), { open: (_a4 = getBoolean(el, "open")) != null ? _a4 : false }));
         }
       });
     }
@@ -29018,7 +31618,7 @@ var Corex = (() => {
     if (!el || !el.isConnected) return false;
     return el !== scope.getDoc().body && el !== getInputEl4(scope);
   }
-  function connect13(service, normalize2) {
+  function connect15(service, normalize2) {
     const { state: state2, context, send, prop, scope } = service;
     const disabled = !!prop("disabled");
     const editing = state2.matches("edit");
@@ -29177,15 +31777,10 @@ var Corex = (() => {
     return (_a4 = getString(el, "defaultValue")) != null ? _a4 : "";
   }
   function formValueInput(el) {
-    return el.querySelector(`#${el.id}-value`);
+    return el.querySelector("[data-editable-input]");
   }
   function syncEditableFormValue(el, value, options = {}) {
-    const hidden = formValueInput(el);
-    if (hidden) {
-      setScalarValue(hidden, value, options);
-      return;
-    }
-    const inputEl = el.querySelector("[data-editable-input]");
+    const inputEl = formValueInput(el);
     if (inputEl) {
       setScalarValue(inputEl, value, options);
     }
@@ -29219,20 +31814,18 @@ var Corex = (() => {
     return () => form.removeEventListener("submit", onSubmit, true);
   }
   function zagName2(el) {
-    if (formValueInput(el)) return void 0;
     return getString(el, "name");
   }
-  var anatomy13, parts14, getPreviewId, getInputId4, getInputEl4, getPreviewEl, itemSelector, syncInputValue2, machine13, parts211, corex, Editable, EditableHook;
+  var anatomy13, parts14, getPreviewId, getInputId4, getInputEl4, getPreviewEl, itemSelector, syncInputValue2, machine15, parts211, Editable, EditableHook;
   var init_editable = __esm({
     "../priv/static/editable.mjs"() {
       "use strict";
-      init_chunk_744JC3ZM();
-      init_chunk_QW53NIRO();
-      init_chunk_IAMLXHUD();
-      init_chunk_Z7OL3SC3();
-      init_chunk_WRY7JOVA();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_AYOJ76DH();
+      init_chunk_W7YX3QUV();
+      init_chunk_CP6JUCUQ();
+      init_chunk_C4HPXJE2();
+      init_chunk_PXDJQMJH();
+      init_chunk_RBNUBLEI();
       anatomy13 = createAnatomy("editable").parts("preview", "input");
       parts14 = anatomy13.build();
       getPreviewId = (ctx) => {
@@ -29245,7 +31838,7 @@ var Corex = (() => {
       };
       getInputEl4 = (ctx) => ctx.query(ctx.selector(parts14.input));
       getPreviewEl = (ctx, value) => ctx.query(ctx.selector(parts14.preview) + itemSelector(value));
-      itemSelector = (value) => value ? `[data-value="${escapeSelectorValue(value)}"]` : "";
+      itemSelector = (value) => value ? `[data-value="${escapeSelectorValue2(value)}"]` : "";
       syncInputValue2 = (ctx, value, typed) => {
         const inputEl = getInputEl4(ctx);
         if (!inputEl) return;
@@ -29253,7 +31846,7 @@ var Corex = (() => {
         inputEl.value = value;
         if (selection && selection.value !== value) restoreCursor(inputEl, selection);
       };
-      machine13 = createMachine({
+      machine15 = createMachine2({
         props({ props }) {
           return __spreadValues({
             activationMode: "click",
@@ -29267,16 +31860,16 @@ var Corex = (() => {
         exit: ["cancelFrames"],
         refs() {
           return {
-            focusFrame: AnimationFrame.create(),
-            syncFrame: AnimationFrame.create(),
+            focusFrame: AnimationFrame3.create(),
+            syncFrame: AnimationFrame3.create(),
             lastEditingValue: "",
             originEl: null,
             isTabKey: false
           };
         },
-        context: ({ bindable: bindable2, prop, getEvent }) => {
+        context: ({ bindable: bindable3, prop, getEvent }) => {
           return {
-            editingValue: bindable2(() => {
+            editingValue: bindable3(() => {
               var _a4;
               return {
                 defaultValue: (_a4 = prop("defaultEditingValue")) != null ? _a4 : null,
@@ -29290,7 +31883,7 @@ var Corex = (() => {
                 }
               };
             }),
-            inputValue: bindable2(() => ({ defaultValue: "" }))
+            inputValue: bindable3(() => ({ defaultValue: "" }))
           };
         },
         watch({ track, action, context, prop }) {
@@ -29402,8 +31995,8 @@ var Corex = (() => {
               });
             },
             trackInputKeys({ send, scope, refs }) {
-              return addGlobalEvent(scope.getWin(), "keydown", (event) => {
-                if (getEventTarget(event) !== getInputEl4(scope)) return;
+              return addGlobalEvent2(scope.getWin(), "keydown", (event) => {
+                if (getEventTarget2(event) !== getInputEl4(scope)) return;
                 refs.set("isTabKey", event.key === "Tab");
                 if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return;
                 event.preventDefault();
@@ -29508,15 +32101,6 @@ var Corex = (() => {
         }
       });
       parts211 = anatomy13.build();
-      corex = {
-        root: corexPart("editable", "root"),
-        control: corexPart("editable", "control"),
-        area: corexPart("editable", "area"),
-        label: corexPart("editable", "label"),
-        editTrigger: corexPart("editable", "edit-trigger"),
-        submitTrigger: corexPart("editable", "submit-trigger"),
-        cancelTrigger: corexPart("editable", "cancel-trigger")
-      };
       Editable = class extends Component {
         constructor(el, props) {
           var _a4;
@@ -29526,10 +32110,10 @@ var Corex = (() => {
           this.getValueText = (_a4 = props.getValueText) != null ? _a4 : (() => "");
         }
         initMachine(props) {
-          return new VanillaMachine(machine13, props);
+          return new VanillaMachine2(machine15, withSpecIds("editable", props));
         }
         initApi() {
-          return this.zagConnect(connect13);
+          return this.zagConnect(connect15);
         }
         /**
          * The committed text.
@@ -29546,88 +32130,32 @@ var Corex = (() => {
           this.api.commit();
         }
         render() {
-          var _a4, _b, _c, _d, _e;
-          const editing = this.api.editing;
-          const disabled = this.el.hasAttribute("data-disabled");
-          const readOnly = this.el.hasAttribute("data-readonly");
-          const invalid = this.el.hasAttribute("data-invalid");
-          const required = this.el.hasAttribute("data-required");
-          const dir = (_a4 = this.el.getAttribute("dir")) != null ? _a4 : void 0;
-          const shared5 = {
-            "data-disabled": disabled ? "" : void 0,
-            "data-readonly": readOnly ? "" : void 0,
-            "data-invalid": invalid ? "" : void 0,
-            "data-required": required ? "" : void 0,
-            "data-editing": editing ? "" : void 0,
-            dir
-          };
-          const rootEl = (_b = this.queryPart(corex.root)) != null ? _b : this.el;
-          this.spreadProps(rootEl, shared5);
-          const controlEl = this.queryPart(corex.control);
-          if (controlEl) this.spreadProps(controlEl, shared5);
-          const areaEl = this.queryPart(corex.area);
-          if (areaEl) this.spreadProps(areaEl, shared5);
-          const labelEl = this.queryPart(corex.label);
-          if (labelEl) this.spreadProps(labelEl, shared5);
+          var _a4, _b, _c;
           const inputEl = this.queryPart(parts211.input);
           if (inputEl) this.spreadProps(inputEl, this.api.getInputProps());
           const previewEl = this.queryPart(parts211.preview);
           if (previewEl) {
-            this.spreadProps(previewEl, this.api.getPreviewProps({ value: (_c = this.api.editingValue) != null ? _c : "" }));
+            this.spreadProps(previewEl, this.api.getPreviewProps({ value: (_a4 = this.api.editingValue) != null ? _a4 : "" }));
             const committed = this.value;
-            const placeholder = (_e = (_d = this.el.getAttribute("data-placeholder")) != null ? _d : previewEl.getAttribute("data-placeholder")) != null ? _e : "";
+            const placeholder = (_c = (_b = this.el.getAttribute("data-placeholder")) != null ? _b : previewEl.getAttribute("data-placeholder")) != null ? _c : "";
             previewEl.textContent = committed === "" ? placeholder : committed;
             if (committed === "") previewEl.setAttribute("data-placeholder-shown", "");
             else previewEl.removeAttribute("data-placeholder-shown");
           }
-          const canEdit = !disabled && !readOnly;
-          const editTriggerEl = this.queryPart(corex.editTrigger);
-          if (editTriggerEl) {
-            this.spreadProps(editTriggerEl, __spreadProps(__spreadValues({}, shared5), {
-              type: "button",
-              "aria-label": "Edit",
-              "data-state": editing ? "editing" : "idle",
-              hidden: !canEdit || editing ? "" : void 0,
-              onClick: () => {
-                if (!canEdit) return;
-                this.api.edit({ value: "" });
-              }
-            }));
-          }
-          const submitTriggerEl = this.queryPart(corex.submitTrigger);
-          if (submitTriggerEl) {
-            this.spreadProps(submitTriggerEl, __spreadProps(__spreadValues({}, shared5), {
-              type: "button",
-              "aria-label": "Save",
-              "data-state": editing ? "editing" : "idle",
-              hidden: editing ? void 0 : "",
-              onClick: () => {
-                this.api.commit();
-              }
-            }));
-          }
-          const cancelTriggerEl = this.queryPart(corex.cancelTrigger);
-          if (cancelTriggerEl) {
-            this.spreadProps(cancelTriggerEl, __spreadProps(__spreadValues({}, shared5), {
-              type: "button",
-              "aria-label": "Cancel",
-              "data-state": editing ? "editing" : "idle",
-              hidden: editing ? void 0 : "",
-              onClick: () => {
-                this.api.cancel();
-              }
-            }));
-          }
-          const formValueEl = this.el.querySelector(`#${this.el.id}-value`);
-          if (formValueEl) {
-            formValueEl.value = this.value;
-            syncInputFormAssociation(formValueEl, this.el);
+          if (inputEl instanceof HTMLInputElement) {
+            const hidden = inputEl.hidden || inputEl.hasAttribute("hidden");
+            if (!this.api.editing || hidden) {
+              const committed = this.value;
+              if (inputEl.value !== committed) inputEl.value = committed;
+            }
+            syncInputFormAssociation(inputEl, this.el);
           }
         }
       };
-      EditableHook = createZagLiveHook({
+      EditableHook = zagHook({
         key: "editable",
-        controlledKeys: ["value"],
+        scope: "editable",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           var _a4, _b;
           const el = hook.el;
@@ -29635,20 +32163,16 @@ var Corex = (() => {
           const canPush = () => canPushEvent(hook.liveSocket);
           const placeholder = getString(el, "placeholder");
           const activationMode = getString(el, "activationMode");
-          const controlled = getBoolean(el, "controlled");
+          const controlled = el.dataset.value !== void 0;
           hook.fieldTouched = false;
           const initialValue = (_b = (_a4 = getString(el, "value")) != null ? _a4 : getString(el, "defaultValue")) != null ? _b : "";
           hook.committed = initialValue;
-          const zag = new Editable(el, __spreadProps(__spreadValues(__spreadValues(__spreadProps(__spreadValues({
-            id: el.id,
-            ids: {
-              preview: `editable:${el.id}:preview`,
-              input: `editable:${el.id}:input`
-            }
-          }, controlled ? { editingValue: "" } : {}), {
+          const zag = new Editable(el, __spreadProps(__spreadValues(__spreadValues(__spreadProps(__spreadValues(__spreadValues({
+            id: el.id
+          }, specBind("editable", el, SPEC_BINDINGS["editable"])), controlled ? { editingValue: "" } : {}), {
             disabled: getBoolean(el, "disabled"),
             name: zagName2(el),
-            form: formValueInput(el) ? void 0 : getString(el, "form"),
+            form: getString(el, "form"),
             dir: getDir(el)
           }), placeholder !== void 0 ? { placeholder } : {}), activationMode !== void 0 ? { activationMode } : {}), {
             getValueText: () => {
@@ -29671,7 +32195,7 @@ var Corex = (() => {
             const raw = (_a5 = event.detail) == null ? void 0 : _a5.value;
             zag.setValue(raw === void 0 || raw === null ? "" : String(raw));
           });
-          server.add("editable_set_value", (payload) => {
+          server.add("corex:editable:set-value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.setValue(readPayloadValue(payload));
           });
@@ -29684,21 +32208,18 @@ var Corex = (() => {
         update(hook, zag) {
           const el = hook.el;
           const serverValue = getString(el, "value");
-          if (getBoolean(el, "controlled") && serverValue !== void 0 && serverValue !== hook.committed) {
+          if (el.dataset.value !== void 0 && serverValue !== void 0 && serverValue !== hook.committed) {
             hook.committed = serverValue;
             syncEditableFormValue(el, serverValue, { markUsed: false });
           }
-          zag.updateProps({
-            id: el.id,
-            ids: {
-              preview: `editable:${el.id}:preview`,
-              input: `editable:${el.id}:input`
-            },
+          zag.updateProps(__spreadProps(__spreadValues({
+            id: el.id
+          }, specBind("editable", el, SPEC_BINDINGS["editable"])), {
             disabled: getBoolean(el, "disabled"),
             name: zagName2(el),
-            form: formValueInput(el) ? void 0 : getString(el, "form"),
+            form: getString(el, "form"),
             dir: getDir(el)
-          });
+          }));
         },
         destroy(hook) {
           var _a4;
@@ -29761,13 +32282,13 @@ var Corex = (() => {
     }
     return digits;
   }
-  function findPart(parts48, type) {
+  function findPart(parts47, type) {
     var _a4;
-    return (_a4 = parts48.find((part) => part.type === type)) == null ? void 0 : _a4.value;
+    return (_a4 = parts47.find((part) => part.type === type)) == null ? void 0 : _a4.value;
   }
-  function hasTrailingSign(parts48, type) {
-    const sign = parts48.findIndex((part) => part.type === type);
-    const integer = parts48.findIndex((part) => part.type === "integer");
+  function hasTrailingSign(parts47, type) {
+    const sign = parts47.findIndex((part) => part.type === type);
+    const integer = parts47.findIndex((part) => part.type === "integer");
     return integer >= 0 && sign > integer;
   }
   function createTokenPattern(replacements) {
@@ -29787,10 +32308,10 @@ var Corex = (() => {
       3,
       5
     ]) {
-      const parts48 = formatter.formatToParts(factor * 10 ** (power - adjust));
-      const label = findPart(parts48, "compact");
+      const parts47 = formatter.formatToParts(factor * 10 ** (power - adjust));
+      const label = findPart(parts47, "compact");
       if (!label) continue;
-      const integer = parts48.filter((part) => part.type === "integer").map((part) => part.value).join("");
+      const integer = parts47.filter((part) => part.type === "integer").map((part) => part.value).join("");
       if (integer) {
         const magnitude = power - ([...integer].length - 1);
         labels.set(label, {
@@ -29814,13 +32335,13 @@ var Corex = (() => {
         signDisplay: "auto"
       }));
       for (const value of PLURAL_SAMPLES) {
-        const parts48 = probe.formatToParts(value);
-        const unit2 = findPart(parts48, "unit");
-        if (unit2 && !findPart(parts48, "integer") && !findPart(parts48, "fraction")) words.set(unit2, String(value));
-        samples.push(parts48);
+        const parts47 = probe.formatToParts(value);
+        const unit2 = findPart(parts47, "unit");
+        if (unit2 && !findPart(parts47, "integer") && !findPart(parts47, "fraction")) words.set(unit2, String(value));
+        samples.push(parts47);
       }
     }
-    for (const parts48 of samples) for (const { type, value } of parts48) {
+    for (const parts47 of samples) for (const { type, value } of parts47) {
       if (type === "currency" || type === "unit" || type === "percentSign") replacements.set(value, "");
       if (type === "literal") {
         const literal = value.replace(LITERAL_PADDING, "");
@@ -29946,13 +32467,13 @@ var Corex = (() => {
     }
     let compactPower;
     if (profile.options.notation === "compact" && value.includes("~")) {
-      const compact3 = COMPACT.exec(value);
-      if (!compact3) return;
-      const before = value.slice(0, compact3.index);
-      const after = value.slice(compact3.index + compact3[0].length);
+      const compact4 = COMPACT.exec(value);
+      if (!compact4) return;
+      const before = value.slice(0, compact4.index);
+      const after = value.slice(compact4.index + compact4[0].length);
       const hasDigitsBefore = before !== "" && before !== "+" && before !== "-";
       if (hasDigitsBefore && after) return;
-      const [, power2, impliedDigits] = compact3;
+      const [, power2, impliedDigits] = compact4;
       compactPower = power2;
       value = before + (after || (hasDigitsBefore ? "" : impliedDigits != null ? impliedDigits : ""));
     }
@@ -30205,7 +32726,7 @@ var Corex = (() => {
     return [true, null];
   }
   function isEventWithFiles(event) {
-    const target = getEventTarget(event);
+    const target = getEventTarget2(event);
     if (!event.dataTransfer) return !!target && "files" in target;
     return event.dataTransfer.types.some((type) => {
       return type === "Files" || type === "application/x-moz-file";
@@ -30265,7 +32786,7 @@ var Corex = (() => {
   }
   function setInputFiles(inputEl, files) {
     if (sameFileList(inputEl.files, files)) return false;
-    const win = getWindow(inputEl);
+    const win = getWindow2(inputEl);
     try {
       if ("DataTransfer" in win) {
         const dataTransfer = new win.DataTransfer();
@@ -30330,11 +32851,11 @@ var Corex = (() => {
       }
     };
     const shouldPrevent = (event) => isFreeFileDrag(doc, event) && Array.from(guard.behaviors).some((getBehavior2) => getBehavior2() === "prevent");
-    guard.cleanup = callAll(addGlobalEvent(doc, "dragstart", () => guard.fromPage = true, { capture: true }), addGlobalEvent(doc, "dragend", () => guard.fromPage = false, { capture: true }), addGlobalEvent(doc, "drop", () => guard.fromPage = false, { capture: true }), addGlobalEvent(win, "dragover", (event) => {
+    guard.cleanup = callAll(addGlobalEvent2(doc, "dragstart", () => guard.fromPage = true, { capture: true }), addGlobalEvent2(doc, "dragend", () => guard.fromPage = false, { capture: true }), addGlobalEvent2(doc, "drop", () => guard.fromPage = false, { capture: true }), addGlobalEvent2(win, "dragover", (event) => {
       if (!shouldPrevent(event)) return;
       event.preventDefault();
       event.dataTransfer.dropEffect = "none";
-    }), addGlobalEvent(win, "drop", (event) => {
+    }), addGlobalEvent2(win, "drop", (event) => {
       if (shouldPrevent(event)) event.preventDefault();
     }));
     return guard;
@@ -30366,13 +32887,13 @@ var Corex = (() => {
       options.onLeave();
     };
     const onDragEnter = (event) => {
-      const target = getEventTarget(event);
+      const target = getEventTarget2(event);
       if (!target || !take(event)) return;
       entered.add(target);
       if (entered.size === 1) options.onEnter(event.dataTransfer);
     };
     const onDragLeave = (event) => {
-      const target = getEventTarget(event);
+      const target = getEventTarget2(event);
       if (!target || !entered.delete(target)) return;
       for (const node of entered) if (!node.isConnected) entered.delete(node);
       if (!entered.size) options.onLeave();
@@ -30387,14 +32908,14 @@ var Corex = (() => {
       event.preventDefault();
       options.onDrop(event.dataTransfer);
     };
-    return callAll(guardPageDrops(doc, options.getBehavior), addGlobalEvent(doc, "drop", reset, { capture: true }), addGlobalEvent(doc, "dragenter", onDragEnter), addGlobalEvent(doc, "dragleave", onDragLeave), addGlobalEvent(doc, "dragover", onDragOver), addGlobalEvent(doc, "drop", onDrop));
+    return callAll(guardPageDrops(doc, options.getBehavior), addGlobalEvent2(doc, "drop", reset, { capture: true }), addGlobalEvent2(doc, "dragenter", onDragEnter), addGlobalEvent2(doc, "dragleave", onDragLeave), addGlobalEvent2(doc, "dragover", onDragOver), addGlobalEvent2(doc, "drop", onDrop));
   }
   function isInteractiveTarget(element, container) {
     if (!element || element.getAttribute("type") === "file") return false;
     const interactive = element.closest(INTERACTIVE_SELECTOR);
-    return interactive != container && contains(container, interactive);
+    return interactive != container && contains2(container, interactive);
   }
-  function connect14(service, normalize2) {
+  function connect16(service, normalize2) {
     const { state: state2, send, prop, computed, scope, context } = service;
     const disabled = computed("disabled");
     const readOnly = !!prop("readOnly");
@@ -30572,8 +33093,8 @@ var Corex = (() => {
           onKeyDown(event) {
             if (disabled || readOnly) return;
             if (event.defaultPrevented) return;
-            const target = getEventTarget(event);
-            if (!contains(event.currentTarget, target)) return;
+            const target = getEventTarget2(event);
+            if (!contains2(event.currentTarget, target)) return;
             if (isInteractiveTarget(target, event.currentTarget)) return;
             if (props.disableClick) return;
             if (event.key !== "Enter" && event.key !== " ") return;
@@ -30586,8 +33107,8 @@ var Corex = (() => {
             if (disabled || readOnly) return;
             if (event.defaultPrevented) return;
             if (props.disableClick) return;
-            const target = getEventTarget(event);
-            if (!contains(event.currentTarget, target)) return;
+            const target = getEventTarget2(event);
+            if (!contains2(event.currentTarget, target)) return;
             if (isInteractiveTarget(target, event.currentTarget)) return;
             if (event.currentTarget.localName === "label") event.preventDefault();
             send({ type: "DROPZONE.CLICK" });
@@ -30611,7 +33132,7 @@ var Corex = (() => {
           onDragLeave(event) {
             if (disabled || readOnly) return;
             if (!allowDrop) return;
-            if (contains(event.currentTarget, event.relatedTarget)) return;
+            if (contains2(event.currentTarget, event.relatedTarget)) return;
             send({ type: "DROPZONE.DRAG_LEAVE" });
           },
           onDrop(event) {
@@ -30654,7 +33175,7 @@ var Corex = (() => {
           type: "button",
           onClick(event) {
             if (disabled || readOnly) return;
-            if (contains(getDropzoneEl(scope), event.currentTarget)) event.stopPropagation();
+            if (contains2(getDropzoneEl(scope), event.currentTarget)) event.stopPropagation();
             send({ type: "OPEN" });
           }
         }));
@@ -30681,7 +33202,7 @@ var Corex = (() => {
             }
             event.currentTarget.value = "";
           },
-          style: visuallyHiddenStyle
+          style: visuallyHiddenStyle2
         }));
       },
       getItemGroupState,
@@ -30885,26 +33406,23 @@ var Corex = (() => {
     if (!sentinel || zag.api.acceptedFiles.length > 0) return;
     const name = formSubmitName2(el);
     if (name) sentinel.setAttribute("name", name);
-    if (opts.markUsed) {
-      reapplyLiveViewValueInputUsage(sentinel);
-      if (opts.notify !== false) {
-        notifyPhoenixFormChange(sentinel, "", { force: true });
-      }
+    if (opts.markUsed && opts.notify !== false) {
+      notifyPhoenixFormChange(sentinel, "", { force: true });
     }
   }
-  var anatomy14, parts15, getItemEntry, addRelativePath, readFileEntry, MAX_FOLDER_FILES, isFile, getDroppedFiles, getFileEntries, SYSTEM_FILES, getDirectoryFiles, MIME_TYPES, mimeTypesMap, getMimeTypesMap, isValidMIME, isFileEqual, getFileKey, defaultTranslations6, sameFileList, sameFiles, sameRejections, getHiddenInputId5, getLabelId8, getRootEl6, getHiddenInputEl5, getDropzoneEl, getTriggerEl5, getClearTriggerEl3, getItemRemoveTriggerEls, getFallbackFocusEl, guards, claimed, isOwnDropTarget, isDragFromPage, isFreeFileDrag, DEFAULT_ITEM_TYPE, INTERACTIVE_SELECTOR, machine14, ACCEPTED, parts212, FileUpload, FileUploadHook;
+  var anatomy14, parts15, getItemEntry, addRelativePath, readFileEntry, MAX_FOLDER_FILES, isFile, getDroppedFiles, getFileEntries, SYSTEM_FILES, getDirectoryFiles, MIME_TYPES, mimeTypesMap, getMimeTypesMap, isValidMIME, isFileEqual, getFileKey, defaultTranslations6, sameFileList, sameFiles, sameRejections, getHiddenInputId5, getLabelId8, getRootEl6, getHiddenInputEl5, getDropzoneEl, getTriggerEl5, getClearTriggerEl3, getItemRemoveTriggerEls, getFallbackFocusEl, guards, claimed, isOwnDropTarget, isDragFromPage, isFreeFileDrag, DEFAULT_ITEM_TYPE, INTERACTIVE_SELECTOR, machine16, ACCEPTED, parts212, FileUpload, FileUploadHook;
   var init_file_upload = __esm({
     "../priv/static/file-upload.mjs"() {
       "use strict";
       init_chunk_QJYK6FGA();
       init_chunk_FJFJYKXU();
-      init_chunk_LOSW7PLQ();
+      init_chunk_57I6UAAW();
+      init_chunk_N7RO4C6C();
       init_chunk_4YBCP5B3();
       init_chunk_WE5UQLGX();
-      init_chunk_Z7OL3SC3();
-      init_chunk_GH2BSGY6();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_C4HPXJE2();
+      init_chunk_HB7DKNR2();
+      init_chunk_RBNUBLEI();
       anatomy14 = createAnatomy("file-upload").parts("root", "dropzone", "item", "itemRemoveTrigger", "itemGroup", "itemName", "itemPreview", "itemPreviewImage", "itemSizeText", "label", "trigger", "clearTrigger", "hiddenInput");
       parts15 = anatomy14.build();
       getItemEntry = (item) => typeof item.getAsEntry === "function" ? item.getAsEntry() : typeof item.webkitGetAsEntry === "function" ? item.webkitGetAsEntry() : null;
@@ -31005,15 +33523,15 @@ var Corex = (() => {
         guards: /* @__PURE__ */ new WeakMap(),
         claimed: /* @__PURE__ */ new WeakSet()
       })));
-      isOwnDropTarget = (target) => isEditableElement(target) || isFileInputElement(target);
+      isOwnDropTarget = (target) => isEditableElement2(target) || isFileInputElement2(target);
       isDragFromPage = (doc) => {
         var _a4;
         return !!((_a4 = guards.get(doc)) == null ? void 0 : _a4.fromPage);
       };
-      isFreeFileDrag = (doc, event) => !claimed.has(event) && !event.defaultPrevented && !isDragFromPage(doc) && isEventWithFiles(event) && !isOwnDropTarget(getEventTarget(event));
+      isFreeFileDrag = (doc, event) => !claimed.has(event) && !event.defaultPrevented && !isDragFromPage(doc) && isEventWithFiles(event) && !isOwnDropTarget(getEventTarget2(event));
       DEFAULT_ITEM_TYPE = "accepted";
       INTERACTIVE_SELECTOR = "button, a[href], input:not([type='file']), select, textarea, [tabindex], [contenteditable]";
-      machine14 = createMachine({
+      machine16 = createMachine2({
         props({ props }) {
           var _a4, _b, _c, _d;
           return __spreadProps(__spreadValues({
@@ -31034,16 +33552,16 @@ var Corex = (() => {
         refs() {
           return {
             liveRegion: null,
-            focusFrame: AnimationFrame.create(),
-            pickerFrame: AnimationFrame.create(),
-            resetFrame: AnimationFrame.create(),
+            focusFrame: AnimationFrame3.create(),
+            pickerFrame: AnimationFrame3.create(),
+            resetFrame: AnimationFrame3.create(),
             transformController: null,
             dispatchingChange: false
           };
         },
-        context({ prop, bindable: bindable2 }) {
+        context({ prop, bindable: bindable3 }) {
           return {
-            acceptedFiles: bindable2(() => ({
+            acceptedFiles: bindable3(() => ({
               defaultValue: prop("defaultAcceptedFiles"),
               value: prop("acceptedFiles"),
               isEqual: (a, b) => !!b && sameFiles(a, b),
@@ -31051,16 +33569,16 @@ var Corex = (() => {
                 return value.map(getFileKey).join(",");
               }
             })),
-            rejectedFiles: bindable2(() => ({
+            rejectedFiles: bindable3(() => ({
               defaultValue: [],
               isEqual: (a, b) => !!b && sameRejections(a, b)
             })),
-            transformState: bindable2(() => ({ defaultValue: {
+            transformState: bindable3(() => ({ defaultValue: {
               status: "idle",
               error: null
             } })),
-            dragStatus: bindable2(() => ({ defaultValue: null })),
-            fieldsetDisabled: bindable2(() => ({ defaultValue: false }))
+            dragStatus: bindable3(() => ({ defaultValue: null })),
+            fieldsetDisabled: bindable3(() => ({ defaultValue: false }))
           };
         },
         computed: {
@@ -31152,7 +33670,7 @@ var Corex = (() => {
             trackInputEvents({ scope, send, refs, computed, prop }) {
               const rootNode = scope.getRootNode();
               const getInputEl9 = (event) => {
-                const target = getEventTarget(event);
+                const target = getEventTarget2(event);
                 return (target == null ? void 0 : target.id) === getHiddenInputId5(scope) ? target : null;
               };
               const onInput = (event) => {
@@ -31175,9 +33693,9 @@ var Corex = (() => {
                 if (getInputEl9(event)) send({ type: "INPUT.CANCEL" });
               };
               const cleanups = [
-                addGlobalEvent(rootNode, "input", onInput, { capture: true }),
-                addGlobalEvent(rootNode, "change", onChange, { capture: true }),
-                addGlobalEvent(rootNode, "cancel", onCancel, { capture: true })
+                addGlobalEvent2(rootNode, "input", onInput, { capture: true }),
+                addGlobalEvent2(rootNode, "change", onChange, { capture: true }),
+                addGlobalEvent2(rootNode, "cancel", onCancel, { capture: true })
               ];
               return () => cleanups.forEach((cleanup) => cleanup());
             },
@@ -31348,7 +33866,7 @@ var Corex = (() => {
               const itemType = event.itemType === "rejected" ? "rejected" : "accepted";
               const index = (itemType === "rejected" ? context.get("rejectedFiles").map((item) => item.file) : context.get("acceptedFiles")).findIndex((file) => isFileEqual(file, event.file));
               const triggerEl = getItemRemoveTriggerEls(scope, itemType)[index];
-              if (index === -1 || !contains(triggerEl, scope.getActiveElement())) return;
+              if (index === -1 || !contains2(triggerEl, scope.getActiveElement())) return;
               refs.get("focusFrame").request(() => {
                 var _a4, _b;
                 const remaining = getItemRemoveTriggerEls(scope, itemType);
@@ -31373,7 +33891,7 @@ var Corex = (() => {
               }, "form-reset");
             },
             restoreFocusAfterClear({ scope, refs }) {
-              if (!contains(getClearTriggerEl3(scope), scope.getActiveElement())) return;
+              if (!contains2(getClearTriggerEl3(scope), scope.getActiveElement())) return;
               refs.get("focusFrame").request(() => {
                 var _a4;
                 return (_a4 = getFallbackFocusEl(scope)) == null ? void 0 : _a4.focus();
@@ -31406,10 +33924,10 @@ var Corex = (() => {
           __publicField(this, "sentinelSnapshot", "");
         }
         initMachine(props) {
-          return new VanillaMachine(machine14, props);
+          return new VanillaMachine2(machine16, withSpecIds("file-upload", props));
         }
         initApi() {
-          return this.zagConnect(connect14);
+          return this.zagConnect(connect16);
         }
         cleanupPreviews() {
           for (const cleanup of this.previewCleanup.values()) cleanup();
@@ -31600,13 +34118,13 @@ var Corex = (() => {
             ul.appendChild(li);
           }
         }
-        buildItemLi(file, key2) {
+        buildItemLi(file, key3) {
           var _a4, _b, _c, _d, _e, _f, _g;
           const doc = this.doc;
           const li = doc.createElement("li");
           li.setAttribute(parts212.item.attr, (_a4 = this.machine.scope.id) != null ? _a4 : "");
           li.setAttribute("data-corex-file-item", "");
-          li.dataset.fileKey = key2;
+          li.dataset.fileKey = key3;
           li.dataset.fileType = ACCEPTED;
           const lead = doc.createElement("div");
           lead.setAttribute(corexPart("file-upload", "item-lead").attr, (_b = this.machine.scope.id) != null ? _b : "");
@@ -31652,8 +34170,10 @@ var Corex = (() => {
           return this.api.acceptedFiles.find((f) => fileKeyFor(f) === k);
         }
       };
-      FileUploadHook = createZagLiveHook({
+      FileUploadHook = zagHook({
         key: "fileUpload",
+        scope: "file-upload",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           const pushEvent = hook.pushEvent.bind(hook);
@@ -31665,8 +34185,9 @@ var Corex = (() => {
           const preventDropRaw = el.dataset.preventDocumentDrop;
           const dropzoneI18n = getString(el, "translationDropzone");
           hook.fieldTouched = getBoolean(el, "fieldUsed") === true;
-          const zag = new FileUpload(el, {
-            id: el.id,
+          const zag = new FileUpload(el, __spreadProps(__spreadValues({
+            id: el.id
+          }, specBind("file-upload", el, SPEC_BINDINGS["file-upload"])), {
             disabled: getBoolean(el, "disabled"),
             invalid: getBoolean(el, "invalid"),
             readOnly: getBoolean(el, "readonly"),
@@ -31714,7 +34235,7 @@ var Corex = (() => {
                 clientEventName: getString(el, "onFileRejectClient")
               });
             }
-          });
+          }));
           hook.unbindSubmitIntent = bindArrayFieldSubmitIntent(el, () => {
             hook.fieldTouched = true;
             ensureEmptySentinelNamed(el, zag, { markUsed: true, notify: false });
@@ -31730,17 +34251,17 @@ var Corex = (() => {
           dom2.add("corex:file-upload:open", () => {
             zag.api.openFilePicker();
           });
-          server.add("file_upload_clear_files", (payload) => {
+          server.add("corex:file-upload:clear-files", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             hook.fieldTouched = true;
             zag.api.clearFiles();
             queueMicrotask(() => ensureEmptySentinelNamed(el, zag, { markUsed: true }));
           });
-          server.add("file_upload_clear_rejected", (payload) => {
+          server.add("corex:file-upload:clear-rejected", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.clearRejectedFiles();
           });
-          server.add("file_upload_open", (payload) => {
+          server.add("corex:file-upload:open", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.openFilePicker();
           });
@@ -31756,22 +34277,16 @@ var Corex = (() => {
           if (getBoolean(hook.el, "fieldUsed")) {
             hook.fieldTouched = true;
           }
-          zag.updateProps({
-            id: hook.el.id,
-            disabled: getBoolean(hook.el, "disabled"),
-            invalid: getBoolean(hook.el, "invalid"),
-            readOnly: getBoolean(hook.el, "readonly"),
-            required: getBoolean(hook.el, "required"),
+          zag.updateProps(__spreadProps(__spreadValues({
+            id: hook.el.id
+          }, specBind("file-upload", hook.el, SPEC_BINDINGS["file-upload"])), {
             name: formSubmitName2(hook.el),
-            dir: getDir(hook.el),
             allowDrop: hook.el.dataset.allowDrop === void 0 ? true : hook.el.dataset.allowDrop !== "false",
             preventDocumentDrop: hook.el.dataset.preventDocumentDrop === void 0 ? true : hook.el.dataset.preventDocumentDrop !== "false",
             maxFiles: (_a4 = getNumber(hook.el, "maxFiles")) != null ? _a4 : 1,
             maxFileSize: (_b = getNumber(hook.el, "maxFileSize")) != null ? _b : Number.POSITIVE_INFINITY,
-            minFileSize: (_c = getNumber(hook.el, "minFileSize")) != null ? _c : 0,
-            accept: getString(hook.el, "accept"),
-            directory: getBoolean(hook.el, "directory")
-          });
+            minFileSize: (_c = getNumber(hook.el, "minFileSize")) != null ? _c : 0
+          }));
           zag.render();
           zag.syncFormSubmitInputs({
             forSubmit: hook.fieldTouched === true || getBoolean(hook.el, "fieldUsed")
@@ -31797,21 +34312,21 @@ var Corex = (() => {
     const publish = () => {
       listeners.forEach((listener) => listener());
     };
-    const get = (key2) => {
-      return state2[key2];
+    const get = (key3) => {
+      return state2[key3];
     };
-    const set = (key2, value) => {
-      if (!compare(state2[key2], value)) {
-        state2[key2] = value;
+    const set = (key3, value) => {
+      if (!compare(state2[key3], value)) {
+        state2[key3] = value;
         publish();
       }
     };
     const update = (updates) => {
       let hasChanges = false;
-      for (const key2 in updates) {
-        const value = updates[key2];
-        if (value !== void 0 && !compare(state2[key2], value)) {
-          state2[key2] = value;
+      for (const key3 in updates) {
+        const value = updates[key3];
+        if (value !== void 0 && !compare(state2[key3], value)) {
+          state2[key3] = value;
           hasChanges = true;
         }
       }
@@ -31873,16 +34388,16 @@ var Corex = (() => {
     if (x !== "0" || y !== "0") style.translate = `${x} ${y}`;
     return style;
   }
-  function arrowDelta(key2, step) {
+  function arrowDelta(key3, step) {
     var _a4;
-    const [x, y] = (_a4 = ARROW_DIRECTIONS[key2]) != null ? _a4 : [0, 0];
+    const [x, y] = (_a4 = ARROW_DIRECTIONS[key3]) != null ? _a4 : [0, 0];
     return {
       x: x * step,
       y: y * step
     };
   }
-  function resizeKeyDelta(key2, handle, step) {
-    const { x, y } = arrowDelta(key2, step);
+  function resizeKeyDelta(key3, handle, step) {
+    const { x, y } = arrowDelta(key3, step);
     const horizontal = hasEdge(handle, "w") || hasEdge(handle, "e");
     const vertical = hasEdge(handle, "n") || hasEdge(handle, "s");
     return {
@@ -32236,13 +34751,13 @@ var Corex = (() => {
     };
   }
   function stepBox(box, options, rules = {}) {
-    const { type, key: key2, step, handle = "se" } = options;
-    if (type === "move") return moveBox(box, arrowDelta(key2, step), rules);
-    if (key2 === "Home" || key2 === "End") {
-      const next2 = resizeBox(box, extremeDelta(handle, key2 === "End"), handle, rules);
+    const { type, key: key3, step, handle = "se" } = options;
+    if (type === "move") return moveBox(box, arrowDelta(key3, step), rules);
+    if (key3 === "Home" || key3 === "End") {
+      const next2 = resizeBox(box, extremeDelta(handle, key3 === "End"), handle, rules);
       return isFiniteBox(next2) ? next2 : box;
     }
-    return resizeBox(box, resizeKeyDelta(key2, handle, step), handle, rules);
+    return resizeBox(box, resizeKeyDelta(key3, handle, step), handle, rules);
   }
   function extremeDelta(handle, grow) {
     const sign = grow ? 1 : -1;
@@ -32253,7 +34768,7 @@ var Corex = (() => {
       y: y ? y * Infinity : 0
     };
   }
-  function connect15(service, normalize2) {
+  function connect17(service, normalize2) {
     const { state: state2, send, scope, prop, computed, context } = service;
     const translations = mergeWithDefault(defaultTranslations7, prop("translations"));
     const open = state2.hasTag("open");
@@ -32429,13 +34944,13 @@ var Corex = (() => {
               });
               return;
             }
-            if (event.currentTarget !== getEventTarget(event)) return;
-            const key2 = getEventKey(event);
-            if (!isArrowKey(key2)) return;
+            if (event.currentTarget !== getEventTarget2(event)) return;
+            const key3 = getEventKey(event);
+            if (!isArrowKey(key3)) return;
             event.preventDefault();
             send({
               type: "MOVE",
-              key: key2,
+              key: key3,
               step: getEventStep(event) * prop("gridSize"),
               src: "keyboard"
             });
@@ -32544,7 +35059,7 @@ var Corex = (() => {
           onPointerDown(event) {
             if (!canDrag) return;
             if (!isLeftClick(event)) return;
-            const target = getEventTarget(event);
+            const target = getEventTarget2(event);
             if ((target == null ? void 0 : target.closest("button")) || (target == null ? void 0 : target.closest("[data-no-drag]"))) return;
             event.stopPropagation();
             send({
@@ -32725,23 +35240,22 @@ var Corex = (() => {
     const getAnchorPosition = defaultPosition == null && positioning ? (details) => anchorPointFromPositioning(positioning, details, defaultSize, getDir(el)) : void 0;
     return { defaultPosition, getAnchorPosition };
   }
-  var anatomy15, parts16, getContentId7, getTitleId2, getTriggerEl6, getPositionerEl4, getContentEl6, getHeaderEl, getDragTriggerEl, NO_OFFSET, getOffsetOrigin, getBoundaryRect, hasEdge, isCorner, CURSORS, handleCursor, ARROW_DIRECTIONS, isSideX, isSideY, min3, max3, abs, round3, clamp3, snapToGrid2, isFiniteBox, defaultTranslations7, isArrowKey, validStages, store, panelStack, not4, and5, FALLBACK_SIZE, FALLBACK_POSITION, machine15, parts213, FloatingPanel, FALLBACK_DEFAULT_SIZE, FloatingPanelHook;
+  var anatomy15, parts16, getContentId7, getTitleId2, getTriggerEl6, getPositionerEl4, getContentEl6, getHeaderEl, getDragTriggerEl, NO_OFFSET, getOffsetOrigin, getBoundaryRect, hasEdge, isCorner, CURSORS, handleCursor, ARROW_DIRECTIONS, isSideX, isSideY, min3, max3, abs, round3, clamp3, snapToGrid2, isFiniteBox, defaultTranslations7, isArrowKey, validStages, store, panelStack, not4, and5, FALLBACK_SIZE, FALLBACK_POSITION, machine17, parts213, FloatingPanel, FALLBACK_DEFAULT_SIZE, FloatingPanelHook;
   var init_floating_panel = __esm({
     "../priv/static/floating-panel.mjs"() {
       "use strict";
       init_chunk_BFSVUAUG();
-      init_chunk_RNN5POQZ();
-      init_chunk_IIFX4CRV();
-      init_chunk_XWSQJ2K6();
-      init_chunk_OVJO4I7W();
-      init_chunk_AHOFB7YW();
-      init_chunk_LOSW7PLQ();
-      init_chunk_HPKGPDNM();
-      init_chunk_LGQNYI4H();
-      init_chunk_IAMLXHUD();
-      init_chunk_PQOQYG4U();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_AWAO67BS();
+      init_chunk_OQYR57F5();
+      init_chunk_5NMYTOUX();
+      init_chunk_3VWX5LGG();
+      init_chunk_6XBXV72O();
+      init_chunk_N7RO4C6C();
+      init_chunk_YDKKHXY5();
+      init_chunk_PQ7TNQFE();
+      init_chunk_CP6JUCUQ();
+      init_chunk_WHJHXKLB();
+      init_chunk_RBNUBLEI();
       anatomy15 = createAnatomy("floating-panel").parts("trigger", "positioner", "content", "header", "body", "title", "resizeTrigger", "dragTrigger", "stageTrigger", "closeTrigger", "control");
       parts16 = anatomy15.build();
       getContentId7 = (ctx) => {
@@ -32765,12 +35279,12 @@ var Corex = (() => {
         var _a4;
         if (strategy !== "absolute") return NO_OFFSET;
         const offsetParent = (_a4 = getPositionerEl4(ctx)) == null ? void 0 : _a4.offsetParent;
-        if (!isHTMLElement(offsetParent)) return NO_OFFSET;
+        if (!isHTMLElement2(offsetParent)) return NO_OFFSET;
         return pick(getElementRect(offsetParent, { excludeBorders: true }), ["x", "y"]);
       };
       getBoundaryRect = (ctx, boundaryEl, allowOverflow) => {
         let boundaryRect;
-        if (isHTMLElement(boundaryEl)) boundaryRect = getElementRect(boundaryEl);
+        if (isHTMLElement2(boundaryEl)) boundaryRect = getElementRect(boundaryEl);
         else boundaryRect = getWindowRect(ctx.getWin());
         if (allowOverflow) boundaryRect = createRect({
           x: -boundaryRect.width,
@@ -32818,7 +35332,7 @@ var Corex = (() => {
         moved: ({ position }) => `Window moved to ${Math.round(position.x)}, ${Math.round(position.y)}`,
         resized: ({ size: size3 }) => `Window resized to ${Math.round(size3.width)} by ${Math.round(size3.height)}`
       };
-      isArrowKey = (key2) => key2.startsWith("Arrow");
+      isArrowKey = (key3) => key3.startsWith("Arrow");
       validStages = /* @__PURE__ */ new Set([
         "minimized",
         "maximized",
@@ -32853,7 +35367,7 @@ var Corex = (() => {
           return store.get("stack").indexOf(panelId);
         }
       };
-      ({ not: not4, and: and5 } = createGuards());
+      ({ not: not4, and: and5 } = createGuards2());
       FALLBACK_SIZE = Object.freeze({
         width: 320,
         height: 240
@@ -32862,7 +35376,7 @@ var Corex = (() => {
         x: 300,
         y: 100
       });
-      machine15 = createMachine({
+      machine17 = createMachine2({
         props({ props }) {
           ensureProps(props, ["id"], "floating-panel");
           return __spreadValues({
@@ -32877,9 +35391,9 @@ var Corex = (() => {
           var _a4;
           return ((_a4 = prop("open")) != null ? _a4 : prop("defaultOpen")) ? "open" : "closed";
         },
-        context({ prop, bindable: bindable2, getRefs }) {
+        context({ prop, bindable: bindable3, getRefs }) {
           return {
-            size: bindable2(() => {
+            size: bindable3(() => {
               var _a4;
               return {
                 defaultValue: (_a4 = prop("defaultSize")) != null ? _a4 : FALLBACK_SIZE,
@@ -32897,7 +35411,7 @@ var Corex = (() => {
                 }
               };
             }),
-            position: bindable2(() => {
+            position: bindable3(() => {
               var _a4;
               return {
                 defaultValue: (_a4 = getStaticPosition(prop("defaultPosition"))) != null ? _a4 : FALLBACK_POSITION,
@@ -32915,30 +35429,30 @@ var Corex = (() => {
                 }
               };
             }),
-            stage: bindable2(() => ({
+            stage: bindable3(() => ({
               defaultValue: "default",
               onChange(value) {
                 var _a4;
                 (_a4 = prop("onStageChange")) == null ? void 0 : _a4({ stage: value });
               }
             })),
-            offsetOrigin: bindable2(() => ({
+            offsetOrigin: bindable3(() => ({
               defaultValue: {
                 x: 0,
                 y: 0
               },
               isEqual: isPointEqual
             })),
-            prevPosition: bindable2(() => ({ defaultValue: null })),
-            prevSize: bindable2(() => ({ defaultValue: null })),
-            isTopmost: bindable2(() => ({ defaultValue: void 0 })),
-            stackIndex: bindable2(() => ({ defaultValue: -1 }))
+            prevPosition: bindable3(() => ({ defaultValue: null })),
+            prevSize: bindable3(() => ({ defaultValue: null })),
+            isTopmost: bindable3(() => ({ defaultValue: void 0 })),
+            stackIndex: bindable3(() => ({ defaultValue: -1 }))
           };
         },
         refs() {
           return {
-            offsetOriginFrame: AnimationFrame.create(),
-            focusFrame: AnimationFrame.create(),
+            offsetOriginFrame: AnimationFrame3.create(),
+            focusFrame: AnimationFrame3.create(),
             liveRegion: null,
             edit: null,
             rectReason: void 0
@@ -33196,11 +35710,11 @@ var Corex = (() => {
                 prevRect = rect;
               };
               const boundaryEl = (_a4 = prop("getBoundaryEl")) == null ? void 0 : _a4();
-              const cleanups = [raf(syncOffsetOrigin)];
-              if (isHTMLElement(boundaryEl)) {
+              const cleanups = [raf2(syncOffsetOrigin)];
+              if (isHTMLElement2(boundaryEl)) {
                 cleanups.push(resizeObserverBorderBox.observe(boundaryEl, sync));
-                for (const ancestor of getOverflowAncestors(boundaryEl)) cleanups.push(addDomEvent(ancestor, "scroll", sync));
-              } else cleanups.push(addGlobalEvent(win, "resize", sync));
+                for (const ancestor of getOverflowAncestors(boundaryEl)) cleanups.push(addDomEvent2(ancestor, "scroll", sync));
+              } else cleanups.push(addGlobalEvent2(win, "resize", sync));
               return () => cleanups.forEach((fn) => fn == null ? void 0 : fn());
             },
             trackPanelStack({ context, scope }) {
@@ -33533,10 +36047,10 @@ var Corex = (() => {
       parts213 = anatomy15.build();
       FloatingPanel = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine15, props);
+          return new VanillaMachine2(machine17, withSpecIds("floating-panel", props));
         }
         initApi() {
-          return this.zagConnect(connect15);
+          return this.zagConnect(connect17);
         }
         render() {
           const triggerEl = this.queryPart(parts213.trigger);
@@ -33578,8 +36092,10 @@ var Corex = (() => {
         }
       };
       FALLBACK_DEFAULT_SIZE = { width: 320, height: 240 };
-      FloatingPanelHook = createZagLiveHook({
+      FloatingPanelHook = zagHook({
         key: "floatingPanel",
+        scope: "floating-panel",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           const pushEvent = hook.pushEvent.bind(hook);
@@ -33587,8 +36103,9 @@ var Corex = (() => {
           const size3 = parseSize(el.dataset.size);
           const defaultSize = parseSize(el.dataset.defaultSize);
           const anchorProps = buildAnchorProps(el);
-          const zag = new FloatingPanel(el, {
-            id: el.id,
+          const zag = new FloatingPanel(el, __spreadProps(__spreadValues({
+            id: el.id
+          }, specBind("floating-panel", el, SPEC_BINDINGS["floating-panel"])), {
             defaultOpen: false,
             draggable: getBoolean(el, "draggable") !== false,
             resizable: getBoolean(el, "resizable") !== false,
@@ -33647,12 +36164,12 @@ var Corex = (() => {
                 clientEventName: getString(el, "onStageChangeClient")
               });
             }
-          });
+          }));
           dom2.add("corex:floating-panel:set-open", (event) => {
             const { open } = event.detail;
             zag.api.setOpen(open);
           });
-          server.add("floating_panel_set_open", (payload) => {
+          server.add("corex:floating-panel:set-open", (payload) => {
             if (!payload || typeof payload !== "object") return;
             const o = payload;
             if (!idMatches(el.id, readPayloadId(payload))) return;
@@ -33663,12 +36180,13 @@ var Corex = (() => {
         update(hook, zag) {
           const el = hook.el;
           const anchorProps = buildAnchorProps(el);
-          zag.updateProps({
-            id: el.id,
+          zag.updateProps(__spreadProps(__spreadValues({
+            id: el.id
+          }, specBind("floating-panel", el, SPEC_BINDINGS["floating-panel"])), {
             disabled: getBoolean(el, "disabled"),
             dir: getDir(el),
             getAnchorPosition: anchorProps.getAnchorPosition
-          });
+          }));
         }
       });
     }
@@ -33711,24 +36229,21 @@ var Corex = (() => {
       }
     };
   }
-  var parts17, Listbox, ListboxHook;
+  var parts17, Listbox, BINDINGS6, ListboxHook;
   var init_listbox = __esm({
     "../priv/static/listbox.mjs"() {
       "use strict";
-      init_chunk_M3AV7ZSA();
-      init_chunk_A2K7H5C6();
-      init_chunk_C6S26R7F();
+      init_chunk_GK7YGSJZ();
+      init_chunk_Y6C3YNLM();
+      init_chunk_ORB3TABY();
       init_chunk_4YBCP5B3();
       init_chunk_WE5UQLGX();
-      init_chunk_PDUCMOD3();
-      init_chunk_HPKGPDNM();
-      init_chunk_LGQNYI4H();
-      init_chunk_IAMLXHUD();
-      init_chunk_TQP7BMWF();
-      init_chunk_SI5TSDRV();
-      init_chunk_PQOQYG4U();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_YDKKHXY5();
+      init_chunk_PQ7TNQFE();
+      init_chunk_CP6JUCUQ();
+      init_chunk_Q3U7LV3R();
+      init_chunk_WHJHXKLB();
+      init_chunk_RBNUBLEI();
       parts17 = anatomy8.build();
       Listbox = class extends Component {
         constructor(el, props) {
@@ -33750,14 +36265,14 @@ var Corex = (() => {
         }
         initMachine(props) {
           const getCollection = this.getCollection.bind(this);
-          return new VanillaMachine(machine8, __spreadProps(__spreadValues({}, props), {
+          return new VanillaMachine2(machine10, __spreadProps(__spreadValues({}, withSpecIds("listbox", props)), {
             get collection() {
               return getCollection();
             }
           }));
         }
         initApi() {
-          return this.zagConnect(connect8);
+          return this.zagConnect(connect10);
         }
         applyItemProps() {
           const contentEl = this.queryPart(parts17.content);
@@ -33791,11 +36306,18 @@ var Corex = (() => {
           });
         }
         render() {
-          var _a4;
+          var _a4, _b;
           const rootEl = (_a4 = this.queryPart(parts17.root)) != null ? _a4 : this.el;
           this.spreadProps(rootEl, this.api.getRootProps());
           const labelEl = this.queryPart(parts17.label);
           if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
+          const hiddenInputs2 = this.el.querySelectorAll("[data-listbox-hidden-input]");
+          const values = (_b = this.api.value) != null ? _b : [];
+          hiddenInputs2.forEach((input, index) => {
+            var _a5;
+            const next2 = (_a5 = values[index]) != null ? _a5 : "";
+            if (input.value !== next2) input.value = next2;
+          });
           const inputEl = this.queryPart(parts17.input);
           if (inputEl) this.spreadProps(inputEl, this.api.getInputProps());
           const contentEl = this.queryPart(parts17.content);
@@ -33807,9 +36329,11 @@ var Corex = (() => {
           }
         }
       };
-      ListboxHook = createZagLiveHook({
+      BINDINGS6 = requireBindings(SPEC_BINDINGS["listbox"], "listbox");
+      ListboxHook = zagHook({
         key: "listbox",
-        controlledKeys: ["value"],
+        scope: "listbox",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           const { items: allItems, hasGroups } = initCollectionItems(el, hook);
@@ -33817,14 +36341,14 @@ var Corex = (() => {
           const canPush = () => canPushEvent(hook.liveSocket);
           const zag = new Listbox(el, __spreadValues(__spreadProps(__spreadValues({}, listboxZagPropsBase(el, hook.liveSocket, pushEvent)), {
             collection: buildCollection(allItems, hasGroups)
-          }), readStringListControlledZagProps(el, "value", "defaultValue")));
+          }), bindProps(el, BINDINGS6)));
           applyItems(zag, allItems, hasGroups);
           const emitValue = createValueEmitter(
             { el, pushEvent, canPushServer: canPush },
             {
               getValue: () => zag.api.value,
-              serverEventName: "listbox_value_response",
-              domEventName: "listbox-value"
+              serverEventName: "corex:listbox:value-response",
+              domEventName: "corex:listbox:value"
             }
           );
           dom2.add("corex:listbox:set-value", (event) => {
@@ -33833,11 +36357,11 @@ var Corex = (() => {
           dom2.add("corex:listbox:value", (event) => {
             emitValue(parseRespondTo(event.detail));
           });
-          server.add("listbox_set_value", (payload) => {
+          server.add("corex:listbox:set-value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.setValue(payload.value);
           });
-          server.add("listbox_value", (payload) => {
+          server.add("corex:listbox:value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             emitValue(parseRespondTo(payload));
           });
@@ -33848,7 +36372,7 @@ var Corex = (() => {
           const propsApplied = zag.updateProps(
             __spreadValues(__spreadProps(__spreadValues({}, listboxZagPropsBase(hook.el, hook.liveSocket, hook.pushEvent.bind(hook))), {
               collection: zag.getCollection()
-            }), readStringListControlledZagUpdate(hook.el, "value", "defaultValue", hook.beforeAttrs)),
+            }), readUpdatedProps(hook.el, BINDINGS6, hook.beforeAttrs)),
             { force: itemsChanged }
           );
           if (!propsApplied || itemsChanged) {
@@ -33868,7 +36392,7 @@ var Corex = (() => {
   function calculateDuration(contentSize, speed) {
     return contentSize / Math.max(1e-3, speed);
   }
-  function connect16(service, normalize2) {
+  function connect18(service, normalize2) {
     const { scope, send, context, computed, prop } = service;
     const translations = mergeWithDefault(defaultTranslations8, prop("translations"));
     const side = prop("side");
@@ -33926,7 +36450,7 @@ var Corex = (() => {
           onMouseEnter: prop("pauseOnInteraction") ? () => send({ type: "POINTER.ENTER" }) : void 0,
           onMouseLeave: prop("pauseOnInteraction") ? () => send({ type: "POINTER.LEAVE" }) : void 0,
           onFocus: prop("pauseOnInteraction") ? (event) => {
-            if (getEventTarget(event) !== event.currentTarget) send({ type: "FOCUS.ENTER" });
+            if (getEventTarget2(event) !== event.currentTarget) send({ type: "FOCUS.ENTER" });
           } : void 0,
           onBlur: prop("pauseOnInteraction") ? (event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) send({ type: "FOCUS.LEAVE" });
@@ -34047,8 +36571,9 @@ var Corex = (() => {
     return clone;
   }
   function readMarqueeProps(el) {
-    return {
-      id: el.id,
+    return __spreadProps(__spreadValues({
+      id: el.id
+    }, specBind("marquee", el, SPEC_BINDINGS["marquee"])), {
       translations: { root: getString(el, "ariaLabel") },
       duration: getNumber(el, "duration"),
       side: getString(el, "side"),
@@ -34059,17 +36584,15 @@ var Corex = (() => {
       defaultPlaying: !getBoolean(el, "defaultPaused"),
       delay: getNumber(el, "delay"),
       loopCount: getNumber(el, "loopCount"),
-      reverse: getBoolean(el, "reverse"),
-      dir: getDir(el)
-    };
+      reverse: getBoolean(el, "reverse")
+    });
   }
-  var anatomy16, parts18, dom, getEdgePositionStyles, getMarqueeTranslate, defaultTranslations8, machine16, PHX_ATTR_PREFIX, parts214, Marquee, MarqueeHook;
+  var anatomy16, parts18, dom, getEdgePositionStyles, getMarqueeTranslate, defaultTranslations8, machine18, PHX_ATTR_PREFIX, parts214, Marquee, MarqueeHook;
   var init_marquee = __esm({
     "../priv/static/marquee.mjs"() {
       "use strict";
-      init_chunk_PQOQYG4U();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_WHJHXKLB();
+      init_chunk_RBNUBLEI();
       anatomy16 = createAnatomy("marquee").parts("root", "viewport", "content", "edge", "item");
       parts18 = anatomy16.build();
       dom = {
@@ -34125,7 +36648,7 @@ var Corex = (() => {
         return side === "start" && dir === "ltr" || side === "end" && dir === "rtl" ? "-100%" : "100%";
       };
       defaultTranslations8 = { root: "Marquee content" };
-      machine16 = createMachine({
+      machine18 = createMachine2({
         props({ props }) {
           return __spreadValues({
             dir: "ltr",
@@ -34140,9 +36663,9 @@ var Corex = (() => {
             defaultPlaying: true
           }, props);
         },
-        context({ prop, bindable: bindable2 }) {
+        context({ prop, bindable: bindable3 }) {
           return {
-            playing: bindable2(() => ({
+            playing: bindable3(() => ({
               value: prop("playing"),
               defaultValue: prop("defaultPlaying"),
               onChange(playing) {
@@ -34150,10 +36673,10 @@ var Corex = (() => {
                 (_a4 = prop("onPlayingChange")) == null ? void 0 : _a4({ playing });
               }
             })),
-            hovered: bindable2(() => ({ defaultValue: false })),
-            focused: bindable2(() => ({ defaultValue: false })),
-            duration: bindable2(() => ({ defaultValue: 2e3 / Math.max(1e-3, prop("speed")) })),
-            dimensions: bindable2(() => ({
+            hovered: bindable3(() => ({ defaultValue: false })),
+            focused: bindable3(() => ({ defaultValue: false })),
+            duration: bindable3(() => ({ defaultValue: 2e3 / Math.max(1e-3, prop("speed")) })),
+            dimensions: bindable3(() => ({
               defaultValue: void 0,
               isEqual: (a, b) => (a == null ? void 0 : a.rootSize) === (b == null ? void 0 : b.rootSize) && (a == null ? void 0 : a.contentSize) === (b == null ? void 0 : b.contentSize)
             }))
@@ -34257,7 +36780,7 @@ var Corex = (() => {
                 contentSize
               });
             };
-            const frame = AnimationFrame.create();
+            const frame = AnimationFrame3.create();
             const onResize = () => {
               if (!frame.isActive()) frame.request(measure);
             };
@@ -34305,10 +36828,10 @@ var Corex = (() => {
           });
         }
         initMachine(props) {
-          return new VanillaMachine(machine16, props);
+          return new VanillaMachine2(machine18, withSpecIds("marquee", props));
         }
         initApi() {
-          return this.zagConnect(connect16);
+          return this.zagConnect(connect18);
         }
         buildDom() {
           var _a4, _b, _c;
@@ -34336,7 +36859,7 @@ var Corex = (() => {
           const content = document.createElement("div");
           content.setAttribute(parts214.content.attr, (_c = this.machine.scope.id) != null ? _c : "");
           content.setAttribute("data-index", "0");
-          content.id = `marquee:${this.el.id}:content:0`;
+          content.id = `${this.el.id}:content:0`;
           viewport.appendChild(content);
           this.fillPrimaryContent(content);
           const edgeEnd = document.createElement("div");
@@ -34507,8 +37030,10 @@ var Corex = (() => {
           }
         }
       };
-      MarqueeHook = createZagLiveHook({
+      MarqueeHook = zagHook({
         key: "marquee",
+        scope: "marquee",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           const pushEvent = hook.pushEvent.bind(hook);
@@ -34558,15 +37083,15 @@ var Corex = (() => {
           dom2.add("corex:marquee:pause", () => zag.api.pause());
           dom2.add("corex:marquee:resume", () => zag.api.play());
           dom2.add("corex:marquee:toggle-pause", () => zag.api.togglePlaying());
-          server.add("marquee_pause", (payload) => {
+          server.add("corex:marquee:pause", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.pause();
           });
-          server.add("marquee_resume", (payload) => {
+          server.add("corex:marquee:resume", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.play();
           });
-          server.add("marquee_toggle_pause", (payload) => {
+          server.add("corex:marquee:toggle-pause", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.togglePlaying();
           });
@@ -34588,7 +37113,7 @@ var Corex = (() => {
   });
   function dispatchSelectionEvent(el, value) {
     if (!el) return;
-    const event = new (getWindow(el)).CustomEvent(itemSelectEvent, { detail: { value } });
+    const event = new (getWindow2(el)).CustomEvent(itemSelectEvent, { detail: { value } });
     el.dispatchEvent(event);
   }
   function getPortaledContentEl(service) {
@@ -34598,18 +37123,18 @@ var Corex = (() => {
     return (_a4 = getLayerEl(scope, triggerValue)) != null ? _a4 : scope.getDoc().getElementById(getContentId8(scope, triggerValue));
   }
   function isTargetWithinMenuTree(target, children) {
-    if (!isHTMLElement(target)) return false;
+    if (!isHTMLElement2(target)) return false;
     for (const id in children) {
       const child = children[id];
       const childContent = getPortaledContentEl(child);
-      if (childContent && contains(childContent, target)) return true;
+      if (childContent && contains2(childContent, target)) return true;
       const nested = child.refs.get("children");
       if (Object.keys(nested).length > 0 && isTargetWithinMenuTree(target, nested)) return true;
     }
     return false;
   }
   function isFocusHeldBySubmenuOf(target, children) {
-    if (!isHTMLElement(target)) return false;
+    if (!isHTMLElement2(target)) return false;
     for (const id in children) {
       const child = children[id];
       if (target.id !== getTriggerId6(child.scope)) continue;
@@ -34619,7 +37144,7 @@ var Corex = (() => {
     return false;
   }
   function dispatchClickWithModifiers(el, event) {
-    const win = getWindow(el);
+    const win = getWindow2(el);
     const { ctrlKey, metaKey, shiftKey, altKey } = event;
     el.dispatchEvent(new win.MouseEvent("click", {
       bubbles: true,
@@ -34751,7 +37276,7 @@ var Corex = (() => {
       right: side === "left" ? "0px" : void 0
     };
   }
-  function connect17(service, normalize2) {
+  function connect19(service, normalize2) {
     var _a4, _b, _c;
     const { context, send, state: state2, computed, prop, scope, refs } = service;
     const layer = context.get("layer");
@@ -35238,24 +37763,24 @@ var Corex = (() => {
           },
           onMouseDown(event) {
             const inputEl = getInputEl5(scope);
-            const target = getEventTarget(event);
+            const target = getEventTarget2(event);
             if (!inputEl || target === inputEl || scope.getActiveElement() !== inputEl) return;
-            if (!contains(event.currentTarget, target)) return;
+            if (!contains2(event.currentTarget, target)) return;
             event.preventDefault();
           },
           onFocus(event) {
             const inputEl = getInputEl5(scope);
-            const target = getEventTarget(event);
+            const target = getEventTarget2(event);
             if (!inputEl || target === inputEl || !open) return;
-            if (!contains(event.currentTarget, target)) return;
+            if (!contains2(event.currentTarget, target)) return;
             const pointerType = refs.get("pointerType");
             if (pointerType === "touch" || pointerType === "pen") return;
             inputEl.focus({ preventScroll: true });
           },
           onKeyDown(event) {
             if (event.defaultPrevented) return;
-            if (!contains(event.currentTarget, getEventTarget(event))) return;
-            const target = getEventTarget(event);
+            if (!contains2(event.currentTarget, getEventTarget2(event))) return;
+            const target = getEventTarget2(event);
             if (!((target == null ? void 0 : target.closest("[role=menu]")) === event.currentTarget || target === event.currentTarget)) return;
             if (event.key === "Tab") {
               if (isValidTabEvent(event)) return;
@@ -35352,7 +37877,7 @@ var Corex = (() => {
             if (!prop("typeahead")) return;
             if (!isPrintableKey(event)) return;
             if (isModifierKey(event)) return;
-            if (isEditableElement(target)) return;
+            if (isEditableElement2(target)) return;
             send({
               type: "TYPEAHEAD",
               key: event.key
@@ -35542,8 +38067,8 @@ var Corex = (() => {
           dir: prop("dir"),
           "data-disabled": dataAttr(itemState.disabled),
           "data-highlighted": dataAttr(itemState.highlighted),
-          "data-state": hasProp(props, "checked") ? dataState : void 0,
-          hidden: hasProp(props, "checked") ? !itemState.checked : void 0
+          "data-state": hasProp2(props, "checked") ? dataState : void 0,
+          hidden: hasProp2(props, "checked") ? !itemState.checked : void 0
         }));
       },
       getItemTextProps(props) {
@@ -35553,7 +38078,7 @@ var Corex = (() => {
           dir: prop("dir"),
           "data-disabled": dataAttr(itemState.disabled),
           "data-highlighted": dataAttr(itemState.highlighted),
-          "data-state": hasProp(props, "checked") ? dataState : void 0
+          "data-state": hasProp2(props, "checked") ? dataState : void 0
         }));
       },
       getItemGroupLabelProps(props) {
@@ -35607,7 +38132,7 @@ var Corex = (() => {
     const { context, scope, refs, send } = params;
     context.set("viewportSize", size3);
     const positionerEl = getPositionerEl5(scope);
-    for (const [key2, value] of Object.entries(getViewportSizeStyle(size3))) positionerEl == null ? void 0 : positionerEl.style.setProperty(key2, value);
+    for (const [key3, value] of Object.entries(getViewportSizeStyle(size3))) positionerEl == null ? void 0 : positionerEl.style.setProperty(key3, value);
     if (!refs.get("awaitingViewportSize")) return;
     refs.set("awaitingViewportSize", false);
     send({ type: "POSITIONING.SET" });
@@ -35649,32 +38174,13 @@ var Corex = (() => {
       wireSubmenuTriggersDeep(child);
     }
   }
-  function menuMachineId(hookEl) {
-    return hookEl.id.replace(/^menu:/, "");
-  }
-  function menuDomIds(id) {
-    return {
-      trigger: `menu:${id}:trigger`,
-      content: `menu:${id}:content`,
-      list: `menu:${id}:list`,
-      positioner: `menu:${id}:popper`,
-      group: (groupId) => `menu:${id}:group:${groupId}`,
-      groupLabel: (groupId) => `menu:${id}:group-label:${groupId}`
-    };
-  }
   function menuLayoutProps(hookEl) {
-    const id = menuMachineId(hookEl);
-    return {
-      id,
-      ids: menuDomIds(id),
-      closeOnSelect: getBoolean(hookEl, "closeOnSelect"),
-      loopFocus: getBoolean(hookEl, "loopFocus"),
-      typeahead: getBoolean(hookEl, "typeahead"),
+    return __spreadProps(__spreadValues({
+      id: hookEl.id
+    }, specBind("menu", hookEl, SPEC_BINDINGS["menu"])), {
       popupType: "menu",
-      defaultHighlightedValue: getString(hookEl, "defaultHighlightedValue"),
-      dir: getDir(hookEl),
       positioning: readPositioningOptions(hookEl)
-    };
+    });
   }
   function syncMenuPropsFromDom(menu) {
     menu.updateProps(menuLayoutProps(menu.el));
@@ -35699,44 +38205,43 @@ var Corex = (() => {
     if (!targetId) return false;
     return elId === targetId || elId === `menu:${targetId}`;
   }
-  var anatomy17, parts19, getTriggerId6, getContextTriggerId, getContentId8, getInputId5, getListId3, getGroupId, getItemId5, getItemValue, getGroupLabelId, getContentEl7, getViewportEl2, getLayerEl, getPositionerEl5, getTriggerEl7, getInputEl5, getListEl3, getMenubarEl, dispatchMenubarEvent, getItemEl4, getArrowEl, getContextTriggerEl, getTriggerEls2, getContextTriggerEls, getTriggerItemEl, getActiveTriggerEl2, getElements, isMatch, getElemByKey, isTargetDisabled, isTriggerItem, itemSelectEvent, getItemCloseOnSelect, getPointerType, not5, and6, or, keyboardEvents, pointerEvents, openTransitions, closeTransitions, cancelOpenTransition, activeDescendantObserver3, listObserver, machine17, parts215, Menu, MenuHook;
+  var anatomy17, parts19, getTriggerId6, getContextTriggerId, getContentId8, getInputId5, getListId3, getGroupId, getItemId5, getItemValue, getGroupLabelId, getContentEl7, getViewportEl2, getLayerEl, getPositionerEl5, getTriggerEl7, getInputEl5, getListEl3, getMenubarEl, dispatchMenubarEvent, getItemEl4, getArrowEl, getContextTriggerEl, getTriggerEls2, getContextTriggerEls, getTriggerItemEl, getActiveTriggerEl2, getElements, isMatch, getElemByKey, isTargetDisabled, isTriggerItem, itemSelectEvent, getItemCloseOnSelect, getPointerType, not5, and6, or, keyboardEvents, pointerEvents, openTransitions, closeTransitions, cancelOpenTransition, activeDescendantObserver3, listObserver, machine19, parts215, Menu, MenuHook;
   var init_menu = __esm({
     "../priv/static/menu.mjs"() {
       "use strict";
-      init_chunk_OTWAXN65();
-      init_chunk_XWSQJ2K6();
-      init_chunk_MMEKNY5T();
-      init_chunk_OVJO4I7W();
-      init_chunk_CGXNHQNC();
-      init_chunk_YC7JDNXY();
-      init_chunk_MS556G77();
-      init_chunk_QW53NIRO();
-      init_chunk_AHOFB7YW();
-      init_chunk_M3AV7ZSA();
-      init_chunk_A2K7H5C6();
-      init_chunk_C6S26R7F();
+      init_chunk_WG35H76K();
+      init_chunk_5NMYTOUX();
+      init_chunk_AELDXOWT();
+      init_chunk_3VWX5LGG();
+      init_chunk_MEY7FCK6();
+      init_chunk_PL3R4V7E();
+      init_chunk_XZWD6BGR();
+      init_chunk_W7YX3QUV();
+      init_chunk_6XBXV72O();
+      init_chunk_GK7YGSJZ();
+      init_chunk_Y6C3YNLM();
+      init_chunk_ORB3TABY();
       init_chunk_4YBCP5B3();
       init_chunk_WE5UQLGX();
-      init_chunk_HPKGPDNM();
-      init_chunk_LGQNYI4H();
-      init_chunk_IAMLXHUD();
-      init_chunk_TQP7BMWF();
-      init_chunk_WRY7JOVA();
-      init_chunk_PQOQYG4U();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_YDKKHXY5();
+      init_chunk_PQ7TNQFE();
+      init_chunk_CP6JUCUQ();
+      init_chunk_Q3U7LV3R();
+      init_chunk_PXDJQMJH();
+      init_chunk_WHJHXKLB();
+      init_chunk_RBNUBLEI();
       anatomy17 = createAnatomy("menu").parts("arrow", "arrowTip", "content", "contextTrigger", "empty", "indicator", "input", "item", "itemGroup", "itemGroupLabel", "itemIndicator", "itemText", "list", "positioner", "separator", "trigger", "triggerItem", "viewport");
       parts19 = anatomy17.build();
       getTriggerId6 = (ctx, value) => {
         var _a4;
         const customId = (_a4 = ctx.ids) == null ? void 0 : _a4.trigger;
-        if (customId != null) return isFunction(customId) ? customId(value) : customId;
+        if (customId != null) return isFunction2(customId) ? customId(value) : customId;
         return value ? `${ctx.id}:trigger:${value}` : `${ctx.id}:trigger`;
       };
       getContextTriggerId = (ctx, value) => {
         var _a4;
         const customId = (_a4 = ctx.ids) == null ? void 0 : _a4.contextTrigger;
-        if (customId != null) return isFunction(customId) ? customId(value) : customId;
+        if (customId != null) return isFunction2(customId) ? customId(value) : customId;
         return value ? `${ctx.id}:ctx-trigger:${value}` : `${ctx.id}:ctx-trigger`;
       };
       getContentId8 = (ctx, value) => {
@@ -35770,7 +38275,7 @@ var Corex = (() => {
         var _a4;
         const selector = ctx.selector(parts19.content);
         if (value == null) return ctx.query(selector);
-        return (_a4 = ctx.query(`${selector}[data-value="${escapeSelectorValue(value)}"]`)) != null ? _a4 : ctx.query(`${selector}:not([data-value])`);
+        return (_a4 = ctx.query(`${selector}[data-value="${escapeSelectorValue2(value)}"]`)) != null ? _a4 : ctx.query(`${selector}:not([data-value])`);
       };
       getViewportEl2 = (ctx) => ctx.query(ctx.selector(parts19.viewport));
       getLayerEl = (ctx, value) => {
@@ -35786,13 +38291,13 @@ var Corex = (() => {
       };
       getMenubarEl = (ctx, rootId) => rootId ? ctx.getById(rootId) : null;
       dispatchMenubarEvent = (menubarEl, type, detail) => {
-        const win = getWindow(menubarEl);
+        const win = getWindow2(menubarEl);
         menubarEl.dispatchEvent(new win.CustomEvent(type, { detail }));
       };
       getItemEl4 = (ctx, value, triggerValue) => {
         var _a4, _b;
         if (!value) return null;
-        const selector = `${ctx.selector(parts19.item)}[data-value="${escapeSelectorValue(value)}"]`;
+        const selector = `${ctx.selector(parts19.item)}[data-value="${escapeSelectorValue2(value)}"]`;
         return (_b = (_a4 = getListEl3(ctx, getContentEl7(ctx, triggerValue))) == null ? void 0 : _a4.querySelector(selector)) != null ? _b : ctx.query(selector);
       };
       getArrowEl = (ctx) => ctx.query(ctx.selector(parts19.arrow));
@@ -35803,10 +38308,10 @@ var Corex = (() => {
       getActiveTriggerEl2 = (ctx, value) => {
         var _a4, _b, _c;
         if (value == null) return (_b = (_a4 = getTriggerEl7(ctx)) != null ? _a4 : getTriggerItemEl(ctx)) != null ? _b : getTriggerEls2(ctx)[0];
-        return (_c = ctx.query(`${ctx.selector(parts19.trigger)}[data-value="${escapeSelectorValue(value)}"]`)) != null ? _c : ctx.query(`${ctx.selector(parts19.triggerItem)}[data-value="${escapeSelectorValue(value)}"]`);
+        return (_c = ctx.query(`${ctx.selector(parts19.trigger)}[data-value="${escapeSelectorValue2(value)}"]`)) != null ? _c : ctx.query(`${ctx.selector(parts19.triggerItem)}[data-value="${escapeSelectorValue2(value)}"]`);
       };
       getElements = (ctx, triggerValue) => {
-        const selector = `[data-menu-item="${escapeSelectorValue(ctx.id)}"]:not([data-disabled])`;
+        const selector = `[data-menu-item="${escapeSelectorValue2(ctx.id)}"]:not([data-disabled])`;
         const listEl = getListEl3(ctx, getContentEl7(ctx, triggerValue));
         return listEl ? Array.from(listEl.querySelectorAll(selector)) : [];
       };
@@ -35818,11 +38323,11 @@ var Corex = (() => {
         const items = getElements(ctx, opts.triggerValue);
         return findByText(items, opts.typeahead.type(opts.key), {
           activeIndex: items.findIndex((el) => isMatch(el, opts.value)),
-          itemToString: getElementText
+          itemToString: getElementText2
         });
       };
       isTargetDisabled = (v) => {
-        return isHTMLElement(v) && (v.dataset.disabled === "" || v.hasAttribute("disabled"));
+        return isHTMLElement2(v) && (v.dataset.disabled === "" || v.hasAttribute("disabled"));
       };
       isTriggerItem = (el) => {
         var _a4;
@@ -35837,7 +38342,7 @@ var Corex = (() => {
         const nativeEvent = "nativeEvent" in event && event.nativeEvent ? event.nativeEvent : event;
         return "pointerType" in nativeEvent ? nativeEvent.pointerType : void 0;
       };
-      ({ not: not5, and: and6, or } = createGuards());
+      ({ not: not5, and: and6, or } = createGuards2());
       keyboardEvents = /* @__PURE__ */ new Set([
         "ARROW_UP",
         "ARROW_DOWN",
@@ -35888,7 +38393,7 @@ var Corex = (() => {
         childList: true,
         subtree: true
       });
-      machine17 = createMachine({
+      machine19 = createMachine2({
         props({ props }) {
           return __spreadProps(__spreadValues({
             closeOnSelect: true,
@@ -35909,10 +38414,10 @@ var Corex = (() => {
         initialState({ prop }) {
           return prop("open") || prop("defaultOpen") ? "open" : "idle";
         },
-        context({ bindable: bindable2, prop, scope, getEvent }) {
+        context({ bindable: bindable3, prop, scope, getEvent }) {
           return {
-            layer: bindable2(() => ({ defaultValue: null })),
-            highlightedValue: bindable2(() => ({
+            layer: bindable3(() => ({ defaultValue: null })),
+            highlightedValue: bindable3(() => ({
               defaultValue: prop("defaultHighlightedValue") || null,
               value: prop("highlightedValue"),
               onChange(value) {
@@ -35923,18 +38428,18 @@ var Corex = (() => {
                 });
               }
             })),
-            lastHighlightedValue: bindable2(() => ({ defaultValue: null })),
-            isWebKit: bindable2(() => ({ defaultValue: false })),
-            currentPlacement: bindable2(() => ({ defaultValue: void 0 })),
-            intentPolygon: bindable2(() => ({ defaultValue: null })),
-            anchorPoint: bindable2(() => ({
+            lastHighlightedValue: bindable3(() => ({ defaultValue: null })),
+            isWebKit: bindable3(() => ({ defaultValue: false })),
+            currentPlacement: bindable3(() => ({ defaultValue: void 0 })),
+            intentPolygon: bindable3(() => ({ defaultValue: null })),
+            anchorPoint: bindable3(() => ({
               defaultValue: null,
               hash(value) {
                 return `x: ${value == null ? void 0 : value.x}, y: ${value == null ? void 0 : value.y}`;
               }
             })),
-            isSubmenu: bindable2(() => ({ defaultValue: false })),
-            triggerValue: bindable2(() => {
+            isSubmenu: bindable3(() => ({ defaultValue: false })),
+            triggerValue: bindable3(() => {
               var _a4;
               return {
                 defaultValue: (_a4 = prop("defaultTriggerValue")) != null ? _a4 : null,
@@ -35949,13 +38454,13 @@ var Corex = (() => {
                 }
               };
             }),
-            pointerRoutingMode: bindable2(() => ({ defaultValue: "interactive" })),
-            instant: bindable2(() => ({ defaultValue: false })),
-            activationDirection: bindable2(() => ({ defaultValue: null })),
-            previousTriggerValue: bindable2(() => ({ defaultValue: null })),
-            transitioning: bindable2(() => ({ defaultValue: false })),
-            viewportRendered: bindable2(() => ({ defaultValue: false })),
-            viewportSize: bindable2(() => ({ defaultValue: null }))
+            pointerRoutingMode: bindable3(() => ({ defaultValue: "interactive" })),
+            instant: bindable3(() => ({ defaultValue: false })),
+            activationDirection: bindable3(() => ({ defaultValue: null })),
+            previousTriggerValue: bindable3(() => ({ defaultValue: null })),
+            transitioning: bindable3(() => ({ defaultValue: false })),
+            viewportRendered: bindable3(() => ({ defaultValue: false })),
+            viewportSize: bindable3(() => ({ defaultValue: null }))
           };
         },
         refs() {
@@ -35967,11 +38472,11 @@ var Corex = (() => {
             positioningOverride: {},
             menubarCloseReason: null,
             pointerType: null,
-            focusMenuFrame: AnimationFrame.create(),
-            returnFocusFrame: AnimationFrame.create(),
+            focusMenuFrame: AnimationFrame3.create(),
+            returnFocusFrame: AnimationFrame3.create(),
             returnFocusEl: null,
-            autoHighlightFrame: AnimationFrame.create(),
-            syncHighlightFrame: AnimationFrame.create(),
+            autoHighlightFrame: AnimationFrame3.create(),
+            syncHighlightFrame: AnimationFrame3.create(),
             cancelEdgeHighlight: null,
             cancelTriggerSwitch: null,
             awaitingViewportSize: false,
@@ -36447,7 +38952,7 @@ var Corex = (() => {
             isSubmenu: ({ context }) => context.get("isSubmenu"),
             isAutoHighlightAlways: ({ prop }) => prop("autoHighlight") === "always",
             isPointerRoutingLocked: ({ refs }) => refs.get("pointerRoutingLocked"),
-            isHighlightedItemEditable: ({ scope, computed }) => isEditableElement(scope.getById(computed("highlightedId"))),
+            isHighlightedItemEditable: ({ scope, computed }) => isEditableElement2(scope.getById(computed("highlightedId"))),
             isOpenControlled: ({ prop }) => prop("open") !== void 0,
             isArrowLeftEvent: ({ event }) => {
               var _a4;
@@ -36472,7 +38977,7 @@ var Corex = (() => {
               const menubarEl = getMenubarEl(scope, (_a4 = prop("menubar")) == null ? void 0 : _a4.rootId);
               if (!menubarEl) return;
               const triggerId = getTriggerId6(scope);
-              return addGlobalEvent(menubarEl, "menubar:open-request", (event) => {
+              return addGlobalEvent2(menubarEl, "menubar:open-request", (event) => {
                 var _a5;
                 if (((_a5 = event.detail) == null ? void 0 : _a5.triggerId) === triggerId) send({
                   type: "OPEN",
@@ -36483,7 +38988,7 @@ var Corex = (() => {
             },
             trackItemsChange({ scope, send, context }) {
               let stopObserving;
-              const frame = raf(() => {
+              const frame = raf2(() => {
                 const listEl = getListEl3(scope, getContentEl7(scope, context.get("triggerValue")));
                 if (!listEl || !getInputEl5(scope)) return;
                 stopObserving = listObserver.observe(listEl, () => send({ type: "ITEMS.CHANGE" }));
@@ -36497,7 +39002,7 @@ var Corex = (() => {
               var _a4;
               const menubarEl = getMenubarEl(scope, (_a4 = prop("menubar")) == null ? void 0 : _a4.rootId);
               if (!menubarEl) return;
-              return addGlobalEvent(menubarEl, "menu:open", (event) => {
+              return addGlobalEvent2(menubarEl, "menu:open", (event) => {
                 var _a5;
                 if (((_a5 = event.detail) == null ? void 0 : _a5.menuId) === scope.id) return;
                 refs.set("menubarCloseReason", "sibling-open");
@@ -36577,10 +39082,10 @@ var Corex = (() => {
               }));
             },
             trackViewportSize(params) {
-              const { context, scope, watchEffect: watchEffect2 } = params;
-              return watchEffect2([() => context.get("triggerValue")], () => {
-                const frame = AnimationFrame.create();
-                const stopObserving = raf(() => {
+              const { context, scope, watchEffect: watchEffect3 } = params;
+              return watchEffect3([() => context.get("triggerValue")], () => {
+                const frame = AnimationFrame3.create();
+                const stopObserving = raf2(() => {
                   const contentEl = getContentEl7(scope, context.get("triggerValue"));
                   const viewportRendered = !!getViewportEl2(scope);
                   context.set("viewportRendered", viewportRendered);
@@ -36599,12 +39104,12 @@ var Corex = (() => {
                 };
               });
             },
-            trackInteractOutside({ refs, scope, prop, context, send, watchEffect: watchEffect2 }) {
+            trackInteractOutside({ refs, scope, prop, context, send, watchEffect: watchEffect3 }) {
               const getLayerEl$1 = () => getLayerEl(scope, context.get("triggerValue"));
               const isWithinAnyContextTrigger = (target) => {
-                return getContextTriggerEls(scope).some((el) => contains(el, target));
+                return getContextTriggerEls(scope).some((el) => contains2(el, target));
               };
-              return watchEffect2([() => prop("modal")], () => {
+              return watchEffect3([() => prop("modal")], () => {
                 const modal = prop("modal") && !refs.get("parent") && !prop("menubar") ? "pointer" : false;
                 return trackPopup(() => getContentEl7(scope, context.get("triggerValue")), () => {
                   var _a4;
@@ -36637,7 +39142,7 @@ var Corex = (() => {
                     onDismiss(details) {
                       const { reason, target } = details;
                       if (reason === "escape-key" && context.get("isSubmenu")) {
-                        if (isEditableElement(target)) send({
+                        if (isEditableElement2(target)) send({
                           type: "ARROW_LEFT",
                           src: "escape-key"
                         });
@@ -36667,7 +39172,7 @@ var Corex = (() => {
               if (!parent) return;
               setParentRoutingLock(parent, true);
               const doc = scope.getDoc();
-              return addGlobalEvent(doc, "pointermove", (e) => {
+              return addGlobalEvent2(doc, "pointermove", (e) => {
                 if (!isWithinPolygon(context.get("intentPolygon"), {
                   x: e.clientX,
                   y: e.clientY
@@ -36697,7 +39202,7 @@ var Corex = (() => {
                 const listEl = getListEl3(scope, getContentEl7(scope, context.get("triggerValue")));
                 scrollToNearest(itemEl, { rootEl: listEl });
               };
-              const rafCleanup = raf(() => {
+              const rafCleanup = raf2(() => {
                 setInteractionModality("virtual");
                 exec();
               });
@@ -36741,7 +39246,7 @@ var Corex = (() => {
               positionerEl == null ? void 0 : positionerEl.style.removeProperty("--y");
             },
             setAnchorPoint({ context, event }) {
-              context.set("anchorPoint", (prev2) => isEqual(prev2, event.point) ? prev2 : event.point);
+              context.set("anchorPoint", (prev2) => isEqual3(prev2, event.point) ? prev2 : event.point);
             },
             setLongPress({ scope, refs, event }) {
               const target = scope.getById(getContextTriggerId(scope, event.value));
@@ -36799,7 +39304,7 @@ var Corex = (() => {
               const itemEl = scope.getById(computed("highlightedId"));
               if (!itemEl || itemEl.dataset.disabled) return;
               const highlightedValue = context.get("highlightedValue");
-              if (isAnchorElement(itemEl)) {
+              if (isAnchorElement2(itemEl)) {
                 const modifiers = getModifierKeys(event.modifiers);
                 (_a4 = prop("navigate")) == null ? void 0 : _a4({
                   value: highlightedValue,
@@ -36822,7 +39327,7 @@ var Corex = (() => {
                   src: "item-select"
                 });
               } else {
-                const win = getWindow(itemEl);
+                const win = getWindow2(itemEl);
                 const init = __spreadValues({
                   bubbles: true,
                   cancelable: true,
@@ -36918,14 +39423,14 @@ var Corex = (() => {
             },
             warnIfFilterInputNotDialog({ prop, scope }) {
               if (prop("popupType") === "dialog") return;
-              raf(() => {
+              raf2(() => {
                 if (!getInputEl5(scope)) return;
                 console.warn("[@zag-js/menu] A menu with a filter input needs `popupType` set to `dialog`.");
               });
             },
             warnIfListMissing({ scope, context }) {
               if (false) return;
-              raf(() => {
+              raf2(() => {
                 const contentEl = getContentEl7(scope, context.get("triggerValue"));
                 if (!contentEl || getListEl3(scope, contentEl)) return;
                 console.warn("[@zag-js/menu] Render the items inside `getListProps()`; the list holds and scrolls them.");
@@ -37010,7 +39515,7 @@ var Corex = (() => {
                 const contentEl = getContentEl7(scope, context.get("triggerValue"));
                 const children = refs.get("children");
                 const activeEl = scope.getActiveElement();
-                const ownsFocus = contains(contentEl, activeEl) && !isTargetWithinMenuTree(activeEl, children);
+                const ownsFocus = contains2(contentEl, activeEl) && !isTargetWithinMenuTree(activeEl, children);
                 const initialFocusEl = getInitialFocus({
                   root: contentEl,
                   getInitialEl: prop("initialFocusEl"),
@@ -37021,7 +39526,7 @@ var Corex = (() => {
                   }
                 });
                 if (!initialFocusEl) return;
-                if (isEditableElement(initialFocusEl)) {
+                if (isEditableElement2(initialFocusEl)) {
                   if (source === "hover") return;
                   if (source === "touch") {
                     contentEl == null ? void 0 : contentEl.focus({ preventScroll: true });
@@ -37257,10 +39762,10 @@ var Corex = (() => {
           });
         }
         initMachine(props) {
-          return new VanillaMachine(machine17, props);
+          return new VanillaMachine2(machine19, withSpecIds("menu", props));
         }
         initApi() {
-          return this.zagConnect(connect17);
+          return this.zagConnect(connect19);
         }
         setChild(child) {
           this.api.setChild(child.machine.service);
@@ -37357,8 +39862,10 @@ var Corex = (() => {
           }
         }
       };
-      MenuHook = createZagLiveHook({
+      MenuHook = zagHook({
         key: "menu",
+        scope: "menu",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           if (el.hasAttribute("data-nested")) {
@@ -37436,16 +39943,9 @@ var Corex = (() => {
             const { open } = event.detail;
             if (menu.api.open !== open) menu.api.setOpen(open);
           });
-          server.add("menu_set_open", (payload) => {
+          server.add("corex:menu:set-open", (payload) => {
             if (!menuSetOpenMatches(el.id, payload)) return;
             menu.api.setOpen(payload.open);
-          });
-          server.add("menu_open", (payload) => {
-            if (!menuSetOpenMatches(el.id, payload)) return;
-            hook.pushEvent("menu_open_response", {
-              id: readPayloadId(payload),
-              open: menu.api.open
-            });
           });
           return menu;
         },
@@ -37475,7 +39975,7 @@ var Corex = (() => {
     machineState: () => machineState,
     syncNumberInputValueInput: () => syncNumberInputValueInput
   });
-  function connect18(service, normalize2) {
+  function connect20(service, normalize2) {
     var _a4;
     const { state: state2, send, prop, scope, computed, context } = service;
     const focused = state2.hasTag("focus");
@@ -37591,7 +40091,7 @@ var Corex = (() => {
           id: getLabelId9(scope),
           htmlFor: getInputId6(scope),
           onClick() {
-            raf(() => {
+            raf2(() => {
               setCaretToEnd(getInputEl6(scope));
             });
           }
@@ -37655,7 +40155,7 @@ var Corex = (() => {
           },
           onInput(event) {
             const selection = recordCursor(event.currentTarget);
-            const src = getInputType(event) === "insertFromPaste" ? "input-paste" : "input-change";
+            const src = getInputType2(event) === "insertFromPaste" ? "input-paste" : "input-change";
             send({
               type: "INPUT.CHANGE",
               value: event.currentTarget.value,
@@ -37710,7 +40210,7 @@ var Corex = (() => {
       getHiddenInputProps() {
         const value = context.get("value");
         const handleChange = (e) => {
-          if (isInternalChangeEvent(getNativeEvent(e)) || disabled || readOnly) return;
+          if (isInternalChangeEvent(getNativeEvent2(e)) || disabled || readOnly) return;
           const next2 = e.currentTarget.valueAsNumber;
           if (Number.isNaN(next2)) send({
             type: "VALUE.CLEAR",
@@ -37736,7 +40236,7 @@ var Corex = (() => {
           defaultValue: value == null ? "" : String(value),
           "aria-hidden": true,
           tabIndex: -1,
-          style: visuallyHiddenStyle,
+          style: visuallyHiddenStyle2,
           onChange: handleChange,
           onInput: handleChange,
           onFocus() {
@@ -37830,7 +40330,7 @@ var Corex = (() => {
             if (disabled || readOnly) return;
             if (!isLeftClick(event)) return;
             const pt2 = getEventPoint(event);
-            const dpr = getWindow(event.currentTarget).devicePixelRatio;
+            const dpr = getWindow2(event.currentTarget).devicePixelRatio;
             pt2.x = pt2.x - roundToDpr(7.5, dpr);
             pt2.y = pt2.y - roundToDpr(7.5, dpr);
             send({
@@ -37838,7 +40338,7 @@ var Corex = (() => {
               point: pt2
             });
             event.preventDefault();
-            raf(() => {
+            raf2(() => {
               setCaretToEnd(getInputEl6(scope));
             });
           },
@@ -37858,7 +40358,7 @@ var Corex = (() => {
             pointerEvents: "none",
             left: "0px",
             top: "0px",
-            zIndex: MAX_Z_INDEX,
+            zIndex: MAX_Z_INDEX2,
             transform: "translate3d(var(--scrubber-x, 0px), var(--scrubber-y, 0px), 0px) scale(var(--scrubber-scale, 1))",
             willChange: "transform"
           }
@@ -37902,7 +40402,7 @@ var Corex = (() => {
   function syncNumberInputValueInput(el, value, notifyForm = false, valueAsNumber) {
     var _a4;
     const valueInput = el.querySelector(
-      partSelector(corexPart("number-input", "value-input"))
+      partSelector(corexPart("number-input", "hidden-input"))
     );
     if (!valueInput) return;
     const step = (_a4 = getNumber(el, "step")) != null ? _a4 : 1;
@@ -37937,22 +40437,12 @@ var Corex = (() => {
     zag.machine.service.send({ type: "VALUE.SET", value: trimmed });
   }
   function numberBindings() {
-    return {
-      bindings: [
-        {
-          prop: "value",
-          attr: "value",
-          defaultAttr: "defaultValue",
-          kind: "number",
-          formFieldSync: true
-        }
-      ]
-    };
+    return requireBindings(SPEC_BINDINGS["number-input"], "number-input");
   }
   function initialDisplayValue(el) {
     var _a4, _b;
     const step = (_a4 = getNumber(el, "step")) != null ? _a4 : 1;
-    const raw = (_b = getBoolean(el, "controlled") || getBoolean(el, "formField") ? getString(el, "value") : getString(el, "defaultValue")) != null ? _b : "";
+    const raw = (_b = el.dataset.value !== void 0 || getBoolean(el, "formField") ? getString(el, "value") : getString(el, "defaultValue")) != null ? _b : "";
     return raw === "" ? "" : numberFormat(step)(raw);
   }
   function bindFormSubmitFlush(el, zag) {
@@ -38022,27 +40512,24 @@ var Corex = (() => {
       dir: getDir(el)
     };
   }
-  var anatomy18, parts20, getInputId6, getLabelId9, getHiddenInputId6, getInputEl6, getIncrementTriggerEl, getDecrementTriggerEl, getScrubberEl, getHiddenInputEl6, dispatchHiddenInputValue, getTriggerEl8, preventTextSelection, getMousemoveValue, defaultTranslations9, createFormatter, createParser, MINUS_SIGNS, FULLWIDTH_DECIMAL, FULLWIDTH_GROUP, normalizeNumberText, parseValue, formatNumber2, formatValue, getDefaultStep, disabledObserver, choose2, not6, and7, createMachine4, machine18, getPressSource, normalizeZero, parts216, NumberInput, NumberInputHook;
+  var anatomy18, parts20, getInputId6, getLabelId9, getHiddenInputId6, getInputEl6, getIncrementTriggerEl, getDecrementTriggerEl, getScrubberEl, getHiddenInputEl6, dispatchHiddenInputValue, getTriggerEl8, preventTextSelection, getMousemoveValue, defaultTranslations9, createFormatter, createParser, MINUS_SIGNS, FULLWIDTH_DECIMAL, FULLWIDTH_GROUP, normalizeNumberText, parseValue, formatNumber2, formatValue, getDefaultStep, disabledObserver, choose2, not6, and7, createMachine5, machine20, getPressSource, normalizeZero, parts216, NumberInput, NumberInputHook;
   var init_number_input = __esm({
     "../priv/static/number-input.mjs"() {
       "use strict";
       init_chunk_QJYK6FGA();
       init_chunk_FJFJYKXU();
-      init_chunk_RNN5POQZ();
-      init_chunk_IIFX4CRV();
-      init_chunk_XWSQJ2K6();
-      init_chunk_MMEKNY5T();
-      init_chunk_OVJO4I7W();
-      init_chunk_DZOOJE2X();
-      init_chunk_744JC3ZM();
+      init_chunk_AWAO67BS();
+      init_chunk_OQYR57F5();
+      init_chunk_5NMYTOUX();
+      init_chunk_AELDXOWT();
+      init_chunk_3VWX5LGG();
+      init_chunk_AYOJ76DH();
       init_chunk_4YBCP5B3();
       init_chunk_WE5UQLGX();
-      init_chunk_Z7OL3SC3();
-      init_chunk_GH2BSGY6();
-      init_chunk_SI5TSDRV();
-      init_chunk_PQOQYG4U();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_C4HPXJE2();
+      init_chunk_HB7DKNR2();
+      init_chunk_WHJHXKLB();
+      init_chunk_RBNUBLEI();
       anatomy18 = createAnatomy("numberInput").parts("root", "label", "input", "control", "valueText", "incrementTrigger", "decrementTrigger", "scrubber", "scrubberCursor", "hiddenInput");
       parts20 = anatomy18.build();
       getInputId6 = (ctx) => {
@@ -38170,8 +40657,8 @@ var Corex = (() => {
         return defaultStep;
       };
       disabledObserver = /* @__PURE__ */ createSharedMutationObserver({ attributeFilter: ["disabled"] });
-      ({ choose: choose2, not: not6, and: and7, createMachine: createMachine4 } = setup());
-      machine18 = createMachine4({
+      ({ choose: choose2, not: not6, and: and7, createMachine: createMachine5 } = setup2());
+      machine20 = createMachine5({
         props({ props }) {
           var _a4, _b, _c, _d, _e, _f;
           const step = getDefaultStep(props.step, props.formatOptions);
@@ -38202,17 +40689,17 @@ var Corex = (() => {
         refs({ prop }) {
           var _a4, _b;
           return {
-            syncFrame: AnimationFrame.create(),
+            syncFrame: AnimationFrame3.create(),
             pressDirection: 1,
             pressPointer: null,
-            focusFrame: AnimationFrame.create(),
+            focusFrame: AnimationFrame3.create(),
             committedValue: (_b = (_a4 = prop("value")) != null ? _a4 : prop("defaultValue")) != null ? _b : null
           };
         },
         exit: ["cancelFrames"],
-        context({ prop, bindable: bindable2, getComputed, getEvent }) {
+        context({ prop, bindable: bindable3, getComputed, getEvent }) {
           return {
-            value: bindable2(() => ({
+            value: bindable3(() => ({
               defaultValue: prop("defaultValue"),
               value: prop("value"),
               onChange(value) {
@@ -38228,24 +40715,24 @@ var Corex = (() => {
                 });
               }
             })),
-            inputValue: bindable2(() => {
+            inputValue: bindable3(() => {
               var _a4;
               return { defaultValue: formatNumber2((_a4 = prop("value")) != null ? _a4 : prop("defaultValue"), createFormatter(prop("locale"), prop("formatOptions"), prop("step")), prop("formatOptions")) };
             }),
-            scrubberCursorPoint: bindable2(() => ({
+            scrubberCursorPoint: bindable3(() => ({
               defaultValue: null,
               hash(value) {
                 return value ? `x:${value.x}, y:${value.y}` : "";
               }
             })),
-            fieldsetDisabled: bindable2(() => ({ defaultValue: false })),
-            cumulativeDelta: bindable2(() => ({ defaultValue: 0 })),
-            platform: bindable2(() => ({ defaultValue: {
+            fieldsetDisabled: bindable3(() => ({ defaultValue: false })),
+            cumulativeDelta: bindable3(() => ({ defaultValue: 0 })),
+            platform: bindable3(() => ({ defaultValue: {
               iPhone: false,
               ios: false,
               supportsPointerLock: false
             } })),
-            visualScale: bindable2(() => ({ defaultValue: 1 }))
+            visualScale: bindable3(() => ({ defaultValue: 1 }))
           };
         },
         computed: {
@@ -38533,7 +41020,7 @@ var Corex = (() => {
                   src: "wheel"
                 });
               }
-              return addDomEvent(inputEl, "wheel", onWheel, { passive: false });
+              return addDomEvent2(inputEl, "wheel", onWheel, { passive: false });
             },
             trackVisualViewport({ scope, context }) {
               const vV = scope.getWin().visualViewport;
@@ -38542,7 +41029,7 @@ var Corex = (() => {
                 context.set("visualScale", vV.scale);
               }
               onResize();
-              return addDomEvent(vV, "resize", onResize);
+              return addDomEvent2(vV, "resize", onResize);
             },
             activatePointerLock({ scope }) {
               if (isSafari()) return;
@@ -38579,7 +41066,7 @@ var Corex = (() => {
                   src: "scrub"
                 });
               }
-              return callAll(addDomEvent(doc, "mousemove", onMousemove, false), addDomEvent(doc, "mouseup", onMouseup, false));
+              return callAll(addDomEvent2(doc, "mousemove", onMousemove, false), addDomEvent2(doc, "mouseup", onMouseup, false));
             }
           },
           actions: {
@@ -38798,10 +41285,10 @@ var Corex = (() => {
       parts216 = anatomy18.build();
       NumberInput = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine18, props);
+          return new VanillaMachine2(machine20, withSpecIds("number-input", props));
         }
         initApi() {
-          return this.zagConnect(connect18);
+          return this.zagConnect(connect20);
         }
         render() {
           var _a4, _b, _c;
@@ -38832,8 +41319,10 @@ var Corex = (() => {
           if (decrementEl) this.spreadProps(decrementEl, this.api.getDecrementTriggerProps());
           const incrementEl = this.queryPart(parts216.incrementTrigger);
           if (incrementEl) this.spreadProps(incrementEl, this.api.getIncrementTriggerProps());
-          const valueInputEl = this.queryPart(corexPart("number-input", "value-input"));
-          if (valueInputEl instanceof HTMLInputElement) {
+          const hiddenInputEl = this.queryPart(
+            corexPart("number-input", "hidden-input")
+          );
+          if (hiddenInputEl instanceof HTMLInputElement) {
             const step = (_b = getNumber(this.el, "step")) != null ? _b : 1;
             const submit = resolveNumberInputSubmitValue(
               (_c = this.api.value) != null ? _c : void 0,
@@ -38841,18 +41330,19 @@ var Corex = (() => {
               step
             );
             syncHiddenInputValue(
-              valueInputEl,
+              hiddenInputEl,
               this.el,
               submit,
               (el, props) => this.spreadProps(el, props),
-              {}
+              this.api.getHiddenInputProps()
             );
           }
         }
       };
-      NumberInputHook = createZagLiveHook({
+      NumberInputHook = zagHook({
         key: "numberInput",
-        controlledKeys: ["value", "defaultValue"],
+        scope: "number-input",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           hook.fieldTouched = getBoolean(el, "fieldUsed") === true;
@@ -38867,10 +41357,10 @@ var Corex = (() => {
               respondTo,
               canPushServer: canPush(),
               pushEvent,
-              serverEventName: "number_input_state_response",
+              serverEventName: "corex:number-input:state-response",
               serverPayload: __spreadValues({ id: el.id }, snapshot),
               el,
-              domEventName: "number-input-state",
+              domEventName: "corex:number-input:state",
               domDetail: __spreadValues({ id: el.id }, snapshot)
             });
           };
@@ -38901,37 +41391,37 @@ var Corex = (() => {
           dom2.add("corex:number-input:state", (event) => {
             emitState(parseRespondTo(event.detail));
           });
-          server.add("number_input_set_value", (payload) => {
+          server.add("corex:number-input:set-value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             if (typeof payload.value === "number" && !Number.isNaN(payload.value)) {
               setZagValue(zag, payload.value);
             }
           });
-          server.add("number_input_clear_value", (payload) => {
+          server.add("corex:number-input:clear-value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.clearValue();
           });
-          server.add("number_input_increment", (payload) => {
+          server.add("corex:number-input:increment", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.increment();
           });
-          server.add("number_input_decrement", (payload) => {
+          server.add("corex:number-input:decrement", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.decrement();
           });
-          server.add("number_input_set_to_min", (payload) => {
+          server.add("corex:number-input:set-to-min", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.setToMin();
           });
-          server.add("number_input_set_to_max", (payload) => {
+          server.add("corex:number-input:set-to-max", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.setToMax();
           });
-          server.add("number_input_focus", (payload) => {
+          server.add("corex:number-input:focus", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.focus();
           });
-          server.add("number_input_state", (payload) => {
+          server.add("corex:number-input:state", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             emitState(parseRespondTo(payload));
           });
@@ -38947,7 +41437,7 @@ var Corex = (() => {
           );
           syncNumberInputValueInput(el, zag.api.formattedValue, false, (_b = zag.api.value) != null ? _b : void 0);
           const valueInput = el.querySelector(
-            partSelector(corexPart("number-input", "value-input"))
+            partSelector(corexPart("number-input", "hidden-input"))
           );
           if (valueInput) {
             syncFormInput(valueInput, () => initialSubmit);
@@ -38984,7 +41474,7 @@ var Corex = (() => {
     readPayloadPage: () => readPayloadPage,
     readPayloadPageSize: () => readPayloadPageSize
   });
-  function connect19(service, normalize2) {
+  function connect21(service, normalize2) {
     const { send, scope, prop, computed, context } = service;
     const totalPages = computed("totalPages");
     const page = context.get("page");
@@ -39199,7 +41689,7 @@ var Corex = (() => {
     return props;
   }
   function corexPaginationConnect(service, normalize2) {
-    const api = connect19(service, normalize2);
+    const api = connect21(service, normalize2);
     return __spreadProps(__spreadValues({}, api), {
       getPreviousTriggerProps() {
         return adjustDeadLinkTriggerProps(api.getPreviousTriggerProps());
@@ -39299,12 +41789,10 @@ var Corex = (() => {
     var _a4, _b;
     const triggerType = (_a4 = getString(el, "type", ["button", "link"])) != null ? _a4 : "button";
     const count = (_b = getNumber(el, "count")) != null ? _b : 0;
-    return {
-      id: el.id,
+    return __spreadProps(__spreadValues({
+      id: el.id
+    }, specBind("pagination", el, SPEC_BINDINGS["pagination"])), {
       count,
-      siblingCount: getNumber(el, "siblingCount"),
-      boundaryCount: getNumber(el, "boundaryCount"),
-      dir: getDir(el),
       type: triggerType,
       translations: uniquePaginationTranslations(el, parsePaginationTranslations(el)),
       getPageUrl: buildGetPageUrl(el),
@@ -39328,31 +41816,23 @@ var Corex = (() => {
           clientEventName: getString(el, "onPageSizeChangeClient")
         });
       }
-    };
-  }
-  function buildPaginationProps(el, pushEvent, canPush) {
-    var _a4, _b;
-    const controlled = getBoolean(el, "controlled");
-    const controlledPageSize = getBoolean(el, "controlledPageSize");
-    return __spreadValues(__spreadValues(__spreadValues({}, paginationPropsBase(el, pushEvent, canPush)), controlled ? { page: getNumber(el, "page") } : { defaultPage: (_a4 = getNumber(el, "defaultPage")) != null ? _a4 : getNumber(el, "page") }), controlledPageSize ? { pageSize: getNumber(el, "pageSize") } : {
-      defaultPageSize: (_b = getNumber(el, "defaultPageSize")) != null ? _b : getNumber(el, "pageSize")
     });
   }
+  function buildPaginationProps(el, pushEvent, canPush) {
+    return paginationPropsBase(el, pushEvent, canPush);
+  }
   function buildPaginationPropsForUpdate(el, pushEvent, canPush) {
-    const controlled = getBoolean(el, "controlled");
-    const controlledPageSize = getBoolean(el, "controlledPageSize");
     const base = paginationPropsBase(el, pushEvent, canPush);
     delete base.onPageChange;
     delete base.onPageSizeChange;
-    return __spreadValues(__spreadValues(__spreadValues({}, base), controlled ? { page: getNumber(el, "page") } : {}), controlledPageSize ? { pageSize: getNumber(el, "pageSize") } : {});
+    return base;
   }
-  var anatomy19, parts21, getItemId6, defaultTranslations10, range, transform, ELLIPSIS, getRange, getTransformedRange, machine19, clampPage, parts217, Pagination, PaginationHook;
+  var anatomy19, parts21, getItemId6, defaultTranslations10, range, transform, ELLIPSIS, getRange, getTransformedRange, machine21, clampPage, parts217, Pagination, PaginationHook;
   var init_pagination = __esm({
     "../priv/static/pagination.mjs"() {
       "use strict";
-      init_chunk_C6S26R7F();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_ORB3TABY();
+      init_chunk_RBNUBLEI();
       anatomy19 = createAnatomy("pagination").parts("root", "item", "ellipsis", "firstTrigger", "previousTrigger", "nextTrigger", "lastTrigger");
       parts21 = anatomy19.build();
       getItemId6 = (ctx, page) => {
@@ -39421,7 +41901,7 @@ var Corex = (() => {
         return pages;
       };
       getTransformedRange = (ctx) => transform(getRange(ctx));
-      machine19 = createMachine({
+      machine21 = createMachine2({
         props({ props }) {
           return __spreadValues({
             defaultPageSize: 10,
@@ -39435,9 +41915,9 @@ var Corex = (() => {
         initialState() {
           return "idle";
         },
-        context({ prop, bindable: bindable2, getContext, getEvent }) {
+        context({ prop, bindable: bindable3, getContext, getEvent }) {
           return {
-            page: bindable2(() => ({
+            page: bindable3(() => ({
               value: prop("page"),
               defaultValue: prop("defaultPage"),
               onChange(value) {
@@ -39451,7 +41931,7 @@ var Corex = (() => {
                 });
               }
             })),
-            pageSize: bindable2(() => ({
+            pageSize: bindable3(() => ({
               value: prop("pageSize"),
               defaultValue: prop("defaultPageSize"),
               onChange(value) {
@@ -39547,7 +42027,7 @@ var Corex = (() => {
       parts217 = anatomy19.build();
       Pagination = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine19, props);
+          return new VanillaMachine2(machine21, withSpecIds("pagination", props));
         }
         initApi() {
           return this.zagConnect(corexPaginationConnect);
@@ -39620,8 +42100,10 @@ var Corex = (() => {
           }
         }
       };
-      PaginationHook = createZagLiveHook({
+      PaginationHook = zagHook({
         key: "pagination",
+        scope: "pagination",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           const pushEvent = hook.pushEvent.bind(hook);
@@ -39649,29 +42131,29 @@ var Corex = (() => {
           dom2.add("corex:pagination:go-to-last-page", () => {
             pagination.api.goToLastPage();
           });
-          server.add("pagination_set_page", (payload) => {
+          server.add("corex:pagination:set-page", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             const page = readPayloadPage(payload);
             if (page != null) pagination.api.setPage(page);
           });
-          server.add("pagination_set_page_size", (payload) => {
+          server.add("corex:pagination:set-page-size", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             const pageSize = readPayloadPageSize(payload);
             if (pageSize != null) pagination.api.setPageSize(pageSize);
           });
-          server.add("pagination_go_to_next_page", (payload) => {
+          server.add("corex:pagination:go-to-next-page", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             pagination.api.goToNextPage();
           });
-          server.add("pagination_go_to_prev_page", (payload) => {
+          server.add("corex:pagination:go-to-prev-page", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             pagination.api.goToPreviousPage();
           });
-          server.add("pagination_go_to_first_page", (payload) => {
+          server.add("corex:pagination:go-to-first-page", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             pagination.api.goToFirstPage();
           });
-          server.add("pagination_go_to_last_page", (payload) => {
+          server.add("corex:pagination:go-to-last-page", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             pagination.api.goToLastPage();
           });
@@ -39692,7 +42174,7 @@ var Corex = (() => {
     PasswordInput: () => PasswordInputHook,
     visibilityChangePayload: () => visibilityChangePayload
   });
-  function connect20(service, normalize2) {
+  function connect22(service, normalize2) {
     const { scope, prop, context, send } = service;
     const visible = context.get("visible");
     const capsLock = context.get("capsLock");
@@ -39814,7 +42296,7 @@ var Corex = (() => {
             });
           },
           onClick(event) {
-            if (!isVirtualClick(getNativeEvent(event))) return;
+            if (!isVirtualClick(getNativeEvent2(event))) return;
             if (disabled) return;
             send({
               type: "TRIGGER.CLICK",
@@ -39858,12 +42340,11 @@ var Corex = (() => {
   function visibilityChangePayload(el, details) {
     return { id: el.id, visible: details.visible };
   }
-  var anatomy20, parts30, getInputId7, getInputEl7, defaultTranslations11, passwordManagerProps, machine20, parts218, PasswordInput, PasswordInputHook;
+  var anatomy20, parts30, getInputId7, getInputEl7, defaultTranslations11, passwordManagerProps, machine22, parts218, PasswordInput, PasswordInputHook;
   var init_password_input = __esm({
     "../priv/static/password-input.mjs"() {
       "use strict";
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_RBNUBLEI();
       anatomy20 = createAnatomy("password-input").parts("root", "input", "label", "control", "indicator", "visibilityTrigger");
       parts30 = anatomy20.build();
       getInputId7 = (ctx) => {
@@ -39879,7 +42360,7 @@ var Corex = (() => {
         "data-form-type": "other",
         "data-protonpass-ignore": "true"
       };
-      machine20 = createMachine({
+      machine22 = createMachine2({
         props({ props }) {
           var _a4, _b, _c, _d;
           return __spreadProps(__spreadValues({
@@ -39894,13 +42375,13 @@ var Corex = (() => {
             readOnly: props.readOnly || ((_d = props.field) == null ? void 0 : _d.readOnly)
           });
         },
-        context({ prop, bindable: bindable2 }) {
+        context({ prop, bindable: bindable3 }) {
           return {
-            visible: bindable2(() => ({
+            visible: bindable3(() => ({
               value: prop("visible"),
               defaultValue: prop("defaultVisible")
             })),
-            capsLock: bindable2(() => ({ defaultValue: false }))
+            capsLock: bindable3(() => ({ defaultValue: false }))
           };
         },
         initialState() {
@@ -39953,16 +42434,16 @@ var Corex = (() => {
               var _a4;
               const form = (_a4 = getInputEl7(scope)) == null ? void 0 : _a4.form;
               if (!form) return;
-              const cleanups = [addGlobalEvent(form, "submit", () => {
+              const cleanups = [addGlobalEvent2(form, "submit", () => {
                 send({ type: "FORM.SUBMIT" });
-              }), addGlobalEvent(form, "reset", (event) => {
+              }), addGlobalEvent2(form, "reset", (event) => {
                 if (event.defaultPrevented) return;
                 send({ type: "FORM.RESET" });
               })];
               return () => cleanups.forEach((cleanup) => cleanup());
             },
             trackPageHide({ scope, send }) {
-              return addGlobalEvent(scope.getWin(), "pagehide", () => {
+              return addGlobalEvent2(scope.getWin(), "pagehide", () => {
                 send({ type: "PAGE.HIDE" });
               });
             }
@@ -39972,10 +42453,10 @@ var Corex = (() => {
       parts218 = anatomy20.build();
       PasswordInput = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine20, props);
+          return new VanillaMachine2(machine22, withSpecIds("password-input", props));
         }
         initApi() {
-          return this.zagConnect(connect20);
+          return this.zagConnect(connect22);
         }
         render() {
           var _a4;
@@ -39993,14 +42474,17 @@ var Corex = (() => {
           if (indicatorEl) this.spreadProps(indicatorEl, this.api.getIndicatorProps());
         }
       };
-      PasswordInputHook = createZagLiveHook({
+      PasswordInputHook = zagHook({
         key: "passwordInput",
+        scope: "password-input",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           const pushEvent = hook.pushEvent.bind(hook);
           const canPush = () => canPushEvent(hook.liveSocket);
-          const zag = new PasswordInput(el, {
-            id: el.id,
+          const zag = new PasswordInput(el, __spreadProps(__spreadValues({
+            id: el.id
+          }, specBind("password-input", el, SPEC_BINDINGS["password-input"])), {
             defaultVisible: getBoolean(el, "defaultVisible"),
             disabled: getBoolean(el, "disabled"),
             invalid: getBoolean(el, "invalid"),
@@ -40020,7 +42504,7 @@ var Corex = (() => {
                 clientEventName: getString(el, "onVisibilityChangeClient")
               });
             }
-          });
+          }));
           hook.handlers = [];
           dom2.add("corex:password-input:set-visible", (event) => {
             var _a4;
@@ -40033,16 +42517,16 @@ var Corex = (() => {
           dom2.add("corex:password-input:focus", () => {
             zag.api.focus();
           });
-          server.add("password_input_set_visible", (payload) => {
+          server.add("corex:password-input:set-visible", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             const vis = readPayloadVisible(payload);
             if (typeof vis === "boolean") zag.api.setVisible(vis);
           });
-          server.add("password_input_toggle_visible", (payload) => {
+          server.add("corex:password-input:toggle-visible", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.toggleVisible();
           });
-          server.add("password_input_focus", (payload) => {
+          server.add("corex:password-input:focus", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.focus();
           });
@@ -40050,15 +42534,16 @@ var Corex = (() => {
         },
         update(hook, zag) {
           const el = hook.el;
-          zag.updateProps({
-            id: el.id,
+          zag.updateProps(__spreadProps(__spreadValues({
+            id: el.id
+          }, specBind("password-input", el, SPEC_BINDINGS["password-input"])), {
             disabled: getBoolean(el, "disabled"),
             invalid: getBoolean(el, "invalid"),
             readOnly: getBoolean(el, "readonly"),
             required: getBoolean(el, "required"),
             name: getString(el, "name"),
             dir: getDir(el)
-          });
+          }));
         }
       });
     }
@@ -40097,7 +42582,7 @@ var Corex = (() => {
     var _a4;
     return `${pattern ? "." : (_a4 = CHAR_PATTERN[type]) != null ? _a4 : "."}{${length}}`;
   }
-  function connect21(service, normalize2) {
+  function connect23(service, normalize2) {
     const { send, context, computed, prop, scope } = service;
     const complete = computed("isValueComplete");
     const disabled = !!prop("disabled") || context.get("fieldsetDisabled");
@@ -40141,7 +42626,7 @@ var Corex = (() => {
       valueAsString: computed("valueAsString"),
       complete,
       setValue(value) {
-        if (!Array.isArray(value)) invariant("[pin-input/setValue] value must be an array");
+        if (!Array.isArray(value)) invariant2("[pin-input/setValue] value must be an array");
         send({
           type: "VALUE.SET",
           value,
@@ -40196,7 +42681,7 @@ var Corex = (() => {
           required,
           name: prop("name"),
           form: prop("form"),
-          style: visuallyHiddenStyle,
+          style: visuallyHiddenStyle2,
           minLength: valueLength,
           maxLength: valueLength,
           pattern: getPattern(valueLength, prop("validationType"), prop("pattern")),
@@ -40252,7 +42737,7 @@ var Corex = (() => {
           onBeforeInput(event) {
             var _a5;
             try {
-              const evt = getNativeEvent(event);
+              const evt = getNativeEvent2(event);
               if (((_a5 = evt.inputType) == null ? void 0 : _a5.startsWith("delete")) || evt.isComposing && !isAndroid()) return;
               const rawValue = getBeforeInputValue(event);
               const value = normalizeText(service, rawValue);
@@ -40269,7 +42754,7 @@ var Corex = (() => {
             }
           },
           onChange(event) {
-            const evt = getNativeEvent(event);
+            const evt = getNativeEvent2(event);
             const { value } = event.currentTarget;
             if (evt.isComposing && !isAndroid()) return;
             if (evt.inputType === "insertFromPaste") {
@@ -40329,16 +42814,16 @@ var Corex = (() => {
           onKeyDown(event) {
             if (event.defaultPrevented) return;
             if (isComposingEvent(event)) return;
-            const key2 = getEventKey(event, {
+            const key3 = getEventKey(event, {
               dir: prop("dir"),
               orientation: "horizontal"
             });
-            if ((event.ctrlKey || event.metaKey) && !event.altKey && (key2 === "ArrowLeft" || key2 === "ArrowRight")) {
+            if ((event.ctrlKey || event.metaKey) && !event.altKey && (key3 === "ArrowLeft" || key3 === "ArrowRight")) {
               event.preventDefault();
-              send({ type: key2 === "ArrowLeft" ? "INPUT.FOCUS_FIRST" : "INPUT.FOCUS_LAST" });
+              send({ type: key3 === "ArrowLeft" ? "INPUT.FOCUS_FIRST" : "INPUT.FOCUS_LAST" });
               return;
             }
-            if (key2 === "Backspace" && (event.metaKey || event.ctrlKey || event.altKey)) {
+            if (key3 === "Backspace" && (event.metaKey || event.ctrlKey || event.altKey)) {
               event.preventDefault();
               if (!readOnly) send({
                 type: "INPUT.DELETE_TO_START",
@@ -40386,7 +42871,7 @@ var Corex = (() => {
               ArrowDown() {
                 send({ type: "INPUT.FOCUS_LAST" });
               }
-            }[key2];
+            }[key3];
             if (exec) {
               exec(event);
               event.preventDefault();
@@ -40462,6 +42947,13 @@ var Corex = (() => {
     while (copy.length < count) copy.push("");
     return copy.slice(0, count);
   }
+  function getJsonStringList(el, datasetKey) {
+    const raw = el.dataset[datasetKey];
+    if (raw === void 0) return void 0;
+    if (!raw || raw.trim() === "") return [];
+    if (!raw.trim().startsWith("[")) return void 0;
+    return parseDatasetValueList(raw);
+  }
   function readPinValueList(el, datasetKey, count) {
     const json = getJsonStringList(el, datasetKey);
     if (json !== void 0) return padToCount(json, count);
@@ -40475,28 +42967,14 @@ var Corex = (() => {
     return readPinValueList(el, "defaultValue", count);
   }
   function padStringListBinding(el, count) {
-    const binding = mountStringListBinding(el);
+    var _a4, _b;
+    const binding = bindProps(el, BINDINGS7);
     if ("value" in binding) {
-      return { value: padToCount(binding.value, count) };
+      return { value: padToCount((_a4 = binding.value) != null ? _a4 : [], count) };
     }
-    return { defaultValue: padToCount(binding.defaultValue, count) };
+    return { defaultValue: padToCount((_b = binding.defaultValue) != null ? _b : [], count) };
   }
   function syncPinInputFormForPhoenix(el, values, onTouched, opts = {}) {
-    var _a4;
-    const submitName = getString(el, "submitName");
-    const count = (_a4 = getNumber(el, "count")) != null ? _a4 : 0;
-    const fieldTouched = isFormFieldUsed(el, opts.fieldTouched === true);
-    if (submitName) {
-      setArrayValues(el, values, {
-        onTouched,
-        scope: "pin-input",
-        submitName,
-        fixedLength: count,
-        notifyLiveView: opts.notifyLiveView,
-        fieldTouched
-      });
-      return;
-    }
     const hiddenInput2 = el.querySelector(
       partSelector(corexPart("pin-input", "hidden-input"))
     );
@@ -40512,7 +42990,6 @@ var Corex = (() => {
     setScalarValue(hiddenInput2, values.join(""), { onTouched });
   }
   function zagNameForForm2(el) {
-    if (getString(el, "submitName")) return void 0;
     return getString(el, "name");
   }
   function sameStringList2(a, b) {
@@ -40532,7 +43009,7 @@ var Corex = (() => {
       mask: getBoolean(el, "mask"),
       otp: getBoolean(el, "otp"),
       name: zagNameForForm2(el),
-      form: getString(el, "submitName") ? void 0 : getString(el, "form"),
+      form: getString(el, "form"),
       dir: getDir(el),
       validationType: getString(el, "type"),
       onValueChange: (details) => {
@@ -40586,18 +43063,15 @@ var Corex = (() => {
       }
     });
   }
-  var anatomy21, parts31, getRootId, getInputId8, getHiddenInputId7, getLabelId10, getInputEls2, getInputElAtIndex, getFirstInputEl, getHiddenInputEl7, setInputValue, REGEX, CHAR_PATTERN, defaultTranslations12, choose3, createMachine5, machine21, isComplete, parts219, PinInput, PinInputHook;
+  var anatomy21, parts31, getRootId, getInputId8, getHiddenInputId7, getLabelId10, getInputEls2, getInputElAtIndex, getFirstInputEl, getHiddenInputEl7, setInputValue, REGEX, CHAR_PATTERN, defaultTranslations12, choose3, createMachine6, machine23, isComplete, parts219, PinInput, BINDINGS7, PinInputHook;
   var init_pin_input = __esm({
     "../priv/static/pin-input.mjs"() {
       "use strict";
-      init_chunk_VGUWRO4T();
-      init_chunk_744JC3ZM();
-      init_chunk_PDUCMOD3();
-      init_chunk_Z7OL3SC3();
-      init_chunk_GH2BSGY6();
-      init_chunk_SI5TSDRV();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_AYOJ76DH();
+      init_chunk_57I6UAAW();
+      init_chunk_C4HPXJE2();
+      init_chunk_HB7DKNR2();
+      init_chunk_RBNUBLEI();
       anatomy21 = createAnatomy("pinInput").parts("root", "label", "input", "control", "hiddenInput");
       parts31 = anatomy21.build();
       getRootId = (ctx) => {
@@ -40637,8 +43111,8 @@ var Corex = (() => {
         alphanumeric: "[a-zA-Z0-9]"
       };
       defaultTranslations12 = { inputLabel: (index, length) => `pin code ${index + 1} of ${length}` };
-      ({ choose: choose3, createMachine: createMachine5 } = setup());
-      machine21 = createMachine5({
+      ({ choose: choose3, createMachine: createMachine6 } = setup2());
+      machine23 = createMachine6({
         props({ props }) {
           var _a4, _b, _c, _d;
           ensureProps(props, ["count"], "pin-input");
@@ -40656,14 +43130,14 @@ var Corex = (() => {
         initialState() {
           return "idle";
         },
-        context({ prop, bindable: bindable2, getEvent, getRefs }) {
+        context({ prop, bindable: bindable3, getEvent, getRefs }) {
           return {
-            value: bindable2(() => {
+            value: bindable3(() => {
               var _a4;
               return {
                 value: prop("value") ? fill(prop("value"), prop("count")) : void 0,
                 defaultValue: fill((_a4 = prop("defaultValue")) != null ? _a4 : [], prop("count")),
-                isEqual,
+                isEqual: isEqual3,
                 onChange(value) {
                   var _a5, _b, _c;
                   const reason = (_a5 = getRefs().get("frameReason")) != null ? _a5 : getEvent().src;
@@ -40677,19 +43151,19 @@ var Corex = (() => {
                 }
               };
             }),
-            focusedIndex: bindable2(() => ({
+            focusedIndex: bindable3(() => ({
               sync: true,
               defaultValue: -1
             })),
-            fieldsetDisabled: bindable2(() => ({ defaultValue: false }))
+            fieldsetDisabled: bindable3(() => ({ defaultValue: false }))
           };
         },
         refs() {
           return {
             frameReason: null,
-            pasteFrame: AnimationFrame.create(),
-            pasteFocusFrame: AnimationFrame.create(),
-            selectFrame: AnimationFrame.create()
+            pasteFrame: AnimationFrame3.create(),
+            pasteFocusFrame: AnimationFrame3.create(),
+            selectFrame: AnimationFrame3.create()
           };
         },
         computed: {
@@ -40795,7 +43269,7 @@ var Corex = (() => {
             warnOnCountMismatch({ scope, prop }) {
               const inputEls = getInputEls2(scope);
               const count = prop("count");
-              warn(inputEls.length > 0 && inputEls.length !== count, `[zag-js/pin-input] \`count\` is ${count} but ${inputEls.length} inputs were rendered`);
+              warn2(inputEls.length > 0 && inputEls.length !== count, `[zag-js/pin-input] \`count\` is ${count} but ${inputEls.length} inputs were rendered`);
             },
             focusInput({ context, scope }) {
               const focusedIndex = context.get("focusedIndex");
@@ -40868,7 +43342,7 @@ var Corex = (() => {
                 const chars = Array.from(event.value).slice(0, value.length - startIndex);
                 value.splice(startIndex, chars.length, ...chars);
                 const wasComplete = computed("isValueComplete");
-                const sameCode = isEqual(value, computed("slotValues"));
+                const sameCode = isEqual3(value, computed("slotValues"));
                 refs.set("frameReason", event.src);
                 flush(() => {
                   context.set("value", value);
@@ -40954,10 +43428,10 @@ var Corex = (() => {
       parts219 = anatomy21.build();
       PinInput = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine21, props);
+          return new VanillaMachine2(machine23, withSpecIds("pin-input", props));
         }
         initApi() {
-          return this.zagConnect(connect21);
+          return this.zagConnect(connect23);
         }
         render() {
           var _a4, _b, _c, _d, _e;
@@ -40974,12 +43448,7 @@ var Corex = (() => {
               (el, props) => this.spreadProps(el, props),
               this.api.getHiddenInputProps()
             );
-            if (getString(this.el, "submitName")) {
-              hiddenInputEl.removeAttribute("name");
-              hiddenInputEl.removeAttribute("form");
-            }
           }
-          stripZagSubmitNames(this.el, "pin-input", ["hidden-input", "input"]);
           const controlEl = this.queryPart(parts219.control);
           if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
           const inputEls = Array.from(this.el.querySelectorAll(partSelector(parts219.input)));
@@ -40993,9 +43462,11 @@ var Corex = (() => {
           }
         }
       };
-      PinInputHook = createZagLiveHook({
+      BINDINGS7 = requireBindings(SPEC_BINDINGS["pin-input"], "pin-input");
+      PinInputHook = zagHook({
         key: "pinInput",
-        controlledKeys: ["value"],
+        scope: "pin-input",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           var _a4;
           const el = hook.el;
@@ -41030,10 +43501,10 @@ var Corex = (() => {
               respondTo,
               canPushServer: canPush(),
               pushEvent,
-              serverEventName: "pin_input_value_response",
+              serverEventName: "corex:pin-input:value-response",
               serverPayload: { id: el.id, value, valueAsString },
               el,
-              domEventName: "pin-input-value",
+              domEventName: "corex:pin-input:value",
               domDetail: { id: el.id, value, valueAsString }
             });
           };
@@ -41065,15 +43536,15 @@ var Corex = (() => {
           dom2.add("corex:pin-input:value", (event) => {
             emitValue(parseRespondTo(event.detail));
           });
-          server.add("pin_input_set_value", (payload) => {
+          server.add("corex:pin-input:set-value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             if (Array.isArray(payload.value)) zag.api.setValue(payload.value);
           });
-          server.add("pin_input_clear", (payload) => {
+          server.add("corex:pin-input:clear", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             clearAndSync();
           });
-          server.add("pin_input_value", (payload) => {
+          server.add("corex:pin-input:value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             emitValue(parseRespondTo(payload));
           });
@@ -41086,14 +43557,14 @@ var Corex = (() => {
           });
         },
         update(hook, zag) {
-          var _a4;
+          var _a4, _b;
           const el = hook.el;
           if (getBoolean(el, "fieldUsed")) {
             hook.fieldTouched = true;
             hook.hasEdited = true;
           }
           const count = (_a4 = getNumber(el, "count")) != null ? _a4 : 0;
-          const valuePatch = readUpdatedServerStringList(el, hook.beforeAttrs);
+          const valuePatch = readUpdatedProps(el, BINDINGS7, hook.beforeAttrs);
           const pinFocused = el.contains(document.activeElement);
           zag.updateProps(__spreadValues({
             id: el.id,
@@ -41105,10 +43576,10 @@ var Corex = (() => {
             mask: getBoolean(el, "mask"),
             otp: getBoolean(el, "otp"),
             name: zagNameForForm2(el),
-            form: getString(el, "submitName") ? void 0 : getString(el, "form"),
+            form: getString(el, "form"),
             dir: getDir(el),
             validationType: getString(el, "type")
-          }, valuePatch.value !== void 0 && !pinFocused ? { value: padToCount(valuePatch.value, count) } : {}));
+          }, valuePatch.value !== void 0 && !pinFocused ? { value: padToCount((_b = valuePatch.value) != null ? _b : [], count) } : {}));
           syncPinInputFormForPhoenix(el, zag.api.value, void 0, {
             notifyLiveView: false,
             fieldTouched: hook.fieldTouched === true
@@ -41130,7 +43601,7 @@ var Corex = (() => {
     RadioGroup: () => RadioGroupHook,
     valueChangePayload: () => valueChangePayload2
   });
-  function connect22(service, normalize2) {
+  function connect24(service, normalize2) {
     const { context, send, computed, prop, scope } = service;
     const rendered = context.get("rendered");
     const groupDisabled = computed("isDisabled");
@@ -41193,7 +43664,7 @@ var Corex = (() => {
       getRootProps() {
         var _a4, _b, _c;
         const rootState = getRootState();
-        return normalize2.element(__spreadProps(__spreadValues({}, parts34.root.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts33.root.attrs(scope.id)), {
           role: "radiogroup",
           "aria-labelledby": (_b = (_a4 = prop("field")) == null ? void 0 : _a4.labelId) != null ? _b : rendered.label ? getLabelId11(scope) : void 0,
           "aria-describedby": (_c = prop("field")) == null ? void 0 : _c.ariaDescribedby,
@@ -41209,7 +43680,7 @@ var Corex = (() => {
         }));
       },
       getLabelProps() {
-        return normalize2.element(__spreadProps(__spreadValues({}, parts34.label.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts33.label.attrs(scope.id)), {
           dir: prop("dir"),
           "data-orientation": prop("orientation"),
           "data-disabled": dataAttr(groupDisabled),
@@ -41222,7 +43693,7 @@ var Corex = (() => {
       getItemState,
       getItemProps(props) {
         const itemState = getItemState(props);
-        return normalize2.label(__spreadProps(__spreadValues(__spreadProps(__spreadValues({}, parts34.item.attrs(scope.id)), {
+        return normalize2.label(__spreadProps(__spreadValues(__spreadProps(__spreadValues({}, parts33.item.attrs(scope.id)), {
           dir: prop("dir"),
           id: getItemId7(scope, props.value),
           "data-value": props.value,
@@ -41260,14 +43731,14 @@ var Corex = (() => {
         }));
       },
       getItemTextProps(props) {
-        return normalize2.element(__spreadValues(__spreadProps(__spreadValues({}, parts34.itemText.attrs(scope.id)), {
+        return normalize2.element(__spreadValues(__spreadProps(__spreadValues({}, parts33.itemText.attrs(scope.id)), {
           dir: prop("dir"),
           id: getItemLabelId(scope, props.value)
         }), getItemDataAttrs(props)));
       },
       getItemControlProps(props) {
         const itemState = getItemState(props);
-        return normalize2.element(__spreadValues(__spreadProps(__spreadValues({}, parts34.itemControl.attrs(scope.id)), {
+        return normalize2.element(__spreadValues(__spreadProps(__spreadValues({}, parts33.itemControl.attrs(scope.id)), {
           dir: prop("dir"),
           "data-active": dataAttr(itemState.active),
           "aria-hidden": true
@@ -41275,7 +43746,7 @@ var Corex = (() => {
       },
       getItemHiddenInputProps(props) {
         const itemState = getItemState(props);
-        return normalize2.input(__spreadProps(__spreadValues({}, parts34.hiddenInput.attrs(scope.id)), {
+        return normalize2.input(__spreadProps(__spreadValues({}, parts33.hiddenInput.attrs(scope.id)), {
           id: getItemHiddenInputId(scope, props.value),
           type: "radio",
           name: prop("name") || prop("id"),
@@ -41285,7 +43756,7 @@ var Corex = (() => {
           "aria-labelledby": getItemLabelId(scope, props.value),
           "aria-invalid": itemState.invalid || void 0,
           onClick(event) {
-            if (isInternalChangeEvent(getNativeEvent(event))) return;
+            if (isInternalChangeEvent(getNativeEvent2(event))) return;
             if (readOnly) {
               event.preventDefault();
               return;
@@ -41319,7 +43790,7 @@ var Corex = (() => {
           },
           disabled: itemState.disabled,
           defaultChecked: itemState.checked,
-          style: visuallyHiddenStyle
+          style: visuallyHiddenStyle2
         }));
       }
     };
@@ -41346,33 +43817,23 @@ var Corex = (() => {
   function hasCorexFormFieldValue(value) {
     return value != null && value !== "";
   }
-  function syncRadioGroupValueInputForPhoenix(el, value, options = {}) {
-    const valueInput = el.querySelector(
-      partSelector(corexPart("radio-group", "value-input"))
-    );
-    if (!valueInput) return;
-    notifyPhoenixFormChange(valueInput, value != null ? value : "", options);
-  }
   function valueChangePayload2(el, details) {
     return {
       id: el.id,
       value: details.value
     };
   }
-  var anatomy22, parts34, getLabelId11, getItemId7, getItemHiddenInputId, getItemLabelId, getRootEl7, getItemHiddenInputEl, getFirstEnabledInputEl, getFirstEnabledAndCheckedInputEl, getInputEls3, getLabelEl4, machine22, parts220, RadioGroup, RadioGroupHook;
+  var anatomy22, parts33, getLabelId11, getItemId7, getItemHiddenInputId, getItemLabelId, getRootEl7, getItemHiddenInputEl, getFirstEnabledInputEl, getFirstEnabledAndCheckedInputEl, getInputEls3, getLabelEl4, machine24, parts220, RadioGroup, BINDINGS8, RadioGroupHook;
   var init_radio_group = __esm({
     "../priv/static/radio-group.mjs"() {
       "use strict";
-      init_chunk_PDUCMOD3();
-      init_chunk_TQP7BMWF();
-      init_chunk_Z7OL3SC3();
-      init_chunk_GH2BSGY6();
-      init_chunk_SI5TSDRV();
-      init_chunk_PQOQYG4U();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_Q3U7LV3R();
+      init_chunk_C4HPXJE2();
+      init_chunk_HB7DKNR2();
+      init_chunk_WHJHXKLB();
+      init_chunk_RBNUBLEI();
       anatomy22 = createAnatomy("radio-group").parts("root", "label", "item", "itemText", "itemControl", "hiddenInput");
-      parts34 = anatomy22.build();
+      parts33 = anatomy22.build();
       getLabelId11 = (ctx) => {
         var _a4, _b;
         return (_b = (_a4 = ctx.ids) == null ? void 0 : _a4.label) != null ? _b : `${ctx.id}:label`;
@@ -41389,7 +43850,7 @@ var Corex = (() => {
         var _a4, _b, _c;
         return (_c = (_b = (_a4 = ctx.ids) == null ? void 0 : _a4.itemLabel) == null ? void 0 : _b.call(_a4, value)) != null ? _c : `${ctx.id}:radio-label:${value}`;
       };
-      getRootEl7 = (ctx) => ctx.query(ctx.selector(parts34.root));
+      getRootEl7 = (ctx) => ctx.query(ctx.selector(parts33.root));
       getItemHiddenInputEl = (ctx, value) => ctx.getById(getItemHiddenInputId(ctx, value));
       getFirstEnabledInputEl = (ctx) => {
         var _a4;
@@ -41400,10 +43861,10 @@ var Corex = (() => {
         return (_a4 = getRootEl7(ctx)) == null ? void 0 : _a4.querySelector("input:not(:disabled):checked");
       };
       getInputEls3 = (ctx) => {
-        return ctx.queryAll(`${ctx.selector(parts34.item)} input[type=radio]`);
+        return ctx.queryAll(`${ctx.selector(parts33.item)} input[type=radio]`);
       };
       getLabelEl4 = (ctx) => ctx.getById(getLabelId11(ctx));
-      machine22 = createMachine({
+      machine24 = createMachine2({
         props({ props }) {
           var _a4, _b, _c, _d;
           return __spreadProps(__spreadValues({
@@ -41418,10 +43879,10 @@ var Corex = (() => {
         initialState() {
           return "idle";
         },
-        context({ prop, bindable: bindable2 }) {
+        context({ prop, bindable: bindable3 }) {
           return {
-            rendered: bindable2(() => ({ defaultValue: { label: true } })),
-            value: bindable2(() => ({
+            rendered: bindable3(() => ({ defaultValue: { label: true } })),
+            value: bindable3(() => ({
               defaultValue: prop("defaultValue"),
               value: prop("value"),
               onChange(value) {
@@ -41429,11 +43890,11 @@ var Corex = (() => {
                 (_a4 = prop("onValueChange")) == null ? void 0 : _a4({ value });
               }
             })),
-            activeValue: bindable2(() => ({ defaultValue: null })),
-            focusedValue: bindable2(() => ({ defaultValue: null })),
-            focusVisibleValue: bindable2(() => ({ defaultValue: null })),
-            hoveredValue: bindable2(() => ({ defaultValue: null })),
-            fieldsetDisabled: bindable2(() => ({ defaultValue: false }))
+            activeValue: bindable3(() => ({ defaultValue: null })),
+            focusedValue: bindable3(() => ({ defaultValue: null })),
+            focusVisibleValue: bindable3(() => ({ defaultValue: null })),
+            hoveredValue: bindable3(() => ({ defaultValue: null })),
+            fieldsetDisabled: bindable3(() => ({ defaultValue: false }))
           };
         },
         computed: { isDisabled: ({ prop, context }) => !!prop("disabled") || context.get("fieldsetDisabled") },
@@ -41525,10 +43986,10 @@ var Corex = (() => {
       parts220 = anatomy22.build();
       RadioGroup = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine22, props);
+          return new VanillaMachine2(machine24, withSpecIds("radio-group", props));
         }
         initApi() {
-          return this.zagConnect(connect22);
+          return this.zagConnect(connect24);
         }
         render() {
           var _a4;
@@ -41558,10 +44019,7 @@ var Corex = (() => {
                   invalid
                 })
               );
-            const hiddenInputEl = this.queryPart(
-              corexPart("radio-group", "item-hidden-input"),
-              { root: itemEl }
-            );
+            const hiddenInputEl = this.queryPart(parts220.hiddenInput, { root: itemEl });
             if (hiddenInputEl) {
               this.spreadProps(
                 hiddenInputEl,
@@ -41585,16 +44043,18 @@ var Corex = (() => {
           });
         }
       };
-      RadioGroupHook = createZagLiveHook({
+      BINDINGS8 = requireBindings(SPEC_BINDINGS["radio-group"], "radio-group");
+      RadioGroupHook = zagHook({
         key: "radioGroup",
-        controlledKeys: ["value"],
+        scope: "radio-group",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           const pushEvent = hook.pushEvent.bind(hook);
           const canPush = () => canPushEvent(hook.liveSocket);
           const zag = new RadioGroup(el, __spreadProps(__spreadValues({
             id: el.id
-          }, readStringControlledZagProps(el, "value", "defaultValue")), {
+          }, bindProps(el, BINDINGS8)), {
             name: getString(el, "name"),
             form: getString(el, "form"),
             disabled: getBoolean(el, "disabled"),
@@ -41606,28 +44066,21 @@ var Corex = (() => {
             onValueChange: (details) => {
               const selected = details.value;
               el.querySelectorAll(
-                partSelector(corexPart("radio-group", "item-hidden-input"))
+                partSelector(corexPart("radio-group", "hidden-input"))
               ).forEach((input) => {
                 const on = input.value === selected;
                 if (input.checked !== on) input.checked = on;
                 syncInputFormAssociation(input, el);
               });
-              syncRadioGroupValueInputForPhoenix(el, selected);
               if (isCorexFormField(el) && hasCorexFormFieldValue(selected)) {
                 clearCorexFormFieldFeedback(el, "radio-group");
                 zag.updateProps({ invalid: false });
               }
-              const valueInput2 = el.querySelector(
-                partSelector(corexPart("radio-group", "value-input"))
+              const checked = el.querySelector(
+                "[data-radio-group-hidden-input]:checked"
               );
-              if (!valueInput2) {
-                const checked = el.querySelector(
-                  "[data-radio-group-item-hidden-input]:checked"
-                );
-                if (checked) {
-                  reapplyLiveViewValueInputUsage(checked);
-                  dispatchFormInputEvents(checked);
-                }
+              if (checked) {
+                dispatchFormInputEvents(checked);
               }
               notifyChange({
                 el,
@@ -41639,21 +44092,12 @@ var Corex = (() => {
               });
             }
           }));
-          queueMicrotask(() => {
-            var _a4;
-            if (!isCorexFormField(el)) return;
-            syncRadioGroupValueInputForPhoenix(el, (_a4 = zag.api.value) != null ? _a4 : null, { markUsed: false });
-          });
-          const valueInput = el.querySelector(
-            partSelector(corexPart("radio-group", "value-input"))
-          );
-          if (valueInput) syncInputFormAssociation(valueInput, el);
           const emitValue = createValueEmitter(
             { el, pushEvent, canPushServer: canPush },
             {
               getValue: () => zag.api.value,
-              serverEventName: "radio_group_value_response",
-              domEventName: "radio-group-value"
+              serverEventName: "corex:radio-group:value-response",
+              domEventName: "corex:radio-group:value"
             }
           );
           dom2.add("corex:radio-group:set-value", (event) => {
@@ -41668,28 +44112,27 @@ var Corex = (() => {
           dom2.add("corex:radio-group:value", (event) => {
             emitValue(parseRespondTo(event.detail));
           });
-          server.add("radio_group_set_value", (payload) => {
+          server.add("corex:radio-group:set-value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.setValue(payload.value);
           });
-          server.add("radio_group_clear_value", (payload) => {
+          server.add("corex:radio-group:clear-value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.clearValue();
           });
-          server.add("radio_group_focus", (payload) => {
+          server.add("corex:radio-group:focus", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.focus();
           });
-          server.add("radio_group_value", (payload) => {
+          server.add("corex:radio-group:value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             emitValue(parseRespondTo(payload));
           });
           return zag;
         },
         update(hook, zag) {
-          var _a4;
           const el = hook.el;
-          const valuePatch = readUpdatedServerString(el, hook.beforeAttrs);
+          const valuePatch = readUpdatedProps(el, BINDINGS8, hook.beforeAttrs);
           zag.updateProps(__spreadProps(__spreadValues({
             id: el.id
           }, valuePatch), {
@@ -41703,7 +44146,10 @@ var Corex = (() => {
           }));
           zag.render();
           if ("value" in valuePatch) {
-            syncRadioGroupValueInputForPhoenix(el, (_a4 = valuePatch.value) != null ? _a4 : null, { markUsed: false });
+            const selected = typeof valuePatch.value === "string" ? valuePatch.value : null;
+            el.querySelectorAll("[data-radio-group-hidden-input]").forEach((input) => {
+              input.checked = selected != null && input.value === selected;
+            });
           }
         }
       });
@@ -41791,7 +44237,7 @@ var Corex = (() => {
     const { scrollTop, scrollHeight, clientHeight } = scroller;
     const maxScrollTop = scrollHeight - clientHeight;
     if (maxScrollTop <= SCROLL_EDGE_TOLERANCE_PX) return "none";
-    const style = getComputedStyle2(scroller);
+    const style = getComputedStyle3(scroller);
     const topTolerance = Math.max(SCROLL_EDGE_TOLERANCE_PX, parseFloat(style.paddingTop) || 0);
     const bottomTolerance = Math.max(SCROLL_EDGE_TOLERANCE_PX, parseFloat(style.paddingBottom) || 0);
     const top = scrollTop > topTolerance;
@@ -41801,7 +44247,7 @@ var Corex = (() => {
     if (bottom) return "bottom";
     return "none";
   }
-  function connect23(service, normalize2) {
+  function connect25(service, normalize2) {
     var _a4;
     const { context, prop, scope, state: state2, computed, send, refs } = service;
     const rendered = context.get("rendered");
@@ -41841,7 +44287,7 @@ var Corex = (() => {
       if (cached2) return cached2;
       const itemDisabled = collection22.getItemDisabled(props.item);
       const value = collection22.getItemValue(props.item);
-      ensure(value, () => `[zag-js] No value found for item ${JSON.stringify(props.item)}`);
+      ensure2(value, () => `[zag-js] No value found for item ${JSON.stringify(props.item)}`);
       const selected = (selectedValues != null ? selectedValues : selectedValues = new Set(context.get("value"))).has(value);
       const state22 = {
         value,
@@ -41970,7 +44416,7 @@ var Corex = (() => {
       getRootState,
       getRootProps() {
         const rootState = getRootState();
-        return normalize2.element(__spreadProps(__spreadValues({}, parts35.root.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts34.root.attrs(scope.id)), {
           dir: prop("dir"),
           "data-state": rootState.open ? "open" : "closed",
           "data-disabled": dataAttr(rootState.disabled),
@@ -41983,7 +44429,7 @@ var Corex = (() => {
         return normalize2.label(__spreadProps(__spreadValues({
           dir: prop("dir"),
           id: getLabelId12(scope)
-        }, parts35.label.attrs(scope.id)), {
+        }, parts34.label.attrs(scope.id)), {
           "data-disabled": dataAttr(rootState.disabled),
           "data-invalid": dataAttr(rootState.invalid),
           "data-readonly": dataAttr(rootState.readOnly),
@@ -41999,7 +44445,7 @@ var Corex = (() => {
       },
       getControlProps() {
         const rootState = getRootState();
-        return normalize2.element(__spreadProps(__spreadValues({}, parts35.control.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts34.control.attrs(scope.id)), {
           dir: prop("dir"),
           "data-state": rootState.open ? "open" : "closed",
           "data-focus": dataAttr(rootState.focused),
@@ -42009,7 +44455,7 @@ var Corex = (() => {
       },
       getValueTextProps() {
         const rootState = getRootState();
-        return normalize2.element(__spreadProps(__spreadValues({}, parts35.valueText.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts34.valueText.attrs(scope.id)), {
           dir: prop("dir"),
           "data-disabled": dataAttr(rootState.disabled),
           "data-invalid": dataAttr(rootState.invalid),
@@ -42033,7 +44479,7 @@ var Corex = (() => {
           "aria-required": triggerState.required,
           "aria-labelledby": labelId,
           "aria-describedby": field == null ? void 0 : field.ariaDescribedby
-        }, parts35.trigger.attrs(scope.id)), {
+        }, parts34.trigger.attrs(scope.id)), {
           "data-disabled": dataAttr(triggerState.disabled),
           "data-invalid": dataAttr(triggerState.invalid),
           "data-readonly": dataAttr(triggerState.readOnly),
@@ -42053,7 +44499,7 @@ var Corex = (() => {
                 x: event.clientX,
                 y: event.clientY
               },
-              time: getNativeEvent(event).timeStamp,
+              time: getNativeEvent2(event).timeStamp,
               src: "trigger-click"
             });
           },
@@ -42064,7 +44510,7 @@ var Corex = (() => {
             if (pressed) return;
             if (!interactive) return;
             if (event.defaultPrevented) return;
-            const pointerType = (_a5 = getNativeEvent(event)) == null ? void 0 : _a5.pointerType;
+            const pointerType = (_a5 = getNativeEvent2(event)) == null ? void 0 : _a5.pointerType;
             refs.set("openMethod", pointerType === "mouse" ? "mouse" : pointerType ? "touch" : "keyboard");
             send({
               type: "TRIGGER.CLICK",
@@ -42164,7 +44610,7 @@ var Corex = (() => {
       },
       getIndicatorProps() {
         const rootState = getRootState();
-        return normalize2.element(__spreadProps(__spreadValues({}, parts35.indicator.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts34.indicator.attrs(scope.id)), {
           dir: prop("dir"),
           "aria-hidden": true,
           "data-state": rootState.open ? "open" : "closed",
@@ -42179,7 +44625,7 @@ var Corex = (() => {
         return normalize2.element(__spreadProps(__spreadValues({
           id: getItemId8(scope, itemState.value),
           role: "option"
-        }, parts35.item.attrs(scope.id)), {
+        }, parts34.item.attrs(scope.id)), {
           "data-type": "item",
           dir: prop("dir"),
           "data-value": itemState.value,
@@ -42219,7 +44665,7 @@ var Corex = (() => {
       getSelectAllProps() {
         const selectAllState2 = getSelectAllState();
         const checkedState = selectAllState2.checked ? "checked" : selectAllState2.indeterminate ? "indeterminate" : "unchecked";
-        return normalize2.element(__spreadProps(__spreadValues({}, parts35.item.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts34.item.attrs(scope.id)), {
           "data-type": "select-all",
           id: getItemId8(scope, SELECT_ALL_VALUE3),
           role: "option",
@@ -42258,7 +44704,7 @@ var Corex = (() => {
       },
       getItemTextProps(props) {
         const itemState = getItemState(props);
-        return normalize2.element(__spreadProps(__spreadValues({}, parts35.itemText.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts34.itemText.attrs(scope.id)), {
           "data-state": itemState.selected ? "checked" : "unchecked",
           "data-disabled": dataAttr(itemState.disabled),
           "data-highlighted": dataAttr(itemState.highlighted)
@@ -42268,14 +44714,14 @@ var Corex = (() => {
         const itemState = getItemState(props);
         return normalize2.element(__spreadProps(__spreadValues({
           "aria-hidden": true
-        }, parts35.itemIndicator.attrs(scope.id)), {
+        }, parts34.itemIndicator.attrs(scope.id)), {
           "data-state": itemState.selected ? "checked" : "unchecked",
           hidden: !itemState.selected
         }));
       },
       getItemGroupLabelProps(props) {
         const { htmlFor } = props;
-        return normalize2.element(__spreadProps(__spreadValues({}, parts35.itemGroupLabel.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts34.itemGroupLabel.attrs(scope.id)), {
           id: getItemGroupLabelId3(scope, htmlFor),
           dir: prop("dir"),
           role: "presentation"
@@ -42283,7 +44729,7 @@ var Corex = (() => {
       },
       getItemGroupProps(props) {
         const { id } = props;
-        return normalize2.element(__spreadProps(__spreadValues({}, parts35.itemGroup.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts34.itemGroup.attrs(scope.id)), {
           "data-disabled": dataAttr(disabled),
           id: getItemGroupId3(scope, id),
           "aria-labelledby": getItemGroupLabelId3(scope, id),
@@ -42293,7 +44739,7 @@ var Corex = (() => {
       },
       getClearTriggerProps() {
         const rootState = getRootState();
-        return normalize2.button(__spreadProps(__spreadValues({}, parts35.clearTrigger.attrs(scope.id)), {
+        return normalize2.button(__spreadProps(__spreadValues({}, parts34.clearTrigger.attrs(scope.id)), {
           type: "button",
           "aria-label": translations.clearTriggerLabel,
           "data-invalid": dataAttr(rootState.invalid),
@@ -42312,7 +44758,7 @@ var Corex = (() => {
       getScrollArrowProps(props) {
         const { placement } = props;
         const enabled = (placement === "top" ? scrollTopArrowVisible : scrollBottomArrowVisible) && scrollArrowsEnabled;
-        return normalize2.element(__spreadProps(__spreadValues({}, parts35.scrollArrow.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts34.scrollArrow.attrs(scope.id)), {
           dir: prop("dir"),
           "data-placement": placement,
           "data-state": enabled ? "visible" : "hidden",
@@ -42338,7 +44784,7 @@ var Corex = (() => {
         const value = context.get("value");
         const defaultValue = prop("multiple") ? value : value == null ? void 0 : value[0];
         const handleChange = (e) => {
-          const evt = getNativeEvent(e);
+          const evt = getNativeEvent2(e);
           if (isInternalChangeEvent(evt)) return;
           send({
             type: "VALUE.SET",
@@ -42356,7 +44802,7 @@ var Corex = (() => {
           "aria-hidden": true,
           id: getHiddenSelectId(scope),
           defaultValue,
-          style: visuallyHiddenStyle,
+          style: visuallyHiddenStyle2,
           tabIndex: -1,
           autoComplete: prop("autoComplete"),
           onChange: handleChange,
@@ -42372,7 +44818,7 @@ var Corex = (() => {
         });
       },
       getPositionerProps() {
-        return normalize2.element(__spreadProps(__spreadValues(__spreadProps(__spreadValues({}, parts35.positioner.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues(__spreadProps(__spreadValues({}, parts34.positioner.attrs(scope.id)), {
           dir: prop("dir")
         }), getDismissableLayerAttrs(layer)), {
           style: __spreadValues(__spreadValues(__spreadProps(__spreadValues({}, popperStyles.floating), {
@@ -42388,7 +44834,7 @@ var Corex = (() => {
           dir: prop("dir"),
           id: getContentId9(scope),
           role: isDialogPopup ? "dialog" : "presentation"
-        }, parts35.content.attrs(scope.id)), {
+        }, parts34.content.attrs(scope.id)), {
           "data-state": contentState.open ? "open" : "closed",
           "data-placement": contentState.placement,
           "data-align-with-trigger": dataAttr(aligned),
@@ -42400,7 +44846,7 @@ var Corex = (() => {
           onKeyDown(event) {
             if (!interactive) return;
             if (event.defaultPrevented) return;
-            if (!contains(event.currentTarget, getEventTarget(event))) return;
+            if (!contains2(event.currentTarget, getEventTarget2(event))) return;
             if (event.key === "Tab") {
               if (isValidTabEvent(event)) return;
               event.preventDefault();
@@ -42412,7 +44858,7 @@ var Corex = (() => {
               });
               return;
             }
-            const target = getEventTarget(event);
+            const target = getEventTarget2(event);
             const exec = {
               ArrowUp(event2) {
                 event2.preventDefault();
@@ -42423,12 +44869,12 @@ var Corex = (() => {
                 send({ type: "CONTENT.ARROW_DOWN" });
               },
               Home(event2) {
-                if (isEditableElement(target)) return;
+                if (isEditableElement2(target)) return;
                 event2.preventDefault();
                 send({ type: "CONTENT.HOME" });
               },
               End(event2) {
-                if (isEditableElement(target)) return;
+                if (isEditableElement2(target)) return;
                 event2.preventDefault();
                 send({ type: "CONTENT.END" });
               },
@@ -42448,7 +44894,7 @@ var Corex = (() => {
                 });
               },
               Space(event2) {
-                if (isEditableElement(target)) return;
+                if (isEditableElement2(target)) return;
                 event2.preventDefault();
                 if (isTypingAhead) send({
                   type: "CONTENT.TYPEAHEAD",
@@ -42464,7 +44910,7 @@ var Corex = (() => {
               exec(event);
               return;
             }
-            if (isEditableElement(target)) return;
+            if (isEditableElement2(target)) return;
             if (isTypeaheadKey(event)) {
               send({
                 type: "CONTENT.TYPEAHEAD",
@@ -42476,7 +44922,7 @@ var Corex = (() => {
         }));
       },
       getInputProps() {
-        return normalize2.input(__spreadProps(__spreadValues({}, parts35.input.attrs(scope.id)), {
+        return normalize2.input(__spreadProps(__spreadValues({}, parts34.input.attrs(scope.id)), {
           id: getInputId9(scope),
           type: "text",
           role: "searchbox",
@@ -42523,7 +44969,7 @@ var Corex = (() => {
         }));
       },
       getEmptyProps() {
-        return normalize2.element(__spreadProps(__spreadValues({}, parts35.empty.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts34.empty.attrs(scope.id)), {
           dir: prop("dir"),
           role: "status",
           "aria-live": "polite",
@@ -42531,7 +44977,7 @@ var Corex = (() => {
         }));
       },
       getListProps() {
-        return normalize2.element(__spreadProps(__spreadValues({}, parts35.list.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts34.list.attrs(scope.id)), {
           id: getListId4(scope),
           role: "listbox",
           tabIndex: inputFocused ? -1 : 0,
@@ -42549,9 +44995,9 @@ var Corex = (() => {
   }
   function captureStyles(el, keys) {
     const prev2 = {};
-    for (const key2 of keys) prev2[key2] = el.style[key2];
+    for (const key3 of keys) prev2[key3] = el.style[key3];
     return () => {
-      for (const key2 of keys) el.style[key2] = prev2[key2];
+      for (const key3 of keys) el.style[key3] = prev2[key3];
       if (el.style.length === 0) el.removeAttribute("style");
     };
   }
@@ -42579,8 +45025,8 @@ var Corex = (() => {
       return EMPTY_RESULT;
     }
     const scroller = providedScrollerEl != null ? providedScrollerEl : contentEl;
-    const doc = getDocument(triggerEl);
-    const win = getWindow(triggerEl);
+    const doc = getDocument2(triggerEl);
+    const win = getWindow2(triggerEl);
     const restoreContent = captureStyles(contentEl, CONTENT_STYLE_KEYS);
     contentEl.style.maxHeight = "none";
     if (((_b = (_a4 = win.visualViewport) == null ? void 0 : _a4.scale) != null ? _b : 1) !== 1 && isWebKit()) {
@@ -42683,7 +45129,7 @@ var Corex = (() => {
       ["marginTop", positionerEl.style.marginTop],
       ["marginBottom", positionerEl.style.marginBottom]
     ];
-    for (const [key2, value] of resolved) if (value !== "" && value != null) styles[key2] = value;
+    for (const [key3, value] of resolved) if (value !== "" && value != null) styles[key3] = value;
     return {
       transformOrigin,
       styles,
@@ -42694,7 +45140,7 @@ var Corex = (() => {
     };
   }
   function trackAlignItemWithTrigger(scope, options) {
-    const { defer: defer2 = true, listeners = true, onFallback, onPlacementChange, onAligned } = options;
+    const { defer: defer3 = true, listeners = true, onFallback, onPlacementChange, onAligned } = options;
     let currentCleanup;
     let fallbackCleanup;
     let disposed = false;
@@ -42719,12 +45165,12 @@ var Corex = (() => {
       const scroller = listEl;
       const scale2 = getScale(positionerEl);
       const currentHeight = positionerEl.getBoundingClientRect().height / scale2.y;
-      const positionerStyles = getComputedStyle2(positionerEl);
+      const positionerStyles = getComputedStyle3(positionerEl);
       const marginTop = parseFloat(positionerStyles.marginTop) || 0;
       const marginBottom = parseFloat(positionerStyles.marginBottom) || 0;
       const viewportMax = win.document.documentElement.clientHeight - marginTop - marginBottom;
       const readMaxHeight = (el) => {
-        const value = parseFloat(getComputedStyle2(el).maxHeight);
+        const value = parseFloat(getComputedStyle3(el).maxHeight);
         return Number.isFinite(value) && value > 0 ? value : Number.POSITIVE_INFINITY;
       };
       const maxAvailableHeight = Math.min(viewportMax, readMaxHeight(scroller), readMaxHeight(contentEl));
@@ -42791,16 +45237,16 @@ var Corex = (() => {
       });
     };
     const onScroll = (event) => {
-      if (contains(getContentEl8(scope), event.target)) return;
+      if (contains2(getContentEl8(scope), event.target)) return;
       scheduleAlign();
     };
     let removeListeners = [];
     const attachListeners = () => {
       if (!listeners || removeListeners.length) return;
-      removeListeners = [addDomEvent(win, "scroll", onScroll, {
+      removeListeners = [addDomEvent2(win, "scroll", onScroll, {
         capture: true,
         passive: true
-      }), addDomEvent(win, "resize", scheduleAlign)];
+      }), addDomEvent2(win, "resize", scheduleAlign)];
     };
     const detachListeners = () => {
       removeListeners.forEach((fn) => fn());
@@ -42811,7 +45257,7 @@ var Corex = (() => {
       runAlign();
       if (!fellBack) attachListeners();
     };
-    if (defer2) scheduleHandle = win.requestAnimationFrame(() => {
+    if (defer3) scheduleHandle = win.requestAnimationFrame(() => {
       scheduleHandle = null;
       boot();
     });
@@ -42899,13 +45345,14 @@ var Corex = (() => {
     return exceedsMaxSelected(prev2, addOrRemove(prev2, value), prop("maxSelected"));
   }
   function selectHiddenSelectForForm(el) {
+    var _a4;
     const hiddenSelect = el.querySelector(
       partSelector(corexPart("select", "hidden-select"))
     );
     if (!hiddenSelect) return null;
-    const formArrayName = getString(el, "hiddenSelectName");
-    if (formArrayName) {
-      hiddenSelect.name = formArrayName;
+    const submitName = (_a4 = getString(el, "hiddenSelectName")) != null ? _a4 : getString(el, "name");
+    if (submitName) {
+      hiddenSelect.name = submitName;
       hiddenSelect.disabled = false;
       return hiddenSelect;
     }
@@ -42919,7 +45366,7 @@ var Corex = (() => {
     if (getBoolean(el, "multiple") && selectHiddenSelectForForm(el)) return "";
     return getBoolean(el, "multiple") ? list.join(",") : (_a4 = list[0]) != null ? _a4 : "";
   }
-  function syncSelectHiddenSelectForPhoenix(hiddenSelect, values) {
+  function syncSelectHiddenSelectForPhoenix(hiddenSelect, values, options = {}) {
     const valueSet = new Set(values.map(String));
     Array.from(hiddenSelect.options).forEach((option) => {
       if (option.value === "") {
@@ -42928,31 +45375,20 @@ var Corex = (() => {
       }
       option.selected = valueSet.has(option.value);
     });
+    if (options.dispatch === false) return;
     hiddenSelect.dispatchEvent(new Event("input", { bubbles: true }));
     hiddenSelect.dispatchEvent(new Event("change", { bubbles: true }));
   }
   function syncSelectHiddenInputForPhoenix(el, values) {
     const hiddenSelect = selectHiddenSelectForForm(el);
-    if (hiddenSelect && getBoolean(el, "multiple")) {
-      syncSelectHiddenSelectForPhoenix(hiddenSelect, values);
-      return;
-    }
-    const valueInput = el.querySelector(
-      partSelector(corexPart("select", "value-input"))
-    );
-    if (!valueInput) return;
-    notifyPhoenixFormChange(valueInput, formatSelectHiddenValue(el, values));
+    if (!hiddenSelect) return;
+    syncSelectHiddenSelectForPhoenix(hiddenSelect, values);
   }
   function syncControlledValueInputFromServer(el, values) {
-    if (!getBoolean(el, "controlled")) return;
-    const valueInput = el.querySelector(
-      partSelector(corexPart("select", "value-input"))
-    );
-    if (!(valueInput == null ? void 0 : valueInput.name)) return;
-    const next2 = formatSelectHiddenValue(el, values);
-    if (valueInput.value !== next2) {
-      valueInput.value = next2;
-    }
+    if (el.dataset.value === void 0) return;
+    const hiddenSelect = selectHiddenSelectForForm(el);
+    if (!hiddenSelect) return;
+    syncSelectHiddenSelectForPhoenix(hiddenSelect, values, { dispatch: false });
   }
   function buildCollection2(items, hasGroups) {
     return collection3(zagListCollectionConfig(items, hasGroups));
@@ -42961,26 +45397,10 @@ var Corex = (() => {
     var _a4;
     return formatSelectHiddenValue(el, values) === ((_a4 = getString(el, "value")) != null ? _a4 : "");
   }
-  function selectDomIds(id) {
-    return {
-      root: `select:${id}`,
-      label: `select:${id}:label`,
-      control: `select:${id}:control`,
-      trigger: `select:${id}:trigger`,
-      positioner: `select:${id}:positioner`,
-      content: `select:${id}:content`,
-      list: `select:${id}:list`,
-      hiddenSelect: `select:${id}:hidden-select`,
-      item: (value) => `select:${id}:item:${value}`,
-      itemGroup: (value) => `select:${id}:item-group:${value}`,
-      itemGroupLabel: (value) => `select:${id}:item-group-label:${value}`
-    };
-  }
   function selectLayoutProps(el) {
     const redirectOn = getBoolean(el, "redirect");
     return {
       id: el.id,
-      ids: selectDomIds(el.id),
       disabled: getBoolean(el, "disabled"),
       closeOnSelect: getBoolean(el, "closeOnSelect"),
       dir: getDir(el),
@@ -42998,7 +45418,7 @@ var Corex = (() => {
   function createSelectOnValueChange(getEl, liveSocket, pushEvent, canPush) {
     return (details) => {
       const el = getEl();
-      if (getBoolean(el, "controlled") && controlledValueMatchesServer(el, details.value)) {
+      if (el.dataset.value !== void 0 && controlledValueMatchesServer(el, details.value)) {
         return;
       }
       if (getBoolean(el, "redirect")) {
@@ -43027,40 +45447,36 @@ var Corex = (() => {
   function reapplySelectInteractiveState(el) {
     el.removeAttribute("data-loading");
     if (getBoolean(el, "disabled") || getBoolean(el, "readonly")) return;
-    const trigger = el.querySelector(partSelector(parts36.trigger));
+    const trigger = el.querySelector(partSelector(parts35.trigger));
     if (!trigger || getBoolean(trigger, "disabled")) return;
     if (trigger instanceof HTMLButtonElement) trigger.disabled = false;
     trigger.removeAttribute("disabled");
   }
-  var anatomy23, parts35, collection3, SELECT_ALL_VALUE3, getContentId9, getListId4, getInputId9, getTriggerId7, getLabelId12, getItemId8, getHiddenSelectId, getItemGroupId3, getItemGroupLabelId3, getHiddenSelectEl, getContentEl8, getListEl4, getOptionSelector, getScrollEl, getTriggerEl9, getClearTriggerEl4, getPositionerEl6, getValueTextEl, getSelectedItemTextEl, SCROLL_EDGE_TOLERANCE_PX, AUTO_SCROLL_INTERVAL_MS, SCROLL_ARROW_HEIGHT_PX, getItemEls2, getEnabledItemElFromTarget, getSelectAllEl3, getItemEl5, isShown3, getRootEl8, getLabelEl5, TOOLBAR_KEYS, defaultTranslations13, getSelectedValues, SCROLL_EDGE_TOLERANCE_PX2, SCROLL_GROWTH_TOLERANCE_PX, TRANSFORM_ORIGIN_VAR, POSITIONER_STYLE_KEYS, CONTENT_STYLE_KEYS, EMPTY_RESULT, and8, not7, or2, RELEASE_DELAY, RELEASE_DISTANCE, activeDescendantObserver4, machine23, parts221, Select, parts36, SelectHook;
+  var anatomy23, parts34, collection3, SELECT_ALL_VALUE3, getContentId9, getListId4, getInputId9, getTriggerId7, getLabelId12, getItemId8, getHiddenSelectId, getItemGroupId3, getItemGroupLabelId3, getHiddenSelectEl, getContentEl8, getListEl4, getOptionSelector, getScrollEl, getTriggerEl9, getClearTriggerEl4, getPositionerEl6, getValueTextEl, getSelectedItemTextEl, SCROLL_EDGE_TOLERANCE_PX, AUTO_SCROLL_INTERVAL_MS, SCROLL_ARROW_HEIGHT_PX, getItemEls2, getEnabledItemElFromTarget, getSelectAllEl3, getItemEl5, isShown3, getRootEl8, getLabelEl5, TOOLBAR_KEYS, defaultTranslations13, getSelectedValues, SCROLL_EDGE_TOLERANCE_PX2, SCROLL_GROWTH_TOLERANCE_PX, TRANSFORM_ORIGIN_VAR, POSITIONER_STYLE_KEYS, CONTENT_STYLE_KEYS, EMPTY_RESULT, and8, not7, or2, RELEASE_DELAY, RELEASE_DISTANCE, activeDescendantObserver4, machine25, parts221, Select, BINDINGS9, parts35, SelectHook;
   var init_select = __esm({
     "../priv/static/select.mjs"() {
       "use strict";
-      init_chunk_CGXNHQNC();
-      init_chunk_YC7JDNXY();
-      init_chunk_MS556G77();
-      init_chunk_QW53NIRO();
-      init_chunk_AHOFB7YW();
-      init_chunk_LOSW7PLQ();
-      init_chunk_M3AV7ZSA();
-      init_chunk_A2K7H5C6();
-      init_chunk_C6S26R7F();
+      init_chunk_MEY7FCK6();
+      init_chunk_PL3R4V7E();
+      init_chunk_XZWD6BGR();
+      init_chunk_W7YX3QUV();
+      init_chunk_6XBXV72O();
+      init_chunk_N7RO4C6C();
+      init_chunk_GK7YGSJZ();
+      init_chunk_Y6C3YNLM();
+      init_chunk_ORB3TABY();
       init_chunk_4YBCP5B3();
       init_chunk_WE5UQLGX();
-      init_chunk_PDUCMOD3();
-      init_chunk_HPKGPDNM();
-      init_chunk_LGQNYI4H();
-      init_chunk_IAMLXHUD();
-      init_chunk_TQP7BMWF();
-      init_chunk_Z7OL3SC3();
-      init_chunk_GH2BSGY6();
-      init_chunk_WRY7JOVA();
-      init_chunk_SI5TSDRV();
-      init_chunk_PQOQYG4U();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_YDKKHXY5();
+      init_chunk_PQ7TNQFE();
+      init_chunk_CP6JUCUQ();
+      init_chunk_Q3U7LV3R();
+      init_chunk_HB7DKNR2();
+      init_chunk_PXDJQMJH();
+      init_chunk_WHJHXKLB();
+      init_chunk_RBNUBLEI();
       anatomy23 = createAnatomy("select").parts("label", "positioner", "trigger", "indicator", "clearTrigger", "input", "empty", "item", "itemText", "itemIndicator", "itemGroup", "itemGroupLabel", "list", "content", "root", "control", "valueText", "scrollArrow");
-      parts35 = anatomy23.build();
+      parts34 = anatomy23.build();
       collection3 = (options) => {
         return createListCollection(options);
       };
@@ -43105,9 +45521,9 @@ var Corex = (() => {
         return (_c = (_b = (_a4 = ctx.ids) == null ? void 0 : _a4.itemGroupLabel) == null ? void 0 : _b.call(_a4, id)) != null ? _c : `${ctx.id}:optgroup-label:${id}`;
       };
       getHiddenSelectEl = (ctx) => ctx.getById(getHiddenSelectId(ctx));
-      getContentEl8 = (ctx) => ctx.query(ctx.selector(parts35.content));
-      getListEl4 = (ctx) => ctx.query(ctx.selector(parts35.list));
-      getOptionSelector = (ctx) => `${ctx.selector(parts35.item)}[data-type="item"]`;
+      getContentEl8 = (ctx) => ctx.query(ctx.selector(parts34.content));
+      getListEl4 = (ctx) => ctx.query(ctx.selector(parts34.list));
+      getOptionSelector = (ctx) => `${ctx.selector(parts34.item)}[data-type="item"]`;
       getScrollEl = (ctx) => {
         var _a4;
         const listEl = getListEl4(ctx);
@@ -43118,12 +45534,12 @@ var Corex = (() => {
         }
         return listEl;
       };
-      getTriggerEl9 = (ctx) => ctx.query(ctx.selector(parts35.trigger));
-      getClearTriggerEl4 = (ctx) => ctx.query(ctx.selector(parts35.clearTrigger));
-      getPositionerEl6 = (ctx) => ctx.query(ctx.selector(parts35.positioner));
-      getValueTextEl = (ctx) => ctx.query(ctx.selector(parts35.valueText));
+      getTriggerEl9 = (ctx) => ctx.query(ctx.selector(parts34.trigger));
+      getClearTriggerEl4 = (ctx) => ctx.query(ctx.selector(parts34.clearTrigger));
+      getPositionerEl6 = (ctx) => ctx.query(ctx.selector(parts34.positioner));
+      getValueTextEl = (ctx) => ctx.query(ctx.selector(parts34.valueText));
       getSelectedItemTextEl = (ctx) => {
-        return ctx.query(`${ctx.selector(parts35.itemText)}[data-state="checked"]`);
+        return ctx.query(`${ctx.selector(parts34.itemText)}[data-state="checked"]`);
       };
       SCROLL_EDGE_TOLERANCE_PX = 1;
       AUTO_SCROLL_INTERVAL_MS = 40;
@@ -43133,18 +45549,18 @@ var Corex = (() => {
       };
       getEnabledItemElFromTarget = (ctx, target) => {
         var _a4;
-        const el = (_a4 = target == null ? void 0 : target.closest) == null ? void 0 : _a4.call(target, ctx.selector(parts35.item));
-        if (!el || el.hasAttribute("data-disabled") || !contains(getContentEl8(ctx), el)) return null;
+        const el = (_a4 = target == null ? void 0 : target.closest) == null ? void 0 : _a4.call(target, ctx.selector(parts34.item));
+        if (!el || el.hasAttribute("data-disabled") || !contains2(getContentEl8(ctx), el)) return null;
         return el;
       };
-      getSelectAllEl3 = (ctx) => ctx.query(`${ctx.selector(parts35.item)}[data-type="select-all"]`);
+      getSelectAllEl3 = (ctx) => ctx.query(`${ctx.selector(parts34.item)}[data-type="select-all"]`);
       getItemEl5 = (ctx, id) => {
         if (id == null) return null;
         if (id === "@@select-all") return getSelectAllEl3(ctx);
-        return ctx.query(`${ctx.selector(parts35.item)}[data-value="${escapeSelectorValue(id)}"]`);
+        return ctx.query(`${ctx.selector(parts34.item)}[data-value="${escapeSelectorValue2(id)}"]`);
       };
       isShown3 = (el) => !!el && !el.hidden;
-      getRootEl8 = (ctx) => ctx.query(ctx.selector(parts35.root));
+      getRootEl8 = (ctx) => ctx.query(ctx.selector(parts34.root));
       getLabelEl5 = (ctx) => ctx.getById(getLabelId12(ctx));
       TOOLBAR_KEYS = {
         horizontal: /* @__PURE__ */ new Set([
@@ -43182,15 +45598,15 @@ var Corex = (() => {
       ];
       CONTENT_STYLE_KEYS = ["height", "maxHeight"];
       EMPTY_RESULT = {
-        cleanup: noop,
+        cleanup: noop2,
         transformOrigin: "50% 50%",
         styles: {}
       };
-      ({ and: and8, not: not7, or: or2 } = createGuards());
+      ({ and: and8, not: not7, or: or2 } = createGuards2());
       RELEASE_DELAY = 400;
       RELEASE_DISTANCE = 8;
       activeDescendantObserver4 = /* @__PURE__ */ createSharedMutationObserver({ attributeFilter: ["data-activedescendant"] });
-      machine23 = createMachine({
+      machine25 = createMachine2({
         props({ props }) {
           var _a4, _b, _c, _d, _e;
           return __spreadProps(__spreadValues({
@@ -43211,17 +45627,17 @@ var Corex = (() => {
             }, props.positioning)
           });
         },
-        context({ prop, bindable: bindable2, getContext, getEvent, getRefs }) {
+        context({ prop, bindable: bindable3, getContext, getEvent, getRefs }) {
           var _a4, _b;
           const initialValue = (_b = (_a4 = prop("value")) != null ? _a4 : prop("defaultValue")) != null ? _b : [];
           const initialSelectedItems = prop("collection").findMany(initialValue);
           return {
-            rendered: bindable2(() => ({ defaultValue: { label: true } })),
-            layer: bindable2(() => ({ defaultValue: null })),
-            value: bindable2(() => ({
+            rendered: bindable3(() => ({ defaultValue: { label: true } })),
+            layer: bindable3(() => ({ defaultValue: null })),
+            value: bindable3(() => ({
               defaultValue: prop("defaultValue"),
               value: prop("value"),
-              isEqual,
+              isEqual: isEqual3,
               onChange(value) {
                 var _a5, _b2;
                 const context = getContext();
@@ -43246,7 +45662,7 @@ var Corex = (() => {
                 });
               }
             })),
-            highlightedValue: bindable2(() => ({
+            highlightedValue: bindable3(() => ({
               defaultValue: prop("defaultHighlightedValue") || null,
               value: prop("highlightedValue"),
               onChange(value) {
@@ -43259,19 +45675,19 @@ var Corex = (() => {
                 });
               }
             })),
-            currentPlacement: bindable2(() => ({ defaultValue: void 0 })),
-            fieldsetDisabled: bindable2(() => ({ defaultValue: false })),
-            highlightedItem: bindable2(() => ({ defaultValue: null })),
-            selectedItemMap: bindable2(() => {
+            currentPlacement: bindable3(() => ({ defaultValue: void 0 })),
+            fieldsetDisabled: bindable3(() => ({ defaultValue: false })),
+            highlightedItem: bindable3(() => ({ defaultValue: null })),
+            selectedItemMap: bindable3(() => {
               return { defaultValue: createSelectedItemMap({
                 selectedItems: initialSelectedItems,
                 collection: prop("collection")
               }) };
             }),
-            scrollArrowVisibility: bindable2(() => ({ defaultValue: "none" })),
-            aligned: bindable2(() => ({ defaultValue: false })),
-            inputFocused: bindable2(() => ({ defaultValue: false })),
-            alignStyles: bindable2(() => ({ defaultValue: null }))
+            scrollArrowVisibility: bindable3(() => ({ defaultValue: "none" })),
+            aligned: bindable3(() => ({ defaultValue: false })),
+            inputFocused: bindable3(() => ({ defaultValue: false })),
+            alignStyles: bindable3(() => ({ defaultValue: null }))
           };
         },
         refs() {
@@ -43284,8 +45700,8 @@ var Corex = (() => {
             realignWithTrigger: null,
             autoGrow: null,
             liveRegion: null,
-            initialFocusFrame: AnimationFrame.create(),
-            triggerFocusFrame: AnimationFrame.create(),
+            initialFocusFrame: AnimationFrame3.create(),
+            triggerFocusFrame: AnimationFrame3.create(),
             pressOrigin: null,
             triggerPointerType: null
           };
@@ -43799,11 +46215,11 @@ var Corex = (() => {
               };
               const win = scope.getWin();
               const cleanups = [];
-              const cancelFrame = raf(() => {
+              const cancelFrame = raf2(() => {
                 exec();
                 const listEl = getScrollEl(scope);
                 if (!listEl) return;
-                cleanups.push(resizeObserverContentBox.observe(listEl, exec), addDomEvent(listEl, "scroll", exec, { passive: true }), addDomEvent(win, "resize", exec));
+                cleanups.push(resizeObserverContentBox.observe(listEl, exec), addDomEvent2(listEl, "scroll", exec, { passive: true }), addDomEvent2(win, "resize", exec));
               });
               return () => {
                 cancelFrame();
@@ -43818,7 +46234,7 @@ var Corex = (() => {
                 cleanup();
                 send({
                   type: "PRESS.RELEASE",
-                  value: (_b = (_a4 = getEnabledItemElFromTarget(scope, getEventTarget(event))) == null ? void 0 : _a4.dataset.value) != null ? _b : null,
+                  value: (_b = (_a4 = getEnabledItemElFromTarget(scope, getEventTarget2(event))) == null ? void 0 : _a4.dataset.value) != null ? _b : null,
                   point: {
                     x: event.clientX,
                     y: event.clientY
@@ -43831,9 +46247,9 @@ var Corex = (() => {
                 refs.set("pressOrigin", null);
               };
               const cleanups = [
-                addDomEvent(doc, "pointerup", onPointerUp, true),
-                addDomEvent(doc, "pointerdown", onPressEnd, true),
-                addDomEvent(doc, "pointercancel", onPressEnd, true)
+                addDomEvent2(doc, "pointerup", onPointerUp, true),
+                addDomEvent2(doc, "pointerdown", onPressEnd, true),
+                addDomEvent2(doc, "pointercancel", onPressEnd, true)
               ];
               const cleanup = () => cleanups.forEach((fn) => fn());
               return cleanup;
@@ -44075,8 +46491,8 @@ var Corex = (() => {
             },
             startAutoScroll({ refs, scope, prop, event }) {
               const placement = event.placement;
-              const key2 = placement === "top" ? "autoScrollTop" : "autoScrollBottom";
-              let handlers = refs.get(key2);
+              const key3 = placement === "top" ? "autoScrollTop" : "autoScrollBottom";
+              let handlers = refs.get(key3);
               if (!handlers) {
                 handlers = createAutoScroll({
                   placement,
@@ -44088,14 +46504,14 @@ var Corex = (() => {
                     return (_a4 = refs.get("autoGrow")) == null ? void 0 : _a4();
                   }
                 });
-                refs.set(key2, handlers);
+                refs.set(key3, handlers);
               }
               handlers.start();
             },
             stopAutoScroll({ refs, event }) {
               var _a4;
-              const key2 = event.placement === "top" ? "autoScrollTop" : "autoScrollBottom";
-              (_a4 = refs.get(key2)) == null ? void 0 : _a4.stop();
+              const key3 = event.placement === "top" ? "autoScrollTop" : "autoScrollBottom";
+              (_a4 = refs.get(key3)) == null ? void 0 : _a4.stop();
             },
             realignWithTrigger({ refs }) {
               var _a4;
@@ -44218,14 +46634,14 @@ var Corex = (() => {
         }
         initMachine(props) {
           const getCollection = this.getCollection.bind(this);
-          return new VanillaMachine(machine23, __spreadProps(__spreadValues({}, props), {
+          return new VanillaMachine2(machine25, __spreadProps(__spreadValues({}, withSpecIds("select", props)), {
             get collection() {
               return getCollection();
             }
           }));
         }
         initApi() {
-          return this.zagConnect(connect23);
+          return this.zagConnect(connect25);
         }
         applyItemProps() {
           const contentEl = this.queryPart(parts221.content);
@@ -44260,49 +46676,23 @@ var Corex = (() => {
           });
         }
         render() {
-          var _a4, _b, _c, _d;
+          var _a4, _b, _c;
           const root = (_a4 = this.queryPart(parts221.root)) != null ? _a4 : this.el;
           this.spreadProps(root, this.api.getRootProps());
-          const valueInput = this.queryPart(corexPart("select", "value-input"));
-          const formArrayName = getString(this.el, "hiddenSelectName");
-          if (valueInput) {
-            syncInputFormAssociation(valueInput, this.el);
-            if (valueInput.name && !formArrayName && !getBoolean(this.el, "controlled")) {
-              const valueStr = ((_b = this.api.value) == null ? void 0 : _b.length) ? this.api.value.map(String).join(",") : "";
-              valueInput.value = valueStr;
-            }
-          }
           const hiddenSelect = this.queryPart(corexPart("select", "hidden-select"));
           if (hiddenSelect) {
             this.spreadProps(hiddenSelect, this.api.getHiddenSelectProps());
-            if (formArrayName) {
-              hiddenSelect.name = formArrayName;
-              hiddenSelect.disabled = false;
-              const valueSet = new Set(((_c = this.api.value) != null ? _c : []).map(String));
-              Array.from(hiddenSelect.options).forEach((option) => {
-                if (option.value === "") {
-                  option.selected = false;
-                  return;
-                }
-                option.selected = valueSet.has(option.value);
-              });
-              if (valueInput) valueInput.removeAttribute("name");
-            } else if (valueInput == null ? void 0 : valueInput.name) {
-              hiddenSelect.disabled = true;
-              hiddenSelect.removeAttribute("name");
-            } else if (hiddenSelect.name) {
-              const valueSet = new Set(((_d = this.api.value) != null ? _d : []).map(String));
-              Array.from(hiddenSelect.options).forEach((option) => {
-                if (option.value === "") {
-                  option.selected = false;
-                  return;
-                }
-                option.selected = valueSet.has(option.value);
-              });
-            } else {
-              hiddenSelect.disabled = true;
-              hiddenSelect.removeAttribute("name");
-            }
+            const submitName = (_b = getString(this.el, "hiddenSelectName")) != null ? _b : getString(this.el, "name");
+            if (submitName) hiddenSelect.name = submitName;
+            hiddenSelect.disabled = false;
+            const valueSet = new Set(((_c = this.api.value) != null ? _c : []).map(String));
+            Array.from(hiddenSelect.options).forEach((option) => {
+              if (option.value === "") {
+                option.selected = false;
+                return;
+              }
+              option.selected = valueSet.has(option.value);
+            });
             syncInputFormAssociation(hiddenSelect, this.el);
           }
           const staticParts = [
@@ -44341,10 +46731,12 @@ var Corex = (() => {
           }
         }
       };
-      parts36 = anatomy23.build();
-      SelectHook = createZagLiveHook({
+      BINDINGS9 = requireBindings(SPEC_BINDINGS["select"], "select");
+      parts35 = anatomy23.build();
+      SelectHook = zagHook({
         key: "select",
-        controlledKeys: ["value"],
+        scope: "select",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           const pushEvent = hook.pushEvent.bind(hook);
@@ -44359,7 +46751,7 @@ var Corex = (() => {
           const { items: allItems, hasGroups } = initCollectionItems(el, hook);
           const selectComponent = new Select(el, __spreadValues(__spreadProps(__spreadValues({}, selectZagPropsBase(el, onValueChange)), {
             collection: buildCollection2(allItems, hasGroups)
-          }), readStringListControlledZagProps(el, "value", "defaultValue")));
+          }), bindProps(el, BINDINGS9)));
           applyItems(selectComponent, allItems, hasGroups);
           dom2.add("corex:select:set-value", (event) => {
             selectComponent.api.setValue(event.detail.value);
@@ -44367,11 +46759,11 @@ var Corex = (() => {
           dom2.add("corex:select:set-open", (event) => {
             selectComponent.api.setOpen(event.detail.open);
           });
-          server.add("select_set_value", (payload) => {
+          server.add("corex:select:set-value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             selectComponent.api.setValue(payload.value);
           });
-          server.add("select_set_open", (payload) => {
+          server.add("corex:select:set-open", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             if (typeof payload.open !== "boolean") return;
             selectComponent.api.setOpen(payload.open);
@@ -44379,15 +46771,15 @@ var Corex = (() => {
           return selectComponent;
         },
         update(hook, select) {
-          var _a4;
+          var _a4, _b;
           const itemsChanged = refreshItemsIfChanged(hook.el, hook, select);
-          const valuePatch = readUpdatedServerStringList(hook.el, hook.beforeAttrs);
+          const valuePatch = readUpdatedProps(hook.el, BINDINGS9, hook.beforeAttrs);
           if (valuePatch.value !== void 0) {
-            syncControlledValueInputFromServer(hook.el, valuePatch.value);
+            syncControlledValueInputFromServer(hook.el, (_a4 = valuePatch.value) != null ? _a4 : []);
           }
           if (itemsChanged && valuePatch.value === void 0) {
             const available = new Set(select.options.map((i) => String(itemValue(i))));
-            const current = ((_a4 = select.api.value) != null ? _a4 : []).map(String);
+            const current = ((_b = select.api.value) != null ? _b : []).map(String);
             const next2 = current.filter((v) => available.has(v));
             if (next2.length !== current.length) {
               select.api.setValue(next2);
@@ -44456,7 +46848,7 @@ var Corex = (() => {
     return __async(this, null, function* () {
       const { type, quality = 0.92, background, size: size3 } = options;
       if (!svg) throw new Error("[zag-js > svgToDataUrl]: Could not find the svg element");
-      const win = getWindow(svg);
+      const win = getWindow2(svg);
       const bounds = size3 != null ? size3 : svg.getBoundingClientRect();
       const clone = svg.cloneNode(true);
       if (!clone.hasAttribute("viewBox")) clone.setAttribute("viewBox", `0 0 ${bounds.width} ${bounds.height}`);
@@ -44474,7 +46866,7 @@ var Corex = (() => {
       return canvas.toDataURL(type, quality);
     });
   }
-  function connect24(service, normalize2) {
+  function connect26(service, normalize2) {
     const { state: state2, send, prop, computed, context, scope } = service;
     const drawing = state2.matches("drawing");
     const empty = computed("isEmpty");
@@ -44512,7 +46904,7 @@ var Corex = (() => {
       getRootState,
       getLabelProps() {
         const rootState = getRootState();
-        return normalize2.label(__spreadProps(__spreadValues({}, parts37.label.attrs(scope.id)), {
+        return normalize2.label(__spreadProps(__spreadValues({}, parts36.label.attrs(scope.id)), {
           dir: prop("dir"),
           "data-disabled": dataAttr(rootState.disabled),
           "data-invalid": dataAttr(rootState.invalid),
@@ -44531,7 +46923,7 @@ var Corex = (() => {
       },
       getRootProps() {
         const rootState = getRootState();
-        return normalize2.element(__spreadProps(__spreadValues({}, parts37.root.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts36.root.attrs(scope.id)), {
           dir: prop("dir"),
           "data-disabled": dataAttr(rootState.disabled),
           "data-readonly": dataAttr(rootState.readOnly),
@@ -44541,7 +46933,7 @@ var Corex = (() => {
       getControlProps() {
         var _a4, _b;
         const rootState = getRootState();
-        return normalize2.element(__spreadProps(__spreadValues({}, parts37.control.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts36.control.attrs(scope.id)), {
           dir: prop("dir"),
           tabIndex: rootState.disabled ? void 0 : 0,
           role: "application",
@@ -44559,7 +46951,7 @@ var Corex = (() => {
             if (!isLeftClick(event)) return;
             if (isModifierKey(event)) return;
             if (!interactive) return;
-            if ((_a5 = getEventTarget(event)) == null ? void 0 : _a5.closest("[data-signature-pad-clear-trigger]")) return;
+            if ((_a5 = getEventTarget2(event)) == null ? void 0 : _a5.closest("[data-signature-pad-clear-trigger]")) return;
             event.currentTarget.setPointerCapture(event.pointerId);
             const point = {
               x: event.clientX,
@@ -44590,7 +46982,7 @@ var Corex = (() => {
         }));
       },
       getSegmentProps() {
-        return normalize2.svg(__spreadProps(__spreadValues({}, parts37.segment.attrs(scope.id)), {
+        return normalize2.svg(__spreadProps(__spreadValues({}, parts36.segment.attrs(scope.id)), {
           style: {
             position: "absolute",
             top: 0,
@@ -44603,20 +46995,20 @@ var Corex = (() => {
         }));
       },
       getSegmentPathProps(props) {
-        return normalize2.path(__spreadProps(__spreadValues({}, parts37.segmentPath.attrs(scope.id)), {
+        return normalize2.path(__spreadProps(__spreadValues({}, parts36.segmentPath.attrs(scope.id)), {
           d: props.path
         }));
       },
       getGuideProps() {
         const rootState = getRootState();
-        return normalize2.element(__spreadProps(__spreadValues({}, parts37.guide.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts36.guide.attrs(scope.id)), {
           dir: prop("dir"),
           "data-disabled": dataAttr(rootState.disabled)
         }));
       },
       getClearTriggerProps() {
         const rootState = getRootState();
-        return normalize2.button(__spreadProps(__spreadValues({}, parts37.clearTrigger.attrs(scope.id)), {
+        return normalize2.button(__spreadProps(__spreadValues({}, parts36.clearTrigger.attrs(scope.id)), {
           dir: prop("dir"),
           type: "button",
           "aria-label": translations.clearTrigger,
@@ -44634,7 +47026,7 @@ var Corex = (() => {
       },
       getHiddenInputProps(props) {
         const rootState = getRootState();
-        return normalize2.input(__spreadProps(__spreadValues({}, parts37.hiddenInput.attrs(scope.id)), {
+        return normalize2.input(__spreadProps(__spreadValues({}, parts36.hiddenInput.attrs(scope.id)), {
           id: getHiddenInputId8(scope),
           type: "text",
           hidden: true,
@@ -44803,10 +47195,27 @@ var Corex = (() => {
       }
     });
   }
-  function parsePathsFromDataset(el, key2) {
-    const json = getJsonStringList(el, key2);
+  function getJsonStringList2(el, datasetKey) {
+    const raw = el.dataset[datasetKey];
+    if (raw === void 0) return void 0;
+    if (!raw || raw.trim() === "") return [];
+    if (!raw.trim().startsWith("[")) return void 0;
+    return parseDatasetValueList(raw);
+  }
+  function readFormFieldServerPaths(el, datasetKey = "defaultPaths") {
+    if (!getBoolean(el, "formField")) {
+      return void 0;
+    }
+    const json = getJsonStringList2(el, datasetKey);
     if (json !== void 0) return json;
-    const raw = el.dataset[key2];
+    const raw = el.dataset[datasetKey];
+    if (!raw) return [];
+    return raw.split("\n").map((line) => line.trim()).filter(Boolean);
+  }
+  function parsePathsFromDataset(el, key3) {
+    const json = getJsonStringList2(el, key3);
+    if (json !== void 0) return json;
+    const raw = el.dataset[key3];
     if (!raw) return [];
     return raw.split("\n").map((line) => line.trim()).filter(Boolean);
   }
@@ -44851,30 +47260,27 @@ var Corex = (() => {
     }
     syncFormInput(input, () => paths.length > 0 ? paths.join("\n") : "", opts.onPadTouched);
   }
-  var anatomy24, parts37, LOCAL_URL, loadError, getHiddenInputId8, getControlEl5, getSegmentEl, getDataUrl, defaultTranslations14, CAP_STEPS, DEFAULT_PRESSURE, SIMULATED_PRESSURE_RATE, average, machine24, parts222, SignaturePad, SignaturePadHook;
+  var anatomy24, parts36, LOCAL_URL, loadError, getHiddenInputId8, getControlEl5, getSegmentEl, getDataUrl, defaultTranslations14, CAP_STEPS, DEFAULT_PRESSURE, SIMULATED_PRESSURE_RATE, average, machine26, parts222, SignaturePad, SignaturePadHook;
   var init_signature_pad = __esm({
     "../priv/static/signature-pad.mjs"() {
       "use strict";
-      init_chunk_RNN5POQZ();
-      init_chunk_IIFX4CRV();
-      init_chunk_XWSQJ2K6();
-      init_chunk_OVJO4I7W();
-      init_chunk_VGUWRO4T();
-      init_chunk_PDUCMOD3();
-      init_chunk_Z7OL3SC3();
-      init_chunk_SI5TSDRV();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_AWAO67BS();
+      init_chunk_OQYR57F5();
+      init_chunk_5NMYTOUX();
+      init_chunk_3VWX5LGG();
+      init_chunk_57I6UAAW();
+      init_chunk_C4HPXJE2();
+      init_chunk_RBNUBLEI();
       anatomy24 = createAnatomy("signature-pad").parts("root", "control", "segment", "segmentPath", "guide", "clearTrigger", "label", "hiddenInput");
-      parts37 = anatomy24.build();
+      parts36 = anatomy24.build();
       LOCAL_URL = /^(data|blob):/;
       loadError = () => /* @__PURE__ */ new Error("[zag-js] The image failed to load");
       getHiddenInputId8 = (ctx) => {
         var _a4, _b;
         return (_b = (_a4 = ctx.ids) == null ? void 0 : _a4.hiddenInput) != null ? _b : `${ctx.id}:input`;
       };
-      getControlEl5 = (ctx) => ctx.query(ctx.selector(parts37.control));
-      getSegmentEl = (ctx) => ctx.query(ctx.selector(parts37.segment));
+      getControlEl5 = (ctx) => ctx.query(ctx.selector(parts36.control));
+      getSegmentEl = (ctx) => ctx.query(ctx.selector(parts36.segment));
       getDataUrl = (ctx, options) => {
         return svgToDataUrl(getSegmentEl(ctx), options);
       };
@@ -44886,7 +47292,7 @@ var Corex = (() => {
       DEFAULT_PRESSURE = 0.5;
       SIMULATED_PRESSURE_RATE = 0.275;
       average = (a, b) => (a + b) / 2;
-      machine24 = createMachine({
+      machine26 = createMachine2({
         props({ props }) {
           var _a4, _b, _c, _d;
           return __spreadProps(__spreadValues({
@@ -44908,9 +47314,9 @@ var Corex = (() => {
         initialState() {
           return "idle";
         },
-        context({ prop, bindable: bindable2 }) {
+        context({ prop, bindable: bindable3 }) {
           return {
-            paths: bindable2(() => ({
+            paths: bindable3(() => ({
               defaultValue: prop("defaultPaths"),
               value: prop("paths"),
               sync: true,
@@ -44922,8 +47328,8 @@ var Corex = (() => {
                 });
               }
             })),
-            currentPoints: bindable2(() => ({ defaultValue: [] })),
-            currentPath: bindable2(() => ({ defaultValue: null }))
+            currentPoints: bindable3(() => ({ defaultValue: [] })),
+            currentPath: bindable3(() => ({ defaultValue: null }))
           };
         },
         computed: {
@@ -45062,7 +47468,7 @@ var Corex = (() => {
         }
         initMachine(props) {
           this.name = props.name;
-          return new VanillaMachine(machine24, props);
+          return new VanillaMachine2(machine26, withSpecIds("signature-pad", props));
         }
         setName(name) {
           this.name = name;
@@ -45071,7 +47477,7 @@ var Corex = (() => {
           this.paths = paths;
         }
         initApi() {
-          return this.zagConnect(connect24);
+          return this.zagConnect(connect26);
         }
         render() {
           const rootEl = this.queryPart(parts222.root);
@@ -45124,8 +47530,10 @@ var Corex = (() => {
           this.syncPaths();
         }
       };
-      SignaturePadHook = createZagLiveHook({
+      SignaturePadHook = zagHook({
         key: "signaturePad",
+        scope: "signature-pad",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           const pushEvent = hook.pushEvent.bind(hook);
@@ -45134,11 +47542,12 @@ var Corex = (() => {
             hook.padTouched = true;
           };
           const defaultPaths = parsePathsFromDataset(el, "defaultPaths");
-          const signaturePad = new SignaturePad(el, __spreadProps(__spreadValues({
-            id: el.id,
+          const signaturePad = new SignaturePad(el, __spreadProps(__spreadValues(__spreadProps(__spreadValues({
+            id: el.id
+          }, specBind("signature-pad", el, SPEC_BINDINGS["signature-pad"])), {
             name: zagNameForForm3(el),
             dir: getDir(el)
-          }, defaultPaths.length > 0 ? { defaultPaths } : {}), {
+          }), defaultPaths.length > 0 ? { defaultPaths } : {}), {
             drawing: buildDrawingOptions(el),
             onDrawEnd: (details) => {
               signaturePad.setPaths(details.paths);
@@ -45203,7 +47612,7 @@ var Corex = (() => {
             if (targetId && targetId !== el.id) return;
             clearPad();
           });
-          server.add("signature_pad_clear", (payload) => {
+          server.add("corex:signature-pad:clear", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             clearPad();
           });
@@ -45211,12 +47620,13 @@ var Corex = (() => {
         },
         update(hook, signaturePad) {
           const el = hook.el;
-          signaturePad.updateProps({
-            id: el.id,
+          signaturePad.updateProps(__spreadProps(__spreadValues({
+            id: el.id
+          }, specBind("signature-pad", el, SPEC_BINDINGS["signature-pad"])), {
             name: zagNameForForm3(el),
             dir: getDir(el),
             drawing: buildDrawingOptions(el)
-          });
+          }));
           const serverPaths = readFormFieldServerPaths(el);
           if (serverPaths !== void 0 && !hook.padTouched) {
             signaturePad.setPaths(serverPaths);
@@ -45548,7 +47958,7 @@ var Corex = (() => {
       position: "relative"
     };
   }
-  function connect25(service, normalize2) {
+  function connect27(service, normalize2) {
     const { state: state2, send, context, prop, computed, scope } = service;
     const sliderValue = context.get("value");
     const focusedIndex = context.get("focusedIndex");
@@ -45674,7 +48084,7 @@ var Corex = (() => {
       },
       getRootState,
       getLabelProps() {
-        return normalize2.label(__spreadProps(__spreadValues(__spreadValues({}, parts38.label.attrs(scope.id)), stateAttrs), {
+        return normalize2.label(__spreadProps(__spreadValues(__spreadValues({}, parts37.label.attrs(scope.id)), stateAttrs), {
           id: getLabelId13(scope),
           htmlFor: getHiddenInputId9(scope, 0),
           onClick(event) {
@@ -45690,15 +48100,15 @@ var Corex = (() => {
         }));
       },
       getRootProps() {
-        return normalize2.element(__spreadProps(__spreadValues(__spreadValues({}, parts38.root.attrs(scope.id)), stateAttrs), {
+        return normalize2.element(__spreadProps(__spreadValues(__spreadValues({}, parts37.root.attrs(scope.id)), stateAttrs), {
           style: getRootStyle(service)
         }));
       },
       getValueTextProps() {
-        return normalize2.element(__spreadValues(__spreadValues({}, parts38.valueText.attrs(scope.id)), stateAttrs));
+        return normalize2.element(__spreadValues(__spreadValues({}, parts37.valueText.attrs(scope.id)), stateAttrs));
       },
       getTrackProps() {
-        return normalize2.element(__spreadProps(__spreadValues(__spreadValues({}, parts38.track.attrs(scope.id)), stateAttrs), {
+        return normalize2.element(__spreadProps(__spreadValues(__spreadValues({}, parts37.track.attrs(scope.id)), stateAttrs), {
           style: { position: "relative" }
         }));
       },
@@ -45717,7 +48127,7 @@ var Corex = (() => {
         });
         const ariaLabel = (_b = prop("getAriaLabel")) == null ? void 0 : _b({ index });
         const ariaLabelledBy = (_f = (_c = prop("getAriaLabelledBy")) == null ? void 0 : _c({ index })) != null ? _f : ariaLabel ? void 0 : (_e = (_d = prop("field")) == null ? void 0 : _d.labelId) != null ? _e : getLabelId13(scope);
-        return normalize2.element(__spreadProps(__spreadValues({}, parts38.thumb.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts37.thumb.attrs(scope.id)), {
           dir: prop("dir"),
           "data-index": index,
           "data-name": name,
@@ -45806,7 +48216,7 @@ var Corex = (() => {
         const thumbState = getThumbState(__spreadProps(__spreadValues({}, props), {
           index
         }));
-        return normalize2.input(__spreadProps(__spreadValues({}, parts38.hiddenInput.attrs(scope.id)), {
+        return normalize2.input(__spreadProps(__spreadValues({}, parts37.hiddenInput.attrs(scope.id)), {
           name: name != null ? name : prop("name"),
           form: prop("form"),
           type: "text",
@@ -45817,12 +48227,12 @@ var Corex = (() => {
         }));
       },
       getRangeProps() {
-        return normalize2.element(__spreadProps(__spreadValues(__spreadValues({}, parts38.range.attrs(scope.id)), stateAttrs), {
+        return normalize2.element(__spreadProps(__spreadValues(__spreadValues({}, parts37.range.attrs(scope.id)), stateAttrs), {
           style: getRangeStyle(service)
         }));
       },
       getControlProps() {
-        return normalize2.element(__spreadProps(__spreadValues(__spreadValues({}, parts38.control.attrs(scope.id)), stateAttrs), {
+        return normalize2.element(__spreadProps(__spreadValues(__spreadValues({}, parts37.control.attrs(scope.id)), stateAttrs), {
           style: getControlStyle(),
           onPointerDown(event) {
             if (!interactive) return;
@@ -45842,7 +48252,7 @@ var Corex = (() => {
         }));
       },
       getMarkerGroupProps() {
-        return normalize2.element(__spreadProps(__spreadValues({}, parts38.markerGroup.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts37.markerGroup.attrs(scope.id)), {
           role: "presentation",
           dir: prop("dir"),
           "aria-hidden": true,
@@ -45854,7 +48264,7 @@ var Corex = (() => {
       getMarkerProps(props) {
         const style = getMarkerStyle(service, props.value);
         const markerState = getMarkerState(props);
-        return normalize2.element(__spreadProps(__spreadValues({}, parts38.marker.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts37.marker.attrs(scope.id)), {
           role: "presentation",
           dir: prop("dir"),
           "data-orientation": prop("orientation"),
@@ -45868,7 +48278,7 @@ var Corex = (() => {
       getDraggingIndicatorProps(props) {
         const { index = 0 } = props;
         const thumbState = getThumbState({ index });
-        return normalize2.element(__spreadProps(__spreadValues({}, parts38.draggingIndicator.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts37.draggingIndicator.attrs(scope.id)), {
           role: "presentation",
           dir: prop("dir"),
           hidden: !thumbState.dragging,
@@ -46030,23 +48440,20 @@ var Corex = (() => {
       form: shouldGateHiddenName2(el) ? void 0 : getString(el, "form")
     });
   }
-  var anatomy25, parts38, NO_DISABLED, toThumbSize, getHiddenInputId9, getLabelId13, getRootEl9, getThumbEl2, getThumbEls, isThumbDisabled, getFirstEnabledThumbEl, getDisabledThumbIndices, getHiddenInputEl8, getControlEl6, getPointValue, dispatchChangeEvent, normalize, machine25, parts223, Slider, SLIDER_BINDINGS, SliderHook;
+  var anatomy25, parts37, NO_DISABLED, toThumbSize, getHiddenInputId9, getLabelId13, getRootEl9, getThumbEl2, getThumbEls, isThumbDisabled, getFirstEnabledThumbEl, getDisabledThumbIndices, getHiddenInputEl8, getControlEl6, getPointValue, dispatchChangeEvent, normalize, machine27, parts223, Slider, SLIDER_BINDINGS, SliderHook;
   var init_slider = __esm({
     "../priv/static/slider.mjs"() {
       "use strict";
-      init_chunk_RNN5POQZ();
-      init_chunk_IIFX4CRV();
-      init_chunk_XWSQJ2K6();
-      init_chunk_OVJO4I7W();
-      init_chunk_DZOOJE2X();
-      init_chunk_Z7OL3SC3();
-      init_chunk_GH2BSGY6();
-      init_chunk_SI5TSDRV();
-      init_chunk_PQOQYG4U();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_AWAO67BS();
+      init_chunk_OQYR57F5();
+      init_chunk_5NMYTOUX();
+      init_chunk_3VWX5LGG();
+      init_chunk_C4HPXJE2();
+      init_chunk_HB7DKNR2();
+      init_chunk_WHJHXKLB();
+      init_chunk_RBNUBLEI();
       anatomy25 = createAnatomy("slider").parts("root", "label", "thumb", "valueText", "track", "range", "control", "markerGroup", "marker", "draggingIndicator", "hiddenInput");
-      parts38 = anatomy25.build();
+      parts37 = anatomy25.build();
       NO_DISABLED = /* @__PURE__ */ new Set();
       toThumbSize = (size3) => {
         if (size3 == null) return null;
@@ -46063,9 +48470,9 @@ var Corex = (() => {
         var _a4, _b;
         return (_b = (_a4 = ctx.ids) == null ? void 0 : _a4.label) != null ? _b : `${ctx.id}:label`;
       };
-      getRootEl9 = (ctx) => ctx.query(ctx.selector(parts38.root));
-      getThumbEl2 = (ctx, index) => ctx.query(`${ctx.selector(parts38.thumb)}[data-index="${index}"]`);
-      getThumbEls = (ctx) => ctx.queryAll(ctx.selector(parts38.thumb));
+      getRootEl9 = (ctx) => ctx.query(ctx.selector(parts37.root));
+      getThumbEl2 = (ctx, index) => ctx.query(`${ctx.selector(parts37.thumb)}[data-index="${index}"]`);
+      getThumbEls = (ctx) => ctx.queryAll(ctx.selector(parts37.thumb));
       isThumbDisabled = (el) => !!(el == null ? void 0 : el.hasAttribute("data-disabled"));
       getFirstEnabledThumbEl = (ctx) => getThumbEls(ctx).find((el) => !isThumbDisabled(el));
       getDisabledThumbIndices = (ctx) => {
@@ -46074,7 +48481,7 @@ var Corex = (() => {
         return indices;
       };
       getHiddenInputEl8 = (ctx, index) => ctx.getById(getHiddenInputId9(ctx, index));
-      getControlEl6 = (ctx) => ctx.query(ctx.selector(parts38.control));
+      getControlEl6 = (ctx) => ctx.query(ctx.selector(parts37.control));
       getPointValue = (params, point) => {
         var _a4, _b;
         const { prop, scope, refs } = params;
@@ -46110,7 +48517,7 @@ var Corex = (() => {
           return rangeValue;
         });
       };
-      machine25 = createMachine({
+      machine27 = createMachine2({
         props({ props }) {
           var _a4, _b, _c, _d, _e, _f, _g, _h, _i;
           const min4 = (_a4 = props.min) != null ? _a4 : 0;
@@ -46141,13 +48548,13 @@ var Corex = (() => {
         initialState() {
           return "idle";
         },
-        context({ prop, bindable: bindable2, getContext, getEvent }) {
+        context({ prop, bindable: bindable3, getContext, getEvent }) {
           return {
-            thumbSize: bindable2(() => ({ defaultValue: toThumbSize(prop("thumbSize")) })),
-            value: bindable2(() => ({
+            thumbSize: bindable3(() => ({ defaultValue: toThumbSize(prop("thumbSize")) })),
+            value: bindable3(() => ({
               defaultValue: prop("defaultValue"),
               value: prop("value"),
-              isEqual,
+              isEqual: isEqual3,
               hash(a) {
                 return a.join(",");
               },
@@ -46159,7 +48566,7 @@ var Corex = (() => {
                 });
               }
             })),
-            focusedIndex: bindable2(() => ({
+            focusedIndex: bindable3(() => ({
               defaultValue: -1,
               onChange(value) {
                 var _a4;
@@ -46170,7 +48577,7 @@ var Corex = (() => {
                 });
               }
             })),
-            fieldsetDisabled: bindable2(() => ({ defaultValue: false }))
+            fieldsetDisabled: bindable3(() => ({ defaultValue: false }))
           };
         },
         refs() {
@@ -46178,7 +48585,7 @@ var Corex = (() => {
             thumbDragOffset: null,
             startValue: null,
             pointerReason: void 0,
-            focusFrame: AnimationFrame.create()
+            focusFrame: AnimationFrame3.create()
           };
         },
         computed: {
@@ -46360,7 +48767,7 @@ var Corex = (() => {
                   width: el.offsetWidth,
                   height: el.offsetHeight
                 };
-                if (isEqual(context.get("thumbSize"), size3)) return;
+                if (isEqual3(context.get("thumbSize"), size3)) return;
                 context.set("thumbSize", size3);
               };
               const thumbEls = getThumbEls(scope);
@@ -46392,7 +48799,7 @@ var Corex = (() => {
               queueMicrotask(() => {
                 var _a4;
                 const value = context.get("value");
-                if (startValue && isEqual(startValue, value)) return;
+                if (startValue && isEqual3(startValue, value)) return;
                 (_a4 = prop("onValueChangeEnd")) == null ? void 0 : _a4({
                   value,
                   reason
@@ -46512,10 +48919,13 @@ var Corex = (() => {
       parts223 = anatomy25.build();
       Slider = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine25, withMeasuredThumbSize(props, this.el));
+          return new VanillaMachine2(
+            machine27,
+            withSpecIds("slider", withMeasuredThumbSize(props, this.el))
+          );
         }
         initApi() {
-          return this.zagConnect(connect25);
+          return this.zagConnect(connect27);
         }
         render() {
           var _a4;
@@ -46572,20 +48982,11 @@ var Corex = (() => {
           });
         }
       };
-      SLIDER_BINDINGS = {
-        bindings: [
-          {
-            prop: "value",
-            attr: "value",
-            defaultAttr: "defaultValue",
-            kind: "numberList",
-            formFieldSync: true
-          }
-        ]
-      };
-      SliderHook = createZagLiveHook({
+      SLIDER_BINDINGS = requireBindings(SPEC_BINDINGS.slider, "slider");
+      SliderHook = zagHook({
         key: "slider",
-        controlledKeys: ["value", "defaultValue"],
+        scope: "slider",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           const pushEvent = hook.pushEvent.bind(hook);
@@ -46623,14 +49024,14 @@ var Corex = (() => {
               respondTo,
               canPushServer: canPush(),
               pushEvent,
-              serverEventName: "slider_value_response",
+              serverEventName: "corex:slider:value-response",
               serverPayload: {
                 id: el.id,
                 value: zag.api.value,
                 dragging: zag.api.dragging
               },
               el,
-              domEventName: "slider-value",
+              domEventName: "corex:slider:value",
               domDetail: {
                 id: el.id,
                 value: zag.api.value,
@@ -46668,30 +49069,30 @@ var Corex = (() => {
           dom2.add("corex:slider:value", (event) => {
             emitValue(parseRespondTo(event.detail));
           });
-          server.add("slider_set_value", (payload) => {
+          server.add("corex:slider:set-value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.setValue(coerceSliderValues(payload.value));
             queueFormBubblingInputForPhoenix2(el, () => zag, { markUsed: false });
           });
           server.add(
-            "slider_set_thumb_value",
+            "corex:slider:set-thumb-value",
             (payload) => {
               if (!idMatches(el.id, readPayloadId(payload))) return;
               zag.api.setThumbValue(readIndex(payload), readThumbValue(payload));
               queueFormBubblingInputForPhoenix2(el, () => zag, { markUsed: false });
             }
           );
-          server.add("slider_increment", (payload) => {
+          server.add("corex:slider:increment", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.increment(readIndex(payload));
             queueFormBubblingInputForPhoenix2(el, () => zag, { markUsed: false });
           });
-          server.add("slider_decrement", (payload) => {
+          server.add("corex:slider:decrement", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.decrement(readIndex(payload));
             queueFormBubblingInputForPhoenix2(el, () => zag, { markUsed: false });
           });
-          server.add("slider_value", (payload) => {
+          server.add("corex:slider:value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             emitValue(parseRespondTo(payload));
           });
@@ -46727,7 +49128,7 @@ var Corex = (() => {
     Switch: () => SwitchHook,
     checkedChangePayload: () => checkedChangePayload
   });
-  function connect26(service, normalize2) {
+  function connect28(service, normalize2) {
     const { context, send, prop, scope, computed } = service;
     const rendered = context.get("rendered");
     const disabled = !!computed("isDisabled");
@@ -46772,7 +49173,7 @@ var Corex = (() => {
       getRootState,
       getRootProps() {
         const rootState = getRootState();
-        return normalize2.label(__spreadProps(__spreadValues(__spreadValues({}, parts39.root.attrs(scope.id)), getDataAttrs2(rootState)), {
+        return normalize2.label(__spreadProps(__spreadValues(__spreadValues({}, parts38.root.attrs(scope.id)), getDataAttrs2(rootState)), {
           dir: prop("dir"),
           htmlFor: getHiddenInputId10(scope),
           onPointerMove() {
@@ -46792,28 +49193,28 @@ var Corex = (() => {
           onClick(event) {
             var _a4;
             if (disabled) return;
-            if (getEventTarget(event) === getHiddenInputEl9(scope)) event.stopPropagation();
+            if (getEventTarget2(event) === getHiddenInputEl9(scope)) event.stopPropagation();
             if (isSafari()) (_a4 = getHiddenInputEl9(scope)) == null ? void 0 : _a4.focus();
           }
         }));
       },
       getLabelProps() {
         const rootState = getRootState();
-        return normalize2.element(__spreadProps(__spreadValues(__spreadValues({}, parts39.label.attrs(scope.id)), getDataAttrs2(rootState)), {
+        return normalize2.element(__spreadProps(__spreadValues(__spreadValues({}, parts38.label.attrs(scope.id)), getDataAttrs2(rootState)), {
           dir: prop("dir"),
           id: getLabelId14(scope)
         }));
       },
       getThumbProps() {
         const rootState = getRootState();
-        return normalize2.element(__spreadProps(__spreadValues(__spreadValues({}, parts39.thumb.attrs(scope.id)), getDataAttrs2(rootState)), {
+        return normalize2.element(__spreadProps(__spreadValues(__spreadValues({}, parts38.thumb.attrs(scope.id)), getDataAttrs2(rootState)), {
           dir: prop("dir"),
           "aria-hidden": true
         }));
       },
       getControlProps() {
         const rootState = getRootState();
-        return normalize2.element(__spreadProps(__spreadValues(__spreadValues({}, parts39.control.attrs(scope.id)), getDataAttrs2(rootState)), {
+        return normalize2.element(__spreadProps(__spreadValues(__spreadValues({}, parts38.control.attrs(scope.id)), getDataAttrs2(rootState)), {
           dir: prop("dir"),
           "aria-hidden": true
         }));
@@ -46821,7 +49222,7 @@ var Corex = (() => {
       getHiddenInputProps() {
         var _a4, _b;
         const rootState = getRootState();
-        return normalize2.input(__spreadProps(__spreadValues({}, parts39.hiddenInput.attrs(scope.id)), {
+        return normalize2.input(__spreadProps(__spreadValues({}, parts38.hiddenInput.attrs(scope.id)), {
           id: getHiddenInputId10(scope),
           type: "checkbox",
           role: "switch",
@@ -46834,7 +49235,7 @@ var Corex = (() => {
           name: prop("name"),
           form: prop("form"),
           value: prop("value"),
-          style: visuallyHiddenStyle,
+          style: visuallyHiddenStyle2,
           onFocus() {
             const focusVisible2 = isFocusVisible();
             send({
@@ -46855,7 +49256,7 @@ var Corex = (() => {
             });
           },
           onClick(event) {
-            if (isInternalChangeEvent(getNativeEvent(event))) return;
+            if (isInternalChangeEvent(getNativeEvent2(event))) return;
             if (readOnly) {
               event.preventDefault();
               return;
@@ -46884,22 +49285,19 @@ var Corex = (() => {
       "data-required": dataAttr(rootState.required)
     };
   }
-  var anatomy26, parts39, getLabelId14, getHiddenInputId10, getRootEl10, getHiddenInputEl9, getLabelEl6, syncHiddenInput2, not8, machine26, parts224, Switch, SwitchHook;
+  var anatomy26, parts38, getLabelId14, getHiddenInputId10, getRootEl10, getHiddenInputEl9, getLabelEl6, syncHiddenInput2, not8, machine28, parts224, Switch, SwitchHook;
   var init_switch = __esm({
     "../priv/static/switch.mjs"() {
       "use strict";
-      init_chunk_MMEKNY5T();
-      init_chunk_OVJO4I7W();
-      init_chunk_PDUCMOD3();
-      init_chunk_TQP7BMWF();
-      init_chunk_Z7OL3SC3();
-      init_chunk_GH2BSGY6();
-      init_chunk_SI5TSDRV();
-      init_chunk_PQOQYG4U();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_AELDXOWT();
+      init_chunk_3VWX5LGG();
+      init_chunk_Q3U7LV3R();
+      init_chunk_C4HPXJE2();
+      init_chunk_HB7DKNR2();
+      init_chunk_WHJHXKLB();
+      init_chunk_RBNUBLEI();
       anatomy26 = createAnatomy("switch").parts("root", "label", "control", "thumb", "hiddenInput");
-      parts39 = anatomy26.build();
+      parts38 = anatomy26.build();
       getLabelId14 = (ctx) => {
         var _a4, _b;
         return (_b = (_a4 = ctx.ids) == null ? void 0 : _a4.label) != null ? _b : `${ctx.id}:label`;
@@ -46908,7 +49306,7 @@ var Corex = (() => {
         var _a4, _b;
         return (_b = (_a4 = ctx.ids) == null ? void 0 : _a4.hiddenInput) != null ? _b : `${ctx.id}:input`;
       };
-      getRootEl10 = (ctx) => ctx.query(ctx.selector(parts39.root));
+      getRootEl10 = (ctx) => ctx.query(ctx.selector(parts38.root));
       getHiddenInputEl9 = (ctx) => ctx.getById(getHiddenInputId10(ctx));
       getLabelEl6 = (ctx) => ctx.getById(getLabelId14(ctx));
       syncHiddenInput2 = (ctx, checked) => {
@@ -46916,8 +49314,8 @@ var Corex = (() => {
         if (!inputEl) return;
         setElementChecked(inputEl, checked);
       };
-      ({ not: not8 } = createGuards());
-      machine26 = createMachine({
+      ({ not: not8 } = createGuards2());
+      machine28 = createMachine2({
         props({ props }) {
           var _a4, _b, _c, _d;
           return __spreadProps(__spreadValues({
@@ -46934,9 +49332,9 @@ var Corex = (() => {
         initialState() {
           return "ready";
         },
-        context({ prop, bindable: bindable2 }) {
+        context({ prop, bindable: bindable3 }) {
           return {
-            checked: bindable2(() => ({
+            checked: bindable3(() => ({
               defaultValue: prop("defaultChecked"),
               value: prop("checked"),
               onChange(value) {
@@ -46944,12 +49342,12 @@ var Corex = (() => {
                 (_a4 = prop("onCheckedChange")) == null ? void 0 : _a4({ checked: value });
               }
             })),
-            fieldsetDisabled: bindable2(() => ({ defaultValue: false })),
-            focusVisible: bindable2(() => ({ defaultValue: false })),
-            active: bindable2(() => ({ defaultValue: false })),
-            focused: bindable2(() => ({ defaultValue: false })),
-            hovered: bindable2(() => ({ defaultValue: false })),
-            rendered: bindable2(() => ({ defaultValue: { label: true } }))
+            fieldsetDisabled: bindable3(() => ({ defaultValue: false })),
+            focusVisible: bindable3(() => ({ defaultValue: false })),
+            active: bindable3(() => ({ defaultValue: false })),
+            focused: bindable3(() => ({ defaultValue: false })),
+            hovered: bindable3(() => ({ defaultValue: false })),
+            rendered: bindable3(() => ({ defaultValue: { label: true } }))
           };
         },
         computed: { isDisabled: ({ context, prop }) => prop("disabled") || context.get("fieldsetDisabled") },
@@ -47031,7 +49429,7 @@ var Corex = (() => {
           },
           actions: {
             setContext({ context, event }) {
-              for (const key2 in event.context) context.set(key2, event.context[key2]);
+              for (const key3 in event.context) context.set(key3, event.context[key3]);
             },
             syncInputElement({ context, scope }) {
               syncHiddenInput2(scope, !!context.get("checked"));
@@ -47062,10 +49460,10 @@ var Corex = (() => {
       parts224 = anatomy26.build();
       Switch = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine26, props);
+          return new VanillaMachine2(machine28, withSpecIds("switch", props));
         }
         initApi() {
-          return this.zagConnect(connect26);
+          return this.zagConnect(connect28);
         }
         render() {
           const rootEl = this.queryPart(parts224.root);
@@ -47097,30 +49495,14 @@ var Corex = (() => {
           }
         }
       };
-      SwitchHook = createZagLiveHook({
+      SwitchHook = zagHook({
+        scope: "switch",
         key: "switchComponent",
-        controlledKeys: ["checked"],
-        mount(hook, { dom: dom2, server }) {
-          const el = hook.el;
+        component: Switch,
+        props(el, hook) {
           const pushEvent = hook.pushEvent.bind(hook);
           const canPush = () => canPushEvent(hook.liveSocket);
-          const switchComponent = new Switch(el, __spreadProps(__spreadValues({
-            id: el.id
-          }, (() => {
-            const binding = mountCheckedBinding(el);
-            if ("checked" in binding) {
-              return { checked: binding.checked === true };
-            }
-            return { defaultChecked: binding.defaultChecked === true };
-          })()), {
-            disabled: getBoolean(el, "disabled"),
-            name: getString(el, "name"),
-            form: getString(el, "form"),
-            value: getString(el, "value"),
-            dir: getDir(el),
-            invalid: getBoolean(el, "invalid"),
-            required: getBoolean(el, "required"),
-            readOnly: getBoolean(el, "readonly"),
+          return {
             onCheckedChange: (details) => {
               notifyChange({
                 el,
@@ -47137,63 +49519,7 @@ var Corex = (() => {
                 syncCheckedHiddenInput(input, details.checked === true, { markUsed: false });
               }
             }
-          }));
-          dom2.add("corex:switch:set-checked", (event) => {
-            const { checked } = event.detail;
-            switchComponent.api.setChecked(checked);
-          });
-          dom2.add("corex:switch:toggle-checked", () => {
-            switchComponent.api.toggleChecked();
-          });
-          server.add("switch_set_checked", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            const checked = readPayloadChecked(payload);
-            if (typeof checked === "boolean") switchComponent.api.setChecked(checked);
-          });
-          server.add("switch_toggle_checked", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            switchComponent.api.toggleChecked();
-          });
-          server.add("switch_checked", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            if (!canPush()) return;
-            hook.pushEvent("switch_checked_response", {
-              id: el.id,
-              value: switchComponent.api.checked
-            });
-          });
-          server.add("switch_focused", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            if (!canPush()) return;
-            hook.pushEvent("switch_focused_response", {
-              id: el.id,
-              value: switchComponent.api.focused
-            });
-          });
-          server.add("switch_disabled", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            if (!canPush()) return;
-            hook.pushEvent("switch_disabled_response", {
-              id: el.id,
-              value: switchComponent.api.disabled
-            });
-          });
-          return switchComponent;
-        },
-        update(hook, switchComponent) {
-          const checkedPatch = readUpdatedServerChecked(hook.el, hook.beforeAttrs);
-          switchComponent.updateProps(__spreadProps(__spreadValues({
-            id: hook.el.id
-          }, "checked" in checkedPatch ? { checked: checkedPatch.checked === true } : {}), {
-            disabled: getBoolean(hook.el, "disabled"),
-            name: getString(hook.el, "name"),
-            form: getString(hook.el, "form"),
-            value: getString(hook.el, "value"),
-            dir: getDir(hook.el),
-            invalid: getBoolean(hook.el, "invalid"),
-            required: getBoolean(hook.el, "required"),
-            readOnly: getBoolean(hook.el, "readonly")
-          }));
+          };
         }
       });
     }
@@ -47254,7 +49580,7 @@ var Corex = (() => {
       duplicates
     };
   }
-  function connect27(service, normalize2) {
+  function connect29(service, normalize2) {
     const { state: state2, send, computed, prop, scope, context } = service;
     const interactive = computed("isInteractive");
     const disabled = computed("isDisabled");
@@ -47337,7 +49663,7 @@ var Corex = (() => {
         const rootState = getRootState();
         return normalize2.element(__spreadProps(__spreadValues({
           dir: prop("dir")
-        }, parts40.root.attrs(scope.id)), {
+        }, parts39.root.attrs(scope.id)), {
           "data-invalid": dataAttr(rootState.invalid),
           "data-readonly": dataAttr(rootState.readOnly),
           "data-disabled": dataAttr(rootState.disabled),
@@ -47350,7 +49676,7 @@ var Corex = (() => {
         }));
       },
       getLabelProps() {
-        return normalize2.label(__spreadProps(__spreadValues({}, parts40.label.attrs(scope.id)), {
+        return normalize2.label(__spreadProps(__spreadValues({}, parts39.label.attrs(scope.id)), {
           "data-disabled": dataAttr(disabled),
           "data-invalid": dataAttr(invalid),
           "data-readonly": dataAttr(readOnly),
@@ -47360,7 +49686,7 @@ var Corex = (() => {
         }));
       },
       getControlProps() {
-        return normalize2.element(__spreadProps(__spreadValues({}, parts40.control.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts39.control.attrs(scope.id)), {
           dir: prop("dir"),
           tabIndex: readOnly ? 0 : void 0,
           "data-disabled": dataAttr(disabled),
@@ -47371,7 +49697,7 @@ var Corex = (() => {
       },
       getInputProps() {
         var _a4, _b;
-        return normalize2.input(__spreadProps(__spreadValues({}, parts40.input.attrs(scope.id)), {
+        return normalize2.input(__spreadProps(__spreadValues({}, parts39.input.attrs(scope.id)), {
           dir: prop("dir"),
           "aria-labelledby": (_a4 = prop("field")) == null ? void 0 : _a4.labelId,
           "aria-describedby": (_b = prop("field")) == null ? void 0 : _b.ariaDescribedby,
@@ -47389,7 +49715,7 @@ var Corex = (() => {
           disabled: disabled || readOnly,
           placeholder: empty ? prop("placeholder") : void 0,
           onInput(event) {
-            const evt = getNativeEvent(event);
+            const evt = getNativeEvent2(event);
             const value = event.currentTarget.value;
             if (evt.inputType === "insertFromPaste") {
               send({
@@ -47478,7 +49804,7 @@ var Corex = (() => {
         }));
       },
       getHiddenInputProps(props = {}) {
-        if (props.value !== void 0) return normalize2.input(__spreadProps(__spreadValues({}, parts40.hiddenInput.attrs(scope.id)), {
+        if (props.value !== void 0) return normalize2.input(__spreadProps(__spreadValues({}, parts39.hiddenInput.attrs(scope.id)), {
           type: "hidden",
           name: prop("name"),
           form: prop("form"),
@@ -47497,7 +49823,7 @@ var Corex = (() => {
         });
       },
       getItemProps(props) {
-        return normalize2.element(__spreadProps(__spreadValues({}, parts40.item.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts39.item.attrs(scope.id)), {
           dir: prop("dir"),
           "data-value": props.value,
           "data-disabled": dataAttr(disabled)
@@ -47505,7 +49831,7 @@ var Corex = (() => {
       },
       getItemPreviewProps(props) {
         const itemState = getItemState(props);
-        return normalize2.element(__spreadProps(__spreadValues({}, parts40.itemPreview.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts39.itemPreview.attrs(scope.id)), {
           id: itemState.id,
           dir: prop("dir"),
           hidden: itemState.editing,
@@ -47532,7 +49858,7 @@ var Corex = (() => {
       },
       getItemTextProps(props) {
         const itemState = getItemState(props);
-        return normalize2.element(__spreadProps(__spreadValues({}, parts40.itemText.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts39.itemText.attrs(scope.id)), {
           dir: prop("dir"),
           "data-disabled": dataAttr(disabled),
           "data-highlighted": dataAttr(itemState.highlighted)
@@ -47540,7 +49866,7 @@ var Corex = (() => {
       },
       getItemInputProps(props) {
         const itemState = getItemState(props);
-        return normalize2.input(__spreadProps(__spreadValues({}, parts40.itemInput.attrs(scope.id)), {
+        return normalize2.input(__spreadProps(__spreadValues({}, parts39.itemInput.attrs(scope.id)), {
           dir: prop("dir"),
           "aria-label": translations.tagEdited(props.value),
           disabled,
@@ -47587,7 +49913,7 @@ var Corex = (() => {
       },
       getItemRemoveTriggerProps(props) {
         const itemState = getItemState(props);
-        return normalize2.button(__spreadProps(__spreadValues({}, parts40.itemRemoveTrigger.attrs(scope.id)), {
+        return normalize2.button(__spreadProps(__spreadValues({}, parts39.itemRemoveTrigger.attrs(scope.id)), {
           dir: prop("dir"),
           "data-disabled": dataAttr(itemState.disabled),
           "aria-disabled": itemState.disabled,
@@ -47620,7 +49946,7 @@ var Corex = (() => {
         }));
       },
       getClearTriggerProps() {
-        return normalize2.button(__spreadProps(__spreadValues({}, parts40.clearTrigger.attrs(scope.id)), {
+        return normalize2.button(__spreadProps(__spreadValues({}, parts39.clearTrigger.attrs(scope.id)), {
           dir: prop("dir"),
           type: "button",
           "data-readonly": dataAttr(readOnly),
@@ -47641,7 +49967,7 @@ var Corex = (() => {
   function getSheet(doc) {
     let sheet = shared4.sheets.get(doc);
     if (sheet) return sheet;
-    const win = getWindow(doc);
+    const win = getWindow2(doc);
     if ("adoptedStyleSheets" in doc && win.CSSStyleSheet && "replaceSync" in win.CSSStyleSheet.prototype) {
       sheet = new win.CSSStyleSheet();
       doc.adoptedStyleSheets = [...doc.adoptedStyleSheets, sheet];
@@ -47655,12 +49981,12 @@ var Corex = (() => {
     return sheet;
   }
   function getTextStyles(el) {
-    const style = getComputedStyle2(el);
+    const style = getComputedStyle3(el);
     return TEXT_PROPS.map((prop) => `${prop}:${style.getPropertyValue(prop)}`).join(";") + ";border-style:solid";
   }
   function autoResizeInput(input) {
     if (!input) return;
-    const doc = getDocument(input);
+    const doc = getDocument2(input);
     const sheet = getSheet(doc);
     const id = String(++shared4.id);
     const ghost = doc.createElement("div");
@@ -47668,18 +49994,18 @@ var Corex = (() => {
     doc.body.appendChild(ghost);
     const index = sheet.insertRule(`[${GHOST_ATTR}="${id}"]{}`, sheet.cssRules.length);
     const rule = sheet.cssRules[index];
-    const frame = AnimationFrame.create();
+    const frame = AnimationFrame3.create();
     let textStyles = "";
     const resize = () => {
       frame.request(() => {
         const next2 = getTextStyles(input);
         if (next2 !== textStyles) rule.style.cssText = textStyles = next2;
         ghost.textContent = input.value;
-        input.style.setProperty("width", getComputedStyle2(ghost).width);
+        input.style.setProperty("width", getComputedStyle3(ghost).width);
       });
     };
     resize();
-    const cleanups = [addDomEvent(input, "input", resize), addDomEvent(input, "change", resize)];
+    const cleanups = [addDomEvent2(input, "input", resize), addDomEvent2(input, "change", resize)];
     return () => {
       frame.cancel();
       cleanups.forEach((fn) => fn());
@@ -47745,31 +50071,11 @@ var Corex = (() => {
       if (child !== keep) delEl.removeChild(child);
     }
   }
-  function syncTagsArrayInputsForPhoenix(el, values, onTouched, opts = {}) {
-    setArrayValues(el, values, {
-      onTouched,
-      scope: "tags-input",
-      notifyLiveView: opts.notifyLiveView,
-      fieldTouched: opts.fieldTouched === true
-    });
-  }
-  function syncTagsInputFormForPhoenix(el, values, onTouched, opts = {}) {
-    syncTagsArrayInputsForPhoenix(el, values, onTouched, opts);
-  }
-  function readUpdatedServerTags(el, before) {
-    if (!isZagValueControlled(el)) {
-      return {};
-    }
-    if (!datasetKeyChanged(before, el, "tags")) {
-      return {};
-    }
-    return { value: parseJsonTags(el, "tags") };
-  }
   function sameStringList3(a, b) {
     return a.length === b.length && a.every((v, i) => v === b[i]);
   }
-  function parseJsonTags(el, key2) {
-    return parseJsonStringList(el.dataset[key2]);
+  function parseJsonTags(el, key3) {
+    return parseJsonStringList(el.dataset[key3]);
   }
   function blurBehavior(el) {
     return getString(el, "blurBehavior", ["add", "clear"]);
@@ -47789,23 +50095,21 @@ var Corex = (() => {
     if (getString(el, "submitName")) return void 0;
     return getString(el, "name");
   }
-  var anatomy27, parts40, getInputId10, getHiddenInputId11, getItemId9, getItemInputId, getValueOfItemId, getEditInputId, getEditInputEl, getItemEls3, getTagInputEl, getInputEl8, getHiddenInputEl10, getTagElements, getFirstEl, getLastEl, getPrevEl, getNextEl, getTagElAtIndex, getIndexOfId, setHoverIntent, clearHoverIntent, dispatchInputEvent, warnOnMissingHiddenInputs2, defaultTranslations15, GHOST_ATTR, BASE_RULE, TEXT_PROPS, shared4, and9, not9, or3, machine27, TAG_PLACEHOLDER, DEFAULT_DELETE_TEMPLATE, DEFAULT_TAG_EDITED_TEMPLATE, parts225, TagsInput, parts310, TagsInputHook;
+  var anatomy27, parts39, getInputId10, getHiddenInputId11, getItemId9, getItemInputId, getValueOfItemId, getEditInputId, getEditInputEl, getItemEls3, getTagInputEl, getInputEl8, getHiddenInputEl10, getTagElements, getFirstEl, getLastEl, getPrevEl, getNextEl, getTagElAtIndex, getIndexOfId, setHoverIntent, clearHoverIntent, dispatchInputEvent, warnOnMissingHiddenInputs2, defaultTranslations15, GHOST_ATTR, BASE_RULE, TEXT_PROPS, shared4, and9, not9, or3, machine29, TAG_PLACEHOLDER, DEFAULT_DELETE_TEMPLATE, DEFAULT_TAG_EDITED_TEMPLATE, parts225, TagsInput, BINDINGS10, parts310, TagsInputHook;
   var init_tags_input = __esm({
     "../priv/static/tags-input.mjs"() {
       "use strict";
-      init_chunk_744JC3ZM();
-      init_chunk_QW53NIRO();
-      init_chunk_LOSW7PLQ();
-      init_chunk_PDUCMOD3();
-      init_chunk_IAMLXHUD();
-      init_chunk_Z7OL3SC3();
-      init_chunk_GH2BSGY6();
-      init_chunk_WRY7JOVA();
-      init_chunk_SI5TSDRV();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_AYOJ76DH();
+      init_chunk_W7YX3QUV();
+      init_chunk_57I6UAAW();
+      init_chunk_N7RO4C6C();
+      init_chunk_CP6JUCUQ();
+      init_chunk_C4HPXJE2();
+      init_chunk_HB7DKNR2();
+      init_chunk_PXDJQMJH();
+      init_chunk_RBNUBLEI();
       anatomy27 = createAnatomy("tagsInput").parts("root", "label", "control", "input", "clearTrigger", "item", "itemPreview", "itemInput", "itemText", "itemRemoveTrigger", "hiddenInput");
-      parts40 = anatomy27.build();
+      parts39 = anatomy27.build();
       getInputId10 = (ctx) => {
         var _a4, _b;
         return (_b = (_a4 = ctx.ids) == null ? void 0 : _a4.input) != null ? _b : `${ctx.id}:input`;
@@ -47832,11 +50136,11 @@ var Corex = (() => {
       };
       getEditInputId = (id) => `${id}-input`;
       getEditInputEl = (ctx, id) => ctx.getById(getEditInputId(id));
-      getItemEls3 = (ctx) => ctx.queryAll(ctx.selector(parts40.item));
+      getItemEls3 = (ctx) => ctx.queryAll(ctx.selector(parts39.item));
       getTagInputEl = (ctx, opt) => ctx.getById(getItemInputId(ctx, opt));
-      getInputEl8 = (ctx) => ctx.query(ctx.selector(parts40.input));
+      getInputEl8 = (ctx) => ctx.query(ctx.selector(parts39.input));
       getHiddenInputEl10 = (ctx) => ctx.getById(getHiddenInputId11(ctx));
-      getTagElements = (ctx) => ctx.queryAll(`${ctx.selector(parts40.itemPreview)}:not([data-disabled])`);
+      getTagElements = (ctx) => ctx.queryAll(`${ctx.selector(parts39.itemPreview)}:not([data-disabled])`);
       getFirstEl = (ctx) => getTagElements(ctx)[0];
       getLastEl = (ctx) => getTagElements(ctx)[getTagElements(ctx).length - 1];
       getPrevEl = (ctx, id) => {
@@ -47869,12 +50173,12 @@ var Corex = (() => {
         if (!name) return;
         const inputEl = getHiddenInputEl10(ctx);
         if (!inputEl) {
-          warn("[zag-js/tags-input] `name` is set but the hidden input isn't rendered. Render `getHiddenInputProps()`.");
+          warn2("[zag-js/tags-input] `name` is set but the hidden input isn't rendered. Render `getHiddenInputProps()`.");
           return;
         }
         if (value.length === 0) return;
-        const valueInputEls = queryAll((_a4 = inputEl.form) != null ? _a4 : ctx.getDoc(), `input[type="hidden"][name="${escapeSelectorValue(name)}"]`);
-        warn(valueInputEls.length === 0, "[zag-js/tags-input] No tags are submitted. Render `getHiddenInputProps({ value })` for each tag.");
+        const valueInputEls = queryAll2((_a4 = inputEl.form) != null ? _a4 : ctx.getDoc(), `input[type="hidden"][name="${escapeSelectorValue2(name)}"]`);
+        warn2(valueInputEls.length === 0, "[zag-js/tags-input] No tags are submitted. Render `getHiddenInputProps({ value })` for each tag.");
       };
       defaultTranslations15 = {
         clearTriggerLabel: "Clear all tags",
@@ -47912,8 +50216,8 @@ var Corex = (() => {
         sheets: /* @__PURE__ */ new WeakMap(),
         id: 0
       }));
-      ({ and: and9, not: not9, or: or3 } = createGuards());
-      machine27 = createMachine({
+      ({ and: and9, not: not9, or: or3 } = createGuards2());
+      machine29 = createMachine2({
         props({ props }) {
           var _a4, _b, _c, _d;
           return __spreadProps(__spreadValues({
@@ -47946,19 +50250,19 @@ var Corex = (() => {
               current: null,
               prev: null
             },
-            highlightFrame: AnimationFrame.create(),
-            focusInputFrame: AnimationFrame.create(),
-            pasteFrame: AnimationFrame.create(),
-            warnFrame: AnimationFrame.create(),
-            editInputFrame: AnimationFrame.create()
+            highlightFrame: AnimationFrame3.create(),
+            focusInputFrame: AnimationFrame3.create(),
+            pasteFrame: AnimationFrame3.create(),
+            warnFrame: AnimationFrame3.create(),
+            editInputFrame: AnimationFrame3.create()
           };
         },
-        context({ bindable: bindable2, prop, scope, getContext, getEvent, getRefs }) {
+        context({ bindable: bindable3, prop, scope, getContext, getEvent, getRefs }) {
           return {
-            value: bindable2(() => ({
+            value: bindable3(() => ({
               defaultValue: prop("defaultValue"),
               value: prop("value"),
-              isEqual,
+              isEqual: isEqual3,
               hash(value) {
                 return value.join(", ");
               },
@@ -47971,7 +50275,7 @@ var Corex = (() => {
                 });
               }
             })),
-            inputValue: bindable2(() => ({
+            inputValue: bindable3(() => ({
               sync: true,
               defaultValue: prop("defaultInputValue"),
               value: prop("inputValue"),
@@ -47984,14 +50288,14 @@ var Corex = (() => {
                 });
               }
             })),
-            fieldsetDisabled: bindable2(() => ({ defaultValue: false })),
-            editedTagValue: bindable2(() => ({ defaultValue: "" })),
-            editedTagId: bindable2(() => ({ defaultValue: null })),
-            editedTagIndex: bindable2(() => ({
+            fieldsetDisabled: bindable3(() => ({ defaultValue: false })),
+            editedTagValue: bindable3(() => ({ defaultValue: "" })),
+            editedTagId: bindable3(() => ({ defaultValue: null })),
+            editedTagIndex: bindable3(() => ({
               defaultValue: null,
               sync: true
             })),
-            highlightedTagId: bindable2(() => ({
+            highlightedTagId: bindable3(() => ({
               defaultValue: null,
               sync: true,
               onChange(id) {
@@ -48285,7 +50589,7 @@ var Corex = (() => {
             trackInteractOutside({ scope, prop, send }) {
               return trackInteractOutside(getInputEl8(scope), {
                 exclude(target) {
-                  return getItemEls3(scope).some((el) => contains(el, target));
+                  return getItemEls3(scope).some((el) => contains2(el, target));
                 },
                 onInteractOutside(details) {
                   var _a4;
@@ -48299,7 +50603,7 @@ var Corex = (() => {
               });
             },
             warnOnMissingHiddenInputs({ context, prop, scope }) {
-              const frame = AnimationFrame.create();
+              const frame = AnimationFrame3.create();
               frame.request(() => warnOnMissingHiddenInputs2(scope, prop("name"), context.get("value")));
               return () => frame.cancel();
             },
@@ -48693,10 +50997,10 @@ var Corex = (() => {
       parts225 = anatomy27.build();
       TagsInput = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine27, props);
+          return new VanillaMachine2(machine29, withSpecIds("tags-input", props));
         }
         initApi() {
-          return this.zagConnect(connect27);
+          return this.zagConnect(connect29);
         }
         spreadItemParts(itemEl, index, value) {
           this.spreadProps(itemEl, this.api.getItemProps({ index, value }));
@@ -48788,10 +51092,12 @@ var Corex = (() => {
           }
         }
       };
+      BINDINGS10 = requireBindings(SPEC_BINDINGS["tags-input"], "tags-input");
       parts310 = anatomy27.build();
-      TagsInputHook = createZagLiveHook({
+      TagsInputHook = zagHook({
         key: "tagsInput",
-        controlledKeys: ["tags"],
+        scope: "tags-input",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           hook.fieldTouched = false;
@@ -48801,7 +51107,7 @@ var Corex = (() => {
           const max4 = maxProp(el);
           const delimiter = getString(el, "delimiter");
           const placeholder = readPlaceholderFromMainInput(el);
-          const valueBinding = mountTagsBinding(el);
+          const valueBinding = bindProps(el, BINDINGS10);
           const initialValues = "value" in valueBinding ? valueBinding.value : valueBinding.defaultValue;
           const zag = new TagsInput(el, __spreadProps(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadProps(__spreadValues(__spreadProps(__spreadValues(__spreadValues({
             id: el.id
@@ -48902,21 +51208,21 @@ var Corex = (() => {
             if (typeof tag !== "string" || tag === "") return;
             zag.api.setValue(zag.api.value.filter((t) => t !== tag));
           });
-          server.add("tags_input_set_value", (payload) => {
+          server.add("corex:tags-input:set-value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             const v = readPayloadStringArray(payload);
             if (v) zag.api.setValue(v);
           });
-          server.add("tags_input_clear_value", (payload) => {
+          server.add("corex:tags-input:clear-value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.clearValue();
           });
-          server.add("tags_input_add_value", (payload) => {
+          server.add("corex:tags-input:add-value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             const tag = readPayloadValue(payload);
             if (tag !== "") zag.api.addValue(tag);
           });
-          server.add("tags_input_remove_value", (payload) => {
+          server.add("corex:tags-input:remove-value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             const tag = readPayloadValue(payload);
             if (tag === "") return;
@@ -48930,7 +51236,7 @@ var Corex = (() => {
           const max4 = maxProp(el);
           const delimiter = getString(el, "delimiter");
           const placeholder = readPlaceholderFromMainInput(el);
-          const valuePatch = readUpdatedServerTags(el, hook.beforeAttrs);
+          const valuePatch = readUpdatedProps(el, BINDINGS10, hook.beforeAttrs);
           zag.updateProps(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadValues(__spreadProps(__spreadValues(__spreadProps(__spreadValues({
             id: el.id
           }, resolveZagTagsInputTranslations(el)), {
@@ -48964,7 +51270,7 @@ var Corex = (() => {
     tabsFocusChangePayload: () => tabsFocusChangePayload,
     tabsValueChangePayload: () => tabsValueChangePayload
   });
-  function connect28(service, normalize2) {
+  function connect30(service, normalize2) {
     var _a4;
     const { state: state2, send, context, prop, scope, computed } = service;
     const translations = prop("translations");
@@ -49062,7 +51368,7 @@ var Corex = (() => {
       getRootState,
       getRootProps() {
         const rootState = getRootState();
-        return normalize2.element(__spreadProps(__spreadValues({}, parts41.root.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts40.root.attrs(scope.id)), {
           "data-orientation": rootState.orientation,
           "data-focus": dataAttr(rootState.focused),
           "data-activation-direction": rootState.activationDirection,
@@ -49071,7 +51377,7 @@ var Corex = (() => {
       },
       getListProps() {
         const rootState = getRootState();
-        return normalize2.element(__spreadProps(__spreadValues({}, parts41.list.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts40.list.attrs(scope.id)), {
           role: "tablist",
           dir: prop("dir"),
           "data-focus": dataAttr(rootState.focused),
@@ -49087,7 +51393,7 @@ var Corex = (() => {
             if (event.defaultPrevented) return;
             if (isComposingEvent(event)) return;
             if (isModifierKey(event) || event.shiftKey) return;
-            if (!contains(event.currentTarget, getEventTarget(event))) return;
+            if (!contains2(event.currentTarget, getEventTarget2(event))) return;
             const exec = {
               ArrowDown() {
                 if (isHorizontal) return;
@@ -49127,7 +51433,7 @@ var Corex = (() => {
       getTriggerProps(props) {
         const { value, disabled } = props;
         const triggerState = getTriggerState(props);
-        return normalize2.button(__spreadProps(__spreadValues({}, parts41.trigger.attrs(scope.id)), {
+        return normalize2.button(__spreadProps(__spreadValues({}, parts40.trigger.attrs(scope.id)), {
           role: "tab",
           type: "button",
           disabled,
@@ -49160,18 +51466,18 @@ var Corex = (() => {
             });
           },
           onBlur(event) {
-            if (contains(getListEl5(scope), event.relatedTarget)) return;
+            if (contains2(getListEl5(scope), event.relatedTarget)) return;
             send({ type: "TRIGGER.BLUR" });
           },
           onClick(event) {
             if (event.defaultPrevented) return;
             if (isDownloadingEvent(event)) return;
             if (isOpeningInNewTab(event)) return;
-            if (event.shiftKey && isAnchorElement(event.currentTarget)) return;
+            if (event.shiftKey && isAnchorElement2(event.currentTarget)) return;
             if (disabled) return;
             if (isSafari()) event.currentTarget.focus();
             const node = event.currentTarget;
-            if (prop("navigate") != null && isAnchorElement(node)) event.preventDefault();
+            if (prop("navigate") != null && isAnchorElement2(node)) event.preventDefault();
             send({
               type: "TRIGGER.CLICK",
               value,
@@ -49184,7 +51490,7 @@ var Corex = (() => {
       getContentProps(props) {
         const { value } = props;
         const contentState = getContentState(props);
-        return normalize2.element(__spreadProps(__spreadValues({}, parts41.content.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts40.content.attrs(scope.id)), {
           dir: prop("dir"),
           id: getContentId10(scope, value),
           "data-value": value,
@@ -49201,7 +51507,7 @@ var Corex = (() => {
       getIndicatorProps() {
         const indicatorState = getIndicatorState();
         const rect = context.get("indicatorRect");
-        return normalize2.element(__spreadProps(__spreadValues({}, parts41.indicator.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts40.indicator.attrs(scope.id)), {
           dir: prop("dir"),
           "data-orientation": indicatorState.orientation,
           "data-instant": dataAttr(indicatorState.instant),
@@ -49236,15 +51542,6 @@ var Corex = (() => {
     context.set("indicatorInstant", true);
     frame.request(() => frame.request(() => context.set("indicatorInstant", false)));
   }
-  function tabsDomIds(rootId) {
-    return {
-      root: `tabs-${rootId}-root`,
-      list: `tabs-${rootId}-list`,
-      indicator: `tabs-${rootId}-indicator`,
-      content: (value) => `tabs-${rootId}-content-${value}`,
-      trigger: (value) => `tabs-${rootId}-trigger-${value}`
-    };
-  }
   function tabsValueChangePayload(el, details) {
     var _a4;
     return { id: el.id, value: (_a4 = details.value) != null ? _a4 : null };
@@ -49259,19 +51556,16 @@ var Corex = (() => {
       dir: getDir(el)
     };
   }
-  var anatomy28, parts41, getContentId10, getTriggerId8, getListEl5, getContentEl9, getTriggerEl10, getIndicatorEl2, getElements2, getFirstTriggerEl, getLastTriggerEl, getNextTriggerEl, getPrevTriggerEl, getSiblingTriggerEl, getTriggerRect, getActivationDirection, isRectEmpty, triggerObserver, createMachine6, machine28, isRectEmpty2, parts226, Tabs, TabsHook;
+  var anatomy28, parts40, getContentId10, getTriggerId8, getListEl5, getContentEl9, getTriggerEl10, getIndicatorEl2, getElements2, getFirstTriggerEl, getLastTriggerEl, getNextTriggerEl, getPrevTriggerEl, getSiblingTriggerEl, getTriggerRect, getActivationDirection, isRectEmpty, triggerObserver, createMachine7, machine30, isRectEmpty2, parts226, Tabs, TabsHook;
   var init_tabs = __esm({
     "../priv/static/tabs.mjs"() {
       "use strict";
-      init_chunk_CGXNHQNC();
-      init_chunk_PDUCMOD3();
-      init_chunk_WRY7JOVA();
-      init_chunk_SI5TSDRV();
-      init_chunk_PQOQYG4U();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_MEY7FCK6();
+      init_chunk_PXDJQMJH();
+      init_chunk_WHJHXKLB();
+      init_chunk_RBNUBLEI();
       anatomy28 = createAnatomy("tabs").parts("root", "list", "trigger", "content", "indicator");
-      parts41 = anatomy28.build();
+      parts40 = anatomy28.build();
       getContentId10 = (ctx, value) => {
         var _a4, _b, _c;
         return (_c = (_b = (_a4 = ctx.ids) == null ? void 0 : _a4.content) == null ? void 0 : _b.call(_a4, value)) != null ? _c : `${ctx.id}:content:${value}`;
@@ -49280,12 +51574,12 @@ var Corex = (() => {
         var _a4, _b, _c;
         return (_c = (_b = (_a4 = ctx.ids) == null ? void 0 : _a4.trigger) == null ? void 0 : _b.call(_a4, value)) != null ? _c : `${ctx.id}:trigger:${value}`;
       };
-      getListEl5 = (ctx) => ctx.query(ctx.selector(parts41.list));
+      getListEl5 = (ctx) => ctx.query(ctx.selector(parts40.list));
       getContentEl9 = (ctx, value) => ctx.getById(getContentId10(ctx, value));
-      getTriggerEl10 = (ctx, value) => value != null ? ctx.query(`${ctx.selector(parts41.trigger)}[data-value="${escapeSelectorValue(value)}"]`) : null;
-      getIndicatorEl2 = (ctx) => ctx.query(ctx.selector(parts41.indicator));
+      getTriggerEl10 = (ctx, value) => value != null ? ctx.query(`${ctx.selector(parts40.trigger)}[data-value="${escapeSelectorValue2(value)}"]`) : null;
+      getIndicatorEl2 = (ctx) => ctx.query(ctx.selector(parts40.indicator));
       getElements2 = (ctx) => {
-        return ctx.queryAll(`${ctx.selector(parts41.trigger)}:not([disabled])`);
+        return ctx.queryAll(`${ctx.selector(parts40.trigger)}:not([disabled])`);
       };
       getFirstTriggerEl = (ctx) => getElements2(ctx)[0];
       getLastTriggerEl = (ctx) => {
@@ -49349,8 +51643,8 @@ var Corex = (() => {
         subtree: true,
         attributeFilter: ["disabled"]
       });
-      ({ createMachine: createMachine6 } = setup());
-      machine28 = createMachine6({
+      ({ createMachine: createMachine7 } = setup2());
+      machine30 = createMachine7({
         props({ props }) {
           return __spreadValues({
             dir: "ltr",
@@ -49363,9 +51657,9 @@ var Corex = (() => {
         initialState() {
           return "idle";
         },
-        context({ prop, bindable: bindable2, scope, getEvent }) {
+        context({ prop, bindable: bindable3, scope, getEvent }) {
           return {
-            value: bindable2(() => ({
+            value: bindable3(() => ({
               defaultValue: prop("defaultValue"),
               value: prop("value"),
               onChange(value, prevValue) {
@@ -49379,7 +51673,7 @@ var Corex = (() => {
                 });
               }
             })),
-            focusedValue: bindable2(() => ({
+            focusedValue: bindable3(() => ({
               defaultValue: prop("value") || prop("defaultValue"),
               sync: true,
               onChange(value) {
@@ -49387,13 +51681,13 @@ var Corex = (() => {
                 (_a4 = prop("onFocusChange")) == null ? void 0 : _a4({ focusedValue: value });
               }
             })),
-            ssr: bindable2(() => ({ defaultValue: true })),
-            previewValue: bindable2(() => ({ defaultValue: null })),
-            indicatorRect: bindable2(() => ({ defaultValue: null })),
-            indicatorInstant: bindable2(() => ({ defaultValue: false })),
-            tabStopValue: bindable2(() => ({ defaultValue: null })),
-            hasFocusableContent: bindable2(() => ({ defaultValue: false })),
-            activationDirection: bindable2(() => ({ defaultValue: "none" }))
+            ssr: bindable3(() => ({ defaultValue: true })),
+            previewValue: bindable3(() => ({ defaultValue: null })),
+            indicatorRect: bindable3(() => ({ defaultValue: null })),
+            indicatorInstant: bindable3(() => ({ defaultValue: false })),
+            tabStopValue: bindable3(() => ({ defaultValue: null })),
+            hasFocusableContent: bindable3(() => ({ defaultValue: false })),
+            activationDirection: bindable3(() => ({ defaultValue: "none" }))
           };
         },
         refs({ prop }) {
@@ -49401,11 +51695,11 @@ var Corex = (() => {
           return {
             previousValue: (_b = (_a4 = prop("value")) != null ? _a4 : prop("defaultValue")) != null ? _b : null,
             indicatorCleanup: null,
-            indicatorFrame: AnimationFrame.create(),
-            focusFrame: AnimationFrame.create(),
-            selectFrame: AnimationFrame.create(),
-            tabIndexFrame: AnimationFrame.create(),
-            directionFrame: AnimationFrame.create()
+            indicatorFrame: AnimationFrame3.create(),
+            focusFrame: AnimationFrame3.create(),
+            selectFrame: AnimationFrame3.create(),
+            tabIndexFrame: AnimationFrame3.create(),
+            directionFrame: AnimationFrame3.create()
           };
         },
         computed: {
@@ -49504,7 +51798,7 @@ var Corex = (() => {
                 if (!value || context.get("value") === value) return;
                 if (event.src === "keyboard") {
                   const triggerEl = getTriggerEl10(scope, value);
-                  if (isAnchorElement(triggerEl) && prop("navigate") !== null) {
+                  if (isAnchorElement2(triggerEl) && prop("navigate") !== null) {
                     triggerEl.click();
                     return;
                   }
@@ -49629,12 +51923,12 @@ var Corex = (() => {
                   context,
                   refs
                 });
-                context.set("indicatorRect", (prev2) => isEqual(prev2, rect) ? prev2 : rect);
+                context.set("indicatorRect", (prev2) => isEqual3(prev2, rect) ? prev2 : rect);
               }
               const onResize = () => {
                 var _a4;
                 const rect2 = getRect();
-                if (!rect2 || isEqual(context.get("indicatorRect"), rect2)) return;
+                if (!rect2 || isEqual3(context.get("indicatorRect"), rect2)) return;
                 send({
                   type: "INDICATOR.RESIZE",
                   rect: rect2,
@@ -49643,14 +51937,14 @@ var Corex = (() => {
               };
               const triggerEls = getElements2(scope);
               const listEl = getListEl5(scope);
-              const indicatorCleanup = callAll(...triggerEls.map((el) => resizeObserverBorderBox.observe(el, onResize)), ...listEl ? [resizeObserverBorderBox.observe(listEl, onResize), addDomEvent(listEl, "scroll", onResize, { passive: true })] : []);
+              const indicatorCleanup = callAll(...triggerEls.map((el) => resizeObserverBorderBox.observe(el, onResize)), ...listEl ? [resizeObserverBorderBox.observe(listEl, onResize), addDomEvent2(listEl, "scroll", onResize, { passive: true })] : []);
               refs.set("indicatorCleanup", indicatorCleanup);
             },
             requestNavigation({ event, prop, scope }) {
               const navigate3 = prop("navigate");
               if (!navigate3 || event.value == null) return;
               const node = getTriggerEl10(scope, event.value);
-              if (!isAnchorElement(node)) return;
+              if (!isAnchorElement2(node)) return;
               navigate3({
                 value: event.value,
                 node,
@@ -49666,19 +51960,11 @@ var Corex = (() => {
       isRectEmpty2 = (rect) => rect == null || rect.width === 0 && rect.height === 0;
       parts226 = anatomy28.build();
       Tabs = class extends Component {
-        withDomIds(props) {
-          var _a4;
-          const id = (_a4 = props.id) != null ? _a4 : this.el.id;
-          return __spreadProps(__spreadValues({}, props), { id, ids: tabsDomIds(id) });
-        }
         initMachine(props) {
-          return new VanillaMachine(machine28, this.withDomIds(props));
-        }
-        updateProps(props) {
-          return super.updateProps(this.withDomIds(props));
+          return new VanillaMachine2(machine30, withSpecIds("tabs", props));
         }
         initApi() {
-          return this.zagConnect(connect28);
+          return this.zagConnect(connect30);
         }
         render() {
           const rootEl = this.queryPart(parts226.root);
@@ -49694,6 +51980,8 @@ var Corex = (() => {
             if (!value) return;
             this.spreadProps(triggerEl, this.api.getTriggerProps({ value, disabled }));
           });
+          const indicatorEl = rootEl.querySelector(partSelector(parts226.indicator));
+          if (indicatorEl) this.spreadProps(indicatorEl, this.api.getIndicatorProps());
           const contents = rootEl.querySelectorAll(":scope > [data-tabs-content]");
           contents.forEach((contentEl) => {
             const value = contentEl.dataset.value;
@@ -49702,16 +51990,14 @@ var Corex = (() => {
           });
         }
       };
-      TabsHook = createZagLiveHook({
+      TabsHook = zagHook({
+        scope: "tabs",
         key: "tabs",
-        controlledKeys: ["value"],
-        mount(hook, { dom: dom2, server }) {
-          const el = hook.el;
+        component: Tabs,
+        props(el, hook) {
           const pushEvent = hook.pushEvent.bind(hook);
           const canPush = () => canPushEvent(hook.liveSocket);
-          const tabs = new Tabs(el, __spreadProps(__spreadValues(__spreadValues({
-            id: el.id
-          }, readStringControlledZagProps(el, "value", "defaultValue")), readTabsLayoutProps(el)), {
+          return __spreadProps(__spreadValues({}, readTabsLayoutProps(el)), {
             onValueChange: (details) => {
               notifyChange({
                 el,
@@ -49732,36 +52018,7 @@ var Corex = (() => {
                 clientEventName: getString(el, "onFocusChangeClient")
               });
             }
-          }));
-          dom2.add("corex:tabs:set-value", (event) => {
-            tabs.api.setValue(event.detail.value);
           });
-          server.add("tabs_set_value", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            tabs.api.setValue(payload.value);
-          });
-          server.add("tabs_value", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            if (!canPush()) return;
-            hook.pushEvent("tabs_value_response", {
-              id: el.id,
-              value: tabs.api.value
-            });
-          });
-          server.add("tabs_focused_value", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            if (!canPush()) return;
-            hook.pushEvent("tabs_focused_value_response", {
-              id: el.id,
-              value: tabs.api.focusedValue
-            });
-          });
-          return tabs;
-        },
-        update(hook, tabs) {
-          tabs.updateProps(__spreadValues(__spreadValues({
-            id: hook.el.id
-          }, readStringControlledZagUpdate(hook.el, "value", "defaultValue", hook.beforeAttrs)), readTabsLayoutProps(hook.el)));
         }
       });
     }
@@ -49773,7 +52030,7 @@ var Corex = (() => {
     Timer: () => TimerHook,
     parseTimerTranslations: () => parseTimerTranslations
   });
-  function connect29(service, normalize2) {
+  function connect31(service, normalize2) {
     const { state: state2, send, computed, scope, prop } = service;
     const translations = mergeWithDefault(defaultTranslations16, prop("translations"));
     const running = state2.matches("running");
@@ -49816,7 +52073,7 @@ var Corex = (() => {
         send({ type: "RESTART" });
       },
       getRootProps() {
-        return normalize2.element(__spreadValues({}, parts42.root.attrs(scope.id)));
+        return normalize2.element(__spreadValues({}, parts41.root.attrs(scope.id)));
       },
       getAreaProps() {
         var _a4;
@@ -49825,37 +52082,37 @@ var Corex = (() => {
           id: getAreaId(scope),
           "aria-label": (_a4 = translations.areaLabel) == null ? void 0 : _a4.call(translations, time, formattedTime),
           "aria-atomic": true
-        }, parts42.area.attrs(scope.id)));
+        }, parts41.area.attrs(scope.id)));
       },
       getControlProps() {
-        return normalize2.element(__spreadValues({}, parts42.control.attrs(scope.id)));
+        return normalize2.element(__spreadValues({}, parts41.control.attrs(scope.id)));
       },
       getItemProps(props) {
         const value = time[props.type];
-        return normalize2.element(__spreadProps(__spreadValues({}, parts42.item.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts41.item.attrs(scope.id)), {
           "data-type": props.type,
           style: { "--value": value }
         }));
       },
       getItemLabelProps(props) {
-        return normalize2.element(__spreadProps(__spreadValues({}, parts42.itemLabel.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts41.itemLabel.attrs(scope.id)), {
           "data-type": props.type
         }));
       },
       getItemValueProps(props) {
-        return normalize2.element(__spreadProps(__spreadValues({}, parts42.itemValue.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts41.itemValue.attrs(scope.id)), {
           "data-type": props.type
         }));
       },
       getSeparatorProps() {
         return normalize2.element(__spreadValues({
           "aria-hidden": true
-        }, parts42.separator.attrs(scope.id)));
+        }, parts41.separator.attrs(scope.id)));
       },
       getActionTriggerState,
       getActionTriggerProps(props) {
         const actionTriggerState = getActionTriggerState(props);
-        return normalize2.button(__spreadProps(__spreadValues({}, parts42.actionTrigger.attrs(scope.id)), {
+        return normalize2.button(__spreadProps(__spreadValues({}, parts41.actionTrigger.attrs(scope.id)), {
           hidden: !actionTriggerState.visible,
           type: "button",
           onClick(event) {
@@ -50094,24 +52351,19 @@ var Corex = (() => {
     }
   }
   function buildTimerProps(el, pushEvent, canPush) {
-    return __spreadValues({
-      id: el.id,
-      countdown: getBoolean(el, "countdown"),
-      startMs: getNumber(el, "startMs"),
-      targetMs: getNumber(el, "targetMs"),
-      autoStart: getBoolean(el, "autoStart"),
-      interval: getNumber(el, "interval"),
+    return __spreadValues(__spreadProps(__spreadValues({
+      id: el.id
+    }, specBind("timer", el, SPEC_BINDINGS["timer"])), {
       translations: parseTimerTranslations(el)
-    }, buildTimerCallbacks(el, pushEvent, canPush));
+    }), buildTimerCallbacks(el, pushEvent, canPush));
   }
-  var anatomy29, parts42, getAreaId, defaultTranslations16, validActions, machine29, parts227, Timer, TimerHook;
+  var anatomy29, parts41, getAreaId, defaultTranslations16, validActions, machine31, parts227, Timer, TimerHook;
   var init_timer = __esm({
     "../priv/static/timer.mjs"() {
       "use strict";
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_RBNUBLEI();
       anatomy29 = createAnatomy("timer").parts("root", "area", "control", "item", "itemValue", "itemLabel", "actionTrigger", "separator");
-      parts42 = anatomy29.build();
+      parts41 = anatomy29.build();
       getAreaId = (ctx) => {
         var _a4, _b;
         return (_b = (_a4 = ctx.ids) == null ? void 0 : _a4.area) != null ? _b : `${ctx.id}:area`;
@@ -50124,7 +52376,7 @@ var Corex = (() => {
         "reset",
         "restart"
       ]);
-      machine29 = createMachine({
+      machine31 = createMachine2({
         props({ props }) {
           validateProps(props);
           return __spreadValues({
@@ -50135,8 +52387,8 @@ var Corex = (() => {
         initialState({ prop }) {
           return prop("autoStart") ? "running" : "idle";
         },
-        context({ prop, bindable: bindable2 }) {
-          return { currentMs: bindable2(() => ({ defaultValue: prop("startMs") })) };
+        context({ prop, bindable: bindable3 }) {
+          return { currentMs: bindable3(() => ({ defaultValue: prop("startMs") })) };
         },
         watch({ track, send, prop }) {
           track([() => prop("startMs")], () => {
@@ -50202,7 +52454,7 @@ var Corex = (() => {
         implementations: {
           effects: {
             keepTicking({ prop, send }) {
-              const interval = AnimationFrameInterval.create();
+              const interval = AnimationFrameInterval2.create();
               interval.start(prop("interval"), (deltaMs) => send({
                 type: "TICK",
                 deltaMs
@@ -50210,7 +52462,7 @@ var Corex = (() => {
               return interval.cancel;
             },
             waitForNextTick({ send }) {
-              return raf(() => send({ type: "CONTINUE" }));
+              return raf2(() => send({ type: "CONTINUE" }));
             }
           },
           actions: {
@@ -50243,10 +52495,10 @@ var Corex = (() => {
       parts227 = anatomy29.build();
       Timer = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine29, props);
+          return new VanillaMachine2(machine31, withSpecIds("timer", props));
         }
         initApi() {
-          return this.zagConnect(connect29);
+          return this.zagConnect(connect31);
         }
         render() {
           var _a4;
@@ -50294,17 +52546,19 @@ var Corex = (() => {
           applyTimerItemVisibility(this.el, this.api);
         }
       };
-      TimerHook = createZagLiveHook({
+      TimerHook = zagHook({
         key: "timer",
+        scope: "timer",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           const pushEvent = hook.pushEvent.bind(hook);
           const canPush = () => canPushEvent(hook.liveSocket);
-          const identity3 = readIdentityRaw(el);
-          hook.lastStartMsRaw = identity3.startMs;
-          hook.lastTargetMsRaw = identity3.targetMs;
-          hook.lastCountdownRaw = identity3.countdown;
-          hook.lastIntervalRaw = identity3.interval;
+          const identity4 = readIdentityRaw(el);
+          hook.lastStartMsRaw = identity4.startMs;
+          hook.lastTargetMsRaw = identity4.targetMs;
+          hook.lastCountdownRaw = identity4.countdown;
+          hook.lastIntervalRaw = identity4.interval;
           const zag = new Timer(el, buildTimerProps(el, pushEvent, canPush));
           syncTimerDir(el);
           const emitState = (respondTo) => {
@@ -50313,10 +52567,10 @@ var Corex = (() => {
               respondTo,
               canPushServer: canPush(),
               pushEvent,
-              serverEventName: "timer_state_response",
+              serverEventName: "corex:timer:state-response",
               serverPayload: __spreadValues({ id: el.id }, snapshot),
               el,
-              domEventName: "timer-state",
+              domEventName: "corex:timer:state",
               domDetail: __spreadValues({ id: el.id }, snapshot)
             });
           };
@@ -50338,27 +52592,27 @@ var Corex = (() => {
           dom2.add("corex:timer:state", (event) => {
             emitState(parseRespondTo(event.detail));
           });
-          server.add("timer_start", (payload) => {
+          server.add("corex:timer:start", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.start();
           });
-          server.add("timer_pause", (payload) => {
+          server.add("corex:timer:pause", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.pause();
           });
-          server.add("timer_resume", (payload) => {
+          server.add("corex:timer:resume", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.resume();
           });
-          server.add("timer_reset", (payload) => {
+          server.add("corex:timer:reset", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.reset();
           });
-          server.add("timer_restart", (payload) => {
+          server.add("corex:timer:restart", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             zag.api.restart();
           });
-          server.add("timer_state", (payload) => {
+          server.add("corex:timer:state", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             emitState(parseRespondTo(payload));
           });
@@ -50368,29 +52622,39 @@ var Corex = (() => {
           const el = hook.el;
           const pushEvent = hook.pushEvent.bind(hook);
           const canPush = () => canPushEvent(hook.liveSocket);
-          const patch = __spreadValues({
-            id: el.id,
+          const patch = __spreadValues(__spreadProps(__spreadValues({
+            id: el.id
+          }, specBind("timer", el, SPEC_BINDINGS["timer"])), {
             translations: parseTimerTranslations(el)
-          }, buildTimerCallbacks(el, pushEvent, canPush));
+          }), buildTimerCallbacks(el, pushEvent, canPush));
+          delete patch.autoStart;
           const startMsRaw = el.dataset.startMs;
           if (startMsRaw !== hook.lastStartMsRaw) {
             patch.startMs = getNumber(el, "startMs");
             hook.lastStartMsRaw = startMsRaw;
+          } else {
+            delete patch.startMs;
           }
           const targetMsRaw = el.dataset.targetMs;
           if (targetMsRaw !== hook.lastTargetMsRaw) {
             patch.targetMs = getNumber(el, "targetMs");
             hook.lastTargetMsRaw = targetMsRaw;
+          } else {
+            delete patch.targetMs;
           }
           const countdownRaw = el.dataset.countdown;
           if (countdownRaw !== hook.lastCountdownRaw) {
             patch.countdown = getBoolean(el, "countdown");
             hook.lastCountdownRaw = countdownRaw;
+          } else {
+            delete patch.countdown;
           }
           const intervalRaw = el.dataset.interval;
           if (intervalRaw !== hook.lastIntervalRaw) {
             patch.interval = getNumber(el, "interval");
             hook.lastIntervalRaw = intervalRaw;
+          } else {
+            delete patch.interval;
           }
           syncTimerDir(el);
           zag.updateProps(patch);
@@ -50404,13 +52668,11 @@ var Corex = (() => {
   __export(toast_exports, {
     Toast: () => ToastHook,
     parseActionSpec: () => parseActionSpec,
-    parseDomActionSpec: () => parseDomActionSpec,
-    parseServerActionSpec: () => parseServerActionSpec,
-    parseSingleExecJsEffect: () => parseSingleExecJsEffect
+    parseServerActionSpec: () => parseServerActionSpec
   });
   function observeContent(contentEl, options) {
     const { onChange, onMutate } = options;
-    const frame = AnimationFrame.create();
+    const frame = AnimationFrame3.create();
     const stopResizeObserver = resizeObserverBorderBox.observe(contentEl, () => frame.request(onChange));
     const stopMutationObserver = contentObserver2.observe(contentEl, () => {
       frame.cancel();
@@ -50424,7 +52686,7 @@ var Corex = (() => {
     };
   }
   function waitForAnimations(getEls, onSettle) {
-    const frame = AnimationFrame.create();
+    const frame = AnimationFrame3.create();
     let cancelled = false;
     const check = () => {
       const running = getEls().flatMap((el) => {
@@ -50619,11 +52881,11 @@ var Corex = (() => {
   function getPartText(value, el) {
     if (typeof value === "string") return value.trim();
     if (value == null || value === false || !el) return "";
-    return getElementText(el);
+    return getElementText2(el);
   }
   function getAnnouncement(toast, rootEl) {
-    const titleEl = query(rootEl, `[${parts43.title.attr}]`);
-    const descriptionEl = query(rootEl, `[${parts43.description.attr}]`);
+    const titleEl = query2(rootEl, `[${parts42.title.attr}]`);
+    const descriptionEl = query2(rootEl, `[${parts42.description.attr}]`);
     return [getPartText(toast.title, titleEl), getPartText(toast.description, descriptionEl)].filter(Boolean).join(". ");
   }
   function removeHeight(parent, id) {
@@ -50656,7 +52918,7 @@ var Corex = (() => {
         const { hotkey } = prop("store").attrs;
         const hotkeyLabel = hotkey.join("+").replace(KEY_PREFIX_RE, "");
         const { placement, side, align } = getGroupState();
-        return normalize2.element(__spreadProps(__spreadValues({}, parts43.group.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts42.group.attrs(scope.id)), {
           dir: prop("dir"),
           tabIndex: -1,
           role: "region",
@@ -50694,7 +52956,7 @@ var Corex = (() => {
             });
           },
           onBlur(event) {
-            if (refs.get("isFocusWithin") && !contains(event.currentTarget, event.relatedTarget)) queueMicrotask(() => send({ type: "REGION.BLUR" }));
+            if (refs.get("isFocusWithin") && !contains2(event.currentTarget, event.relatedTarget)) queueMicrotask(() => send({ type: "REGION.BLUR" }));
           }
         }));
       },
@@ -50730,15 +52992,15 @@ var Corex = (() => {
   }
   function isIgnoredElement(target, axis) {
     var _a4, _b;
-    if (!isHTMLElement(target)) return false;
+    if (!isHTMLElement2(target)) return false;
     let marked = target.closest(IGNORE_SELECTOR);
     while (marked) {
       if (ignoresAxis(marked, axis)) return true;
       marked = (_b = (_a4 = marked.parentElement) == null ? void 0 : _a4.closest(IGNORE_SELECTOR)) != null ? _b : null;
     }
-    for (let el = target; el; el = el.parentElement) if (isEditableElement(el)) return true;
+    for (let el = target; el; el = el.parentElement) if (isEditableElement2(el)) return true;
     const input = target.closest("input");
-    return isInputElement(input) && (input.type === "range" || input.type === "file");
+    return isInputElement2(input) && (input.type === "range" || input.type === "file");
   }
   function isSwipeIgnored(event, axis) {
     return (typeof event.composedPath === "function" ? event.composedPath() : []).some((node) => isIgnoredElement(node, axis)) || isIgnoredElement(event.target, axis);
@@ -50857,7 +53119,7 @@ var Corex = (() => {
       }
     });
   }
-  function connect30(service, normalize2) {
+  function connect32(service, normalize2) {
     const { state: state2, send, prop, scope, context, computed } = service;
     const translations = mergeWithDefault(defaultTranslations17, prop("translations"));
     const visible = state2.hasTag("visible");
@@ -50913,7 +53175,7 @@ var Corex = (() => {
       getRootProps() {
         var _a4;
         const rootState = getRootState();
-        return normalize2.element(__spreadProps(__spreadValues({}, parts43.root.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts42.root.attrs(scope.id)), {
           dir: prop("dir"),
           "data-state": rootState.visible ? "open" : "closed",
           "data-type": rootState.type,
@@ -50946,7 +53208,7 @@ var Corex = (() => {
           onPointerDown(event) {
             var _a5;
             if (event.defaultPrevented || event.button !== 0) return;
-            if (((_a5 = getEventTarget(event)) == null ? void 0 : _a5.closest(CONTROL_SELECTOR)) || isSwipeIgnored(event)) return;
+            if (((_a5 = getEventTarget2(event)) == null ? void 0 : _a5.closest(CONTROL_SELECTOR)) || isSwipeIgnored(event)) return;
             send({
               type: "SWIPE.START",
               point: {
@@ -50960,7 +53222,7 @@ var Corex = (() => {
       },
       getContentProps() {
         const rootState = getRootState();
-        return normalize2.element(__spreadProps(__spreadValues({}, parts43.content.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts42.content.attrs(scope.id)), {
           "data-state": rootState.visible ? "open" : "closed",
           "data-first": dataAttr(rootState.frontmost),
           "data-sibling": dataAttr(!rootState.frontmost),
@@ -50981,22 +53243,22 @@ var Corex = (() => {
         });
       },
       getTitleProps() {
-        return normalize2.element(__spreadProps(__spreadValues({}, parts43.title.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts42.title.attrs(scope.id)), {
           id: getTitleId3(scope)
         }));
       },
       getDescriptionProps() {
-        return normalize2.element(__spreadProps(__spreadValues({}, parts43.description.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts42.description.attrs(scope.id)), {
           id: getDescriptionId2(scope)
         }));
       },
       getActionTriggerProps() {
-        return normalize2.button(__spreadProps(__spreadValues({}, parts43.actionTrigger.attrs(scope.id)), {
+        return normalize2.button(__spreadProps(__spreadValues({}, parts42.actionTrigger.attrs(scope.id)), {
           type: "button",
           onClick(event) {
             var _a4;
             if (event.defaultPrevented) return;
-            const nativeEvent = getNativeEvent(event);
+            const nativeEvent = getNativeEvent2(event);
             (_a4 = action == null ? void 0 : action.onClick) == null ? void 0 : _a4.call(action, nativeEvent);
             if (nativeEvent.defaultPrevented) return;
             send({
@@ -51007,7 +53269,7 @@ var Corex = (() => {
         }));
       },
       getCloseTriggerProps() {
-        return normalize2.button(__spreadProps(__spreadValues({}, parts43.closeTrigger.attrs(scope.id)), {
+        return normalize2.button(__spreadProps(__spreadValues({}, parts42.closeTrigger.attrs(scope.id)), {
           type: "button",
           "aria-label": translations == null ? void 0 : translations.closeTriggerLabel,
           onClick(event) {
@@ -51100,7 +53362,7 @@ var Corex = (() => {
       const id = (_a4 = data.id) != null ? _a4 : `toast:${uuid()}`;
       const exists = (_b = toasts.find((toast) => toast.id === id)) != null ? _b : toastQueue.find((toast) => toast.id === id);
       if (closingToasts.has(id)) return id;
-      if (hasProp(data, "promise") && data.promise !== (exists == null ? void 0 : exists.promise)) promiseTokens.delete(id);
+      if (hasProp2(data, "promise") && data.promise !== (exists == null ? void 0 : exists.promise)) promiseTokens.delete(id);
       dismissedToasts.delete(id);
       if (exists) {
         const next2 = __spreadProps(__spreadValues(__spreadValues({}, exists), data), {
@@ -51184,7 +53446,7 @@ var Corex = (() => {
     const promise = (promise2, options, shared5 = {}) => {
       var _a4, _b;
       if (!options || !options.loading) {
-        warn("[zag-js > toast] toaster.promise() requires at least a 'loading' option to be specified");
+        warn2("[zag-js > toast] toaster.promise() requires at least a 'loading' option to be specified");
         return;
       }
       const id = create(__spreadProps(__spreadValues(__spreadValues({}, shared5), options.loading), {
@@ -51196,19 +53458,19 @@ var Corex = (() => {
       const isCurrent = () => promiseTokens.get(id) === token && !closingToasts.has(id);
       let removable = true;
       let result;
-      const prom = runIfFn(promise2).then((response) => __async(null, null, function* () {
+      const prom = runIfFn2(promise2).then((response) => __async(null, null, function* () {
         var _a5;
         result = ["resolve", response];
         if (isHttpResponse(response) && !response.ok) {
           removable = false;
-          const errorOptions = runIfFn(options.error, `HTTP Error! status: ${response.status}`);
+          const errorOptions = runIfFn2(options.error, `HTTP Error! status: ${response.status}`);
           if (isCurrent()) create(__spreadProps(__spreadValues(__spreadValues({}, shared5), errorOptions), {
             id,
             type: "error"
           }));
         } else if (options.success !== void 0) {
           removable = false;
-          const successOptions = runIfFn(options.success, response);
+          const successOptions = runIfFn2(options.success, response);
           if (isCurrent()) create(__spreadProps(__spreadValues(__spreadValues({}, shared5), successOptions), {
             id,
             type: (_a5 = successOptions.type) != null ? _a5 : "success"
@@ -51218,7 +53480,7 @@ var Corex = (() => {
         result = ["reject", error2];
         if (options.error !== void 0) {
           removable = false;
-          const errorOptions = runIfFn(options.error, error2);
+          const errorOptions = runIfFn2(options.error, error2);
           if (isCurrent()) create(__spreadProps(__spreadValues(__spreadValues({}, shared5), errorOptions), {
             id,
             type: "error"
@@ -51325,6 +53587,15 @@ var Corex = (() => {
       subscribeLayout
     };
   }
+  function mountToastItemMarkup(el) {
+    var _a4, _b;
+    const host = (_b = el.closest('[phx-hook="Toast"]')) != null ? _b : (_a4 = el.parentElement) == null ? void 0 : _a4.parentElement;
+    const template = host == null ? void 0 : host.querySelector("[data-toast-item-template]");
+    if (cloneTemplateChildren(template, el)) return;
+    const fallback = document.createElement("div");
+    fallback.innerHTML = DEFAULT_TOAST_ITEM_MARKUP;
+    cloneTemplateChildren(fallback, el);
+  }
   function actionClassTokens(action) {
     if (action == null || typeof action !== "object") return [];
     const cn = action.className;
@@ -51378,22 +53649,21 @@ var Corex = (() => {
   function asRecord(v) {
     return v != null && typeof v === "object" && !Array.isArray(v) ? v : {};
   }
-  function parseSingleExecJsEffect(raw) {
-    const o = asRecord(raw);
-    if (o.kind !== "exec_js") return null;
-    const encoded = o.encoded;
-    if (typeof encoded !== "string" || encoded.length === 0) return null;
-    return encoded;
-  }
   function parseServerActionSpec(raw) {
     const o = asRecord(raw);
     const label = o.label;
     if (typeof label !== "string" || label.length === 0) return null;
-    const effectsRaw = o.effects;
-    if (!Array.isArray(effectsRaw) || effectsRaw.length !== 1) return null;
-    const encoded = parseSingleExecJsEffect(effectsRaw[0]);
-    if (encoded == null) return null;
-    const spec2 = { label, encoded };
+    const spec2 = { label };
+    const event = o.event;
+    if (typeof event === "string" && event.trim()) spec2.event = event.trim();
+    if (o.value != null && typeof o.value === "object" && !Array.isArray(o.value)) {
+      spec2.value = o.value;
+    }
+    const to = o.to;
+    if (typeof to === "string" && to.trim()) spec2.to = to.trim();
+    if (o.mode === "navigate" || o.mode === "patch") spec2.mode = o.mode;
+    if (o.dismiss === true || o.dismiss === "true") spec2.dismiss = true;
+    if (!spec2.event && !spec2.to && !spec2.dismiss) return null;
     const className = o.class;
     if (typeof className === "string" && className.trim()) {
       spec2.className = className.trim();
@@ -51403,14 +53673,16 @@ var Corex = (() => {
     }
     return spec2;
   }
-  function parseDomActionSpec(_raw) {
-    return null;
-  }
-  function buildZagAction(spec2, rt) {
+  function buildZagAction(spec2, rt, toastId) {
     const action = {
       label: spec2.label,
       onClick: () => {
-        rt.execJs(spec2.encoded);
+        var _a4, _b;
+        if (spec2.event) rt.pushEvent(spec2.event, (_a4 = spec2.value) != null ? _a4 : {});
+        if (spec2.dismiss) rt.dismiss(toastId);
+        if (spec2.to) {
+          performRedirect({ destination: spec2.to, mode: (_b = spec2.mode) != null ? _b : "patch" }, rt.redirectCtx);
+        }
       }
     };
     if (spec2.className) action.className = spec2.className;
@@ -51442,34 +53714,36 @@ var Corex = (() => {
     if (typeof duration === "string") return parseInt(duration, 10) || void 0;
     return duration;
   }
-  function buildRuntime(self) {
+  function buildRuntime(self, groupId) {
     return {
       pushEvent: (event, payload) => {
         self.pushEvent(event, payload != null ? payload : {});
       },
-      execJs: (encoded) => {
-        self.js().exec(encoded);
+      dismiss: (id) => {
+        var _a4;
+        (_a4 = getToastStore(groupId)) == null ? void 0 : _a4.dismiss(id);
       },
       redirectCtx: { liveSocket: self.liveSocket }
     };
   }
-  var anatomy30, parts43, contentObserver2, getRegionId, getTitleId3, getDescriptionId2, getRegionEl, getToastEls, getRootEl11, getContentEl10, getTitleEl2, getDescriptionEl2, isFiniteAnimation, defaultTimeouts, getOffsets, swipeThrow, KEY_PREFIX_RE, getPointerPosition, and10, createMachine7, ANNOUNCE_BATCH_MS, groupMachine, axisOf, crossAxisOf, IGNORE_SELECTOR, SCROLL_CHECK_DISTANCE, CROSS_SCROLL_BIAS, defaultTranslations17, CONTROL_SELECTOR, not10, createMachine22, choose4, machine30, withDefaults, priorities, DEFAULT_TYPE, getPriorityForType, sortToastsByPriority, isHttpResponse, group, toastParts, toastGroups, toastStores, ToastItem, ToastGroup, parseActionSpec, loadingMeta, ToastGroupHandle, ToastHook;
+  var anatomy30, parts42, contentObserver2, getRegionId, getTitleId3, getDescriptionId2, getRegionEl, getToastEls, getRootEl11, getContentEl10, getTitleEl2, getDescriptionEl2, isFiniteAnimation, defaultTimeouts, getOffsets, swipeThrow, KEY_PREFIX_RE, getPointerPosition, and10, createMachine8, ANNOUNCE_BATCH_MS, groupMachine, axisOf, crossAxisOf, IGNORE_SELECTOR, SCROLL_CHECK_DISTANCE, CROSS_SCROLL_BIAS, defaultTranslations17, CONTROL_SELECTOR, not10, createMachine22, choose4, machine32, withDefaults, priorities, DEFAULT_TYPE, getPriorityForType, sortToastsByPriority, isHttpResponse, group, toastParts, DEFAULT_TOAST_ITEM_MARKUP, toastGroups, toastStores, ToastItem, ToastGroup, parseActionSpec, loadingMeta, ToastGroupHandle, ToastHook;
   var init_toast = __esm({
     "../priv/static/toast.mjs"() {
       "use strict";
-      init_chunk_IIFX4CRV();
-      init_chunk_XWSQJ2K6();
-      init_chunk_OVJO4I7W();
-      init_chunk_MS556G77();
-      init_chunk_QW53NIRO();
-      init_chunk_LOSW7PLQ();
-      init_chunk_LGQNYI4H();
-      init_chunk_IAMLXHUD();
-      init_chunk_WRY7JOVA();
-      init_chunk_PQOQYG4U();
-      init_chunk_5XOOQWGS();
+      init_chunk_OQYR57F5();
+      init_chunk_5NMYTOUX();
+      init_chunk_3VWX5LGG();
+      init_chunk_XZWD6BGR();
+      init_chunk_W7YX3QUV();
+      init_chunk_N7RO4C6C();
+      init_chunk_ORB3TABY();
+      init_chunk_PQ7TNQFE();
+      init_chunk_CP6JUCUQ();
+      init_chunk_PXDJQMJH();
+      init_chunk_WHJHXKLB();
+      init_chunk_RBNUBLEI();
       anatomy30 = createAnatomy("toast").parts("group", "root", "content", "title", "description", "actionTrigger", "closeTrigger");
-      parts43 = anatomy30.build();
+      parts42 = anatomy30.build();
       contentObserver2 = /* @__PURE__ */ createSharedMutationObserver({
         childList: true,
         subtree: true,
@@ -51479,11 +53753,11 @@ var Corex = (() => {
       getTitleId3 = (ctx) => `${ctx.id}:title`;
       getDescriptionId2 = (ctx) => `${ctx.id}:description`;
       getRegionEl = (ctx, placement) => ctx.getById(getRegionId(ctx, placement));
-      getToastEls = (ctx, placement) => queryAll(getRegionEl(ctx, placement), `[${parts43.root.attr}]`);
-      getRootEl11 = (ctx) => ctx.query(ctx.selector(parts43.root));
-      getContentEl10 = (ctx) => ctx.query(ctx.selector(parts43.content));
-      getTitleEl2 = (ctx) => ctx.query(ctx.selector(parts43.title));
-      getDescriptionEl2 = (ctx) => ctx.query(ctx.selector(parts43.description));
+      getToastEls = (ctx, placement) => queryAll2(getRegionEl(ctx, placement), `[${parts42.root.attr}]`);
+      getRootEl11 = (ctx) => ctx.query(ctx.selector(parts42.root));
+      getContentEl10 = (ctx) => ctx.query(ctx.selector(parts42.content));
+      getTitleEl2 = (ctx) => ctx.query(ctx.selector(parts42.title));
+      getDescriptionEl2 = (ctx) => ctx.query(ctx.selector(parts42.description));
       isFiniteAnimation = (animation) => {
         var _a4;
         return ((_a4 = animation.effect) == null ? void 0 : _a4.getTiming().iterations) !== Infinity;
@@ -51513,9 +53787,9 @@ var Corex = (() => {
         x: event.clientX,
         y: event.clientY
       });
-      ({ and: and10, createMachine: createMachine7 } = setup());
+      ({ and: and10, createMachine: createMachine8 } = setup2());
       ANNOUNCE_BATCH_MS = 100;
-      groupMachine = createMachine7({
+      groupMachine = createMachine8({
         props({ props }) {
           return __spreadProps(__spreadValues({
             dir: "ltr",
@@ -51538,14 +53812,14 @@ var Corex = (() => {
             dismissableCleanup: void 0
           };
         },
-        context({ bindable: bindable2 }) {
+        context({ bindable: bindable3 }) {
           return {
-            toasts: bindable2(() => ({
+            toasts: bindable3(() => ({
               defaultValue: [],
               sync: true,
               hash: (toasts) => toasts.map((t) => t.id).join(",")
             })),
-            heights: bindable2(() => ({
+            heights: bindable3(() => ({
               defaultValue: [],
               sync: true,
               hash: (heights) => heights.map((h) => `${h.id}:${h.height}`).join(",")
@@ -51672,7 +53946,7 @@ var Corex = (() => {
                 assertive: /* @__PURE__ */ new Map()
               };
               const announced = /* @__PURE__ */ new Map();
-              const batch = Timeout.create();
+              const batch = Timeout3.create();
               const flush = () => {
                 for (const level of ["assertive", "polite"]) {
                   const texts = [];
@@ -51733,10 +54007,10 @@ var Corex = (() => {
             trackHotKeyPress({ prop, send, scope }) {
               const handleKeyDown = (event) => {
                 const { hotkey } = prop("store").attrs;
-                if (!hotkey.every((key2) => event[key2] || event.code === key2)) return;
+                if (!hotkey.every((key3) => event[key3] || event.code === key3)) return;
                 send({ type: "DOC.HOTKEY" });
               };
-              return addGlobalEvent(scope.getDoc(), "keydown", handleKeyDown, { capture: true });
+              return addGlobalEvent2(scope.getDoc(), "keydown", handleKeyDown, { capture: true });
             },
             trackPageIdle({ prop, send, scope, refs }) {
               const { pauseOnPageIdle } = prop("store").attrs;
@@ -51755,7 +54029,7 @@ var Corex = (() => {
                 refs.set("isWindowBlurred", false);
                 send({ type: "RESUME_ALL" });
               };
-              return callAll(addGlobalEvent(doc, "visibilitychange", onVisibilityChange), addGlobalEvent(win, "blur", onWindowBlur), addGlobalEvent(win, "focus", onWindowFocus), () => refs.set("isWindowBlurred", false));
+              return callAll(addGlobalEvent2(doc, "visibilitychange", onVisibilityChange), addGlobalEvent2(win, "blur", onWindowBlur), addGlobalEvent2(win, "focus", onWindowFocus), () => refs.set("isWindowBlurred", false));
             }
           },
           actions: {
@@ -51825,7 +54099,7 @@ var Corex = (() => {
               var _a4, _b;
               if (event.focusVisible) {
                 const toastEls = getToastEls(scope, computed("placement"));
-                const index = toastEls.findIndex((el) => contains(el, scope.getActiveElement()));
+                const index = toastEls.findIndex((el) => contains2(el, scope.getActiveElement()));
                 const nextEl = (_a4 = findOpenToast(toastEls, index + 1, 1)) != null ? _a4 : findOpenToast(toastEls, index - 1, -1);
                 if (nextEl) {
                   nextEl.focus({ preventScroll: true });
@@ -51881,14 +54155,14 @@ var Corex = (() => {
               const isPointerOverRegion = () => {
                 const position = refs.get("pointerPosition");
                 if (!position) return false;
-                return contains(getRegionEl(scope, placement), doc.elementFromPoint(position.x, position.y));
+                return contains2(getRegionEl(scope, placement), doc.elementFromPoint(position.x, position.y));
               };
-              const stop = callAll(addGlobalEvent(doc, "pointermove", (event) => {
+              const stop = callAll(addGlobalEvent2(doc, "pointermove", (event) => {
                 refs.set("pointerPosition", {
                   x: event.clientX,
                   y: event.clientY
                 });
-              }), addGlobalEvent(doc, "pointerout", (event) => {
+              }), addGlobalEvent2(doc, "pointerout", (event) => {
                 if (!event.relatedTarget) refs.set("pointerPosition", null);
               }), waitForAnimations(() => getToastEls(scope, placement), () => {
                 stop();
@@ -51916,8 +54190,8 @@ var Corex = (() => {
       CROSS_SCROLL_BIAS = 0.58;
       defaultTranslations17 = { closeTriggerLabel: "Dismiss notification" };
       CONTROL_SELECTOR = 'button,a,input,textarea,select,[role="button"]';
-      ({ not: not10, createMachine: createMachine22, choose: choose4 } = setup());
-      machine30 = createMachine22({
+      ({ not: not10, createMachine: createMachine22, choose: choose4 } = setup2());
+      machine32 = createMachine22({
         props({ props }) {
           ensureProps(props, [
             "id",
@@ -51935,22 +54209,22 @@ var Corex = (() => {
           if (prop("message") === "DISMISS") return "dismissing";
           return prop("type") === "loading" || prop("duration") === Infinity || prop("paused") ? "visible.paused" : "visible.running";
         },
-        context({ prop, bindable: bindable2 }) {
+        context({ prop, bindable: bindable3 }) {
           return {
-            remainingTime: bindable2(() => ({ defaultValue: getToastDuration(prop("duration"), prop("type")) })),
-            createdAt: bindable2(() => ({ defaultValue: Date.now() })),
-            mounted: bindable2(() => ({ defaultValue: false })),
-            initialHeight: bindable2(() => ({ defaultValue: 0 })),
-            rendered: bindable2(() => ({ defaultValue: {
+            remainingTime: bindable3(() => ({ defaultValue: getToastDuration(prop("duration"), prop("type")) })),
+            createdAt: bindable3(() => ({ defaultValue: Date.now() })),
+            mounted: bindable3(() => ({ defaultValue: false })),
+            initialHeight: bindable3(() => ({ defaultValue: 0 })),
+            rendered: bindable3(() => ({ defaultValue: {
               title: true,
               description: true
             } })),
-            swipeOffset: bindable2(() => ({ defaultValue: {
+            swipeOffset: bindable3(() => ({ defaultValue: {
               x: 0,
               y: 0
             } })),
-            swipeDirection: bindable2(() => ({ defaultValue: null })),
-            layoutAtDismiss: bindable2(() => ({ defaultValue: null }))
+            swipeDirection: bindable3(() => ({ defaultValue: null })),
+            layoutAtDismiss: bindable3(() => ({ defaultValue: null }))
           };
         },
         refs() {
@@ -51958,7 +54232,7 @@ var Corex = (() => {
             closeTimerStartTime: Date.now(),
             lastCloseStartTimerStartTime: 0,
             swipeStart: null,
-            mountFrame: AnimationFrame.create()
+            mountFrame: AnimationFrame3.create()
           };
         },
         computed: {
@@ -52137,7 +54411,7 @@ var Corex = (() => {
               });
             },
             waitForRemoveDelay({ prop, send }) {
-              const timeout = AnimationFrameTimeout.create();
+              const timeout = AnimationFrameTimeout2.create();
               timeout.start(prop("removeDelay"), () => send({
                 type: "REMOVE",
                 src: "timer"
@@ -52146,7 +54420,7 @@ var Corex = (() => {
             },
             waitForDuration({ send, context, computed }) {
               if (computed("shouldPersist")) return;
-              const timeout = AnimationFrameTimeout.create();
+              const timeout = AnimationFrameTimeout2.create();
               timeout.start(context.get("remainingTime"), () => send({
                 type: "DISMISS",
                 src: "timeout"
@@ -52154,13 +54428,13 @@ var Corex = (() => {
               return timeout.cancel;
             },
             waitForNextTick({ send }) {
-              return raf(() => send({
+              return raf2(() => send({
                 type: "SHOW",
                 src: "timer"
               }));
             },
             trackContent({ scope, prop, context, state: state2 }) {
-              return raf(() => {
+              return raf2(() => {
                 const rootEl = getRootEl11(scope);
                 if (!rootEl) return;
                 const syncHeight = () => {
@@ -52180,7 +54454,7 @@ var Corex = (() => {
                 syncRenderedElements();
                 const contentEl = getContentEl10(scope);
                 if (!contentEl) {
-                  warn("[zag-js/toast] Render the content part (`api.getContentProps()`) so the toast height follows its content.");
+                  warn2("[zag-js/toast] Render the content part (`api.getContentProps()`) so the toast height follows its content.");
                   return;
                 }
                 return observeContent(contentEl, {
@@ -52220,7 +54494,7 @@ var Corex = (() => {
                     src: "swipe"
                   });
                 }
-              }), addDomEvent(rootEl, "touchmove", (event) => event.preventDefault(), { passive: false }));
+              }), addDomEvent2(rootEl, "touchmove", (event) => event.preventDefault(), { passive: false }));
             }
           },
           guards: {
@@ -52310,7 +54584,7 @@ var Corex = (() => {
             },
             notifyParentOfDismiss({ prop, scope }) {
               const activeEl = scope.getActiveElement();
-              if (!contains(getRootEl11(scope), activeEl)) return;
+              if (!contains2(getRootEl11(scope), activeEl)) return;
               const focusVisible = !!(activeEl == null ? void 0 : activeEl.matches(":focus-visible"));
               prop("parent").send({
                 type: "TOAST.DISMISS",
@@ -52337,7 +54611,7 @@ var Corex = (() => {
         }
       });
       withDefaults = (options, defaults) => {
-        return __spreadValues(__spreadValues({}, defaults), compact(options));
+        return __spreadValues(__spreadValues({}, defaults), compact2(options));
       };
       priorities = {
         error: [1, 2],
@@ -52348,8 +54622,8 @@ var Corex = (() => {
       };
       DEFAULT_TYPE = "info";
       getPriorityForType = (type, hasAction) => {
-        const key2 = type != null ? type : DEFAULT_TYPE;
-        const [actionable, nonActionable] = hasProp(priorities, key2) ? priorities[key2] : priorities[DEFAULT_TYPE];
+        const key3 = type != null ? type : DEFAULT_TYPE;
+        const [actionable, nonActionable] = hasProp2(priorities, key3) ? priorities[key3] : priorities[DEFAULT_TYPE];
         return hasAction ? actionable : nonActionable;
       };
       sortToastsByPriority = (toastArray) => {
@@ -52366,6 +54640,22 @@ var Corex = (() => {
         machine: groupMachine
       };
       toastParts = anatomy30.build();
+      DEFAULT_TOAST_ITEM_MARKUP = `
+  <span data-toast-ghost-before></span>
+  <div data-toast-content>
+    <div data-toast-progressbar></div>
+    <div data-toast-header>
+      <div data-toast-loading-spinner style="display: none;"></div>
+      <div data-toast-title></div>
+      <button type="button" data-toast-close-trigger></button>
+    </div>
+    <div data-toast-description></div>
+    <div data-toast-actions>
+      <button type="button" data-toast-action-trigger hidden></button>
+    </div>
+  </div>
+  <span data-toast-ghost-after></span>
+`;
       toastGroups = /* @__PURE__ */ new Map();
       toastStores = /* @__PURE__ */ new Map();
       ToastItem = class extends Component {
@@ -52390,24 +54680,7 @@ var Corex = (() => {
           this.showLoading = ((_a4 = props.meta) == null ? void 0 : _a4.loading) === true;
           this.hadAction = Boolean((_b = props.action) == null ? void 0 : _b.label);
           this.el.setAttribute(toastParts.root.attr, (_c = this.machine.scope.id) != null ? _c : "");
-          this.el.innerHTML = `
-      <span data-toast-ghost-before></span>
-
-      <div data-toast-content>
-        <div data-toast-progressbar></div>
-        <div data-toast-header>
-          <div data-toast-loading-spinner style="display: none;"></div>
-          <div data-toast-title></div>
-          <button type="button" data-toast-close-trigger></button>
-        </div>
-        <div data-toast-description></div>
-        <div data-toast-actions>
-          <button type="button" data-toast-action-trigger hidden></button>
-        </div>
-      </div>
-
-      <span data-toast-ghost-after></span>
-    `;
+          mountToastItemMarkup(this.el);
           this.parts = {
             title: this.el.querySelector(partSelector(toastParts.title)),
             description: this.el.querySelector(partSelector(toastParts.description)),
@@ -52424,10 +54697,10 @@ var Corex = (() => {
           return super.updateProps(props);
         }
         initMachine(props) {
-          return new VanillaMachine(machine30, props);
+          return new VanillaMachine2(machine32, withSpecIds("toast", props));
         }
         initApi() {
-          return this.zagConnect(connect30);
+          return this.zagConnect(connect32);
         }
         render() {
           var _a4, _b, _c, _d, _e, _f;
@@ -52538,7 +54811,7 @@ var Corex = (() => {
           })();
         }
         initMachine(props) {
-          return new VanillaMachine(group.machine, props);
+          return new VanillaMachine2(group.machine, withSpecIds("toast", props));
         }
         initApi() {
           return this.zagConnect(group.connect);
@@ -52614,8 +54887,10 @@ var Corex = (() => {
           }
         }
       };
-      ToastHook = createZagLiveHook({
+      ToastHook = zagHook({
         key: "toastGroup",
+        scope: "toast",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           var _a4;
           const el = hook.el;
@@ -52655,19 +54930,20 @@ var Corex = (() => {
             offsets: parseOffsets(getString(el, "offset")),
             pauseOnPageIdle: getBoolean(el, "pauseOnPageIdle")
           });
-          const rt = buildRuntime(hook);
+          const rt = buildRuntime(hook, hook.groupId);
           const buildCreateOptions = (payload, trusted) => {
             var _a5;
-            const spec2 = trusted ? parseServerActionSpec(payload.action) : parseDomActionSpec(payload.action);
+            const spec2 = trusted ? parseServerActionSpec(payload.action) : null;
+            const id = payload.id || generateId(void 0, "toast");
             const base = __spreadValues({
               title: (_a5 = payload.title) != null ? _a5 : "",
               description: payload.description,
               type: payload.type || "info",
-              id: payload.id || generateId(void 0, "toast"),
+              id,
               duration: parseDuration(payload.duration)
             }, loadingMeta(payload.loading));
             if (spec2) {
-              base.action = buildZagAction(spec2, rt);
+              base.action = buildZagAction(spec2, rt, id);
             }
             const pr = parsePriority(payload.priority);
             if (pr !== void 0) base.priority = pr;
@@ -52684,9 +54960,9 @@ var Corex = (() => {
             } else if (payload.loading === false || payload.loading === "false") {
               patch.meta = { loading: false };
             }
-            const spec2 = trusted ? parseServerActionSpec(payload.action) : parseDomActionSpec(payload.action);
+            const spec2 = trusted ? parseServerActionSpec(payload.action) : null;
             if (spec2) {
-              patch.action = buildZagAction(spec2, rt);
+              patch.action = buildZagAction(spec2, rt, payload.id);
             } else if (payload.action === null) {
               patch.action = void 0;
             }
@@ -52735,10 +55011,10 @@ var Corex = (() => {
               console.error("Failed to update toast:", error);
             }
           };
-          server.add("toast_create", (payload) => createToast(payload, true));
-          server.add("toast_update", (payload) => updateToast(payload, true));
-          server.add("toast_dismiss", handleDismissPayload);
-          server.add("toast_remove", handleRemovePayload);
+          server.add("corex:toast:create", (payload) => createToast(payload, true));
+          server.add("corex:toast:update", (payload) => updateToast(payload, true));
+          server.add("corex:toast:dismiss", handleDismissPayload);
+          server.add("corex:toast:remove", handleRemovePayload);
           dom2.add(
             "corex:toast:create",
             (event) => createToast(event.detail, false)
@@ -52787,7 +55063,7 @@ var Corex = (() => {
       right: side === "left" ? "0px" : void 0
     };
   }
-  function connect31(service, normalize2) {
+  function connect33(service, normalize2) {
     const { state: state2, context, send, scope, prop, event: _event } = service;
     const id = prop("id");
     const open = state2.matches("open", "closing");
@@ -52875,7 +55151,7 @@ var Corex = (() => {
         const { value } = props;
         const { current } = getTriggerState(props);
         const triggerId = getTriggerId9(scope, value);
-        return normalize2.button(__spreadProps(__spreadValues({}, parts44.trigger.attrs(scope.id)), {
+        return normalize2.button(__spreadProps(__spreadValues({}, parts43.trigger.attrs(scope.id)), {
           id: triggerId,
           "data-value": value,
           "data-current": dataAttr(current),
@@ -52910,7 +55186,7 @@ var Corex = (() => {
             if (event.defaultPrevented) return;
             if (disabled) return;
             if (id !== store2.get("id")) return;
-            if (!(((_b = (_a4 = event.relatedTarget) != null ? _a4 : scope.getDoc().activeElement) == null ? void 0 : _b.closest(`[${parts44.trigger.attr}="${escapeSelectorValue(scope.id)}"]`)) != null)) send({
+            if (!(((_b = (_a4 = event.relatedTarget) != null ? _a4 : scope.getDoc().activeElement) == null ? void 0 : _b.closest(`[${parts43.trigger.attr}="${escapeSelectorValue2(scope.id)}"]`)) != null)) send({
               type: "CLOSE",
               src: "trigger-blur",
               value,
@@ -52966,7 +55242,7 @@ var Corex = (() => {
         }));
       },
       getArrowProps() {
-        return normalize2.element(__spreadProps(__spreadValues({}, parts44.arrow.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts43.arrow.attrs(scope.id)), {
           dir: prop("dir"),
           hidden: viewportRendered ? !open : void 0,
           "data-state": open ? "open" : "closed",
@@ -52974,13 +55250,13 @@ var Corex = (() => {
         }));
       },
       getArrowTipProps() {
-        return normalize2.element(__spreadProps(__spreadValues({}, parts44.arrowTip.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts43.arrowTip.attrs(scope.id)), {
           dir: prop("dir"),
           style: popperStyles.arrowTip
         }));
       },
       getPositionerProps() {
-        return normalize2.element(__spreadProps(__spreadValues({}, parts44.positioner.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts43.positioner.attrs(scope.id)), {
           dir: prop("dir"),
           "data-transitioning": dataAttr(transitioning),
           style: __spreadValues(__spreadValues({}, popperStyles.floating), getViewportSizeStyle2(viewportRendered ? context.get("viewportSize") : null))
@@ -52990,7 +55266,7 @@ var Corex = (() => {
       getViewportProps() {
         var _a4;
         const viewportState = getViewportState();
-        return normalize2.element(__spreadProps(__spreadValues({}, parts44.viewport.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts43.viewport.attrs(scope.id)), {
           dir: prop("dir"),
           hidden: !viewportState.open,
           "data-state": viewportState.open ? "open" : "closed",
@@ -53008,7 +55284,7 @@ var Corex = (() => {
         var _a4;
         const { value } = props;
         const contentState = getContentState(props);
-        return normalize2.element(__spreadValues(__spreadProps(__spreadValues({}, parts44.content.attrs(scope.id)), {
+        return normalize2.element(__spreadValues(__spreadProps(__spreadValues({}, parts43.content.attrs(scope.id)), {
           dir: prop("dir"),
           hidden: !contentState.open,
           "data-value": value,
@@ -53025,15 +55301,15 @@ var Corex = (() => {
     };
   }
   function trackSafeArea(options) {
-    const { getTriggerEl: getTriggerEl22, getContentEl: getContentEl22, padding = 8, travelTimeout, openedByPointer, isTargetInside, onEnter, onLeave, defer: defer2 } = options;
+    const { getTriggerEl: getTriggerEl22, getContentEl: getContentEl22, padding = 8, travelTimeout, openedByPointer, isTargetInside, onEnter, onLeave, defer: defer3 } = options;
     const cleanups = [];
-    const setup2 = () => {
+    const setup3 = () => {
       const triggerEl = getTriggerEl22();
       if (!triggerEl) return;
-      const win = getWindow(triggerEl);
-      const doc = getDocument(triggerEl);
-      const frame = AnimationFrame.create();
-      const timer = Timeout.create();
+      const win = getWindow2(triggerEl);
+      const doc = getDocument2(triggerEl);
+      const frame = AnimationFrame3.create();
+      const timer = Timeout3.create();
       const state2 = {
         phase: (openedByPointer == null ? void 0 : openedByPointer()) ? "inside" : "unengaged",
         exitPoint: null
@@ -53096,23 +55372,23 @@ var Corex = (() => {
         return isPointInPolygon(corridor, point) ? "corridor" : "outside";
       }
       let pending = null;
-      cleanups.push(addGlobalEvent(win, "pointermove", (event) => {
+      cleanups.push(addGlobalEvent2(win, "pointermove", (event) => {
         if (event.pointerType === "touch") return;
         pending = {
           point: {
             x: event.clientX,
             y: event.clientY
           },
-          target: getEventTarget(event)
+          target: getEventTarget2(event)
         };
         frame.request(() => {
           if (pending) send(__spreadValues({
             type: "MOVE"
           }, pending));
         });
-      }, { passive: true }), addGlobalEvent(doc.documentElement, "pointerleave", () => send({ type: "LEAVE" })), frame.cleanup, timer.cancel);
+      }, { passive: true }), addGlobalEvent2(doc.documentElement, "pointerleave", () => send({ type: "LEAVE" })), frame.cleanup, timer.cancel);
     };
-    cleanups.push(defer2 ? raf(setup2) : (setup2(), void 0));
+    cleanups.push(defer3 ? raf2(setup3) : (setup3(), void 0));
     return () => {
       cleanups.forEach((fn) => fn == null ? void 0 : fn());
     };
@@ -53141,7 +55417,7 @@ var Corex = (() => {
     const { context, scope, refs, send } = params;
     context.set("viewportSize", size3);
     const positionerEl = getPositionerEl7(scope);
-    for (const [key2, value] of Object.entries(getViewportSizeStyle2(size3))) positionerEl == null ? void 0 : positionerEl.style.setProperty(key2, value);
+    for (const [key3, value] of Object.entries(getViewportSizeStyle2(size3))) positionerEl == null ? void 0 : positionerEl.style.setProperty(key3, value);
     if (!refs.get("awaitingViewportSize")) return;
     refs.set("awaitingViewportSize", false);
     send({ type: "POSITIONING.SET" });
@@ -53190,39 +55466,25 @@ var Corex = (() => {
     if (interactive && (raw === void 0 || raw === 0)) return 400;
     return raw;
   }
-  function tooltipProps(el, hook) {
-    return __spreadValues({
-      id: el.id,
-      defaultOpen: getBoolean(el, "defaultOpen"),
-      disabled: getBoolean(el, "disabled"),
-      dir: getDir(el),
-      openDelay: getNumber(el, "openDelay"),
-      closeDelay: getCloseDelay(el),
-      positioning: readPositioningOptions(el),
-      closeOnClick: getBoolean(el, "closeOnClick"),
-      interactive: getBoolean(el, "interactive")
-    }, createTooltipCallbacks(el, hook.pushEvent.bind(hook), hook.liveSocket));
-  }
-  var anatomy31, parts44, getTriggerId9, getContentId11, getContentEl11, getViewportEl3, getPopupEl, getPositionerEl7, getArrowEl2, getTriggerEls3, getTriggerEl11, SKIP_DELAY_WINDOW, store2, isWarm, and11, not11, machine31, parts228, Tooltip, TooltipHook;
+  var anatomy31, parts43, getTriggerId9, getContentId11, getContentEl11, getViewportEl3, getPopupEl, getPositionerEl7, getArrowEl2, getTriggerEls3, getTriggerEl11, SKIP_DELAY_WINDOW, store2, isWarm, and11, not11, machine33, parts228, Tooltip, TooltipHook;
   var init_tooltip = __esm({
     "../priv/static/tooltip.mjs"() {
       "use strict";
       init_chunk_BFSVUAUG();
-      init_chunk_YC7JDNXY();
-      init_chunk_AHOFB7YW();
-      init_chunk_HPKGPDNM();
-      init_chunk_LGQNYI4H();
-      init_chunk_IAMLXHUD();
-      init_chunk_TQP7BMWF();
-      init_chunk_PQOQYG4U();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_PL3R4V7E();
+      init_chunk_6XBXV72O();
+      init_chunk_YDKKHXY5();
+      init_chunk_PQ7TNQFE();
+      init_chunk_CP6JUCUQ();
+      init_chunk_Q3U7LV3R();
+      init_chunk_WHJHXKLB();
+      init_chunk_RBNUBLEI();
       anatomy31 = createAnatomy("tooltip").parts("trigger", "arrow", "arrowTip", "positioner", "viewport", "content");
-      parts44 = anatomy31.build();
+      parts43 = anatomy31.build();
       getTriggerId9 = (scope, value) => {
         var _a4;
         const customId = (_a4 = scope.ids) == null ? void 0 : _a4.trigger;
-        if (customId != null) return isFunction(customId) ? customId(value) : customId;
+        if (customId != null) return isFunction2(customId) ? customId(value) : customId;
         return value ? `${scope.id}:trigger:${value}` : `${scope.id}:trigger`;
       };
       getContentId11 = (scope, value) => {
@@ -53232,22 +55494,22 @@ var Corex = (() => {
       };
       getContentEl11 = (scope, value) => {
         var _a4;
-        const selector = scope.selector(parts44.content);
+        const selector = scope.selector(parts43.content);
         if (value == null) return scope.query(selector);
-        return (_a4 = scope.query(`${selector}[data-value="${escapeSelectorValue(value)}"]`)) != null ? _a4 : scope.query(`${selector}:not([data-value])`);
+        return (_a4 = scope.query(`${selector}[data-value="${escapeSelectorValue2(value)}"]`)) != null ? _a4 : scope.query(`${selector}:not([data-value])`);
       };
-      getViewportEl3 = (scope) => scope.query(scope.selector(parts44.viewport));
+      getViewportEl3 = (scope) => scope.query(scope.selector(parts43.viewport));
       getPopupEl = (scope, value) => {
         var _a4;
         return (_a4 = getViewportEl3(scope)) != null ? _a4 : getContentEl11(scope, value);
       };
-      getPositionerEl7 = (scope) => scope.query(scope.selector(parts44.positioner));
-      getArrowEl2 = (scope) => scope.query(scope.selector(parts44.arrow));
-      getTriggerEls3 = (scope) => scope.queryAll(scope.selector(parts44.trigger));
+      getPositionerEl7 = (scope) => scope.query(scope.selector(parts43.positioner));
+      getArrowEl2 = (scope) => scope.query(scope.selector(parts43.arrow));
+      getTriggerEls3 = (scope) => scope.queryAll(scope.selector(parts43.trigger));
       getTriggerEl11 = (scope, value) => {
         var _a4;
         if (value == null) return (_a4 = getTriggerEls3(scope)[0]) != null ? _a4 : null;
-        return scope.query(`${scope.selector(parts44.trigger)}[data-value="${escapeSelectorValue(value)}"]`);
+        return scope.query(`${scope.selector(parts43.trigger)}[data-value="${escapeSelectorValue2(value)}"]`);
       };
       SKIP_DELAY_WINDOW = 400;
       store2 = createStore({
@@ -53257,8 +55519,8 @@ var Corex = (() => {
         closedAt: 0
       });
       isWarm = () => store2.get("id") !== null || Date.now() - store2.get("closedAt") < SKIP_DELAY_WINDOW;
-      ({ and: and11, not: not11 } = createGuards());
-      machine31 = createMachine({
+      ({ and: and11, not: not11 } = createGuards2());
+      machine33 = createMachine2({
         initialState: ({ prop }) => {
           return prop("open") || prop("defaultOpen") ? "open" : "closed";
         },
@@ -53278,11 +55540,11 @@ var Corex = (() => {
         },
         effects: ["trackFocusVisible", "trackStore"],
         exit: ["clearGlobalId", "endTriggerSwitch"],
-        context: ({ bindable: bindable2, prop, scope }) => ({
-          currentPlacement: bindable2(() => ({ defaultValue: void 0 })),
-          hasPointerMoveOpened: bindable2(() => ({ defaultValue: null })),
-          isPointer: bindable2(() => ({ defaultValue: false })),
-          triggerValue: bindable2(() => {
+        context: ({ bindable: bindable3, prop, scope }) => ({
+          currentPlacement: bindable3(() => ({ defaultValue: void 0 })),
+          hasPointerMoveOpened: bindable3(() => ({ defaultValue: null })),
+          isPointer: bindable3(() => ({ defaultValue: false })),
+          triggerValue: bindable3(() => {
             var _a4;
             return {
               defaultValue: (_a4 = prop("defaultTriggerValue")) != null ? _a4 : null,
@@ -53297,11 +55559,11 @@ var Corex = (() => {
               }
             };
           }),
-          activationDirection: bindable2(() => ({ defaultValue: null })),
-          previousTriggerValue: bindable2(() => ({ defaultValue: null })),
-          transitioning: bindable2(() => ({ defaultValue: false })),
-          viewportRendered: bindable2(() => ({ defaultValue: false })),
-          viewportSize: bindable2(() => ({ defaultValue: null }))
+          activationDirection: bindable3(() => ({ defaultValue: null })),
+          previousTriggerValue: bindable3(() => ({ defaultValue: null })),
+          transitioning: bindable3(() => ({ defaultValue: false })),
+          viewportRendered: bindable3(() => ({ defaultValue: false })),
+          viewportSize: bindable3(() => ({ defaultValue: null }))
         }),
         refs: () => ({
           cancelTriggerSwitch: null,
@@ -53742,10 +56004,10 @@ var Corex = (() => {
               }));
             },
             trackViewportSize: (params) => {
-              const { context, scope, watchEffect: watchEffect2 } = params;
-              return watchEffect2([() => context.get("triggerValue")], () => {
-                const frame = AnimationFrame.create();
-                const stopObserving = raf(() => {
+              const { context, scope, watchEffect: watchEffect3 } = params;
+              return watchEffect3([() => context.get("triggerValue")], () => {
+                const frame = AnimationFrame3.create();
+                const stopObserving = raf2(() => {
                   const contentEl = getContentEl11(scope, context.get("triggerValue"));
                   const viewportRendered = !!getViewportEl3(scope);
                   context.set("viewportRendered", viewportRendered);
@@ -53770,7 +56032,7 @@ var Corex = (() => {
                 type: "CLOSE",
                 src: "interact-outside"
               });
-              return addDomEvent(doc, "pointerlockchange", onChange, false);
+              return addDomEvent2(doc, "pointerlockchange", onChange, false);
             },
             trackScroll: ({ send, scope, context }) => {
               if (!context.get("isPointer")) return;
@@ -53784,7 +56046,7 @@ var Corex = (() => {
                     src: "scroll"
                   });
                 };
-                return addDomEvent(overflowParent, "scroll", onScroll, { passive: true });
+                return addDomEvent2(overflowParent, "scroll", onScroll, { passive: true });
               });
               return () => {
                 cleanups.forEach((fn) => fn == null ? void 0 : fn());
@@ -53818,7 +56080,7 @@ var Corex = (() => {
                   src: "escape-key"
                 });
               };
-              return addDomEvent(scope.getDoc(), "keydown", onKeyDown, true);
+              return addDomEvent2(scope.getDoc(), "keydown", onKeyDown, true);
             },
             waitForOpenDelay: ({ send, prop, event }) => {
               const id = setTimeout(() => {
@@ -53844,10 +56106,10 @@ var Corex = (() => {
       parts228 = anatomy31.build();
       Tooltip = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine31, props);
+          return new VanillaMachine2(machine33, withSpecIds("tooltip", props));
         }
         initApi() {
-          return this.zagConnect(connect31);
+          return this.zagConnect(connect33);
         }
         syncDom() {
           this.api = this.initApi();
@@ -53876,22 +56138,15 @@ var Corex = (() => {
           if (arrowTipEl) this.spreadProps(arrowTipEl, this.api.getArrowTipProps());
         }
       };
-      TooltipHook = createZagLiveHook({
+      TooltipHook = zagHook({
+        scope: "tooltip",
         key: "tooltip",
-        mount(hook, { dom: dom2, server }) {
-          const el = hook.el;
-          const tooltip = new Tooltip(el, tooltipProps(el, hook));
-          dom2.add("corex:tooltip:set-open", (event) => {
-            tooltip.api.setOpen(event.detail.open);
-          });
-          server.add("tooltip_set_open", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            tooltip.api.setOpen(payload.open);
-          });
-          return tooltip;
-        },
-        update(hook, tooltip) {
-          tooltip.updateProps(tooltipProps(hook.el, hook));
+        component: Tooltip,
+        props(el, hook) {
+          return __spreadValues({
+            closeDelay: getCloseDelay(el),
+            positioning: readPositioningOptions(el)
+          }, createTooltipCallbacks(el, hook.pushEvent.bind(hook), hook.liveSocket));
         }
       });
     }
@@ -53903,7 +56158,7 @@ var Corex = (() => {
     Toggle: () => ToggleHook,
     pressedChangePayload: () => pressedChangePayload
   });
-  function connect32(service, normalize2) {
+  function connect34(service, normalize2) {
     const { context, prop, send, scope } = service;
     const pressed = context.get("pressed");
     const disabled = !!prop("disabled");
@@ -53927,7 +56182,7 @@ var Corex = (() => {
         const rootState = getRootState();
         return normalize2.element(__spreadProps(__spreadValues({
           type: "button"
-        }, parts45.root.attrs(scope.id)), {
+        }, parts44.root.attrs(scope.id)), {
           disabled: rootState.disabled,
           "aria-pressed": rootState.pressed,
           "data-pressed": dataAttr(rootState.pressed),
@@ -53941,7 +56196,7 @@ var Corex = (() => {
       },
       getIndicatorProps() {
         const rootState = getRootState();
-        return normalize2.element(__spreadProps(__spreadValues({}, parts45.indicator.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts44.indicator.attrs(scope.id)), {
           "data-disabled": dataAttr(rootState.disabled),
           "data-pressed": dataAttr(rootState.pressed)
         }));
@@ -53954,24 +56209,21 @@ var Corex = (() => {
       pressed
     };
   }
-  var anatomy32, parts45, machine32, parts229, Toggle, BINDINGS2, ToggleHook;
+  var anatomy32, parts44, machine34, parts229, Toggle, ToggleHook;
   var init_toggle = __esm({
     "../priv/static/toggle.mjs"() {
       "use strict";
-      init_chunk_DZOOJE2X();
-      init_chunk_SI5TSDRV();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_RBNUBLEI();
       anatomy32 = createAnatomy("toggle", ["root", "indicator"]);
-      parts45 = anatomy32.build();
-      machine32 = createMachine({
+      parts44 = anatomy32.build();
+      machine34 = createMachine2({
         props({ props }) {
           return __spreadValues({
             defaultPressed: false
           }, props);
         },
-        context({ prop, bindable: bindable2 }) {
-          return { pressed: bindable2(() => ({
+        context({ prop, bindable: bindable3 }) {
+          return { pressed: bindable3(() => ({
             value: prop("pressed"),
             defaultValue: prop("defaultPressed"),
             onChange(value) {
@@ -54000,10 +56252,10 @@ var Corex = (() => {
       parts229 = anatomy32.build();
       Toggle = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine32, props);
+          return new VanillaMachine2(machine34, withSpecIds("toggle", props));
         }
         initApi() {
-          return this.zagConnect(connect32);
+          return this.zagConnect(connect34);
         }
         render() {
           const rootEl = this.queryPart(parts229.root);
@@ -54015,68 +56267,25 @@ var Corex = (() => {
           }
         }
       };
-      BINDINGS2 = {
-        bindings: [{ prop: "pressed", attr: "pressed", defaultAttr: "defaultPressed", kind: "boolean" }]
-      };
-      ToggleHook = createZagLiveHook({
+      ToggleHook = zagHook({
+        scope: "toggle",
         key: "toggle",
-        controlledKeys: ["pressed"],
-        mount(hook, { dom: dom2, server }) {
-          const el = hook.el;
+        component: Toggle,
+        props(el, hook) {
           const pushEvent = hook.pushEvent.bind(hook);
           const canPush = () => canPushEvent(hook.liveSocket);
-          const toggle = new Toggle(el, __spreadProps(__spreadValues({
-            id: el.id
-          }, bindProps(el, BINDINGS2)), {
-            disabled: getBoolean(el, "disabled"),
-            dir: getDir(el),
+          return {
             onPressedChange: (details) => {
-              const pressed = details.pressed;
               notifyChange({
                 el,
                 canPushServer: canPush(),
                 pushEvent,
-                payload: pressedChangePayload(el, pressed),
+                payload: pressedChangePayload(el, details.pressed),
                 serverEventName: getString(el, "onPressedChange"),
                 clientEventName: getString(el, "onPressedChangeClient")
               });
             }
-          }));
-          dom2.add("corex:toggle:set-pressed", (event) => {
-            var _a4;
-            const p = (_a4 = event.detail) == null ? void 0 : _a4.pressed;
-            if (typeof p === "boolean") toggle.api.setPressed(p);
-          });
-          dom2.add("corex:toggle:toggle-pressed", () => {
-            toggle.api.setPressed(!toggle.api.pressed);
-          });
-          server.add("toggle_set_pressed", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            const pressed = readPayloadPressed(payload);
-            if (typeof pressed === "boolean") toggle.api.setPressed(pressed);
-          });
-          server.add("toggle_toggle_pressed", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            toggle.api.setPressed(!toggle.api.pressed);
-          });
-          server.add("toggle_pressed", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            if (!canPush()) return;
-            hook.pushEvent("toggle_pressed_response", {
-              id: el.id,
-              value: toggle.api.pressed
-            });
-          });
-          return toggle;
-        },
-        update(hook, toggle) {
-          const pressedPatch = readUpdatedProps(hook.el, BINDINGS2, hook.beforeAttrs);
-          toggle.updateProps(__spreadProps(__spreadValues({
-            id: hook.el.id
-          }, pressedPatch), {
-            disabled: getBoolean(hook.el, "disabled"),
-            dir: getDir(hook.el)
-          }));
+          };
         }
       });
     }
@@ -54089,7 +56298,7 @@ var Corex = (() => {
     readToggleGroupPayloadValue: () => readToggleGroupPayloadValue,
     valueChangePayload: () => valueChangePayload4
   });
-  function connect33(service, normalize2) {
+  function connect35(service, normalize2) {
     const { context, send, prop, scope } = service;
     const value = context.get("value");
     const disabled = !!prop("disabled");
@@ -54123,7 +56332,7 @@ var Corex = (() => {
       getRootState,
       getRootProps() {
         const rootState = getRootState();
-        return normalize2.element(__spreadProps(__spreadValues({}, parts46.root.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts45.root.attrs(scope.id)), {
           dir: prop("dir"),
           role: "group",
           tabIndex: isWithinToolbar || disabled || !rovingFocus ? void 0 : context.get("hasInteracted") ? -1 : 0,
@@ -54134,8 +56343,8 @@ var Corex = (() => {
           onMouseDown(event) {
             if (disabled) return;
             const root = event.currentTarget;
-            const target = getEventTarget(event);
-            if (contains(root, target) && getFocusTarget(root, target) === root) {
+            const target = getEventTarget2(event);
+            if (contains2(root, target) && getFocusTarget(root, target) === root) {
               event.preventDefault();
               return;
             }
@@ -54143,18 +56352,18 @@ var Corex = (() => {
           },
           onFocus(event) {
             if (disabled) return;
-            if (event.currentTarget !== getEventTarget(event)) return;
+            if (event.currentTarget !== getEventTarget2(event)) return;
             if (context.get("isClickFocus")) return;
             send({ type: "ROOT.FOCUS" });
           },
           onBlur(event) {
             const target = event.relatedTarget;
-            if (contains(event.currentTarget, target)) return;
+            if (contains2(event.currentTarget, target)) return;
             if (disabled) return;
             const toolbar = isWithinToolbar ? event.currentTarget.closest("[role=toolbar]") : null;
             send({
               type: "ROOT.BLUR",
-              withinToolbar: contains(toolbar, target)
+              withinToolbar: contains2(toolbar, target)
             });
           }
         }));
@@ -54163,7 +56372,7 @@ var Corex = (() => {
       getItemProps(props) {
         const itemState = getItemState(props);
         const rovingTabIndex = itemState.focused ? 0 : -1;
-        return normalize2.button(__spreadProps(__spreadValues({}, parts46.item.attrs(scope.id)), {
+        return normalize2.button(__spreadProps(__spreadValues({}, parts45.item.attrs(scope.id)), {
           id: itemState.id,
           "data-value": props.value,
           type: "button",
@@ -54191,9 +56400,9 @@ var Corex = (() => {
           },
           onKeyDown(event) {
             if (event.defaultPrevented) return;
-            if (!contains(event.currentTarget, getEventTarget(event))) return;
+            if (!contains2(event.currentTarget, getEventTarget2(event))) return;
             if (itemState.disabled) return;
-            const key2 = getEventKey(event, {
+            const key3 = getEventKey(event, {
               dir: prop("dir"),
               orientation: prop("orientation")
             });
@@ -54208,22 +56417,22 @@ var Corex = (() => {
               return ((_a4 = getPrevEl2(scope, itemState.id, currentLoopFocus)) == null ? void 0 : _a4.id) !== itemState.id;
             };
             let handled = false;
-            if (isHorizontal && key2 === "ArrowLeft" && hasPrev()) {
+            if (isHorizontal && key3 === "ArrowLeft" && hasPrev()) {
               send({ type: "TOGGLE.FOCUS_PREV" });
               handled = true;
-            } else if (isHorizontal && key2 === "ArrowRight" && hasNext()) {
+            } else if (isHorizontal && key3 === "ArrowRight" && hasNext()) {
               send({ type: "TOGGLE.FOCUS_NEXT" });
               handled = true;
-            } else if (!isHorizontal && key2 === "ArrowUp" && hasPrev()) {
+            } else if (!isHorizontal && key3 === "ArrowUp" && hasPrev()) {
               send({ type: "TOGGLE.FOCUS_PREV" });
               handled = true;
-            } else if (!isHorizontal && key2 === "ArrowDown" && hasNext()) {
+            } else if (!isHorizontal && key3 === "ArrowDown" && hasNext()) {
               send({ type: "TOGGLE.FOCUS_NEXT" });
               handled = true;
-            } else if (key2 === "Home" && !isWithinToolbar) {
+            } else if (key3 === "Home" && !isWithinToolbar) {
               send({ type: "TOGGLE.FOCUS_FIRST" });
               handled = true;
-            } else if (key2 === "End" && !isWithinToolbar) {
+            } else if (key3 === "End" && !isWithinToolbar) {
               send({ type: "TOGGLE.FOCUS_LAST" });
               handled = true;
             }
@@ -54250,29 +56459,26 @@ var Corex = (() => {
     if (Array.isArray(v) && v.every((x) => typeof x === "string")) return v;
     return void 0;
   }
-  var anatomy33, parts46, getItemId10, getRootEl12, getElements3, getFirstEl2, getLastEl2, getEntryEl, hasFocusableItem, getNextEl2, getPrevEl2, focusItem, not12, itemObserver, machine33, parts230, ToggleGroup, ToggleGroupHook;
+  var anatomy33, parts45, getItemId10, getRootEl12, getElements3, getFirstEl2, getLastEl2, getEntryEl, hasFocusableItem, getNextEl2, getPrevEl2, focusItem, not12, itemObserver, machine35, parts230, ToggleGroup, BINDINGS11, ToggleGroupHook;
   var init_toggle_group = __esm({
     "../priv/static/toggle-group.mjs"() {
       "use strict";
-      init_chunk_CGXNHQNC();
-      init_chunk_PDUCMOD3();
-      init_chunk_HPKGPDNM();
-      init_chunk_LGQNYI4H();
-      init_chunk_IAMLXHUD();
-      init_chunk_WRY7JOVA();
-      init_chunk_SI5TSDRV();
-      init_chunk_PQOQYG4U();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_MEY7FCK6();
+      init_chunk_YDKKHXY5();
+      init_chunk_PQ7TNQFE();
+      init_chunk_CP6JUCUQ();
+      init_chunk_PXDJQMJH();
+      init_chunk_WHJHXKLB();
+      init_chunk_RBNUBLEI();
       anatomy33 = createAnatomy("toggle-group").parts("root", "item");
-      parts46 = anatomy33.build();
+      parts45 = anatomy33.build();
       getItemId10 = (ctx, value) => {
         var _a4, _b, _c;
         return (_c = (_b = (_a4 = ctx.ids) == null ? void 0 : _a4.item) == null ? void 0 : _b.call(_a4, value)) != null ? _c : `${ctx.id}:${value}`;
       };
-      getRootEl12 = (ctx) => ctx.query(ctx.selector(parts46.root));
+      getRootEl12 = (ctx) => ctx.query(ctx.selector(parts45.root));
       getElements3 = (ctx) => {
-        return ctx.queryAll(`${ctx.selector(parts46.item)}:not([data-disabled])`);
+        return ctx.queryAll(`${ctx.selector(parts45.item)}:not([data-disabled])`);
       };
       getFirstEl2 = (ctx) => getElements3(ctx)[0];
       getLastEl2 = (ctx) => {
@@ -54298,13 +56504,13 @@ var Corex = (() => {
         el.focus({ preventScroll: true });
         scrollToNearest(el, { rootEl: getRootEl12(ctx) });
       };
-      ({ not: not12 } = createGuards());
+      ({ not: not12 } = createGuards2());
       itemObserver = /* @__PURE__ */ createSharedMutationObserver({
         childList: true,
         subtree: true,
         attributeFilter: ["disabled", "data-disabled"]
       });
-      machine33 = createMachine({
+      machine35 = createMachine2({
         props({ props }) {
           return __spreadValues({
             defaultValue: [],
@@ -54318,9 +56524,9 @@ var Corex = (() => {
           return "idle";
         },
         effects: ["trackItemMutations"],
-        context({ prop, bindable: bindable2 }) {
+        context({ prop, bindable: bindable3 }) {
           return {
-            value: bindable2(() => ({
+            value: bindable3(() => ({
               defaultValue: prop("defaultValue"),
               value: prop("value"),
               onChange(value) {
@@ -54328,15 +56534,15 @@ var Corex = (() => {
                 (_a4 = prop("onValueChange")) == null ? void 0 : _a4({ value });
               }
             })),
-            focusedValue: bindable2(() => ({ defaultValue: null })),
-            hasInteracted: bindable2(() => ({ defaultValue: false })),
-            isClickFocus: bindable2(() => ({ defaultValue: false })),
-            isWithinToolbar: bindable2(() => ({ defaultValue: false }))
+            focusedValue: bindable3(() => ({ defaultValue: null })),
+            hasInteracted: bindable3(() => ({ defaultValue: false })),
+            isClickFocus: bindable3(() => ({ defaultValue: false })),
+            isWithinToolbar: bindable3(() => ({ defaultValue: false }))
           };
         },
         computed: { currentLoopFocus: ({ context, prop }) => prop("loopFocus") && !context.get("isWithinToolbar") },
         refs() {
-          return { focusFrame: AnimationFrame.create() };
+          return { focusFrame: AnimationFrame3.create() };
         },
         entry: ["checkIfWithinToolbar"],
         exit: ["cancelFocusFrame"],
@@ -54421,11 +56627,11 @@ var Corex = (() => {
             setValue({ context, event, prop }) {
               ensureProps(event, ["value"]);
               let next2 = context.get("value");
-              if (isArray(event.value)) next2 = event.value;
+              if (isArray2(event.value)) next2 = event.value;
               else if (prop("multiple")) {
                 next2 = addOrRemove(next2, event.value);
                 if (!next2.length && !prop("deselectable")) return;
-              } else next2 = isEqual(next2, [event.value]) && prop("deselectable") ? [] : [event.value];
+              } else next2 = isEqual3(next2, [event.value]) && prop("deselectable") ? [] : [event.value];
               context.set("value", next2);
             },
             focusNextToggle({ context, scope, computed, refs }) {
@@ -54473,10 +56679,10 @@ var Corex = (() => {
       parts230 = anatomy33.build();
       ToggleGroup = class extends Component {
         initMachine(props) {
-          return new VanillaMachine(machine33, props);
+          return new VanillaMachine2(machine35, withSpecIds("toggle-group", props));
         }
         initApi() {
-          return this.zagConnect(connect33);
+          return this.zagConnect(connect35);
         }
         render() {
           const rootEl = this.queryPart(parts230.root);
@@ -54491,16 +56697,18 @@ var Corex = (() => {
           }
         }
       };
-      ToggleGroupHook = createZagLiveHook({
+      BINDINGS11 = requireBindings(SPEC_BINDINGS["toggle-group"], "toggle-group");
+      ToggleGroupHook = zagHook({
         key: "toggleGroup",
-        controlledKeys: ["value"],
+        scope: "toggle-group",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
           const el = hook.el;
           const pushEvent = hook.pushEvent.bind(hook);
           const canPush = () => canPushEvent(hook.liveSocket);
           const props = __spreadProps(__spreadValues({
             id: el.id
-          }, getBoolean(el, "controlled") ? { value: getStringList(el, "value") } : { defaultValue: getStringList(el, "defaultValue") }), {
+          }, bindProps(el, BINDINGS11)), {
             deselectable: getBoolean(el, "deselectable"),
             loopFocus: getBoolean(el, "loopFocus"),
             rovingFocus: getBoolean(el, "rovingFocus"),
@@ -54524,15 +56732,15 @@ var Corex = (() => {
             const { value } = event.detail;
             toggleGroup.api.setValue(value);
           });
-          server.add("toggle_group_set_value", (payload) => {
+          server.add("corex:toggle-group:set-value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             const value = readToggleGroupPayloadValue(payload);
             if (value) toggleGroup.api.setValue(value);
           });
-          server.add("toggle-group:value", (payload) => {
+          server.add("corex:toggle-group:value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             if (!canPush()) return;
-            hook.pushEvent("toggle-group:value_response", {
+            hook.pushEvent("corex:toggle-group:value-response", {
               id: el.id,
               value: toggleGroup.api.value
             });
@@ -54540,7 +56748,7 @@ var Corex = (() => {
           return toggleGroup;
         },
         update(hook, toggleGroup) {
-          toggleGroup.updateProps(__spreadProps(__spreadValues({}, readStringListControlledZagUpdate(hook.el, "value", "defaultValue", hook.beforeAttrs)), {
+          toggleGroup.updateProps(__spreadProps(__spreadValues({}, readUpdatedProps(hook.el, BINDINGS11, hook.beforeAttrs)), {
             deselectable: getBoolean(hook.el, "deselectable"),
             loopFocus: getBoolean(hook.el, "loopFocus"),
             rovingFocus: getBoolean(hook.el, "rovingFocus"),
@@ -54563,7 +56771,7 @@ var Corex = (() => {
     readSelectedAttr: () => readSelectedAttr,
     readTreeViewInteractionProps: () => readTreeViewInteractionProps
   });
-  function connect34(service, normalize2) {
+  function connect36(service, normalize2) {
     const { context, scope, computed, prop, send, refs } = service;
     const collection22 = prop("collection");
     const translations = mergeWithDefault(defaultTranslations18, prop("translations"));
@@ -54588,7 +56796,7 @@ var Corex = (() => {
       const { node, indexPath } = props;
       const value = collection22.getNodeValue(node);
       const cached2 = nodeStates.get(node);
-      if (cached2 && isEqual(cached2.indexPath, indexPath)) return cached2;
+      if (cached2 && isEqual3(cached2.indexPath, indexPath)) return cached2;
       const state2 = {
         id: getNodeId(scope, value),
         value,
@@ -54741,18 +56949,18 @@ var Corex = (() => {
         send({ type: "RENAME.CANCEL" });
       },
       getRootProps() {
-        return normalize2.element(__spreadProps(__spreadValues({}, parts47.root.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts46.root.attrs(scope.id)), {
           dir: prop("dir")
         }));
       },
       getLabelProps() {
-        return normalize2.element(__spreadProps(__spreadValues({}, parts47.label.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts46.label.attrs(scope.id)), {
           id: getLabelId15(scope),
           dir: prop("dir")
         }));
       },
       getTreeProps() {
-        return normalize2.element(__spreadProps(__spreadValues({}, parts47.tree.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts46.tree.attrs(scope.id)), {
           dir: prop("dir"),
           role: "treegrid",
           "aria-label": translations.treeLabel,
@@ -54762,8 +56970,8 @@ var Corex = (() => {
           onKeyDown(event) {
             if (event.defaultPrevented) return;
             if (isComposingEvent(event)) return;
-            const target = getEventTarget(event);
-            if (isEditableElement(target)) return;
+            const target = getEventTarget2(event);
+            if (isEditableElement2(target)) return;
             const cell = target == null ? void 0 : target.closest('[role="gridcell"]');
             if (cell) {
               const row = cell.closest("[data-tree-view-node]");
@@ -54932,14 +57140,14 @@ var Corex = (() => {
               },
               Enter(event2) {
                 if (node.dataset.disabled) return;
-                if (isAnchorElement(target) && isModifierKey(event2)) return;
+                if (isAnchorElement2(target) && isModifierKey(event2)) return;
                 send({
                   type: "NODE.CLICK",
                   id: nodeId,
                   isBranch: isBranchNode,
                   src: "keyboard"
                 });
-                if (!isAnchorElement(target)) event2.preventDefault();
+                if (!isAnchorElement2(target)) event2.preventDefault();
               },
               "*"(event2) {
                 if (node.dataset.disabled) return;
@@ -54975,8 +57183,8 @@ var Corex = (() => {
                 });
               }
             };
-            const key2 = getEventKey(event, { dir: prop("dir") });
-            const exec = key2 === "a" && !isCtrlOrMetaKey(event) ? void 0 : keyMap2[key2];
+            const key3 = getEventKey(event, { dir: prop("dir") });
+            const exec = key3 === "a" && !isCtrlOrMetaKey(event) ? void 0 : keyMap2[key3];
             if (exec) {
               exec(event);
               return;
@@ -54994,7 +57202,7 @@ var Corex = (() => {
       getNodeState,
       getNodeGroupProps(props) {
         const nodeState = getNodeState(props);
-        return normalize2.element(__spreadProps(__spreadValues({}, parts47.nodeGroup.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts46.nodeGroup.attrs(scope.id)), {
           "data-depth": nodeState.depth,
           dir: prop("dir"),
           "data-value": nodeState.value,
@@ -55011,7 +57219,7 @@ var Corex = (() => {
         const siblings = collection22.getSiblingNodes(indexPath);
         const position = indexPath[indexPath.length - 1];
         const posInSet = position == null ? void 0 : position + 1;
-        return normalize2.element(__spreadProps(__spreadValues({}, parts47.node.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts46.node.attrs(scope.id)), {
           id: nodeState.id,
           dir: prop("dir"),
           role: "row",
@@ -55047,8 +57255,8 @@ var Corex = (() => {
             if (nodeState.disabled) return;
             if (nodeState.loading) return;
             if (!isLeftClick(event)) return;
-            if (isAnchorElement(event.currentTarget) && isModifierKey(event)) return;
-            if (isInteractiveDescendant(event.currentTarget, getEventTarget(event))) return;
+            if (isAnchorElement2(event.currentTarget) && isModifierKey(event)) return;
+            if (isInteractiveDescendant(event.currentTarget, getEventTarget2(event))) return;
             const isMetaKey = event.metaKey || event.ctrlKey;
             send({
               type: "NODE.CLICK",
@@ -55059,13 +57267,13 @@ var Corex = (() => {
               ctrlKey: isMetaKey
             });
             event.stopPropagation();
-            if (!isAnchorElement(event.currentTarget)) event.preventDefault();
+            if (!isAnchorElement2(event.currentTarget)) event.preventDefault();
           }
         }));
       },
       getNodeExpandTriggerProps(props) {
         const nodeState = getNodeState(props);
-        return normalize2.element(__spreadProps(__spreadValues({}, parts47.nodeExpandTrigger.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts46.nodeExpandTrigger.attrs(scope.id)), {
           role: "button",
           dir: prop("dir"),
           tabIndex: -1,
@@ -55088,7 +57296,7 @@ var Corex = (() => {
       },
       getNodeTextProps(props) {
         const nodeState = getNodeState(props);
-        return normalize2.element(__spreadProps(__spreadValues({}, parts47.nodeText.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts46.nodeText.attrs(scope.id)), {
           dir: prop("dir"),
           "data-disabled": dataAttr(nodeState.disabled),
           "data-selected": dataAttr(nodeState.selected),
@@ -55106,7 +57314,7 @@ var Corex = (() => {
           checked: nodeState.checked !== true,
           indeterminate: nodeState.checked !== "indeterminate"
         });
-        return normalize2.element(__spreadProps(__spreadValues({}, parts47.nodeIndicator.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts46.nodeIndicator.attrs(scope.id)), {
           "aria-hidden": true,
           "data-type": type,
           "data-state": type === "expanded" ? nodeState.expanded ? "open" : "closed" : void 0,
@@ -55119,7 +57327,7 @@ var Corex = (() => {
       },
       getNodeGroupContentProps(props) {
         const nodeState = getNodeState(props);
-        return normalize2.element(__spreadProps(__spreadValues({}, parts47.nodeGroupContent.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts46.nodeGroupContent.attrs(scope.id)), {
           role: "group",
           dir: prop("dir"),
           "data-state": nodeState.expanded ? "open" : "closed",
@@ -55131,14 +57339,14 @@ var Corex = (() => {
       },
       getIndentGuideProps(props) {
         const nodeState = getNodeState(props);
-        return normalize2.element(__spreadProps(__spreadValues({}, parts47.indentGuide.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts46.indentGuide.attrs(scope.id)), {
           "data-depth": nodeState.depth
         }));
       },
       getNodeCheckboxProps(props) {
         const nodeState = getNodeState(props);
         const checkedState = nodeState.checked;
-        return normalize2.element(__spreadProps(__spreadValues({}, parts47.nodeCheckbox.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts46.nodeCheckbox.attrs(scope.id)), {
           tabIndex: -1,
           role: "checkbox",
           "aria-label": collection22.stringifyNode(props.node) || void 0,
@@ -55173,7 +57381,7 @@ var Corex = (() => {
       },
       getNodeRenameInputProps(props) {
         const nodeState = getNodeState(props);
-        return normalize2.input(__spreadProps(__spreadValues({}, parts47.nodeRenameInput.attrs(scope.id)), {
+        return normalize2.input(__spreadProps(__spreadValues({}, parts46.nodeRenameInput.attrs(scope.id)), {
           id: getRenameInputId(scope, nodeState.value),
           type: "text",
           "aria-label": translations.renameInputLabel,
@@ -55203,7 +57411,7 @@ var Corex = (() => {
       },
       getNodeCellProps(props) {
         const nodeState = getNodeState(props);
-        return normalize2.element(__spreadProps(__spreadValues({}, parts47.cell.attrs(scope.id)), {
+        return normalize2.element(__spreadProps(__spreadValues({}, parts46.cell.attrs(scope.id)), {
           role: "gridcell",
           "data-value": nodeState.value
         }));
@@ -55244,7 +57452,7 @@ var Corex = (() => {
     });
     const pendingAborts = refs.get("pendingAborts");
     const loadChildren = prop("loadChildren");
-    ensure(loadChildren, () => "[zag-js/tree-view] `loadChildren` is required for async expansion");
+    ensure2(loadChildren, () => "[zag-js/tree-view] `loadChildren` is required for async expansion");
     const controllers = [];
     const proms = nodesToLoad.map(({ id, indexPath, valuePath, node }) => {
       const existingAbort = pendingAborts.get(id);
@@ -55297,30 +57505,30 @@ var Corex = (() => {
       if (nodeWithErrors.length) (_b = prop("onLoadChildrenError")) == null ? void 0 : _b({ nodes: nodeWithErrors });
     });
   }
-  function _typeof5(o) {
+  function _typeof6(o) {
     "@babel/helpers - typeof";
-    return _typeof5 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
+    return _typeof6 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
       return typeof o2;
     } : function(o2) {
       return o2 && "function" == typeof Symbol && o2.constructor === Symbol && o2 !== Symbol.prototype ? "symbol" : typeof o2;
-    }, _typeof5(o);
+    }, _typeof6(o);
   }
-  function toPrimitive5(t, e) {
-    if ("object" != _typeof5(t) || !t) return t;
+  function toPrimitive6(t, e) {
+    if ("object" != _typeof6(t) || !t) return t;
     var r;
     if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
       var i = r.call(t, e || "default");
-      if ("object" != _typeof5(i)) return i;
+      if ("object" != _typeof6(i)) return i;
       throw new TypeError("@@toPrimitive must return a primitive value.");
     }
     return ("string" === e ? String : Number)(t);
   }
-  function toPropertyKey5(t) {
-    var i = toPrimitive5(t, "string");
-    return "symbol" == _typeof5(i) ? i : i + "";
+  function toPropertyKey6(t) {
+    var i = toPrimitive6(t, "string");
+    return "symbol" == _typeof6(i) ? i : i + "";
   }
-  function _defineProperty5(e, r, t) {
-    return (r = toPropertyKey5(r)) in e ? Object.defineProperty(e, r, {
+  function _defineProperty6(e, r, t) {
+    return (r = toPropertyKey6(r)) in e ? Object.defineProperty(e, r, {
       value: t,
       enumerable: true,
       configurable: true,
@@ -55393,12 +57601,12 @@ var Corex = (() => {
     });
   }
   function readExpandedAttr(el) {
-    var _a4;
-    return (_a4 = el.getAttribute("data-default-expanded-value")) != null ? _a4 : "";
+    var _a4, _b;
+    return (_b = (_a4 = el.getAttribute("data-expanded-value")) != null ? _a4 : el.getAttribute("data-default-expanded-value")) != null ? _b : "";
   }
   function readSelectedAttr(el) {
-    var _a4;
-    return (_a4 = el.getAttribute("data-default-selected-value")) != null ? _a4 : "";
+    var _a4, _b;
+    return (_b = (_a4 = el.getAttribute("data-selected-value")) != null ? _a4 : el.getAttribute("data-default-selected-value")) != null ? _b : "";
   }
   function parseRootNode(el) {
     const raw = el.dataset.tree;
@@ -55417,23 +57625,22 @@ var Corex = (() => {
       dir: getDir(el)
     };
   }
-  var anatomy34, parts47, collection4, getLabelId15, getNodeId, getRenameInputId, focusNode, getRenameInputEl, defaultTranslations18, VisibleTree, sameValues, and12, machine34, parts231, TreeView, BRANCH_CONTENT_SELECTOR, TreeViewHook;
+  var anatomy34, parts46, collection4, getLabelId15, getNodeId, getRenameInputId, focusNode, getRenameInputEl, defaultTranslations18, VisibleTree, sameValues, and12, machine36, parts231, TreeView, TreeViewHook;
   var init_tree_view = __esm({
     "../priv/static/tree-view.mjs"() {
       "use strict";
       init_chunk_JDGMEOQK();
-      init_chunk_3TTWBTSH();
-      init_chunk_CGXNHQNC();
-      init_chunk_A2K7H5C6();
-      init_chunk_C6S26R7F();
+      init_chunk_MFCB6CUC();
+      init_chunk_MEY7FCK6();
+      init_chunk_Y6C3YNLM();
+      init_chunk_ORB3TABY();
       init_chunk_4YBCP5B3();
       init_chunk_WE5UQLGX();
-      init_chunk_GH2BSGY6();
-      init_chunk_WRY7JOVA();
-      init_chunk_EAQ6WQNO();
-      init_chunk_5XOOQWGS();
+      init_chunk_HB7DKNR2();
+      init_chunk_PXDJQMJH();
+      init_chunk_RBNUBLEI();
       anatomy34 = createAnatomy("tree-view").parts("cell", "indentGuide", "label", "node", "nodeCheckbox", "nodeExpandTrigger", "nodeGroup", "nodeGroupContent", "nodeIndicator", "nodeRenameInput", "nodeText", "root", "tree");
-      parts47 = anatomy34.build();
+      parts46 = anatomy34.build();
       collection4 = (options) => {
         return createTreeCollection(options);
       };
@@ -55464,9 +57671,9 @@ var Corex = (() => {
       VisibleTree = class {
         constructor(collection22, expandedValue) {
           this.collection = collection22;
-          _defineProperty5(this, "nodes", void 0);
-          _defineProperty5(this, "keys", void 0);
-          _defineProperty5(this, "positions", /* @__PURE__ */ new Map());
+          _defineProperty6(this, "nodes", void 0);
+          _defineProperty6(this, "keys", void 0);
+          _defineProperty6(this, "positions", /* @__PURE__ */ new Map());
           this.nodes = collection22.getVisibleNodes(expandedValue);
           this.keys = this.nodes.map(({ node }, index) => {
             const value = collection22.getNodeValue(node);
@@ -55506,8 +57713,8 @@ var Corex = (() => {
         }
       };
       sameValues = (previous, next2) => previous.length === next2.length && next2.every((value, index) => value === previous[index]);
-      ({ and: and12 } = createGuards());
-      machine34 = createMachine({
+      ({ and: and12 } = createGuards2());
+      machine36 = createMachine2({
         props({ props }) {
           return __spreadValues({
             selectionMode: "single",
@@ -55521,12 +57728,12 @@ var Corex = (() => {
         initialState() {
           return "idle";
         },
-        context({ prop, bindable: bindable2, getContext, getEvent, getRefs }) {
+        context({ prop, bindable: bindable3, getContext, getEvent, getRefs }) {
           return {
-            expandedValue: bindable2(() => ({
+            expandedValue: bindable3(() => ({
               defaultValue: prop("defaultExpandedValue"),
               value: prop("expandedValue"),
-              isEqual,
+              isEqual: isEqual3,
               onChange(expandedValue) {
                 var _a4, _b;
                 const focusedValue = getContext().get("focusedValue");
@@ -55541,10 +57748,10 @@ var Corex = (() => {
                 });
               }
             })),
-            selectedValue: bindable2(() => ({
+            selectedValue: bindable3(() => ({
               defaultValue: prop("defaultSelectedValue"),
               value: prop("selectedValue"),
-              isEqual,
+              isEqual: isEqual3,
               onChange(selectedValue) {
                 var _a4;
                 const focusedValue = getContext().get("focusedValue");
@@ -55558,7 +57765,7 @@ var Corex = (() => {
                 });
               }
             })),
-            focusedValue: bindable2(() => ({
+            focusedValue: bindable3(() => ({
               defaultValue: prop("defaultFocusedValue") || null,
               value: prop("focusedValue"),
               onChange(focusedValue) {
@@ -55571,11 +57778,11 @@ var Corex = (() => {
                 });
               }
             })),
-            loadingStatus: bindable2(() => ({ defaultValue: {} })),
-            checkedValue: bindable2(() => ({
+            loadingStatus: bindable3(() => ({ defaultValue: {} })),
+            checkedValue: bindable3(() => ({
               defaultValue: prop("defaultCheckedValue") || [],
               value: prop("checkedValue"),
-              isEqual,
+              isEqual: isEqual3,
               onChange(value) {
                 var _a4;
                 const reason = getEvent().src;
@@ -55585,7 +57792,7 @@ var Corex = (() => {
                 });
               }
             })),
-            renamingValue: bindable2(() => ({
+            renamingValue: bindable3(() => ({
               sync: true,
               defaultValue: null
             }))
@@ -55597,9 +57804,9 @@ var Corex = (() => {
             treeState: createTreeState(),
             typeaheadState: createTypeahead(),
             pendingAborts: /* @__PURE__ */ new Map(),
-            focusNodeFrame: AnimationFrame.create(),
-            renameSyncFrame: AnimationFrame.create(),
-            renameFocusFrame: AnimationFrame.create()
+            focusNodeFrame: AnimationFrame3.create(),
+            renameSyncFrame: AnimationFrame3.create(),
+            renameFocusFrame: AnimationFrame3.create()
           };
         },
         computed: {
@@ -55718,7 +57925,7 @@ var Corex = (() => {
             selectNode({ context, event, prop }) {
               const value = event.id || event.value;
               if (value == null) return;
-              const values = toArray(value).filter(Boolean);
+              const values = toArray2(value).filter(Boolean);
               if (!values.length) return;
               const last = values[values.length - 1];
               context.set("selectedValue", (prev2) => {
@@ -55727,7 +57934,7 @@ var Corex = (() => {
               });
             },
             deselectNode({ context, event }) {
-              const value = toArray(event.id || event.value);
+              const value = toArray2(event.id || event.value);
               context.set("selectedValue", (prev2) => prev2.filter((v) => !value.includes(v)));
             },
             setFocusedNode({ context, event }) {
@@ -55742,7 +57949,7 @@ var Corex = (() => {
             },
             expandBranches(params) {
               const { context, event } = params;
-              const valuesToExpand = toArray(event.value);
+              const valuesToExpand = toArray2(event.value);
               expandBranches(params, diff(valuesToExpand, context.get("expandedValue")));
             },
             collapseBranch({ context, event }) {
@@ -55750,18 +57957,18 @@ var Corex = (() => {
             },
             collapseBranches(params) {
               const { context, event } = params;
-              const value = toArray(event.value);
+              const value = toArray2(event.value);
               context.set("expandedValue", (prev2) => prev2.filter((v) => !value.includes(v)));
             },
             setExpanded({ context, event }) {
-              if (!isArray(event.value)) return;
+              if (!isArray2(event.value)) return;
               context.set("expandedValue", event.value);
             },
             clearExpanded({ context }) {
               context.set("expandedValue", []);
             },
             setSelected({ context, event }) {
-              if (!isArray(event.value)) return;
+              if (!isArray2(event.value)) return;
               context.set("selectedValue", event.value);
             },
             clearSelected({ context }) {
@@ -56020,10 +58227,10 @@ var Corex = (() => {
           this.treeCollection = treeCollection;
         }
         initMachine(props) {
-          return new VanillaMachine(machine34, props);
+          return new VanillaMachine2(machine36, withSpecIds("tree-view", props));
         }
         initApi() {
-          return this.zagConnect(connect34);
+          return this.zagConnect(connect36);
         }
         replaceRootNode(rootNode) {
           const treeCollection = createTreeCollection2(rootNode);
@@ -56045,9 +58252,9 @@ var Corex = (() => {
           if (cellEl) this.spreadProps(cellEl, this.api.getNodeCellProps(nodeProps));
         }
         updateExistingTree(treeEl) {
-          var _a4, _b;
+          var _a4;
           this.spreadProps(treeEl, this.api.getTreeProps());
-          const animation = (_a4 = this.el.dataset.animation) != null ? _a4 : "instant";
+          const animated = usesPresence2(this.el);
           const isOwnedByTree = (el) => el.closest("[data-tree-view-tree]") === treeEl;
           const branches = treeEl.querySelectorAll(partSelector(parts231.nodeGroup));
           for (const branchEl of branches) {
@@ -56076,14 +58283,14 @@ var Corex = (() => {
             const contentEl = this.queryPart(parts231.nodeGroupContent, { root: branchEl });
             if (contentEl) {
               const contentPropsRaw = this.api.getNodeGroupContentProps(nodeProps);
-              if (animation === "instant") {
+              if (!animated) {
                 this.spreadProps(contentEl, contentPropsRaw);
-              } else if (animation === "js" || animation === "custom") {
+              } else {
                 this.spreadProps(
                   contentEl,
                   stripHiddenFromProps(contentPropsRaw)
                 );
-                contentEl.removeAttribute("hidden");
+                syncPresence2(contentEl, this.api.expandedValue.includes(node.value));
               }
               contentEl.setAttribute("role", "presentation");
             }
@@ -56096,7 +58303,7 @@ var Corex = (() => {
           const items = treeEl.querySelectorAll(partSelector(parts231.node));
           for (const itemEl of items) {
             if (!isOwnedByTree(itemEl)) continue;
-            if ((_b = itemEl.parentElement) == null ? void 0 : _b.matches(partSelector(parts231.nodeGroup))) continue;
+            if ((_a4 = itemEl.parentElement) == null ? void 0 : _a4.matches(partSelector(parts231.nodeGroup))) continue;
             const pathRaw = itemEl.getAttribute("data-path");
             if (pathRaw == null) continue;
             const indexPath = pathRaw.split("/").map((s) => parseInt(s, 10));
@@ -56124,29 +58331,27 @@ var Corex = (() => {
           this.syncTree();
         }
       };
-      BRANCH_CONTENT_SELECTOR = "[data-tree-view-node-group-content]";
-      TreeViewHook = createZagLiveHook({
+      TreeViewHook = zagHook({
         key: "treeView",
+        scope: "tree-view",
+        commands: false,
         mount(hook, { dom: dom2, server }) {
-          var _a4, _b, _c, _d, _e;
+          var _a4, _b, _c, _d;
           const el = hook.el;
           const self = hook;
           const pushEvent = hook.pushEvent.bind(hook);
           const canPush = () => canPushEvent(hook.liveSocket);
           const rootNode = parseRootNode(el);
           hook.lastDataTree = el.dataset.tree;
-          self.lastExpanded = (_a4 = getStringList(el, "defaultExpandedValue")) != null ? _a4 : [];
-          self.lastSelected = (_b = getStringList(el, "defaultSelectedValue")) != null ? _b : [];
+          self.lastExpanded = (_b = (_a4 = getStringList(el, "expandedValue")) != null ? _a4 : getStringList(el, "defaultExpandedValue")) != null ? _b : [];
+          self.lastSelected = (_d = (_c = getStringList(el, "selectedValue")) != null ? _c : getStringList(el, "defaultSelectedValue")) != null ? _d : [];
           self.lastExpandedAttr = readExpandedAttr(el);
           self.lastSelectedAttr = readSelectedAttr(el);
-          const treeView = new TreeView(el, {
-            id: el.id,
+          const treeView = new TreeView(el, __spreadProps(__spreadValues({
+            id: el.id
+          }, specBind("tree-view", el, SPEC_BINDINGS["tree-view"])), {
             rootNode,
-            defaultExpandedValue: (_c = getStringList(el, "defaultExpandedValue")) != null ? _c : [],
-            defaultSelectedValue: (_d = getStringList(el, "defaultSelectedValue")) != null ? _d : [],
-            selectionMode: (_e = getString(el, "selectionMode")) != null ? _e : "single",
             typeahead: el.dataset.typeahead !== "false",
-            dir: getDir(el),
             onSelectionChange: (details) => {
               var _a5, _b2, _c2, _d2;
               const redirectOn = getBoolean(el, "redirect");
@@ -56202,26 +58407,18 @@ var Corex = (() => {
                 serverEventName: getString(el, "onExpandedChange"),
                 clientEventName: getString(el, "onExpandedChangeClient")
               });
-              runHeightOpenTransition({
-                el,
-                selector: BRANCH_CONTENT_SELECTOR,
-                prevOpen: previousExpandedValue,
-                nextOpen: next2,
-                resolveValue: contentDatasetValue
-              });
             }
-          });
-          prepareJsHeightInitialState(el, BRANCH_CONTENT_SELECTOR);
+          }));
           const hookApi = { el, pushEvent, canPushServer: canPush };
           const emitSelectedValue = createValueEmitter(hookApi, {
             getValue: () => treeView.api.selectedValue,
-            serverEventName: "tree_view_value_response",
-            domEventName: "tree-view-value"
+            serverEventName: "corex:tree-view:value-response",
+            domEventName: "corex:tree-view:value"
           });
           const emitExpandedValue = createValueEmitter(hookApi, {
             getValue: () => treeView.api.expandedValue,
-            serverEventName: "tree_view_expanded_value_response",
-            domEventName: "tree-view-expanded-value"
+            serverEventName: "corex:tree-view:expanded-value-response",
+            domEventName: "corex:tree-view:expanded-value"
           });
           dom2.add("corex:tree-view:set-expanded-value", (event) => {
             treeView.api.setExpandedValue(event.detail.value);
@@ -56236,31 +58433,34 @@ var Corex = (() => {
             emitExpandedValue(parseRespondTo(event.detail));
           });
           server.add(
-            "tree_view_set_expanded_value",
+            "corex:tree-view:set-expanded-value",
             (payload) => {
               if (!idMatches(el.id, readPayloadId(payload))) return;
               treeView.api.setExpandedValue(payload.value);
             }
           );
           server.add(
-            "tree_view_set_selected_value",
+            "corex:tree-view:set-selected-value",
             (payload) => {
               if (!idMatches(el.id, readPayloadId(payload))) return;
               treeView.api.setSelectedValue(payload.value);
             }
           );
-          server.add("tree_view_value", (payload) => {
+          server.add("corex:tree-view:value", (payload) => {
             if (!idMatches(el.id, readPayloadId(payload))) return;
             emitSelectedValue(parseRespondTo(payload));
           });
-          server.add("tree_view_expanded_value", (payload) => {
-            if (!idMatches(el.id, readPayloadId(payload))) return;
-            emitExpandedValue(parseRespondTo(payload));
-          });
+          server.add(
+            "corex:tree-view:expanded-value",
+            (payload) => {
+              if (!idMatches(el.id, readPayloadId(payload))) return;
+              emitExpandedValue(parseRespondTo(payload));
+            }
+          );
           return treeView;
         },
         update(hook, treeView) {
-          var _a4, _b;
+          var _a4, _b, _c, _d;
           const { el } = hook;
           const tv = treeView;
           if (!tv) return;
@@ -56270,8 +58470,8 @@ var Corex = (() => {
             tv.replaceRootNode(parseRootNode(el));
           }
           const interaction = readTreeViewInteractionProps(el);
-          const selected = (_a4 = getStringList(el, "defaultSelectedValue")) != null ? _a4 : [];
-          const expanded = (_b = getStringList(el, "defaultExpandedValue")) != null ? _b : [];
+          const selected = (_b = (_a4 = getStringList(el, "selectedValue")) != null ? _a4 : getStringList(el, "defaultSelectedValue")) != null ? _b : [];
+          const expanded = (_d = (_c = getStringList(el, "expandedValue")) != null ? _c : getStringList(el, "defaultExpandedValue")) != null ? _d : [];
           const expandedAttr = readExpandedAttr(el);
           const selectedAttr = readSelectedAttr(el);
           const expandedAttrChanged = expandedAttr !== hook.lastExpandedAttr;
@@ -56290,168 +58490,1400 @@ var Corex = (() => {
   var corex_exports = {};
   __export(corex_exports, {
     Hooks: () => Hooks,
-    animateHeightClose: () => animateHeightClose,
-    animateHeightOpen: () => animateHeightOpen,
-    animateScaleClose: () => animateScaleClose,
-    animateScaleOpen: () => animateScaleOpen,
-    applyClosedHeight: () => applyClosedHeight,
-    applyClosedScale: () => applyClosedScale,
-    applyOpenHeight: () => applyOpenHeight,
-    applyOpenScale: () => applyOpenScale,
     default: () => corex_default,
-    findAccordionContent: () => findAccordionContent,
-    findDialogBackdrop: () => findDialogBackdrop,
-    findDialogContent: () => findDialogContent,
-    findTreeBranch: () => findTreeBranch
+    destroyPresence: () => destroyPresence,
+    syncPresence: () => syncPresence,
+    usesPresence: () => usesPresence
   });
 
-  // lib/custom-animation.ts
-  var DEFAULT_DURATION = 0.3;
-  var DEFAULT_EASING = "ease-out";
-  var DEFAULT_OPACITY_START = 0;
-  var DEFAULT_OPACITY_END = 1;
-  var DEFAULT_SCALE_START = 0.96;
-  var DEFAULT_SCALE_END = 1;
-  function reducedMotion() {
-    return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // ../node_modules/.pnpm/@zag-js+presence@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/presence/dist/presence.connect.mjs
+  function connect(service, _normalize) {
+    const { state: state2, send, context } = service;
+    const present = state2.matches("mounted", "unmountSuspended");
+    return {
+      skip: !context.get("initial"),
+      present,
+      setNode(node) {
+        if (!node) return;
+        send({
+          type: "NODE.SET",
+          node
+        });
+      },
+      unmount() {
+        send({ type: "UNMOUNT" });
+      }
+    };
   }
-  function applyClosedHeight(el) {
-    el.style.opacity = "0";
-    el.style.height = "0px";
-    el.style.overflow = "hidden";
+
+  // ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/guard.mjs
+  var isDev = () => true;
+  var isArray = (v) => Array.isArray(v);
+  var isObjectLike = (v) => v != null && typeof v === "object";
+  var isObject = (v) => isObjectLike(v) && !isArray(v);
+  var isString = (v) => typeof v === "string";
+  var isFunction = (v) => typeof v === "function";
+  var hasProp = (obj, prop) => Object.prototype.hasOwnProperty.call(obj, prop);
+  var baseGetTag = (v) => Object.prototype.toString.call(v);
+  var fnToString = Function.prototype.toString;
+  var objectCtorString = fnToString.call(Object);
+  var isPlainObject = (v) => {
+    if (!isObjectLike(v) || baseGetTag(v) != "[object Object]" || isFrameworkElement(v)) return false;
+    const proto = Object.getPrototypeOf(v);
+    if (proto === null) return true;
+    const Ctor = hasProp(proto, "constructor") && proto.constructor;
+    return typeof Ctor == "function" && Ctor instanceof Ctor && fnToString.call(Ctor) == objectCtorString;
+  };
+  var isReactElement = (x) => typeof x === "object" && x !== null && "$$typeof" in x && "props" in x;
+  var isVueElement = (x) => typeof x === "object" && x !== null && "__v_isVNode" in x;
+  var isFrameworkElement = (x) => isReactElement(x) || isVueElement(x);
+  function warn(...a) {
+    const m = a.length === 1 ? a[0] : a[1];
+    if ((a.length === 2 ? a[0] : true) && true) console.warn(m);
   }
-  function applyOpenHeight(el) {
-    el.style.opacity = "";
-    el.style.height = "";
-    el.style.overflow = "";
+  function invariant(...a) {
+    const m = a.length === 1 ? a[0] : a[1];
+    if ((a.length === 2 ? a[0] : true) && true) throw new Error(m);
   }
-  function findAccordionContent(rootEl, value) {
-    return rootEl.querySelector(
-      `[data-accordion-item][data-value="${CSS.escape(value)}"] [data-accordion-item-content]`
-    );
+  function ensure(c, m) {
+    if (c == null) throw new Error(m());
   }
-  function findTreeBranch(rootEl, value) {
-    return rootEl.querySelector(
-      `[data-tree-view-node-group-content][data-value="${CSS.escape(value)}"]`
-    );
+
+  // ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/functions.mjs
+  var runIfFn = (v, ...a) => {
+    var _a4;
+    return (_a4 = typeof v === "function" ? v(...a) : v) != null ? _a4 : void 0;
+  };
+  var identity = (v) => v();
+  var noop = () => {
+  };
+
+  // ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/object.mjs
+  function compact(obj) {
+    if (!isPlainObject(obj) || obj === void 0) return obj;
+    const keys = Reflect.ownKeys(obj).filter((key3) => typeof key3 === "string");
+    const filtered = {};
+    for (const key3 of keys) {
+      const value = obj[key3];
+      if (value !== void 0) filtered[key3] = compact(value);
+    }
+    return filtered;
   }
-  function findDialogBackdrop(rootEl) {
-    return rootEl.querySelector("[data-dialog-backdrop]");
+  var hasOwn = Object.prototype.hasOwnProperty;
+  var isEqual = (a, b) => {
+    if (Object.is(a, b)) return true;
+    if (a == null || b == null) return false;
+    if (typeof a.isEqual === "function" && typeof b.isEqual === "function") return a.isEqual(b);
+    if (Array.isArray(a) && Array.isArray(b)) {
+      if (a.length !== b.length) return false;
+      for (let i = 0; i < a.length; i++) if (!isEqual(a[i], b[i])) return false;
+      return true;
+    }
+    if (typeof a !== "object" || typeof b !== "object") return false;
+    const keys = Object.keys(b);
+    if (Object.keys(a).length !== keys.length) return false;
+    for (let i = 0; i < keys.length; i++) {
+      const key3 = keys[i];
+      if (!hasOwn.call(a, key3) || !isEqual(a[key3], b[key3])) return false;
+    }
+    return true;
+  };
+
+  // ../node_modules/.pnpm/@zag-js+core@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/core/dist/replace-tracker.mjs
+  function createReplaceTracker() {
+    const newest = /* @__PURE__ */ new Map();
+    return {
+      claim(key3) {
+        const token = Symbol(key3);
+        newest.set(key3, token);
+        return token;
+      },
+      isReplaced(key3, token) {
+        return newest.get(key3) !== token;
+      }
+    };
   }
-  function findDialogContent(rootEl) {
-    return rootEl.querySelector("[data-dialog-content]");
+
+  // ../node_modules/.pnpm/@zag-js+core@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/core/dist/state.mjs
+  var STATE_DELIMITER = ".";
+  var ABSOLUTE_PREFIX = "#";
+  var EMPTY_CHAIN = [];
+  Object.freeze(EMPTY_CHAIN);
+  var stateIndexCache = /* @__PURE__ */ new WeakMap();
+  var stateIdIndexCache = /* @__PURE__ */ new WeakMap();
+  var chainCache = /* @__PURE__ */ new WeakMap();
+  var tagCache = /* @__PURE__ */ new WeakMap();
+  function joinStatePath(parts47) {
+    return parts47.join(STATE_DELIMITER);
   }
-  function applyClosedScale(el, opts = {}) {
+  function isAbsoluteStatePath(value) {
+    return value.includes(STATE_DELIMITER);
+  }
+  function isExplicitAbsoluteStatePath(value) {
+    return value.startsWith(ABSOLUTE_PREFIX);
+  }
+  function isChildTarget(value) {
+    return value.startsWith(STATE_DELIMITER);
+  }
+  function stripAbsolutePrefix(value) {
+    return isExplicitAbsoluteStatePath(value) ? value.slice(1) : value;
+  }
+  function appendStatePath(base, segment) {
+    return base ? `${base}${STATE_DELIMITER}${segment}` : segment;
+  }
+  function buildStateIndex(machine37) {
+    const index = /* @__PURE__ */ new Map();
+    const idIndex = /* @__PURE__ */ new Map();
+    const visit = (basePath, state2) => {
+      index.set(basePath, state2);
+      const stateId = state2.id;
+      if (stateId) {
+        if (idIndex.has(stateId)) invariant(`[zag-js] Duplicate state id: "${stateId}"`);
+        idIndex.set(stateId, basePath);
+      }
+      const childStates = state2.states;
+      if (!childStates) return;
+      ensure(state2.initial, () => `[zag-js] Compound state "${basePath}" has child states but no "initial" property`);
+      if (!(state2.initial in childStates)) invariant(`[zag-js] Compound state "${basePath}" has initial "${String(state2.initial)}" which is not a child state`);
+      for (const [childKey, childState] of Object.entries(childStates)) {
+        if (!childState) continue;
+        const childPath = appendStatePath(basePath, childKey);
+        visit(childPath, childState);
+      }
+    };
+    for (const [topKey, topState] of Object.entries(machine37.states)) {
+      if (!topState) continue;
+      visit(topKey, topState);
+    }
+    return {
+      index,
+      idIndex
+    };
+  }
+  function ensureStateIndex(machine37) {
+    const cached2 = stateIndexCache.get(machine37);
+    if (cached2) return cached2;
+    const { index, idIndex } = buildStateIndex(machine37);
+    stateIndexCache.set(machine37, index);
+    stateIdIndexCache.set(machine37, idIndex);
+    return index;
+  }
+  function getStatePathById(machine37, stateId) {
+    var _a4;
+    ensureStateIndex(machine37);
+    return (_a4 = stateIdIndexCache.get(machine37)) == null ? void 0 : _a4.get(stateId);
+  }
+  function toSegments(value) {
+    if (!value) return [];
+    return String(value).split(STATE_DELIMITER).filter(Boolean);
+  }
+  function buildStateChain(machine37, state2) {
+    const stateIndex = ensureStateIndex(machine37);
+    const segments = toSegments(state2);
+    const chain = [];
+    const statePath = [];
+    for (const segment of segments) {
+      statePath.push(segment);
+      const path = joinStatePath(statePath);
+      const current = stateIndex.get(path);
+      if (!current) break;
+      chain.push({
+        path,
+        state: current
+      });
+    }
+    if (isDev()) Object.freeze(chain);
+    return chain;
+  }
+  function getStateChain(machine37, state2) {
+    if (!state2) return EMPTY_CHAIN;
+    let byState = chainCache.get(machine37);
+    if (!byState) chainCache.set(machine37, byState = /* @__PURE__ */ new Map());
+    let chain = byState.get(state2);
+    if (!chain) {
+      chain = buildStateChain(machine37, state2);
+      byState.set(state2, chain);
+    }
+    return chain;
+  }
+  function resolveAbsoluteStateValue(machine37, value) {
+    const stateIndex = ensureStateIndex(machine37);
+    const segments = toSegments(value);
+    if (!segments.length) return value;
+    const resolved = [];
+    for (const segment of segments) {
+      resolved.push(segment);
+      const path = joinStatePath(resolved);
+      if (!stateIndex.has(path)) return value;
+    }
+    let resolvedPath = joinStatePath(resolved);
+    let current = stateIndex.get(resolvedPath);
+    while (current == null ? void 0 : current.initial) {
+      const nextPath = `${resolvedPath}${STATE_DELIMITER}${current.initial}`;
+      const nextState = stateIndex.get(nextPath);
+      if (!nextState) break;
+      resolvedPath = nextPath;
+      current = nextState;
+    }
+    return resolvedPath;
+  }
+  function hasStatePath(machine37, value) {
+    return ensureStateIndex(machine37).has(value);
+  }
+  function resolveStateValue(machine37, value, source) {
+    const stateValue = String(value);
+    if (isExplicitAbsoluteStatePath(stateValue)) {
+      const stateId = stripAbsolutePrefix(stateValue);
+      const statePath = getStatePathById(machine37, stateId);
+      ensure(statePath, () => `[zag-js] Unknown state id: "${stateId}"`);
+      return resolveAbsoluteStateValue(machine37, statePath);
+    }
+    if (isChildTarget(stateValue) && source) return resolveAbsoluteStateValue(machine37, appendStatePath(source, stateValue.slice(1)));
+    if (!isAbsoluteStatePath(stateValue) && source) {
+      const sourceSegments = toSegments(source);
+      for (let index = sourceSegments.length - 1; index >= 1; index--) {
+        const candidate = appendStatePath(sourceSegments.slice(0, index).join(STATE_DELIMITER), stateValue);
+        if (hasStatePath(machine37, candidate)) return resolveAbsoluteStateValue(machine37, candidate);
+      }
+      if (hasStatePath(machine37, stateValue)) return resolveAbsoluteStateValue(machine37, stateValue);
+    }
+    return resolveAbsoluteStateValue(machine37, stateValue);
+  }
+  function findTransition(machine37, state2, eventType) {
+    var _a4, _b, _c, _d;
+    const chain = getStateChain(machine37, state2);
+    for (let index = chain.length - 1; index >= 0; index--) {
+      const transition = (_b = (_a4 = chain[index]) == null ? void 0 : _a4.state.on) == null ? void 0 : _b[eventType];
+      if (transition) return {
+        transitions: transition,
+        source: (_c = chain[index]) == null ? void 0 : _c.path
+      };
+    }
+    return {
+      transitions: (_d = machine37.on) == null ? void 0 : _d[eventType],
+      source: void 0
+    };
+  }
+  function getExitEnterStates(machine37, prevState, nextState, reenter) {
+    var _a4, _b, _c, _d;
+    const prevChain = prevState ? getStateChain(machine37, prevState) : [];
+    const nextChain = getStateChain(machine37, nextState);
+    let commonIndex = 0;
+    while (commonIndex < prevChain.length && commonIndex < nextChain.length && ((_a4 = prevChain[commonIndex]) == null ? void 0 : _a4.path) === ((_b = nextChain[commonIndex]) == null ? void 0 : _b.path)) commonIndex += 1;
+    let exiting = prevChain.slice(commonIndex).reverse();
+    let entering = nextChain.slice(commonIndex);
+    const sameLeaf = ((_c = prevChain[prevChain.length - 1]) == null ? void 0 : _c.path) === ((_d = nextChain[nextChain.length - 1]) == null ? void 0 : _d.path);
+    if (reenter && sameLeaf) {
+      exiting = prevChain.slice().reverse();
+      entering = nextChain.slice();
+    }
+    return {
+      exiting,
+      entering
+    };
+  }
+  function matchesState(current, value) {
+    if (!current) return false;
+    return current === value || current.startsWith(`${value}${STATE_DELIMITER}`);
+  }
+  function tagsFor(machine37, state2) {
+    let byState = tagCache.get(machine37);
+    if (!byState) tagCache.set(machine37, byState = /* @__PURE__ */ new Map());
+    let tags = byState.get(state2);
+    if (!tags) {
+      const set = /* @__PURE__ */ new Set();
+      for (const item of getStateChain(machine37, state2)) {
+        const list = item.state.tags;
+        if (list) for (const tag of list) set.add(tag);
+      }
+      tags = set;
+      byState.set(state2, tags);
+    }
+    return tags;
+  }
+  function hasTag(machine37, state2, tag) {
+    return tagsFor(machine37, state2).has(tag);
+  }
+
+  // ../node_modules/.pnpm/@zag-js+core@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/core/dist/create-machine.mjs
+  function createMachine(config) {
+    ensureStateIndex(config);
+    return config;
+  }
+
+  // ../node_modules/.pnpm/@zag-js+core@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/core/dist/types.mjs
+  var MachineStatus = /* @__PURE__ */ (function(MachineStatus3) {
+    MachineStatus3["NotStarted"] = "Not Started";
+    MachineStatus3["Started"] = "Started";
+    MachineStatus3["Stopped"] = "Stopped";
+    return MachineStatus3;
+  })({});
+  var INIT_STATE = "__init__";
+
+  // ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/node.mjs
+  var ELEMENT_NODE = 1;
+  var DOCUMENT_NODE = 9;
+  var DOCUMENT_FRAGMENT_NODE = 11;
+  var isHTMLElement = (el) => isObject(el) && el.nodeType === ELEMENT_NODE && typeof el.nodeName === "string";
+  var isDocument = (el) => isObject(el) && el.nodeType === DOCUMENT_NODE;
+  var isWindow = (el) => isObject(el) && el === el.window;
+  var isNode = (el) => isObject(el) && el.nodeType !== void 0;
+  var isShadowRoot = (el) => isNode(el) && el.nodeType === DOCUMENT_FRAGMENT_NODE && "host" in el;
+  function getDocument(el) {
+    var _a4;
+    if (isDocument(el)) return el;
+    if (isWindow(el)) return el.document;
+    return (_a4 = el == null ? void 0 : el.ownerDocument) != null ? _a4 : document;
+  }
+  function getWindow(el) {
+    var _a4, _b, _c;
+    if (isShadowRoot(el)) return getWindow(el.host);
+    if (isDocument(el)) return (_a4 = el.defaultView) != null ? _a4 : window;
+    if (isHTMLElement(el)) return (_c = (_b = el.ownerDocument) == null ? void 0 : _b.defaultView) != null ? _c : window;
+    return window;
+  }
+
+  // ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/_virtual/_@oxc-project_runtime@0.162.0/helpers/esm/typeof.mjs
+  function _typeof(o) {
+    "@babel/helpers - typeof";
+    return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
+      return typeof o2;
+    } : function(o2) {
+      return o2 && "function" == typeof Symbol && o2.constructor === Symbol && o2 !== Symbol.prototype ? "symbol" : typeof o2;
+    }, _typeof(o);
+  }
+
+  // ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/_virtual/_@oxc-project_runtime@0.162.0/helpers/esm/toPrimitive.mjs
+  function toPrimitive(t, e) {
+    if ("object" != _typeof(t) || !t) return t;
+    var r;
+    if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+      var i = r.call(t, e || "default");
+      if ("object" != _typeof(i)) return i;
+      throw new TypeError("@@toPrimitive must return a primitive value.");
+    }
+    return ("string" === e ? String : Number)(t);
+  }
+
+  // ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/_virtual/_@oxc-project_runtime@0.162.0/helpers/esm/toPropertyKey.mjs
+  function toPropertyKey(t) {
+    var i = toPrimitive(t, "string");
+    return "symbol" == _typeof(i) ? i : i + "";
+  }
+
+  // ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/_virtual/_@oxc-project_runtime@0.162.0/helpers/esm/defineProperty.mjs
+  function _defineProperty(e, r, t) {
+    return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
+      value: t,
+      enumerable: true,
+      configurable: true,
+      writable: true
+    }) : e[r] = t, e;
+  }
+
+  // ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/raf.mjs
+  var AnimationFrame = class AnimationFrame2 {
+    constructor() {
+      _defineProperty(this, "id", null);
+      _defineProperty(this, "cleanupFn", void 0);
+      _defineProperty(this, "cancel", () => {
+        var _a4;
+        if (this.id !== null) {
+          globalThis.cancelAnimationFrame(this.id);
+          this.id = null;
+        }
+        (_a4 = this.cleanupFn) == null ? void 0 : _a4.call(this);
+        this.cleanupFn = void 0;
+      });
+      _defineProperty(this, "cleanup", () => {
+        this.cancel();
+      });
+    }
+    static create() {
+      return new AnimationFrame2();
+    }
+    request(fn) {
+      this.cancel();
+      this.id = globalThis.requestAnimationFrame(() => {
+        this.id = null;
+        this.cleanupFn = fn == null ? void 0 : fn();
+      });
+    }
+    isActive() {
+      return this.id !== null;
+    }
+  };
+  function raf(fn) {
+    const frame = AnimationFrame.create();
+    frame.request(fn);
+    return frame.cleanup;
+  }
+  function nextTick(fn) {
+    const cancels = /* @__PURE__ */ new Set();
+    const request = (callback) => {
+      const id = globalThis.requestAnimationFrame(callback);
+      cancels.add(() => globalThis.cancelAnimationFrame(id));
+    };
+    request(() => request(fn));
+    return function cleanup() {
+      cancels.forEach((cancel) => cancel());
+    };
+  }
+
+  // ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/focus.mjs
+  function getActiveElement(rootNode) {
+    let activeElement = rootNode.activeElement;
+    while (activeElement == null ? void 0 : activeElement.shadowRoot) {
+      const el = activeElement.shadowRoot.activeElement;
+      if (!el || el === activeElement) break;
+      else activeElement = el;
+    }
+    return activeElement;
+  }
+  function isActiveElement(element) {
+    if (!element) return false;
+    return getActiveElement(element.getRootNode()) === element;
+  }
+
+  // ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/query.mjs
+  var SELECTOR_STRING_RE = /[\x00-\x1f\x7f"\\]/g;
+  function escapeSelectorValue(value) {
+    return String(value).replace(SELECTOR_STRING_RE, (char) => char === '"' || char === "\\" ? `\\${char}` : `\\${char.charCodeAt(0).toString(16)} `);
+  }
+
+  // ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/event.mjs
+  function getComposedPath(event) {
+    var _a4, _b, _c, _d;
+    return (_d = (_a4 = event.composedPath) == null ? void 0 : _a4.call(event)) != null ? _d : (_c = (_b = event.nativeEvent) == null ? void 0 : _b.composedPath) == null ? void 0 : _c.call(_b);
+  }
+  function getEventTarget(event) {
     var _a4, _b;
-    const isBackdrop = el.hasAttribute("data-dialog-backdrop");
-    const opacityStart = (_a4 = opts.opacityStart) != null ? _a4 : DEFAULT_OPACITY_START;
-    const scaleStart = (_b = opts.scaleStart) != null ? _b : DEFAULT_SCALE_START;
-    el.style.opacity = String(opacityStart);
-    if (!isBackdrop && scaleStart !== 1) {
-      el.style.transform = `scale(${scaleStart})`;
-    } else {
-      el.style.removeProperty("transform");
-    }
+    return (_b = (_a4 = getComposedPath(event)) == null ? void 0 : _a4[0]) != null ? _b : event.target;
   }
-  function applyOpenScale(el) {
-    el.style.opacity = "";
-    el.style.removeProperty("transform");
+
+  // ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/style.mjs
+  var styleCache = /* @__PURE__ */ new WeakMap();
+  function getComputedStyle2(el) {
+    if (!styleCache.has(el)) styleCache.set(el, getWindow(el).getComputedStyle(el));
+    return styleCache.get(el);
   }
-  function animateHeightOpen(el, opts) {
-    var _a4, _b, _c, _d;
-    if (reducedMotion()) {
-      applyOpenHeight(el);
-      return Promise.resolve();
-    }
-    const duration = (_a4 = opts.duration) != null ? _a4 : DEFAULT_DURATION;
-    const easing = (_b = opts.easing) != null ? _b : DEFAULT_EASING;
-    const opacityStart = (_c = opts.opacityStart) != null ? _c : DEFAULT_OPACITY_START;
-    const opacityEnd = (_d = opts.opacityEnd) != null ? _d : DEFAULT_OPACITY_END;
-    const toHeight = `${el.scrollHeight}px`;
-    el.style.height = "0px";
-    el.style.overflow = "hidden";
-    return Promise.resolve(
-      opts.animator(
-        el,
-        { height: ["0px", toHeight], opacity: [opacityStart, opacityEnd] },
-        { duration, easing }
-      ).finished.then(() => {
-        applyOpenHeight(el);
-      })
-    ).then(() => void 0);
-  }
-  function animateHeightClose(el, opts) {
-    var _a4, _b, _c, _d;
-    if (reducedMotion()) {
-      applyClosedHeight(el);
-      return Promise.resolve();
-    }
-    const duration = (_a4 = opts.duration) != null ? _a4 : DEFAULT_DURATION;
-    const easing = (_b = opts.easing) != null ? _b : DEFAULT_EASING;
-    const opacityStart = (_c = opts.opacityStart) != null ? _c : DEFAULT_OPACITY_START;
-    const opacityEnd = (_d = opts.opacityEnd) != null ? _d : DEFAULT_OPACITY_END;
-    const fromHeight = `${el.scrollHeight}px`;
-    el.style.height = fromHeight;
-    el.style.overflow = "hidden";
-    return Promise.resolve(
-      opts.animator(
-        el,
-        { height: [fromHeight, "0px"], opacity: [opacityEnd, opacityStart] },
-        { duration, easing }
-      ).finished.then(() => {
-        applyClosedHeight(el);
-      })
-    ).then(() => void 0);
-  }
-  function animateScaleOpen(el, opts) {
-    var _a4, _b, _c, _d, _e, _f;
-    const isBackdrop = el.hasAttribute("data-dialog-backdrop");
-    if (reducedMotion()) {
-      applyOpenScale(el);
-      return Promise.resolve();
-    }
-    const duration = (_a4 = opts.duration) != null ? _a4 : DEFAULT_DURATION;
-    const easing = (_b = opts.easing) != null ? _b : DEFAULT_EASING;
-    const opacityStart = (_c = opts.opacityStart) != null ? _c : DEFAULT_OPACITY_START;
-    const opacityEnd = (_d = opts.opacityEnd) != null ? _d : DEFAULT_OPACITY_END;
-    const scaleStart = (_e = opts.scaleStart) != null ? _e : DEFAULT_SCALE_START;
-    const scaleEnd = (_f = opts.scaleEnd) != null ? _f : DEFAULT_SCALE_END;
-    const keyframes = {
-      opacity: [opacityStart, opacityEnd]
+  function setStyle(el, style) {
+    if (!el) return noop;
+    const prev2 = Object.keys(style).reduce((acc, key3) => {
+      var _a4;
+      acc[key3] = (_a4 = el.style[key3]) != null ? _a4 : "";
+      return acc;
+    }, {});
+    if (isEqual2(prev2, style)) return noop;
+    Object.assign(el.style, style);
+    return () => {
+      Object.assign(el.style, prev2);
+      if (el.style.length === 0) el.removeAttribute("style");
     };
-    if (!isBackdrop && (scaleStart !== scaleEnd || scaleStart !== 1 || scaleEnd !== 1)) {
-      keyframes.transform = [`scale(${scaleStart})`, `scale(${scaleEnd})`];
-    }
-    return Promise.resolve(
-      opts.animator(el, keyframes, { duration, easing }).finished.then(() => {
-        applyOpenScale(el);
-      })
-    ).then(() => void 0);
   }
-  function animateScaleClose(el, opts) {
-    var _a4, _b, _c, _d, _e, _f;
-    const isBackdrop = el.hasAttribute("data-dialog-backdrop");
-    if (reducedMotion()) {
-      applyClosedScale(el, { scaleStart: opts.scaleStart, opacityStart: opts.opacityStart });
-      return Promise.resolve();
+  function isEqual2(a, b) {
+    return Object.keys(a).every((key3) => a[key3] === b[key3]);
+  }
+
+  // ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/timeout.mjs
+  var Timeout = class Timeout2 {
+    constructor() {
+      _defineProperty(this, "id", null);
+      _defineProperty(this, "cancel", () => {
+        if (this.id === null) return;
+        clearTimeout(this.id);
+        this.id = null;
+      });
     }
-    const duration = (_a4 = opts.duration) != null ? _a4 : DEFAULT_DURATION;
-    const easing = (_b = opts.easing) != null ? _b : DEFAULT_EASING;
-    const opacityStart = (_c = opts.opacityStart) != null ? _c : DEFAULT_OPACITY_START;
-    const opacityEnd = (_d = opts.opacityEnd) != null ? _d : DEFAULT_OPACITY_END;
-    const scaleStart = (_e = opts.scaleStart) != null ? _e : DEFAULT_SCALE_START;
-    const scaleEnd = (_f = opts.scaleEnd) != null ? _f : DEFAULT_SCALE_END;
-    const keyframes = {
-      opacity: [opacityEnd, opacityStart]
+    static create() {
+      return new Timeout2();
+    }
+    start(delay, fn) {
+      this.cancel();
+      this.id = setTimeout(() => {
+        this.id = null;
+        fn();
+      }, delay);
+    }
+    isActive() {
+      return this.id !== null;
+    }
+  };
+
+  // ../node_modules/.pnpm/@zag-js+core@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/core/dist/scope.mjs
+  function createScope(props) {
+    const getRootNode2 = () => {
+      var _a4, _b;
+      return (_b = (_a4 = props.getRootNode) == null ? void 0 : _a4.call(props)) != null ? _b : document;
     };
-    if (!isBackdrop && (scaleStart !== scaleEnd || scaleStart !== 1 || scaleEnd !== 1)) {
-      keyframes.transform = [`scale(${scaleEnd})`, `scale(${scaleStart})`];
+    const getDoc = () => getDocument(getRootNode2());
+    const getWin = () => {
+      var _a4;
+      return (_a4 = getDoc().defaultView) != null ? _a4 : window;
+    };
+    const getActiveElementFn = () => getActiveElement(getRootNode2());
+    const getById = (id) => getRootNode2().getElementById(id);
+    const queryFn = (selector) => {
+      var _a4;
+      return (_a4 = getRootNode2().querySelector(selector)) != null ? _a4 : null;
+    };
+    const queryAllFn = (selector) => Array.from(getRootNode2().querySelectorAll(selector));
+    const selectorFn = (part) => `[${part.attr}="${escapeSelectorValue(props.id)}"]`;
+    return __spreadProps(__spreadValues({}, props), {
+      getRootNode: getRootNode2,
+      getDoc,
+      getWin,
+      getActiveElement: getActiveElementFn,
+      isActiveElement,
+      getById,
+      query: queryFn,
+      queryAll: queryAllFn,
+      selector: selectorFn
+    });
+  }
+
+  // ../node_modules/.pnpm/@zag-js+core@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/core/dist/watch-effect.mjs
+  var $watchEffect = Symbol.for("zag.watchEffect");
+  function watchEffect(deps, setup3) {
+    return {
+      [$watchEffect]: true,
+      deps,
+      setup: setup3
+    };
+  }
+  function isWatchEffect(value) {
+    return typeof value === "object" && value !== null && $watchEffect in value;
+  }
+
+  // ../node_modules/.pnpm/@zag-js+core@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/core/dist/registry.mjs
+  var key = Symbol.for("zag-js.machine-registry");
+  function getRegistry() {
+    var _a4;
+    const store3 = globalThis;
+    (_a4 = store3[key]) != null ? _a4 : store3[key] = {
+      running: /* @__PURE__ */ new Set(),
+      listeners: /* @__PURE__ */ new Set()
+    };
+    return store3[key];
+  }
+  function registerMachine(running) {
+    const registry2 = getRegistry();
+    registry2.running.add(running);
+    registry2.listeners.forEach((listener) => {
+      var _a4;
+      return (_a4 = listener.onStart) == null ? void 0 : _a4.call(listener, running);
+    });
+    return () => {
+      if (!registry2.running.delete(running)) return;
+      registry2.listeners.forEach((listener) => {
+        var _a4;
+        return (_a4 = listener.onStop) == null ? void 0 : _a4.call(listener, running);
+      });
+    };
+  }
+
+  // ../node_modules/.pnpm/@zag-js+presence@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/presence/dist/presence.machine.mjs
+  var machine = createMachine({
+    props({ props }) {
+      return __spreadProps(__spreadValues({}, props), {
+        present: !!props.present
+      });
+    },
+    initialState({ prop }) {
+      return prop("present") ? "mounted" : "unmounted";
+    },
+    refs() {
+      return {
+        node: null,
+        styles: null,
+        unmountFrame: AnimationFrame.create(),
+        prevAnimationFrame: AnimationFrame.create()
+      };
+    },
+    context({ bindable: bindable3 }) {
+      return {
+        unmountAnimationName: bindable3(() => ({ defaultValue: null })),
+        prevAnimationName: bindable3(() => ({ defaultValue: null })),
+        present: bindable3(() => ({ defaultValue: false })),
+        initial: bindable3(() => ({
+          sync: true,
+          defaultValue: false
+        }))
+      };
+    },
+    exit: ["cancelFrames", "cleanupNode"],
+    watch({ track, prop, send }) {
+      track([() => prop("present")], () => {
+        send({ type: "PRESENCE.CHANGED" });
+      });
+    },
+    on: {
+      "NODE.SET": { actions: ["setupNode"] },
+      "PRESENCE.CHANGED": { actions: ["setInitial", "syncPresence"] }
+    },
+    states: {
+      mounted: {
+        effects: ["trackEnterAnimation"],
+        on: {
+          UNMOUNT: {
+            target: "unmounted",
+            actions: ["clearPrevAnimationName", "invokeOnExitComplete"]
+          },
+          "UNMOUNT.SUSPEND": { target: "unmountSuspended" }
+        }
+      },
+      unmountSuspended: {
+        effects: ["trackExitAnimation"],
+        on: {
+          MOUNT: {
+            target: "mounted",
+            actions: ["setPrevAnimationName"]
+          },
+          UNMOUNT: {
+            target: "unmounted",
+            actions: ["clearPrevAnimationName", "invokeOnExitComplete"]
+          }
+        }
+      },
+      unmounted: { on: { MOUNT: {
+        target: "mounted",
+        actions: ["setPrevAnimationName"]
+      } } }
+    },
+    implementations: {
+      actions: {
+        setInitial: ({ context }) => {
+          if (context.get("initial")) return;
+          queueMicrotask(() => {
+            context.set("initial", true);
+          });
+        },
+        invokeOnExitComplete: ({ prop, refs }) => {
+          var _a4;
+          (_a4 = prop("onExitComplete")) == null ? void 0 : _a4();
+          const node = refs.get("node");
+          if (!node) return;
+          const event = new (getWindow(node)).CustomEvent("exitcomplete", { bubbles: false });
+          node.dispatchEvent(event);
+        },
+        setupNode: ({ refs, event }) => {
+          if (refs.get("node") === event.node) return;
+          refs.set("node", event.node);
+          refs.set("styles", getComputedStyle2(event.node));
+        },
+        cancelFrames: ({ refs }) => {
+          refs.get("unmountFrame").cancel();
+          refs.get("prevAnimationFrame").cancel();
+        },
+        cleanupNode: ({ refs }) => {
+          refs.set("node", null);
+          refs.set("styles", null);
+        },
+        syncPresence: ({ context, refs, send, prop }) => {
+          const presentProp = prop("present");
+          if (presentProp) return send({
+            type: "MOUNT",
+            src: "presence.changed"
+          });
+          const node = refs.get("node");
+          if (!presentProp && (node == null ? void 0 : node.ownerDocument.visibilityState) === "hidden") return send({
+            type: "UNMOUNT",
+            src: "visibilitychange"
+          });
+          refs.get("unmountFrame").request(() => {
+            var _a4, _b;
+            if (prop("present")) return;
+            const animationName = getAnimationName(refs.get("styles"));
+            context.set("unmountAnimationName", animationName);
+            if (animationName === "none" || animationName === context.get("prevAnimationName") || ((_a4 = refs.get("styles")) == null ? void 0 : _a4.display) === "none" || ((_b = refs.get("styles")) == null ? void 0 : _b.animationDuration) === "0s" || !hasRunningAnimation(refs.get("node"), animationName)) send({
+              type: "UNMOUNT",
+              src: "presence.changed"
+            });
+            else send({ type: "UNMOUNT.SUSPEND" });
+          });
+        },
+        setPrevAnimationName: ({ context, refs }) => {
+          refs.get("prevAnimationFrame").request(() => {
+            context.set("prevAnimationName", getAnimationName(refs.get("styles")));
+          });
+        },
+        clearPrevAnimationName: ({ context }) => {
+          context.set("prevAnimationName", null);
+        }
+      },
+      effects: {
+        trackEnterAnimation: ({ context, refs, prop }) => {
+          if (!prop("onEnterComplete") || !context.get("initial")) return;
+          let cancel;
+          const track = () => {
+            cancel = raf(() => {
+              var _a4;
+              const node = refs.get("node");
+              if (!node || !node.isConnected) {
+                track();
+                return;
+              }
+              const styles = getComputedStyle2(node);
+              if (getAnimationName(styles) === "none" || styles.display === "none" || styles.animationDuration === "0s") {
+                (_a4 = prop("onEnterComplete")) == null ? void 0 : _a4();
+                return;
+              }
+              const cleanup = () => {
+                node.removeEventListener("animationend", onSettle);
+                node.removeEventListener("animationcancel", onSettle);
+              };
+              const onSettle = (event) => {
+                var _a5;
+                if (getEventTarget(event) !== node || !prop("present") || hasRunningCssAnimation(node)) return;
+                cleanup();
+                (_a5 = prop("onEnterComplete")) == null ? void 0 : _a5();
+              };
+              node.addEventListener("animationend", onSettle);
+              node.addEventListener("animationcancel", onSettle);
+              return cleanup;
+            });
+          };
+          track();
+          return () => cancel == null ? void 0 : cancel();
+        },
+        trackExitAnimation: ({ context, refs, send, prop }) => {
+          const node = refs.get("node");
+          if (!node) return;
+          const onStart = (event) => {
+            if (getEventTarget(event) === node) context.set("prevAnimationName", getAnimationName(refs.get("styles")));
+          };
+          const onEnd = (event) => {
+            const animationName = getAnimationName(refs.get("styles"));
+            if (getEventTarget(event) === node && animationName === context.get("unmountAnimationName") && !prop("present") && !hasRunningCssAnimation(node)) send({
+              type: "UNMOUNT",
+              src: "animationend"
+            });
+          };
+          const onCancel = (event) => {
+            if (getEventTarget(event) === node && !prop("present") && !hasRunningCssAnimation(node)) send({
+              type: "UNMOUNT",
+              src: "animationcancel"
+            });
+          };
+          const onAnimationCancel = () => {
+            if (!prop("present") && !hasRunningCssAnimation(node)) send({
+              type: "UNMOUNT",
+              src: "animationcancel"
+            });
+          };
+          const animations = getCssAnimations(node);
+          animations.forEach((animation) => animation.addEventListener("cancel", onAnimationCancel));
+          node.addEventListener("animationstart", onStart);
+          node.addEventListener("animationcancel", onCancel);
+          node.addEventListener("animationend", onEnd);
+          const cleanupStyles = setStyle(node, { animationFillMode: "forwards" });
+          const exitTimeout = Timeout.create();
+          const duration = getExitDuration(refs.get("styles"));
+          if (duration != null) exitTimeout.start(duration, () => send({
+            type: "UNMOUNT",
+            src: "timeout"
+          }));
+          return () => {
+            exitTimeout.cancel();
+            animations.forEach((animation) => animation.removeEventListener("cancel", onAnimationCancel));
+            node.removeEventListener("animationstart", onStart);
+            node.removeEventListener("animationcancel", onCancel);
+            node.removeEventListener("animationend", onEnd);
+            nextTick(() => cleanupStyles());
+          };
+        }
+      }
     }
-    return Promise.resolve(
-      opts.animator(el, keyframes, { duration, easing }).finished.then(() => {
-        applyClosedScale(el, { scaleStart, opacityStart });
-      })
-    ).then(() => void 0);
+  });
+  function getAnimationName(styles) {
+    return (styles == null ? void 0 : styles.animationName) || "none";
+  }
+  function supportsAnimations(node) {
+    return typeof node.getAnimations === "function";
+  }
+  function isCssAnimation(animation) {
+    return "animationName" in animation;
+  }
+  function isRunning(animation) {
+    return animation.playState === "running";
+  }
+  function getCssAnimations(node) {
+    if (!supportsAnimations(node)) return [];
+    return node.getAnimations().filter(isCssAnimation);
+  }
+  function hasRunningCssAnimation(node) {
+    return getCssAnimations(node).some(isRunning);
+  }
+  function hasRunningAnimation(node, animationName) {
+    if (!node || !supportsAnimations(node)) return true;
+    const names2 = animationName.split(",").map((name) => name.trim());
+    return node.getAnimations().some((animation) => {
+      if (!isRunning(animation)) return false;
+      return !isCssAnimation(animation) || names2.includes(animation.animationName);
+    });
+  }
+  var EXIT_BUFFER_MS = 50;
+  function getExitDuration(styles) {
+    var _a4;
+    if (!styles) return;
+    const durations = parseTimes(styles.animationDuration);
+    const delays = parseTimes(styles.animationDelay);
+    const counts = (styles.animationIterationCount || "1").split(",").map((v) => Number.parseFloat(v) || 1);
+    let max4 = 0;
+    for (let i = 0; i < durations.length; i++) {
+      const total = ((_a4 = delays[i % delays.length]) != null ? _a4 : 0) + durations[i] * counts[i % counts.length];
+      max4 = Math.max(max4, total);
+    }
+    return max4 + EXIT_BUFFER_MS;
+  }
+  function parseTimes(value) {
+    if (!value) return [0];
+    return value.split(",").map((v) => {
+      const n = Number.parseFloat(v);
+      if (Number.isNaN(n)) return 0;
+      return v.trim().endsWith("ms") ? n : n * 1e3;
+    });
+  }
+
+  // ../node_modules/.pnpm/@zag-js+types@2.0.0-next.7/node_modules/@zag-js/types/dist/prop-types.mjs
+  function createNormalizer(fn) {
+    return new Proxy({}, { get(_target, key3) {
+      if (key3 === "style") return (props) => {
+        return fn({ style: props }).style;
+      };
+      return fn;
+    } });
+  }
+
+  // ../node_modules/.pnpm/@zag-js+vanilla@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/vanilla/dist/normalize-props.mjs
+  var propMap = {
+    onFocus: "onFocusin",
+    onBlur: "onFocusout",
+    onChange: "onInput",
+    onDoubleClick: "onDblclick",
+    htmlFor: "for",
+    className: "class",
+    defaultValue: "value",
+    defaultChecked: "checked"
+  };
+  var caseSensitiveSvgAttrs = /* @__PURE__ */ new Set(["viewBox", "preserveAspectRatio"]);
+  var normalizeProps = createNormalizer((props) => {
+    var _a4;
+    const result = {};
+    for (const prop in props) {
+      const value = props[prop];
+      if (value === void 0) continue;
+      const key3 = (_a4 = propMap[prop]) != null ? _a4 : prop;
+      result[caseSensitiveSvgAttrs.has(key3) ? key3 : key3.toLowerCase()] = value;
+    }
+    return result;
+  });
+
+  // ../node_modules/.pnpm/@zag-js+utils@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/utils/dist/array.mjs
+  function toArray(v) {
+    if (v == null) return [];
+    return Array.isArray(v) ? v : [v];
+  }
+
+  // ../node_modules/.pnpm/@zag-js+vanilla@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/vanilla/dist/bindable.mjs
+  function createBindable(onUpdate) {
+    function bindable3(props) {
+      var _a4, _b;
+      const initial = (_a4 = props().value) != null ? _a4 : props().defaultValue;
+      if (props().debug) console.log(`[bindable > ${props().debug}] initial`, initial);
+      const eq = (_b = props().isEqual) != null ? _b : Object.is;
+      let value = initial;
+      const current = () => {
+        const controlled = props().value;
+        return controlled !== void 0 ? controlled : value;
+      };
+      return {
+        initial,
+        ref: { get value() {
+          return value;
+        } },
+        get: current,
+        set(nextValue) {
+          var _a5;
+          const params = props();
+          const prev2 = params.value !== void 0 ? params.value : value;
+          const next2 = isFunction(nextValue) ? nextValue(prev2) : nextValue;
+          if (params.debug) console.log(`[bindable > ${params.debug}] setValue`, {
+            next: next2,
+            prev: prev2
+          });
+          if (params.value === void 0 && !Object.is(value, next2)) {
+            value = next2;
+            onUpdate == null ? void 0 : onUpdate();
+          }
+          if (!eq(next2, prev2)) (_a5 = params.onChange) == null ? void 0 : _a5.call(params, next2, prev2);
+        },
+        invoke(nextValue, prevValue) {
+          var _a5, _b2;
+          (_b2 = (_a5 = props()).onChange) == null ? void 0 : _b2.call(_a5, nextValue, prevValue);
+        },
+        hash(value2) {
+          var _a5, _b2, _c;
+          return (_c = (_b2 = (_a5 = props()).hash) == null ? void 0 : _b2.call(_a5, value2)) != null ? _c : String(value2);
+        }
+      };
+    }
+    bindable3.cleanup = (_fn) => {
+    };
+    bindable3.ref = (defaultValue) => {
+      let value = defaultValue;
+      return {
+        get: () => value,
+        set: (next2) => {
+          value = next2;
+        }
+      };
+    };
+    return bindable3;
+  }
+  var bindable = createBindable();
+
+  // ../node_modules/.pnpm/@zag-js+vanilla@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/vanilla/dist/refs.mjs
+  function createRefs(refs) {
+    const ref = { current: refs };
+    return {
+      get(key3) {
+        return ref.current[key3];
+      },
+      set(key3, value) {
+        ref.current[key3] = value;
+      }
+    };
+  }
+
+  // ../node_modules/.pnpm/@zag-js+vanilla@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/vanilla/dist/merge-machine-props.mjs
+  var { defineProperty, getOwnPropertyDescriptor, getOwnPropertyDescriptors } = Object;
+  function mergeMachineProps(prev2, next2) {
+    var _a4;
+    if (Object.is(prev2, next2)) return prev2;
+    if (!isPlainObject(prev2) || !isPlainObject(next2)) return next2 === void 0 ? prev2 : next2;
+    let result = prev2;
+    const set = (key3, descriptor) => {
+      if (result === prev2) result = Object.defineProperties({}, getOwnPropertyDescriptors(prev2));
+      defineProperty(result, key3, descriptor);
+    };
+    for (const [key3, descriptor] of Object.entries(getOwnPropertyDescriptors(next2))) {
+      if (!descriptor.enumerable) continue;
+      if (descriptor.get) {
+        set(key3, descriptor);
+        continue;
+      }
+      const nextValue = descriptor.value;
+      if (nextValue === void 0) continue;
+      const prevIsGetter = !!((_a4 = getOwnPropertyDescriptor(prev2, key3)) == null ? void 0 : _a4.get);
+      const prevValue = prev2[key3];
+      const value = isPlainObject(prevValue) && isPlainObject(nextValue) ? mergeMachineProps(prevValue, nextValue) : nextValue;
+      if (!prevIsGetter && Object.is(prevValue, value)) continue;
+      set(key3, {
+        value,
+        writable: true,
+        enumerable: true,
+        configurable: true
+      });
+    }
+    return result;
+  }
+
+  // ../node_modules/.pnpm/@zag-js+vanilla@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/vanilla/dist/machine.mjs
+  var defer = (fn) => queueMicrotask(fn);
+  var getterCache = /* @__PURE__ */ new WeakMap();
+  function hasGetters(props) {
+    if (!props || typeof props !== "object") return false;
+    let result = getterCache.get(props);
+    if (result === void 0) {
+      result = Object.values(Object.getOwnPropertyDescriptors(props)).some((descriptor) => descriptor.get);
+      getterCache.set(props, result);
+    }
+    return result;
+  }
+  var VanillaMachine = class {
+    start() {
+      this.lifecycle.start();
+    }
+    stop() {
+      this.lifecycle.stop();
+    }
+    updateProps(newProps) {
+      this.lifecycle.updateProps(newProps);
+    }
+    constructor(machine37, userProps = {}) {
+      var _a4, _b, _c;
+      let status = MachineStatus.NotStarted;
+      let pendingEvents = [];
+      let event = { type: "" };
+      let previousEvent = event;
+      let transition = null;
+      let scheduled2 = false;
+      let effectId = 0;
+      const effects = /* @__PURE__ */ new Map();
+      const trackers = [];
+      let subscriptions = [];
+      const replaceTracker = createReplaceTracker();
+      let baseProps;
+      const propSources = [];
+      if (isFunction(userProps)) propSources.push(userProps);
+      else baseProps = userProps;
+      const debug = (...args2) => {
+        if (machine37.debug) console.log(...args2);
+      };
+      const getUserProps = () => {
+        let props = baseProps;
+        for (const source of propSources) {
+          const next2 = runIfFn(source);
+          props = props ? mergeMachineProps(props, next2) : next2;
+        }
+        return props;
+      };
+      const getEvent = () => __spreadProps(__spreadValues({}, event), {
+        current: () => event,
+        previous: () => previousEvent
+      });
+      const getState = () => __spreadProps(__spreadValues({}, state2), {
+        matches: (...values) => values.some((value) => matchesState(state2.get(), value)),
+        hasTag: (tag) => hasTag(machine37, state2.get(), tag)
+      });
+      const schedule = () => {
+        if (scheduled2) return;
+        scheduled2 = true;
+        defer(() => {
+          scheduled2 = false;
+          if (status !== MachineStatus.Stopped) publish();
+        });
+      };
+      const bindable3 = createBindable(schedule);
+      const { id, ids, getRootNode: getRootNode2 } = runIfFn(userProps);
+      const scope = createScope({
+        id,
+        ids,
+        getRootNode: getRootNode2
+      });
+      let lastProps;
+      let lastResolved;
+      const prop = (key3) => {
+        var _a5, _b2;
+        const props = getUserProps();
+        if (props !== lastProps || hasGetters(props)) {
+          lastResolved = (_b2 = (_a5 = machine37.props) == null ? void 0 : _a5.call(machine37, {
+            props: compact(props),
+            scope
+          })) != null ? _b2 : props;
+          lastProps = props;
+        }
+        return lastResolved[key3];
+      };
+      const context = (_a4 = machine37.context) == null ? void 0 : _a4.call(machine37, {
+        prop,
+        bindable: bindable3,
+        scope,
+        flush(fn) {
+          defer(fn);
+        },
+        getContext: () => ctx,
+        getComputed: () => computed,
+        getRefs: () => refs,
+        getEvent
+      });
+      const ctx = {
+        get: (key3) => context == null ? void 0 : context[key3].get(),
+        set: (key3, value) => context == null ? void 0 : context[key3].set(value),
+        initial: (key3) => context == null ? void 0 : context[key3].initial,
+        hash: (key3) => context == null ? void 0 : context[key3].hash(context == null ? void 0 : context[key3].get())
+      };
+      const computed = (key3) => {
+        ensure(machine37.computed, () => true ? "[zag-js] No computed object found on machine" : "");
+        return machine37.computed[key3]({
+          context: ctx,
+          event: getEvent(),
+          prop,
+          refs,
+          scope,
+          computed
+        });
+      };
+      const refs = createRefs((_c = (_b = machine37.refs) == null ? void 0 : _b.call(machine37, {
+        prop,
+        context: ctx
+      })) != null ? _c : {});
+      const getImpl = (kind, name) => {
+        var _a5, _b2;
+        const fn = (_b2 = (_a5 = machine37.implementations) == null ? void 0 : _a5[kind]) == null ? void 0 : _b2[name];
+        if (!fn) warn(`[zag-js] No implementation found for ${kind.slice(0, -1)} "${JSON.stringify(name)}"`);
+        return fn;
+      };
+      const action = (keys) => {
+        const names2 = isFunction(keys) ? keys(getParams()) : keys;
+        if (!names2) return;
+        const fns = names2.map((name) => getImpl("actions", name));
+        for (const fn of fns) fn == null ? void 0 : fn(getParams());
+      };
+      const guard = (str) => {
+        var _a5;
+        if (isFunction(str)) return str(getParams());
+        return (_a5 = getImpl("guards", str)) == null ? void 0 : _a5(getParams());
+      };
+      const choose5 = (transitions) => toArray(transitions).find((t) => {
+        if (isString(t.guard)) return !!guard(t.guard);
+        if (isFunction(t.guard)) return t.guard(getParams());
+        return !t.guard;
+      });
+      const startEffects = (path, keys) => {
+        const names2 = isFunction(keys) ? keys(getParams()) : keys;
+        if (!names2) return;
+        for (const name of names2) {
+          const fn = getImpl("effects", name);
+          if (!fn) continue;
+          const result = fn(__spreadProps(__spreadValues({}, getParams()), {
+            watchEffect
+          }));
+          const record = {
+            id: ++effectId,
+            path,
+            cleanup: void 0
+          };
+          if (isWatchEffect(result)) {
+            record.deps = result.deps;
+            record.setup = result.setup;
+            const cleanup = result.setup();
+            record.cleanup = isFunction(cleanup) ? cleanup : void 0;
+            record.values = result.deps.map((d) => d());
+          } else if (isFunction(result)) record.cleanup = result;
+          effects.set(record.id, record);
+        }
+      };
+      const stopEffects = (path) => {
+        var _a5;
+        for (const [id2, record] of effects) {
+          if (record.path !== path) continue;
+          (_a5 = record.cleanup) == null ? void 0 : _a5.call(record, "exit");
+          effects.delete(id2);
+        }
+      };
+      const reconcileEffects = () => {
+        var _a5;
+        for (const record of effects.values()) {
+          const deps = record.deps;
+          if (!deps) continue;
+          const next2 = deps.map((d) => d());
+          if (!next2.some((value, index) => !isEqual(record.values[index], value))) continue;
+          record.values = next2;
+          (_a5 = record.cleanup) == null ? void 0 : _a5.call(record, "restart");
+          const cleanup = record.setup();
+          record.cleanup = isFunction(cleanup) ? cleanup : void 0;
+        }
+      };
+      const callTrackers = () => {
+        for (const { deps, fn } of trackers) {
+          const next2 = deps.map((dep) => dep());
+          if (!isEqual(fn.prev, next2)) {
+            fn();
+            fn.prev = next2;
+          }
+        }
+      };
+      const publish = () => {
+        callTrackers();
+        reconcileEffects();
+        for (const fn of subscriptions) fn(this.service);
+      };
+      const send = (nextEvent) => {
+        if (status !== MachineStatus.Started) {
+          pendingEvents == null ? void 0 : pendingEvents.push(nextEvent);
+          return;
+        }
+        const key3 = nextEvent == null ? void 0 : nextEvent.replaces;
+        const token = key3 ? replaceTracker.claim(key3) : void 0;
+        defer(() => {
+          var _a5;
+          if (!nextEvent) return;
+          if (key3 && token && replaceTracker.isReplaced(key3, token)) return;
+          previousEvent = event;
+          event = nextEvent;
+          if (true) debug("send", nextEvent);
+          const currentState = state2.get();
+          const { transitions, source } = findTransition(machine37, currentState, nextEvent.type);
+          const next2 = choose5(transitions);
+          if (!next2) return;
+          transition = next2;
+          const target = resolveStateValue(machine37, (_a5 = next2.target) != null ? _a5 : currentState, source);
+          if (true) debug("transition", next2);
+          if (target !== currentState) state2.set(target);
+          else if (next2.reenter) state2.invoke(currentState, currentState);
+          else action(next2.actions);
+        });
+      };
+      const getParams = () => ({
+        state: getState(),
+        context: ctx,
+        event: getEvent(),
+        prop,
+        send,
+        action,
+        guard,
+        track: (deps, fn) => {
+          fn.prev = deps.map((dep) => dep());
+          trackers.push({
+            deps,
+            fn
+          });
+        },
+        refs,
+        computed,
+        flush: identity,
+        scope,
+        choose: choose5
+      });
+      const state2 = bindable3(() => ({
+        defaultValue: resolveStateValue(machine37, machine37.initialState({ prop })),
+        onChange: (nextState, prevState) => {
+          const { exiting, entering } = getExitEnterStates(machine37, prevState, nextState, transition == null ? void 0 : transition.reenter);
+          exiting.forEach((item) => stopEffects(item.path));
+          exiting.forEach((item) => {
+            var _a5;
+            return action((_a5 = item.state) == null ? void 0 : _a5.exit);
+          });
+          action(transition == null ? void 0 : transition.actions);
+          entering.forEach((item) => {
+            var _a5;
+            return startEffects(item.path, (_a5 = item.state) == null ? void 0 : _a5.effects);
+          });
+          if (prevState === INIT_STATE) {
+            action(machine37.entry);
+            startEffects(INIT_STATE, machine37.effects);
+          }
+          entering.forEach((item) => {
+            var _a5;
+            return action((_a5 = item.state) == null ? void 0 : _a5.entry);
+          });
+        }
+      }));
+      this.scope = scope;
+      this.prop = prop;
+      this.context = ctx;
+      this.computed = computed;
+      this.refs = refs;
+      this.state = state2;
+      this.send = send;
+      this.getParams = getParams;
+      let unregister;
+      const start = () => {
+        var _a5;
+        status = MachineStatus.Started;
+        if (true) debug("initializing...");
+        state2.invoke(state2.initial, INIT_STATE);
+        (_a5 = machine37.watch) == null ? void 0 : _a5.call(machine37, getParams());
+        const events = pendingEvents;
+        pendingEvents = null;
+        events == null ? void 0 : events.forEach((event2) => send(event2));
+        unregister = registerMachine({
+          machine: machine37,
+          getService: () => this.service,
+          subscribe: (fn) => this.subscribe(() => fn())
+        });
+      };
+      const stop = () => {
+        unregister == null ? void 0 : unregister();
+        unregister = void 0;
+        effects.forEach((record) => {
+          var _a5;
+          return (_a5 = record.cleanup) == null ? void 0 : _a5.call(record, "exit");
+        });
+        effects.clear();
+        transition = null;
+        action(machine37.exit);
+        subscriptions = [];
+        status = MachineStatus.Stopped;
+        if (true) debug("unmounting...");
+      };
+      this.subscribe = (fn) => {
+        subscriptions.push(fn);
+        return () => {
+          const index = subscriptions.indexOf(fn);
+          if (index > -1) subscriptions.splice(index, 1);
+        };
+      };
+      const updateProps = (newProps) => {
+        if (isFunction(newProps)) propSources.push(newProps);
+        else if (propSources.length === 0) baseProps = mergeMachineProps(baseProps, newProps);
+        else {
+          const lastIndex = propSources.length - 1;
+          const previous = propSources[lastIndex];
+          if (isFunction(previous)) {
+            const patch = mergeMachineProps({}, newProps);
+            if (patch && Object.keys(patch).length > 0) propSources.push(patch);
+          } else propSources[lastIndex] = mergeMachineProps(previous, newProps);
+        }
+        publish();
+      };
+      this.lifecycle = {
+        start,
+        stop,
+        updateProps
+      };
+      Object.defineProperty(this, "service", { get: () => ({
+        state: getState(),
+        send,
+        context: ctx,
+        prop,
+        scope,
+        refs,
+        computed,
+        event: getEvent(),
+        getStatus: () => status
+      }) });
+    }
+  };
+
+  // lib/presence.ts
+  var handles = /* @__PURE__ */ new WeakMap();
+  function usesPresence(el) {
+    var _a4;
+    const animation = (_a4 = el.dataset.animation) != null ? _a4 : "instant";
+    return animation !== "instant";
+  }
+  function syncPresence(node, present) {
+    let handle = handles.get(node);
+    if (!handle) {
+      const service = new VanillaMachine(machine, {
+        present
+      });
+      service.start();
+      const api = connect(service.service, normalizeProps);
+      api.setNode(node);
+      const unsubscribe = service.subscribe(() => {
+        const next2 = handles.get(node);
+        if (!next2) return;
+        next2.api = connect(service.service, normalizeProps);
+        applyPresence(node, next2.api, next2.present);
+      });
+      handle = { machine: service, api, unsubscribe, present };
+      handles.set(node, handle);
+    } else if (handle.present !== present) {
+      handle.present = present;
+      handle.machine.updateProps({ present });
+      handle.api = connect(handle.machine.service, normalizeProps);
+    }
+    applyPresence(node, handle.api, present);
+    return handle.api;
+  }
+  function destroyPresence(node) {
+    const handle = handles.get(node);
+    if (!handle) return;
+    handle.unsubscribe();
+    handle.machine.stop();
+    handles.delete(node);
+  }
+  function applyPresence(node, api, present) {
+    node.hidden = !api.present;
+    if (api.skip) {
+      node.removeAttribute("data-state");
+      return;
+    }
+    node.dataset.state = present ? "open" : "closed";
   }
 
   // hooks/lazy-hook.ts

@@ -21,7 +21,6 @@ defmodule Corex.ListboxTest do
             ~H"""
             <Corex.Listbox.listbox id="test-listbox" 
               items={[%{value: "1", label: "One", disabled: true, group: "G"}, %{value: "2", label: "Two", group: "G"}]}
-              controlled={true}
               disabled={true}
               dir="rtl"
               orientation="horizontal"
@@ -109,7 +108,7 @@ defmodule Corex.ListboxTest do
 
   describe "Connect.item_group_label/1" do
     test "returns item group label attributes" do
-      assigns = %{id: "test-listbox", html_for: "g1"}
+      assigns = %{id: "test-listbox", group_id: "g1", html_for: "g1"}
       result = Connect.item_group_label(assigns)
       assert result["id"] == "test-listbox:item-group-label:g1"
       assert result["data-listbox-item-group-label"] != nil
@@ -185,7 +184,6 @@ defmodule Corex.ListboxTest do
       assigns = %{
         id: "test-listbox",
         items: [%{value: "a", label: "A"}],
-        controlled: true,
         value: ["a"],
         dir: "ltr",
         orientation: "vertical",
@@ -202,14 +200,12 @@ defmodule Corex.ListboxTest do
 
       result = Connect.props(assigns)
       assert result["data-value"] == ~S(["a"])
-      assert result["data-controlled"] == ""
     end
 
     test "returns props when uncontrolled" do
       assigns = %{
         id: "test-listbox",
         items: [%{value: "a", label: "A"}],
-        controlled: false,
         value: ["a"],
         dir: "ltr",
         orientation: "vertical",
@@ -225,8 +221,8 @@ defmodule Corex.ListboxTest do
       }
 
       result = Connect.props(assigns)
-      assert result["data-default-value"] == ~S(["a"])
-      assert result["data-value"] == nil
+      assert result["data-value"] == ~S(["a"])
+      assert result["data-default-value"] == nil
     end
   end
 
@@ -253,7 +249,7 @@ defmodule Corex.ListboxTest do
     test "renders with controlled" do
       html = render_component(&CorexTest.ComponentHelpers.render_listbox_controlled/1, [])
       assert html =~ ~r/data-listbox-/
-      assert html =~ ~r/data-controlled/
+      refute html =~ ~r/data-controlled/
     end
 
     test "renders with Corex.List.Item collection" do

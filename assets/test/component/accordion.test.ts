@@ -46,7 +46,7 @@ describe("Accordion", () => {
     c.destroy();
   });
 
-  it.each(["js", "custom"] as const)("%s animation strips hidden from content props", (mode) => {
+  it.each(["js", "custom"] as const)("%s animation uses presence for collapsed content", (mode) => {
     const el = scopeTree("accordion", [
       {
         part: "root",
@@ -68,7 +68,7 @@ describe("Accordion", () => {
     const c = new Accordion(el, { id: el.id, value: [] });
     c.init();
     c.render();
-    expect(contentEl(el).hasAttribute("hidden")).toBe(false);
+    expect(contentEl(el).hidden || contentEl(el).hasAttribute("hidden")).toBe(true);
     c.destroy();
   });
 });

@@ -5,11 +5,10 @@ import { Select } from "../components/select";
 import type { Props, ValueChangeDetails } from "@zag-js/select";
 
 import { getString, getBoolean, canPushEvent, getDir } from "../lib/util";
-import { bindProps, readUpdatedProps, type SpecBindings } from "../lib/prop-bindings";
+import { bindProps, readUpdatedProps, requireBindings } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 
-const VALUE_BINDINGS: SpecBindings = {
-  bindings: [{ prop: "value", attr: "value", defaultAttr: "defaultValue", kind: "stringList" }],
-};
+const BINDINGS = requireBindings(SPEC_BINDINGS["select"], "select");
 import { readPositioningOptions } from "../lib/positioning";
 import { idMatches, readPayloadId, notifyChange } from "../lib/respond-to";
 import {
@@ -22,7 +21,7 @@ import {
   refreshItemsIfChanged,
   zagListCollectionConfig,
 } from "../lib/collection-hook";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { zagHook } from "../lib/zag-hook";
 
 const parts = anatomy.build();
 
@@ -87,7 +86,7 @@ export function syncControlledValueInputFromServer(
   el: HTMLElement,
   values: ReadonlyArray<string>
 ): void {
-  if (!getBoolean(el, "controlled")) return;
+  if (el.dataset.value === undefined) return;
 
   const hiddenSelect = selectHiddenSelectForForm(el);
   if (!hiddenSelect) return;
@@ -134,7 +133,7 @@ function createSelectOnValueChange(
   return (details: ValueChangeDetails) => {
     const el = getEl();
 
-    if (getBoolean(el, "controlled") && controlledValueMatchesServer(el, details.value)) {
+    if (el.dataset.value !== undefined && controlledValueMatchesServer(el, details.value)) {
       return;
     }
 
@@ -187,9 +186,10 @@ type SelectHookState = {
   onValueChange?: (details: ValueChangeDetails) => void;
 };
 
-const SelectHook = createZagLiveHook<SelectHookState, Select>({
+const SelectHook = zagHook<SelectHookState, Select>({
   key: "select",
-  controlledKeys: ["value"],
+  scope: "select",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -207,7 +207,7 @@ const SelectHook = createZagLiveHook<SelectHookState, Select>({
     const selectComponent = new Select(el, {
       ...selectZagPropsBase(el, onValueChange),
       collection: buildCollection(allItems, hasGroups),
-      ...bindProps(el, VALUE_BINDINGS),
+      ...bindProps(el, BINDINGS),
     } as Props);
 
     applyItems(selectComponent, allItems, hasGroups);
@@ -220,12 +220,12 @@ const SelectHook = createZagLiveHook<SelectHookState, Select>({
       selectComponent.api.setOpen(event.detail.open);
     });
 
-    server.add("select_set_value", (payload: { id?: string; value: string[] }) => {
+    server.add("corex:select:set-value", (payload: { id?: string; value: string[] }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       selectComponent.api.setValue(payload.value);
     });
 
-    server.add("select_set_open", (payload: { id?: string; open?: boolean }) => {
+    server.add("corex:select:set-open", (payload: { id?: string; open?: boolean }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       if (typeof payload.open !== "boolean") return;
       selectComponent.api.setOpen(payload.open);
@@ -237,7 +237,7 @@ const SelectHook = createZagLiveHook<SelectHookState, Select>({
   update(hook, select) {
     const itemsChanged = refreshItemsIfChanged(hook.el, hook, select);
 
-    const valuePatch = readUpdatedProps(hook.el, VALUE_BINDINGS, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(hook.el, BINDINGS, hook.beforeAttrs);
 
     if (valuePatch.value !== undefined) {
       syncControlledValueInputFromServer(hook.el, (valuePatch.value as string[]) ?? []);

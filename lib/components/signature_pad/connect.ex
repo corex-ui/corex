@@ -1,7 +1,5 @@
 defmodule Corex.SignaturePad.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -21,6 +19,8 @@ defmodule Corex.SignaturePad.Connect do
   alias Corex.Spec.Connect
 
   alias Corex.FormField
+  alias Corex.SignaturePad.Props
+  alias Corex.Spec
 
   defp default_paths_attr(assigns) do
     paths = Map.get(assigns, :paths)
@@ -44,10 +44,15 @@ defmodule Corex.SignaturePad.Connect do
     %{"data-default-paths" => encoded}
   end
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("signature-pad", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     base_attrs = %{
-      "id" => Map.get(assigns, :id),
       "data-drawing-fill" => Map.get(assigns, :drawing_fill),
       "data-drawing-size" => Integer.to_string(Map.get(assigns, :drawing_size)),
       "data-drawing-simulate-pressure" =>

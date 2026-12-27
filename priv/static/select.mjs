@@ -2,26 +2,26 @@ import "./chunks/chunk-EC2CDZ7M.mjs";
 import {
   getInitialFocus,
   isValidTabEvent
-} from "./chunks/chunk-CGXNHQNC.mjs";
+} from "./chunks/chunk-MEY7FCK6.mjs";
 import {
   getPlacement,
   getPlacementDetails,
   getPlacementStyles
-} from "./chunks/chunk-YC7JDNXY.mjs";
+} from "./chunks/chunk-PL3R4V7E.mjs";
 import {
   getDismissableLayerAttrs,
   getDismissableLayerStyle,
   isDismissable,
   isDismissedFromOutside,
   trackDismissableElement
-} from "./chunks/chunk-MS556G77.mjs";
-import "./chunks/chunk-QW53NIRO.mjs";
+} from "./chunks/chunk-XZWD6BGR.mjs";
+import "./chunks/chunk-W7YX3QUV.mjs";
 import {
   readPositioningOptions
-} from "./chunks/chunk-AHOFB7YW.mjs";
+} from "./chunks/chunk-6XBXV72O.mjs";
 import {
   createLiveRegion
-} from "./chunks/chunk-LOSW7PLQ.mjs";
+} from "./chunks/chunk-N7RO4C6C.mjs";
 import {
   applyItems,
   firstSelectedValue,
@@ -30,7 +30,7 @@ import {
   redirectCollectionItem,
   refreshItemsIfChanged,
   zagListCollectionConfig
-} from "./chunks/chunk-M3AV7ZSA.mjs";
+} from "./chunks/chunk-GK7YGSJZ.mjs";
 import {
   createListCollection,
   createListNavigation,
@@ -43,55 +43,44 @@ import {
   resolveSelectedItems,
   selectAllValues,
   toggleSelectAll
-} from "./chunks/chunk-A2K7H5C6.mjs";
-import "./chunks/chunk-C6S26R7F.mjs";
+} from "./chunks/chunk-Y6C3YNLM.mjs";
+import "./chunks/chunk-ORB3TABY.mjs";
 import "./chunks/chunk-4YBCP5B3.mjs";
 import "./chunks/chunk-WE5UQLGX.mjs";
 import {
-  readStringListControlledZagProps,
-  readUpdatedServerStringList
-} from "./chunks/chunk-PDUCMOD3.mjs";
-import {
   scrollIntoView,
   scrollToNearest
-} from "./chunks/chunk-HPKGPDNM.mjs";
-import "./chunks/chunk-LGQNYI4H.mjs";
+} from "./chunks/chunk-YDKKHXY5.mjs";
+import "./chunks/chunk-PQ7TNQFE.mjs";
 import {
   isOverflowElement
-} from "./chunks/chunk-IAMLXHUD.mjs";
+} from "./chunks/chunk-CP6JUCUQ.mjs";
 import {
   getInteractionModality,
   setInteractionModality,
   trackFocusVisible
-} from "./chunks/chunk-TQP7BMWF.mjs";
-import {
-  notifyPhoenixFormChange
-} from "./chunks/chunk-Z7OL3SC3.mjs";
+} from "./chunks/chunk-Q3U7LV3R.mjs";
 import {
   isInternalChangeEvent,
   markAsInternalChangeEvent,
   trackFormControl
-} from "./chunks/chunk-GH2BSGY6.mjs";
+} from "./chunks/chunk-HB7DKNR2.mjs";
 import {
   getAdjacentTabbable
-} from "./chunks/chunk-WRY7JOVA.mjs";
-import "./chunks/chunk-SI5TSDRV.mjs";
+} from "./chunks/chunk-PXDJQMJH.mjs";
 import {
   resizeObserverContentBox,
   trackRenderedParts
-} from "./chunks/chunk-PQOQYG4U.mjs";
-import {
-  idMatches,
-  notifyChange,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-WHJHXKLB.mjs";
 import {
   AnimationFrame,
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
   addDomEvent,
   addOrRemove,
   ariaAttr,
+  bindProps,
   canPushEvent,
   clampValue,
   contains,
@@ -100,7 +89,6 @@ import {
   createGuards,
   createMachine,
   createSharedMutationObserver,
-  createZagLiveHook,
   dataAttr,
   ensure,
   escapeSelectorValue,
@@ -114,6 +102,7 @@ import {
   getScale,
   getString,
   getWindow,
+  idMatches,
   isApple,
   isComposingEvent,
   isEditableElement,
@@ -121,13 +110,19 @@ import {
   isWebKit,
   mergeWithDefault,
   noop,
+  notifyChange,
   partSelector,
   raf,
+  readPayloadId,
+  readUpdatedProps,
+  requireBindings,
   syncInputFormAssociation,
   toPx,
   visuallyHiddenStyle,
-  whenNode
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  whenNode,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+select@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/select/dist/select.anatomy.mjs
 var anatomy = createAnatomy("select").parts("label", "positioner", "trigger", "indicator", "clearTrigger", "input", "empty", "item", "itemText", "itemIndicator", "itemGroup", "itemGroupLabel", "list", "content", "root", "control", "valueText", "scrollArrow");
@@ -2422,7 +2417,7 @@ var Select = class extends Component {
   initMachine(props) {
     const getCollection = this.getCollection.bind(this);
     return new VanillaMachine(machine, {
-      ...props,
+      ...withSpecIds("select", props),
       get collection() {
         return getCollection();
       }
@@ -2464,46 +2459,20 @@ var Select = class extends Component {
   render() {
     const root = this.queryPart(parts2.root) ?? this.el;
     this.spreadProps(root, this.api.getRootProps());
-    const valueInput = this.queryPart(corexPart("select", "value-input"));
-    const formArrayName = getString(this.el, "hiddenSelectName");
-    if (valueInput) {
-      syncInputFormAssociation(valueInput, this.el);
-      if (valueInput.name && !formArrayName && !getBoolean(this.el, "controlled")) {
-        const valueStr = this.api.value?.length ? this.api.value.map(String).join(",") : "";
-        valueInput.value = valueStr;
-      }
-    }
     const hiddenSelect = this.queryPart(corexPart("select", "hidden-select"));
     if (hiddenSelect) {
       this.spreadProps(hiddenSelect, this.api.getHiddenSelectProps());
-      if (formArrayName) {
-        hiddenSelect.name = formArrayName;
-        hiddenSelect.disabled = false;
-        const valueSet = new Set((this.api.value ?? []).map(String));
-        Array.from(hiddenSelect.options).forEach((option) => {
-          if (option.value === "") {
-            option.selected = false;
-            return;
-          }
-          option.selected = valueSet.has(option.value);
-        });
-        if (valueInput) valueInput.removeAttribute("name");
-      } else if (valueInput?.name) {
-        hiddenSelect.disabled = true;
-        hiddenSelect.removeAttribute("name");
-      } else if (hiddenSelect.name) {
-        const valueSet = new Set((this.api.value ?? []).map(String));
-        Array.from(hiddenSelect.options).forEach((option) => {
-          if (option.value === "") {
-            option.selected = false;
-            return;
-          }
-          option.selected = valueSet.has(option.value);
-        });
-      } else {
-        hiddenSelect.disabled = true;
-        hiddenSelect.removeAttribute("name");
-      }
+      const submitName = getString(this.el, "hiddenSelectName") ?? getString(this.el, "name");
+      if (submitName) hiddenSelect.name = submitName;
+      hiddenSelect.disabled = false;
+      const valueSet = new Set((this.api.value ?? []).map(String));
+      Array.from(hiddenSelect.options).forEach((option) => {
+        if (option.value === "") {
+          option.selected = false;
+          return;
+        }
+        option.selected = valueSet.has(option.value);
+      });
       syncInputFormAssociation(hiddenSelect, this.el);
     }
     const staticParts = [
@@ -2544,15 +2513,16 @@ var Select = class extends Component {
 };
 
 // hooks/select.ts
+var BINDINGS = requireBindings(SPEC_BINDINGS["select"], "select");
 var parts3 = anatomy.build();
 function selectHiddenSelectForForm(el) {
   const hiddenSelect = el.querySelector(
     partSelector(corexPart("select", "hidden-select"))
   );
   if (!hiddenSelect) return null;
-  const formArrayName = getString(el, "hiddenSelectName");
-  if (formArrayName) {
-    hiddenSelect.name = formArrayName;
+  const submitName = getString(el, "hiddenSelectName") ?? getString(el, "name");
+  if (submitName) {
+    hiddenSelect.name = submitName;
     hiddenSelect.disabled = false;
     return hiddenSelect;
   }
@@ -2565,7 +2535,7 @@ function formatSelectHiddenValue(el, values) {
   if (getBoolean(el, "multiple") && selectHiddenSelectForForm(el)) return "";
   return getBoolean(el, "multiple") ? list.join(",") : list[0] ?? "";
 }
-function syncSelectHiddenSelectForPhoenix(hiddenSelect, values) {
+function syncSelectHiddenSelectForPhoenix(hiddenSelect, values, options = {}) {
   const valueSet = new Set(values.map(String));
   Array.from(hiddenSelect.options).forEach((option) => {
     if (option.value === "") {
@@ -2574,31 +2544,20 @@ function syncSelectHiddenSelectForPhoenix(hiddenSelect, values) {
     }
     option.selected = valueSet.has(option.value);
   });
+  if (options.dispatch === false) return;
   hiddenSelect.dispatchEvent(new Event("input", { bubbles: true }));
   hiddenSelect.dispatchEvent(new Event("change", { bubbles: true }));
 }
 function syncSelectHiddenInputForPhoenix(el, values) {
   const hiddenSelect = selectHiddenSelectForForm(el);
-  if (hiddenSelect && getBoolean(el, "multiple")) {
-    syncSelectHiddenSelectForPhoenix(hiddenSelect, values);
-    return;
-  }
-  const valueInput = el.querySelector(
-    partSelector(corexPart("select", "value-input"))
-  );
-  if (!valueInput) return;
-  notifyPhoenixFormChange(valueInput, formatSelectHiddenValue(el, values));
+  if (!hiddenSelect) return;
+  syncSelectHiddenSelectForPhoenix(hiddenSelect, values);
 }
 function syncControlledValueInputFromServer(el, values) {
-  if (!getBoolean(el, "controlled")) return;
-  const valueInput = el.querySelector(
-    partSelector(corexPart("select", "value-input"))
-  );
-  if (!valueInput?.name) return;
-  const next = formatSelectHiddenValue(el, values);
-  if (valueInput.value !== next) {
-    valueInput.value = next;
-  }
+  if (el.dataset.value === void 0) return;
+  const hiddenSelect = selectHiddenSelectForForm(el);
+  if (!hiddenSelect) return;
+  syncSelectHiddenSelectForPhoenix(hiddenSelect, values, { dispatch: false });
 }
 function buildCollection(items, hasGroups) {
   return collection(zagListCollectionConfig(items, hasGroups));
@@ -2606,26 +2565,10 @@ function buildCollection(items, hasGroups) {
 function controlledValueMatchesServer(el, values) {
   return formatSelectHiddenValue(el, values) === (getString(el, "value") ?? "");
 }
-function selectDomIds(id) {
-  return {
-    root: `select:${id}`,
-    label: `select:${id}:label`,
-    control: `select:${id}:control`,
-    trigger: `select:${id}:trigger`,
-    positioner: `select:${id}:positioner`,
-    content: `select:${id}:content`,
-    list: `select:${id}:list`,
-    hiddenSelect: `select:${id}:hidden-select`,
-    item: (value) => `select:${id}:item:${value}`,
-    itemGroup: (value) => `select:${id}:item-group:${value}`,
-    itemGroupLabel: (value) => `select:${id}:item-group-label:${value}`
-  };
-}
 function selectLayoutProps(el) {
   const redirectOn = getBoolean(el, "redirect");
   return {
     id: el.id,
-    ids: selectDomIds(el.id),
     disabled: getBoolean(el, "disabled"),
     closeOnSelect: getBoolean(el, "closeOnSelect"),
     dir: getDir(el),
@@ -2643,7 +2586,7 @@ function selectLayoutProps(el) {
 function createSelectOnValueChange(getEl, liveSocket, pushEvent, canPush) {
   return (details) => {
     const el = getEl();
-    if (getBoolean(el, "controlled") && controlledValueMatchesServer(el, details.value)) {
+    if (el.dataset.value !== void 0 && controlledValueMatchesServer(el, details.value)) {
       return;
     }
     if (getBoolean(el, "redirect")) {
@@ -2678,9 +2621,10 @@ function reapplySelectInteractiveState(el) {
   if (trigger instanceof HTMLButtonElement) trigger.disabled = false;
   trigger.removeAttribute("disabled");
 }
-var SelectHook = createZagLiveHook({
+var SelectHook = zagHook({
   key: "select",
-  controlledKeys: ["value"],
+  scope: "select",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -2696,7 +2640,7 @@ var SelectHook = createZagLiveHook({
     const selectComponent = new Select(el, {
       ...selectZagPropsBase(el, onValueChange),
       collection: buildCollection(allItems, hasGroups),
-      ...readStringListControlledZagProps(el, "value", "defaultValue")
+      ...bindProps(el, BINDINGS)
     });
     applyItems(selectComponent, allItems, hasGroups);
     dom.add("corex:select:set-value", (event) => {
@@ -2705,11 +2649,11 @@ var SelectHook = createZagLiveHook({
     dom.add("corex:select:set-open", (event) => {
       selectComponent.api.setOpen(event.detail.open);
     });
-    server.add("select_set_value", (payload) => {
+    server.add("corex:select:set-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       selectComponent.api.setValue(payload.value);
     });
-    server.add("select_set_open", (payload) => {
+    server.add("corex:select:set-open", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       if (typeof payload.open !== "boolean") return;
       selectComponent.api.setOpen(payload.open);
@@ -2718,9 +2662,9 @@ var SelectHook = createZagLiveHook({
   },
   update(hook, select) {
     const itemsChanged = refreshItemsIfChanged(hook.el, hook, select);
-    const valuePatch = readUpdatedServerStringList(hook.el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(hook.el, BINDINGS, hook.beforeAttrs);
     if (valuePatch.value !== void 0) {
-      syncControlledValueInputFromServer(hook.el, valuePatch.value);
+      syncControlledValueInputFromServer(hook.el, valuePatch.value ?? []);
     }
     if (itemsChanged && valuePatch.value === void 0) {
       const available = new Set(select.options.map((i) => String(itemValue(i))));

@@ -211,103 +211,6 @@ defmodule E2eWeb.Demos.CheckboxDemo do
     """
   end
 
-  def styling_variant_code do
-    ~S"""
-    <.checkbox class="checkbox" checked>
-      <:label>Subtle (default)</:label>
-      <:indicator>
-        <.heroicon name="hero-check" />
-      </:indicator>
-      <:indeterminate>
-        <.heroicon name="hero-minus" />
-      </:indeterminate>
-    </.checkbox>
-    <.checkbox class="checkbox ui-solid" checked>
-      <:label>Solid</:label>
-      <:indicator>
-        <.heroicon name="hero-check" />
-      </:indicator>
-      <:indeterminate>
-        <.heroicon name="hero-minus" />
-      </:indeterminate>
-    </.checkbox>
-
-    """
-  end
-
-  def styling_variant_example(assigns) do
-    ~H"""
-    <div class="flex flex-wrap gap-space-xl items-start">
-      <.checkbox id="checkbox-style-variant-subtle" class="checkbox" checked>
-        <:label>Subtle (default)</:label>
-        <:indicator>
-          <.heroicon name="hero-check" />
-        </:indicator>
-        <:indeterminate>
-          <.heroicon name="hero-minus" />
-        </:indeterminate>
-      </.checkbox>
-      <.checkbox id="checkbox-style-variant-solid" class="checkbox ui-solid" checked>
-        <:label>Solid</:label>
-        <:indicator>
-          <.heroicon name="hero-check" />
-        </:indicator>
-        <:indeterminate>
-          <.heroicon name="hero-minus" />
-        </:indeterminate>
-      </.checkbox>
-    </div>
-    """
-  end
-
-  def styling_variant_matrix_code do
-    for semantic <- DemoScales.styling_semantic_axis_steps("checkbox"),
-        variant <- DemoScales.styling_variant_axis_steps("checkbox") do
-      class = DemoScales.join_matrix_modifiers("checkbox", semantic.modifier, variant.modifier)
-
-      ~s(<.checkbox class="#{class}" checked>
-        <:label>#{semantic.label}</:label>
-      <:indicator>
-        <.heroicon name="hero-check" />
-      </:indicator>
-      <:indeterminate>
-        <.heroicon name="hero-minus" />
-      </:indeterminate>
-      </.checkbox>)
-    end
-    |> DemoScales.join_code()
-  end
-
-  def styling_variant_matrix_example(assigns) do
-    assigns =
-      assigns
-      |> assign(:matrix_semantics, DemoScales.styling_semantic_axis_steps("checkbox"))
-      |> assign(:matrix_variants, DemoScales.styling_variant_axis_steps("checkbox"))
-
-    ~H"""
-    <div class="w-full overflow-x-auto scrollbar scrollbar--sm">
-      <div class="grid grid-cols-4 gap-space items-start min-w-max">
-        <div :for={{semantic, semantic_index} <- Enum.with_index(@matrix_semantics)} class="contents">
-          <.checkbox
-            :for={{variant, variant_index} <- Enum.with_index(@matrix_variants)}
-            id={"checkbox-matrix-#{semantic_index}-#{variant_index}"}
-            class={DemoScales.join_matrix_modifiers("checkbox", semantic.modifier, variant.modifier)}
-            checked
-          >
-            <:label>{semantic.label}</:label>
-            <:indicator>
-              <.heroicon name="hero-check" />
-            </:indicator>
-            <:indeterminate>
-              <.heroicon name="hero-minus" />
-            </:indeterminate>
-          </.checkbox>
-        </div>
-      </div>
-    </div>
-    """
-  end
-
   def styling_size_code do
     ~S"""
     <.checkbox class="checkbox ui-size-sm">
@@ -562,28 +465,6 @@ defmodule E2eWeb.Demos.CheckboxDemo do
     """
   end
 
-  def patterns_common_code do
-    ~S"""
-    <.checkbox class="checkbox">
-      <:label>Option</:label>
-      <:indicator>
-        <.heroicon name="hero-check" />
-      </:indicator>
-    </.checkbox>
-    """
-  end
-
-  def patterns_common_example(assigns) do
-    ~H"""
-    <.checkbox id="checkbox-pattern" class="checkbox">
-      <:label>Option</:label>
-      <:indicator>
-        <.heroicon name="hero-check" />
-      </:indicator>
-    </.checkbox>
-    """
-  end
-
   def patterns_async_heex_full do
     ~S"""
     <.async_result :let={checkbox} assign={@checkbox}>
@@ -624,7 +505,6 @@ defmodule E2eWeb.Demos.CheckboxDemo do
     ~S"""
     <.checkbox
       class="checkbox"
-      controlled
       checked={@checked}
       on_checked_change="patterns_controlled_changed"
     >
@@ -1057,7 +937,6 @@ defmodule E2eWeb.Demos.CheckboxDemo do
         field={@ecto_controlled_form[:terms]}
         class="checkbox"
         id="checkbox-live-form-ecto-controlled-terms"
-        controlled
       >
         <:label>Accept terms</:label>
         <:indicator>
@@ -1169,7 +1048,6 @@ defmodule E2eWeb.Demos.CheckboxDemo do
         field={@form[:terms]}
         class="checkbox"
         id="checkbox-live-form-ecto-controlled-terms"
-        controlled
       >
         <:label>Accept terms</:label>
         <:indicator>

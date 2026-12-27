@@ -77,5 +77,61 @@
       },
       "id": "{{id}}:indicator"
     }
+  },
+  "props": {
+    "activationMode": {
+      "attr": "activationMode",
+      "kind": "string",
+      "assign": "activation_mode"
+    },
+    "deselectable": {
+      "attr": "deselectable",
+      "kind": "boolean",
+      "assign": "deselectable",
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "loopFocus": {
+      "attr": "loopFocus",
+      "kind": "boolean",
+      "assign": "loopFocus",
+      "default": false
+    },
+    "orientation": {
+      "attr": "orientation",
+      "kind": "string",
+      "assign": "orientation"
+    },
+    "previewOnHover": {
+      "attr": "previewOnHover",
+      "kind": "boolean",
+      "assign": "preview_on_hover",
+      "default": false
+    },
+    "value": {
+      "attr": "value",
+      "kind": "string",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true
+    },
+    "virtualFocus": {
+      "attr": "virtualFocus",
+      "kind": "boolean",
+      "assign": "virtual_focus",
+      "default": false
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    }
   }
 }

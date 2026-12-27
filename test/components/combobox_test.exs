@@ -53,7 +53,7 @@ defmodule Corex.ComboboxTest do
       result =
         render_component(&CorexTest.ComponentHelpers.render_combobox_default_multiple/1, [])
 
-      assert result =~ ~r/data-default-value="\[&quot;m1&quot;\]"/
+      assert result =~ ~r/data-value="\[&quot;m1&quot;\]"/
       assert result =~ ~r/data-multiple/
     end
 
@@ -441,7 +441,7 @@ defmodule Corex.ComboboxTest do
 
   describe "Connect.item_group_label/1" do
     test "returns item group label attributes with zag-aligned id" do
-      assigns = %{id: "test-combobox", html_for: "group-1", dir: "ltr"}
+      assigns = %{id: "test-combobox", group_id: "group-1", html_for: "group-1", dir: "ltr"}
       result = Connect.item_group_label(assigns)
       assert result["id"] == "test-combobox:optgroup-label:group-1"
     end
@@ -485,8 +485,8 @@ defmodule Corex.ComboboxTest do
       }
 
       result = Connect.props(Map.merge(ConnectProps.default_combobox(), assigns))
-      assert result["data-default-value"] == ~S(["a"])
-      assert result["data-value"] == nil
+      assert result["data-value"] == ~S(["a"])
+      assert result["data-default-value"] == nil
       assert result["data-controlled"] == nil
     end
   end

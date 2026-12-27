@@ -20,12 +20,12 @@ defmodule E2eWeb.NumberInputFormLiveTest do
     |> form("#number-input-live-form-ecto")
     |> render_submit(%{"number_input_ecto" => %{"value" => "99"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: value=99.0",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: value=99.0",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
@@ -47,12 +47,12 @@ defmodule E2eWeb.NumberInputFormLiveTest do
     |> form("#number-input-live-form-ecto")
     |> render_submit(%{"number_input_ecto" => %{"value" => "50"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: value=50.0",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: value=50.0",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
@@ -67,11 +67,11 @@ defmodule E2eWeb.NumberInputFormLiveTest do
     |> form("#number-input-live-form-phoenix")
     |> render_submit(%{"number_input_phoenix" => %{"value" => "1234"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "value=\"1234\"",
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "value=\"1234\"",
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
@@ -86,11 +86,11 @@ defmodule E2eWeb.NumberInputFormLiveTest do
     |> form("#number-input-live-form-phoenix")
     |> render_submit(%{"number_input_phoenix" => %{"value" => "42"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "value=\"42\"",
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "value=\"42\"",
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 

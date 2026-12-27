@@ -92,7 +92,7 @@
         "dir": "structure",
         "style": "state"
       },
-      "id": "{{id}}:marker"
+      "id": "{{id}}:marker:{{value}}"
     },
     "hiddenInput": {
       "attrs": {
@@ -108,6 +108,73 @@
         "type": "hidden"
       },
       "id": "{{id}}:input"
+    }
+  },
+  "props": {
+    "aria-label": {
+      "attr": "aria-label",
+      "kind": "string",
+      "assign": "aria_label"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "kind": "string",
+      "assign": "aria_labelledby"
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "step": {
+      "attr": "step",
+      "kind": "number",
+      "assign": "step",
+      "default": 1
+    },
+    "value": {
+      "attr": "value",
+      "kind": "number",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true,
+      "default": 0
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "value": {
+      "query": [
+        "value"
+      ]
     }
   }
 }

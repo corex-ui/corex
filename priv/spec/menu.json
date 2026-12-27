@@ -52,7 +52,7 @@
         "id": "structure",
         "style": "state"
       },
-      "id": "{{id}}:ctx-trigger"
+      "id": "{{id}}:context-trigger"
     },
     "empty": {
       "attrs": {
@@ -140,7 +140,7 @@
         "data-menu-item-text": "props",
         "dir": "structure"
       },
-      "id": "{{id}}:item-text"
+      "id": "{{id}}:item-text:{{value}}"
     },
     "list": {
       "attrs": {
@@ -225,6 +225,93 @@
         "style": "state"
       },
       "id": "{{id}}:viewport"
+    }
+  },
+  "props": {
+    "aria-label": {
+      "attr": "aria-label",
+      "kind": "string",
+      "assign": "aria_label"
+    },
+    "autoHighlight": {
+      "attr": "autoHighlight",
+      "kind": "string",
+      "assign": "auto_highlight"
+    },
+    "closeOnSelect": {
+      "attr": "closeOnSelect",
+      "kind": "boolean",
+      "assign": "close_on_select",
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "highlightedValue": {
+      "attr": "highlightedValue",
+      "kind": "string",
+      "assign": "highlighted_value",
+      "defaultAttr": "defaultHighlightedValue",
+      "control": true
+    },
+    "loopFocus": {
+      "attr": "loopFocus",
+      "kind": "boolean",
+      "assign": "loopFocus",
+      "default": false
+    },
+    "modal": {
+      "attr": "modal",
+      "kind": "boolean",
+      "assign": "modal",
+      "default": false
+    },
+    "open": {
+      "attr": "open",
+      "kind": "boolean",
+      "assign": "open",
+      "defaultAttr": "defaultOpen",
+      "control": true,
+      "default": false
+    },
+    "pageSize": {
+      "attr": "pageSize",
+      "kind": "number",
+      "assign": "page_size",
+      "default": 0
+    },
+    "parentId": {
+      "attr": "parentId",
+      "kind": "string",
+      "assign": "parent_id"
+    },
+    "popupType": {
+      "attr": "popupType",
+      "kind": "string",
+      "assign": "popup_type"
+    },
+    "triggerValue": {
+      "attr": "triggerValue",
+      "kind": "string",
+      "assign": "trigger_value",
+      "defaultAttr": "defaultTriggerValue",
+      "control": true
+    },
+    "typeahead": {
+      "attr": "typeahead",
+      "kind": "boolean",
+      "assign": "typeahead",
+      "default": false
+    }
+  },
+  "commands": {
+    "set_open": {
+      "api": "setOpen",
+      "payload": [
+        "open"
+      ]
     }
   }
 }

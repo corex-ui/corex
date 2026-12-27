@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { syncArrayHiddenInputsForPhoenix } from "../../lib/form-array-submit";
+import { syncArrayHiddenInputsForPhoenix } from "../../lib/form/array";
 
 function hostWithContainer(scope = "tags-input") {
   const el = document.createElement("div");

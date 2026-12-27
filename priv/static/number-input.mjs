@@ -4,24 +4,19 @@ import {
 import "./chunks/chunk-FJFJYKXU.mjs";
 import {
   requestPointerLock
-} from "./chunks/chunk-RNN5POQZ.mjs";
-import "./chunks/chunk-IIFX4CRV.mjs";
-import "./chunks/chunk-XWSQJ2K6.mjs";
+} from "./chunks/chunk-AWAO67BS.mjs";
+import "./chunks/chunk-OQYR57F5.mjs";
+import "./chunks/chunk-5NMYTOUX.mjs";
 import {
   LONG_PRESS_STYLE,
   trackLongPress
-} from "./chunks/chunk-MMEKNY5T.mjs";
-import "./chunks/chunk-OVJO4I7W.mjs";
-import {
-  bindProps,
-  numberFormat,
-  readUpdatedProps
-} from "./chunks/chunk-DZOOJE2X.mjs";
+} from "./chunks/chunk-AELDXOWT.mjs";
+import "./chunks/chunk-3VWX5LGG.mjs";
 import {
   recordCursor,
   restoreCursor,
   setCaretToEnd
-} from "./chunks/chunk-744JC3ZM.mjs";
+} from "./chunks/chunk-AYOJ76DH.mjs";
 import "./chunks/chunk-4YBCP5B3.mjs";
 import "./chunks/chunk-WE5UQLGX.mjs";
 import {
@@ -29,43 +24,34 @@ import {
   markUsed,
   syncFormInput,
   syncHiddenInputValue
-} from "./chunks/chunk-Z7OL3SC3.mjs";
+} from "./chunks/chunk-C4HPXJE2.mjs";
 import {
   dispatchInputValueEvent,
   isInternalChangeEvent,
   setElementValue,
   trackFormControl
-} from "./chunks/chunk-GH2BSGY6.mjs";
-import {
-  formatDisplayValue,
-  mergeFormatOptions,
-  resolveNumberInputSubmitValue
-} from "./chunks/chunk-SI5TSDRV.mjs";
-import "./chunks/chunk-PQOQYG4U.mjs";
-import {
-  emitResponse,
-  idMatches,
-  notifyChange,
-  parseRespondTo,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-HB7DKNR2.mjs";
+import "./chunks/chunk-WHJHXKLB.mjs";
 import {
   AnimationFrame,
   Component,
   MAX_Z_INDEX,
+  SPEC_BINDINGS,
   VanillaMachine,
   addDomEvent,
   ariaAttr,
+  bindProps,
   callAll,
   canPushEvent,
   clampValue,
   corexPart,
   createAnatomy,
   createSharedMutationObserver,
-  createZagLiveHook,
   dataAttr,
   decimalsOf,
   decrementValue,
+  emitResponse,
+  formatDisplayValue,
   getBoolean,
   getDir,
   getEventMove,
@@ -75,6 +61,7 @@ import {
   getNumber,
   getString,
   getWindow,
+  idMatches,
   incrementValue,
   isComposingEvent,
   isFirefox,
@@ -85,17 +72,27 @@ import {
   isSafari,
   isValueWithinRange,
   memo,
+  mergeFormatOptions,
   mergeWithDefault,
+  notifyChange,
+  numberFormat,
+  parseRespondTo,
   partSelector,
   raf,
+  readPayloadId,
+  readUpdatedProps,
+  requireBindings,
+  resolveNumberInputSubmitValue,
   roundToDpr,
   setup,
   snapValueToStepDirection,
   syncInputFormAssociation,
   toPx,
   visuallyHiddenStyle,
-  wrap
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  withSpecIds,
+  wrap,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+number-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/number-input/dist/number-input.anatomy.mjs
 var anatomy = createAnatomy("numberInput").parts("root", "label", "input", "control", "valueText", "incrementTrigger", "decrementTrigger", "scrubber", "scrubberCursor", "hiddenInput");
@@ -1244,7 +1241,7 @@ var normalizeZero = (value) => value === 0 ? 0 : value;
 var parts2 = anatomy.build();
 var NumberInput = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("number-input", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -1277,8 +1274,10 @@ var NumberInput = class extends Component {
     if (decrementEl) this.spreadProps(decrementEl, this.api.getDecrementTriggerProps());
     const incrementEl = this.queryPart(parts2.incrementTrigger);
     if (incrementEl) this.spreadProps(incrementEl, this.api.getIncrementTriggerProps());
-    const valueInputEl = this.queryPart(corexPart("number-input", "value-input"));
-    if (valueInputEl instanceof HTMLInputElement) {
+    const hiddenInputEl = this.queryPart(
+      corexPart("number-input", "hidden-input")
+    );
+    if (hiddenInputEl instanceof HTMLInputElement) {
       const step = getNumber(this.el, "step") ?? 1;
       const submit = resolveNumberInputSubmitValue(
         this.api.value ?? void 0,
@@ -1286,11 +1285,11 @@ var NumberInput = class extends Component {
         step
       );
       syncHiddenInputValue(
-        valueInputEl,
+        hiddenInputEl,
         this.el,
         submit,
         (el, props) => this.spreadProps(el, props),
-        {}
+        this.api.getHiddenInputProps()
       );
     }
   }
@@ -1312,7 +1311,7 @@ function submitValueForHost(el, valueAsNumber, displayValue = "") {
 }
 function syncNumberInputValueInput(el, value, notifyForm = false, valueAsNumber) {
   const valueInput = el.querySelector(
-    partSelector(corexPart("number-input", "value-input"))
+    partSelector(corexPart("number-input", "hidden-input"))
   );
   if (!valueInput) return;
   const step = getNumber(el, "step") ?? 1;
@@ -1346,21 +1345,11 @@ function setZagValue(zag, value) {
   zag.machine.service.send({ type: "VALUE.SET", value: trimmed });
 }
 function numberBindings() {
-  return {
-    bindings: [
-      {
-        prop: "value",
-        attr: "value",
-        defaultAttr: "defaultValue",
-        kind: "number",
-        formFieldSync: true
-      }
-    ]
-  };
+  return requireBindings(SPEC_BINDINGS["number-input"], "number-input");
 }
 function initialDisplayValue(el) {
   const step = getNumber(el, "step") ?? 1;
-  const raw = (getBoolean(el, "controlled") || getBoolean(el, "formField") ? getString(el, "value") : getString(el, "defaultValue")) ?? "";
+  const raw = (el.dataset.value !== void 0 || getBoolean(el, "formField") ? getString(el, "value") : getString(el, "defaultValue")) ?? "";
   return raw === "" ? "" : numberFormat(step)(raw);
 }
 function bindFormSubmitFlush(el, zag) {
@@ -1426,9 +1415,10 @@ function numberInputPropsForUpdate(el) {
     dir: getDir(el)
   };
 }
-var NumberInputHook = createZagLiveHook({
+var NumberInputHook = zagHook({
   key: "numberInput",
-  controlledKeys: ["value", "defaultValue"],
+  scope: "number-input",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     hook.fieldTouched = getBoolean(el, "fieldUsed") === true;
@@ -1443,10 +1433,10 @@ var NumberInputHook = createZagLiveHook({
         respondTo,
         canPushServer: canPush(),
         pushEvent,
-        serverEventName: "number_input_state_response",
+        serverEventName: "corex:number-input:state-response",
         serverPayload: { id: el.id, ...snapshot },
         el,
-        domEventName: "number-input-state",
+        domEventName: "corex:number-input:state",
         domDetail: { id: el.id, ...snapshot }
       });
     };
@@ -1476,37 +1466,37 @@ var NumberInputHook = createZagLiveHook({
     dom.add("corex:number-input:state", (event) => {
       emitState(parseRespondTo(event.detail));
     });
-    server.add("number_input_set_value", (payload) => {
+    server.add("corex:number-input:set-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       if (typeof payload.value === "number" && !Number.isNaN(payload.value)) {
         setZagValue(zag, payload.value);
       }
     });
-    server.add("number_input_clear_value", (payload) => {
+    server.add("corex:number-input:clear-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.clearValue();
     });
-    server.add("number_input_increment", (payload) => {
+    server.add("corex:number-input:increment", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.increment();
     });
-    server.add("number_input_decrement", (payload) => {
+    server.add("corex:number-input:decrement", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.decrement();
     });
-    server.add("number_input_set_to_min", (payload) => {
+    server.add("corex:number-input:set-to-min", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.setToMin();
     });
-    server.add("number_input_set_to_max", (payload) => {
+    server.add("corex:number-input:set-to-max", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.setToMax();
     });
-    server.add("number_input_focus", (payload) => {
+    server.add("corex:number-input:focus", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.focus();
     });
-    server.add("number_input_state", (payload) => {
+    server.add("corex:number-input:state", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitState(parseRespondTo(payload));
     });
@@ -1521,7 +1511,7 @@ var NumberInputHook = createZagLiveHook({
     );
     syncNumberInputValueInput(el, zag.api.formattedValue, false, zag.api.value ?? void 0);
     const valueInput = el.querySelector(
-      partSelector(corexPart("number-input", "value-input"))
+      partSelector(corexPart("number-input", "hidden-input"))
     );
     if (valueInput) {
       syncFormInput(valueInput, () => initialSubmit);

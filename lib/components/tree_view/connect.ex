@@ -1,7 +1,5 @@
 defmodule Corex.TreeView.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, [:connect, :api]
 
   use Corex.Spec.Ignore,
@@ -26,12 +24,20 @@ defmodule Corex.TreeView.Connect do
   alias Corex.Animation.Height
 
   alias Corex.Connect.ItemNav
+  alias Corex.Spec
+  alias Corex.TreeView.Props
 
   defp depth_style(index_path) when is_list(index_path), do: "--depth: #{length(index_path)}"
   defp depth_style(_), do: "--depth: 0"
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("tree-view", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     animation = Map.get(assigns, :animation, "js")
     animation_options = Map.get(assigns, :animation_options, %Height{})
 
@@ -49,7 +55,6 @@ defmodule Corex.TreeView.Connect do
       Map.get(assigns, :tree_json) || Corex.Dataset.encode_json(Map.get(assigns, :tree))
 
     base = %{
-      "id" => Map.get(assigns, :id),
       "data-tree" => tree_json,
       "data-animation" => animation,
       "data-redirect" => presence_attr(Map.get(assigns, :redirect)),

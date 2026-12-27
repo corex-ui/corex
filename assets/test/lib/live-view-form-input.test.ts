@@ -1,20 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import {
-  notifyPhoenixFormChange,
-  queueLiveViewFormInputSync,
-  reapplyLiveViewValueInputUsage,
-  syncLiveViewFormInput,
-} from "../../lib/live-view-form-input";
-
-describe("reapplyLiveViewValueInputUsage", () => {
-  it("does not write LiveView private focus state", () => {
-    const input = document.createElement("input");
-    reapplyLiveViewValueInputUsage(input);
-    expect(
-      (input as HTMLInputElement & { phxPrivate?: Record<string, boolean> }).phxPrivate
-    ).toBeUndefined();
-  });
-});
+import { notifyPhoenixFormChange } from "../../lib/form/scalar";
 
 describe("notifyPhoenixFormChange", () => {
   it("syncs value and dispatches input and change", () => {
@@ -87,43 +72,5 @@ describe("notifyPhoenixFormChange", () => {
     expect(input.getAttribute("value")).toBe("1234");
     expect(inputHandler).not.toHaveBeenCalled();
     expect(changeHandler).not.toHaveBeenCalled();
-  });
-});
-
-describe("syncLiveViewFormInput", () => {
-  it("syncs value synchronously", () => {
-    const input = document.createElement("input");
-    const changeHandler = vi.fn();
-    input.addEventListener("change", changeHandler);
-
-    syncLiveViewFormInput(input, () => "eur");
-
-    expect(input.value).toBe("eur");
-    expect(changeHandler).toHaveBeenCalledTimes(1);
-  });
-});
-
-describe("queueLiveViewFormInputSync", () => {
-  it("syncs value synchronously without waiting a microtask", () => {
-    const input = document.createElement("input");
-    const form = document.createElement("form");
-    form.appendChild(input);
-    document.body.appendChild(form);
-
-    const inputHandler = vi.fn();
-    const changeHandler = vi.fn();
-    input.addEventListener("input", inputHandler);
-    input.addEventListener("change", changeHandler);
-
-    queueLiveViewFormInputSync(input, () => "eur");
-
-    expect(input.value).toBe("eur");
-    expect(
-      (input as HTMLInputElement & { phxPrivate?: Record<string, boolean> }).phxPrivate
-    ).toBeUndefined();
-    expect(inputHandler).toHaveBeenCalledTimes(1);
-    expect(changeHandler).toHaveBeenCalledTimes(1);
-
-    form.remove();
   });
 });

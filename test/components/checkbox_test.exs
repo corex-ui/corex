@@ -41,25 +41,23 @@ defmodule Corex.CheckboxTest do
       assert html =~ ~r/data-state="checked"/
     end
 
-    test "renders controlled with checked true has data-checked and no data-default-checked" do
+    test "renders with checked true has data-checked and no data-checked" do
       html =
         render_component(&Checkbox.checkbox/1,
           id: "test-checkbox",
-          controlled: true,
           checked: true,
           name: "cb"
         )
 
-      assert html =~ ~r/data-controlled/
+      refute html =~ ~r/data-controlled/
       assert html =~ ~r/data-checked="true"/
       refute html =~ ~r/data-default-checked/
     end
 
-    test "renders controlled with checked false has data-checked false" do
+    test "renders with checked false has data-checked false" do
       html =
         render_component(&Checkbox.checkbox/1,
           id: "test-checkbox",
-          controlled: true,
           checked: false,
           name: "cb"
         )
@@ -67,30 +65,27 @@ defmodule Corex.CheckboxTest do
       assert html =~ ~r/data-checked="false"/
     end
 
-    test "renders uncontrolled with checked true has data-default-checked and no data-checked" do
+    test "omitting checked writes neither data-checked nor data-default-checked" do
       html =
         render_component(&Checkbox.checkbox/1,
           id: "test-checkbox",
-          controlled: false,
-          checked: true,
           name: "cb"
         )
 
-      assert html =~ ~r/data-default-checked="true"/
       refute html =~ ~r/data-checked=/
+      refute html =~ ~r/data-default-checked/
     end
 
     test "renders indeterminate visual state and default attr" do
       html =
         render_component(&Checkbox.checkbox/1,
           id: "test-checkbox",
-          controlled: false,
           checked: :indeterminate,
           name: "cb"
         )
 
       assert html =~ ~r/data-state="indeterminate"/
-      assert html =~ ~r/data-default-checked="indeterminate"/
+      assert html =~ ~r/data-checked="indeterminate"/
     end
 
     test "omits indicator and indeterminate surfaces when slots are empty" do
@@ -195,7 +190,7 @@ defmodule Corex.CheckboxTest do
       result = Checkbox.set_checked_many(socket, ["a", "b"], true)
       events = get_in(result.private, [:live_temp, :push_events]) || []
 
-      assert ["checkbox_set_checked_many", %{"checked" => true, "ids" => ["a", "b"]}] in events
+      assert ["corex:checkbox:set-checked-many", %{"checked" => true, "ids" => ["a", "b"]}] in events
     end
   end
 
@@ -258,8 +253,7 @@ defmodule Corex.CheckboxTest do
         disabled: false,
         required: false,
         invalid: false,
-        value: "true",
-        controlled: false
+        value: "true"
       }
 
       result = Connect.hidden_input(assigns)

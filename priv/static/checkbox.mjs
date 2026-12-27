@@ -1,56 +1,43 @@
 import {
   trackPress
-} from "./chunks/chunk-MMEKNY5T.mjs";
-import "./chunks/chunk-OVJO4I7W.mjs";
-import {
-  bindProps,
-  readUpdatedProps
-} from "./chunks/chunk-DZOOJE2X.mjs";
+} from "./chunks/chunk-AELDXOWT.mjs";
+import "./chunks/chunk-3VWX5LGG.mjs";
 import {
   isFocusVisible,
   trackFocusVisible
-} from "./chunks/chunk-TQP7BMWF.mjs";
+} from "./chunks/chunk-Q3U7LV3R.mjs";
 import {
   syncCheckableHiddenInput,
   syncCheckedHiddenInput
-} from "./chunks/chunk-Z7OL3SC3.mjs";
+} from "./chunks/chunk-C4HPXJE2.mjs";
 import {
   dispatchInputCheckedEvent,
   isInternalChangeEvent,
   setElementChecked,
   trackFormControl
-} from "./chunks/chunk-GH2BSGY6.mjs";
-import "./chunks/chunk-SI5TSDRV.mjs";
+} from "./chunks/chunk-HB7DKNR2.mjs";
 import {
   trackRenderedParts
-} from "./chunks/chunk-PQOQYG4U.mjs";
-import {
-  checkedChangePayload,
-  emitResponse,
-  idMatches,
-  notifyChange,
-  parseRespondTo,
-  readPayloadChecked,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-WHJHXKLB.mjs";
 import {
   Component,
   VanillaMachine,
   canPushEvent,
+  checkedChangePayload,
   corexPart,
   createAnatomy,
   createGuards,
   createMachine,
-  createZagLiveHook,
   dataAttr,
-  getBoolean,
-  getDir,
   getEventTarget,
   getNativeEvent,
   getString,
+  notifyChange,
   partSelector,
-  visuallyHiddenStyle
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  visuallyHiddenStyle,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+checkbox@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/checkbox/dist/checkbox.anatomy.mjs
 var anatomy = createAnatomy("checkbox").parts("root", "label", "control", "indicator", "hiddenInput");
@@ -392,7 +379,7 @@ function isChecked(checked) {
 var parts2 = anatomy.build();
 var Checkbox = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("checkbox", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -430,35 +417,14 @@ var Checkbox = class extends Component {
 };
 
 // hooks/checkbox.ts
-var BINDINGS = {
-  bindings: [
-    {
-      prop: "checked",
-      attr: "checked",
-      defaultAttr: "defaultChecked",
-      kind: "checked",
-      formFieldSync: true
-    }
-  ]
-};
-var CheckboxHook = createZagLiveHook({
+var CheckboxHook = zagHook({
+  scope: "checkbox",
   key: "checkbox",
-  controlledKeys: ["checked"],
-  mount(hook, { dom, server }) {
-    const el = hook.el;
+  component: Checkbox,
+  props(el, hook) {
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
-    const zagCheckbox = new Checkbox(el, {
-      id: el.id,
-      ...bindProps(el, BINDINGS),
-      disabled: getBoolean(el, "disabled"),
-      name: getString(el, "name"),
-      form: getString(el, "form"),
-      value: getString(el, "value"),
-      dir: getDir(el),
-      invalid: getBoolean(el, "invalid"),
-      required: getBoolean(el, "required"),
-      readOnly: getBoolean(el, "readonly"),
+    return {
       onCheckedChange: (details) => {
         notifyChange({
           el,
@@ -475,86 +441,7 @@ var CheckboxHook = createZagLiveHook({
           syncCheckedHiddenInput(input, details.checked === true, { markUsed: false });
         }
       }
-    });
-    dom.add("corex:checkbox:set-checked", (event) => {
-      const { checked } = event.detail;
-      zagCheckbox.api.setChecked(checked);
-    });
-    dom.add("corex:checkbox:toggle-checked", () => {
-      zagCheckbox.api.toggleChecked();
-    });
-    server.add("checkbox_set_checked", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      const checked = readPayloadChecked(payload);
-      if (typeof checked === "boolean") zagCheckbox.api.setChecked(checked);
-    });
-    server.add("checkbox_set_checked_many", (payload) => {
-      if (!payload || typeof payload !== "object") return;
-      const ids = payload.ids;
-      if (!Array.isArray(ids) || !ids.includes(el.id)) return;
-      const checked = readPayloadChecked(payload);
-      if (typeof checked === "boolean") zagCheckbox.api.setChecked(checked);
-    });
-    server.add("checkbox_toggle_checked", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      zagCheckbox.api.toggleChecked();
-    });
-    const emitCheckedState = (respondTo, serverEventName, domEventName, value) => {
-      const detail = { id: el.id, value };
-      emitResponse({
-        respondTo,
-        canPushServer: canPush(),
-        pushEvent,
-        serverEventName,
-        serverPayload: detail,
-        el,
-        domEventName,
-        domDetail: detail
-      });
     };
-    server.add("checkbox_checked", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      emitCheckedState(
-        parseRespondTo(payload),
-        "checkbox_checked_response",
-        "corex:checkbox:checked",
-        zagCheckbox.api.checked
-      );
-    });
-    server.add("checkbox_focused", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      emitCheckedState(
-        parseRespondTo(payload),
-        "checkbox_focused_response",
-        "corex:checkbox:focused",
-        zagCheckbox.api.focused
-      );
-    });
-    server.add("checkbox_disabled", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      emitCheckedState(
-        parseRespondTo(payload),
-        "checkbox_disabled_response",
-        "corex:checkbox:disabled",
-        zagCheckbox.api.disabled
-      );
-    });
-    return zagCheckbox;
-  },
-  update(hook, zagCheckbox) {
-    const checkedPatch = readUpdatedProps(hook.el, BINDINGS, hook.beforeAttrs);
-    zagCheckbox.updateProps({
-      id: hook.el.id,
-      ..."checked" in checkedPatch ? { checked: checkedPatch.checked } : {},
-      disabled: getBoolean(hook.el, "disabled"),
-      name: getString(hook.el, "name"),
-      form: getString(hook.el, "form"),
-      value: getString(hook.el, "value"),
-      dir: getDir(hook.el),
-      invalid: getBoolean(hook.el, "invalid"),
-      required: getBoolean(hook.el, "required"),
-      readOnly: getBoolean(hook.el, "readonly")
-    });
   }
 });
 export {

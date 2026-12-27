@@ -274,7 +274,7 @@ defmodule CorexTest.ComponentHelpers do
 
   def render_dialog_controlled(assigns) do
     ~H"""
-    <.dialog id="test-dialog-ctrl" controlled open={false}>
+    <.dialog id="test-dialog-ctrl" open={false}>
       <:trigger>Open</:trigger>
       <:title>Title</:title>
       <:description>Description</:description>
@@ -366,7 +366,7 @@ defmodule CorexTest.ComponentHelpers do
 
   def render_listbox_controlled(assigns) do
     ~H"""
-    <.listbox id="test-listbox"  items={Corex.List.new([%{label: "A", value: "a"}])} controlled value={["a"]} />
+    <.listbox id="test-listbox"  items={Corex.List.new([%{label: "A", value: "a"}])} value={["a"]} />
     """
   end
 
@@ -443,7 +443,7 @@ defmodule CorexTest.ComponentHelpers do
 
   def render_select_controlled_multiple(assigns) do
     ~H"""
-    <.select id="test-select"  items={Corex.List.new([%{label: "A", value: "a"}, %{label: "B", value: "b"}])} controlled value={["a"]} multiple>
+    <.select id="test-select"  items={Corex.List.new([%{label: "A", value: "a"}, %{label: "B", value: "b"}])} value={["a"]} multiple>
       <:trigger>Select</:trigger>
     </.select>
     """
@@ -624,14 +624,10 @@ defmodule CorexTest.ComponentHelpers do
   end
 
   def render_toggle(assigns) do
-    assigns =
-      assigns
-      |> assign_new(:id, fn -> "toggle-test" end)
-      |> assign_new(:controlled, fn -> false end)
-      |> assign_new(:pressed, fn -> false end)
+    assigns = assign_new(assigns, :id, fn -> "toggle-test" end)
 
     ~H"""
-    <.toggle id={@id} controlled={@controlled} pressed={@pressed}>
+    <.toggle id={@id} pressed={Map.get(assigns, :pressed)}>
       Label
     </.toggle>
     """
@@ -742,8 +738,6 @@ defmodule CorexTest.ComponentHelpers do
     <.tree_view
       id="tree-defaults"
       items={Corex.Tree.new([%{label: "Item", value: "1"}])}
-      expanded_value={[]}
-      value={[]}
     />
     """
   end
@@ -918,7 +912,7 @@ defmodule CorexTest.ComponentHelpers do
 
   def render_radio_group_controlled(assigns) do
     ~H"""
-    <.radio_group id="rg-ctrl" name="choice" items={[["a", "A"]]} controlled value="a">
+    <.radio_group id="rg-ctrl" name="choice" items={[["a", "A"]]} value="a">
       <:label>Choose</:label>
     </.radio_group>
     """

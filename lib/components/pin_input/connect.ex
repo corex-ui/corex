@@ -1,7 +1,5 @@
 defmodule Corex.PinInput.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, [:connect, :api]
 
   use Corex.Spec.Ignore,
@@ -19,9 +17,9 @@ defmodule Corex.PinInput.Connect do
 
   alias Corex.ValueBinding
 
+  alias Corex.PinInput.Props
+  alias Corex.Spec
   alias Phoenix.LiveView.JS
-
-  defp orientation(assigns), do: Map.get(assigns, :orientation, "horizontal")
 
   defp padded_value_list(value_list, count) when is_list(value_list) do
     digits = Enum.map(value_list, &to_string/1)
@@ -29,8 +27,25 @@ defmodule Corex.PinInput.Connect do
     (digits ++ List.duplicate("", missing)) |> Enum.take(count)
   end
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("pin-input", padded_assigns(assigns), props_raw(assigns))
+  end
+
+  defp padded_assigns(assigns) do
+    value = Map.get(assigns, :value)
+
+    if is_list(value) do
+      count = Map.get(assigns, :count)
+      Map.put(assigns, :value, padded_value_list(coerce_string_list(value), count))
+    else
+      assigns
+    end
+  end
+
+  defp props_raw(assigns) do
     value_list =
       if is_list(Map.get(assigns, :value)),
         do: coerce_string_list(Map.get(assigns, :value)),
@@ -43,8 +58,6 @@ defmodule Corex.PinInput.Connect do
     {value_str, default_value_str} = ValueBinding.list_pair(padded, controlled)
 
     %{
-      "id" => Map.get(assigns, :id),
-      "data-controlled" => presence_attr(controlled),
       "data-value" => value_str,
       "data-default-value" => default_value_str,
       "data-count" => to_string(Map.get(assigns, :count)),
@@ -73,7 +86,7 @@ defmodule Corex.PinInput.Connect do
   # Apply to the mounted element itself (no :to) so ignore sticks after Zag
   # rewrites the cell id to pin-input:<id>:<index>.
   def ignore_input(_assigns) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("pin-input", "input"))
+    JS.ignore_attributes(Spec.ignored_attrs("pin-input", "input"))
   end
 
   @spec root(map()) :: map()

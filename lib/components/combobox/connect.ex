@@ -1,7 +1,5 @@
 defmodule Corex.Combobox.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, [:connect, :api]
 
   use Corex.Spec.Ignore,
@@ -27,16 +25,27 @@ defmodule Corex.Combobox.Connect do
 
   alias Corex.Selectors
 
-  alias Corex.Combobox.Translation, as: ComboboxTranslation
-
   alias Corex.Connect.ItemNav
 
   alias Phoenix.LiveView.JS
 
+  alias Corex.Combobox.Props
   alias Corex.ValueBinding
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    attrs = Spec.Dataset.write_merge("combobox", assigns, props_raw(assigns))
+
+    if Map.get(assigns, :form_field, false) do
+      Map.drop(attrs, ["data-name", "data-form"])
+    else
+      attrs
+    end
+  end
+
+  defp props_raw(assigns) do
     vlist = coerce_string_list(Map.get(assigns, :value))
     controlled = Map.get(assigns, :controlled, false)
     {value_str, default_value_str} = ValueBinding.list_pair(vlist, controlled)
@@ -45,9 +54,7 @@ defmodule Corex.Combobox.Connect do
       Map.get(assigns, :items_json) || Corex.Dataset.encode_json(Map.get(assigns, :items))
 
     base = %{
-      "id" => Map.get(assigns, :id),
       "data-items" => items_json,
-      "data-controlled" => presence_attr(controlled),
       "data-value" => value_str,
       "data-default-value" => default_value_str,
       "data-placeholder" => Map.get(assigns, :placeholder),
@@ -107,22 +114,8 @@ defmodule Corex.Combobox.Connect do
     end
   end
 
-  defp translation_json(assigns) do
-    case Map.get(assigns, :translation) do
-      %ComboboxTranslation{} = t ->
-        t
-        |> ComboboxTranslation.to_camel_map()
-        |> Enum.reject(fn {_, v} -> v in [nil, ""] end)
-        |> Map.new()
-        |> then(fn
-          m when map_size(m) == 0 -> nil
-          m -> Corex.Dataset.encode_json(m)
-        end)
-
-      _ ->
-        nil
-    end
-  end
+  defp translation_json(assigns),
+    do: Corex.Translation.dataset_json(Map.get(assigns, :translation))
 
   defp maybe_put_submit_name(attrs, nil), do: attrs
   defp maybe_put_submit_name(attrs, name), do: Map.put(attrs, "data-submit-name", name)
@@ -289,7 +282,7 @@ defmodule Corex.Combobox.Connect do
   def ignore_item_text(assigns) do
     val = item_value(Map.get(assigns, :item))
 
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("combobox", "itemText"),
+    JS.ignore_attributes(Spec.ignored_attrs("combobox", "itemText"),
       to: Selectors.css_id(Spec.id("combobox", :item_text, Map.put(assigns, :value, val)))
     )
   end
@@ -310,7 +303,7 @@ defmodule Corex.Combobox.Connect do
   def ignore_item_indicator(assigns) do
     val = item_value(Map.get(assigns, :item))
 
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("combobox", "itemIndicator"),
+    JS.ignore_attributes(Spec.ignored_attrs("combobox", "itemIndicator"),
       to: Selectors.css_id(Spec.id("combobox", :item_indicator, Map.put(assigns, :value, val)))
     )
   end

@@ -27,8 +27,6 @@ defmodule E2eWeb.Demos.NumberInputDemo do
     """
   end
 
-  def anatomy_minimal_quantity_code, do: minimal_code()
-
   def minimal_example(assigns) do
     ~H"""
     <.number_input id="number-input-anatomy-minimal" class="number-input" />
@@ -179,93 +177,6 @@ defmodule E2eWeb.Demos.NumberInputDemo do
         <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
         <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
       </.number_input>
-    </div>
-    """
-  end
-
-  def styling_variant_code do
-    triggers = styling_triggers_code()
-
-    """
-    <.number_input class="number-input" value="1">
-      <:label>Subtle (default)</:label>
-    #{triggers}
-    </.number_input>
-    <.number_input class="number-input ui-solid" value="1">
-      <:label>Solid</:label>
-    #{triggers}
-    </.number_input>
-
-    """
-  end
-
-  def styling_variant_example(assigns) do
-    _ = assigns
-
-    ~H"""
-    <div class="flex flex-wrap gap-space-xl items-start">
-      <.number_input id="number-input-style-variant-subtle" class="number-input" value="1">
-        <:label>Subtle (default)</:label>
-        <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
-        <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
-      </.number_input>
-      <.number_input
-        id="number-input-style-variant-solid"
-        class="number-input ui-solid"
-        value="1"
-      >
-        <:label>Solid</:label>
-        <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
-        <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
-      </.number_input>
-    </div>
-    """
-  end
-
-  def styling_variant_matrix_code do
-    triggers = styling_triggers_code()
-
-    for semantic <- DemoScales.styling_semantic_axis_steps("number-input"),
-        variant <- DemoScales.styling_variant_axis_steps("number-input") do
-      class =
-        DemoScales.join_matrix_modifiers("number-input", semantic.modifier, variant.modifier)
-
-      """
-      <.number_input class="#{class}" value="1">
-        <:label>#{semantic.label}</:label>
-      #{triggers}
-      </.number_input>
-      """
-    end
-    |> DemoScales.join_code()
-  end
-
-  def styling_variant_matrix_example(assigns) do
-    assigns =
-      assigns
-      |> assign(:matrix_semantics, DemoScales.styling_semantic_axis_steps("number-input"))
-      |> assign(:matrix_variants, DemoScales.styling_variant_axis_steps("number-input"))
-
-    ~H"""
-    <div class="w-full overflow-x-auto scrollbar scrollbar--sm">
-      <div class="grid grid-cols-4 gap-space items-start min-w-max">
-        <div :for={{semantic, semantic_index} <- Enum.with_index(@matrix_semantics)} class="contents">
-          <.number_input
-            :for={{variant, variant_index} <- Enum.with_index(@matrix_variants)}
-            id={"number-input-matrix-#{semantic_index}-#{variant_index}"}
-            class={
-              DemoScales.join_matrix_modifiers("number-input", semantic.modifier, variant.modifier)
-            }
-            value="1"
-          >
-            <:label>{semantic.label}</:label>
-            <:decrement_trigger>
-              <.heroicon name="hero-chevron-down" class="icon" />
-            </:decrement_trigger>
-            <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
-          </.number_input>
-        </div>
-      </div>
     </div>
     """
   end
@@ -454,194 +365,6 @@ defmodule E2eWeb.Demos.NumberInputDemo do
     """
   end
 
-  def api_binding_heex do
-    ~S"""
-    <.number_input
-      class="number-input"
-      on_value_change="number_input_api_binding"
-    >
-      <:label>Quantity</:label>
-      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
-      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
-    </.number_input>
-    """
-  end
-
-  def api_binding_elixir do
-    ~S"""
-    def handle_event("number_input_api_binding", %{"id" => id, "value" => value} = payload, socket) do
-      n = payload["valueAsNumber"]
-      {:noreply, socket}
-    end
-    """
-  end
-
-  def api_binding_example(assigns) do
-    ~H"""
-    <.number_input
-      id="number-input-api-binding"
-      class="number-input"
-      on_value_change="number_input_api_binding"
-    >
-      <:label>Quantity</:label>
-      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
-      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
-    </.number_input>
-    """
-  end
-
-  def api_client_heex do
-    ~S"""
-    <.number_input
-      class="number-input"
-      on_value_change_client="number-input-api-client-changed"
-    >
-      <:label>Quantity</:label>
-      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
-      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
-    </.number_input>
-    """
-  end
-
-  def api_client_js do
-    ~S"""
-    const el = document.getElementById("number-input-api-client");
-    el?.addEventListener("number-input-api-client-changed", (event) => {
-      console.log(event.detail);
-    });
-    """
-  end
-
-  def api_client_ts do
-    ~S"""
-    const el = document.getElementById("number-input-api-client");
-    el?.addEventListener("number-input-api-client-changed", (event: Event) => {
-      console.log((event as CustomEvent<{ value?: string; valueAsNumber?: number }>).detail);
-    });
-    """
-  end
-
-  def api_client_example(assigns) do
-    ~H"""
-    <.number_input
-      id="number-input-api-client"
-      class="number-input"
-      on_value_change_client="number-input-api-client-changed"
-    >
-      <:label>Quantity</:label>
-      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
-      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
-    </.number_input>
-    """
-  end
-
-  def api_server_note_heex do
-    ~S"""
-    <.number_input class="number-input" value="1">
-      <:label>Quantity</:label>
-      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
-      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
-    </.number_input>
-    """
-  end
-
-  def api_server_note_elixir do
-    ~S"""
-    # Initial value: uncontrolled value sets data-default-value for Zag defaultValue.
-    """
-  end
-
-  def api_server_note_example(assigns) do
-    ~H"""
-    <.number_input id="number-input-api-server-note" class="number-input" value="1">
-      <:label>Quantity</:label>
-      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
-      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
-    </.number_input>
-    """
-  end
-
-  def api_overview_code, do: api_binding_heex()
-  def api_overview_example(assigns), do: api_binding_example(assigns)
-
-  def api_set_value_client_binding_code do
-    ~S"""
-    <.action phx-click={Corex.NumberInput.set_value("number-input-api-set-client", 42)} class="button ui-size-sm">
-      Set 42
-    </.action>
-    <.number_input class="number-input" value="1">
-      <:label>Quantity</:label>
-      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
-      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
-    </.number_input>
-    """
-  end
-
-  def api_set_value_server_heex do
-    ~S"""
-    <.action phx-click="api_number_set_value_server" class="button ui-size-sm">
-      Set 99
-    </.action>
-    <.number_input class="number-input" value="1">
-      <:label>Quantity</:label>
-      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
-      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
-    </.number_input>
-    """
-  end
-
-  def api_set_value_server_elixir do
-    ~S"""
-    def handle_event("api_number_set_value_server", _params, socket) do
-      {:noreply, Corex.NumberInput.set_value(socket, "number-input-api-set-server", 99)}
-    end
-    """
-  end
-
-  def api_set_value_js_heex do
-    ~S"""
-    <.action
-      phx-click={JS.dispatch("corex:number-input:set-value",
-        to: "#number-input-api-set-js",
-        detail: %{value: 7},
-        bubbles: false
-      )}
-      class="button ui-size-sm"
-    >
-      Set 7
-    </.action>
-    <.number_input class="number-input" value="1">
-      <:label>Quantity</:label>
-      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
-      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
-    </.number_input>
-    """
-  end
-
-  def api_set_value_js_js do
-    ~S"""
-    const el = document.getElementById("number-input-api-set-js");
-    el?.dispatchEvent(
-      new CustomEvent("corex:number-input:set-value", {
-        bubbles: false,
-        detail: { value: 7 },
-      })
-    );
-    """
-  end
-
-  def api_set_value_js_ts do
-    ~S"""
-    const el: HTMLElement | null = document.getElementById("number-input-api-set-js");
-    el?.dispatchEvent(
-      new CustomEvent<{ value: number }>("corex:number-input:set-value", {
-        bubbles: false,
-        detail: { value: 7 },
-      })
-    );
-    """
-  end
-
   def api_set_value_client_binding_example(assigns) do
     ~H"""
     <div class="flex flex-wrap gap-space-sm mb-space-lg">
@@ -696,40 +419,6 @@ defmodule E2eWeb.Demos.NumberInputDemo do
     """
   end
 
-  def api_clear_client_binding_code do
-    ~S"""
-    <.action phx-click={Corex.NumberInput.clear_value("number-input-api-clear-client")} class="button ui-size-sm">
-      Clear
-    </.action>
-    <.number_input class="number-input" value="10">
-      <:label>Quantity</:label>
-      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
-      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
-    </.number_input>
-    """
-  end
-
-  def api_clear_server_heex do
-    ~S"""
-    <.action phx-click="api_number_clear_server" class="button ui-size-sm">
-      Clear
-    </.action>
-    <.number_input class="number-input" value="10">
-      <:label>Quantity</:label>
-      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
-      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
-    </.number_input>
-    """
-  end
-
-  def api_clear_server_elixir do
-    ~S"""
-    def handle_event("api_number_clear_server", _params, socket) do
-      {:noreply, Corex.NumberInput.clear_value(socket, "number-input-api-clear-server")}
-    end
-    """
-  end
-
   def api_clear_client_binding_example(assigns) do
     ~H"""
     <div class="flex flex-wrap gap-space-sm mb-space-lg">
@@ -760,21 +449,6 @@ defmodule E2eWeb.Demos.NumberInputDemo do
     """
   end
 
-  def api_commands_client_binding_code do
-    ~S"""
-    <.action phx-click={Corex.NumberInput.increment("number-input-api-cmd-client")} class="button ui-size-sm">+</.action>
-    <.action phx-click={Corex.NumberInput.decrement("number-input-api-cmd-client")} class="button ui-size-sm">−</.action>
-    <.action phx-click={Corex.NumberInput.set_to_min("number-input-api-cmd-client")} class="button ui-size-sm">Min</.action>
-    <.action phx-click={Corex.NumberInput.set_to_max("number-input-api-cmd-client")} class="button ui-size-sm">Max</.action>
-    <.action phx-click={Corex.NumberInput.focus("number-input-api-cmd-client")} class="button ui-size-sm">Focus</.action>
-    <.number_input class="number-input" min={0.0} max={10.0} step={1.0} value="5">
-      <:label>Quantity</:label>
-      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
-      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
-    </.number_input>
-    """
-  end
-
   def api_commands_client_binding_example(assigns) do
     ~H"""
     <div class="flex flex-wrap gap-space-sm mb-space-lg">
@@ -796,80 +470,6 @@ defmodule E2eWeb.Demos.NumberInputDemo do
       <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
       <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
     </.number_input>
-    """
-  end
-
-  def api_state_client_binding_code do
-    ~S"""
-    <.action phx-click={Corex.NumberInput.state("number-input-api-state-client")} class="button ui-size-sm">
-      Read state
-    </.action>
-    <.number_input class="number-input" value="3">
-      <:label>Quantity</:label>
-      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
-      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
-    </.number_input>
-    """
-  end
-
-  def api_state_server_heex do
-    ~S"""
-    <.action phx-click="api_number_state_server" class="button ui-size-sm">
-      Read state
-    </.action>
-    <.number_input class="number-input" value="8">
-      <:label>Quantity</:label>
-      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
-      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
-    </.number_input>
-    """
-  end
-
-  def api_state_server_elixir do
-    ~S"""
-    def handle_event("api_number_state_server", _params, socket) do
-      {:noreply, Corex.NumberInput.state(socket, "number-input-api-state-server")}
-    end
-    """
-  end
-
-  def api_state_client_js_heex do
-    ~S"""
-    <.action
-      phx-click={JS.dispatch("corex:number-input:state", to: "#number-input-api-state-js", detail: %{}, bubbles: false)}
-      class="button ui-size-sm"
-    >
-      Read state
-    </.action>
-    <.number_input class="number-input" value="4">
-      <:label>Quantity</:label>
-      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
-      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
-    </.number_input>
-    """
-  end
-
-  def api_state_client_js_js do
-    ~S"""
-    const el = document.getElementById("number-input-api-state-js");
-    el?.dispatchEvent(new CustomEvent("corex:number-input:state", { bubbles: false, detail: {} }));
-    """
-  end
-
-  def api_state_client_js_ts do
-    ~S"""
-    const el = document.getElementById("number-input-api-state-js");
-    el?.addEventListener("number-input-state", (event: Event) => {
-      const d = (event as CustomEvent<{
-        focused?: boolean;
-        invalid?: boolean;
-        empty?: boolean;
-        value?: string;
-        valueAsNumber?: number;
-      }>).detail;
-      console.log(d);
-    });
-    el?.dispatchEvent(new CustomEvent("corex:number-input:state", { bubbles: false, detail: {} }));
     """
   end
 
@@ -972,8 +572,6 @@ defmodule E2eWeb.Demos.NumberInputDemo do
     """
   end
 
-  def form_code, do: form_doc_controller_changeset_heex()
-
   def form_ecto do
     ~S"""
     defmodule MyApp.Forms.NumberInputForm do
@@ -1000,8 +598,6 @@ defmodule E2eWeb.Demos.NumberInputDemo do
     """
   end
 
-  def form_changeset_heex, do: form_doc_controller_changeset_heex()
-  def form_changeset_elixir, do: form_doc_controller_changeset_elixir()
   def form_validate_heex, do: form_doc_controller_validate_heex()
   def form_validate_elixir, do: form_doc_controller_validate_elixir()
   def form_native_heex, do: form_doc_native_heex()
@@ -1109,47 +705,6 @@ defmodule E2eWeb.Demos.NumberInputDemo do
     """
   end
 
-  def form_doc_controller_changeset_elixir do
-    ~S"""
-    def number_input_form_page(conn, _params) do
-      form =
-        MyApp.Forms.NumberInputForm.changeset(%MyApp.Forms.NumberInputForm{}, %{})
-        |> Phoenix.Component.to_form(as: :number_input_changeset, id: "number-input-changeset-form")
-
-      validate_form =
-        MyApp.Forms.NumberInputForm.changeset_validate(%MyApp.Forms.NumberInputForm{}, %{})
-        |> Phoenix.Component.to_form(as: :number_input_validate, id: "number-input-validate-form")
-
-      render(conn, :number_input_form_page, form: form, validate_form: validate_form)
-    end
-
-    def number_input_form_create(conn, %{"number_input_changeset" => params}) do
-      case MyApp.Forms.NumberInputForm.changeset(%MyApp.Forms.NumberInputForm{}, params) do
-        %Ecto.Changeset{valid?: true} = changeset ->
-          _data = Ecto.Changeset.apply_changes(changeset)
-          conn
-          |> put_flash(:info, "Saved")
-          |> redirect(to: ~p"/number-input/form#number-input-changeset-form")
-
-        changeset ->
-          changeset = Map.put(changeset, :action, :insert)
-
-          form =
-            Phoenix.Component.to_form(changeset,
-              as: :number_input_changeset,
-              id: "number-input-changeset-form"
-            )
-
-          validate_form =
-            MyApp.Forms.NumberInputForm.changeset_validate(%MyApp.Forms.NumberInputForm{}, %{})
-            |> Phoenix.Component.to_form(as: :number_input_validate, id: "number-input-validate-form")
-
-          render(conn, :number_input_form_page, form: form, validate_form: validate_form)
-      end
-    end
-    """
-  end
-
   def form_doc_controller_validate_heex do
     form_doc_controller_changeset_heex()
     |> String.replace("number-input-changeset", "number-input-validate")
@@ -1220,39 +775,6 @@ defmodule E2eWeb.Demos.NumberInputDemo do
 
   def form_native_elixir, do: form_doc_controller_native_elixir()
 
-  def form_preview_controller_changeset(assigns) do
-    ~H"""
-    <.form
-      :let={f}
-      for={@form}
-      action={~p"/number-input/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.number_input
-        field={f[:value]}
-        id="number-input-changeset-field"
-        class="number-input"
-      >
-        <:label>Value</:label>
-        <:decrement_trigger>
-          <.heroicon name="hero-chevron-down" class="icon" />
-        </:decrement_trigger>
-        <:increment_trigger>
-          <.heroicon name="hero-chevron-up" class="icon" />
-        </:increment_trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.number_input>
-      <.action type="submit" id="number-input-changeset-submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
   def form_preview_controller_validate(assigns) do
     ~H"""
     <.form
@@ -1318,65 +840,6 @@ defmodule E2eWeb.Demos.NumberInputDemo do
     """
   end
 
-  def form_doc_live_changeset_heex do
-    ~S"""
-    <.form for={@form} phx-change="validate" phx-submit="save"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.number_input field={@form[:value]} class="number-input">
-        <:label>Value</:label>
-        <:decrement_trigger>
-          <.heroicon name="hero-chevron-down" class="icon" />
-        </:decrement_trigger>
-        <:increment_trigger>
-          <.heroicon name="hero-chevron-up" class="icon" />
-        </:increment_trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.number_input>
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  def form_doc_live_changeset_elixir do
-    ~S"""
-    def handle_event("validate", %{"number_input_changeset" => params}, socket) do
-      changeset =
-        %MyApp.Forms.NumberInputForm{}
-        |> MyApp.Forms.NumberInputForm.changeset(params)
-        |> Map.put(:action, :validate)
-
-      {:noreply,
-       assign(socket, :form, Phoenix.Component.to_form(changeset,
-         action: :validate,
-         as: :number_input_changeset,
-         id: "number-input-live-changeset-form"
-       ))}
-    end
-
-    def handle_event("save", %{"number_input_changeset" => params}, socket) do
-      case MyApp.Forms.NumberInputForm.changeset(%MyApp.Forms.NumberInputForm{}, params) do
-        %Ecto.Changeset{valid?: true} = changeset ->
-          data = Ecto.Changeset.apply_changes(changeset)
-          {:noreply, put_flash(socket, :info, "Submitted: #{inspect(data.value)}")}
-
-        %Ecto.Changeset{} = changeset ->
-          {:noreply,
-           assign(socket, :form, Phoenix.Component.to_form(changeset,
-             action: :insert,
-             as: :number_input_changeset,
-             id: "number-input-live-changeset-form"
-           ))}
-      end
-    end
-    """
-  end
-
   def form_doc_live_validate_heex do
     ~S"""
     <.form
@@ -1400,76 +863,6 @@ defmodule E2eWeb.Demos.NumberInputDemo do
         </:error>
       </.number_input>
       <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  def form_doc_live_validate_elixir do
-    ~S"""
-    def handle_event("validate_strict", %{"number_input_validate" => params}, socket) do
-      changeset =
-        %MyApp.Forms.NumberInputForm{}
-        |> MyApp.Forms.NumberInputForm.changeset_validate(params)
-        |> Map.put(:action, :validate)
-
-      {:noreply,
-       assign(socket, :strict_form, Phoenix.Component.to_form(changeset,
-         action: :validate,
-         as: :number_input_validate,
-         id: "number-input-live-validate-form"
-       ))}
-    end
-
-    def handle_event("save_strict", %{"number_input_validate" => params}, socket) do
-      case MyApp.Forms.NumberInputForm.changeset_validate(%MyApp.Forms.NumberInputForm{}, params) do
-        %Ecto.Changeset{valid?: true} = changeset ->
-          data = Ecto.Changeset.apply_changes(changeset)
-          {:noreply, put_flash(socket, :info, "Submitted (strict): #{inspect(data.value)}")}
-
-        %Ecto.Changeset{} = changeset ->
-          {:noreply,
-           assign(socket, :strict_form, Phoenix.Component.to_form(changeset,
-             action: :insert,
-             as: :number_input_validate,
-             id: "number-input-live-validate-form"
-           ))}
-      end
-    end
-    """
-  end
-
-  def form_preview_live_changeset(assigns) do
-    ~H"""
-    <.form
-      for={@form}
-      phx-change="validate"
-      phx-submit="save"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.number_input
-        field={@form[:value]}
-        id="number-input-live-changeset-field"
-        class="number-input"
-      >
-        <:label>Value</:label>
-        <:decrement_trigger>
-          <.heroicon name="hero-chevron-down" class="icon" />
-        </:decrement_trigger>
-        <:increment_trigger>
-          <.heroicon name="hero-chevron-up" class="icon" />
-        </:increment_trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.number_input>
-      <.action
-        type="submit"
-        id="number-input-form-live-changeset-submit"
-        class="button ui-accent"
-      >
         Submit
       </.action>
     </.form>
@@ -1662,6 +1055,207 @@ defmodule E2eWeb.Demos.NumberInputDemo do
         end
       end
     end
+    """
+  end
+
+  def api_clear_client_binding_code do
+    ~S"""
+    <.action phx-click={Corex.NumberInput.clear_value("number-input-api-clear-client")} class="button ui-size-sm">
+      Clear
+    </.action>
+    <.number_input class="number-input" value="10">
+      <:label>Quantity</:label>
+      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
+      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
+    </.number_input>
+    """
+  end
+
+  def api_clear_server_elixir do
+    ~S"""
+    def handle_event("api_number_clear_server", _params, socket) do
+      {:noreply, Corex.NumberInput.clear_value(socket, "number-input-api-clear-server")}
+    end
+    """
+  end
+
+  def api_clear_server_heex do
+    ~S"""
+    <.action phx-click="api_number_clear_server" class="button ui-size-sm">
+      Clear
+    </.action>
+    <.number_input class="number-input" value="10">
+      <:label>Quantity</:label>
+      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
+      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
+    </.number_input>
+    """
+  end
+
+  def api_commands_client_binding_code do
+    ~S"""
+    <.action phx-click={Corex.NumberInput.increment("number-input-api-cmd-client")} class="button ui-size-sm">+</.action>
+    <.action phx-click={Corex.NumberInput.decrement("number-input-api-cmd-client")} class="button ui-size-sm">−</.action>
+    <.action phx-click={Corex.NumberInput.set_to_min("number-input-api-cmd-client")} class="button ui-size-sm">Min</.action>
+    <.action phx-click={Corex.NumberInput.set_to_max("number-input-api-cmd-client")} class="button ui-size-sm">Max</.action>
+    <.action phx-click={Corex.NumberInput.focus("number-input-api-cmd-client")} class="button ui-size-sm">Focus</.action>
+    <.number_input class="number-input" min={0.0} max={10.0} step={1.0} value="5">
+      <:label>Quantity</:label>
+      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
+      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
+    </.number_input>
+    """
+  end
+
+  def api_set_value_client_binding_code do
+    ~S"""
+    <.action phx-click={Corex.NumberInput.set_value("number-input-api-set-client", 42)} class="button ui-size-sm">
+      Set 42
+    </.action>
+    <.number_input class="number-input" value="1">
+      <:label>Quantity</:label>
+      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
+      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
+    </.number_input>
+    """
+  end
+
+  def api_set_value_js_heex do
+    ~S"""
+    <.action
+      phx-click={JS.dispatch("corex:number-input:set-value",
+        to: "#number-input-api-set-js",
+        detail: %{value: 7},
+        bubbles: false
+      )}
+      class="button ui-size-sm"
+    >
+      Set 7
+    </.action>
+    <.number_input class="number-input" value="1">
+      <:label>Quantity</:label>
+      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
+      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
+    </.number_input>
+    """
+  end
+
+  def api_set_value_js_js do
+    ~S"""
+    const el = document.getElementById("number-input-api-set-js");
+    el?.dispatchEvent(
+      new CustomEvent("corex:number-input:set-value", {
+        bubbles: false,
+        detail: { value: 7 },
+      })
+    );
+    """
+  end
+
+  def api_set_value_js_ts do
+    ~S"""
+    const el: HTMLElement | null = document.getElementById("number-input-api-set-js");
+    el?.dispatchEvent(
+      new CustomEvent<{ value: number }>("corex:number-input:set-value", {
+        bubbles: false,
+        detail: { value: 7 },
+      })
+    );
+    """
+  end
+
+  def api_set_value_server_elixir do
+    ~S"""
+    def handle_event("api_number_set_value_server", _params, socket) do
+      {:noreply, Corex.NumberInput.set_value(socket, "number-input-api-set-server", 99)}
+    end
+    """
+  end
+
+  def api_set_value_server_heex do
+    ~S"""
+    <.action phx-click="api_number_set_value_server" class="button ui-size-sm">
+      Set 99
+    </.action>
+    <.number_input class="number-input" value="1">
+      <:label>Quantity</:label>
+      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
+      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
+    </.number_input>
+    """
+  end
+
+  def api_state_client_binding_code do
+    ~S"""
+    <.action phx-click={Corex.NumberInput.state("number-input-api-state-client")} class="button ui-size-sm">
+      Read state
+    </.action>
+    <.number_input class="number-input" value="3">
+      <:label>Quantity</:label>
+      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
+      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
+    </.number_input>
+    """
+  end
+
+  def api_state_client_js_heex do
+    ~S"""
+    <.action
+      phx-click={JS.dispatch("corex:number-input:state", to: "#number-input-api-state-js", detail: %{}, bubbles: false)}
+      class="button ui-size-sm"
+    >
+      Read state
+    </.action>
+    <.number_input class="number-input" value="4">
+      <:label>Quantity</:label>
+      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
+      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
+    </.number_input>
+    """
+  end
+
+  def api_state_client_js_js do
+    ~S"""
+    const el = document.getElementById("number-input-api-state-js");
+    el?.dispatchEvent(new CustomEvent("corex:number-input:state", { bubbles: false, detail: {} }));
+    """
+  end
+
+  def api_state_client_js_ts do
+    ~S"""
+    const el = document.getElementById("number-input-api-state-js");
+    el?.addEventListener("number-input-state", (event: Event) => {
+      const d = (event as CustomEvent<{
+        focused?: boolean;
+        invalid?: boolean;
+        empty?: boolean;
+        value?: string;
+        valueAsNumber?: number;
+      }>).detail;
+      console.log(d);
+    });
+    el?.dispatchEvent(new CustomEvent("corex:number-input:state", { bubbles: false, detail: {} }));
+    """
+  end
+
+  def api_state_server_elixir do
+    ~S"""
+    def handle_event("api_number_state_server", _params, socket) do
+      {:noreply, Corex.NumberInput.state(socket, "number-input-api-state-server")}
+    end
+    """
+  end
+
+  def api_state_server_heex do
+    ~S"""
+    <.action phx-click="api_number_state_server" class="button ui-size-sm">
+      Read state
+    </.action>
+    <.number_input class="number-input" value="8">
+      <:label>Quantity</:label>
+      <:decrement_trigger><.heroicon name="hero-chevron-down" class="icon" /></:decrement_trigger>
+      <:increment_trigger><.heroicon name="hero-chevron-up" class="icon" /></:increment_trigger>
+    </.number_input>
     """
   end
 end

@@ -87,5 +87,79 @@
       },
       "id": "{{id}}:close-trigger"
     }
+  },
+  "props": {
+    "announce": {
+      "attr": "announce",
+      "kind": "string",
+      "assign": "announce"
+    },
+    "closable": {
+      "attr": "closable",
+      "kind": "boolean",
+      "assign": "closable",
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "duration": {
+      "attr": "duration",
+      "kind": "number",
+      "assign": "duration",
+      "default": 0
+    },
+    "gap": {
+      "attr": "gap",
+      "kind": "number",
+      "assign": "gap",
+      "default": 0
+    },
+    "index": {
+      "attr": "index",
+      "kind": "number",
+      "assign": "index",
+      "default": 0
+    },
+    "priority": {
+      "attr": "priority",
+      "kind": "number",
+      "assign": "priority",
+      "default": 0
+    },
+    "removeDelay": {
+      "attr": "removeDelay",
+      "kind": "number",
+      "assign": "remove_delay",
+      "default": 0
+    }
+  },
+  "commands": {
+    "create": {
+      "api": "create",
+      "payload": [
+        "toast"
+      ]
+    },
+    "update": {
+      "api": "update",
+      "payload": [
+        "toast"
+      ]
+    },
+    "remove": {
+      "api": "remove",
+      "payload": [
+        "id"
+      ]
+    },
+    "dismiss": {
+      "api": "dismiss",
+      "payload": [
+        "id"
+      ]
+    }
   }
 }

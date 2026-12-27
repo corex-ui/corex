@@ -70,12 +70,16 @@ defmodule E2eWeb.TreeViewApiLive do
     {:noreply, Corex.TreeView.value(socket, @id_get_sel_server, respond_to: :client)}
   end
 
-  def handle_event("tree_view_expanded_value_response", %{"id" => id, "value" => value}, socket)
+  def handle_event(
+        "corex:tree-view:expanded-value-response",
+        %{"id" => id, "value" => value},
+        socket
+      )
       when id in @read_expanded_ids do
     {:noreply, toast_expanded_value(socket, id, value)}
   end
 
-  def handle_event("tree_view_value_response", %{"id" => id, "value" => value}, socket)
+  def handle_event("corex:tree-view:value-response", %{"id" => id, "value" => value}, socket)
       when id in @read_selected_ids do
     {:noreply, toast_selected_value(socket, id, value)}
   end
@@ -86,7 +90,7 @@ defmodule E2eWeb.TreeViewApiLive do
     Corex.Toast.create(
       socket,
       "layout-toast",
-      "tree_view_expanded_value_response",
+      "corex:tree-view:expanded-value-response",
       desc,
       :info,
       duration: 5000
@@ -99,7 +103,7 @@ defmodule E2eWeb.TreeViewApiLive do
     Corex.Toast.create(
       socket,
       "layout-toast",
-      "tree_view_value_response",
+      "corex:tree-view:value-response",
       desc,
       :info,
       duration: 5000

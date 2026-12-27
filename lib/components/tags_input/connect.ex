@@ -1,7 +1,5 @@
 defmodule Corex.TagsInput.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, [:connect, :api]
 
   use Corex.Spec.Ignore,
@@ -19,10 +17,9 @@ defmodule Corex.TagsInput.Connect do
 
   alias Corex.Selectors
 
-  alias Corex.TagsInput.Translation, as: TagsInputTranslation
-
   alias Corex.FormField
 
+  alias Corex.TagsInput.Props
   alias Phoenix.LiveView.JS
 
   @spec tag_item_dom_id(String.t(), String.t(), non_neg_integer()) :: String.t()
@@ -55,7 +52,7 @@ defmodule Corex.TagsInput.Connect do
   end
 
   def ignore_ssr_item(a) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("tags-input", "item"),
+    JS.ignore_attributes(Spec.ignored_attrs("tags-input", "item"),
       to: Selectors.css_id(ssr_item_row_id(a.root_id, a.index))
     )
   end
@@ -73,7 +70,7 @@ defmodule Corex.TagsInput.Connect do
   end
 
   def ignore_ssr_item_preview(a) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("tags-input", "itemPreview"),
+    JS.ignore_attributes(Spec.ignored_attrs("tags-input", "itemPreview"),
       to: Selectors.css_id(tag_item_dom_id(a.root_id, a.value, a.index))
     )
   end
@@ -92,7 +89,7 @@ defmodule Corex.TagsInput.Connect do
   end
 
   def ignore_ssr_item_text(a) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("tags-input", "itemText"),
+    JS.ignore_attributes(Spec.ignored_attrs("tags-input", "itemText"),
       to: Selectors.css_id(tag_text_dom_id(a.root_id, a.index))
     )
   end
@@ -120,7 +117,7 @@ defmodule Corex.TagsInput.Connect do
   end
 
   def ignore_ssr_item_remove_trigger(a) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("tags-input", "itemRemoveTrigger"),
+    JS.ignore_attributes(Spec.ignored_attrs("tags-input", "itemRemoveTrigger"),
       to: Selectors.css_id(tag_delete_dom_id(a.root_id, a.value, a.index))
     )
   end
@@ -148,15 +145,21 @@ defmodule Corex.TagsInput.Connect do
     do: Map.put(attrs, "aria-label", label)
 
   def ignore_ssr_item_input(a) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("tags-input", "itemInput"),
+    JS.ignore_attributes(Spec.ignored_attrs("tags-input", "itemInput"),
       to: Selectors.css_id(tag_input_dom_id(a.root_id, a.value, a.index))
     )
   end
 
   defp tags_json(tags) when is_list(tags), do: Corex.Dataset.encode_json(coerce_string_list(tags))
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("tags-input", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     value = coerce_string_list(Map.get(assigns, :value))
 
     assigns
@@ -217,22 +220,8 @@ defmodule Corex.TagsInput.Connect do
   defp put_data_editable(attrs, false), do: Map.put(attrs, "data-editable", "false")
   defp put_data_editable(attrs, _), do: attrs
 
-  defp translation_json(assigns) do
-    case Map.get(assigns, :translation) do
-      %TagsInputTranslation{} = t ->
-        t
-        |> TagsInputTranslation.to_camel_map()
-        |> Enum.reject(fn {_, v} -> v in [nil, ""] end)
-        |> Map.new()
-        |> then(fn
-          m when map_size(m) == 0 -> nil
-          m -> Corex.Dataset.encode_json(m)
-        end)
-
-      _ ->
-        nil
-    end
-  end
+  defp translation_json(assigns),
+    do: Corex.Translation.dataset_json(Map.get(assigns, :translation))
 
   @spec root(map()) :: map()
   def root(assigns) do

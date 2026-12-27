@@ -1,23 +1,26 @@
 import {
   trackDrag
-} from "./chunks/chunk-IIFX4CRV.mjs";
-import "./chunks/chunk-XWSQJ2K6.mjs";
-import "./chunks/chunk-OVJO4I7W.mjs";
+} from "./chunks/chunk-OQYR57F5.mjs";
+import "./chunks/chunk-5NMYTOUX.mjs";
+import "./chunks/chunk-3VWX5LGG.mjs";
 import {
   trackPersistentLayer
-} from "./chunks/chunk-MS556G77.mjs";
-import "./chunks/chunk-QW53NIRO.mjs";
+} from "./chunks/chunk-XZWD6BGR.mjs";
+import "./chunks/chunk-W7YX3QUV.mjs";
 import {
   createLiveRegion
-} from "./chunks/chunk-LOSW7PLQ.mjs";
+} from "./chunks/chunk-N7RO4C6C.mjs";
+import {
+  performRedirect
+} from "./chunks/chunk-ORB3TABY.mjs";
 import {
   canScrollWithFinger
-} from "./chunks/chunk-LGQNYI4H.mjs";
-import "./chunks/chunk-IAMLXHUD.mjs";
-import "./chunks/chunk-WRY7JOVA.mjs";
+} from "./chunks/chunk-PQ7TNQFE.mjs";
+import "./chunks/chunk-CP6JUCUQ.mjs";
+import "./chunks/chunk-PXDJQMJH.mjs";
 import {
   resizeObserverBorderBox
-} from "./chunks/chunk-PQOQYG4U.mjs";
+} from "./chunks/chunk-WHJHXKLB.mjs";
 import {
   AnimationFrame,
   AnimationFrameTimeout,
@@ -33,7 +36,6 @@ import {
   corexPart,
   createAnatomy,
   createSharedMutationObserver,
-  createZagLiveHook,
   dataAttr,
   ensureProps,
   generateId,
@@ -57,8 +59,10 @@ import {
   setup,
   toPx,
   uuid,
-  warn
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  warn,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+toast@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/toast/dist/toast.anatomy.mjs
 var anatomy = createAnatomy("toast").parts("group", "root", "content", "title", "description", "actionTrigger", "closeTrigger");
@@ -1902,6 +1906,30 @@ var group = {
 
 // components/toast.ts
 var toastParts = anatomy.build();
+var DEFAULT_TOAST_ITEM_MARKUP = `
+  <span data-toast-ghost-before></span>
+  <div data-toast-content>
+    <div data-toast-progressbar></div>
+    <div data-toast-header>
+      <div data-toast-loading-spinner style="display: none;"></div>
+      <div data-toast-title></div>
+      <button type="button" data-toast-close-trigger></button>
+    </div>
+    <div data-toast-description></div>
+    <div data-toast-actions>
+      <button type="button" data-toast-action-trigger hidden></button>
+    </div>
+  </div>
+  <span data-toast-ghost-after></span>
+`;
+function mountToastItemMarkup(el) {
+  const host = el.closest('[phx-hook="Toast"]') ?? el.parentElement?.parentElement;
+  const template = host?.querySelector("[data-toast-item-template]");
+  if (cloneTemplateChildren(template, el)) return;
+  const fallback = document.createElement("div");
+  fallback.innerHTML = DEFAULT_TOAST_ITEM_MARKUP;
+  cloneTemplateChildren(fallback, el);
+}
 function actionClassTokens(action) {
   if (action == null || typeof action !== "object") return [];
   const cn = action.className;
@@ -1926,24 +1954,7 @@ var ToastItem = class extends Component {
     this.showLoading = props.meta?.loading === true;
     this.hadAction = Boolean(props.action?.label);
     this.el.setAttribute(toastParts.root.attr, this.machine.scope.id ?? "");
-    this.el.innerHTML = `
-      <span data-toast-ghost-before></span>
-
-      <div data-toast-content>
-        <div data-toast-progressbar></div>
-        <div data-toast-header>
-          <div data-toast-loading-spinner style="display: none;"></div>
-          <div data-toast-title></div>
-          <button type="button" data-toast-close-trigger></button>
-        </div>
-        <div data-toast-description></div>
-        <div data-toast-actions>
-          <button type="button" data-toast-action-trigger hidden></button>
-        </div>
-      </div>
-
-      <span data-toast-ghost-after></span>
-    `;
+    mountToastItemMarkup(this.el);
     this.parts = {
       title: this.el.querySelector(partSelector(toastParts.title)),
       description: this.el.querySelector(partSelector(toastParts.description)),
@@ -1960,7 +1971,7 @@ var ToastItem = class extends Component {
     return super.updateProps(props);
   }
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("toast", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -2067,7 +2078,7 @@ var ToastGroup = class extends Component {
     })();
   }
   initMachine(props) {
-    return new VanillaMachine(group.machine, props);
+    return new VanillaMachine(group.machine, withSpecIds("toast", props));
   }
   initApi() {
     return this.zagConnect(group.connect);
@@ -2166,22 +2177,21 @@ function getToastStore(groupId) {
 function asRecord(v) {
   return v != null && typeof v === "object" && !Array.isArray(v) ? v : {};
 }
-function parseSingleExecJsEffect(raw) {
-  const o = asRecord(raw);
-  if (o.kind !== "exec_js") return null;
-  const encoded = o.encoded;
-  if (typeof encoded !== "string" || encoded.length === 0) return null;
-  return encoded;
-}
 function parseServerActionSpec(raw) {
   const o = asRecord(raw);
   const label = o.label;
   if (typeof label !== "string" || label.length === 0) return null;
-  const effectsRaw = o.effects;
-  if (!Array.isArray(effectsRaw) || effectsRaw.length !== 1) return null;
-  const encoded = parseSingleExecJsEffect(effectsRaw[0]);
-  if (encoded == null) return null;
-  const spec = { label, encoded };
+  const spec = { label };
+  const event = o.event;
+  if (typeof event === "string" && event.trim()) spec.event = event.trim();
+  if (o.value != null && typeof o.value === "object" && !Array.isArray(o.value)) {
+    spec.value = o.value;
+  }
+  const to = o.to;
+  if (typeof to === "string" && to.trim()) spec.to = to.trim();
+  if (o.mode === "navigate" || o.mode === "patch") spec.mode = o.mode;
+  if (o.dismiss === true || o.dismiss === "true") spec.dismiss = true;
+  if (!spec.event && !spec.to && !spec.dismiss) return null;
   const className = o.class;
   if (typeof className === "string" && className.trim()) {
     spec.className = className.trim();
@@ -2191,15 +2201,16 @@ function parseServerActionSpec(raw) {
   }
   return spec;
 }
-function parseDomActionSpec(_raw) {
-  return null;
-}
 var parseActionSpec = parseServerActionSpec;
-function buildZagAction(spec, rt) {
+function buildZagAction(spec, rt, toastId) {
   const action = {
     label: spec.label,
     onClick: () => {
-      rt.execJs(spec.encoded);
+      if (spec.event) rt.pushEvent(spec.event, spec.value ?? {});
+      if (spec.dismiss) rt.dismiss(toastId);
+      if (spec.to) {
+        performRedirect({ destination: spec.to, mode: spec.mode ?? "patch" }, rt.redirectCtx);
+      }
     }
   };
   if (spec.className) action.className = spec.className;
@@ -2263,19 +2274,21 @@ function parseToastDuration(duration) {
   if (typeof duration === "string") return parseInt(duration, 10) || void 0;
   return duration;
 }
-function buildRuntime(self) {
+function buildRuntime(self, groupId) {
   return {
     pushEvent: (event, payload) => {
       self.pushEvent(event, payload ?? {});
     },
-    execJs: (encoded) => {
-      self.js().exec(encoded);
+    dismiss: (id) => {
+      getToastStore(groupId)?.dismiss(id);
     },
     redirectCtx: { liveSocket: self.liveSocket }
   };
 }
-var ToastHook = createZagLiveHook({
+var ToastHook = zagHook({
   key: "toastGroup",
+  scope: "toast",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     if (!el.id) {
@@ -2314,19 +2327,20 @@ var ToastHook = createZagLiveHook({
       offsets: parseOffsets(getString(el, "offset")),
       pauseOnPageIdle: getBoolean(el, "pauseOnPageIdle")
     });
-    const rt = buildRuntime(hook);
+    const rt = buildRuntime(hook, hook.groupId);
     const buildCreateOptions = (payload, trusted) => {
-      const spec = trusted ? parseServerActionSpec(payload.action) : parseDomActionSpec(payload.action);
+      const spec = trusted ? parseServerActionSpec(payload.action) : null;
+      const id = payload.id || generateId(void 0, "toast");
       const base = {
         title: payload.title ?? "",
         description: payload.description,
         type: payload.type || "info",
-        id: payload.id || generateId(void 0, "toast"),
+        id,
         duration: parseDuration(payload.duration),
         ...loadingMeta(payload.loading)
       };
       if (spec) {
-        base.action = buildZagAction(spec, rt);
+        base.action = buildZagAction(spec, rt, id);
       }
       const pr = parsePriority(payload.priority);
       if (pr !== void 0) base.priority = pr;
@@ -2343,9 +2357,9 @@ var ToastHook = createZagLiveHook({
       } else if (payload.loading === false || payload.loading === "false") {
         patch.meta = { loading: false };
       }
-      const spec = trusted ? parseServerActionSpec(payload.action) : parseDomActionSpec(payload.action);
+      const spec = trusted ? parseServerActionSpec(payload.action) : null;
       if (spec) {
-        patch.action = buildZagAction(spec, rt);
+        patch.action = buildZagAction(spec, rt, payload.id);
       } else if (payload.action === null) {
         patch.action = void 0;
       }
@@ -2394,10 +2408,10 @@ var ToastHook = createZagLiveHook({
         console.error("Failed to update toast:", error);
       }
     };
-    server.add("toast_create", (payload) => createToast(payload, true));
-    server.add("toast_update", (payload) => updateToast(payload, true));
-    server.add("toast_dismiss", handleDismissPayload);
-    server.add("toast_remove", handleRemovePayload);
+    server.add("corex:toast:create", (payload) => createToast(payload, true));
+    server.add("corex:toast:update", (payload) => updateToast(payload, true));
+    server.add("corex:toast:dismiss", handleDismissPayload);
+    server.add("corex:toast:remove", handleRemovePayload);
     dom.add(
       "corex:toast:create",
       (event) => createToast(event.detail, false)
@@ -2420,7 +2434,5 @@ var ToastHook = createZagLiveHook({
 export {
   ToastHook as Toast,
   parseActionSpec,
-  parseDomActionSpec,
-  parseServerActionSpec,
-  parseSingleExecJsEffect
+  parseServerActionSpec
 };

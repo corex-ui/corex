@@ -1,21 +1,9 @@
 import "./chunks/chunk-EC2CDZ7M.mjs";
-import "./chunks/chunk-CGXNHQNC.mjs";
-import {
-  bindOpen,
-  readUpdatedOpen
-} from "./chunks/chunk-DZOOJE2X.mjs";
+import "./chunks/chunk-MEY7FCK6.mjs";
 import {
   getTabbables
-} from "./chunks/chunk-WRY7JOVA.mjs";
-import "./chunks/chunk-SI5TSDRV.mjs";
-import "./chunks/chunk-PQOQYG4U.mjs";
-import {
-  createValueEmitter,
-  idMatches,
-  notifyChange,
-  parseRespondTo,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-PXDJQMJH.mjs";
+import "./chunks/chunk-WHJHXKLB.mjs";
 import {
   AnimationFrame,
   Component,
@@ -26,19 +14,19 @@ import {
   createAnatomy,
   createMachine,
   createSharedMutationObserver,
-  createZagLiveHook,
   dataAttr,
-  getBoolean,
   getComputedStyle,
-  getDir,
   getEventTarget,
   getString,
   nextTick,
+  notifyChange,
   raf,
   setAttribute,
   setStyle,
-  toPx
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  toPx,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+collapsible@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/collapsible/dist/collapsible.anatomy.mjs
 var anatomy = createAnatomy("collapsible").parts("root", "trigger", "content", "indicator");
@@ -458,7 +446,7 @@ function setMeasuredSize({ context, scope }) {
 var parts2 = anatomy.build();
 var Collapsible = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("collapsible", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -490,18 +478,14 @@ function openChangePayload(el, details) {
     open: details.open
   };
 }
-var CollapsibleHook = createZagLiveHook({
+var CollapsibleHook = zagHook({
+  scope: "collapsible",
   key: "collapsible",
-  controlledKeys: ["open"],
-  mount(hook, { dom, server }) {
-    const el = hook.el;
+  component: Collapsible,
+  props(el, hook) {
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
-    const collapsible = new Collapsible(el, {
-      id: el.id,
-      ...bindOpen(el),
-      disabled: getBoolean(el, "disabled"),
-      dir: getDir(el),
+    return {
       onOpenChange: (details) => {
         notifyChange({
           el,
@@ -512,43 +496,7 @@ var CollapsibleHook = createZagLiveHook({
           clientEventName: getString(el, "onOpenChangeClient")
         });
       }
-    });
-    const emitOpen = createValueEmitter(
-      { el, pushEvent, canPushServer: canPush },
-      {
-        getPayload: () => ({
-          id: el.id,
-          open: collapsible.api.open,
-          disabled: collapsible.api.disabled
-        }),
-        serverEventName: "collapsible_open_response",
-        domEventName: "collapsible-open"
-      }
-    );
-    dom.add("corex:collapsible:set-open", (event) => {
-      collapsible.api.setOpen(event.detail.open);
-    });
-    dom.add("corex:collapsible:open", (event) => {
-      emitOpen(parseRespondTo(event.detail));
-    });
-    server.add("collapsible_set_open", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      collapsible.api.setOpen(payload.open);
-    });
-    server.add("collapsible_open", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      emitOpen(parseRespondTo(payload));
-    });
-    return collapsible;
-  },
-  update(hook, collapsible) {
-    const openPatch = readUpdatedOpen(hook.el, hook.beforeAttrs);
-    collapsible.updateProps({
-      id: hook.el.id,
-      ...openPatch,
-      disabled: getBoolean(hook.el, "disabled"),
-      dir: getDir(hook.el)
-    });
+    };
   }
 });
 export {

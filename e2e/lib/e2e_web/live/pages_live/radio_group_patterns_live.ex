@@ -82,7 +82,6 @@ defmodule E2eWeb.RadioGroupPatternsLive do
               class="radio-group"
               items={Demo.items_for_preview()}
               value={@value}
-              controlled
               on_value_change="patterns_radio_value"
             >
               <:label>Choose one</:label>
@@ -125,7 +124,6 @@ defmodule E2eWeb.RadioGroupPatternsLive do
                 class="radio-group"
                 items={@items}
                 value={@dynamic_value}
-                controlled
                 on_value_change="patterns_dynamic_value"
               >
                 <:label>Choose one</:label>

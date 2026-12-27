@@ -1,20 +1,11 @@
 defmodule Corex.Tabs do
   @moduledoc ~S'''
   Tabs for Phoenix LiveView. Behavior follows [Zag.js Tabs](https://zagjs.com/components/react/tabs).
+
   ## Anatomy
 
-  <!-- tabs-open -->
-
-  ### Basic
-
-  You can use `Corex.Content.new/1` to create a list of content items.
-
-  The `value` for each item is optional and will be auto-generated if not provided.
-
-  You can specify `disabled` for each item.
-
   ```heex
-  <.tabs
+  <.tabs id="tabs-1"
     class="tabs"
     items={Corex.Content.new([
       [label: "Lorem", content: "Consectetur adipiscing elit. Sed sodales ullamcorper tristique."],
@@ -24,182 +15,8 @@ defmodule Corex.Tabs do
   />
   ```
 
-  ### With indicator
-
-  Set the boolean `indicator` attribute to render the single shared item indicator (Zag) after the tab triggers.
-
-  ```heex
-  <.tabs
-    class="tabs"
-    indicator
-    items={Corex.Content.new([
-      [value: "lorem", label: "Lorem", content: "Consectetur adipiscing elit. Sed sodales ullamcorper tristique."],
-      [label: "Duis", content: "Nullam eget vestibulum ligula, at interdum tellus."],
-      [value: "donec", label: "Donec", content: "Congue molestie ipsum gravida a. Sed ac eros luctus."]
-    ])}
-  >
-  </.tabs>
-  ```
-
-  ### Custom
-
-  Use `:trigger` and `:content` together to fully customize how each item is rendered. Render icons or extras inside each `:trigger` slot. Use `:let={item}` on slots to access the item and its `data` (including `meta` for per-item customization). Use `tabs_indicator` once inside `tabs_list` when you need the shared indicator in compound mode.
-
-  ```heex
-  <.tabs
-    class="tabs"
-    value="lorem"
-    items={Corex.Content.new([
-      [value: "lorem", label: "Lorem", content: "Consectetur adipiscing elit. Sed sodales ullamcorper tristique.", meta: %{indicator: "hero-chevron-right"}],
-      [label: "Duis", content: "Nullam eget vestibulum ligula, at interdum tellus.", meta: %{indicator: "hero-chevron-right"}],
-      [value: "donec", label: "Donec", content: "Congue molestie ipsum gravida a. Sed ac eros luctus."]
-    ])}
-  >
-    <:trigger :let={item}>
-      {item.label}
-    </:trigger>
-    <:content :let={item}>
-      {item.content}
-    </:content>
-  </.tabs>
-  ```
-
-  <!-- tabs-close -->
-
-  ## API
-
-  Requires a stable `id` on `<.tabs>`.
-
-  | Function | Action | Returns |
-  | -------- | ------ | ------- |
-  | [`set_value/2`](#set_value/2) | Set active tab (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_value/3`](#set_value/3) | Set active tab (server) | `socket` |
-
-  ## Events
-
-  Pick an event name and pass it to `on_*` on `<.tabs>`.
-
-  ### Server events
-
-  | Event | When | Payload |
-  | ----- | ---- | ------- |
-  | `on_value_change="tabs_value_changed"` | Active tab changes | `%{"id" => id, "value" => value}` |
-  | `on_focus_change="tabs_focus_changed"` | Focused tab changes | `%{"id" => id, "value" => value}` |
-
-  ### Client events
-
-  | Event | When | `event.detail` |
-  | ----- | ---- | -------------- |
-  | `on_value_change_client="tabs-value-changed"` | Active tab changes | `id`, `value` |
-  | `on_focus_change_client="tabs-focus-changed"` | Focused tab changes | `id`, `value` |
-
-  ## Patterns
-
-  <!-- tabs-open -->
-
-  ### Controlled
-
-  ```heex
-  <.tabs
-    controlled
-    value={@value}
-    on_value_change="tabs_value_changed"
-    class="tabs"
-    items={
-      Corex.Content.new([
-        %{value: "lorem", label: "Lorem", content: "Consectetur adipiscing elit."},
-        %{value: "duis", label: "Duis", content: "Nullam eget vestibulum ligula."}
-      ])
-    }
-  />
-  ```
-
-  ```elixir
-  def handle_event("tabs_value_changed", %{"value" => value}, socket) do
-    {:noreply, assign(socket, :value, value)}
-  end
-  ```
-
-  ### Async
-
-  ```heex
-  <.async_result :let={tabs} assign={@tabs}>
-    <:loading><.tabs_skeleton count={3} class="tabs" /></:loading>
-    <:failed>Could not load tabs.</:failed>
-    <.tabs class="tabs" items={tabs.items} value={tabs.value} />
-  </.async_result>
-  ```
-
-  ```elixir
-  socket =
-    assign_async(socket, :tabs, fn ->
-      {:ok,
-       %{
-         tabs: %{
-           items:
-             Corex.Content.new([
-               %{value: "lorem", label: "Lorem", content: "Consectetur adipiscing elit."},
-               %{value: "duis", label: "Duis", content: "Nullam eget vestibulum ligula."}
-             ]),
-           value: "duis"
-         }
-       }}
-    end)
-  ```
-
-  <!-- tabs-close -->
-
-  ## Style
-
-  Use data attributes to target elements:
-
-  ```css
-  [data-tabs-root] {}
-  [data-tabs-item] {}
-  [data-tabs-item-trigger] {}
-  [data-tabs-item-content] {}
-  [data-tabs-item-indicator] {}
-  ```
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  Stack modifiers on the host (`class` on `<.tabs>`). Combine axes, for example `tabs ui-accent ui-size-lg` or `tabs ui-info`.
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Size** (`ui-size-sm` … `ui-size-xl`), **Radius** (`ui-rounded-*`). No variant axis. See the [modifier guide](modifiers.html).
-
-  Semantic modifiers set palette variables on triggers. Selected triggers always fill (`--ctl-fill`, or ink when no semantic role is set).
-
-  <!-- tabs-open -->
-
-  ### Semantic
-
-  Palette variables for trigger ink and the filled selected state.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `tabs` |
-  | Accent | `tabs ui-accent` |
-  | Brand | `tabs ui-brand` |
-  | Alert | `tabs ui-alert` |
-  | Info | `tabs ui-info` |
-  | Success | `tabs ui-success` |
-
-
-  ### Size
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | SM | `tabs ui-size-sm` |
-  | MD | `tabs ui-size-md` |
-  | LG | `tabs ui-size-lg` |
-  | XL | `tabs ui-size-xl` |
-
-  <!-- tabs-close -->
-
+  Events, forms, API, and styling live in the [tabs guide](components/tabs.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
 
@@ -207,13 +24,8 @@ defmodule Corex.Tabs do
 
   import Corex.Api.Doc
 
-  alias Corex.Selectors
-
+  alias Corex.Spec.Commands
   alias Corex.Tabs.Connect
-
-  alias Phoenix.LiveView
-
-  alias Phoenix.LiveView.JS
 
   @doc """
   Renders a tabs component.
@@ -248,12 +60,7 @@ defmodule Corex.Tabs do
 
   attr(:value, :string,
     default: nil,
-    doc: "The initial value or the controlled value of the tabs, must be a string"
-  )
-
-  attr(:controlled, :boolean,
-    default: false,
-    doc: "Whether the tabs is controlled. Only in LiveView, the on_value_change event is required"
+    doc: "The initial value or the value of the tabs, must be a string"
   )
 
   attr(:collapsible, :boolean, default: true, doc: "Whether the tabs is collapsible")
@@ -332,7 +139,7 @@ defmodule Corex.Tabs do
 
     assigns =
       assigns
-      |> Corex.FormField.assign_stable_id("tabs")
+      |> Corex.FormField.require_id!("Corex component (tabs)")
       |> assign(:values, values)
       |> tabs_assign_panels()
 
@@ -349,7 +156,6 @@ defmodule Corex.Tabs do
     <div id={@id} phx-hook="Tabs" {Corex.Hook.loading()}{@rest}
     {Connect.props(%{
       id: @id,
-      controlled: @controlled,
       value: @value,
       collapsible: @collapsible,
       multiple: @multiple,
@@ -364,15 +170,15 @@ defmodule Corex.Tabs do
         render_slot(@inner_block, @ctx)
       end}
       <div :if={not @compound}
-        {Connect.mounted_root(%{id: @id, orientation: @orientation, dir: @dir})}
+        {Connect.root(%{id: @id, orientation: @orientation, dir: @dir})}
       >
         <div
-          {Connect.mounted_list(%{id: @id, orientation: @orientation, dir: @dir})}
+          {Connect.list(%{id: @id, orientation: @orientation, dir: @dir})}
         >
           <button
             :for={panel <- @panels}
             class={tabs_panel_class(panel, :trigger_slot)}
-            {Connect.mounted_trigger(tabs_panel_trigger(panel, @id, @values, @orientation, @dir))}
+            {Connect.trigger(tabs_panel_trigger(panel, @id, @values, @orientation, @dir))}
           >
             {cond do
               panel.source == :slots -> render_slot(panel.trigger_slot)
@@ -383,7 +189,7 @@ defmodule Corex.Tabs do
         </div>
         <span
           :if={@indicator}
-          {Connect.mounted_indicator(%{
+          {Connect.indicator(%{
             id: @id,
             values: @values,
             orientation: @orientation,
@@ -394,7 +200,7 @@ defmodule Corex.Tabs do
         <div
           :for={panel <- @panels}
           class={tabs_panel_class(panel, :content_slot)}
-          {Connect.mounted_content(tabs_panel_content(panel, @id, @values, @orientation, @dir))}
+          {Connect.content(tabs_panel_content(panel, @id, @values, @orientation, @dir))}
         >
           {cond do
             panel.source == :slots -> render_slot(panel.content_slot)
@@ -503,7 +309,7 @@ defmodule Corex.Tabs do
     assigns = assign(assigns, :root, root)
 
     ~H"""
-    <div {Connect.mounted_root(@root)} {@rest}>
+    <div {Connect.root(@root)} {@rest}>
       {render_slot(@inner_block)}
     </div>
     """
@@ -524,7 +330,7 @@ defmodule Corex.Tabs do
     assigns = assign(assigns, :list, list)
 
     ~H"""
-    <div {Connect.mounted_list(@list)} {@rest}>
+    <div {Connect.list(@list)} {@rest}>
       {render_slot(@inner_block)}
     </div>
     """
@@ -553,7 +359,7 @@ defmodule Corex.Tabs do
     ~H"""
     <button
       type="button"
-      {Connect.mounted_trigger(@trigger)}
+      {Connect.trigger(@trigger)}
       {@rest}
     >
       {render_slot(@inner_block)}
@@ -577,7 +383,7 @@ defmodule Corex.Tabs do
     assigns = assign(assigns, :indicator, indicator)
 
     ~H"""
-    <span {Connect.mounted_indicator(@indicator)} {@rest}>
+    <span {Connect.indicator(@indicator)} {@rest}>
       {render_slot(@inner_block)}
     </span>
     """
@@ -604,7 +410,7 @@ defmodule Corex.Tabs do
     assigns = assign(assigns, :content, content)
 
     ~H"""
-    <div {Connect.mounted_content(@content)} {@rest}>
+    <div {Connect.content(@content)} {@rest}>
       {render_slot(@inner_block)}
     </div>
     """
@@ -648,67 +454,24 @@ defmodule Corex.Tabs do
     """
   end
 
-  api_doc(~S"""
-  Set the active tab from a control (`phx-click`). `value` is the tab item value (same as items' `value`).
-
-  ```heex
-  <.action phx-click={Corex.Tabs.set_value("my-tabs", "lorem")}>Lorem</.action>
-  <.tabs
-    id="my-tabs"
-    class="tabs"
-    items={Corex.Content.new([
-      [value: "lorem", label: "Lorem", content: "A."],
-      [value: "duis", label: "Duis", content: "B."]
-    ])}
-  />
-  ```
-
-  ```javascript
-  document.getElementById("my-tabs")?.dispatchEvent(
-    new CustomEvent("corex:tabs:set-value", {
-      bubbles: false,
-      detail: { value: "lorem" },
-    })
-  );
-  ```
-  """)
+  api_doc(
+    "Set the active tab from a control (`phx-click`). `value` is the tab item value (same as items' `value`)."
+  )
 
   @spec set_value(String.t(), term()) :: Phoenix.LiveView.JS.t()
   @spec set_value(Phoenix.LiveView.Socket.t(), String.t(), term()) ::
           Phoenix.LiveView.Socket.t()
   def set_value(tabs_id, value) when is_binary(tabs_id) do
-    JS.dispatch("corex:tabs:set-value",
-      to: Selectors.css_id(tabs_id),
-      detail: %{value: coerce_string_value(value, "Corex.Tabs.set_value/2")},
-      bubbles: false
-    )
+    Commands.dispatch(tabs_id, "tabs", :set_value, %{
+      value: coerce_string_value(value, "Corex.Tabs.set_value/2")
+    })
   end
 
-  api_doc(~S"""
-  Set the active tab from `handle_event`.
-
-  ```heex
-  <.action phx-click="pick_tab" phx-value-value="lorem">Lorem</.action>
-  <.tabs
-    id="my-tabs"
-    class="tabs"
-    items={Corex.Content.new([
-      [value: "lorem", label: "Lorem", content: "A."],
-      [value: "duis", label: "Duis", content: "B."]
-    ])}
-  />
-  ```
-
-  ```elixir
-  def handle_event("pick_tab", %{"value" => value}, socket) do
-    {:noreply, Corex.Tabs.set_value(socket, "my-tabs", value)}
-  end
-  ```
-  """)
+  api_doc("Set the active tab from `handle_event`.")
 
   def set_value(socket, tabs_id, value)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(tabs_id) do
-    LiveView.push_event(socket, "tabs_set_value", %{
+    Commands.push(socket, "tabs", :set_value, %{
       tabs_id: tabs_id,
       value: coerce_string_value(value, "Corex.Tabs.set_value/2")
     })

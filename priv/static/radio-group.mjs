@@ -1,52 +1,48 @@
 import {
-  readStringControlledZagProps,
-  readUpdatedServerString
-} from "./chunks/chunk-PDUCMOD3.mjs";
-import {
   isFocusVisible,
   trackFocusVisible
-} from "./chunks/chunk-TQP7BMWF.mjs";
+} from "./chunks/chunk-Q3U7LV3R.mjs";
 import {
   dispatchFormInputEvents,
-  hiddenInputPropsWithoutChecked,
-  notifyPhoenixFormChange,
-  reapplyLiveViewValueInputUsage
-} from "./chunks/chunk-Z7OL3SC3.mjs";
+  hiddenInputPropsWithoutChecked
+} from "./chunks/chunk-C4HPXJE2.mjs";
 import {
   dispatchInputCheckedEvent,
   isInternalChangeEvent,
   trackFormControl
-} from "./chunks/chunk-GH2BSGY6.mjs";
-import "./chunks/chunk-SI5TSDRV.mjs";
+} from "./chunks/chunk-HB7DKNR2.mjs";
 import {
   trackRenderedParts
-} from "./chunks/chunk-PQOQYG4U.mjs";
-import {
-  createValueEmitter,
-  idMatches,
-  notifyChange,
-  parseRespondTo,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-WHJHXKLB.mjs";
 import {
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
+  bindProps,
   canPushEvent,
   corexPart,
   createAnatomy,
   createMachine,
-  createZagLiveHook,
+  createValueEmitter,
   dataAttr,
   getBoolean,
   getDir,
   getNativeEvent,
   getString,
+  idMatches,
   isLeftClick,
   isSafari,
+  notifyChange,
+  parseRespondTo,
   partSelector,
+  readPayloadId,
+  readUpdatedProps,
+  requireBindings,
   syncInputFormAssociation,
-  visuallyHiddenStyle
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  visuallyHiddenStyle,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+radio-group@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/radio-group/dist/radio-group.anatomy.mjs
 var anatomy = createAnatomy("radio-group").parts("root", "label", "item", "itemText", "itemControl", "hiddenInput");
@@ -389,7 +385,7 @@ var machine = createMachine({
 var parts2 = anatomy.build();
 var RadioGroup = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("radio-group", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -421,10 +417,7 @@ var RadioGroup = class extends Component {
             invalid
           })
         );
-      const hiddenInputEl = this.queryPart(
-        corexPart("radio-group", "item-hidden-input"),
-        { root: itemEl }
-      );
+      const hiddenInputEl = this.queryPart(parts2.hiddenInput, { root: itemEl });
       if (hiddenInputEl) {
         this.spreadProps(
           hiddenInputEl,
@@ -474,29 +467,24 @@ function hasCorexFormFieldValue(value) {
 }
 
 // hooks/radio-group.ts
-function syncRadioGroupValueInputForPhoenix(el, value, options = {}) {
-  const valueInput = el.querySelector(
-    partSelector(corexPart("radio-group", "value-input"))
-  );
-  if (!valueInput) return;
-  notifyPhoenixFormChange(valueInput, value ?? "", options);
-}
+var BINDINGS = requireBindings(SPEC_BINDINGS["radio-group"], "radio-group");
 function valueChangePayload(el, details) {
   return {
     id: el.id,
     value: details.value
   };
 }
-var RadioGroupHook = createZagLiveHook({
+var RadioGroupHook = zagHook({
   key: "radioGroup",
-  controlledKeys: ["value"],
+  scope: "radio-group",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
     const zag = new RadioGroup(el, {
       id: el.id,
-      ...readStringControlledZagProps(el, "value", "defaultValue"),
+      ...bindProps(el, BINDINGS),
       name: getString(el, "name"),
       form: getString(el, "form"),
       disabled: getBoolean(el, "disabled"),
@@ -508,28 +496,21 @@ var RadioGroupHook = createZagLiveHook({
       onValueChange: (details) => {
         const selected = details.value;
         el.querySelectorAll(
-          partSelector(corexPart("radio-group", "item-hidden-input"))
+          partSelector(corexPart("radio-group", "hidden-input"))
         ).forEach((input) => {
           const on = input.value === selected;
           if (input.checked !== on) input.checked = on;
           syncInputFormAssociation(input, el);
         });
-        syncRadioGroupValueInputForPhoenix(el, selected);
         if (isCorexFormField(el) && hasCorexFormFieldValue(selected)) {
           clearCorexFormFieldFeedback(el, "radio-group");
           zag.updateProps({ invalid: false });
         }
-        const valueInput2 = el.querySelector(
-          partSelector(corexPart("radio-group", "value-input"))
+        const checked = el.querySelector(
+          "[data-radio-group-hidden-input]:checked"
         );
-        if (!valueInput2) {
-          const checked = el.querySelector(
-            "[data-radio-group-item-hidden-input]:checked"
-          );
-          if (checked) {
-            reapplyLiveViewValueInputUsage(checked);
-            dispatchFormInputEvents(checked);
-          }
+        if (checked) {
+          dispatchFormInputEvents(checked);
         }
         notifyChange({
           el,
@@ -541,20 +522,12 @@ var RadioGroupHook = createZagLiveHook({
         });
       }
     });
-    queueMicrotask(() => {
-      if (!isCorexFormField(el)) return;
-      syncRadioGroupValueInputForPhoenix(el, zag.api.value ?? null, { markUsed: false });
-    });
-    const valueInput = el.querySelector(
-      partSelector(corexPart("radio-group", "value-input"))
-    );
-    if (valueInput) syncInputFormAssociation(valueInput, el);
     const emitValue = createValueEmitter(
       { el, pushEvent, canPushServer: canPush },
       {
         getValue: () => zag.api.value,
-        serverEventName: "radio_group_value_response",
-        domEventName: "radio-group-value"
+        serverEventName: "corex:radio-group:value-response",
+        domEventName: "corex:radio-group:value"
       }
     );
     dom.add("corex:radio-group:set-value", (event) => {
@@ -569,19 +542,19 @@ var RadioGroupHook = createZagLiveHook({
     dom.add("corex:radio-group:value", (event) => {
       emitValue(parseRespondTo(event.detail));
     });
-    server.add("radio_group_set_value", (payload) => {
+    server.add("corex:radio-group:set-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.setValue(payload.value);
     });
-    server.add("radio_group_clear_value", (payload) => {
+    server.add("corex:radio-group:clear-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.clearValue();
     });
-    server.add("radio_group_focus", (payload) => {
+    server.add("corex:radio-group:focus", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.focus();
     });
-    server.add("radio_group_value", (payload) => {
+    server.add("corex:radio-group:value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitValue(parseRespondTo(payload));
     });
@@ -589,7 +562,7 @@ var RadioGroupHook = createZagLiveHook({
   },
   update(hook, zag) {
     const el = hook.el;
-    const valuePatch = readUpdatedServerString(el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, BINDINGS, hook.beforeAttrs);
     zag.updateProps({
       id: el.id,
       ...valuePatch,
@@ -603,7 +576,10 @@ var RadioGroupHook = createZagLiveHook({
     });
     zag.render();
     if ("value" in valuePatch) {
-      syncRadioGroupValueInputForPhoenix(el, valuePatch.value ?? null, { markUsed: false });
+      const selected = typeof valuePatch.value === "string" ? valuePatch.value : null;
+      el.querySelectorAll("[data-radio-group-hidden-input]").forEach((input) => {
+        input.checked = selected != null && input.value === selected;
+      });
     }
   }
 });

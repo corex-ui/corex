@@ -157,14 +157,12 @@ defmodule Corex.PaginationTest do
           count: 100,
           page: 2,
           page_size: 10,
-          controlled: true,
           controlled_page_size: false,
           type: "button"
         })
 
       assert props["data-page"] == "2"
       assert props["data-default-page"] == nil
-      assert props["data-controlled"] == ""
     end
 
     test "uncontrolled page uses data-default-page" do
@@ -172,15 +170,11 @@ defmodule Corex.PaginationTest do
         Connect.props(%{
           id: "p1",
           count: 100,
-          page: 2,
-          page_size: 10,
-          controlled: false,
-          controlled_page_size: false,
           type: "button"
         })
 
       assert props["data-page"] == nil
-      assert props["data-default-page"] == "2"
+      assert props["data-default-page"] == "1"
     end
 
     test "controlled page size uses data-page-size" do
@@ -190,14 +184,12 @@ defmodule Corex.PaginationTest do
           count: 100,
           page: 1,
           page_size: 25,
-          controlled: false,
           controlled_page_size: true,
           type: "button"
         })
 
       assert props["data-page-size"] == "25"
       assert props["data-default-page-size"] == nil
-      assert props["data-controlled-page-size"] == ""
     end
 
     test "omits data-to for disallowed base URL" do

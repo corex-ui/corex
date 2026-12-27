@@ -37,7 +37,7 @@ defmodule Corex.ColorPickerTest do
       assert html =~ ~S(data-color-picker-)
     end
 
-    test "renders controlled value with errors" do
+    test "renders value with errors" do
       html =
         render_component(
           fn assigns ->
@@ -45,7 +45,6 @@ defmodule Corex.ColorPickerTest do
             <ColorPicker.color_picker
               id="cp-full"
               value="#ff0000"
-              controlled
               open
               invalid
               errors={["Invalid color"]}
@@ -371,20 +370,20 @@ defmodule Corex.ColorPickerTest do
     test "returns base props" do
       assigns = base_assigns()
       result = Connect.props(assigns)
-      assert result["id"] == "test-color-picker"
+      refute Map.has_key?(result, "id")
       refute Map.has_key?(result, "data-default-format")
       refute Map.has_key?(result, "data-format")
       refute Map.has_key?(result, "data-open")
-      refute Map.has_key?(result, "data-default-open")
-      assert result["data-value"] == nil
+      refute Map.has_key?(result, "data-open")
+      assert result["data-default-value"] == nil
       assert result["data-controlled"] == nil
     end
 
-    test "returns props with value as data-default-value" do
+    test "returns props with value as data-value" do
       assigns = base_assigns(value: "rgb(25, 9, 192, 0.9)")
       result = Connect.props(assigns)
-      assert result["id"] == "test-color-picker"
-      assert result["data-default-value"] == "rgb(25, 9, 192, 0.9)"
+      refute Map.has_key?(result, "id")
+      assert result["data-value"] == "rgb(25, 9, 192, 0.9)"
     end
 
     test "includes event names when set" do
@@ -513,7 +512,7 @@ defmodule Corex.ColorPickerTest do
       assert %Phoenix.LiveView.JS{} = Connect.ignore_area(%{picker_id: "cp", dir: "ltr"})
 
       assert %Phoenix.LiveView.JS{} =
-               Connect.ignore_transparency_grid(%{id: "cp", size: "12px"})
+               Connect.ignore_transparency_grid(%{id: "cp", size: "12px", variant: "main"})
 
       assert %Phoenix.LiveView.JS{} =
                Connect.ignore_swatch(%{

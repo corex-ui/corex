@@ -2,8 +2,10 @@ import { Editable } from "../components/editable";
 import type { Props } from "@zag-js/editable";
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
 import { idMatches, notifyChange, readPayloadId, readPayloadValue } from "../lib/respond-to";
-import { setScalarValue, type NotifyPhoenixFormChangeOptions } from "../lib/phoenix-form-bridge";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { setScalarValue, type NotifyPhoenixFormChangeOptions } from "../lib/form/scalar";
+import { zagHook } from "../lib/zag-hook";
+import { specBind } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 
 type EditableHookState = {
   editable?: Editable;
@@ -82,9 +84,10 @@ function zagName(el: HTMLElement): string | undefined {
  * committed text onto the v1 `value` contract so forms and `on_value_change`
  * keep working.
  */
-const EditableHook = createZagLiveHook<EditableHookState, Editable>({
+const EditableHook = zagHook<EditableHookState, Editable>({
   key: "editable",
-  controlledKeys: ["value"],
+  scope: "editable",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -92,7 +95,7 @@ const EditableHook = createZagLiveHook<EditableHookState, Editable>({
     const placeholder = getString(el, "placeholder");
     const activationMode = getString(el, "activationMode") as
       "click" | "dblclick" | "manual" | undefined;
-    const controlled = getBoolean(el, "controlled");
+    const controlled = el.dataset.value !== undefined;
 
     hook.fieldTouched = false;
 
@@ -101,6 +104,7 @@ const EditableHook = createZagLiveHook<EditableHookState, Editable>({
 
     const zag = new Editable(el, {
       id: el.id,
+      ...specBind("editable", el, SPEC_BINDINGS["editable"]),
       ...(controlled ? { editingValue: "" } : {}),
       disabled: getBoolean(el, "disabled"),
       name: zagName(el),
@@ -126,7 +130,7 @@ const EditableHook = createZagLiveHook<EditableHookState, Editable>({
       zag.setValue(raw === undefined || raw === null ? "" : String(raw));
     });
 
-    server.add("editable_set_value", (payload: unknown) => {
+    server.add("corex:editable:set-value", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.setValue(readPayloadValue(payload));
     });
@@ -144,7 +148,7 @@ const EditableHook = createZagLiveHook<EditableHookState, Editable>({
 
     // Controlled: the server owns the committed text.
     if (
-      getBoolean(el, "controlled") &&
+      el.dataset.value !== undefined &&
       serverValue !== undefined &&
       serverValue !== hook.committed
     ) {
@@ -154,6 +158,7 @@ const EditableHook = createZagLiveHook<EditableHookState, Editable>({
 
     zag.updateProps({
       id: el.id,
+      ...specBind("editable", el, SPEC_BINDINGS["editable"]),
       disabled: getBoolean(el, "disabled"),
       name: zagName(el),
       form: getString(el, "form"),

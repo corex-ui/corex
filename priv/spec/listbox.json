@@ -73,7 +73,7 @@
         "data-listbox-item-text": "props",
         "data-state": "state"
       },
-      "id": "{{id}}:item-text"
+      "id": "{{id}}:item-text:{{value}}"
     },
     "itemIndicator": {
       "attrs": {
@@ -157,6 +157,93 @@
         "dir": "structure"
       },
       "id": "{{id}}:value-text"
+    }
+  },
+  "props": {
+    "deselectable": {
+      "attr": "deselectable",
+      "kind": "boolean",
+      "assign": "deselectable",
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "disallowSelectAll": {
+      "attr": "disallowSelectAll",
+      "kind": "boolean",
+      "assign": "disallow_select_all",
+      "default": false
+    },
+    "highlightedValue": {
+      "attr": "highlightedValue",
+      "kind": "string",
+      "assign": "highlighted_value",
+      "defaultAttr": "defaultHighlightedValue",
+      "control": true
+    },
+    "loopFocus": {
+      "attr": "loopFocus",
+      "kind": "boolean",
+      "assign": "loopFocus",
+      "default": false
+    },
+    "orientation": {
+      "attr": "orientation",
+      "kind": "string",
+      "assign": "orientation"
+    },
+    "pageSize": {
+      "attr": "pageSize",
+      "kind": "number",
+      "assign": "page_size",
+      "default": 0
+    },
+    "selectionMode": {
+      "attr": "selectionMode",
+      "kind": "string",
+      "assign": "selection_mode"
+    },
+    "selectOnHighlight": {
+      "attr": "selectOnHighlight",
+      "kind": "boolean",
+      "assign": "select_on_highlight",
+      "default": false
+    },
+    "typeahead": {
+      "attr": "typeahead",
+      "kind": "boolean",
+      "assign": "typeahead",
+      "default": false
+    },
+    "value": {
+      "attr": "value",
+      "kind": "stringList",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true,
+      "default": []
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "value": {
+      "query": [
+        "value"
+      ]
     }
   }
 }

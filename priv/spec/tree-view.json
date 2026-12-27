@@ -13,14 +13,14 @@
       "paint": {
         "role": "gridcell"
       },
-      "id": "{{id}}:cell"
+      "id": "{{id}}:cell:{{value}}"
     },
     "indentGuide": {
       "attrs": {
         "data-depth": "props",
         "data-tree-view-indent-guide": "props"
       },
-      "id": "{{id}}:indent-guide"
+      "id": "{{id}}:indent-guide:{{value}}"
     },
     "label": {
       "attrs": {
@@ -69,7 +69,7 @@
       "paint": {
         "role": "checkbox"
       },
-      "id": "{{id}}:node-checkbox"
+      "id": "{{id}}:node-checkbox:{{value}}"
     },
     "nodeExpandTrigger": {
       "attrs": {
@@ -85,7 +85,7 @@
       "paint": {
         "role": "button"
       },
-      "id": "{{id}}:node-expand-trigger"
+      "id": "{{id}}:node-expand-trigger:{{value}}"
     },
     "nodeGroup": {
       "attrs": {
@@ -97,7 +97,7 @@
         "dir": "structure",
         "style": "state"
       },
-      "id": "{{id}}:node-group"
+      "id": "{{id}}:node-group:{{value}}"
     },
     "nodeGroupContent": {
       "attrs": {
@@ -113,7 +113,7 @@
       "paint": {
         "role": "group"
       },
-      "id": "{{id}}:node-group-content"
+      "id": "{{id}}:node-group-content:{{value}}"
     },
     "nodeIndicator": {
       "attrs": {
@@ -124,7 +124,7 @@
         "data-type": "props",
         "hidden": "state"
       },
-      "id": "{{id}}:node-indicator"
+      "id": "{{id}}:node-indicator:{{value}}"
     },
     "nodeRenameInput": {
       "attrs": {
@@ -146,7 +146,7 @@
         "data-tree-view-node-text": "props",
         "dir": "structure"
       },
-      "id": "{{id}}:node-text"
+      "id": "{{id}}:node-text:{{value}}"
     },
     "root": {
       "attrs": {
@@ -168,6 +168,85 @@
         "role": "treegrid"
       },
       "id": "{{id}}:tree"
+    }
+  },
+  "props": {
+    "checkedValue": {
+      "attr": "checkedValue",
+      "kind": "stringList",
+      "assign": "checked_value",
+      "defaultAttr": "defaultCheckedValue",
+      "control": true,
+      "default": []
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "expandedValue": {
+      "attr": "expandedValue",
+      "kind": "stringList",
+      "assign": "expanded_value",
+      "defaultAttr": "defaultExpandedValue",
+      "control": true,
+      "default": []
+    },
+    "expandOnClick": {
+      "attr": "expandOnClick",
+      "kind": "boolean",
+      "assign": "expand_on_click",
+      "default": false
+    },
+    "focusedValue": {
+      "attr": "focusedValue",
+      "kind": "string",
+      "assign": "focused_value",
+      "defaultAttr": "defaultFocusedValue",
+      "control": true
+    },
+    "selectedValue": {
+      "attr": "selectedValue",
+      "kind": "stringList",
+      "assign": "value",
+      "defaultAttr": "defaultSelectedValue",
+      "control": true,
+      "default": []
+    },
+    "selectionMode": {
+      "attr": "selectionMode",
+      "kind": "string",
+      "assign": "selection_mode"
+    },
+    "typeahead": {
+      "attr": "typeahead",
+      "kind": "boolean",
+      "assign": "typeahead",
+      "default": true
+    }
+  },
+  "commands": {
+    "set_expanded_value": {
+      "api": "setExpandedValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "set_selected_value": {
+      "api": "setSelectedValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "value": {
+      "query": [
+        "selectedValue"
+      ]
+    },
+    "expanded_value": {
+      "query": [
+        "expandedValue"
+      ]
     }
   }
 }

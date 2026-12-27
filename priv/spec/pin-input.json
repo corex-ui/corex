@@ -90,5 +90,116 @@
       },
       "id": "{{id}}:hidden"
     }
+  },
+  "props": {
+    "autoFocus": {
+      "attr": "autoFocus",
+      "kind": "boolean",
+      "assign": "auto_focus",
+      "default": false
+    },
+    "autoSubmit": {
+      "attr": "autoSubmit",
+      "kind": "boolean",
+      "assign": "auto_submit",
+      "default": false
+    },
+    "count": {
+      "attr": "count",
+      "kind": "number",
+      "assign": "count",
+      "default": 0
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "form": {
+      "attr": "form",
+      "kind": "string",
+      "assign": "form"
+    },
+    "inputMode": {
+      "attr": "inputMode",
+      "kind": "string",
+      "assign": "input_mode"
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "mask": {
+      "attr": "mask",
+      "kind": "boolean",
+      "assign": "mask",
+      "default": false
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "otp": {
+      "attr": "otp",
+      "kind": "boolean",
+      "assign": "otp",
+      "default": false
+    },
+    "pattern": {
+      "attr": "pattern",
+      "kind": "string",
+      "assign": "pattern"
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "required": {
+      "attr": "required",
+      "kind": "boolean",
+      "assign": "required",
+      "default": false
+    },
+    "validationType": {
+      "attr": "validationType",
+      "kind": "string",
+      "assign": "validation_type"
+    },
+    "value": {
+      "attr": "value",
+      "kind": "stringList",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true,
+      "default": []
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "clear": {
+      "api": "clearValue",
+      "payload": []
+    },
+    "value": {
+      "query": [
+        "value"
+      ]
+    }
   }
 }

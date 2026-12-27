@@ -94,7 +94,7 @@ defmodule E2eWeb.AccordionPatternsLive do
         path={@path}
         id="accordion-patterns-page"
         title={~t"Accordion · Pattern"}
-        subtitle={~t"Async loading, controlled state, and dynamic items."}
+        subtitle={~t"Async loading, state, and dynamic items."}
       >
         <.demo_section
           id="accordion-patterns-async"
@@ -138,7 +138,6 @@ defmodule E2eWeb.AccordionPatternsLive do
               class="accordion"
               items={@items}
               multiple={false}
-              controlled
               value={@value}
               on_value_change="patterns_controlled_changed"
             >

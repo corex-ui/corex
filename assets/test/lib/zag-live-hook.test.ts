@@ -102,7 +102,7 @@ describe("createZagLiveHook", () => {
 
     const hook = createZagLiveHook<FakeState, FakeComponent>({
       key: "widget",
-      controlledKeys: ["value"],
+      scope: "slider",
       mount: () => component,
       update: (h) => {
         seen = h.beforeAttrs;
@@ -123,7 +123,7 @@ describe("createZagLiveHook", () => {
     const component = buildComponent();
     const hook = createZagLiveHook<FakeState, FakeComponent>({
       key: "widget",
-      controlledKeys: ["value"],
+      scope: "slider",
       mount: () => component,
       update: () => {
         throw new Error("boom");
@@ -142,7 +142,7 @@ describe("createZagLiveHook", () => {
     const beforeUpdate = vi.fn();
     const hook = createZagLiveHook<FakeState, FakeComponent>({
       key: "widget",
-      controlledKeys: ["value"],
+      scope: "slider",
       mount: () => buildComponent(),
       beforeUpdate,
     });

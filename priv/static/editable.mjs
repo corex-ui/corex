@@ -1,42 +1,42 @@
 import {
   recordCursor,
   restoreCursor
-} from "./chunks/chunk-744JC3ZM.mjs";
+} from "./chunks/chunk-AYOJ76DH.mjs";
 import {
   trackInteractOutside
-} from "./chunks/chunk-QW53NIRO.mjs";
-import "./chunks/chunk-IAMLXHUD.mjs";
+} from "./chunks/chunk-W7YX3QUV.mjs";
+import "./chunks/chunk-CP6JUCUQ.mjs";
 import {
   setScalarValue
-} from "./chunks/chunk-Z7OL3SC3.mjs";
-import "./chunks/chunk-WRY7JOVA.mjs";
-import {
-  idMatches,
-  notifyChange,
-  readPayloadId,
-  readPayloadValue
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-C4HPXJE2.mjs";
+import "./chunks/chunk-PXDJQMJH.mjs";
 import {
   AnimationFrame,
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
   addGlobalEvent,
   canPushEvent,
-  corexPart,
   createAnatomy,
   createMachine,
-  createZagLiveHook,
   dataAttr,
   escapeSelectorValue,
   getBoolean,
   getDir,
   getEventTarget,
   getString,
+  idMatches,
   isAndroid,
   isApple,
   isComposingEvent,
-  syncInputFormAssociation
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  notifyChange,
+  readPayloadId,
+  readPayloadValue,
+  specBind,
+  syncInputFormAssociation,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+editable@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/editable/dist/editable.anatomy.mjs
 var anatomy = createAnatomy("editable").parts("preview", "input");
@@ -462,15 +462,6 @@ function connect(service, normalize) {
 
 // components/editable.ts
 var parts2 = anatomy.build();
-var corex = {
-  root: corexPart("editable", "root"),
-  control: corexPart("editable", "control"),
-  area: corexPart("editable", "area"),
-  label: corexPart("editable", "label"),
-  editTrigger: corexPart("editable", "edit-trigger"),
-  submitTrigger: corexPart("editable", "submit-trigger"),
-  cancelTrigger: corexPart("editable", "cancel-trigger")
-};
 var Editable = class extends Component {
   /** Text for the item being edited; v2 reads it from `getValueText`. */
   getValueText = () => "";
@@ -479,7 +470,7 @@ var Editable = class extends Component {
     this.getValueText = props.getValueText ?? (() => "");
   }
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("editable", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -498,28 +489,6 @@ var Editable = class extends Component {
     this.api.commit();
   }
   render() {
-    const editing = this.api.editing;
-    const disabled = this.el.hasAttribute("data-disabled");
-    const readOnly = this.el.hasAttribute("data-readonly");
-    const invalid = this.el.hasAttribute("data-invalid");
-    const required = this.el.hasAttribute("data-required");
-    const dir = this.el.getAttribute("dir") ?? void 0;
-    const shared = {
-      "data-disabled": disabled ? "" : void 0,
-      "data-readonly": readOnly ? "" : void 0,
-      "data-invalid": invalid ? "" : void 0,
-      "data-required": required ? "" : void 0,
-      "data-editing": editing ? "" : void 0,
-      dir
-    };
-    const rootEl = this.queryPart(corex.root) ?? this.el;
-    this.spreadProps(rootEl, shared);
-    const controlEl = this.queryPart(corex.control);
-    if (controlEl) this.spreadProps(controlEl, shared);
-    const areaEl = this.queryPart(corex.area);
-    if (areaEl) this.spreadProps(areaEl, shared);
-    const labelEl = this.queryPart(corex.label);
-    if (labelEl) this.spreadProps(labelEl, shared);
     const inputEl = this.queryPart(parts2.input);
     if (inputEl) this.spreadProps(inputEl, this.api.getInputProps());
     const previewEl = this.queryPart(parts2.preview);
@@ -531,51 +500,13 @@ var Editable = class extends Component {
       if (committed === "") previewEl.setAttribute("data-placeholder-shown", "");
       else previewEl.removeAttribute("data-placeholder-shown");
     }
-    const canEdit = !disabled && !readOnly;
-    const editTriggerEl = this.queryPart(corex.editTrigger);
-    if (editTriggerEl) {
-      this.spreadProps(editTriggerEl, {
-        ...shared,
-        type: "button",
-        "aria-label": "Edit",
-        "data-state": editing ? "editing" : "idle",
-        hidden: !canEdit || editing ? "" : void 0,
-        onClick: () => {
-          if (!canEdit) return;
-          this.api.edit({ value: "" });
-        }
-      });
-    }
-    const submitTriggerEl = this.queryPart(corex.submitTrigger);
-    if (submitTriggerEl) {
-      this.spreadProps(submitTriggerEl, {
-        ...shared,
-        type: "button",
-        "aria-label": "Save",
-        "data-state": editing ? "editing" : "idle",
-        hidden: editing ? void 0 : "",
-        onClick: () => {
-          this.api.commit();
-        }
-      });
-    }
-    const cancelTriggerEl = this.queryPart(corex.cancelTrigger);
-    if (cancelTriggerEl) {
-      this.spreadProps(cancelTriggerEl, {
-        ...shared,
-        type: "button",
-        "aria-label": "Cancel",
-        "data-state": editing ? "editing" : "idle",
-        hidden: editing ? void 0 : "",
-        onClick: () => {
-          this.api.cancel();
-        }
-      });
-    }
-    const formValueEl = this.el.querySelector(`#${this.el.id}-value`);
-    if (formValueEl) {
-      formValueEl.value = this.value;
-      syncInputFormAssociation(formValueEl, this.el);
+    if (inputEl instanceof HTMLInputElement) {
+      const hidden = inputEl.hidden || inputEl.hasAttribute("hidden");
+      if (!this.api.editing || hidden) {
+        const committed = this.value;
+        if (inputEl.value !== committed) inputEl.value = committed;
+      }
+      syncInputFormAssociation(inputEl, this.el);
     }
   }
 };
@@ -585,15 +516,10 @@ function dataDefaultValue(el) {
   return getString(el, "defaultValue") ?? "";
 }
 function formValueInput(el) {
-  return el.querySelector(`#${el.id}-value`);
+  return el.querySelector("[data-editable-input]");
 }
 function syncEditableFormValue(el, value, options = {}) {
-  const hidden = formValueInput(el);
-  if (hidden) {
-    setScalarValue(hidden, value, options);
-    return;
-  }
-  const inputEl = el.querySelector("[data-editable-input]");
+  const inputEl = formValueInput(el);
   if (inputEl) {
     setScalarValue(inputEl, value, options);
   }
@@ -626,32 +552,29 @@ function bindFormSubmitSync(el, hook) {
   return () => form.removeEventListener("submit", onSubmit, true);
 }
 function zagName(el) {
-  if (formValueInput(el)) return void 0;
   return getString(el, "name");
 }
-var EditableHook = createZagLiveHook({
+var EditableHook = zagHook({
   key: "editable",
-  controlledKeys: ["value"],
+  scope: "editable",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
     const placeholder = getString(el, "placeholder");
     const activationMode = getString(el, "activationMode");
-    const controlled = getBoolean(el, "controlled");
+    const controlled = el.dataset.value !== void 0;
     hook.fieldTouched = false;
     const initialValue = getString(el, "value") ?? getString(el, "defaultValue") ?? "";
     hook.committed = initialValue;
     const zag = new Editable(el, {
       id: el.id,
-      ids: {
-        preview: `editable:${el.id}:preview`,
-        input: `editable:${el.id}:input`
-      },
+      ...specBind("editable", el, SPEC_BINDINGS["editable"]),
       ...controlled ? { editingValue: "" } : {},
       disabled: getBoolean(el, "disabled"),
       name: zagName(el),
-      form: formValueInput(el) ? void 0 : getString(el, "form"),
+      form: getString(el, "form"),
       dir: getDir(el),
       ...placeholder !== void 0 ? { placeholder } : {},
       ...activationMode !== void 0 ? { activationMode } : {},
@@ -670,7 +593,7 @@ var EditableHook = createZagLiveHook({
       const raw = event.detail?.value;
       zag.setValue(raw === void 0 || raw === null ? "" : String(raw));
     });
-    server.add("editable_set_value", (payload) => {
+    server.add("corex:editable:set-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.setValue(readPayloadValue(payload));
     });
@@ -682,19 +605,16 @@ var EditableHook = createZagLiveHook({
   update(hook, zag) {
     const el = hook.el;
     const serverValue = getString(el, "value");
-    if (getBoolean(el, "controlled") && serverValue !== void 0 && serverValue !== hook.committed) {
+    if (el.dataset.value !== void 0 && serverValue !== void 0 && serverValue !== hook.committed) {
       hook.committed = serverValue;
       syncEditableFormValue(el, serverValue, { markUsed: false });
     }
     zag.updateProps({
       id: el.id,
-      ids: {
-        preview: `editable:${el.id}:preview`,
-        input: `editable:${el.id}:input`
-      },
+      ...specBind("editable", el, SPEC_BINDINGS["editable"]),
       disabled: getBoolean(el, "disabled"),
       name: zagName(el),
-      form: formValueInput(el) ? void 0 : getString(el, "form"),
+      form: getString(el, "form"),
       dir: getDir(el)
     });
   },

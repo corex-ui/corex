@@ -4,20 +4,12 @@ defmodule Corex.HiddenInput do
 
   ## Anatomy
 
-  ### Basic
-
   ```heex
-  <.hidden_input name="user[id]" value={@user.id} />
+  <.hidden_input id="user-id" name="user[id]" value="1" />
   ```
 
-  ### With form field
-
-  ```heex
-  <.hidden_input field={@form[:id]} />
-  ```
-
+  Events, forms, API, and styling live in the [hidden_input guide](components/hidden_input.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
   use Corex.Component, :form

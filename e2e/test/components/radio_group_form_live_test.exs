@@ -9,11 +9,11 @@ defmodule E2eWeb.RadioGroupFormLiveTest do
     |> form("#radio-group-live-form-phoenix")
     |> render_submit()
 
-    assert_push_event(view, "toast_create", %{
-      description: "choice=",
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "choice=",
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
@@ -26,7 +26,7 @@ defmodule E2eWeb.RadioGroupFormLiveTest do
       |> render_submit()
 
     assert html =~ "can&#39;t be blank"
-    refute_push_event(view, "toast_create", %{})
+    refute_push_event(view, "corex:toast:create", %{})
   end
 
   test "ecto save with choice pushes toast_create", %{conn: conn} do
@@ -40,11 +40,11 @@ defmodule E2eWeb.RadioGroupFormLiveTest do
     |> form("#radio-group-live-form-ecto")
     |> render_submit(%{"radio_group_ecto" => %{"choice" => "duis"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: choice=duis",
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: choice=duis",
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 end

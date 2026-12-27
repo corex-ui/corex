@@ -9,7 +9,7 @@ defmodule E2eWeb.TabsTest do
   | anatomy | Click trigger, assert data-selected |
   | api | set_value x3 (binding, JS, server), assert trigger selected |
   | events | server log + client log grow, mention value |
-  | patterns | controlled tab switch |
+  | patterns | tab switch |
   """
 
   use ExUnit.Case, async: false

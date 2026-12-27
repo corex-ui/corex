@@ -57,7 +57,7 @@
         "aria-orientation": "horizontal",
         "role": "slider"
       },
-      "id": "{{id}}:thumb"
+      "id": "{{id}}:thumb:{{index}}"
     },
     "valueText": {
       "attrs": {
@@ -134,7 +134,7 @@
       "paint": {
         "role": "presentation"
       },
-      "id": "{{id}}:marker"
+      "id": "{{id}}:marker:{{value}}"
     },
     "draggingIndicator": {
       "attrs": {
@@ -166,6 +166,133 @@
         "type": "text"
       },
       "id": "{{id}}:input:{{index}}"
+    }
+  },
+  "props": {
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "form": {
+      "attr": "form",
+      "kind": "string",
+      "assign": "form"
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "largeStep": {
+      "attr": "largeStep",
+      "kind": "number",
+      "assign": "large_step",
+      "default": 0
+    },
+    "max": {
+      "attr": "max",
+      "kind": "number",
+      "assign": "max",
+      "default": 100
+    },
+    "min": {
+      "attr": "min",
+      "kind": "number",
+      "assign": "min",
+      "default": 0
+    },
+    "minStepsBetweenThumbs": {
+      "attr": "minStepsBetweenThumbs",
+      "kind": "number",
+      "assign": "min_steps_between_thumbs",
+      "default": 0
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "orientation": {
+      "attr": "orientation",
+      "kind": "string",
+      "assign": "orientation"
+    },
+    "origin": {
+      "attr": "origin",
+      "kind": "string",
+      "assign": "origin"
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "step": {
+      "attr": "step",
+      "kind": "number",
+      "assign": "step",
+      "default": 1
+    },
+    "thumbAlignment": {
+      "attr": "thumbAlignment",
+      "kind": "string",
+      "assign": "thumb_alignment"
+    },
+    "thumbCollisionBehavior": {
+      "attr": "thumbCollisionBehavior",
+      "kind": "string",
+      "assign": "thumb_collision_behavior"
+    },
+    "value": {
+      "attr": "value",
+      "kind": "numberList",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true,
+      "default": [
+        0
+      ]
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "set_thumb_value": {
+      "api": "setThumbValue",
+      "payload": [
+        "index",
+        "value"
+      ]
+    },
+    "increment": {
+      "api": "increment",
+      "payload": [
+        "index"
+      ]
+    },
+    "decrement": {
+      "api": "decrement",
+      "payload": [
+        "index"
+      ]
+    },
+    "value": {
+      "query": [
+        "value"
+      ]
     }
   }
 }

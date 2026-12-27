@@ -82,7 +82,6 @@ defmodule E2eWeb.ToggleEventsLive do
               <.toggle
                 id={@id_server}
                 class="toggle"
-                controlled
                 pressed={@pressed}
                 on_pressed_change="toggle_pressed_changed"
               >

@@ -3,25 +3,17 @@ import { PinInput } from "../components/pin-input";
 import type { Props, ValueChangeDetails } from "@zag-js/pin-input";
 import { getString, getBoolean, getNumber, getDir, canPushEvent } from "../lib/util";
 import {
-  getJsonStringList,
   bindProps,
+  parseDatasetValueList,
   readUpdatedProps,
-  type SpecBindings,
+  requireBindings,
 } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 
-const VALUE_BINDINGS: SpecBindings = {
-  bindings: [
-    {
-      prop: "value",
-      attr: "value",
-      defaultAttr: "defaultValue",
-      kind: "stringList",
-      formFieldSync: true,
-    },
-  ],
-};
-import { bindArrayFieldSubmitIntent, setScalarValue } from "../lib/phoenix-form-bridge";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+const BINDINGS = requireBindings(SPEC_BINDINGS["pin-input"], "pin-input");
+import { setScalarValue } from "../lib/form/scalar";
+import { bindArrayFieldSubmitIntent } from "../lib/form/array";
+import { zagHook } from "../lib/zag-hook";
 import {
   notifyChange,
   emitResponse,
@@ -50,6 +42,14 @@ export function padToCount(arr: string[], count: number): string[] {
   return copy.slice(0, count);
 }
 
+function getJsonStringList(el: HTMLElement, datasetKey: string): string[] | undefined {
+  const raw = el.dataset[datasetKey];
+  if (raw === undefined) return undefined;
+  if (!raw || raw.trim() === "") return [];
+  if (!raw.trim().startsWith("[")) return undefined;
+  return parseDatasetValueList(raw);
+}
+
 export function readPinValueList(el: HTMLElement, datasetKey: string, count: number): string[] {
   const json = getJsonStringList(el, datasetKey);
   if (json !== undefined) return padToCount(json, count);
@@ -69,7 +69,7 @@ function padStringListBinding(
   el: HTMLElement,
   count: number
 ): { value: string[] } | { defaultValue: string[] } {
-  const binding = bindProps(el, VALUE_BINDINGS);
+  const binding = bindProps(el, BINDINGS);
   if ("value" in binding) {
     return { value: padToCount((binding.value as string[]) ?? [], count) };
   }
@@ -195,9 +195,10 @@ type PinInputHookState = {
   unbindSubmitIntent?: () => void;
 };
 
-const PinInputHook = createZagLiveHook<PinInputHookState, PinInput>({
+const PinInputHook = zagHook<PinInputHookState, PinInput>({
   key: "pinInput",
-  controlledKeys: ["value"],
+  scope: "pin-input",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     hook.fieldTouched = getBoolean(el, "fieldUsed") === true;
@@ -233,10 +234,10 @@ const PinInputHook = createZagLiveHook<PinInputHookState, PinInput>({
         respondTo,
         canPushServer: canPush(),
         pushEvent: pushEvent,
-        serverEventName: "pin_input_value_response",
+        serverEventName: "corex:pin-input:value-response",
         serverPayload: { id: el.id, value, valueAsString } as Record<string, unknown>,
         el,
-        domEventName: "pin-input-value",
+        domEventName: "corex:pin-input:value",
         domDetail: { id: el.id, value, valueAsString } as Record<string, unknown>,
       });
     };
@@ -273,17 +274,17 @@ const PinInputHook = createZagLiveHook<PinInputHookState, PinInput>({
       emitValue(parseRespondTo(event.detail));
     });
 
-    server.add("pin_input_set_value", (payload: { id?: string; value: string[] }) => {
+    server.add("corex:pin-input:set-value", (payload: { id?: string; value: string[] }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       if (Array.isArray(payload.value)) zag.api.setValue(payload.value);
     });
 
-    server.add("pin_input_clear", (payload: { id?: string }) => {
+    server.add("corex:pin-input:clear", (payload: { id?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       clearAndSync();
     });
 
-    server.add("pin_input_value", (payload: { id?: string; respond_to?: string }) => {
+    server.add("corex:pin-input:value", (payload: { id?: string; respond_to?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitValue(parseRespondTo(payload));
     });
@@ -308,7 +309,7 @@ const PinInputHook = createZagLiveHook<PinInputHookState, PinInput>({
 
     const count = getNumber(el, "count") ?? 0;
 
-    const valuePatch = readUpdatedProps(el, VALUE_BINDINGS, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, BINDINGS, hook.beforeAttrs);
     const pinFocused = el.contains(document.activeElement);
 
     zag.updateProps({

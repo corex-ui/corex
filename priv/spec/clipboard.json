@@ -52,5 +52,32 @@
       },
       "id": "{{id}}:label"
     }
+  },
+  "props": {
+    "timeout": {
+      "attr": "timeout",
+      "kind": "number",
+      "assign": "timeout",
+      "default": 0
+    },
+    "value": {
+      "attr": "value",
+      "kind": "string",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true
+    }
+  },
+  "commands": {
+    "copy": {
+      "api": "copy",
+      "payload": []
+    },
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    }
   }
 }

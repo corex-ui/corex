@@ -66,7 +66,7 @@ defmodule Corex.RadioGroupTest do
     test "renders with controlled" do
       html = render_component(&CorexTest.ComponentHelpers.render_radio_group_controlled/1, [])
       assert html =~ ~r/data-radio-group-/
-      assert html =~ ~r/data-controlled/
+      refute html =~ ~r/data-controlled/
     end
 
     test "renders with custom item slot" do
@@ -340,7 +340,6 @@ defmodule Corex.RadioGroupTest do
       assigns = %{
         id: "test-radio",
         value: "opt-1",
-        controlled: true,
         dir: "ltr",
         orientation: "vertical",
         disabled: false,
@@ -356,7 +355,6 @@ defmodule Corex.RadioGroupTest do
       result = Connect.props(assigns)
       assert result["data-value"] == "opt-1"
       assert result["data-default-value"] == nil
-      assert result["data-controlled"] == ""
     end
 
     test "returns props when form_field" do
@@ -364,7 +362,6 @@ defmodule Corex.RadioGroupTest do
         id: "test-radio",
         value: "opt-1",
         form_field: true,
-        controlled: false,
         dir: "ltr",
         orientation: "vertical",
         disabled: false,
@@ -378,8 +375,8 @@ defmodule Corex.RadioGroupTest do
       }
 
       result = Connect.props(assigns)
-      assert result["data-default-value"] == "opt-1"
-      assert result["data-value"] == nil
+      assert result["data-value"] == "opt-1"
+      assert result["data-default-value"] == nil
       assert result["data-form-field"] == "true"
     end
 
@@ -387,7 +384,6 @@ defmodule Corex.RadioGroupTest do
       assigns = %{
         id: "test-radio",
         value: "opt-1",
-        controlled: false,
         dir: "ltr",
         orientation: "vertical",
         disabled: false,
@@ -401,7 +397,7 @@ defmodule Corex.RadioGroupTest do
       }
 
       result = Connect.props(assigns)
-      assert result["data-default-value"] == "opt-1"
+      assert result["data-value"] == "opt-1"
     end
   end
 end

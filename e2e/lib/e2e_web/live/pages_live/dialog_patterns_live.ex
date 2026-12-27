@@ -49,7 +49,6 @@ defmodule E2eWeb.DialogPatternsLive do
             <.dialog
               id={@id_controlled}
               class="dialog"
-              controlled
               open={@open}
               on_open_change="patterns_dialog_open_changed"
             >

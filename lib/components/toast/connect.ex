@@ -1,7 +1,5 @@
 defmodule Corex.Toast.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,

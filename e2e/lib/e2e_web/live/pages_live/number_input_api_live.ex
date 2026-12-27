@@ -79,7 +79,7 @@ defmodule E2eWeb.NumberInputApiLive do
 
   @impl true
   def handle_event(
-        "number_input_state_response",
+        "corex:number-input:state-response",
         %{
           "id" => id,
           "value" => value,
@@ -99,7 +99,7 @@ defmodule E2eWeb.NumberInputApiLive do
       "#{id}\nvalue=#{inspect(value)} valueAsNumber=#{inspect(n)} focused=#{focused} invalid=#{invalid} empty=#{empty}"
 
     {:noreply,
-     Corex.Toast.create(socket, "layout-toast", "number_input_state_response", desc, :info,
+     Corex.Toast.create(socket, "layout-toast", "corex:number-input:state-response", desc, :info,
        duration: 5000
      )}
   end

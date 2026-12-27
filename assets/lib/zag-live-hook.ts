@@ -1,6 +1,7 @@
 import type { Hook } from "phoenix_live_view";
 import type { HookInterface } from "phoenix_live_view/assets/js/types/view_hook";
 import { snapshotDataset, type DatasetSnapshot } from "./controlled-attr-snapshot";
+import { SPEC_BINDINGS } from "./spec-bindings.generated";
 import { createDomEventRegistry, type DomEventRegistry } from "./dom-events";
 import { createHookHandleEventRegistry, type HookHandleEventRegistry } from "./hook-handlers";
 
@@ -11,50 +12,7 @@ export type ZagComponent = {
 
 export type ZagLiveHookState = {
   beforeAttrs?: DatasetSnapshot;
-  /** Digest of the data attributes the last `update` saw. */
-  propsDigest?: string;
 };
-
-/**
- * A stable digest of an element's data attributes.
- *
- * Hooks used to snapshot individual keys in `beforeUpdate` and compare them in
- * `updated`. That misses any prop a component forgot to list, and the lists
- * drifted. The digest covers every data attribute, so a server patch that
- * changes anything the machine reads is always detected.
- *
- * Keys are sorted so attribute order cannot cause a false change.
- */
-export function datasetDigest(el: HTMLElement): string {
-  const keys = Object.keys(el.dataset).sort();
-  let out = "";
-  for (const key of keys) {
-    const value = el.dataset[key];
-    if (value === undefined) continue;
-    out += key;
-    out += "=";
-    out += value;
-    out += ";";
-  }
-  return out;
-}
-
-/**
- * Whether a data attribute changed since `digest` was taken.
- *
- * Use it in `update` to re-read only the props the server actually touched.
- */
-export function datasetChanged(el: HTMLElement, digest: string | undefined, key: string): boolean {
-  if (digest === undefined) return true;
-  const previous = new Map<string, string>();
-  for (const part of digest.split(";")) {
-    if (!part) continue;
-    const eq = part.indexOf("=");
-    if (eq < 0) continue;
-    previous.set(part.slice(0, eq), part.slice(eq + 1));
-  }
-  return previous.get(key) !== el.dataset[key];
-}
 
 /**
  * The listener registries a hook wires in `mount`. Both are torn down with the
@@ -74,7 +32,7 @@ export type ZagLiveHookConfig<
   TComponent extends ZagComponent,
 > = {
   key: keyof TState & string;
-  controlledKeys?: readonly string[];
+  scope?: string;
   /**
    * Builds the component and wires its listeners. Returning `undefined` mounts
    * nothing, for a host that has to wait for markup the server has not sent
@@ -134,12 +92,10 @@ export function createZagLiveHook<
     },
 
     beforeUpdate(this: Context, _toEl: HTMLElement) {
-      if (config.controlledKeys) {
-        this.beforeAttrs = snapshotDataset(this.el, config.controlledKeys);
+      const keys = keysForScope(config.scope);
+      if (keys) {
+        this.beforeAttrs = snapshotDataset(this.el, keys);
       }
-      // Capture the full digest too, so `update` can tell which props the
-      // server touched without a hand-maintained key list.
-      this.propsDigest = datasetDigest(this.el);
       config.beforeUpdate?.(this);
     },
 
@@ -173,4 +129,16 @@ export function createZagLiveHook<
       this.beforeAttrs = undefined;
     },
   };
+}
+
+function keysForScope(scope: string | undefined): string[] | undefined {
+  if (!scope) return undefined;
+  const bindings = SPEC_BINDINGS[scope]?.bindings ?? [];
+  const keys = new Set<string>();
+  for (const binding of bindings) {
+    if (!binding.defaultAttr) continue;
+    keys.add(binding.attr);
+    keys.add(binding.defaultAttr);
+  }
+  return keys.size > 0 ? [...keys] : undefined;
 }

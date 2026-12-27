@@ -214,6 +214,7 @@
     "@zag-js/password-input": "2.0.0-next.7",
     "@zag-js/pin-input": "2.0.0-next.7",
     "@zag-js/popper": "2.0.0-next.7",
+    "@zag-js/presence": "2.0.0-next.7",
     "@zag-js/radio-group": "2.0.0-next.7",
     "@zag-js/select": "2.0.0-next.7",
     "@zag-js/signature-pad": "2.0.0-next.7",

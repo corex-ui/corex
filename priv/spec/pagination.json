@@ -36,7 +36,7 @@
         "data-pagination-ellipsis": "props",
         "dir": "structure"
       },
-      "id": "{{id}}:ellipsis"
+      "id": "{{id}}:ellipsis:{{index}}"
     },
     "firstTrigger": {
       "attrs": {
@@ -93,6 +93,88 @@
         "type": "button"
       },
       "id": "{{id}}:last-trigger"
+    }
+  },
+  "props": {
+    "boundaryCount": {
+      "attr": "boundaryCount",
+      "kind": "number",
+      "assign": "boundary_count",
+      "default": 0
+    },
+    "count": {
+      "attr": "count",
+      "kind": "number",
+      "assign": "count",
+      "default": 0
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "page": {
+      "attr": "page",
+      "kind": "number",
+      "assign": "page",
+      "defaultAttr": "defaultPage",
+      "control": true,
+      "default": 1
+    },
+    "pageSize": {
+      "attr": "pageSize",
+      "kind": "number",
+      "assign": "page_size",
+      "defaultAttr": "defaultPageSize",
+      "control": true,
+      "default": 0
+    },
+    "siblingCount": {
+      "attr": "siblingCount",
+      "kind": "number",
+      "assign": "sibling_count",
+      "default": 0
+    },
+    "type": {
+      "attr": "type",
+      "kind": "string",
+      "assign": "type"
+    }
+  },
+  "commands": {
+    "set_page": {
+      "api": "setPage",
+      "payload": [
+        "page"
+      ]
+    },
+    "set_page_size": {
+      "api": "setPageSize",
+      "payload": [
+        "pageSize"
+      ]
+    },
+    "go_to_next_page": {
+      "api": "goToNextPage",
+      "payload": []
+    },
+    "go_to_prev_page": {
+      "api": "goToPreviousPage",
+      "payload": []
+    },
+    "go_to_first_page": {
+      "api": "goToFirstPage",
+      "payload": []
+    },
+    "go_to_last_page": {
+      "api": "goToLastPage",
+      "payload": []
     }
   }
 }

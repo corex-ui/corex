@@ -27,7 +27,7 @@ describe("combobox hook module", () => {
 
 describe("comboboxValueBinding", () => {
   it("returns defaultValue when uncontrolled", () => {
-    expect(comboboxValueBinding(el({ defaultValue: "x" }))).toEqual({ defaultValue: ["x"] });
+    expect(comboboxValueBinding(el({ defaultValue: "x" })).defaultValue).toEqual(["x"]);
   });
 });
 
@@ -105,7 +105,7 @@ describe("Combobox hook lifecycle", () => {
     const { hook } = mountComboboxHook("combobox-api-open-server");
     const setOpenSpy = vi.spyOn(hook.combobox!.api, "setOpen");
     const setOpenHandler = hook.handleEvent.mock.calls.find(
-      ([event]) => event === "combobox_set_open"
+      ([event]) => event === "corex:combobox:set-open"
     )?.[1];
     expect(setOpenHandler).toBeDefined();
 

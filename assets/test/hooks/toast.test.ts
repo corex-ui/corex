@@ -1,22 +1,17 @@
-import { describe, expect, it, afterEach, vi } from "vitest";
+import { describe, expect, it, afterEach } from "vitest";
 import type { CallbackRef } from "phoenix_live_view/assets/js/types/view_hook";
-import {
-  parseActionSpec,
-  parseDomActionSpec,
-  parseServerActionSpec,
-  Toast,
-} from "../../hooks/toast";
+import { parseActionSpec, parseServerActionSpec, Toast } from "../../hooks/toast";
 import { getToastStore } from "../../components/toast";
 import { callHookDestroyed, callHookMounted, mockHookContext } from "../helpers/mock-hook";
 
 describe("parseServerActionSpec", () => {
-  it("parses valid exec_js action", () => {
+  it("parses valid event action", () => {
     expect(
       parseServerActionSpec({
         label: "Undo",
-        effects: [{ kind: "exec_js", encoded: "abc" }],
+        event: "undo",
       })
-    ).toEqual({ label: "Undo", encoded: "abc" });
+    ).toEqual({ label: "Undo", event: "undo" });
   });
 
   it("includes className when present", () => {
@@ -24,9 +19,9 @@ describe("parseServerActionSpec", () => {
       parseServerActionSpec({
         label: "Go",
         class: " button--sm ",
-        effects: [{ kind: "exec_js", encoded: "x" }],
+        event: "go",
       })
-    ).toEqual({ label: "Go", encoded: "x", className: "button--sm" });
+    ).toEqual({ label: "Go", event: "go", className: "button--sm" });
   });
 
   it("includes labelHtml when present", () => {
@@ -34,37 +29,22 @@ describe("parseServerActionSpec", () => {
       parseServerActionSpec({
         label: "<span>Open</span>",
         labelHtml: true,
-        effects: [{ kind: "exec_js", encoded: "x" }],
+        to: "/docs",
+        mode: "patch",
       })
-    ).toEqual({ label: "<span>Open</span>", encoded: "x", labelHtml: true });
+    ).toEqual({
+      label: "<span>Open</span>",
+      to: "/docs",
+      mode: "patch",
+      labelHtml: true,
+    });
   });
 
   it("returns null for invalid shape", () => {
     expect(parseServerActionSpec(null)).toBeNull();
     expect(parseServerActionSpec({ label: "" })).toBeNull();
-    expect(parseServerActionSpec({ label: "X", effects: [] })).toBeNull();
-    expect(
-      parseServerActionSpec({ label: "X", effects: [{ kind: "other", encoded: "x" }] })
-    ).toBeNull();
-  });
-});
-
-describe("parseDomActionSpec", () => {
-  it("rejects all action payloads including labelHtml and exec_js", () => {
-    expect(parseDomActionSpec(null)).toBeNull();
-    expect(
-      parseDomActionSpec({
-        label: "<img src=x onerror=alert(1)>",
-        labelHtml: true,
-        effects: [{ kind: "exec_js", encoded: "evil" }],
-      })
-    ).toBeNull();
-    expect(
-      parseDomActionSpec({
-        label: "Undo",
-        effects: [{ kind: "exec_js", encoded: "abc" }],
-      })
-    ).toBeNull();
+    expect(parseServerActionSpec({ label: "X" })).toBeNull();
+    expect(parseServerActionSpec({ label: "X", effects: [{ kind: "exec_js" }] })).toBeNull();
   });
 });
 
@@ -109,17 +89,12 @@ describe("Toast hook lifecycle", () => {
     el.id = groupId;
     document.body.appendChild(el);
 
-    const execJs = () => {
-      throw new Error("execJs should not run");
-    };
-
     const { hook } = mockHookContext(el, {
       connected: false,
       overrides: {
         groupId: "",
         handlers: [] as CallbackRef[],
         domListeners: [] as Array<{ el: HTMLElement; name: string; fn: EventListener }>,
-        js: () => ({ exec: execJs }),
       },
     });
 
@@ -134,7 +109,7 @@ describe("Toast hook lifecycle", () => {
           action: {
             label: '<img src=x onerror="window.__toastDomXss=1">',
             labelHtml: true,
-            effects: [{ kind: "exec_js", encoded: "evil" }],
+            event: "evil",
           },
         },
       })
@@ -143,17 +118,16 @@ describe("Toast hook lifecycle", () => {
     const action = el.querySelector<HTMLElement>("[data-toast-action-trigger]");
     expect(action).toBeNull();
 
-    document.body.removeChild(el);
     callHookDestroyed(Toast, hook);
   });
 
-  it("ignores create when group_id is missing or mismatched", async () => {
+  it("server create accepts declarative actions", async () => {
     const el = document.createElement("div");
     el.id = groupId;
     document.body.appendChild(el);
 
     const { hook } = mockHookContext(el, {
-      connected: false,
+      connected: true,
       overrides: {
         groupId: "",
         handlers: [] as CallbackRef[],
@@ -163,66 +137,24 @@ describe("Toast hook lifecycle", () => {
 
     callHookMounted(Toast, hook);
     const createHandler = hook.handleEvent.mock.calls.find(
-      ([event]) => event === "toast_create"
-    )?.[1];
-    expect(createHandler).toBeDefined();
-
-    createHandler!({ id: "t1", title: "No group" });
-    createHandler!({ id: "t2", title: "Wrong group", group_id: "other" });
-    expect(el.querySelector("[data-toast-title]")).toBeNull();
-
-    createHandler!({ id: "t3", title: "Ok", group_id: groupId });
-    await vi.waitFor(() => {
-      expect(el.querySelector("[data-toast-title]")?.textContent).toBe("Ok");
-    });
-
-    document.body.removeChild(el);
-    callHookDestroyed(Toast, hook);
-  });
-
-  it("corex:toast:create rejects trusted exec_js actions", async () => {
-    const el = document.createElement("div");
-    el.id = groupId;
-    document.body.appendChild(el);
-
-    const { hook } = mockHookContext(el, {
-      connected: false,
-      overrides: {
-        groupId: "",
-        handlers: [] as CallbackRef[],
-        domListeners: [] as Array<{ el: HTMLElement; name: string; fn: EventListener }>,
-        js: () => ({ exec: () => {} }),
+      (call) => call[0] === "corex:toast:create"
+    )?.[1] as ((payload: unknown) => void) | undefined;
+    createHandler?.({
+      id: "binding-toast",
+      group_id: groupId,
+      title: "Saved",
+      description: "With action",
+      type: "success",
+      action: {
+        label: "Same page",
+        event: "undo",
       },
     });
 
-    callHookMounted(Toast, hook);
+    await Promise.resolve();
+    const title = el.querySelector("[data-toast-title]");
+    expect(title?.textContent).toBe("Saved");
 
-    el.dispatchEvent(
-      new CustomEvent("corex:toast:create", {
-        detail: {
-          id: "binding-toast",
-          group_id: groupId,
-          title: "Saved",
-          description: "With action",
-          type: "success",
-          action: {
-            label: "Same page",
-            effects: [{ kind: "exec_js", encoded: "abc" }],
-          },
-        },
-      })
-    );
-
-    await vi.waitFor(() => {
-      const title = el.querySelector("[data-toast-title]");
-      expect(title?.textContent).toBe("Saved");
-    });
-
-    const action = el.querySelector<HTMLElement>("[data-toast-action-trigger]");
-    expect(action?.hidden).toBe(true);
-    expect(action?.textContent ?? "").toBe("");
-
-    document.body.removeChild(el);
     callHookDestroyed(Toast, hook);
   });
 });

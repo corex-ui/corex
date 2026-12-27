@@ -13,20 +13,6 @@ defmodule E2eWeb.Demos.ToggleGroupDemo do
     """
   end
 
-  def anatomy_single_selection_code do
-    ~S"""
-    <.toggle_group
-      class="toggle-group"
-      multiple={false}
-      value={["duis"]}
-    >
-      <:item value="lorem">Lorem</:item>
-      <:item value="duis">Duis</:item>
-      <:item value="donec">Donec</:item>
-    </.toggle_group>
-    """
-  end
-
   def anatomy_minimal_example(assigns) do
     ~H"""
     <.toggle_group id="toggle-group-anatomy-minimal" class="toggle-group">
@@ -323,7 +309,6 @@ defmodule E2eWeb.Demos.ToggleGroupDemo do
       class="toggle-group"
       value={@value}
       multiple
-      controlled
       on_value_change="toggle_group_pattern"
     >
       <:item value="lorem">Lorem</:item>
@@ -352,7 +337,6 @@ defmodule E2eWeb.Demos.ToggleGroupDemo do
       class="toggle-group"
       value={@value}
       multiple
-      controlled
       on_value_change="toggle_group_pattern"
     >
       <:item value="lorem">Lorem</:item>
@@ -440,81 +424,6 @@ defmodule E2eWeb.Demos.ToggleGroupDemo do
         <:item value="duis">Duis</:item>
         <:item value="donec">Donec</:item>
       </.toggle_group>
-    </div>
-    """
-  end
-
-  def styling_variant_code do
-    ~S"""
-    <.toggle_group class="toggle-group" value={["lorem"]}>
-      <:item value="lorem">Lorem</:item>
-      <:item value="duis">Duis</:item>
-      <:item value="donec">Donec</:item>
-    </.toggle_group>
-    <.toggle_group class="toggle-group ui-solid" value={["lorem"]}>
-      <:item value="lorem">Lorem</:item>
-      <:item value="duis">Duis</:item>
-      <:item value="donec">Donec</:item>
-    </.toggle_group>
-
-    """
-  end
-
-  def styling_variant_example(assigns) do
-    ~H"""
-    <div class="flex flex-col gap-space-xl w-full max-w-4xl">
-      <.toggle_group id="tg-style-variant-subtle" class="toggle-group" value={["lorem"]}>
-        <:item value="lorem">Lorem</:item>
-        <:item value="duis">Duis</:item>
-        <:item value="donec">Donec</:item>
-      </.toggle_group>
-      <.toggle_group
-        id="tg-style-variant-solid"
-        class="toggle-group ui-solid"
-        value={["lorem"]}
-      >
-        <:item value="lorem">Lorem</:item>
-        <:item value="duis">Duis</:item>
-        <:item value="donec">Donec</:item>
-      </.toggle_group>
-    </div>
-    """
-  end
-
-  def styling_variant_matrix_code do
-    for semantic <- DemoScales.styling_semantic_axis_steps("toggle-group"),
-        variant <- DemoScales.styling_variant_axis_steps("toggle-group") do
-      class =
-        DemoScales.join_matrix_modifiers("toggle-group", semantic.modifier, variant.modifier)
-
-      ~s(<.toggle_group class="#{class}" value={["lorem"]}>
-        <:item value="lorem">#{semantic.label}</:item>
-      </.toggle_group>)
-    end
-    |> DemoScales.join_code()
-  end
-
-  def styling_variant_matrix_example(assigns) do
-    assigns =
-      assigns
-      |> assign(:matrix_semantics, DemoScales.styling_semantic_axis_steps("toggle-group"))
-      |> assign(:matrix_variants, DemoScales.styling_variant_axis_steps("toggle-group"))
-
-    ~H"""
-    <div class="w-full overflow-x-auto scrollbar scrollbar--sm">
-      <div class="grid grid-cols-4 gap-space items-start min-w-max">
-        <div :for={semantic <- @matrix_semantics} class="contents">
-          <.toggle_group
-            :for={variant <- @matrix_variants}
-            class={
-              DemoScales.join_matrix_modifiers("toggle-group", semantic.modifier, variant.modifier)
-            }
-            value={["lorem"]}
-          >
-            <:item value="lorem">{semantic.label}</:item>
-          </.toggle_group>
-        </div>
-      </div>
     </div>
     """
   end

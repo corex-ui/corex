@@ -1,55 +1,44 @@
 import {
   trackPress
-} from "./chunks/chunk-MMEKNY5T.mjs";
-import "./chunks/chunk-OVJO4I7W.mjs";
-import {
-  mountCheckedBinding,
-  readUpdatedServerChecked
-} from "./chunks/chunk-PDUCMOD3.mjs";
+} from "./chunks/chunk-AELDXOWT.mjs";
+import "./chunks/chunk-3VWX5LGG.mjs";
 import {
   isFocusVisible,
   trackFocusVisible
-} from "./chunks/chunk-TQP7BMWF.mjs";
+} from "./chunks/chunk-Q3U7LV3R.mjs";
 import {
   syncCheckableHiddenInput,
   syncCheckedHiddenInput
-} from "./chunks/chunk-Z7OL3SC3.mjs";
+} from "./chunks/chunk-C4HPXJE2.mjs";
 import {
   dispatchInputCheckedEvent,
   isInternalChangeEvent,
   setElementChecked,
   trackFormControl
-} from "./chunks/chunk-GH2BSGY6.mjs";
-import "./chunks/chunk-SI5TSDRV.mjs";
+} from "./chunks/chunk-HB7DKNR2.mjs";
 import {
   trackRenderedParts
-} from "./chunks/chunk-PQOQYG4U.mjs";
-import {
-  checkedChangePayload,
-  idMatches,
-  notifyChange,
-  readPayloadChecked,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-WHJHXKLB.mjs";
 import {
   Component,
   VanillaMachine,
   canPushEvent,
+  checkedChangePayload,
   corexPart,
   createAnatomy,
   createGuards,
   createMachine,
-  createZagLiveHook,
   dataAttr,
-  getBoolean,
-  getDir,
   getEventTarget,
   getNativeEvent,
   getString,
   isSafari,
+  notifyChange,
   partSelector,
-  visuallyHiddenStyle
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  visuallyHiddenStyle,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+switch@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/switch/dist/switch.anatomy.mjs
 var anatomy = createAnatomy("switch").parts("root", "label", "control", "thumb", "hiddenInput");
@@ -380,7 +369,7 @@ var machine = createMachine({
 var parts2 = anatomy.build();
 var Switch = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("switch", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -417,30 +406,14 @@ var Switch = class extends Component {
 };
 
 // hooks/switch.ts
-var SwitchHook = createZagLiveHook({
+var SwitchHook = zagHook({
+  scope: "switch",
   key: "switchComponent",
-  controlledKeys: ["checked"],
-  mount(hook, { dom, server }) {
-    const el = hook.el;
+  component: Switch,
+  props(el, hook) {
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
-    const switchComponent = new Switch(el, {
-      id: el.id,
-      ...(() => {
-        const binding = mountCheckedBinding(el);
-        if ("checked" in binding) {
-          return { checked: binding.checked === true };
-        }
-        return { defaultChecked: binding.defaultChecked === true };
-      })(),
-      disabled: getBoolean(el, "disabled"),
-      name: getString(el, "name"),
-      form: getString(el, "form"),
-      value: getString(el, "value"),
-      dir: getDir(el),
-      invalid: getBoolean(el, "invalid"),
-      required: getBoolean(el, "required"),
-      readOnly: getBoolean(el, "readonly"),
+    return {
       onCheckedChange: (details) => {
         notifyChange({
           el,
@@ -457,63 +430,7 @@ var SwitchHook = createZagLiveHook({
           syncCheckedHiddenInput(input, details.checked === true, { markUsed: false });
         }
       }
-    });
-    dom.add("corex:switch:set-checked", (event) => {
-      const { checked } = event.detail;
-      switchComponent.api.setChecked(checked);
-    });
-    dom.add("corex:switch:toggle-checked", () => {
-      switchComponent.api.toggleChecked();
-    });
-    server.add("switch_set_checked", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      const checked = readPayloadChecked(payload);
-      if (typeof checked === "boolean") switchComponent.api.setChecked(checked);
-    });
-    server.add("switch_toggle_checked", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      switchComponent.api.toggleChecked();
-    });
-    server.add("switch_checked", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      if (!canPush()) return;
-      hook.pushEvent("switch_checked_response", {
-        id: el.id,
-        value: switchComponent.api.checked
-      });
-    });
-    server.add("switch_focused", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      if (!canPush()) return;
-      hook.pushEvent("switch_focused_response", {
-        id: el.id,
-        value: switchComponent.api.focused
-      });
-    });
-    server.add("switch_disabled", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      if (!canPush()) return;
-      hook.pushEvent("switch_disabled_response", {
-        id: el.id,
-        value: switchComponent.api.disabled
-      });
-    });
-    return switchComponent;
-  },
-  update(hook, switchComponent) {
-    const checkedPatch = readUpdatedServerChecked(hook.el, hook.beforeAttrs);
-    switchComponent.updateProps({
-      id: hook.el.id,
-      ..."checked" in checkedPatch ? { checked: checkedPatch.checked === true } : {},
-      disabled: getBoolean(hook.el, "disabled"),
-      name: getString(hook.el, "name"),
-      form: getString(hook.el, "form"),
-      value: getString(hook.el, "value"),
-      dir: getDir(hook.el),
-      invalid: getBoolean(hook.el, "invalid"),
-      required: getBoolean(hook.el, "required"),
-      readOnly: getBoolean(hook.el, "readonly")
-    });
+    };
   }
 });
 export {

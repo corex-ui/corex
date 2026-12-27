@@ -834,35 +834,6 @@ defmodule E2eWeb.Demos.EditableDemo do
   def form_ecto_heex, do: form_doc_controller_ecto_heex()
   def form_ecto_elixir, do: form_doc_controller_ecto_elixir()
 
-  def form_doc_live_changeset_heex do
-    ~S"""
-    <.form
-      for={@form}
-     
-      phx-change="validate"
-      phx-submit="save"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.editable
-        field={@form[:text]}
-        on_value_change="value_changed"
-        placeholder="Enter text"
-        activation_mode="dblclick"
-        select_on_focus
-        class="editable"
-      >
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.editable>
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
   def form_doc_live_phoenix_elixir do
     ~S"""
     defmodule MyAppWeb.EditableFormLive do
@@ -982,34 +953,6 @@ defmodule E2eWeb.Demos.EditableDemo do
     """
   end
 
-  def form_preview_live_changeset(assigns) do
-    ~H"""
-    <.form
-      for={@form}
-      phx-change="validate"
-      phx-submit="save"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.editable
-        field={@form[:text]}
-        on_value_change="value_changed"
-        placeholder="Enter text"
-        activation_mode="dblclick"
-        select_on_focus
-        class="editable"
-      >
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.editable>
-      <.action type="submit" id="editable-form-live-submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
   def events_server_heex do
     ~S"""
     <.editable
@@ -1054,6 +997,4 @@ defmodule E2eWeb.Demos.EditableDemo do
     );
     """
   end
-
-  def form_code, do: form_native_heex()
 end

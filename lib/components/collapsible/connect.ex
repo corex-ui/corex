@@ -1,7 +1,5 @@
 defmodule Corex.Collapsible.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -14,23 +12,21 @@ defmodule Corex.Collapsible.Connect do
       opened_part: {"{{id}}:opened", ["aria-hidden", "dir", "id", "data-disabled"]}
     ]
 
+  alias Corex.Collapsible.Props
   alias Corex.Spec
   alias Corex.Spec.Connect
 
-  @spec props(map()) :: map()
-  def props(assigns) do
-    %{
-      "id" => Map.get(assigns, :id),
-      "data-default-open" =>
-        default_presence_attr(Map.get(assigns, :controlled), Map.get(assigns, :open)),
-      "data-open" => presence_attr(Map.get(assigns, :controlled), Map.get(assigns, :open)),
-      "data-controlled" => presence_attr(Map.get(assigns, :controlled)),
-      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
-      "data-dir" => Map.get(assigns, :dir),
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    "collapsible"
+    |> Spec.Dataset.write(assigns)
+    |> Map.merge(%{
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "data-on-open-change" => Map.get(assigns, :on_open_change),
       "data-on-open-change-client" => Map.get(assigns, :on_open_change_client)
-    }
+    })
   end
 
   @spec root(map()) :: map()
@@ -80,25 +76,25 @@ defmodule Corex.Collapsible.Connect do
 
   @spec closed_part(map()) :: map()
   def closed_part(assigns) do
-    %{
+    Connect.part("collapsible", :closed_part, assigns, %{
       "data-collapsible-closed" => Map.get(assigns, :id),
       "aria-hidden" => true,
       "id" => "#{Map.get(assigns, :id)}:closed",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "data-disabled" => Map.get(assigns, :disabled)
-    }
+    })
   end
 
   @spec opened_part(map()) :: map()
   def opened_part(assigns) do
-    %{
+    Connect.part("collapsible", :opened_part, assigns, %{
       "data-collapsible-opened" => Map.get(assigns, :id),
       "aria-hidden" => true,
       "id" => "#{Map.get(assigns, :id)}:opened",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "data-disabled" => Map.get(assigns, :disabled)
-    }
+    })
   end
 end

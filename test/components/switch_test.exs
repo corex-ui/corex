@@ -16,27 +16,24 @@ defmodule Corex.SwitchTest do
       html =
         render_component(&Switch.switch/1,
           id: "test-switch",
-          controlled: true,
           checked: true,
           name: "sw"
         )
 
-      assert html =~ ~r/data-controlled/
+      refute html =~ ~r/data-controlled/
       assert html =~ ~r/data-checked/
       refute html =~ ~r/data-default-checked/
     end
 
-    test "renders uncontrolled with checked true has data-default-checked and no data-checked" do
+    test "omitting checked writes neither data-checked nor data-default-checked" do
       html =
         render_component(&Switch.switch/1,
           id: "test-switch",
-          controlled: false,
-          checked: true,
           name: "sw"
         )
 
-      assert html =~ ~r/data-default-checked/
-      refute html =~ ~r/data-checked/
+      refute html =~ ~r/data-checked=/
+      refute html =~ ~r/data-default-checked/
     end
 
     test "renders with field from form has correct hidden input name" do
@@ -120,8 +117,7 @@ defmodule Corex.SwitchTest do
         disabled: false,
         required: false,
         invalid: false,
-        value: "true",
-        controlled: false
+        value: "true"
       }
 
       result = Connect.hidden_input(assigns)
@@ -140,8 +136,7 @@ defmodule Corex.SwitchTest do
         disabled: false,
         required: false,
         invalid: false,
-        value: "true",
-        controlled: true
+        value: "true"
       }
 
       result = Connect.hidden_input(assigns)
@@ -156,8 +151,7 @@ defmodule Corex.SwitchTest do
         disabled: false,
         required: false,
         invalid: false,
-        value: "true",
-        controlled: true
+        value: "true"
       }
 
       result = Connect.hidden_input(assigns)

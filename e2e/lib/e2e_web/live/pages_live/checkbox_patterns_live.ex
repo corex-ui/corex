@@ -96,7 +96,6 @@ defmodule E2eWeb.CheckboxPatternsLive do
             <.checkbox
               id={@id_controlled}
               class="checkbox"
-              controlled
               checked={@checked}
               on_checked_change="patterns_controlled_changed"
             >

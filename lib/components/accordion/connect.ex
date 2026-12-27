@@ -1,7 +1,5 @@
 defmodule Corex.Accordion.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, [:connect, :api]
 
   use Corex.Spec.Ignore,
@@ -20,10 +18,17 @@ defmodule Corex.Accordion.Connect do
   alias Corex.Spec
   alias Corex.Spec.Connect
 
+  alias Corex.Accordion.Props
   alias Corex.ValueBinding
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("accordion", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     vlist = (Map.get(assigns, :value) || []) |> coerce_string_list()
 
     {value_str, default_value_str} =
@@ -33,7 +38,6 @@ defmodule Corex.Accordion.Connect do
       "data-collapsible" => presence_attr(Map.get(assigns, :collapsible, true)),
       "data-default-value" => default_value_str,
       "data-value" => value_str,
-      "data-controlled" => presence_attr(Map.get(assigns, :controlled, false)),
       "data-multiple" => presence_attr(Map.get(assigns, :multiple, true)),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "data-on-value-change" => Map.get(assigns, :on_value_change),
@@ -55,9 +59,8 @@ defmodule Corex.Accordion.Connect do
 
   @spec root(map()) :: map()
   def root(assigns) do
-    Connect.part("accordion", :root, Map.get(assigns, :id), %{
-      "data-orientation" => Map.get(assigns, :orientation),
-      "id" => Spec.id("accordion", :root, assigns)
+    Connect.part("accordion", :root, assigns, %{
+      "data-orientation" => Map.get(assigns, :orientation)
     })
     |> put_dir_attr(Map.get(assigns, :dir))
   end
@@ -66,11 +69,10 @@ defmodule Corex.Accordion.Connect do
   def item_header(assigns) do
     expanded = Map.get(assigns, :value) in Map.get(assigns, :values)
 
-    Connect.part("accordion", :item_header, Map.get(assigns, :id), %{
+    Connect.part("accordion", :item_header, assigns, %{
       "data-orientation" => Map.get(assigns, :orientation),
       "data-state" => if(expanded, do: "open", else: "closed"),
-      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
-      "id" => Spec.id("accordion", :item_header, assigns)
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled))
     })
     |> put_dir_attr(Map.get(assigns, :dir))
   end

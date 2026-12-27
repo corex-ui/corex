@@ -1,7 +1,5 @@
 defmodule Corex.ColorPicker.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -24,6 +22,8 @@ defmodule Corex.ColorPicker.Connect do
 
   alias Corex.FormField
 
+  alias Corex.ColorPicker.Props
+  alias Corex.Spec
   alias Phoenix.LiveView.JS
 
   defp get_event(assigns, key) do
@@ -49,6 +49,7 @@ defmodule Corex.ColorPicker.Connect do
   defp value_style(value), do: "--value:#{value};"
 
   @spec label(map()) :: map()
+
   def label(assigns) do
     Connect.part("color-picker", :label, assigns, %{
       "for" => "color-picker:#{Map.get(assigns, :id)}:hidden-input",
@@ -108,11 +109,16 @@ defmodule Corex.ColorPicker.Connect do
   def transparency_grid(assigns) do
     size = Map.get(assigns, :size)
 
-    Connect.part("color-picker", :transparency_grid, assigns, %{
-      "data-size" => size,
-      "style" =>
-        "--size:#{size};width:100%;height:100%;position:absolute;background-color:#fff;background-image:#{@transparency_grid_bg};background-size:var(--size) var(--size);inset:0px;z-index:auto;pointer-events:none;"
-    })
+    Connect.part(
+      "color-picker",
+      :transparency_grid,
+      Map.put_new(assigns, :variant, Map.get(assigns, :value) || "main"),
+      %{
+        "data-size" => size,
+        "style" =>
+          "--size:#{size};width:100%;height:100%;position:absolute;background-color:#fff;background-image:#{@transparency_grid_bg};background-size:var(--size) var(--size);inset:0px;z-index:auto;pointer-events:none;"
+      }
+    )
   end
 
   defp swatch_dom_id(picker_id, variant) do
@@ -122,11 +128,20 @@ defmodule Corex.ColorPicker.Connect do
 
   @spec swatch(map()) :: map()
   def swatch(assigns) do
+    assigns =
+      assigns
+      |> Map.put_new(:variant, "main")
+      |> Map.put_new(:value, "")
+      |> then(fn a -> if is_nil(a.value), do: Map.put(a, :value, ""), else: a end)
+
     Connect.part("color-picker", :swatch, assigns, %{
       "style" => swatch_style(Map.get(assigns, :color))
     })
     |> maybe_put("data-value", Map.get(assigns, :value))
     |> maybe_put("data-state", swatch_state(Map.get(assigns, :checked)))
+    |> then(fn attrs ->
+      if Map.get(assigns, :value) == "", do: Map.delete(attrs, "data-value"), else: attrs
+    end)
   end
 
   defp swatch_style(nil), do: "position:relative"
@@ -139,7 +154,7 @@ defmodule Corex.ColorPicker.Connect do
   def ignore_swatch(assigns) do
     variant = Map.get(assigns, :variant) || "main"
 
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("color-picker", "swatch"),
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "swatch"),
       to: Selectors.css_id(swatch_dom_id(Map.get(assigns, :id), variant))
     )
   end
@@ -184,7 +199,7 @@ defmodule Corex.ColorPicker.Connect do
   end
 
   def ignore_preset_swatch(assigns) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("color-picker", "swatch"),
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "swatch"),
       to:
         Selectors.css_id(
           "color-picker:#{Map.get(assigns, :id)}:preset-swatch:#{Map.get(assigns, :index)}"
@@ -229,7 +244,7 @@ defmodule Corex.ColorPicker.Connect do
   end
 
   def ignore_area(assigns) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("color-picker", "area"),
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "area"),
       to: Selectors.css_id("#{picker(Map.get(assigns, :picker_id))}:area")
     )
   end
@@ -240,7 +255,7 @@ defmodule Corex.ColorPicker.Connect do
   end
 
   def ignore_area_background(assigns) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("color-picker", "areaBackground"),
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "areaBackground"),
       to: Selectors.css_id("#{picker(Map.get(assigns, :picker_id))}:area-background")
     )
   end
@@ -251,7 +266,7 @@ defmodule Corex.ColorPicker.Connect do
   end
 
   def ignore_area_thumb(assigns) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("color-picker", "areaThumb"),
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "areaThumb"),
       to: Selectors.css_id("#{picker(Map.get(assigns, :picker_id))}:area-thumb")
     )
   end
@@ -262,7 +277,7 @@ defmodule Corex.ColorPicker.Connect do
   end
 
   def ignore_swatch_group(assigns) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("color-picker", "swatchGroup"),
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "swatchGroup"),
       to: Selectors.css_id("#{picker(Map.get(assigns, :picker_id))}:swatch-group")
     )
   end
@@ -284,7 +299,7 @@ defmodule Corex.ColorPicker.Connect do
   end
 
   def ignore_channel_input(assigns) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("color-picker", "channelInput"),
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "channelInput"),
       to:
         Selectors.css_id(
           channel_input_dom_id(Map.get(assigns, :picker_id), Map.get(assigns, :qualifier))
@@ -302,7 +317,7 @@ defmodule Corex.ColorPicker.Connect do
   end
 
   def ignore_channel_slider(assigns) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("color-picker", "channelSlider"),
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "channelSlider"),
       to:
         Selectors.css_id(
           channel_slider_dom_id(Map.get(assigns, :picker_id), Map.get(assigns, :channel))
@@ -320,7 +335,7 @@ defmodule Corex.ColorPicker.Connect do
   end
 
   def ignore_channel_slider_track(assigns) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("color-picker", "channelSliderTrack"),
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "channelSliderTrack"),
       to:
         Selectors.css_id(
           channel_slider_track_dom_id(Map.get(assigns, :picker_id), Map.get(assigns, :channel))
@@ -338,7 +353,7 @@ defmodule Corex.ColorPicker.Connect do
   end
 
   def ignore_channel_slider_thumb(assigns) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("color-picker", "channelSliderThumb"),
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "channelSliderThumb"),
       to:
         Selectors.css_id(
           channel_slider_thumb_dom_id(Map.get(assigns, :picker_id), Map.get(assigns, :channel))
@@ -346,8 +361,14 @@ defmodule Corex.ColorPicker.Connect do
     )
   end
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("color-picker", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     event_attrs =
       %{}
       |> maybe_put("data-on-value-change", get_event(assigns, :on_value_change))
@@ -378,7 +399,6 @@ defmodule Corex.ColorPicker.Connect do
 
     base =
       %{
-        "id" => Map.get(assigns, :id),
         "data-value" => nil,
         "data-default-value" => value_dataset,
         "data-name" => Map.get(assigns, :name) || Map.get(assigns, :id),

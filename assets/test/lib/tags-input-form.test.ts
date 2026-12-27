@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { isFormFieldUsed } from "../../lib/form-array-submit";
-import {
-  syncTagsArrayInputsForPhoenix,
-  syncTagsInputFormForPhoenix,
-} from "../../lib/tags-input-form";
+import { isFormFieldUsed } from "../../lib/form/array";
+import { syncTagsArrayInputsForPhoenix, syncTagsInputFormForPhoenix } from "../../lib/form/array";
 import { el } from "../helpers/dom";
 
 describe("isFormFieldUsed", () => {

@@ -68,7 +68,6 @@ defmodule Corex.CollapsibleTest do
         Connect.props(%{
           id: "c",
           open: true,
-          controlled: true,
           disabled: false,
           dir: "ltr",
           orientation: "horizontal",
@@ -76,15 +75,12 @@ defmodule Corex.CollapsibleTest do
           on_open_change_client: "open_client"
         })
 
-      assert controlled["data-open"] == ""
-      assert controlled["data-controlled"] == ""
+      assert controlled["data-open"] == "true"
       assert controlled["data-default-open"] == nil
 
       uncontrolled =
         Connect.props(%{
           id: "c",
-          open: false,
-          controlled: false,
           disabled: false,
           dir: "ltr",
           orientation: "vertical",

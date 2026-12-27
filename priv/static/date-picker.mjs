@@ -1,58 +1,53 @@
 import {
   trackPopup
-} from "./chunks/chunk-OTWAXN65.mjs";
-import "./chunks/chunk-RNN5POQZ.mjs";
-import "./chunks/chunk-IIFX4CRV.mjs";
+} from "./chunks/chunk-WG35H76K.mjs";
+import "./chunks/chunk-AWAO67BS.mjs";
+import "./chunks/chunk-OQYR57F5.mjs";
 import {
   disableTextSelection,
   restoreTextSelection
-} from "./chunks/chunk-XWSQJ2K6.mjs";
-import "./chunks/chunk-OVJO4I7W.mjs";
-import "./chunks/chunk-CGXNHQNC.mjs";
+} from "./chunks/chunk-5NMYTOUX.mjs";
+import "./chunks/chunk-3VWX5LGG.mjs";
+import "./chunks/chunk-MEY7FCK6.mjs";
 import {
   getPlacement,
   getPlacementDetails,
   getPlacementStyles
-} from "./chunks/chunk-YC7JDNXY.mjs";
+} from "./chunks/chunk-PL3R4V7E.mjs";
 import {
   getDismissableLayerAttrs,
   getDismissableLayerStyle,
   isDismissedFromOutside
-} from "./chunks/chunk-MS556G77.mjs";
-import "./chunks/chunk-QW53NIRO.mjs";
+} from "./chunks/chunk-XZWD6BGR.mjs";
+import "./chunks/chunk-W7YX3QUV.mjs";
+import {
+  setArrayValues
+} from "./chunks/chunk-57I6UAAW.mjs";
 import {
   readPositioningOptions
-} from "./chunks/chunk-AHOFB7YW.mjs";
+} from "./chunks/chunk-6XBXV72O.mjs";
 import {
   createLiveRegion
-} from "./chunks/chunk-LOSW7PLQ.mjs";
+} from "./chunks/chunk-N7RO4C6C.mjs";
+import "./chunks/chunk-CP6JUCUQ.mjs";
+import "./chunks/chunk-Q3U7LV3R.mjs";
 import {
-  mountStringListBinding,
-  readDatasetStringList,
-  readUpdatedServerStringList
-} from "./chunks/chunk-PDUCMOD3.mjs";
-import "./chunks/chunk-IAMLXHUD.mjs";
-import "./chunks/chunk-TQP7BMWF.mjs";
-import {
-  setArrayValues,
   setScalarValue
-} from "./chunks/chunk-Z7OL3SC3.mjs";
+} from "./chunks/chunk-C4HPXJE2.mjs";
 import {
   dispatchInputValueEvent,
   isInternalChangeEvent,
   setElementValue,
   trackFormControl
-} from "./chunks/chunk-GH2BSGY6.mjs";
-import "./chunks/chunk-WRY7JOVA.mjs";
-import "./chunks/chunk-SI5TSDRV.mjs";
-import {
-  notifyChange
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-HB7DKNR2.mjs";
+import "./chunks/chunk-PXDJQMJH.mjs";
 import {
   AnimationFrame,
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
   ariaAttr,
+  bindProps,
   canPushEvent,
   chunk,
   clampValue,
@@ -60,7 +55,6 @@ import {
   createAnatomy,
   createGuards,
   createMachine,
-  createZagLiveHook,
   dataAttr,
   getBoolean,
   getEventKey,
@@ -73,10 +67,16 @@ import {
   match,
   memo,
   mergeWithDefault,
+  notifyChange,
+  parseDatasetValueList,
   partSelector,
   query,
-  queryAll
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  queryAll,
+  readUpdatedProps,
+  requireBindings,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+date-picker@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/date-picker/dist/date-picker.anatomy.mjs
 var anatomy = createAnatomy("date-picker").parts("clearTrigger", "content", "control", "input", "label", "monthSelect", "nextTrigger", "positioner", "presetTrigger", "previousTrigger", "rangeText", "root", "table", "tableBody", "tableCell", "tableCellTrigger", "tableHead", "tableHeader", "tableRow", "trigger", "view", "viewControl", "viewTrigger", "yearSelect");
@@ -4518,7 +4518,7 @@ function applyInputAriaIfNeeded(el, inputs, selectionMode) {
 var parts2 = anatomy.build();
 var DatePicker = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("date-picker", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -4670,6 +4670,7 @@ var DatePicker = class extends Component {
     for (let i = 0; i < inputs.length; i += 1) {
       const inputEl = inputs[i];
       this.spreadProps(inputEl, this.api.getInputProps({ index: i }));
+      inputEl.removeAttribute("name");
       if (inputEl.getAttribute("value") !== inputEl.value) {
         inputEl.setAttribute("value", inputEl.value);
       }
@@ -4776,6 +4777,7 @@ var DatePicker = class extends Component {
 };
 
 // hooks/date-picker.ts
+var BINDINGS = requireBindings(SPEC_BINDINGS["date-picker"], "date-picker");
 var DATE_PICKER_UPDATE_ATTR_KEYS = [
   "dir",
   "locale",
@@ -4908,7 +4910,7 @@ function resolveIsoListForFormSync(el, apiValues, serverValues) {
   if (fromApi.length > 0) return fromApi;
   const fromHidden = hiddenValueInputIsoList(el);
   if (fromHidden.length > 0) return fromHidden;
-  return readDatasetStringList(el, "value");
+  return parseDatasetValueList(el.dataset.value);
 }
 function applyServerIsoToZagIfNeeded(datePickerInstance, isoList) {
   const current = isoListFromValues(datePickerInstance.api.value);
@@ -4950,9 +4952,10 @@ function resolveZagDatePickerTranslations(el) {
 function resolveCloseOnSelect(el) {
   return getBoolean(el, "closeOnSelect");
 }
-var DatePickerHook = createZagLiveHook({
+var DatePickerHook = zagHook({
   key: "datePicker",
-  controlledKeys: ["value"],
+  scope: "date-picker",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     hook.fieldTouched = false;
@@ -4963,7 +4966,7 @@ var DatePickerHook = createZagLiveHook({
     const max = getString(el, "max");
     const parseList = (v) => tryParseDateList(v);
     const parseOne = (v) => v ? tryParseDate(v, "focusedValue") : void 0;
-    const valueBinding = mountStringListBinding(el);
+    const valueBinding = bindProps(el, BINDINGS);
     const initialIsoList = "value" in valueBinding ? valueBinding.value : valueBinding.defaultValue;
     const datePickerInstance = new DatePicker(el, {
       id: el.id,
@@ -4999,7 +5002,7 @@ var DatePickerHook = createZagLiveHook({
       ...resolveZagDatePickerTranslations(el),
       onValueChange: (details) => {
         const isoList2 = isoListFromValues(details.value);
-        const isMountEcho = hook.fieldTouched !== true && sameStringList(isoList2, initialIsoList);
+        const isMountEcho = hook.fieldTouched !== true && sameStringList(isoList2, initialIsoList ?? []);
         if (!isMountEcho) {
           hook.fieldTouched = true;
         }
@@ -5079,12 +5082,15 @@ var DatePickerHook = createZagLiveHook({
     } else {
       syncDatePickerValueInput(el, isoList.length > 0 ? isoList.join(",") : "", false);
     }
-    server.add("date_picker_set_value", (payload) => {
-      const targetId = payload.date_picker_id;
-      if (!targetId || targetId !== el.id) return;
-      const parsed = tryParseDate(payload.value, "set_value");
-      if (parsed) datePickerInstance.api.setValue([parsed]);
-    });
+    server.add(
+      "corex:date-picker:set-value",
+      (payload) => {
+        const targetId = payload.date_picker_id;
+        if (!targetId || targetId !== el.id) return;
+        const parsed = tryParseDate(payload.value, "set_value");
+        if (parsed) datePickerInstance.api.setValue([parsed]);
+      }
+    );
     dom.add("corex:date-picker:set-value", (event) => {
       const value = event.detail?.value;
       if (typeof value === "string") {
@@ -5103,7 +5109,7 @@ var DatePickerHook = createZagLiveHook({
     hook.lastUpdateAttrsKey = attrsKey;
     const min = getString(el, "min");
     const max = getString(el, "max");
-    const valuePatch = readUpdatedServerStringList(el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, BINDINGS, hook.beforeAttrs);
     const locale = getString(el, "locale");
     const localeChanged = hook.locale !== void 0 && hook.locale !== locale;
     hook.locale = locale;
@@ -5129,7 +5135,7 @@ var DatePickerHook = createZagLiveHook({
       inline: getBoolean(el, "inline"),
       positioning: readPositioningOptions(el),
       ...resolveZagDatePickerTranslations(el),
-      ...valuePatch.value !== void 0 ? { value: tryParseDateList(valuePatch.value) } : {}
+      ...Array.isArray(valuePatch.value) && valuePatch.value.every((v) => typeof v === "string") ? { value: tryParseDateList(valuePatch.value) } : {}
     });
     const currentValue = zag.api.value;
     if (localeChanged && currentValue?.length) {

@@ -5,27 +5,23 @@ import {
   getPlacement,
   getPlacementDetails,
   getPlacementStyles
-} from "./chunks/chunk-YC7JDNXY.mjs";
+} from "./chunks/chunk-PL3R4V7E.mjs";
 import {
   readPositioningOptions
-} from "./chunks/chunk-AHOFB7YW.mjs";
-import "./chunks/chunk-HPKGPDNM.mjs";
-import "./chunks/chunk-LGQNYI4H.mjs";
+} from "./chunks/chunk-6XBXV72O.mjs";
+import "./chunks/chunk-YDKKHXY5.mjs";
+import "./chunks/chunk-PQ7TNQFE.mjs";
 import {
   getOverflowAncestors
-} from "./chunks/chunk-IAMLXHUD.mjs";
+} from "./chunks/chunk-CP6JUCUQ.mjs";
 import {
   isFocusRestoredByWindow,
   isFocusVisible,
   trackFocusVisible
-} from "./chunks/chunk-TQP7BMWF.mjs";
+} from "./chunks/chunk-Q3U7LV3R.mjs";
 import {
   resizeObserverBorderBox
-} from "./chunks/chunk-PQOQYG4U.mjs";
-import {
-  idMatches,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-WHJHXKLB.mjs";
 import {
   AnimationFrame,
   Component,
@@ -38,13 +34,11 @@ import {
   createAnatomy,
   createGuards,
   createMachine,
-  createZagLiveHook,
   dataAttr,
   ensureProps,
   escapeSelectorValue,
   getBoolean,
   getConvexHull,
-  getDir,
   getDocument,
   getEventTarget,
   getNumber,
@@ -58,8 +52,10 @@ import {
   isPointInPolygon,
   partSelector,
   raf,
-  waitForAnimationEnd
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  waitForAnimationEnd,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+tooltip@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tooltip/dist/tooltip.anatomy.mjs
 var anatomy = createAnatomy("tooltip").parts("trigger", "arrow", "arrowTip", "positioner", "viewport", "content");
@@ -1083,7 +1079,7 @@ function getOpenChangeReason(event) {
 var parts2 = anatomy.build();
 var Tooltip = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("tooltip", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -1156,36 +1152,16 @@ function getCloseDelay(el) {
   if (interactive && (raw === void 0 || raw === 0)) return 400;
   return raw;
 }
-function tooltipProps(el, hook) {
-  return {
-    id: el.id,
-    defaultOpen: getBoolean(el, "defaultOpen"),
-    disabled: getBoolean(el, "disabled"),
-    dir: getDir(el),
-    openDelay: getNumber(el, "openDelay"),
-    closeDelay: getCloseDelay(el),
-    positioning: readPositioningOptions(el),
-    closeOnClick: getBoolean(el, "closeOnClick"),
-    interactive: getBoolean(el, "interactive"),
-    ...createTooltipCallbacks(el, hook.pushEvent.bind(hook), hook.liveSocket)
-  };
-}
-var TooltipHook = createZagLiveHook({
+var TooltipHook = zagHook({
+  scope: "tooltip",
   key: "tooltip",
-  mount(hook, { dom, server }) {
-    const el = hook.el;
-    const tooltip = new Tooltip(el, tooltipProps(el, hook));
-    dom.add("corex:tooltip:set-open", (event) => {
-      tooltip.api.setOpen(event.detail.open);
-    });
-    server.add("tooltip_set_open", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      tooltip.api.setOpen(payload.open);
-    });
-    return tooltip;
-  },
-  update(hook, tooltip) {
-    tooltip.updateProps(tooltipProps(hook.el, hook));
+  component: Tooltip,
+  props(el, hook) {
+    return {
+      closeDelay: getCloseDelay(el),
+      positioning: readPositioningOptions(el),
+      ...createTooltipCallbacks(el, hook.pushEvent.bind(hook), hook.liveSocket)
+    };
   }
 });
 export {

@@ -108,9 +108,9 @@ defmodule Corex.ClipboardTest do
       }
 
       result = Connect.props(assigns)
-      assert result["data-default-value"] == "hello"
+      assert result["data-value"] == "hello"
       refute Map.has_key?(result, "data-controlled")
-      refute Map.has_key?(result, "data-value")
+      refute Map.has_key?(result, "data-default-value")
     end
   end
 

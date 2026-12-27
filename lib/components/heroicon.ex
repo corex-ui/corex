@@ -6,16 +6,23 @@ defmodule Corex.Heroicon do
   the `hero-*` utility classes. If you created your app with `mix corex.new` or
   `phx.new` you should have it by default. If not, run:
 
-      mix corex.heroicon
+    mix corex.heroicon
 
   That adds the plugin to `assets/vendor` and instructs adding to your `app.css`:
 
-      @plugin "../vendor/heroicons";
+    @plugin "../vendor/heroicons";
 
   Ensure the `:heroicons` dependency is in your `mix.exs` (e.g.
   `{:heroicons, github: "tailwindlabs/heroicons"}`).
-  """
 
+  ## Anatomy
+
+  ```heex
+  <.heroicon name="hero-sparkles" class="icon" />
+  ```
+
+  Events, forms, API, and styling live in the [heroicon guide](components/heroicon.html).
+  """
   @doc type: :component
   use Phoenix.Component
 

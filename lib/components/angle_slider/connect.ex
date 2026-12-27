@@ -1,7 +1,5 @@
 defmodule Corex.AngleSlider.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -20,9 +18,8 @@ defmodule Corex.AngleSlider.Connect do
   alias Corex.Spec
   alias Corex.Spec.Connect
 
+  alias Corex.AngleSlider.Props
   alias Corex.FormField
-
-  defp orientation(assigns), do: Map.get(assigns, :orientation, "horizontal")
 
   @spec format_number(number()) :: String.t()
   def format_number(v) when is_integer(v), do: Integer.to_string(v)
@@ -52,13 +49,18 @@ defmodule Corex.AngleSlider.Connect do
     end
   end
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("angle-slider", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     formatted = format_optional_number(Map.get(assigns, :value))
     value_dataset = FormField.default_value_dataset(assigns, formatted)
 
     %{
-      "id" => Map.get(assigns, :id),
       "data-default-value" => value_dataset,
       "data-value" => nil,
       "data-step" => format_number(Map.get(assigns, :step)),

@@ -76,7 +76,7 @@
         "data-state": "state",
         "dir": "structure"
       },
-      "id": "{{id}}:item-control"
+      "id": "{{id}}:item-control:{{value}}"
     },
     "hiddenInput": {
       "attrs": {
@@ -97,6 +97,80 @@
         "type": "radio"
       },
       "id": "{{id}}:radio-input:{{value}}"
+    }
+  },
+  "props": {
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "form": {
+      "attr": "form",
+      "kind": "string",
+      "assign": "form"
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "orientation": {
+      "attr": "orientation",
+      "kind": "string",
+      "assign": "orientation"
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "required": {
+      "attr": "required",
+      "kind": "boolean",
+      "assign": "required",
+      "default": false
+    },
+    "value": {
+      "attr": "value",
+      "kind": "string",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "clear_value": {
+      "api": "clearValue",
+      "payload": []
+    },
+    "focus": {
+      "api": "focus",
+      "payload": []
+    },
+    "value": {
+      "query": [
+        "value"
+      ]
     }
   }
 }

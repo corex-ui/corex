@@ -1,7 +1,5 @@
 defmodule Corex.Checkbox.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -36,9 +34,11 @@ defmodule Corex.Checkbox.Connect do
   alias Corex.Spec.Connect
 
   alias Corex.Checkable.Connect, as: CheckableConnect
+  alias Corex.Checkbox.Props
 
-  @spec props(map()) :: map()
-  def props(assigns), do: CheckableConnect.props(assigns, "checkbox")
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+  def props(assigns) when is_map(assigns), do: CheckableConnect.props(assigns, "checkbox")
 
   @spec root(map()) :: map()
   def root(assigns) do

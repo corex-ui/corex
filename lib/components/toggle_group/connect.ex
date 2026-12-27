@@ -1,7 +1,5 @@
 defmodule Corex.ToggleGroup.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -14,19 +12,27 @@ defmodule Corex.ToggleGroup.Connect do
   alias Corex.Spec
   alias Corex.Spec.Connect
 
+  alias Corex.ToggleGroup.Props
   alias Corex.ValueBinding
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("toggle-group", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     {value_str, default_value_str} =
-      ValueBinding.list_pair(Map.get(assigns, :value) || [], Map.get(assigns, :controlled))
+      ValueBinding.list_pair(
+        Map.get(assigns, :value) || [],
+        Map.get(assigns, :controlled, false) == true
+      )
 
     %{
-      "id" => Map.get(assigns, :id),
       "data-deselectable" => presence_attr(Map.get(assigns, :deselectable)),
       "data-loop-focus" => presence_attr(Map.get(assigns, :loopFocus)),
       "data-roving-focus" => presence_attr(Map.get(assigns, :rovingFocus)),
-      "data-controlled" => presence_attr(Map.get(assigns, :controlled)),
       "data-value" => value_str,
       "data-default-value" => default_value_str,
       "data-disabled" => presence_attr(Map.get(assigns, :disabled)),

@@ -11,37 +11,35 @@ import {
   redirectCollectionItem,
   refreshItemsIfChanged,
   zagListCollectionConfig
-} from "./chunks/chunk-M3AV7ZSA.mjs";
-import "./chunks/chunk-A2K7H5C6.mjs";
-import "./chunks/chunk-C6S26R7F.mjs";
+} from "./chunks/chunk-GK7YGSJZ.mjs";
+import "./chunks/chunk-Y6C3YNLM.mjs";
+import "./chunks/chunk-ORB3TABY.mjs";
 import "./chunks/chunk-4YBCP5B3.mjs";
 import "./chunks/chunk-WE5UQLGX.mjs";
+import "./chunks/chunk-YDKKHXY5.mjs";
+import "./chunks/chunk-PQ7TNQFE.mjs";
+import "./chunks/chunk-CP6JUCUQ.mjs";
+import "./chunks/chunk-Q3U7LV3R.mjs";
+import "./chunks/chunk-WHJHXKLB.mjs";
 import {
-  readStringListControlledZagProps,
-  readStringListControlledZagUpdate
-} from "./chunks/chunk-PDUCMOD3.mjs";
-import "./chunks/chunk-HPKGPDNM.mjs";
-import "./chunks/chunk-LGQNYI4H.mjs";
-import "./chunks/chunk-IAMLXHUD.mjs";
-import "./chunks/chunk-TQP7BMWF.mjs";
-import "./chunks/chunk-SI5TSDRV.mjs";
-import "./chunks/chunk-PQOQYG4U.mjs";
-import {
+  Component,
+  SPEC_BINDINGS,
+  VanillaMachine,
+  bindProps,
+  canPushEvent,
   createValueEmitter,
+  getBoolean,
+  getDir,
+  getString,
   idMatches,
   notifyChange,
   parseRespondTo,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
-import {
-  Component,
-  VanillaMachine,
-  canPushEvent,
-  createZagLiveHook,
-  getBoolean,
-  getDir,
-  getString
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  readPayloadId,
+  readUpdatedProps,
+  requireBindings,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // components/listbox.ts
 var parts = anatomy.build();
@@ -65,7 +63,7 @@ var Listbox = class extends Component {
   initMachine(props) {
     const getCollection = this.getCollection.bind(this);
     return new VanillaMachine(machine, {
-      ...props,
+      ...withSpecIds("listbox", props),
       get collection() {
         return getCollection();
       }
@@ -108,6 +106,12 @@ var Listbox = class extends Component {
     this.spreadProps(rootEl, this.api.getRootProps());
     const labelEl = this.queryPart(parts.label);
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
+    const hiddenInputs = this.el.querySelectorAll("[data-listbox-hidden-input]");
+    const values = this.api.value ?? [];
+    hiddenInputs.forEach((input, index) => {
+      const next = values[index] ?? "";
+      if (input.value !== next) input.value = next;
+    });
     const inputEl = this.queryPart(parts.input);
     if (inputEl) this.spreadProps(inputEl, this.api.getInputProps());
     const contentEl = this.queryPart(parts.content);
@@ -121,6 +125,7 @@ var Listbox = class extends Component {
 };
 
 // hooks/listbox.ts
+var BINDINGS = requireBindings(SPEC_BINDINGS["listbox"], "listbox");
 function listboxZagPropsBase(el, liveSocket, pushEvent) {
   const redirectOn = getBoolean(el, "redirect");
   return {
@@ -152,9 +157,10 @@ function listboxZagPropsBase(el, liveSocket, pushEvent) {
     }
   };
 }
-var ListboxHook = createZagLiveHook({
+var ListboxHook = zagHook({
   key: "listbox",
-  controlledKeys: ["value"],
+  scope: "listbox",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const { items: allItems, hasGroups } = initCollectionItems(el, hook);
@@ -163,15 +169,15 @@ var ListboxHook = createZagLiveHook({
     const zag = new Listbox(el, {
       ...listboxZagPropsBase(el, hook.liveSocket, pushEvent),
       collection: buildCollection(allItems, hasGroups),
-      ...readStringListControlledZagProps(el, "value", "defaultValue")
+      ...bindProps(el, BINDINGS)
     });
     applyItems(zag, allItems, hasGroups);
     const emitValue = createValueEmitter(
       { el, pushEvent, canPushServer: canPush },
       {
         getValue: () => zag.api.value,
-        serverEventName: "listbox_value_response",
-        domEventName: "listbox-value"
+        serverEventName: "corex:listbox:value-response",
+        domEventName: "corex:listbox:value"
       }
     );
     dom.add("corex:listbox:set-value", (event) => {
@@ -180,11 +186,11 @@ var ListboxHook = createZagLiveHook({
     dom.add("corex:listbox:value", (event) => {
       emitValue(parseRespondTo(event.detail));
     });
-    server.add("listbox_set_value", (payload) => {
+    server.add("corex:listbox:set-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.setValue(payload.value);
     });
-    server.add("listbox_value", (payload) => {
+    server.add("corex:listbox:value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitValue(parseRespondTo(payload));
     });
@@ -196,7 +202,7 @@ var ListboxHook = createZagLiveHook({
       {
         ...listboxZagPropsBase(hook.el, hook.liveSocket, hook.pushEvent.bind(hook)),
         collection: zag.getCollection(),
-        ...readStringListControlledZagUpdate(hook.el, "value", "defaultValue", hook.beforeAttrs)
+        ...readUpdatedProps(hook.el, BINDINGS, hook.beforeAttrs)
       },
       { force: itemsChanged }
     );

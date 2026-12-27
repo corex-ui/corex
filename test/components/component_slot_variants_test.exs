@@ -124,7 +124,6 @@ defmodule Corex.ComponentSlotVariantsTest do
             ~H"""
             <PinInput.pin_input
               id="pin-mask"
-              controlled
               value="12"
               mask
               type="alphanumeric"
@@ -140,7 +139,7 @@ defmodule Corex.ComponentSlotVariantsTest do
         )
 
       assert html =~ "○"
-      assert html =~ "controlled"
+      refute html =~ "data-controlled"
     end
 
     test "select grouped with field" do
@@ -158,7 +157,6 @@ defmodule Corex.ComponentSlotVariantsTest do
                   %{value: "usa", label: "USA", group: "NA"}
                 ])
               }
-              controlled
               value={["fra"]}
             >
               <:trigger>Country</:trigger>
@@ -183,7 +181,6 @@ defmodule Corex.ComponentSlotVariantsTest do
               items={Corex.List.new([%{label: "A", value: "a"}, %{label: "B", value: "b"}])}
               multiple
               value={["a"]}
-              controlled
               open
             >
               <:trigger>Pick</:trigger>
@@ -208,7 +205,6 @@ defmodule Corex.ComponentSlotVariantsTest do
               id="dp-cov"
               value="2024-06-01"
               open
-              controlled
               presets={["2024-01-01", "2024-12-31"]}
             />
             """
@@ -225,7 +221,7 @@ defmodule Corex.ComponentSlotVariantsTest do
         render_component(
           fn assigns ->
             ~H"""
-            <Toggle.toggle id="tog-cov" controlled pressed aria_label="Mute">
+            <Toggle.toggle id="tog-cov" pressed aria_label="Mute">
               Mute
             </Toggle.toggle>
             """
@@ -242,7 +238,7 @@ defmodule Corex.ComponentSlotVariantsTest do
         render_component(
           fn assigns ->
             ~H"""
-            <Tooltip.tooltip id="tip-cov" controlled open>
+            <Tooltip.tooltip id="tip-cov" open>
               <:trigger>Hover</:trigger>
               <:content>Tip body</:content>
             </Tooltip.tooltip>

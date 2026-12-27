@@ -284,7 +284,6 @@ defmodule Corex.DatePickerTest do
     test "props/1 returns props when uncontrolled" do
       assigns = %{
         id: "test-dp",
-        controlled: false,
         value: "2025-02-22",
         locale: "en",
         time_zone: "UTC",
@@ -292,14 +291,13 @@ defmodule Corex.DatePickerTest do
       }
 
       result = Connect.props(Map.merge(default_props(), assigns))
-      assert result["data-default-value"] == "2025-02-22"
-      assert result["data-value"] == nil
+      assert result["data-value"] == ~S(["2025-02-22"])
+      assert result["data-default-value"] == nil
     end
 
     test "props/1 encodes data-translation when a translation is present" do
       assigns = %{
         id: "test-dp",
-        controlled: false,
         value: "2025-02-22",
         locale: "en",
         time_zone: "UTC",
@@ -322,7 +320,6 @@ defmodule Corex.DatePickerTest do
 
       assigns = %{
         id: "test-dp",
-        controlled: false,
         value: "2025-02-22",
         locale: "en",
         time_zone: "UTC",
@@ -340,7 +337,6 @@ defmodule Corex.DatePickerTest do
     test "props/1 includes flattened positioning" do
       assigns = %{
         id: "test-dp",
-        controlled: false,
         value: "2025-02-22",
         locale: "en",
         time_zone: "UTC",
@@ -370,8 +366,8 @@ defmodule Corex.DatePickerTest do
         )
 
       assert result["data-form-field"] == "true"
-      assert result["data-default-value"] == "1990-01-15"
-      assert result["data-value"] == nil
+      assert result["data-value"] == ~S(["1990-01-15"])
+      assert result["data-default-value"] == nil
       refute Map.has_key?(result, "data-controlled")
     end
 
@@ -390,7 +386,7 @@ defmodule Corex.DatePickerTest do
           })
         )
 
-      assert result["data-default-value"] == "2025-06-01"
+      assert result["data-value"] == ~S(["2025-06-01"])
     end
 
     test "props/1 includes client event attribute names when set" do
@@ -398,7 +394,6 @@ defmodule Corex.DatePickerTest do
         Connect.props(
           Map.merge(default_props(), %{
             id: "test-dp",
-            controlled: false,
             value: nil,
             locale: nil,
             time_zone: nil,
@@ -464,7 +459,7 @@ defmodule Corex.DatePickerTest do
           %{form: form}
         )
 
-      assert html =~ ~S(data-default-value="2025-12-25")
+      assert html =~ ~S(data-value="[&quot;2025-12-25&quot;]")
       assert html =~ ~S(value="2025-12-25")
     end
   end

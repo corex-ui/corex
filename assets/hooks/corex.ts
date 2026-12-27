@@ -5,22 +5,7 @@ export type {
   DialogOpenChangedDetail,
 } from "../lib/event-details";
 
-export type { Animator, AnimateHeightOptions, AnimateScaleOptions } from "../lib/custom-animation";
-
-export {
-  applyClosedHeight,
-  applyOpenHeight,
-  animateHeightOpen,
-  animateHeightClose,
-  applyClosedScale,
-  applyOpenScale,
-  animateScaleOpen,
-  animateScaleClose,
-  findAccordionContent,
-  findTreeBranch,
-  findDialogBackdrop,
-  findDialogContent,
-} from "../lib/custom-animation";
+export { syncPresence, destroyPresence, usesPresence } from "../lib/presence";
 
 import { createLazyHook } from "./lazy-hook";
 

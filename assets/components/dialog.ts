@@ -1,7 +1,7 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, anatomy, type Props, type Api } from "@zag-js/dialog";
 import { Component, partSelector, type SchemaOf, withSpecIds } from "../lib/core";
-import { stripHiddenFromProps } from "../lib/animation";
+import { stripHiddenFromProps, syncPresence, usesPresence } from "../lib/presence";
 import { getString } from "../lib/util";
 
 export function dialogInitialAriaLabel(rootEl: HTMLElement): string | undefined {
@@ -47,7 +47,7 @@ export class Dialog extends Component<Props, Api, Schema> {
 
   render(): void {
     const rootEl = this.el;
-    const animation = rootEl.dataset.animation ?? "instant";
+    const animated = usesPresence(rootEl);
 
     const triggerEl = this.queryPart(parts.trigger, { root: rootEl });
     if (triggerEl) this.spreadProps(triggerEl, this.api.getTriggerProps());
@@ -55,11 +55,11 @@ export class Dialog extends Component<Props, Api, Schema> {
     const backdropEl = this.queryPart(parts.backdrop, { root: rootEl });
     if (backdropEl) {
       const rawBackdrop = this.api.getBackdropProps() as Record<string, unknown>;
-      if (animation === "instant") {
+      if (!animated) {
         this.spreadProps(backdropEl, rawBackdrop);
-      } else if (animation === "js" || animation === "custom") {
+      } else {
         this.spreadProps(backdropEl, stripHiddenFromProps(rawBackdrop));
-        backdropEl.removeAttribute("hidden");
+        syncPresence(backdropEl, this.api.open);
       }
     }
 
@@ -69,14 +69,11 @@ export class Dialog extends Component<Props, Api, Schema> {
     const contentEl = this.queryPart(parts.content, { root: rootEl });
     if (contentEl) {
       const rawContent = this.api.getContentProps() as Record<string, unknown>;
-      if (animation === "instant") {
+      if (!animated) {
         this.spreadProps(contentEl, rawContent);
-      } else if (animation === "js" || animation === "custom") {
+      } else {
         this.spreadProps(contentEl, stripHiddenFromProps(rawContent));
-        contentEl.removeAttribute("hidden");
-        if (!this.api.open) {
-          contentEl.style.removeProperty("pointer-events");
-        }
+        syncPresence(contentEl, this.api.open);
       }
       syncDialogContentAriaRefs(rootEl, contentEl);
     }

@@ -1,7 +1,5 @@
 defmodule Corex.PasswordInput.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -18,15 +16,20 @@ defmodule Corex.PasswordInput.Connect do
   alias Corex.Spec.Connect
 
   alias Corex.FormField
+  alias Corex.PasswordInput.Props
+  alias Corex.Spec
 
-  defp orientation(assigns), do: Map.get(assigns, :orientation, "horizontal")
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("password-input", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     value_dataset = FormField.default_value_dataset(assigns, Map.get(assigns, :value))
 
     %{
-      "id" => Map.get(assigns, :id),
       "data-value" => nil,
       "data-default-value" => value_dataset,
       "data-default-visible" => presence_attr(Map.get(assigns, :visible)),
@@ -48,6 +51,7 @@ defmodule Corex.PasswordInput.Connect do
   end
 
   @spec root(map()) :: map()
+
   def root(assigns) do
     Connect.part("password-input", :root, assigns, %{
       "dir" => Map.get(assigns, :dir),

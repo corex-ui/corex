@@ -22,7 +22,7 @@ describe("checkedChangePayload", () => {
   });
 });
 
-describe("checkbox_set_checked_many", () => {
+describe("corex:checkbox:set-checked-many", () => {
   afterEach(() => {
     document.body.innerHTML = "";
   });
@@ -48,7 +48,7 @@ describe("checkbox_set_checked_many", () => {
     const setCheckedSpy = vi.spyOn(hook.checkbox!.api, "setChecked");
 
     const manyHandler = hook.handleEvent.mock.calls.find(
-      ([event]) => event === "checkbox_set_checked_many"
+      ([event]) => event === "corex:checkbox:set-checked-many"
     )?.[1];
     expect(manyHandler).toBeDefined();
 

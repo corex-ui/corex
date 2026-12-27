@@ -2,7 +2,7 @@ import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, anatomy, type Props, type Api } from "@zag-js/radio-group";
 import type { ItemProps } from "@zag-js/radio-group";
 import { Component, type SchemaOf, withSpecIds } from "../lib/core";
-import { hiddenInputPropsWithoutChecked } from "../lib/checkable-form-sync";
+import { hiddenInputPropsWithoutChecked } from "../lib/form/scalar";
 import { syncInputFormAssociation } from "../lib/util";
 
 type Schema = SchemaOf<typeof machine>;

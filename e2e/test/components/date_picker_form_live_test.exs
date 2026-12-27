@@ -19,12 +19,12 @@ defmodule E2eWeb.DatePickerFormLiveTest do
     |> form("#date-picker-live-form-phoenix")
     |> render_submit(%{"date_picker_phoenix" => %{"date" => "2024-06-01"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: date=2024-06-01",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: date=2024-06-01",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
@@ -46,12 +46,12 @@ defmodule E2eWeb.DatePickerFormLiveTest do
     |> form("#date-picker-validate-form-live")
     |> render_submit(%{"date_picker_validate" => %{"date" => "2025-12-25"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: date=2025-12-25",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: date=2025-12-25",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 

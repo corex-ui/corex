@@ -4,7 +4,7 @@
   "title": "Corex component spec",
   "type": "object",
   "additionalProperties": false,
-  "required": ["scope", "package", "generated", "parts"],
+  "required": ["scope", "package", "generated", "parts", "props", "commands"],
   "properties": {
     "$schema": { "type": "string" },
     "scope": { "type": "string", "minLength": 1 },
@@ -30,6 +30,43 @@
             "additionalProperties": { "type": "string" }
           },
           "note": { "type": "string" }
+        }
+      }
+    },
+    "props": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["attr", "kind", "assign"],
+        "properties": {
+          "attr": { "type": "string", "minLength": 1 },
+          "defaultAttr": { "type": "string", "minLength": 1 },
+          "kind": {
+            "type": "string",
+            "enum": ["string", "stringList", "number", "numberList", "boolean", "checked"]
+          },
+          "assign": { "type": "string", "minLength": 1 },
+          "control": { "type": "boolean" },
+          "default": {}
+        }
+      }
+    },
+    "commands": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "api": { "type": "string", "minLength": 1 },
+          "payload": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "query": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
         }
       }
     }

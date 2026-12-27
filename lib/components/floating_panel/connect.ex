@@ -1,7 +1,5 @@
 defmodule Corex.FloatingPanel.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -22,6 +20,8 @@ defmodule Corex.FloatingPanel.Connect do
         {"floating-panel:{{id}}", ["data-state", "dir", "data-orientation", "id", "data-focus"]}
     ]
 
+  alias Corex.FloatingPanel.Props
+  alias Corex.Spec
   alias Corex.Spec.Connect
 
   defp encode_size(nil), do: nil
@@ -38,8 +38,14 @@ defmodule Corex.FloatingPanel.Connect do
     end
   end
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("floating-panel", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     %{
       "data-draggable" => presence_attr(Map.get(assigns, :draggable)),
       "data-resizable" => presence_attr(Map.get(assigns, :resizable)),

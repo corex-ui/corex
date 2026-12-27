@@ -1,11 +1,13 @@
 import { Menu } from "../components/menu";
 import type { SelectionDetails, OpenChangeDetails, Props } from "@zag-js/menu";
 
-import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
+import { getString, getBoolean, canPushEvent } from "../lib/util";
 import { notifyChange, readPayloadId } from "../lib/respond-to";
 import { redirectCollectionItem } from "../lib/collection-hook";
 import { readPositioningOptions } from "../lib/positioning";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { zagHook } from "../lib/zag-hook";
+import { specBind } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 
 type MenuHookState = {
   menu?: Menu;
@@ -31,15 +33,10 @@ function wireSubmenuTriggersDeep(menu: Menu): void {
 }
 
 function menuLayoutProps(hookEl: HTMLElement) {
-  const id = hookEl.id;
   return {
-    id,
-    closeOnSelect: getBoolean(hookEl, "closeOnSelect"),
-    loopFocus: getBoolean(hookEl, "loopFocus"),
-    typeahead: getBoolean(hookEl, "typeahead"),
+    id: hookEl.id,
+    ...specBind("menu", hookEl, SPEC_BINDINGS["menu"]),
     popupType: "menu" as const,
-    defaultHighlightedValue: getString(hookEl, "defaultHighlightedValue"),
-    dir: getDir(hookEl),
     positioning: readPositioningOptions(hookEl),
   };
 }
@@ -71,8 +68,10 @@ export function menuSetOpenMatches(elId: string, payload: unknown): boolean {
   return elId === targetId || elId === `menu:${targetId}`;
 }
 
-const MenuHook = createZagLiveHook<MenuHookState, Menu>({
+const MenuHook = zagHook<MenuHookState, Menu>({
   key: "menu",
+  scope: "menu",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
 
@@ -167,17 +166,9 @@ const MenuHook = createZagLiveHook<MenuHookState, Menu>({
       if (menu.api.open !== open) menu.api.setOpen(open);
     });
 
-    server.add("menu_set_open", (payload: { open: boolean }) => {
+    server.add("corex:menu:set-open", (payload: { open: boolean }) => {
       if (!menuSetOpenMatches(el.id, payload)) return;
       menu.api.setOpen(payload.open);
-    });
-
-    server.add("menu_open", (payload: unknown) => {
-      if (!menuSetOpenMatches(el.id, payload)) return;
-      hook.pushEvent("menu_open_response", {
-        id: readPayloadId(payload),
-        open: menu.api.open,
-      });
     });
 
     return menu;

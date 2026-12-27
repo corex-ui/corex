@@ -1,7 +1,5 @@
 defmodule Corex.Tabs.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -16,11 +14,17 @@ defmodule Corex.Tabs.Connect do
 
   alias Corex.Spec
   alias Corex.Spec.Connect
+  alias Corex.Tabs.Props
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("tabs", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     %{
-      "id" => Map.get(assigns, :id),
       "data-default-value" =>
         if Map.get(assigns, :controlled) do
           nil
@@ -33,7 +37,6 @@ defmodule Corex.Tabs.Connect do
         else
           nil
         end,
-      "data-controlled" => presence_attr(Map.get(assigns, :controlled)),
       "data-orientation" => Map.get(assigns, :orientation),
       "data-on-value-change" => Map.get(assigns, :on_value_change),
       "data-on-value-change-client" => Map.get(assigns, :on_value_change_client),

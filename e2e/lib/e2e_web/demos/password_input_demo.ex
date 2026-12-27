@@ -13,20 +13,6 @@ defmodule E2eWeb.Demos.PasswordInputDemo do
     """
   end
 
-  def invalid_code do
-    ~S"""
-    <.password_input field={@form[:password]} class="password-input">
-      <:label>Password</:label>
-      <:error :let={msg}>
-        <.heroicon name="hero-exclamation-circle" class="icon" />
-        {msg}
-      </:error>
-      <:visible_indicator><.heroicon name="hero-eye" /></:visible_indicator>
-      <:hidden_indicator><.heroicon name="hero-eye-slash" /></:hidden_indicator>
-    </.password_input>
-    """
-  end
-
   def minimal_example(assigns) do
     ~H"""
     <.password_input id="password-input-anatomy-basic" name="user[password]" class="password-input">
@@ -347,24 +333,6 @@ defmodule E2eWeb.Demos.PasswordInputDemo do
     """
   end
 
-  def api_initial_example(assigns) do
-    ~H"""
-    <.password_input
-      id="password-input-api-initial"
-      class="password-input"
-      name="user[password]"
-      visible
-    >
-      <:label>Password</:label>
-      <:visible_indicator><.heroicon name="hero-eye" class="icon" /></:visible_indicator>
-      <:hidden_indicator><.heroicon name="hero-eye-slash" class="icon" /></:hidden_indicator>
-    </.password_input>
-    """
-  end
-
-  def api_overview_code, do: api_binding_heex()
-  def api_overview_example(assigns), do: api_binding_example(assigns)
-
   def events_server_heex do
     ~S"""
     <.password_input
@@ -508,68 +476,6 @@ defmodule E2eWeb.Demos.PasswordInputDemo do
     """
   end
 
-  def form_doc_controller_changeset_heex do
-    ~S"""
-    <.form
-      for={@form}
-      action={~p"/password-input/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.password_input field={@form[:password]} class="password-input">
-        <:label>Password</:label>
-        <:visible_indicator><.heroicon name="hero-eye" class="icon" /></:visible_indicator>
-        <:hidden_indicator><.heroicon name="hero-eye-slash" class="icon" /></:hidden_indicator>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.password_input>
-
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  def form_doc_controller_changeset_elixir do
-    ~S"""
-    def account_password_page(conn, _params) do
-      changeset = MyApp.Forms.PasswordForm.changeset(%MyApp.Forms.PasswordForm{}, %{})
-
-      form =
-        Phoenix.Component.to_form(changeset,
-          as: :password_input_changeset,
-          id: "account-password-changeset-form"
-        )
-
-      render(conn, :account_password, form: form)
-    end
-
-    def account_password_create(conn, %{"password_input_changeset" => params}) do
-      case MyApp.Forms.PasswordForm.changeset(%MyApp.Forms.PasswordForm{}, params) do
-        %Ecto.Changeset{valid?: true} = changeset ->
-          _data = Ecto.Changeset.apply_changes(changeset)
-          conn
-          |> put_flash(:info, "Saved")
-          |> redirect(to: ~p"/account")
-
-        changeset ->
-          changeset = Map.put(changeset, :action, :insert)
-
-          form =
-            Phoenix.Component.to_form(changeset,
-              as: :password_input_changeset,
-              id: "account-password-changeset-form"
-            )
-
-          render(conn, :account_password, form: form)
-      end
-    end
-    """
-  end
-
   def form_doc_controller_validate_heex do
     ~S"""
     <.form
@@ -670,82 +576,6 @@ defmodule E2eWeb.Demos.PasswordInputDemo do
 
   def form_native_elixir, do: form_doc_controller_native_elixir()
 
-  def form_doc_live_changeset_heex do
-    ~S"""
-    <.form
-      for={@form}
-     
-      phx-change="validate"
-      phx-submit="save"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.password_input field={@form[:password]} class="password-input">
-        <:label>Password</:label>
-        <:visible_indicator><.heroicon name="hero-eye" class="icon" /></:visible_indicator>
-        <:hidden_indicator><.heroicon name="hero-eye-slash" class="icon" /></:hidden_indicator>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.password_input>
-
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  def form_doc_live_changeset_elixir do
-    ~S"""
-    def mount(_params, _session, socket) do
-      form =
-        %MyApp.Forms.PasswordForm{}
-        |> MyApp.Forms.PasswordForm.changeset(%{})
-        |> Phoenix.Component.to_form(as: :password_input_live)
-
-      {:ok, assign(socket, :form, form)}
-    end
-
-    def handle_event("validate", %{"password_input_live" => params}, socket) do
-      changeset =
-        %MyApp.Forms.PasswordForm{}
-        |> MyApp.Forms.PasswordForm.changeset(params)
-        |> Map.put(:action, :validate)
-
-      {:noreply,
-       assign(
-         socket,
-         :form,
-         Phoenix.Component.to_form(changeset, action: :validate, as: :password_input_live)
-       )}
-    end
-
-    def handle_event("save", %{"password_input_live" => params}, socket) do
-      case MyApp.Forms.PasswordForm.changeset(%MyApp.Forms.PasswordForm{}, params) do
-        %Ecto.Changeset{valid?: true} = _changeset ->
-          {:noreply,
-           assign(
-             socket,
-             :form,
-             Phoenix.Component.to_form(
-               MyApp.Forms.PasswordForm.changeset(%MyApp.Forms.PasswordForm{}, %{}),
-               as: :password_input_live
-             )
-           )}
-
-        changeset ->
-          {:noreply,
-           assign(
-             socket,
-             :form,
-             Phoenix.Component.to_form(changeset, action: :insert, as: :password_input_live)
-           )}
-      end
-    end
-    """
-  end
-
   def form_doc_live_validate_heex do
     ~S"""
     <.form
@@ -772,93 +602,9 @@ defmodule E2eWeb.Demos.PasswordInputDemo do
     """
   end
 
-  def form_doc_live_validate_elixir do
-    ~S"""
-    def mount(_params, _session, socket) do
-      form =
-        %MyApp.Forms.PasswordForm{}
-        |> MyApp.Forms.PasswordForm.changeset_validate(%{})
-        |> Phoenix.Component.to_form(as: :password_input_strict)
-
-      {:ok, assign(socket, :strict_form, form)}
-    end
-
-    def handle_event("validate_strict", %{"password_input_strict" => params}, socket) do
-      changeset =
-        %MyApp.Forms.PasswordForm{}
-        |> MyApp.Forms.PasswordForm.changeset_validate(params)
-        |> Map.put(:action, :validate)
-
-      {:noreply,
-       assign(
-         socket,
-         :strict_form,
-         Phoenix.Component.to_form(changeset, action: :validate, as: :password_input_strict)
-       )}
-    end
-
-    def handle_event("save_strict", %{"password_input_strict" => params}, socket) do
-      case MyApp.Forms.PasswordForm.changeset_validate(%MyApp.Forms.PasswordForm{}, params) do
-        %Ecto.Changeset{valid?: true} = _changeset ->
-          {:noreply,
-           assign(
-             socket,
-             :strict_form,
-             Phoenix.Component.to_form(
-               MyApp.Forms.PasswordForm.changeset_validate(%MyApp.Forms.PasswordForm{}, %{}),
-               as: :password_input_strict
-             )
-           )}
-
-        changeset ->
-          {:noreply,
-           assign(
-             socket,
-             :strict_form,
-             Phoenix.Component.to_form(changeset, action: :insert, as: :password_input_strict)
-           )}
-      end
-    end
-    """
-  end
-
-  def form_changeset_heex, do: form_doc_controller_changeset_heex()
-  def form_changeset_elixir, do: form_doc_controller_changeset_elixir()
   def form_validate_heex, do: form_doc_controller_validate_heex()
   def form_validate_elixir, do: form_doc_controller_validate_elixir()
   def form_native_heex, do: form_doc_native_heex()
-
-  attr(:form, :any, required: true)
-
-  def form_preview_controller_changeset(assigns) do
-    ~H"""
-    <.form
-      :let={f}
-      for={@form}
-      action={~p"/password-input/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.password_input field={f[:password]} class="password-input" id="password-input-changeset-field">
-        <:label>Password</:label>
-        <:visible_indicator><.heroicon name="hero-eye" class="icon" /></:visible_indicator>
-        <:hidden_indicator><.heroicon name="hero-eye-slash" class="icon" /></:hidden_indicator>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.password_input>
-
-      <.action
-        type="submit"
-        id="password-input-changeset-submit"
-        class="button ui-accent"
-      >
-        Submit
-      </.action>
-    </.form>
-    """
-  end
 
   attr(:form, :any, required: true)
 
@@ -921,35 +667,6 @@ defmodule E2eWeb.Demos.PasswordInputDemo do
         Submit
       </.action>
     </form>
-    """
-  end
-
-  def form_preview_live_changeset(assigns) do
-    ~H"""
-    <.form
-      for={@form}
-      phx-change="validate"
-      phx-submit="save"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.password_input
-        field={@form[:password]}
-        class="password-input"
-        id="password-input-live-changeset"
-      >
-        <:label>Password</:label>
-        <:visible_indicator><.heroicon name="hero-eye" class="icon" /></:visible_indicator>
-        <:hidden_indicator><.heroicon name="hero-eye-slash" class="icon" /></:hidden_indicator>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.password_input>
-
-      <.action type="submit" id="password-input-form-live-submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
     """
   end
 
@@ -1224,95 +941,6 @@ defmodule E2eWeb.Demos.PasswordInputDemo do
         <:visible_indicator><.heroicon name="hero-eye" class="icon" /></:visible_indicator>
         <:hidden_indicator><.heroicon name="hero-eye-slash" class="icon" /></:hidden_indicator>
       </.password_input>
-    </div>
-    """
-  end
-
-  def styling_variant_code do
-    icons = styling_visibility_icons_code()
-
-    """
-    <.password_input name="user[password]" class="password-input">
-      <:label>Subtle (default)</:label>
-    #{icons}
-    </.password_input>
-    <.password_input name="user[password]" class="password-input ui-solid">
-      <:label>Solid</:label>
-    #{icons}
-    </.password_input>
-
-    """
-  end
-
-  def styling_variant_example(assigns) do
-    _ = assigns
-
-    ~H"""
-    <div class="flex flex-col gap-space-lg max-w-md">
-      <.password_input
-        id="password-input-style-variant-subtle"
-        name="user[password]"
-        class="password-input"
-      >
-        <:label>Subtle (default)</:label>
-        <:visible_indicator><.heroicon name="hero-eye" class="icon" /></:visible_indicator>
-        <:hidden_indicator><.heroicon name="hero-eye-slash" class="icon" /></:hidden_indicator>
-      </.password_input>
-      <.password_input
-        id="password-input-style-variant-solid"
-        name="user[password]"
-        class="password-input ui-solid"
-      >
-        <:label>Solid</:label>
-        <:visible_indicator><.heroicon name="hero-eye" class="icon" /></:visible_indicator>
-        <:hidden_indicator><.heroicon name="hero-eye-slash" class="icon" /></:hidden_indicator>
-      </.password_input>
-    </div>
-    """
-  end
-
-  def styling_variant_matrix_code do
-    icons = styling_visibility_icons_code()
-
-    for semantic <- DemoScales.styling_semantic_axis_steps("password-input"),
-        variant <- DemoScales.styling_variant_axis_steps("password-input") do
-      class =
-        DemoScales.join_matrix_modifiers("password-input", semantic.modifier, variant.modifier)
-
-      """
-      <.password_input name="user[password]" class="#{class}">
-        <:label>#{semantic.label}</:label>
-      #{icons}
-      </.password_input>
-      """
-    end
-    |> DemoScales.join_code()
-  end
-
-  def styling_variant_matrix_example(assigns) do
-    assigns =
-      assigns
-      |> assign(:matrix_semantics, DemoScales.styling_semantic_axis_steps("password-input"))
-      |> assign(:matrix_variants, DemoScales.styling_variant_axis_steps("password-input"))
-
-    ~H"""
-    <div class="w-full overflow-x-auto scrollbar scrollbar--sm">
-      <div class="grid grid-cols-4 gap-space items-start min-w-max">
-        <div :for={{semantic, semantic_index} <- Enum.with_index(@matrix_semantics)} class="contents">
-          <.password_input
-            :for={{variant, variant_index} <- Enum.with_index(@matrix_variants)}
-            id={"password-input-matrix-#{semantic_index}-#{variant_index}"}
-            name="user[password]"
-            class={
-              DemoScales.join_matrix_modifiers("password-input", semantic.modifier, variant.modifier)
-            }
-          >
-            <:label>{semantic.label}</:label>
-            <:visible_indicator><.heroicon name="hero-eye" class="icon" /></:visible_indicator>
-            <:hidden_indicator><.heroicon name="hero-eye-slash" class="icon" /></:hidden_indicator>
-          </.password_input>
-        </div>
-      </div>
     </div>
     """
   end

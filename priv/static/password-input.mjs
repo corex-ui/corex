@@ -1,28 +1,29 @@
 import {
-  idMatches,
-  notifyChange,
-  readPayloadId,
-  readPayloadVisible
-} from "./chunks/chunk-EAQ6WQNO.mjs";
-import {
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
   addGlobalEvent,
   ariaAttr,
   canPushEvent,
   createAnatomy,
   createMachine,
-  createZagLiveHook,
   dataAttr,
   getBoolean,
   getDir,
   getNativeEvent,
   getString,
+  idMatches,
   isLeftClick,
   isVirtualClick,
   mergeWithDefault,
-  uuid
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  notifyChange,
+  readPayloadId,
+  readPayloadVisible,
+  specBind,
+  uuid,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+password-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/password-input/dist/password-input.anatomy.mjs
 var anatomy = createAnatomy("password-input").parts("root", "input", "label", "control", "indicator", "visibilityTrigger");
@@ -299,7 +300,7 @@ function setVisibility(params, visible, reason) {
 var parts2 = anatomy.build();
 var PasswordInput = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("password-input", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -324,14 +325,17 @@ var PasswordInput = class extends Component {
 function visibilityChangePayload(el, details) {
   return { id: el.id, visible: details.visible };
 }
-var PasswordInputHook = createZagLiveHook({
+var PasswordInputHook = zagHook({
   key: "passwordInput",
+  scope: "password-input",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
     const zag = new PasswordInput(el, {
       id: el.id,
+      ...specBind("password-input", el, SPEC_BINDINGS["password-input"]),
       defaultVisible: getBoolean(el, "defaultVisible"),
       disabled: getBoolean(el, "disabled"),
       invalid: getBoolean(el, "invalid"),
@@ -363,16 +367,16 @@ var PasswordInputHook = createZagLiveHook({
     dom.add("corex:password-input:focus", () => {
       zag.api.focus();
     });
-    server.add("password_input_set_visible", (payload) => {
+    server.add("corex:password-input:set-visible", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       const vis = readPayloadVisible(payload);
       if (typeof vis === "boolean") zag.api.setVisible(vis);
     });
-    server.add("password_input_toggle_visible", (payload) => {
+    server.add("corex:password-input:toggle-visible", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.toggleVisible();
     });
-    server.add("password_input_focus", (payload) => {
+    server.add("corex:password-input:focus", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.focus();
     });
@@ -382,6 +386,7 @@ var PasswordInputHook = createZagLiveHook({
     const el = hook.el;
     zag.updateProps({
       id: el.id,
+      ...specBind("password-input", el, SPEC_BINDINGS["password-input"]),
       disabled: getBoolean(el, "disabled"),
       invalid: getBoolean(el, "invalid"),
       readOnly: getBoolean(el, "readonly"),

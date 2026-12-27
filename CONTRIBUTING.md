@@ -50,7 +50,7 @@ mix docs
 mix ci
 ```
 
-`mix lint` (root) runs format check, compile with warnings as errors (dev and test), full `corex.doc_parity` for anatomy and form, `credo --strict`, and `sobelow --exit`. OeditusCredo and ExSlop checks are enabled in `.credo.exs` and run via `mix credo --strict` (not `mix oeditus_credo`, which uses a separate default config).
+`mix lint` (root) runs format check, compile with warnings as errors (dev and test), `credo --strict`, and `sobelow --exit`. OeditusCredo and ExSlop checks are enabled in `.credo.exs` and run via `mix credo --strict` (not `mix oeditus_credo`, which uses a separate default config).
 
 `mix hex.audit` is part of `mix release.check`. Hex may still report `decimal` (`EEF-CVE-2026-32686`) until a patched release exists; mint is locked at 1.10+ to clear the Mint HTTP/1 DoS advisories. The e2e app may still report LOW advisories on `igniter` and `usage_rules` (dev-only Mix tooling).
 

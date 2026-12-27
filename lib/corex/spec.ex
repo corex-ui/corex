@@ -30,7 +30,13 @@ defmodule Corex.Spec do
           id: String.t(),
           paint: %{optional(String.t()) => String.t()}
         }
-  @type t :: %{scope: String.t(), package: String.t(), parts: %{String.t() => part_spec()}}
+  @type t :: %{
+          scope: String.t(),
+          package: String.t(),
+          parts: %{String.t() => part_spec()},
+          props: map(),
+          commands: map()
+        }
 
   @doc "The scopes that have a generated spec."
   @spec scopes() :: [String.t()]
@@ -101,22 +107,8 @@ defmodule Corex.Spec do
   @spec id(String.t() | atom(), String.t() | atom(), map()) :: String.t()
   def id(scope, part, assigns) when is_map(assigns) do
     scope = to_string(scope)
-    zag_part = zag_part(part)
-    spec = fetch!(scope)
-
-    {template, fallback?} =
-      case Map.get(spec.parts, zag_part) do
-        %{id: id} when is_binary(id) -> {id, false}
-        _ -> {fallback_id(zag_part), true}
-      end
-
-    id = expand_id(template, assigns, zag_part)
-
-    if fallback? do
-      append_fallback_tokens(id, assigns)
-    else
-      id
-    end
+    template = id_template(scope, part)
+    expand_id(template, assigns)
   end
 
   @doc "First-paint structure attributes recorded for `part`."
@@ -152,154 +144,39 @@ defmodule Corex.Spec do
   defp fallback_id("root"), do: "{{id}}:root"
   defp fallback_id(part), do: "{{id}}:#{kebab(part)}"
 
-  defp append_fallback_tokens(id, assigns) do
-    Enum.reduce([:index, :value, :channel, :variant, :qualifier], id, fn key, acc ->
-      append_assign_token(acc, Map.get(assigns, key))
-    end)
-  end
+  @placeholders %{
+    "id" => :id,
+    "index" => :index,
+    "value" => :value,
+    "channel" => :channel,
+    "variant" => :variant,
+    "qualifier" => :qualifier,
+    "group_id" => :group_id,
+    "type" => :type
+  }
 
-  defp expand_id(template, assigns, part) do
-    id =
-      Regex.replace(~r/\{\{(\w+)\}\}/, template, fn match, key ->
-        case fetch_assign(assigns, key) do
-          {:ok, nil} ->
-            raise ArgumentError,
-                  "Corex.Spec.id: #{match} is nil for #{inspect(template)}"
+  defp expand_id(template, assigns) do
+    Regex.replace(~r/\{\{(\w+)\}\}/, template, fn match, key ->
+      case fetch_assign(assigns, key) do
+        {:ok, nil} ->
+          raise ArgumentError,
+                "Corex.Spec.id: #{match} is nil for #{inspect(template)}"
 
-          {:ok, value} ->
-            to_string(value)
+        {:ok, value} ->
+          to_string(value)
 
-          :error ->
-            raise ArgumentError,
-                  "Corex.Spec.id: unknown placeholder #{match} in #{inspect(template)}"
-        end
-      end)
-
-    id
-    |> maybe_append_repeat(assigns, template, part)
-  end
-
-  defp maybe_append_repeat(id, _assigns, template, _part) when template == "{{id}}:root", do: id
-
-  defp maybe_append_repeat(id, assigns, template, part) do
-    id =
-      id
-      |> maybe_append_channel(assigns, template)
-      |> maybe_append_variant(assigns)
-      |> maybe_append_qualifier(assigns)
-
-    repeatable? =
-      String.contains?(part, "item") or String.contains?(part, "Item") or
-        String.contains?(part, "node") or String.contains?(part, "Node") or
-        part in [
-          "itemHeader",
-          "itemIndicator",
-          "thumb",
-          "cell",
-          "indentGuide",
-          "swatch",
-          "swatchTrigger",
-          "transparencyGrid"
-        ]
-
-    templated? =
-      String.contains?(template, "{{index}}") or String.contains?(template, "{{value}}") or
-        String.contains?(template, "{{channel}}")
-
-    if repeatable? and not templated? do
-      append_repeat_token(id, assigns, part)
-    else
-      id
-    end
-  end
-
-  defp maybe_append_channel(id, assigns, template) do
-    if String.contains?(template, "{{channel}}") do
-      id
-    else
-      append_assign_token(id, Map.get(assigns, :channel))
-    end
-  end
-
-  defp maybe_append_variant(id, assigns) do
-    append_assign_token(id, Map.get(assigns, :variant))
-  end
-
-  defp maybe_append_qualifier(id, assigns) do
-    append_assign_token(id, Map.get(assigns, :qualifier))
-  end
-
-  defp append_assign_token(id, value)
-       when is_binary(value) or is_atom(value) or is_number(value) do
-    token = to_string(value)
-
-    if token != "" and not String.ends_with?(id, ":" <> token) do
-      id <> ":" <> token
-    else
-      id
-    end
-  end
-
-  defp append_assign_token(id, _value), do: id
-
-  defp append_repeat_token(id, assigns, part) do
-    case Map.fetch(assigns, :index) do
-      {:ok, index} when not is_nil(index) ->
-        id <> ":" <> to_string(index)
-
-      _ when part == "thumb" ->
-        id
-
-      _ ->
-        case Map.fetch(assigns, :value) do
-          {:ok, value} when is_binary(value) or is_number(value) -> id <> ":" <> to_string(value)
-          _ -> id
-        end
-    end
-  end
-
-  defp fetch_assign(assigns, "id") do
-    Enum.find_value([:id, :picker_id, :root_id], :error, fn key ->
-      case Map.fetch(assigns, key) do
-        {:ok, value} -> {:ok, value}
-        :error -> nil
+        :error ->
+          raise ArgumentError,
+                "Corex.Spec.id: missing #{match} for #{inspect(template)}"
       end
     end)
-  end
-
-  defp fetch_assign(assigns, "group_id") do
-    Enum.find_value([:group_id, :html_for, :value, :type], {:ok, "accepted"}, fn key ->
-      case Map.fetch(assigns, key) do
-        {:ok, value} when not is_nil(value) -> {:ok, value}
-        _ -> nil
-      end
-    end)
-  end
-
-  defp fetch_assign(assigns, "index") do
-    case Map.fetch(assigns, :index) do
-      {:ok, value} -> {:ok, value}
-      :error -> {:ok, 0}
-    end
-  end
-
-  defp fetch_assign(assigns, "value") do
-    case Map.fetch(assigns, :value) do
-      {:ok, value} when not is_nil(value) ->
-        {:ok, value}
-
-      _ ->
-        case Map.fetch(assigns, :view) do
-          {:ok, value} when not is_nil(value) -> {:ok, value}
-          _ -> {:ok, ""}
-        end
-    end
   end
 
   defp fetch_assign(assigns, key) do
-    Map.fetch(assigns, String.to_existing_atom(key))
-  rescue
-    ArgumentError -> :error
+    case Map.fetch(@placeholders, key) do
+      {:ok, atom} -> Map.fetch(assigns, atom)
+      :error -> :error
+    end
   end
 
   defp zag_part(part) when is_atom(part), do: zag_part(Atom.to_string(part))

@@ -1,7 +1,5 @@
 defmodule Corex.NumberInput.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -19,21 +17,25 @@ defmodule Corex.NumberInput.Connect do
   alias Corex.Spec.Connect
 
   alias Corex.FormField
+  alias Corex.NumberInput.Props
 
   defp num_attr(nil), do: nil
   defp num_attr(n) when is_number(n), do: to_string(n)
 
-  defp orientation(assigns), do: Map.get(assigns, :orientation, "horizontal")
-
   defp value_str(nil), do: nil
   defp value_str(v), do: to_string(v)
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("number-input", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     value_dataset = FormField.default_value_dataset(assigns, value_str(Map.get(assigns, :value)))
 
     %{
-      "id" => Map.get(assigns, :id),
       "data-value" => nil,
       "data-default-value" => value_dataset,
       "data-min" => num_attr(Map.get(assigns, :min)),

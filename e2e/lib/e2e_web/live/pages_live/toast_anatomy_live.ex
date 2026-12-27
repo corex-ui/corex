@@ -24,7 +24,8 @@ defmodule E2eWeb.ToastAnatomyLive do
        action: %{
          label: "Same page",
          class: "button ui-accent ui-size-sm",
-         js: JS.patch(~p"/toast/anatomy")
+         to: ~p"/toast/anatomy",
+         mode: :patch
        }
      )}
   end
@@ -43,7 +44,7 @@ defmodule E2eWeb.ToastAnatomyLive do
        action: %{
          label: "Dismiss",
          class: "button ui-accent ui-size-sm",
-         js: Corex.Toast.dismiss("layout-toast", "toast-anatomy-dismiss")
+         dismiss: true
        }
      )}
   end
@@ -68,7 +69,8 @@ defmodule E2eWeb.ToastAnatomyLive do
        action: %{
          label: label,
          class: "button ui-accent ui-size-sm",
-         js: JS.patch(~p"/toast/anatomy")
+         to: ~p"/toast/anatomy",
+         mode: :patch
        }
      )}
   end

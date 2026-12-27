@@ -188,7 +188,6 @@ defmodule E2eWeb.ListboxPatternsLive do
                   class="listbox"
                   items={Demo.items_minimal()}
                   selection_mode="multiple"
-                  controlled
                   value={@listbox_controlled_value}
                   on_value_change="listbox_patterns_controlled_value"
                 >

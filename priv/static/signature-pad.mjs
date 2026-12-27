@@ -1,36 +1,27 @@
-import "./chunks/chunk-RNN5POQZ.mjs";
+import "./chunks/chunk-AWAO67BS.mjs";
 import {
   trackDrag
-} from "./chunks/chunk-IIFX4CRV.mjs";
-import "./chunks/chunk-XWSQJ2K6.mjs";
-import "./chunks/chunk-OVJO4I7W.mjs";
-import {
-  stripZagSubmitNames
-} from "./chunks/chunk-VGUWRO4T.mjs";
-import {
-  getJsonStringList,
-  readFormFieldServerPaths
-} from "./chunks/chunk-PDUCMOD3.mjs";
+} from "./chunks/chunk-OQYR57F5.mjs";
+import "./chunks/chunk-5NMYTOUX.mjs";
+import "./chunks/chunk-3VWX5LGG.mjs";
 import {
   bindArrayFieldSubmitIntent,
   isFormFieldUsed,
   setArrayValues,
-  syncFormInput
-} from "./chunks/chunk-Z7OL3SC3.mjs";
-import "./chunks/chunk-SI5TSDRV.mjs";
+  stripZagSubmitNames
+} from "./chunks/chunk-57I6UAAW.mjs";
 import {
-  idMatches,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+  syncFormInput
+} from "./chunks/chunk-C4HPXJE2.mjs";
 import {
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
   ariaAttr,
   canPushEvent,
   corexPart,
   createAnatomy,
   createMachine,
-  createZagLiveHook,
   dataAttr,
   getBoolean,
   getDir,
@@ -39,11 +30,17 @@ import {
   getRelativePoint,
   getString,
   getWindow,
+  idMatches,
   isLeftClick,
   isModifierKey,
   mergeWithDefault,
-  partSelector
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  parseDatasetValueList,
+  partSelector,
+  readPayloadId,
+  specBind,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+signature-pad@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/signature-pad/dist/signature-pad.anatomy.mjs
 var anatomy = createAnatomy("signature-pad").parts("root", "control", "segment", "segmentPath", "guide", "clearTrigger", "label", "hiddenInput");
@@ -600,7 +597,7 @@ var SignaturePad = class extends Component {
   name;
   initMachine(props) {
     this.name = props.name;
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("signature-pad", props));
   }
   setName(name) {
     this.name = name;
@@ -702,6 +699,23 @@ var SignaturePad = class extends Component {
 };
 
 // hooks/signature-pad.ts
+function getJsonStringList(el, datasetKey) {
+  const raw = el.dataset[datasetKey];
+  if (raw === void 0) return void 0;
+  if (!raw || raw.trim() === "") return [];
+  if (!raw.trim().startsWith("[")) return void 0;
+  return parseDatasetValueList(raw);
+}
+function readFormFieldServerPaths(el, datasetKey = "defaultPaths") {
+  if (!getBoolean(el, "formField")) {
+    return void 0;
+  }
+  const json = getJsonStringList(el, datasetKey);
+  if (json !== void 0) return json;
+  const raw = el.dataset[datasetKey];
+  if (!raw) return [];
+  return raw.split("\n").map((line) => line.trim()).filter(Boolean);
+}
 function parsePathsFromDataset(el, key) {
   const json = getJsonStringList(el, key);
   if (json !== void 0) return json;
@@ -749,8 +763,10 @@ function syncSignatureFormForPhoenix(el, paths, opts) {
   }
   syncFormInput(input, () => paths.length > 0 ? paths.join("\n") : "", opts.onPadTouched);
 }
-var SignaturePadHook = createZagLiveHook({
+var SignaturePadHook = zagHook({
   key: "signaturePad",
+  scope: "signature-pad",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -761,6 +777,7 @@ var SignaturePadHook = createZagLiveHook({
     const defaultPaths = parsePathsFromDataset(el, "defaultPaths");
     const signaturePad = new SignaturePad(el, {
       id: el.id,
+      ...specBind("signature-pad", el, SPEC_BINDINGS["signature-pad"]),
       name: zagNameForForm(el),
       dir: getDir(el),
       ...defaultPaths.length > 0 ? { defaultPaths } : {},
@@ -827,7 +844,7 @@ var SignaturePadHook = createZagLiveHook({
       if (targetId && targetId !== el.id) return;
       clearPad();
     });
-    server.add("signature_pad_clear", (payload) => {
+    server.add("corex:signature-pad:clear", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       clearPad();
     });
@@ -837,6 +854,7 @@ var SignaturePadHook = createZagLiveHook({
     const el = hook.el;
     signaturePad.updateProps({
       id: el.id,
+      ...specBind("signature-pad", el, SPEC_BINDINGS["signature-pad"]),
       name: zagNameForForm(el),
       dir: getDir(el),
       drawing: buildDrawingOptions(el)

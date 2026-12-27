@@ -161,5 +161,111 @@
       },
       "id": "{{id}}:input"
     }
+  },
+  "props": {
+    "allowDrop": {
+      "attr": "allowDrop",
+      "kind": "boolean",
+      "assign": "allow_drop",
+      "default": false
+    },
+    "capture": {
+      "attr": "capture",
+      "kind": "string",
+      "assign": "capture"
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "directory": {
+      "attr": "directory",
+      "kind": "boolean",
+      "assign": "directory",
+      "default": false
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "form": {
+      "attr": "form",
+      "kind": "string",
+      "assign": "form"
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "locale": {
+      "attr": "locale",
+      "kind": "string",
+      "assign": "locale"
+    },
+    "maxFiles": {
+      "attr": "maxFiles",
+      "kind": "number",
+      "assign": "max_files",
+      "default": 0
+    },
+    "maxFileSize": {
+      "attr": "maxFileSize",
+      "kind": "number",
+      "assign": "max_file_size",
+      "default": 0
+    },
+    "minFileSize": {
+      "attr": "minFileSize",
+      "kind": "number",
+      "assign": "min_file_size",
+      "default": 0
+    },
+    "multiple": {
+      "attr": "multiple",
+      "kind": "boolean",
+      "assign": "multiple",
+      "default": false
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "pageDropBehavior": {
+      "attr": "pageDropBehavior",
+      "kind": "string",
+      "assign": "page_drop_behavior"
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "required": {
+      "attr": "required",
+      "kind": "boolean",
+      "assign": "required",
+      "default": false
+    }
+  },
+  "commands": {
+    "clear_files": {
+      "api": "clearFiles",
+      "payload": []
+    },
+    "clear_rejected": {
+      "api": "clearRejectedFiles",
+      "payload": []
+    },
+    "open": {
+      "api": "openFilePicker",
+      "payload": []
+    }
   }
 }

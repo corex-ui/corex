@@ -1,8 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import {
-  hiddenInputPropsWithoutChecked,
-  syncCheckableHiddenInput,
-} from "../../lib/checkable-form-sync";
+import { hiddenInputPropsWithoutChecked, syncCheckableHiddenInput } from "../../lib/form/scalar";
 import { el } from "../helpers/dom";
 
 describe("hiddenInputPropsWithoutChecked", () => {

@@ -2,21 +2,12 @@ import { corexPart, partSelector } from "../lib/core";
 import { AngleSlider } from "../components/angle-slider";
 import type { Props, ValueChangeDetails } from "@zag-js/angle-slider";
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
-import { bindProps, readUpdatedProps, type SpecBindings } from "../lib/prop-bindings";
+import { bindProps, readUpdatedProps, requireBindings } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 
-const VALUE_BINDINGS: SpecBindings = {
-  bindings: [
-    {
-      prop: "value",
-      attr: "value",
-      defaultAttr: "defaultValue",
-      kind: "number",
-      formFieldSync: true,
-    },
-  ],
-};
-import { createZagLiveHook } from "../lib/zag-live-hook";
-import { notifyPhoenixFormChange } from "../lib/phoenix-form-bridge";
+const BINDINGS = requireBindings(SPEC_BINDINGS["angle-slider"], "angle-slider");
+import { zagHook } from "../lib/zag-hook";
+import { notifyPhoenixFormChange } from "../lib/form/scalar";
 import {
   parseRespondTo,
   emitResponse,
@@ -95,9 +86,10 @@ function shouldGateHiddenName(el: HTMLElement): boolean {
   return Boolean(formSubmitName(el)) && getString(el, "name") === undefined;
 }
 
-const AngleSliderHook = createZagLiveHook<AngleSliderHookState, AngleSlider>({
+const AngleSliderHook = zagHook<AngleSliderHookState, AngleSlider>({
   key: "angleSlider",
-  controlledKeys: ["value", "defaultValue"],
+  scope: "angle-slider",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -106,7 +98,7 @@ const AngleSliderHook = createZagLiveHook<AngleSliderHookState, AngleSlider>({
 
     const zag = new AngleSlider(el, {
       id: el.id,
-      ...bindProps(el, VALUE_BINDINGS),
+      ...bindProps(el, BINDINGS),
       disabled: getBoolean(el, "disabled"),
       readOnly: getBoolean(el, "readonly"),
       invalid: getBoolean(el, "invalid"),
@@ -145,7 +137,7 @@ const AngleSliderHook = createZagLiveHook<AngleSliderHookState, AngleSlider>({
         respondTo,
         canPushServer: canPush(),
         pushEvent,
-        serverEventName: "angle_slider_value_response",
+        serverEventName: "corex:angle-slider:value-response",
         serverPayload: {
           id: el.id,
           value: zag.api.value,
@@ -153,7 +145,7 @@ const AngleSliderHook = createZagLiveHook<AngleSliderHookState, AngleSlider>({
           dragging: zag.api.dragging,
         } as Record<string, unknown>,
         el,
-        domEventName: "angle-slider-value",
+        domEventName: "corex:angle-slider:value",
         domDetail: {
           id: el.id,
           value: zag.api.value,
@@ -173,13 +165,13 @@ const AngleSliderHook = createZagLiveHook<AngleSliderHookState, AngleSlider>({
       emitValue(parseRespondTo(event.detail));
     });
 
-    server.add("angle_slider_set_value", (payload: { id?: string; value: number }) => {
+    server.add("corex:angle-slider:set-value", (payload: { id?: string; value: number }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.setValue(payload.value);
       queueFormBubblingInputForPhoenix(el, () => zag, { markUsed: false });
     });
 
-    server.add("angle_slider_value", (payload: { id?: string; respond_to?: string }) => {
+    server.add("corex:angle-slider:value", (payload: { id?: string; respond_to?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitValue(parseRespondTo(payload));
     });
@@ -197,7 +189,7 @@ const AngleSliderHook = createZagLiveHook<AngleSliderHookState, AngleSlider>({
 
   update(hook, zag) {
     const el = hook.el;
-    const valuePatch = readUpdatedProps(el, VALUE_BINDINGS, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, BINDINGS, hook.beforeAttrs);
     if (getBoolean(el, "fieldUsed")) {
       hook.fieldTouched = true;
     }

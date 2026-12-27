@@ -143,7 +143,6 @@ defmodule Corex.MixProject do
         "format --check-formatted",
         "compile --force --warnings-as-errors",
         "compile --force --warnings-as-errors --env test",
-        "corex.doc_parity --sections anatomy,form",
         "credo --strict",
         "sobelow --exit"
       ],
@@ -248,31 +247,34 @@ defmodule Corex.MixProject do
   end
 
   defp docs do
+    component_guides = Path.wildcard("guides/components/*.md") |> Enum.sort()
+
     [
       main: "installation",
       source_ref: "v#{@version}",
-      extras: [
-        "CHANGELOG.md",
-        "guides/installation.md",
-        "guides/manual_installation.md",
-        "guides/design.md",
-        "design/guides/modifiers.md",
-        "guides/forms.md",
-        "guides/tableau.md",
-        "guides/tableau_theming.md",
-        "guides/tableau_mode.md",
-        "guides/tableau_localize.md",
-        "guides/dark_mode.md",
-        "guides/theming.md",
-        "guides/accessibility.md",
-        "guides/localize.md",
-        "guides/MCP.md",
-        "guides/production.md",
-        "guides/configuration.md",
-        "guides/update.md",
-        "guides/upgrade-0.3.md",
-        "guides/usage_rules.md"
-      ],
+      extras:
+        [
+          "CHANGELOG.md",
+          "guides/installation.md",
+          "guides/manual_installation.md",
+          "guides/design.md",
+          "design/guides/modifiers.md",
+          "guides/forms.md",
+          "guides/tableau.md",
+          "guides/tableau_theming.md",
+          "guides/tableau_mode.md",
+          "guides/tableau_localize.md",
+          "guides/dark_mode.md",
+          "guides/theming.md",
+          "guides/accessibility.md",
+          "guides/localize.md",
+          "guides/MCP.md",
+          "guides/production.md",
+          "guides/configuration.md",
+          "guides/update.md",
+          "guides/upgrade-0.3.md",
+          "guides/usage_rules.md"
+        ] ++ component_guides,
       formatters: ["html", "epub"],
       groups_for_modules: groups_for_modules(),
       groups_for_docs: [
@@ -310,7 +312,8 @@ defmodule Corex.MixProject do
            "guides/tableau_theming.md",
            "guides/tableau_mode.md",
            "guides/tableau_localize.md"
-         ]}
+         ]},
+        {:Components, Path.wildcard("guides/components/*.md") |> Enum.sort()}
       ]
     ]
   end

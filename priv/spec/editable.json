@@ -32,5 +32,38 @@
       },
       "id": "{{id}}:input"
     }
+  },
+  "props": {
+    "activationMode": {
+      "attr": "activationMode",
+      "kind": "string",
+      "assign": "activation_mode"
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "editingValue": {
+      "attr": "editingValue",
+      "kind": "string",
+      "assign": "editing_value",
+      "defaultAttr": "defaultEditingValue",
+      "control": true
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    }
   }
 }

@@ -3,6 +3,8 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { commandsFor } from "./spec-commands.mjs";
+import { extractProps } from "./spec-props.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..", "..");
@@ -191,6 +193,74 @@ function fallbackGroupId(part) {
   return null;
 }
 
+function corexIdOverride(pkg, part, id) {
+  if (pkg === "slider" && part === "thumb") return "{{id}}:thumb:{{index}}";
+  if (pkg === "tags-input" && ["item", "itemText", "itemRemoveTrigger"].includes(part)) {
+    return `{{id}}:${kebab(part)}:{{index}}`;
+  }
+  if (pkg === "timer" && ["item", "itemValue", "itemLabel"].includes(part)) {
+    return `{{id}}:${kebab(part)}:{{type}}`;
+  }
+  if (pkg === "color-picker" && part === "swatch") {
+    return "{{id}}:swatch:{{variant}}:{{value}}";
+  }
+  if (pkg === "color-picker" && part === "swatchTrigger") {
+    return "{{id}}:swatch-trigger:{{value}}";
+  }
+  if (pkg === "color-picker" && part === "swatchIndicator") {
+    return "{{id}}:swatch-indicator:{{value}}";
+  }
+  if ((pkg === "slider" || pkg === "angle-slider") && part === "marker") {
+    return "{{id}}:marker:{{value}}";
+  }
+  if (pkg === "carousel" && part === "indicator") {
+    return "{{id}}:indicator:{{index}}";
+  }
+  if (pkg === "color-picker" && part === "transparencyGrid") {
+    return "{{id}}:transparency-grid:{{variant}}";
+  }
+  if (pkg === "color-picker" && part === "channelInput") {
+    return "{{id}}:channel-input:{{channel}}:{{qualifier}}";
+  }
+  if (
+    pkg === "color-picker" &&
+    ["channelSlider", "channelSliderTrack", "channelSliderLabel", "channelSliderValueText"].includes(
+      part
+    )
+  ) {
+    return `{{id}}:${kebab(part)}:{{channel}}`;
+  }
+  if (pkg === "pagination" && part === "ellipsis") {
+    return "{{id}}:ellipsis:{{index}}";
+  }
+  if (pkg === "tooltip" && (part === "trigger" || part === "content")) {
+    return `{{id}}:${kebab(part)}`;
+  }
+  if (pkg === "menu" && ["trigger", "content", "list", "contextTrigger"].includes(part)) {
+    return `{{id}}:${kebab(part)}`;
+  }
+  if (pkg === "dialog" && part === "trigger") return "{{id}}:trigger";
+  if (pkg === "radio-group" && part === "itemText") {
+    return "{{id}}:radio-label:{{value}}";
+  }
+  if (pkg === "radio-group" && part === "itemControl") {
+    return "{{id}}:item-control:{{value}}";
+  }
+  if (
+    part === "itemText" &&
+    ["listbox", "combobox", "select", "menu"].includes(pkg)
+  ) {
+    return "{{id}}:item-text:{{value}}";
+  }
+  if (
+    pkg === "tree-view" &&
+    ["cell", "indentGuide", "nodeGroup", "nodeGroupContent", "nodeIndicator", "nodeText", "nodeCheckbox", "nodeExpandTrigger"].includes(part)
+  ) {
+    return `{{id}}:${kebab(part)}:{{value}}`;
+  }
+  return id;
+}
+
 function templatizeId(raw) {
   if (typeof raw !== "string" || raw.length === 0) return null;
   return raw
@@ -371,6 +441,7 @@ async function probeMachine(machine, connect, anatomy, pkg, props) {
     ) {
       parts[name].id = `${parts[name].id}:{{value}}`;
     }
+    parts[name].id = corexIdOverride(pkg, name, parts[name].id);
     if (Object.keys(parts[name].paint).length === 0) delete parts[name].paint;
     if (Object.keys(parts[name].attrs).length > 0) delete parts[name].note;
     if (
@@ -431,8 +502,14 @@ async function captureIds(machine, connect, anatomy, pkg, props, parts) {
         continue;
       }
       if (typeof raw?.id === "string" && !raw.id.includes("undefined")) {
-        parts[name].id = templatizeId(raw.id) ?? parts[name].id;
-        break;
+        const next = templatizeId(raw.id);
+        if (!next) continue;
+        const current = parts[name].id;
+        const nextScore = (next.match(/\{\{/g) ?? []).length;
+        const currentScore = current ? (String(current).match(/\{\{/g) ?? []).length : -1;
+        if (!current || nextScore > currentScore) {
+          parts[name].id = next;
+        }
       }
     }
   }
@@ -514,7 +591,9 @@ const only = process.argv.slice(2).filter((a) => !a.startsWith("-"));
 const targets = check || only.length === 0 ? PACKAGES : only;
 const outDir = resolve(ROOT, "priv", "spec");
 const elixirOut = resolve(ROOT, "lib", "corex", "spec", "data.ex");
+const elixirPropsOut = resolve(ROOT, "lib", "corex", "spec", "props.generated.ex");
 const jsIdsOut = resolve(ROOT, "assets", "lib", "spec-ids.generated.ts");
+const jsBindingsOut = resolve(ROOT, "assets", "lib", "spec-bindings.generated.ts");
 
 if (!check) mkdirSync(outDir, { recursive: true });
 
@@ -537,6 +616,8 @@ for (const pkg of targets) {
     package: `@zag-js/${pkg}`,
     generated: true,
     parts,
+    props: extractProps(ROOT, pkg),
+    commands: commandsFor(pkg),
   };
   const out = resolve(outDir, `${pkg}.json`);
   const json = `${JSON.stringify(spec, null, 2)}\n`;
@@ -566,6 +647,29 @@ function elixirString(value) {
   return JSON.stringify(value);
 }
 
+function elixirLiteral(value) {
+  if (value === null || value === undefined) return "nil";
+  if (typeof value === "boolean" || typeof value === "number") return String(value);
+  if (typeof value === "string") return elixirString(value);
+  if (Array.isArray(value)) return `[${value.map(elixirLiteral).join(", ")}]`;
+  return elixirString(JSON.stringify(value));
+}
+
+function camelToModule(scope) {
+  return scope
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join("");
+}
+
+function elixirDefault(prop) {
+  if (prop.default !== undefined) return elixirLiteral(prop.default);
+  if (prop.kind === "boolean" || prop.kind === "checked") return "false";
+  if (prop.kind === "number") return "0";
+  if (prop.kind === "numberList" || prop.kind === "stringList") return "[]";
+  return "nil";
+}
+
 const entries = Object.entries(collected)
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([scope, spec]) => {
@@ -585,10 +689,42 @@ const entries = Object.entries(collected)
       })
       .join(",\n");
 
+    const props = Object.entries(spec.props ?? {})
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([name, data]) => {
+        const fields = [
+          `attr: ${elixirString(data.attr)}`,
+          `kind: ${elixirString(data.kind)}`,
+          `assign: ${elixirString(data.assign)}`,
+        ];
+        if (data.defaultAttr) fields.push(`default_attr: ${elixirString(data.defaultAttr)}`);
+        if (data.control) fields.push("control: true");
+        if (data.default !== undefined) fields.push(`default: ${elixirLiteral(data.default)}`);
+        return `      ${elixirString(name)} => %{${fields.join(", ")}}`;
+      })
+      .join(",\n");
+
+    const commands = Object.entries(spec.commands ?? {})
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([name, data]) => {
+        const fields = [];
+        if (data.api) fields.push(`api: ${elixirString(data.api)}`);
+        if (data.payload) fields.push(`payload: [${data.payload.map(elixirString).join(", ")}]`);
+        if (data.query) fields.push(`query: [${data.query.map(elixirString).join(", ")}]`);
+        return `      ${elixirString(name)} => %{${fields.join(", ")}}`;
+      })
+      .join(",\n");
+
     return `    ${elixirString(scope)} => %{
       package: ${elixirString(spec.package)},
       parts: %{
 ${parts}
+      },
+      props: %{
+${props}
+      },
+      commands: %{
+${commands}
       }
     }`;
   })
@@ -603,7 +739,9 @@ const module = `defmodule Corex.Spec.Data do
       node assets/scripts/spec-gen.mjs
 
   Each entry maps a Zag part to attribute ownership, the default id template,
-  and first-paint structure values. See \`Corex.Spec\` for what the classes mean.
+  and first-paint structure values. Props and commands are generated from the
+  Zag TypeScript types and the command table. See \`Corex.Spec\` for what the
+  classes mean.
   """
 
   @specs %{
@@ -635,6 +773,75 @@ const jsIds =
     2
   )} as const;\n`;
 
+const bindings = Object.fromEntries(
+  Object.entries(collected)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([scope, spec]) => [
+      scope,
+      {
+        bindings: Object.entries(spec.props ?? {})
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([prop, data]) => {
+            const binding = { prop, attr: data.attr, kind: data.kind };
+            if (data.defaultAttr) binding.defaultAttr = data.defaultAttr;
+            return binding;
+          }),
+      },
+    ])
+);
+
+const commandsTable = Object.fromEntries(
+  Object.entries(collected)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([scope, spec]) => [
+      scope,
+      Object.entries(spec.commands ?? {})
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([name, data]) => ({ name, ...data })),
+    ])
+);
+
+const jsBindings =
+  `/** Generated by assets/scripts/spec-gen.mjs. Do not edit. */\n` +
+  `import type { SpecBindings } from "./prop-bindings";\n\n` +
+  `export type CommandSpec = {\n` +
+  `  name: string;\n` +
+  `  api?: string;\n` +
+  `  payload?: string[];\n` +
+  `  query?: string[];\n` +
+  `};\n\n` +
+  `export const SPEC_BINDINGS: Record<string, SpecBindings> = ${JSON.stringify(bindings, null, 2)};\n\n` +
+  `export const SPEC_COMMANDS: Record<string, CommandSpec[]> = ${JSON.stringify(commandsTable, null, 2)};\n`;
+
+const propsModules = Object.entries(collected)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([scope, spec]) => {
+    const fields = Object.entries(spec.props ?? {})
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([, data]) => `${data.assign}: ${elixirDefault(data)}`);
+    const unique = [];
+    const seen = new Set(["id"]);
+    unique.push("id: nil");
+    for (const field of fields) {
+      const key = field.split(":")[0];
+      if (seen.has(key)) continue;
+      seen.add(key);
+      unique.push(field);
+    }
+    unique.push("present: MapSet.new()");
+    return `defmodule Corex.${camelToModule(scope)}.Props do
+  @moduledoc false
+  @enforce_keys [:id]
+  defstruct ${unique.join(", ")}
+  @type t :: %__MODULE__{}
+end`;
+  })
+  .join("\n\n");
+
+const propsModule = `# Generated by assets/scripts/spec-gen.mjs. Do not edit.
+${propsModules}
+`;
+
 if (check) {
   let current;
   try {
@@ -647,9 +854,30 @@ if (check) {
   }
   try {
     const currentJs = readFileSync(jsIdsOut, "utf8");
-    if (formatGenerated(currentJs) !== formatGenerated(jsIds)) drift.push(`stale ${jsIdsOut}`);
+    if (formatGenerated(currentJs, "assets/lib/spec-ids.generated.ts") !== formatGenerated(jsIds, "assets/lib/spec-ids.generated.ts")) {
+      drift.push(`stale ${jsIdsOut}`);
+    }
   } catch {
     drift.push(`missing ${jsIdsOut}`);
+  }
+  try {
+    const currentBindings = readFileSync(jsBindingsOut, "utf8");
+    if (
+      formatGenerated(currentBindings, "assets/lib/spec-bindings.generated.ts") !==
+      formatGenerated(jsBindings, "assets/lib/spec-bindings.generated.ts")
+    ) {
+      drift.push(`stale ${jsBindingsOut}`);
+    }
+  } catch {
+    drift.push(`missing ${jsBindingsOut}`);
+  }
+  try {
+    const currentProps = readFileSync(elixirPropsOut, "utf8");
+    if (currentProps.replace(/\s+/g, "") !== propsModule.replace(/\s+/g, "")) {
+      drift.push(`stale ${elixirPropsOut}`);
+    }
+  } catch {
+    drift.push(`missing ${elixirPropsOut}`);
   }
 
   if (drift.length > 0) {
@@ -662,19 +890,19 @@ if (check) {
   console.log(`specs match installed Zag packages (${targets.length} components)`);
 } else {
   writeFileSync(elixirOut, module);
-  writeFileSync(jsIdsOut, formatGenerated(jsIds));
+  writeFileSync(elixirPropsOut, propsModule);
+  writeFileSync(jsIdsOut, formatGenerated(jsIds, "assets/lib/spec-ids.generated.ts"));
+  writeFileSync(jsBindingsOut, formatGenerated(jsBindings, "assets/lib/spec-bindings.generated.ts"));
   console.log(`wrote ${elixirOut}`);
+  console.log(`wrote ${elixirPropsOut}`);
   console.log(`wrote ${jsIdsOut}`);
+  console.log(`wrote ${jsBindingsOut}`);
 }
 
-function formatGenerated(source) {
-  return execFileSync(
-    "pnpm",
-    ["exec", "prettier", "--stdin-filepath", "assets/lib/spec-ids.generated.ts"],
-    {
-      cwd: ROOT,
-      input: source,
-      encoding: "utf8",
-    }
-  );
+function formatGenerated(source, filepath) {
+  return execFileSync("pnpm", ["exec", "prettier", "--stdin-filepath", filepath], {
+    cwd: ROOT,
+    input: source,
+    encoding: "utf8",
+  });
 }

@@ -34,11 +34,11 @@ defmodule E2eWeb.ListboxApiLive do
     {:noreply, Corex.Listbox.value(socket, "listbox-api-val-server")}
   end
 
-  def handle_event("listbox_value_response", %{"id" => id, "value" => value}, socket) do
+  def handle_event("corex:listbox:value-response", %{"id" => id, "value" => value}, socket) do
     desc = "#{id}\n#{inspect(value)}"
 
     {:noreply,
-     Corex.Toast.create(socket, "layout-toast", "listbox_value_response", desc, :info,
+     Corex.Toast.create(socket, "layout-toast", "corex:listbox:value-response", desc, :info,
        duration: 5000
      )}
   end

@@ -453,6 +453,7 @@ defmodule E2eWeb.DemoPage do
           </:content>
           <:content :for={tab <- @code_tabs} value={tab.value} class={@code_panel_class}>
             <.clipboard
+              id={"#{@id}-#{tab.value}-clipboard"}
               class={@clipboard_class}
               value={tab.code}
               input={false}

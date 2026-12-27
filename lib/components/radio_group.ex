@@ -1,11 +1,8 @@
 defmodule Corex.RadioGroup do
   @moduledoc ~S'''
   Radio group for Phoenix LiveView forms. Behavior follows [Zag.js Radio Group](https://zagjs.com/components/react/radio-group).
+
   ## Anatomy
-
-  <!-- tabs-open -->
-
-  ### Minimal
 
   ```heex
   <.radio_group
@@ -21,314 +18,8 @@ defmodule Corex.RadioGroup do
   </.radio_group>
   ```
 
-  ### With indicator
-
-  ```heex
-  <.radio_group
-    name="rg-indicator"
-    class="radio-group"
-    items={[
-      %{value: "lorem", label: "Lorem ipsum dolor sit amet"},
-      %{value: "duis", label: "Duis dictum gravida odio ac pharetra?"},
-      %{value: "donec", label: "Donec condimentum ex mi"}
-    ]}
-  >
-    <:label>Choose one</:label>
-    <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>
-  </.radio_group>
-  ```
-
-  ### Invalid
-
-  ```heex
-  <.radio_group
-    name="rg-invalid"
-    class="radio-group"
-    invalid
-    errors={["Required"]}
-    items={[
-      %{value: "lorem", label: "Lorem ipsum dolor sit amet"},
-      %{value: "duis", label: "Duis dictum gravida odio ac pharetra?"},
-      %{value: "donec", label: "Donec condimentum ex mi"}
-    ]}
-  >
-    <:label>Choose one</:label>
-    <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>
-    <:error :let={msg}>
-      <.heroicon name="hero-exclamation-circle" class="icon" />
-      {msg}
-    </:error>
-  </.radio_group>
-  ```
-
-  ### Read-only
-
-  ```heex
-  <.radio_group
-    name="rg-readonly"
-    class="radio-group"
-    read_only
-    value="lorem"
-    items={[
-      %{value: "lorem", label: "Lorem ipsum dolor sit amet"},
-      %{value: "duis", label: "Duis dictum gravida odio ac pharetra?"},
-      %{value: "donec", label: "Donec condimentum ex mi"}
-    ]}
-  >
-    <:label>Choose one</:label>
-    <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>
-  </.radio_group>
-  ```
-
-  <!-- tabs-close -->
-
-  Items can be `{value, label}` tuples or maps with `:value`, `:label`, and optional `:disabled`, `:invalid`.
-
-  ## Events
-
-  Pick an event name and pass it to `on_*` on `<.radio_group>`.
-
-  ### Server events
-
-  | Event | When | Payload |
-  | ----- | ---- | ------- |
-  | `on_value_change="radio_group_changed"` | Selected value changes | `%{"id" => id, "value" => value}` |
-
-  <!-- tabs-open -->
-
-  ### on_value_change
-
-  ```heex
-  <.radio_group
-    name="rg-events"
-    class="radio-group"
-    on_value_change="radio_group_changed"
-    items={[
-      %{value: "lorem", label: "Lorem ipsum dolor sit amet"},
-      %{value: "duis", label: "Duis dictum gravida odio ac pharetra?"},
-      %{value: "donec", label: "Donec condimentum ex mi"}
-    ]}
-  >
-    <:label>Choose one</:label>
-    <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>
-  </.radio_group>
-  ```
-
-  ```elixir
-  def handle_event("radio_group_changed", %{"id" => _id, "value" => value}, socket) do
-    {:noreply, assign(socket, :choice, value)}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ### Client events
-
-  | Event | When | `event.detail` |
-  | ----- | ---- | -------------- |
-  | `on_value_change_client="radio-group-changed"` | Selected value changes | `id`, `value` |
-
-  <!-- tabs-open -->
-
-  ### on_value_change_client
-
-  ```heex
-  <.radio_group
-    id="radio-group-events-client"
-    name="rg-events-client"
-    class="radio-group"
-    on_value_change_client="radio-group-changed"
-    items={[
-      %{value: "lorem", label: "Lorem ipsum dolor sit amet"},
-      %{value: "duis", label: "Duis dictum gravida odio ac pharetra?"},
-      %{value: "donec", label: "Donec condimentum ex mi"}
-    ]}
-  >
-    <:label>Choose one</:label>
-    <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>
-  </.radio_group>
-  ```
-
-  ```javascript
-  const el = document.getElementById("radio-group-events-client");
-  el?.addEventListener("radio-group-changed", (event) => console.log(event.detail));
-  ```
-
-  <!-- tabs-close -->
-
-  ## API
-
-  Requires a stable `id` on `<.radio_group>`. Imperative helpers set the selected value.
-
-  | Function | Action | Returns |
-  | -------- | ------ | ------- |
-  | [`set_value/2`](#set_value/2) | Set value (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_value/3`](#set_value/3) | Set value (server) | `socket` |
-  | [`clear_value/1`](#clear_value/1) | Clear selection (client) | `%Phoenix.LiveView.JS{}` |
-  | [`clear_value/2`](#clear_value/2) | Clear selection (server) | `socket` |
-  | [`focus/1`](#focus/1) | Focus the group (client) | `%Phoenix.LiveView.JS{}` |
-  | [`focus/2`](#focus/2) | Focus the group (server) | `socket` |
-  | [`value/1`](#value/1) | Read current value (client) | `%Phoenix.LiveView.JS{}` |
-  | [`value/2`](#value/2) | Read current value (client, options) | `%Phoenix.LiveView.JS{}` |
-  | [`value/3`](#value/3) | Read current value (server) | `socket` |
-
-  <!-- tabs-open -->
-
-  ### set_value
-
-  ```heex
-  <.action phx-click={Corex.RadioGroup.set_value("radio-group-api-server", "duis")} class="button ui-size-sm">
-    Set Duis
-  </.action>
-  <.radio_group
-    id="radio-group-api-server"
-    name="rg-api-server"
-    class="radio-group"
-    value="lorem"
-    items={[
-      %{value: "lorem", label: "Lorem ipsum dolor sit amet"},
-      %{value: "duis", label: "Duis dictum gravida odio ac pharetra?"},
-      %{value: "donec", label: "Donec condimentum ex mi"}
-    ]}
-  >
-    <:label>Pick</:label>
-    <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>
-  </.radio_group>
-  ```
-
-  <!-- tabs-close -->
-
-  ## Patterns
-
-  <!-- tabs-open -->
-
-  ### Controlled
-
-  For server-owned selection, set `controlled`, bind `value`, and handle `on_value_change` in LiveView.
-
-  ```heex
-  <.radio_group
-    id="radio-group-api-controlled"
-    name="rg-controlled"
-    class="radio-group"
-    controlled
-    value={@api_controlled_value}
-    on_value_change="radio_group_api_controlled"
-    items={[
-      %{value: "lorem", label: "Lorem ipsum dolor sit amet"},
-      %{value: "duis", label: "Duis dictum gravida odio ac pharetra?"},
-      %{value: "donec", label: "Donec condimentum ex mi"}
-    ]}
-  >
-    <:label>Pick</:label>
-    <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>
-  </.radio_group>
-  ```
-
-  ```elixir
-  def handle_event("radio_group_api_controlled", %{"value" => v}, socket) do
-    {:noreply, assign(socket, :api_controlled_value, v)}
-  end
-  ```
-
-  ### Dynamic items
-
-  Grow or shrink options at runtime by updating a list assign and passing it as `items`. Radio group items are rebuilt from props after morph (not a LiveView stream consumer); use `Phoenix.LiveView.stream/3` only with components that render `@streams.*` (for example `data_table`).
-
-  ```heex
-  <.radio_group
-    name="dynamic-rg"
-    class="radio-group"
-    items={@items}
-    value={@value}
-    controlled
-    on_value_change="patterns_dynamic_value"
-  >
-    <:label>Choose one</:label>
-    <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>
-  </.radio_group>
-  ```
-
-  <!-- tabs-close -->
-
-  ## Form
-
-  Use `field={@form[:choice]}` inside `<.form>` so the hidden input name and validation align with Phoenix forms. Pass `invalid` only when you want invalid styling.
-
-  For cross-cutting invalid styling and error presentation, see the [Forms](forms.html) guide. With `field={@form[:…]}`, pass `auto_invalid` for alert borders from visible errors, or `invalid={true}` to force the alert state.
-
-  ```heex
-  <.form for={@form} phx-change="validate">
-    <.radio_group
-      field={@form[:choice]}
-      class="radio-group"
-      items={[
-        %{value: "lorem", label: "Lorem ipsum dolor sit amet"},
-        %{value: "duis", label: "Duis dictum gravida odio ac pharetra?"},
-        %{value: "donec", label: "Donec condimentum ex mi"}
-      ]}
-    >
-      <:label>Choose one</:label>
-      <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>
-      <:error :let={msg}>
-        <.heroicon name="hero-exclamation-circle" class="icon" />
-        {msg}
-      </:error>
-    </.radio_group>
-  </.form>
-  ```
-
-  ## Style
-
-  Target parts with `data-{scope}-{part}`, or use Corex Design: import tokens and `radio-group.css`, then set `class="radio-group"` on `<.radio_group>`.
-
-  ```css
-  [data-radio-group-root] {}
-  [data-radio-group-label] {}
-  [data-radio-group-item] {}
-  [data-radio-group-item-text] {}
-  [data-radio-group-item-control] {}
-  [data-radio-group-item-hidden-input] {}
-  ```
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  Stack modifiers on the host (`class` on `<.radio_group>`). Combine axes, for example `radio-group ui-accent ui-size-lg`.
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Size** (`ui-size-sm` … `ui-size-xl`), **Radius** (`ui-rounded-*`). No variant axis. See the [modifier guide](modifiers.html).
-
-  Semantic modifiers set the checked item-control fill and indicator ink. Unchecked stays a neutral circle; checked uses the semantic fill with on-color ink. Radio group has no variant axis.
-
-  <!-- tabs-open -->
-
-  ### Semantic
-
-  Palette for the checked item-control fill and indicator ink.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `radio-group` |
-  | Accent | `radio-group ui-accent` |
-  | Brand | `radio-group ui-brand` |
-  | Alert | `radio-group ui-alert` |
-  | Info | `radio-group ui-info` |
-  | Success | `radio-group ui-success` |
-
-  ### Size
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | SM | `radio-group ui-size-sm` |
-  | MD | `radio-group ui-size-md` |
-  | LG | `radio-group ui-size-lg` |
-  | XL | `radio-group ui-size-xl` |
-
-  <!-- tabs-close -->
-
+  Events, forms, API, and styling live in the [radio_group guide](components/radio_group.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
 
@@ -338,11 +29,8 @@ defmodule Corex.RadioGroup do
 
   alias Phoenix.LiveView
 
-  alias Phoenix.LiveView.JS
-
   alias Corex.RadioGroup.Connect
-
-  alias Corex.Selectors
+  alias Corex.Spec.Commands
 
   form_control_attrs(
     docs: [
@@ -415,7 +103,6 @@ defmodule Corex.RadioGroup do
         id: @id,
         form_field: @form_field,
         value: @value,
-        controlled: @controlled,
         name: @name,
         form: @form,
         disabled: @disabled,
@@ -428,12 +115,12 @@ defmodule Corex.RadioGroup do
         on_value_change_client: @on_value_change_client
       })}
     >
-      <div {Connect.mounted_root(%{id: @id, dir: @dir, orientation: @orientation, has_label: @label != [], read_only: @read_only})}>
-        <div :if={@label != []} {Connect.mounted_label(%{id: @id, dir: @dir, orientation: @orientation})}>
+      <div {Connect.root(%{id: @id, dir: @dir, orientation: @orientation, has_label: @label != [], read_only: @read_only})}>
+        <div :if={@label != []} {Connect.label(%{id: @id, dir: @dir, orientation: @orientation})}>
           {render_slot(@label)}
         </div>
-        <div {Connect.mounted_indicator(%{id: @id, dir: @dir, orientation: @orientation})} />
-        <label :if={@item == []} :for={entry <- @items} {Connect.mounted_item(%{
+        <div {Connect.indicator(%{id: @id, dir: @dir, orientation: @orientation})} />
+        <label :if={@item == []} :for={entry <- @items} {Connect.item(%{
           id: @id,
           value: entry.value,
           disabled: entry.disabled,
@@ -442,11 +129,11 @@ defmodule Corex.RadioGroup do
           dir: @dir,
           orientation: @orientation
         })}>
-          <span {Connect.mounted_item_text(%{id: @id, value: entry.value, disabled: entry.disabled, invalid: entry.invalid, dir: @dir, orientation: @orientation})}>{entry.label}</span>
-          <div {Connect.mounted_item_control(%{id: @id, value: entry.value, disabled: entry.disabled, invalid: entry.invalid, checked: @value == entry.value, dir: @dir, orientation: @orientation})}>
+          <span {Connect.item_text(%{id: @id, value: entry.value, disabled: entry.disabled, invalid: entry.invalid, dir: @dir, orientation: @orientation})}>{entry.label}</span>
+          <div {Connect.item_control(%{id: @id, value: entry.value, disabled: entry.disabled, invalid: entry.invalid, checked: @value == entry.value, dir: @dir, orientation: @orientation})}>
             {render_slot(@item_control)}
           </div>
-          <input {Connect.mounted_item_hidden_input(%{
+          <input {Connect.item_hidden_input(%{
             id: @id,
             value: entry.value,
             disabled: entry.disabled,
@@ -458,7 +145,7 @@ defmodule Corex.RadioGroup do
             orientation: @orientation
           })} />
         </label>
-        <label :if={@item != []} :for={{entry, item_slot} <- Enum.zip(@items, @item || [])} {Connect.mounted_item(%{
+        <label :if={@item != []} :for={{entry, item_slot} <- Enum.zip(@items, @item || [])} {Connect.item(%{
           id: @id,
           value: entry.value,
           disabled: entry.disabled,
@@ -474,7 +161,7 @@ defmodule Corex.RadioGroup do
             invalid: entry.invalid,
             checked: @value == entry.value
           })}
-          <input {Connect.mounted_item_hidden_input(%{
+          <input {Connect.item_hidden_input(%{
             id: @id,
             value: entry.value,
             disabled: entry.disabled,
@@ -514,150 +201,68 @@ defmodule Corex.RadioGroup do
     end)
   end
 
-  api_doc(~S"""
-  Choose a radio option from `phx-click`. Dispatches `corex:radio-group:set-value` with `detail.value`.
-
-  ```heex
-  <.action phx-click={Corex.RadioGroup.set_value("my-rg", "lorem")}>Pick Lorem</.action>
-  <.radio_group id="my-rg" name="rg-api" class="radio-group" items={[%{value: "lorem", label: "Lorem"}, %{value: "duis", label: "Duis"}]}>
-    <:label>One</:label>
-  </.radio_group>
-  ```
-
-  ```javascript
-  document.getElementById("my-rg")?.dispatchEvent(
-    new CustomEvent("corex:radio-group:set-value", {
-      bubbles: false,
-      detail: { value: "lorem" },
-    })
-  );
-  ```
-  """)
+  api_doc(
+    "Choose a radio option from `phx-click`. Dispatches `corex:radio-group:set-value` with `detail.value`."
+  )
 
   @spec set_value(String.t(), String.t()) :: Phoenix.LiveView.JS.t()
   @spec set_value(Phoenix.LiveView.Socket.t(), String.t(), String.t()) ::
           Phoenix.LiveView.Socket.t()
   def set_value(radio_group_id, value) when is_binary(radio_group_id) and is_binary(value) do
-    JS.dispatch("corex:radio-group:set-value",
-      to: Selectors.css_id(radio_group_id),
-      detail: %{value: value},
-      bubbles: false
-    )
+    Commands.dispatch(radio_group_id, "radio-group", :set_value, %{value: value})
   end
 
-  api_doc(~S"""
-  Choose a radio option from `handle_event` (`radio_group_set_value`).
-
-  ```elixir
-  def handle_event("pick", %{"v" => v}, socket) do
-    {:noreply, Corex.RadioGroup.set_value(socket, "my-rg", v)}
-  end
-  ```
-  """)
+  api_doc("Choose a radio option from `handle_event` (`radio_group_set_value`).")
 
   def set_value(socket, radio_group_id, value)
       when is_struct(socket, LiveView.Socket) and is_binary(radio_group_id) and is_binary(value) do
-    LiveView.push_event(socket, "radio_group_set_value", %{id: radio_group_id, value: value})
+    Commands.push(socket, "radio-group", :set_value, %{
+      id: radio_group_id,
+      value: value
+    })
   end
 
-  api_doc(~S"""
-  Clear selection from `phx-click`. Dispatches `corex:radio-group:clear-value`.
-
-  ```heex
-  <.action phx-click={Corex.RadioGroup.clear_value("my-rg")}>Clear</.action>
-  <.radio_group id="my-rg" name="rg-api" class="radio-group" items={[%{value: "lorem", label: "Lorem"}]}>
-    <:label>Pick</:label>
-  </.radio_group>
-  ```
-  """)
+  api_doc("Clear selection from `phx-click`. Dispatches `corex:radio-group:clear-value`.")
 
   @spec clear_value(String.t()) :: Phoenix.LiveView.JS.t()
   @spec clear_value(Phoenix.LiveView.Socket.t(), String.t()) :: Phoenix.LiveView.Socket.t()
   def clear_value(radio_group_id) when is_binary(radio_group_id) do
-    JS.dispatch("corex:radio-group:clear-value",
-      to: Selectors.css_id(radio_group_id),
-      bubbles: false
-    )
+    Commands.dispatch(radio_group_id, "radio-group", :clear_value, %{})
   end
 
-  api_doc(~S"""
-  Clear selection from `handle_event` (`radio_group_clear_value`).
-
-  ```elixir
-  def handle_event("clear_rg", _, socket) do
-    {:noreply, Corex.RadioGroup.clear_value(socket, "my-rg")}
-  end
-  ```
-  """)
+  api_doc("Clear selection from `handle_event` (`radio_group_clear_value`).")
 
   def clear_value(socket, radio_group_id)
       when is_struct(socket, LiveView.Socket) and is_binary(radio_group_id) do
-    LiveView.push_event(socket, "radio_group_clear_value", %{id: radio_group_id})
+    Commands.push(socket, "radio-group", :clear_value, %{id: radio_group_id})
   end
 
-  api_doc(~S"""
-  Move focus onto the radio group from `phx-click`. Dispatches `corex:radio-group:focus`.
-
-  ```heex
-  <.action phx-click={Corex.RadioGroup.focus("my-rg")}>Focus</.action>
-  <.radio_group id="my-rg" name="rg-api" class="radio-group" items={[%{value: "a", label: "A"}]}>
-    <:label>Pick</:label>
-  </.radio_group>
-  ```
-  """)
+  api_doc(
+    "Move focus onto the radio group from `phx-click`. Dispatches `corex:radio-group:focus`."
+  )
 
   @spec focus(String.t()) :: Phoenix.LiveView.JS.t()
   @spec focus(Phoenix.LiveView.Socket.t(), String.t()) :: Phoenix.LiveView.Socket.t()
   def focus(radio_group_id) when is_binary(radio_group_id) do
-    JS.dispatch("corex:radio-group:focus", to: Selectors.css_id(radio_group_id), bubbles: false)
+    Commands.dispatch(radio_group_id, "radio-group", :focus, %{})
   end
 
-  api_doc(~S"""
-  Focus the radio group from `handle_event` (`radio_group_focus`).
-
-  ```elixir
-  def handle_event("focus_rg", _, socket) do
-    {:noreply, Corex.RadioGroup.focus(socket, "my-rg")}
-  end
-  ```
-  """)
+  api_doc("Focus the radio group from `handle_event` (`radio_group_focus`).")
 
   def focus(socket, radio_group_id)
       when is_struct(socket, LiveView.Socket) and is_binary(radio_group_id) do
-    LiveView.push_event(socket, "radio_group_focus", %{id: radio_group_id})
+    Commands.push(socket, "radio-group", :focus, %{id: radio_group_id})
   end
 
-  api_doc(~S"""
-  Read the current value from `phx-click`. Dispatches `corex:radio-group:value`. Optional `respond_to:` `:server`, `:client`, or `:both`.
-
-  | | Reply | Payload |
-  | - | ----- | ------- |
-  | Server | `radio_group_value_response` | `%{"id" => id, "value" => selection}` |
-  | Client | `radio-group-value` on the root | same fields in `detail` |
-
-  ```heex
-  <.action phx-click={Corex.RadioGroup.value("my-rg")}>Read</.action>
-  <.radio_group id="my-rg" name="rg-api" class="radio-group" items={[%{value: "a", label: "A"}]}>
-    <:label>Pick</:label>
-  </.radio_group>
-  ```
-
-  ```elixir
-  def handle_event("radio_group_value_response", %{"id" => _, "value" => v}, socket) do
-    {:noreply, assign(socket, :rg, v)}
-  end
-  ```
-  """)
+  api_doc(
+    "Read the current value from `phx-click`. Dispatches `corex:radio-group:value`. Optional `respond_to:` `:server`, `:client`, or `:both`."
+  )
 
   @spec value(String.t()) :: Phoenix.LiveView.JS.t()
   @spec value(String.t(), keyword()) :: Phoenix.LiveView.JS.t()
   @spec value(Phoenix.LiveView.Socket.t(), String.t(), keyword()) :: Phoenix.LiveView.Socket.t()
   def value(radio_group_id, opts) when is_binary(radio_group_id) and is_list(opts) do
-    JS.dispatch("corex:radio-group:value",
-      to: Selectors.css_id(radio_group_id),
-      detail: respond_to_fields(opts),
-      bubbles: false
-    )
+    Commands.dispatch(radio_group_id, "radio-group", :value, respond_to_fields(opts))
   end
 
   def value(socket, radio_group_id)
@@ -668,25 +273,16 @@ defmodule Corex.RadioGroup do
   api_doc("Same as [`value/2`](#value/2) with default `respond_to:`.")
   def value(radio_group_id) when is_binary(radio_group_id), do: value(radio_group_id, [])
 
-  api_doc(~S"""
-  Read the current value from `handle_event` (`radio_group_value`). Same replies as [`value/2`](#value/2).
-
-  | Reply | Payload |
-  | ----- | ------- |
-  | `radio_group_value_response` | `%{"id" => id, "value" => selection}` |
-
-  ```elixir
-  def handle_event("read_rg", _, socket) do
-    {:noreply, Corex.RadioGroup.value(socket, "my-rg", respond_to: :server)}
-  end
-  ```
-  """)
+  api_doc(
+    "Read the current value from `handle_event` (`radio_group_value`). Same replies as [`value/2`](#value/2)."
+  )
 
   def value(socket, radio_group_id, opts)
       when is_struct(socket, LiveView.Socket) and is_binary(radio_group_id) and is_list(opts) do
-    LiveView.push_event(
+    Commands.push(
       socket,
-      "radio_group_value",
+      "radio-group",
+      :value,
       Map.merge(%{id: radio_group_id}, respond_to_fields(opts))
     )
   end

@@ -60,7 +60,6 @@ defmodule Corex.ToggleGroupTest do
       assigns_unc = %{
         id: "t1",
         value: ["a", "b"],
-        controlled: false,
         deselectable: true,
         loopFocus: true,
         rovingFocus: true,
@@ -73,8 +72,8 @@ defmodule Corex.ToggleGroupTest do
       }
 
       props_unc = Connect.props(assigns_unc)
-      assert props_unc["data-default-value"] == ~S(["a","b"])
-      assert props_unc["data-value"] == nil
+      assert props_unc["data-value"] == ~S(["a","b"])
+      assert props_unc["data-default-value"] == nil
       assert props_unc["data-deselectable"] == ""
       assert props_unc["data-loop-focus"] == ""
 
@@ -82,7 +81,6 @@ defmodule Corex.ToggleGroupTest do
       assigns_ctrl = %{
         id: "t2",
         value: ["c"],
-        controlled: true,
         deselectable: false,
         loopFocus: false,
         rovingFocus: false,
@@ -95,7 +93,6 @@ defmodule Corex.ToggleGroupTest do
       }
 
       props_ctrl = Connect.props(assigns_ctrl)
-      assert props_ctrl["data-controlled"] == ""
       assert props_ctrl["data-default-value"] == nil
       assert props_ctrl["data-value"] == ~S(["c"])
       assert props_ctrl["data-disabled"] == ""

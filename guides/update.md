@@ -129,7 +129,7 @@ Axes: **semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`
 ### Forms
 
 - Form components require an explicit **`id`** when you do not pass **`field`**. Prefer `field={@form[:name]}` with Ecto + `to_form/1` so ids stay stable across LiveView patches.
-- Non-form hook hosts may still omit `:id` (derived from `:name` or a random prefix). Pass a stable `:id` when using `controlled` or server `on_*` handlers.
+- Hook hosts require a stable `:id` unless `field` is set. Pass that id when using server `on_*` handlers or the imperative API.
 - `field={@form[:name]}` no longer sets `invalid` by default. Pass `auto_invalid` for alert borders from visible errors, or set `invalid={true}` / `invalid={false}` explicitly (explicit wins).
 
 ```heex

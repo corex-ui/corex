@@ -175,7 +175,7 @@
       "paint": {
         "role": "presentation"
       },
-      "id": "{{id}}:channel-slider"
+      "id": "{{id}}:channel-slider:{{channel}}"
     },
     "channelSliderLabel": {
       "attrs": {
@@ -183,7 +183,7 @@
         "data-color-picker-channel-slider-label": "props",
         "style": "state"
       },
-      "id": "{{id}}:channel-slider-label"
+      "id": "{{id}}:channel-slider-label:{{channel}}"
     },
     "channelSliderTrack": {
       "attrs": {
@@ -196,7 +196,7 @@
       "paint": {
         "role": "group"
       },
-      "id": "{{id}}:channel-slider-track"
+      "id": "{{id}}:channel-slider-track:{{channel}}"
     },
     "channelSliderThumb": {
       "attrs": {
@@ -228,7 +228,7 @@
         "data-channel": "props",
         "data-color-picker-channel-slider-value-text": "props"
       },
-      "id": "{{id}}:channel-slider-value-text"
+      "id": "{{id}}:channel-slider-value-text:{{channel}}"
     },
     "channelInput": {
       "attrs": {
@@ -254,14 +254,14 @@
       "paint": {
         "type": "number"
       },
-      "id": "{{id}}:channel-input"
+      "id": "{{id}}:channel-input:{{channel}}:{{qualifier}}"
     },
     "transparencyGrid": {
       "attrs": {
         "data-color-picker-transparency-grid": "props",
         "style": "state"
       },
-      "id": "{{id}}:transparency-grid"
+      "id": "{{id}}:transparency-grid:{{variant}}"
     },
     "swatchGroup": {
       "attrs": {
@@ -289,7 +289,7 @@
       "paint": {
         "type": "button"
       },
-      "id": "{{id}}:swatch-trigger"
+      "id": "{{id}}:swatch-trigger:{{value}}"
     },
     "swatchIndicator": {
       "attrs": {
@@ -297,7 +297,7 @@
         "dir": "structure",
         "hidden": "state"
       },
-      "id": "{{id}}:swatch-indicator"
+      "id": "{{id}}:swatch-indicator:{{value}}"
     },
     "swatch": {
       "attrs": {
@@ -307,7 +307,7 @@
         "dir": "structure",
         "style": "state"
       },
-      "id": "{{id}}:swatch"
+      "id": "{{id}}:swatch:{{variant}}:{{value}}"
     },
     "eyeDropperTrigger": {
       "attrs": {
@@ -365,6 +365,94 @@
         "type": "text"
       },
       "id": "{{id}}:hidden-input"
+    }
+  },
+  "props": {
+    "closeOnSelect": {
+      "attr": "closeOnSelect",
+      "kind": "boolean",
+      "assign": "close_on_select",
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "format": {
+      "attr": "format",
+      "kind": "string",
+      "assign": "format",
+      "defaultAttr": "defaultFormat",
+      "control": true
+    },
+    "inline": {
+      "attr": "inline",
+      "kind": "boolean",
+      "assign": "inline",
+      "default": false
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "locale": {
+      "attr": "locale",
+      "kind": "string",
+      "assign": "locale"
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "open": {
+      "attr": "open",
+      "kind": "boolean",
+      "assign": "open",
+      "defaultAttr": "defaultOpen",
+      "control": true,
+      "default": false
+    },
+    "parentId": {
+      "attr": "parentId",
+      "kind": "string",
+      "assign": "parent_id"
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "required": {
+      "attr": "required",
+      "kind": "boolean",
+      "assign": "required",
+      "default": false
+    },
+    "value": {
+      "attr": "value",
+      "kind": "string",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
     }
   }
 }

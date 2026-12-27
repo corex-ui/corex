@@ -1,35 +1,31 @@
 import {
   createStore
 } from "./chunks/chunk-BFSVUAUG.mjs";
-import "./chunks/chunk-RNN5POQZ.mjs";
+import "./chunks/chunk-AWAO67BS.mjs";
 import {
   DRAG_DISTANCE,
   trackDrag
-} from "./chunks/chunk-IIFX4CRV.mjs";
-import "./chunks/chunk-XWSQJ2K6.mjs";
-import "./chunks/chunk-OVJO4I7W.mjs";
+} from "./chunks/chunk-OQYR57F5.mjs";
+import "./chunks/chunk-5NMYTOUX.mjs";
+import "./chunks/chunk-3VWX5LGG.mjs";
 import {
   readPositioningOptions
-} from "./chunks/chunk-AHOFB7YW.mjs";
+} from "./chunks/chunk-6XBXV72O.mjs";
 import {
   createLiveRegion
-} from "./chunks/chunk-LOSW7PLQ.mjs";
-import "./chunks/chunk-HPKGPDNM.mjs";
-import "./chunks/chunk-LGQNYI4H.mjs";
+} from "./chunks/chunk-N7RO4C6C.mjs";
+import "./chunks/chunk-YDKKHXY5.mjs";
+import "./chunks/chunk-PQ7TNQFE.mjs";
 import {
   getOverflowAncestors
-} from "./chunks/chunk-IAMLXHUD.mjs";
+} from "./chunks/chunk-CP6JUCUQ.mjs";
 import {
   resizeObserverBorderBox
-} from "./chunks/chunk-PQOQYG4U.mjs";
-import {
-  idMatches,
-  notifyChange,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-WHJHXKLB.mjs";
 import {
   AnimationFrame,
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
   addDomEvent,
   addGlobalEvent,
@@ -39,7 +35,6 @@ import {
   createGuards,
   createMachine,
   createRect,
-  createZagLiveHook,
   dataAttr,
   ensureProps,
   getBoolean,
@@ -50,17 +45,23 @@ import {
   getEventTarget,
   getString,
   getWindowRect,
+  idMatches,
   isHTMLElement,
   isLeftClick,
   isPointEqual,
   isSizeEqual,
   match,
   mergeWithDefault,
+  notifyChange,
   pick,
   raf,
+  readPayloadId,
+  specBind,
   subtractPoints,
-  toPx
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  toPx,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+floating-panel@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/floating-panel/dist/floating-panel.anatomy.mjs
 var anatomy = createAnatomy("floating-panel").parts("trigger", "positioner", "content", "header", "body", "title", "resizeTrigger", "dragTrigger", "stageTrigger", "closeTrigger", "control");
@@ -1666,7 +1667,7 @@ function announce(params, getMessage) {
 var parts2 = anatomy.build();
 var FloatingPanel = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("floating-panel", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -1798,8 +1799,10 @@ function buildAnchorProps(el) {
   const getAnchorPosition = defaultPosition == null && positioning ? (details) => anchorPointFromPositioning(positioning, details, defaultSize, getDir(el)) : void 0;
   return { defaultPosition, getAnchorPosition };
 }
-var FloatingPanelHook = createZagLiveHook({
+var FloatingPanelHook = zagHook({
   key: "floatingPanel",
+  scope: "floating-panel",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -1809,6 +1812,7 @@ var FloatingPanelHook = createZagLiveHook({
     const anchorProps = buildAnchorProps(el);
     const zag = new FloatingPanel(el, {
       id: el.id,
+      ...specBind("floating-panel", el, SPEC_BINDINGS["floating-panel"]),
       defaultOpen: false,
       draggable: getBoolean(el, "draggable") !== false,
       resizable: getBoolean(el, "resizable") !== false,
@@ -1872,7 +1876,7 @@ var FloatingPanelHook = createZagLiveHook({
       const { open } = event.detail;
       zag.api.setOpen(open);
     });
-    server.add("floating_panel_set_open", (payload) => {
+    server.add("corex:floating-panel:set-open", (payload) => {
       if (!payload || typeof payload !== "object") return;
       const o = payload;
       if (!idMatches(el.id, readPayloadId(payload))) return;
@@ -1885,6 +1889,7 @@ var FloatingPanelHook = createZagLiveHook({
     const anchorProps = buildAnchorProps(el);
     zag.updateProps({
       id: el.id,
+      ...specBind("floating-panel", el, SPEC_BINDINGS["floating-panel"]),
       disabled: getBoolean(el, "disabled"),
       dir: getDir(el),
       getAnchorPosition: anchorProps.getAnchorPosition

@@ -178,8 +178,6 @@ defmodule E2eWeb.Demos.TagsInputDemo do
     """
   end
 
-  def form_code, do: form_doc_native_heex()
-
   def form_ecto do
     ~S"""
     defmodule MyApp.Forms.TagsInputForm do
@@ -225,8 +223,6 @@ defmodule E2eWeb.Demos.TagsInputDemo do
     """
   end
 
-  def form_changeset_heex, do: form_doc_controller_changeset_heex()
-  def form_changeset_elixir, do: form_doc_controller_changeset_elixir()
   def form_native_heex, do: form_doc_native_heex()
 
   def form_doc_controller_phoenix_heex do
@@ -438,64 +434,6 @@ defmodule E2eWeb.Demos.TagsInputDemo do
     """
   end
 
-  def form_doc_live_changeset_heex do
-    ~S"""
-    <.form
-      for={@form}
-     
-      phx-change="validate"
-      phx-submit="save"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.tags_input field={@form[:tags]} class="tags-input">
-        <:label>Keywords</:label>
-        <:close><.heroicon name="hero-x-mark" /></:close>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" />
-          {msg}
-        </:error>
-      </.tags_input>
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  def form_doc_live_changeset_elixir do
-    ~S"""
-    def handle_event("validate", %{"tags_input_changeset" => params}, socket) do
-      changeset =
-        %MyApp.Forms.TagsInputForm{}
-        |> MyApp.Forms.TagsInputForm.changeset_validate(params)
-        |> Map.put(:action, :validate)
-
-      {:noreply,
-       assign(socket, :form, Phoenix.Component.to_form(changeset,
-         action: :validate,
-         as: :tags_input_changeset,
-         id: "tags-input-live-changeset-form"
-       ))}
-    end
-
-    def handle_event("save", %{"tags_input_changeset" => params}, socket) do
-      case MyApp.Forms.TagsInputForm.changeset_validate(%MyApp.Forms.TagsInputForm{}, params) do
-        %Ecto.Changeset{valid?: true} = changeset ->
-          data = Ecto.Changeset.apply_changes(changeset)
-          {:noreply, put_flash(socket, :info, "Submitted: tags=#{data.tags}")}
-
-        %Ecto.Changeset{} = changeset ->
-          {:noreply,
-           assign(socket, :form, Phoenix.Component.to_form(changeset,
-             action: :insert,
-             as: :tags_input_changeset,
-             id: "tags-input-live-changeset-form"
-           ))}
-      end
-    end
-    """
-  end
-
   attr(:form, :any, required: true)
 
   def form_preview_live_changeset(assigns) do
@@ -518,81 +456,6 @@ defmodule E2eWeb.Demos.TagsInputDemo do
         Submit
       </.action>
     </.form>
-    """
-  end
-
-  def api_set_value_client_binding_code do
-    ~S"""
-    <.action phx-click={Corex.TagsInput.set_value("tags-api-set-client", ["lorem", "duis"])} class="button ui-size-sm">
-      Set lorem and duis
-    </.action>
-    <.tags_input class="tags-input" value={["donec"]}>
-      <:label>Tags</:label>
-      <:close><.heroicon name="hero-x-mark" /></:close>
-    </.tags_input>
-    """
-  end
-
-  def api_set_value_server_heex do
-    ~S"""
-    <.action phx-click="api_tags_set_value_server" class="button ui-size-sm">
-      Set lorem and duis
-    </.action>
-    <.tags_input class="tags-input" value={["donec"]}>
-      <:label>Tags</:label>
-      <:close><.heroicon name="hero-x-mark" /></:close>
-    </.tags_input>
-    """
-  end
-
-  def api_set_value_server_elixir do
-    ~S"""
-    def handle_event("api_tags_set_value_server", _params, socket) do
-      {:noreply, Corex.TagsInput.set_value(socket, "tags-api-set-server", ["lorem", "duis"])}
-    end
-    """
-  end
-
-  def api_set_value_js_heex do
-    ~S"""
-    <.action
-      phx-click={JS.dispatch("corex:tags-input:set-value",
-        to: "#tags-api-set-js",
-        detail: %{value: ["lorem", "duis"]},
-        bubbles: false
-      )}
-      class="button ui-size-sm"
-    >
-      Set lorem and duis
-    </.action>
-    <.tags_input class="tags-input" value={["donec"]}>
-      <:label>Tags</:label>
-      <:close><.heroicon name="hero-x-mark" /></:close>
-    </.tags_input>
-    """
-  end
-
-  def api_set_value_js_js do
-    ~S"""
-    const el = document.getElementById("tags-api-set-js");
-    el?.dispatchEvent(
-      new CustomEvent("corex:tags-input:set-value", {
-        bubbles: false,
-        detail: { value: ["lorem", "duis"] },
-      })
-    );
-    """
-  end
-
-  def api_set_value_js_ts do
-    ~S"""
-    const el: HTMLElement | null = document.getElementById("tags-api-set-js");
-    el?.dispatchEvent(
-      new CustomEvent<{ value: string[] }>("corex:tags-input:set-value", {
-        bubbles: false,
-        detail: { value: ["lorem", "duis"] },
-      })
-    );
     """
   end
 
@@ -632,81 +495,6 @@ defmodule E2eWeb.Demos.TagsInputDemo do
       <:label>Tags</:label>
       <:close><.heroicon name="hero-x-mark" /></:close>
     </.tags_input>
-    """
-  end
-
-  def api_add_value_client_binding_code do
-    ~S"""
-    <.action phx-click={Corex.TagsInput.add_value("tags-api-add-client", "duis")} class="button ui-size-sm">
-      Add duis
-    </.action>
-    <.tags_input class="tags-input" value={["lorem", "donec"]}>
-      <:label>Tags</:label>
-      <:close><.heroicon name="hero-x-mark" /></:close>
-    </.tags_input>
-    """
-  end
-
-  def api_add_value_server_heex do
-    ~S"""
-    <.action phx-click="api_tags_add_value_server" class="button ui-size-sm">
-      Add duis
-    </.action>
-    <.tags_input class="tags-input" value={["lorem", "donec"]}>
-      <:label>Tags</:label>
-      <:close><.heroicon name="hero-x-mark" /></:close>
-    </.tags_input>
-    """
-  end
-
-  def api_add_value_server_elixir do
-    ~S"""
-    def handle_event("api_tags_add_value_server", _params, socket) do
-      {:noreply, Corex.TagsInput.add_value(socket, "tags-api-add-server", "duis")}
-    end
-    """
-  end
-
-  def api_add_value_js_heex do
-    ~S"""
-    <.action
-      phx-click={JS.dispatch("corex:tags-input:add-value",
-        to: "#tags-api-add-js",
-        detail: %{value: "duis"},
-        bubbles: false
-      )}
-      class="button ui-size-sm"
-    >
-      Add duis
-    </.action>
-    <.tags_input class="tags-input" value={["lorem", "donec"]}>
-      <:label>Tags</:label>
-      <:close><.heroicon name="hero-x-mark" /></:close>
-    </.tags_input>
-    """
-  end
-
-  def api_add_value_js_js do
-    ~S"""
-    const el = document.getElementById("tags-api-add-js");
-    el?.dispatchEvent(
-      new CustomEvent("corex:tags-input:add-value", {
-        bubbles: false,
-        detail: { value: "duis" },
-      })
-    );
-    """
-  end
-
-  def api_add_value_js_ts do
-    ~S"""
-    const el: HTMLElement | null = document.getElementById("tags-api-add-js");
-    el?.dispatchEvent(
-      new CustomEvent<{ value: string }>("corex:tags-input:add-value", {
-        bubbles: false,
-        detail: { value: "duis" },
-      })
-    );
     """
   end
 
@@ -760,87 +548,6 @@ defmodule E2eWeb.Demos.TagsInputDemo do
       <:label>Tags</:label>
       <:close><.heroicon name="hero-x-mark" /></:close>
     </.tags_input>
-    """
-  end
-
-  def api_clear_client_binding_code do
-    ~S"""
-    <.action phx-click={Corex.TagsInput.clear_value("tags-api-clear-client")} class="button ui-size-sm">
-      Clear all
-    </.action>
-    <.action phx-click={Corex.TagsInput.remove_value("tags-api-clear-client", "lorem")} class="button ui-size-sm">
-      Clear lorem
-    </.action>
-    <.tags_input class="tags-input" value={["lorem", "duis", "donec"]}>
-      <:label>Tags</:label>
-      <:close><.heroicon name="hero-x-mark" /></:close>
-    </.tags_input>
-    """
-  end
-
-  def api_clear_server_heex do
-    ~S"""
-    <.action phx-click="api_tags_clear_all_server" class="button ui-size-sm">
-      Clear all
-    </.action>
-    <.action phx-click="api_tags_clear_lorem_server" class="button ui-size-sm">
-      Clear lorem
-    </.action>
-    <.tags_input class="tags-input" value={["lorem", "duis", "donec"]}>
-      <:label>Tags</:label>
-      <:close><.heroicon name="hero-x-mark" /></:close>
-    </.tags_input>
-    """
-  end
-
-  def api_clear_server_elixir do
-    ~S"""
-    def handle_event("api_tags_clear_all_server", _params, socket) do
-      {:noreply, Corex.TagsInput.clear_value(socket, "tags-api-clear-server")}
-    end
-
-    def handle_event("api_tags_clear_lorem_server", _params, socket) do
-      {:noreply, Corex.TagsInput.remove_value(socket, "tags-api-clear-server", "lorem")}
-    end
-    """
-  end
-
-  def api_clear_js_heex do
-    ~S"""
-    <.action
-      phx-click={JS.dispatch("corex:tags-input:clear-value", to: "#tags-api-clear-js", bubbles: false)}
-      class="button ui-size-sm"
-    >
-      Clear all
-    </.action>
-    <.action
-      phx-click={JS.dispatch("corex:tags-input:remove-value",
-        to: "#tags-api-clear-js",
-        detail: %{value: "lorem"},
-        bubbles: false
-      )}
-      class="button ui-size-sm"
-    >
-      Clear lorem
-    </.action>
-    <.tags_input class="tags-input" value={["lorem", "duis"]}>
-      <:label>Tags</:label>
-      <:close><.heroicon name="hero-x-mark" /></:close>
-    </.tags_input>
-    """
-  end
-
-  def api_clear_js_js do
-    ~S"""
-    const el = document.getElementById("tags-api-clear-js");
-    el?.dispatchEvent(new CustomEvent("corex:tags-input:clear-value", { bubbles: false }));
-    """
-  end
-
-  def api_clear_js_ts do
-    ~S"""
-    const el: HTMLElement | null = document.getElementById("tags-api-clear-js");
-    el?.dispatchEvent(new CustomEvent("corex:tags-input:clear-value", { bubbles: false }));
     """
   end
 
@@ -1044,74 +751,6 @@ defmodule E2eWeb.Demos.TagsInputDemo do
       >
         <:close><.heroicon name="hero-x-mark" /></:close>
       </.tags_input>
-    </div>
-    """
-  end
-
-  def styling_variant_code do
-    ~S"""
-    <.tags_input class="tags-input w-full" value={["lorem", "duis", "donec"]}>
-      <:close><.heroicon name="hero-x-mark" /></:close>
-    </.tags_input>
-    <.tags_input class="tags-input w-full ui-solid" value={["lorem", "duis", "donec"]}>
-      <:close><.heroicon name="hero-x-mark" /></:close>
-    </.tags_input>
-
-    """
-  end
-
-  def styling_variant_example(assigns) do
-    assigns = assign(assigns, :demo_tags, styling_tags_value())
-
-    ~H"""
-    <div class="flex flex-col gap-space-lg w-full items-center">
-      <.tags_input id="tags-style-variant-subtle" class="tags-input w-full" value={@demo_tags}>
-        <:close><.heroicon name="hero-x-mark" /></:close>
-      </.tags_input>
-      <.tags_input
-        id="tags-style-variant-solid"
-        class="tags-input w-full ui-solid"
-        value={@demo_tags}
-      >
-        <:close><.heroicon name="hero-x-mark" /></:close>
-      </.tags_input>
-    </div>
-    """
-  end
-
-  def styling_variant_matrix_code do
-    for semantic <- DemoScales.styling_semantic_axis_steps("tags-input"),
-        variant <- DemoScales.styling_variant_axis_steps("tags-input") do
-      class = DemoScales.join_matrix_modifiers("tags-input", semantic.modifier, variant.modifier)
-
-      ~s(<.tags_input class="#{class} w-full" value={["lorem", "duis", "donec"]}>
-      <:close><.heroicon name="hero-x-mark" /></:close>
-    </.tags_input>)
-    end
-    |> DemoScales.join_code()
-  end
-
-  def styling_variant_matrix_example(assigns) do
-    assigns =
-      assigns
-      |> assign(:demo_tags, styling_tags_value())
-      |> assign(:matrix_semantics, DemoScales.styling_semantic_axis_steps("tags-input"))
-      |> assign(:matrix_variants, DemoScales.styling_variant_axis_steps("tags-input"))
-
-    ~H"""
-    <div class="w-full overflow-x-auto scrollbar scrollbar--sm">
-      <div class="grid grid-cols-4 gap-space items-start min-w-max">
-        <div :for={{semantic, semantic_index} <- Enum.with_index(@matrix_semantics)} class="contents">
-          <.tags_input
-            :for={{variant, variant_index} <- Enum.with_index(@matrix_variants)}
-            id={"tags-input-matrix-#{semantic_index}-#{variant_index}"}
-            class={DemoScales.join_matrix_modifiers("tags-input", semantic.modifier, variant.modifier) <> " w-full"}
-            value={@demo_tags}
-          >
-            <:close><.heroicon name="hero-x-mark" /></:close>
-          </.tags_input>
-        </div>
-      </div>
     </div>
     """
   end
@@ -1496,6 +1135,237 @@ defmodule E2eWeb.Demos.TagsInputDemo do
         save_ecto_invalid(socket, params)
       end
     end
+    """
+  end
+
+  def api_add_value_client_binding_code do
+    ~S"""
+    <.action phx-click={Corex.TagsInput.add_value("tags-api-add-client", "duis")} class="button ui-size-sm">
+      Add duis
+    </.action>
+    <.tags_input class="tags-input" value={["lorem", "donec"]}>
+      <:label>Tags</:label>
+      <:close><.heroicon name="hero-x-mark" /></:close>
+    </.tags_input>
+    """
+  end
+
+  def api_add_value_js_heex do
+    ~S"""
+    <.action
+      phx-click={JS.dispatch("corex:tags-input:add-value",
+        to: "#tags-api-add-js",
+        detail: %{value: "duis"},
+        bubbles: false
+      )}
+      class="button ui-size-sm"
+    >
+      Add duis
+    </.action>
+    <.tags_input class="tags-input" value={["lorem", "donec"]}>
+      <:label>Tags</:label>
+      <:close><.heroicon name="hero-x-mark" /></:close>
+    </.tags_input>
+    """
+  end
+
+  def api_add_value_js_js do
+    ~S"""
+    const el = document.getElementById("tags-api-add-js");
+    el?.dispatchEvent(
+      new CustomEvent("corex:tags-input:add-value", {
+        bubbles: false,
+        detail: { value: "duis" },
+      })
+    );
+    """
+  end
+
+  def api_add_value_js_ts do
+    ~S"""
+    const el: HTMLElement | null = document.getElementById("tags-api-add-js");
+    el?.dispatchEvent(
+      new CustomEvent<{ value: string }>("corex:tags-input:add-value", {
+        bubbles: false,
+        detail: { value: "duis" },
+      })
+    );
+    """
+  end
+
+  def api_add_value_server_elixir do
+    ~S"""
+    def handle_event("api_tags_add_value_server", _params, socket) do
+      {:noreply, Corex.TagsInput.add_value(socket, "tags-api-add-server", "duis")}
+    end
+    """
+  end
+
+  def api_add_value_server_heex do
+    ~S"""
+    <.action phx-click="api_tags_add_value_server" class="button ui-size-sm">
+      Add duis
+    </.action>
+    <.tags_input class="tags-input" value={["lorem", "donec"]}>
+      <:label>Tags</:label>
+      <:close><.heroicon name="hero-x-mark" /></:close>
+    </.tags_input>
+    """
+  end
+
+  def api_clear_client_binding_code do
+    ~S"""
+    <.action phx-click={Corex.TagsInput.clear_value("tags-api-clear-client")} class="button ui-size-sm">
+      Clear all
+    </.action>
+    <.action phx-click={Corex.TagsInput.remove_value("tags-api-clear-client", "lorem")} class="button ui-size-sm">
+      Clear lorem
+    </.action>
+    <.tags_input class="tags-input" value={["lorem", "duis", "donec"]}>
+      <:label>Tags</:label>
+      <:close><.heroicon name="hero-x-mark" /></:close>
+    </.tags_input>
+    """
+  end
+
+  def api_clear_js_heex do
+    ~S"""
+    <.action
+      phx-click={JS.dispatch("corex:tags-input:clear-value", to: "#tags-api-clear-js", bubbles: false)}
+      class="button ui-size-sm"
+    >
+      Clear all
+    </.action>
+    <.action
+      phx-click={JS.dispatch("corex:tags-input:remove-value",
+        to: "#tags-api-clear-js",
+        detail: %{value: "lorem"},
+        bubbles: false
+      )}
+      class="button ui-size-sm"
+    >
+      Clear lorem
+    </.action>
+    <.tags_input class="tags-input" value={["lorem", "duis"]}>
+      <:label>Tags</:label>
+      <:close><.heroicon name="hero-x-mark" /></:close>
+    </.tags_input>
+    """
+  end
+
+  def api_clear_js_js do
+    ~S"""
+    const el = document.getElementById("tags-api-clear-js");
+    el?.dispatchEvent(new CustomEvent("corex:tags-input:clear-value", { bubbles: false }));
+    """
+  end
+
+  def api_clear_js_ts do
+    ~S"""
+    const el: HTMLElement | null = document.getElementById("tags-api-clear-js");
+    el?.dispatchEvent(new CustomEvent("corex:tags-input:clear-value", { bubbles: false }));
+    """
+  end
+
+  def api_clear_server_elixir do
+    ~S"""
+    def handle_event("api_tags_clear_all_server", _params, socket) do
+      {:noreply, Corex.TagsInput.clear_value(socket, "tags-api-clear-server")}
+    end
+
+    def handle_event("api_tags_clear_lorem_server", _params, socket) do
+      {:noreply, Corex.TagsInput.remove_value(socket, "tags-api-clear-server", "lorem")}
+    end
+    """
+  end
+
+  def api_clear_server_heex do
+    ~S"""
+    <.action phx-click="api_tags_clear_all_server" class="button ui-size-sm">
+      Clear all
+    </.action>
+    <.action phx-click="api_tags_clear_lorem_server" class="button ui-size-sm">
+      Clear lorem
+    </.action>
+    <.tags_input class="tags-input" value={["lorem", "duis", "donec"]}>
+      <:label>Tags</:label>
+      <:close><.heroicon name="hero-x-mark" /></:close>
+    </.tags_input>
+    """
+  end
+
+  def api_set_value_client_binding_code do
+    ~S"""
+    <.action phx-click={Corex.TagsInput.set_value("tags-api-set-client", ["lorem", "duis"])} class="button ui-size-sm">
+      Set lorem and duis
+    </.action>
+    <.tags_input class="tags-input" value={["donec"]}>
+      <:label>Tags</:label>
+      <:close><.heroicon name="hero-x-mark" /></:close>
+    </.tags_input>
+    """
+  end
+
+  def api_set_value_js_heex do
+    ~S"""
+    <.action
+      phx-click={JS.dispatch("corex:tags-input:set-value",
+        to: "#tags-api-set-js",
+        detail: %{value: ["lorem", "duis"]},
+        bubbles: false
+      )}
+      class="button ui-size-sm"
+    >
+      Set lorem and duis
+    </.action>
+    <.tags_input class="tags-input" value={["donec"]}>
+      <:label>Tags</:label>
+      <:close><.heroicon name="hero-x-mark" /></:close>
+    </.tags_input>
+    """
+  end
+
+  def api_set_value_js_js do
+    ~S"""
+    const el = document.getElementById("tags-api-set-js");
+    el?.dispatchEvent(
+      new CustomEvent("corex:tags-input:set-value", {
+        bubbles: false,
+        detail: { value: ["lorem", "duis"] },
+      })
+    );
+    """
+  end
+
+  def api_set_value_js_ts do
+    ~S"""
+    const el: HTMLElement | null = document.getElementById("tags-api-set-js");
+    el?.dispatchEvent(
+      new CustomEvent<{ value: string[] }>("corex:tags-input:set-value", {
+        bubbles: false,
+        detail: { value: ["lorem", "duis"] },
+      })
+    );
+    """
+  end
+
+  def api_set_value_server_elixir do
+    ~S"""
+    def handle_event("api_tags_set_value_server", _params, socket) do
+      {:noreply, Corex.TagsInput.set_value(socket, "tags-api-set-server", ["lorem", "duis"])}
+    end
+    """
+  end
+
+  def api_set_value_server_heex do
+    ~S"""
+    <.action phx-click="api_tags_set_value_server" class="button ui-size-sm">
+      Set lorem and duis
+    </.action>
+    <.tags_input class="tags-input" value={["donec"]}>
+      <:label>Tags</:label>
+      <:close><.heroicon name="hero-x-mark" /></:close>
+    </.tags_input>
     """
   end
 end

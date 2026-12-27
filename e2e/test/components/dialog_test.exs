@@ -10,7 +10,7 @@ defmodule E2eWeb.DialogTest do
   | api | set_open x3 (binding, JS, server), assert open state |
   | events | server log + client log grow, mention open value |
   | playground | hook mounts |
-  | patterns | controlled open, alert focus trap |
+  | patterns | open, alert focus trap |
   """
 
   use ExUnit.Case, async: false

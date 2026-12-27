@@ -1,7 +1,7 @@
 import { VanillaMachine } from "@zag-js/vanilla";
 import { connect, machine, anatomy, type Props, type Api } from "@zag-js/accordion";
 import { Component, partSelector, withSpecIds, type SchemaOf } from "../lib/core";
-import { stripHiddenFromProps } from "../lib/animation";
+import { stripHiddenFromProps, syncPresence, usesPresence } from "../lib/presence";
 
 type Schema = SchemaOf<typeof machine>;
 
@@ -21,7 +21,7 @@ export class Accordion extends Component<Props, Api, Schema> {
     this.spreadProps(rootEl, this.api.getRootProps());
     const itemEls = rootEl.querySelectorAll<HTMLElement>(partSelector(parts.item));
 
-    const animation = this.el.dataset.animation ?? "instant";
+    const animated = usesPresence(this.el);
 
     for (const itemEl of itemEls) {
       if (itemEl.closest(partSelector(parts.root)) !== rootEl) continue;
@@ -44,16 +44,16 @@ export class Accordion extends Component<Props, Api, Schema> {
 
       const contentEl = this.queryPart(parts.itemContent, { root: itemEl });
       if (contentEl) {
-        if (animation === "instant") {
+        if (!animated) {
           this.spreadProps(contentEl, this.api.getItemContentProps({ value, disabled }));
-        } else if (animation === "js" || animation === "custom") {
+        } else {
           this.spreadProps(
             contentEl,
             stripHiddenFromProps(
               this.api.getItemContentProps({ value, disabled }) as Record<string, unknown>
             )
           );
-          contentEl.removeAttribute("hidden");
+          syncPresence(contentEl, this.api.value.includes(value));
         }
       }
     }

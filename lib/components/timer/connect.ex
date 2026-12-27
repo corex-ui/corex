@@ -1,7 +1,5 @@
 defmodule Corex.Timer.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -16,19 +14,23 @@ defmodule Corex.Timer.Connect do
       segment: {"timer:{{id}}:segment:{{type}}", ["hidden", "id", "data-type"]}
     ]
 
-  alias Corex.Spec
   alias Corex.Spec.Connect
 
   alias Corex.Selectors
 
-  alias Corex.Timer.Translation, as: TimerTranslation
-
+  alias Corex.Timer.Props
   alias Phoenix.LiveView.JS
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  alias Corex.Spec
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("timer", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     %{
-      "id" => Map.get(assigns, :id),
       "data-countdown" => presence_attr(Map.get(assigns, :countdown)),
       "data-start-ms" => to_string(Map.get(assigns, :start_ms)),
       "data-target-ms" =>
@@ -66,18 +68,8 @@ defmodule Corex.Timer.Connect do
 
   defp segments_dataset(_), do: nil
 
-  defp translation_json(%{translation: %TimerTranslation{} = t}) do
-    t
-    |> TimerTranslation.to_camel_map()
-    |> Enum.reject(fn {_, v} -> v in [nil, ""] end)
-    |> Map.new()
-    |> then(fn
-      m when map_size(m) == 0 -> nil
-      m -> Corex.Dataset.encode_json(m)
-    end)
-  end
-
-  defp translation_json(_), do: nil
+  defp translation_json(assigns),
+    do: Corex.Translation.dataset_json(Map.get(assigns, :translation))
 
   @spec root(map()) :: map()
   def root(assigns) do
@@ -133,14 +125,14 @@ defmodule Corex.Timer.Connect do
 
   @spec segment(map()) :: map()
   def segment(assigns) do
-    base = %{
-      "data-timer-segment" => "",
-      "id" => Spec.id("timer", :segment, assigns),
-      "data-type" => Map.get(assigns, :type)
-    }
+    base =
+      Connect.part("timer", :segment, assigns, %{
+        "data-timer-segment" => "",
+        "data-type" => Map.get(assigns, :type)
+      })
 
     if Map.get(assigns, :hidden, false) do
-      base |> Map.put("hidden", "")
+      Map.put(base, "hidden", "")
     else
       base
     end
@@ -172,7 +164,7 @@ defmodule Corex.Timer.Connect do
   end
 
   def ignore_separator(assigns) do
-    JS.ignore_attributes(Corex.Spec.ignored_attrs("timer", "separator"),
+    JS.ignore_attributes(Spec.ignored_attrs("timer", "separator"),
       to: Selectors.css_id(Map.get(assigns, :id))
     )
   end

@@ -2,20 +2,11 @@ import { corexPart, partSelector } from "../lib/core";
 import { RadioGroup } from "../components/radio-group";
 import type { Props, ValueChangeDetails } from "@zag-js/radio-group";
 import { getString, getBoolean, getDir, canPushEvent, syncInputFormAssociation } from "../lib/util";
-import { bindProps, readUpdatedProps, type SpecBindings } from "../lib/prop-bindings";
+import { bindProps, readUpdatedProps, requireBindings } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 
-const VALUE_BINDINGS: SpecBindings = {
-  bindings: [
-    {
-      prop: "value",
-      attr: "value",
-      defaultAttr: "defaultValue",
-      kind: "string",
-      formFieldSync: true,
-    },
-  ],
-};
-import { createZagLiveHook } from "../lib/zag-live-hook";
+const BINDINGS = requireBindings(SPEC_BINDINGS["radio-group"], "radio-group");
+import { zagHook } from "../lib/zag-hook";
 import {
   idMatches,
   notifyChange,
@@ -28,7 +19,7 @@ import {
   hasCorexFormFieldValue,
   isCorexFormField,
 } from "../lib/form-field-feedback";
-import { dispatchFormInputEvents } from "../lib/phoenix-form-bridge";
+import { dispatchFormInputEvents } from "../lib/form/scalar";
 
 type RadioGroupHookState = {
   radioGroup?: RadioGroup;
@@ -44,16 +35,17 @@ export function valueChangePayload(
   };
 }
 
-const RadioGroupHook = createZagLiveHook<RadioGroupHookState, RadioGroup>({
+const RadioGroupHook = zagHook<RadioGroupHookState, RadioGroup>({
   key: "radioGroup",
-  controlledKeys: ["value"],
+  scope: "radio-group",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
     const zag = new RadioGroup(el, {
       id: el.id,
-      ...bindProps(el, VALUE_BINDINGS),
+      ...bindProps(el, BINDINGS),
       name: getString(el, "name"),
       form: getString(el, "form"),
       disabled: getBoolean(el, "disabled"),
@@ -97,8 +89,8 @@ const RadioGroupHook = createZagLiveHook<RadioGroupHookState, RadioGroup>({
       { el, pushEvent, canPushServer: canPush },
       {
         getValue: () => zag.api.value,
-        serverEventName: "radio_group_value_response",
-        domEventName: "radio-group-value",
+        serverEventName: "corex:radio-group:value-response",
+        domEventName: "corex:radio-group:value",
       }
     );
 
@@ -118,22 +110,22 @@ const RadioGroupHook = createZagLiveHook<RadioGroupHookState, RadioGroup>({
       emitValue(parseRespondTo(event.detail));
     });
 
-    server.add("radio_group_set_value", (payload: { id?: string; value: string }) => {
+    server.add("corex:radio-group:set-value", (payload: { id?: string; value: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.setValue(payload.value);
     });
 
-    server.add("radio_group_clear_value", (payload: { id?: string }) => {
+    server.add("corex:radio-group:clear-value", (payload: { id?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.clearValue();
     });
 
-    server.add("radio_group_focus", (payload: { id?: string }) => {
+    server.add("corex:radio-group:focus", (payload: { id?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.focus();
     });
 
-    server.add("radio_group_value", (payload: { id?: string; respond_to?: string }) => {
+    server.add("corex:radio-group:value", (payload: { id?: string; respond_to?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitValue(parseRespondTo(payload));
     });
@@ -143,7 +135,7 @@ const RadioGroupHook = createZagLiveHook<RadioGroupHookState, RadioGroup>({
 
   update(hook, zag) {
     const el = hook.el;
-    const valuePatch = readUpdatedProps(el, VALUE_BINDINGS, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, BINDINGS, hook.beforeAttrs);
 
     zag.updateProps({
       id: el.id,

@@ -35,21 +35,21 @@
         "data-type": "props",
         "style": "state"
       },
-      "id": "{{id}}:item"
+      "id": "{{id}}:item:{{type}}"
     },
     "itemValue": {
       "attrs": {
         "data-timer-item-value": "props",
         "data-type": "props"
       },
-      "id": "{{id}}:item-value"
+      "id": "{{id}}:item-value:{{type}}"
     },
     "itemLabel": {
       "attrs": {
         "data-timer-item-label": "props",
         "data-type": "props"
       },
-      "id": "{{id}}:item-label"
+      "id": "{{id}}:item-label:{{type}}"
     },
     "actionTrigger": {
       "attrs": {
@@ -68,6 +68,66 @@
         "data-timer-separator": "props"
       },
       "id": "{{id}}:separator"
+    }
+  },
+  "props": {
+    "autoStart": {
+      "attr": "autoStart",
+      "kind": "boolean",
+      "assign": "auto_start",
+      "default": false
+    },
+    "countdown": {
+      "attr": "countdown",
+      "kind": "boolean",
+      "assign": "countdown",
+      "default": false
+    },
+    "interval": {
+      "attr": "interval",
+      "kind": "number",
+      "assign": "interval",
+      "default": 0
+    },
+    "startMs": {
+      "attr": "startMs",
+      "kind": "number",
+      "assign": "start_ms",
+      "default": 0
+    },
+    "targetMs": {
+      "attr": "targetMs",
+      "kind": "number",
+      "assign": "target_ms",
+      "default": 0
+    }
+  },
+  "commands": {
+    "start": {
+      "api": "start",
+      "payload": []
+    },
+    "pause": {
+      "api": "pause",
+      "payload": []
+    },
+    "resume": {
+      "api": "resume",
+      "payload": []
+    },
+    "reset": {
+      "api": "reset",
+      "payload": []
+    },
+    "restart": {
+      "api": "restart",
+      "payload": []
+    },
+    "state": {
+      "query": [
+        "time",
+        "running"
+      ]
     }
   }
 }

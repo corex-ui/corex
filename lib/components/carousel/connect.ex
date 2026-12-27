@@ -1,7 +1,5 @@
 defmodule Corex.Carousel.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -19,7 +17,9 @@ defmodule Corex.Carousel.Connect do
 
   alias Corex.Spec.Connect
 
+  alias Corex.Carousel.Props
   alias Corex.Dataset
+  alias Corex.Spec
 
   defp slides_per_move_value(nil), do: nil
   defp slides_per_move_value("auto"), do: "auto"
@@ -27,10 +27,15 @@ defmodule Corex.Carousel.Connect do
   defp slides_per_move_value(n) when is_integer(n), do: to_string(n)
   defp slides_per_move_value(n) when is_binary(n), do: n
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("carousel", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     base = %{
-      "id" => Map.get(assigns, :id),
       "data-slide-count" => to_string(Map.get(assigns, :slide_count)),
       "data-default-page" => to_string(Map.get(assigns, :page)),
       "data-orientation" => Map.get(assigns, :orientation),

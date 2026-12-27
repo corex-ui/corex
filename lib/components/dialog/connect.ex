@@ -1,7 +1,5 @@
 defmodule Corex.Dialog.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -19,32 +17,32 @@ defmodule Corex.Dialog.Connect do
   alias Corex.Spec.Connect
 
   alias Corex.Animation.Scale
+  alias Corex.Dialog.Props
+  alias Corex.Spec
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
     animation = Map.get(assigns, :animation)
     animation_options = Map.get(assigns, :animation_options)
 
-    base = %{
-      "id" => Map.get(assigns, :id),
-      "data-default-open" =>
-        default_presence_attr(Map.get(assigns, :controlled), Map.get(assigns, :open)),
-      "data-open" => presence_attr(Map.get(assigns, :controlled), Map.get(assigns, :open)),
-      "data-controlled" => presence_attr(Map.get(assigns, :controlled)),
-      "data-modal" => presence_attr(Map.get(assigns, :modal)),
-      "data-close-on-interact-outside" =>
-        presence_attr(Map.get(assigns, :close_on_interact_outside)),
-      "data-close-on-escape-key-down" => presence_attr(Map.get(assigns, :close_on_escape)),
-      "data-prevent-scroll" => presence_attr(Map.get(assigns, :prevent_scroll)),
-      "data-restore-focus" => presence_attr(Map.get(assigns, :restore_focus)),
-      "data-role" => Map.get(assigns, :role),
-      "data-initial-focus" => Map.get(assigns, :initial_focus),
-      "data-final-focus" => Map.get(assigns, :final_focus),
-      "data-dir" => Map.get(assigns, :dir),
-      "data-on-open-change" => Map.get(assigns, :on_open_change),
-      "data-on-open-change-client" => Map.get(assigns, :on_open_change_client),
-      "data-animation" => animation
-    }
+    base =
+      "dialog"
+      |> Spec.Dataset.write(assigns)
+      |> Map.merge(%{
+        "data-modal" => presence_attr(Map.get(assigns, :modal)),
+        "data-close-on-interact-outside" =>
+          presence_attr(Map.get(assigns, :close_on_interact_outside)),
+        "data-close-on-escape-key-down" => presence_attr(Map.get(assigns, :close_on_escape)),
+        "data-prevent-scroll" => presence_attr(Map.get(assigns, :prevent_scroll)),
+        "data-restore-focus" => presence_attr(Map.get(assigns, :restore_focus)),
+        "data-initial-focus" => Map.get(assigns, :initial_focus),
+        "data-final-focus" => Map.get(assigns, :final_focus),
+        "data-on-open-change" => Map.get(assigns, :on_open_change),
+        "data-on-open-change-client" => Map.get(assigns, :on_open_change_client),
+        "data-animation" => animation
+      })
 
     merged =
       if animation == "js" do
@@ -57,6 +55,7 @@ defmodule Corex.Dialog.Connect do
   end
 
   @spec trigger(map()) :: map()
+
   def trigger(assigns) do
     Connect.part("dialog", :trigger, assigns, %{
       "data-state" => data_state(Map.get(assigns, :open), "open", "closed"),

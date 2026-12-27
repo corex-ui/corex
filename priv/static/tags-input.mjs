@@ -1,51 +1,40 @@
 import {
   isCaretAtStart
-} from "./chunks/chunk-744JC3ZM.mjs";
+} from "./chunks/chunk-AYOJ76DH.mjs";
 import {
   trackInteractOutside
-} from "./chunks/chunk-QW53NIRO.mjs";
-import {
-  createLiveRegion
-} from "./chunks/chunk-LOSW7PLQ.mjs";
-import {
-  isZagValueControlled,
-  mountTagsBinding
-} from "./chunks/chunk-PDUCMOD3.mjs";
-import "./chunks/chunk-IAMLXHUD.mjs";
+} from "./chunks/chunk-W7YX3QUV.mjs";
 import {
   bindArrayFieldSubmitIntent,
   isFormFieldUsed,
-  setArrayValues
-} from "./chunks/chunk-Z7OL3SC3.mjs";
+  syncTagsInputFormForPhoenix
+} from "./chunks/chunk-57I6UAAW.mjs";
+import {
+  createLiveRegion
+} from "./chunks/chunk-N7RO4C6C.mjs";
+import "./chunks/chunk-CP6JUCUQ.mjs";
+import "./chunks/chunk-C4HPXJE2.mjs";
 import {
   dispatchInputValueEvent,
   setElementValue,
   trackFormControl
-} from "./chunks/chunk-GH2BSGY6.mjs";
-import "./chunks/chunk-WRY7JOVA.mjs";
-import "./chunks/chunk-SI5TSDRV.mjs";
-import {
-  idMatches,
-  notifyChange,
-  readPayloadId,
-  readPayloadStringArray,
-  readPayloadValue
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-HB7DKNR2.mjs";
+import "./chunks/chunk-PXDJQMJH.mjs";
 import {
   AnimationFrame,
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
   addDomEvent,
   ariaAttr,
+  bindProps,
   canPushEvent,
   contains,
   corexPart,
   createAnatomy,
   createGuards,
   createMachine,
-  createZagLiveHook,
   dataAttr,
-  datasetKeyChanged,
   escapeSelectorValue,
   getBoolean,
   getBooleanValue,
@@ -58,18 +47,27 @@ import {
   getString,
   getWindow,
   globalStore,
+  idMatches,
   isComposingEvent,
   isEqual,
   isLeftClick,
   mergeWithDefault,
   next,
+  notifyChange,
   parseJsonStringList,
   partSelector,
   prev,
   queryAll,
+  readPayloadId,
+  readPayloadStringArray,
+  readPayloadValue,
+  readUpdatedProps,
+  requireBindings,
   templatesContentRoot,
-  warn
-} from "./chunks/chunk-5XOOQWGS.mjs";
+  warn,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // ../node_modules/.pnpm/@zag-js+tags-input@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tags-input/dist/tags-input.anatomy.mjs
 var anatomy = createAnatomy("tagsInput").parts("root", "label", "control", "input", "clearTrigger", "item", "itemPreview", "itemInput", "itemText", "itemRemoveTrigger", "hiddenInput");
@@ -1489,7 +1487,7 @@ function normalizeDeleteTriggerContent(delEl) {
 var parts2 = anatomy.build();
 var TagsInput = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("tags-input", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -1584,30 +1582,9 @@ var TagsInput = class extends Component {
   }
 };
 
-// lib/tags-input-form.ts
-function syncTagsArrayInputsForPhoenix(el, values, onTouched, opts = {}) {
-  setArrayValues(el, values, {
-    onTouched,
-    scope: "tags-input",
-    notifyLiveView: opts.notifyLiveView,
-    fieldTouched: opts.fieldTouched === true
-  });
-}
-function syncTagsInputFormForPhoenix(el, values, onTouched, opts = {}) {
-  syncTagsArrayInputsForPhoenix(el, values, onTouched, opts);
-}
-
 // hooks/tags-input.ts
+var BINDINGS = requireBindings(SPEC_BINDINGS["tags-input"], "tags-input");
 var parts3 = anatomy.build();
-function readUpdatedServerTags(el, before) {
-  if (!isZagValueControlled(el)) {
-    return {};
-  }
-  if (!datasetKeyChanged(before, el, "tags")) {
-    return {};
-  }
-  return { value: parseJsonTags(el, "tags") };
-}
 function sameStringList(a, b) {
   return a.length === b.length && a.every((v, i) => v === b[i]);
 }
@@ -1632,9 +1609,10 @@ function zagNameForForm(el) {
   if (getString(el, "submitName")) return void 0;
   return getString(el, "name");
 }
-var TagsInputHook = createZagLiveHook({
+var TagsInputHook = zagHook({
   key: "tagsInput",
-  controlledKeys: ["tags"],
+  scope: "tags-input",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     hook.fieldTouched = false;
@@ -1644,7 +1622,7 @@ var TagsInputHook = createZagLiveHook({
     const max = maxProp(el);
     const delimiter = getString(el, "delimiter");
     const placeholder = readPlaceholderFromMainInput(el);
-    const valueBinding = mountTagsBinding(el);
+    const valueBinding = bindProps(el, BINDINGS);
     const initialValues = "value" in valueBinding ? valueBinding.value : valueBinding.defaultValue;
     const zag = new TagsInput(el, {
       id: el.id,
@@ -1746,21 +1724,21 @@ var TagsInputHook = createZagLiveHook({
       if (typeof tag !== "string" || tag === "") return;
       zag.api.setValue(zag.api.value.filter((t) => t !== tag));
     });
-    server.add("tags_input_set_value", (payload) => {
+    server.add("corex:tags-input:set-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       const v = readPayloadStringArray(payload);
       if (v) zag.api.setValue(v);
     });
-    server.add("tags_input_clear_value", (payload) => {
+    server.add("corex:tags-input:clear-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.clearValue();
     });
-    server.add("tags_input_add_value", (payload) => {
+    server.add("corex:tags-input:add-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       const tag = readPayloadValue(payload);
       if (tag !== "") zag.api.addValue(tag);
     });
-    server.add("tags_input_remove_value", (payload) => {
+    server.add("corex:tags-input:remove-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       const tag = readPayloadValue(payload);
       if (tag === "") return;
@@ -1774,7 +1752,7 @@ var TagsInputHook = createZagLiveHook({
     const max = maxProp(el);
     const delimiter = getString(el, "delimiter");
     const placeholder = readPlaceholderFromMainInput(el);
-    const valuePatch = readUpdatedServerTags(el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, BINDINGS, hook.beforeAttrs);
     zag.updateProps({
       id: el.id,
       ...resolveZagTagsInputTranslations(el),

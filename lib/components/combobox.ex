@@ -5,10 +5,6 @@ defmodule Corex.Combobox do
 
   ## Anatomy
 
-  <!-- tabs-open -->
-
-  ### Minimal
-
   ```heex
   <.combobox
         class="combobox"
@@ -28,283 +24,8 @@ defmodule Corex.Combobox do
       </.combobox>
   ```
 
-  ### Grouped
-
-  ```heex
-  <.combobox
-        class="combobox"
-        translation={%Corex.Combobox.Translation{placeholder: "Select a country", empty: "No results"}}
-        items={Corex.List.new([
-          %{label: "France", value: "fra", group: "Europe"},
-          %{label: "Belgium", value: "bel", group: "Europe"},
-          %{label: "Germany", value: "deu", group: "Europe"},
-          %{label: "Netherlands", value: "nld", group: "Europe"},
-          %{label: "Switzerland", value: "che", group: "Europe"},
-          %{label: "Austria", value: "aut", group: "Europe"},
-          %{label: "Japan", value: "jpn", group: "Asia"},
-          %{label: "China", value: "chn", group: "Asia"},
-          %{label: "South Korea", value: "kor", group: "Asia"},
-          %{label: "Thailand", value: "tha", group: "Asia"},
-          %{label: "USA", value: "usa", group: "North America"},
-          %{label: "Canada", value: "can", group: "North America"},
-          %{label: "Mexico", value: "mex", group: "North America"}
-        ])}
-      >
-        <:trigger>
-          <.heroicon name="hero-chevron-down" />
-        </:trigger>
-      </.combobox>
-  ```
-
-  ### Extended
-
-  This example requires the installation of [Flagpack](https://hex.pm/packages/flagpack) to display the use of custom item rendering.
-
-  ```heex
-    <.combobox
-        class="combobox"
-        translation={%Corex.Combobox.Translation{placeholder: "Select a country", empty: "No results"}}
-        items={Corex.List.new([
-          %{label: "France", value: "fra"},
-          %{label: "Belgium", value: "bel"},
-          %{label: "Germany", value: "deu"},
-          %{label: "Netherlands", value: "nld"},
-          %{label: "Switzerland", value: "che"},
-          %{label: "Austria", value: "aut"}
-        ])}
-      >
-        <:item :let={item}>
-          <% Code.ensure_loaded!(Flagpack) %>
-          <Flagpack.flag name={String.to_existing_atom(to_string(item.value))} />
-          {item.label}
-        </:item>
-        <:trigger>
-          <.heroicon name="hero-chevron-down" />
-        </:trigger>
-        <:clear_trigger>
-          <.heroicon name="hero-backspace" />
-        </:clear_trigger>
-        <:item_indicator>
-          <.heroicon name="hero-check" />
-        </:item_indicator>
-      </.combobox>
-  ```
-
-  ### Extended Grouped
-
-  This example requires the installation of [Flagpack](https://hex.pm/packages/flagpack) to display the use of custom item rendering.
-
-  ```heex
-  <.combobox
-        class="combobox"
-        translation={%Corex.Combobox.Translation{placeholder: "Select a country", empty: "No results"}}
-        items={Corex.List.new([
-          %{label: "France", value: "fra", group: "Europe"},
-          %{label: "Belgium", value: "bel", group: "Europe"},
-          %{label: "Germany", value: "deu", group: "Europe"},
-          %{label: "Japan", value: "jpn", group: "Asia"},
-          %{label: "China", value: "chn", group: "Asia"},
-          %{label: "South Korea", value: "kor", group: "Asia"}
-        ])}
-      >
-        <:item :let={item}>
-          <% Code.ensure_loaded!(Flagpack) %>
-          <Flagpack.flag name={String.to_existing_atom(to_string(item.value))} />
-          {item.label}
-        </:item>
-        <:trigger>
-          <.heroicon name="hero-chevron-down" />
-        </:trigger>
-        <:clear_trigger>
-          <.heroicon name="hero-backspace" />
-        </:clear_trigger>
-        <:item_indicator>
-          <.heroicon name="hero-check" />
-        </:item_indicator>
-      </.combobox>
-  ```
-
-  <!-- tabs-close -->
-
-  ## API
-
-  Requires a stable `id` on `<.combobox>`.
-
-  | Function | Action | Returns |
-  | -------- | ------ | ------- |
-  | [`set_value/2`](#set_value/2) | Set selection (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_value/3`](#set_value/3) | Set selection (server) | `socket` |
-  | [`set_open/2`](#set_open/2) | Open or close menu (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_open/3`](#set_open/3) | Open or close menu (server) | `socket` |
-
-  ```heex
-  <.action phx-click={Corex.Combobox.set_value("combobox-api", ["fra"])} class="button ui-size-sm">France</.action>
-  ```
-
-  ## Events
-
-  ### Server events
-
-  | Event | When | Payload |
-  | ----- | ---- | ------- |
-  | `on_value_change="combobox_value_changed"` | Selection changes | `%{"id" => id, "value" => values, "items" => items}` |
-  | `on_open_change="combobox_open_changed"` | Menu open state changes | `%{"id" => id, "open" => open, "reason" => reason, "value" => values}` |
-  | `on_input_value_change="combobox_search"` | Input text changes (server filter) | `%{"id" => id, "value" => string, "reason" => reason}` |
-  | `on_highlight_change="combobox_highlight_changed"` | Highlighted option changes | `%{"id" => id, "highlightedValue" => value}` |
-  | `on_select="combobox_selected"` | Item picked | `%{"id" => id, "value" => values, "itemValue" => item}` |
-
-  ### Client events
-
-  | Event | When | `event.detail` |
-  | ----- | ---- | -------------- |
-  | `on_value_change_client="combobox-value-changed"` | Selection changes | `id`, `value`, `items` |
-  | `on_open_change_client="combobox-open-changed"` | Menu open state changes | `id`, `open`, `reason`, `value` |
-  | `on_input_value_change_client="combobox-input-changed"` | Input text changes | `id`, `value`, `reason` |
-  | `on_highlight_change_client="combobox-highlight-changed"` | Highlighted option changes | `id`, `highlightedValue` |
-  | `on_select_client="combobox-selected"` | Item picked | `id`, `value`, `itemValue` |
-
-  ## Patterns
-
-  ### Server-side filtering
-
-  Disable client filtering with `filter={false}` and use `on_input_value_change` to filter on the server. This example uses a local list; replace with a database query for real apps.
-
-  ```heex
-  defmodule MyAppWeb.CountryCombobox do
-    use MyAppWeb, :live_view
-
-    @items [
-      %{value: "fra", label: "France"},
-      %{value: "bel", label: "Belgium"},
-      %{value: "deu", label: "Germany"},
-      %{value: "usa", label: "USA"},
-      %{value: "jpn", label: "Japan"}
-    ]
-
-    def mount(_params, _session, socket) do
-      {:ok, assign(socket, items: [])}
-    end
-
-    def handle_event("search", %{"value" => value, "reason" => "input-change"}, socket) do
-      filtered =
-        if byte_size(value) < 1 do
-          []
-        else
-          term = String.downcase(value)
-          Enum.filter(@items, fn item ->
-            String.contains?(String.downcase(item.label), term)
-          end)
-        end
-
-      {:noreply, assign(socket, items: filtered)}
-    end
-
-    def render(assigns) do
-      ~H"""
-      <.combobox
-        items={@items}
-        filter={false}
-        on_input_value_change="search"
-      >
-        <:trigger><.heroicon name="hero-chevron-down" /></:trigger>
-      </.combobox>
-      """
-    end
-  end
-  ```
-
-  ## Style
-
-  Target parts with `data-{scope}-{part}`:
-
-  ```css
-  [data-combobox-root] {}
-  [data-combobox-control] {}
-  [data-combobox-input] {}
-  [data-combobox-trigger] {}
-  [data-combobox-clear-trigger] {}
-  [data-combobox-content] {}
-  [data-combobox-empty] {}
-  [data-combobox-item-group] {}
-  [data-combobox-item-group-label] {}
-  [data-combobox-item] {}
-  [data-combobox-item-text] {}
-  [data-combobox-item-indicator] {}
-  ```
-
-  If you wish to use the default Corex styling, you can use the class `combobox` on the component.
-  This requires the `corex_design` dependency and `mix corex.design.build`; import the component css file.
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  You can then use modifiers
-
-  ```heex
-  <.combobox class="combobox ui-accent ui-size-lg" items={Corex.List.new([])}>
-    <:empty>No results</:empty>
-    <:trigger>
-      <.heroicon name="hero-chevron-down" />
-    </:trigger>
-  </.combobox>
-  ```
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Variant** (`ui-solid`), **Size** (`ui-size-sm` … `ui-size-xl`), **Radius** (`ui-rounded-*`), **Max height** (`ui-max-height-*` on the host; clamps content). See the [modifier guide](modifiers.html).
-
-  Semantic modifiers set palette variables on the input and triggers. Variant modifiers control field surface treatment. Default is subtle; add `combobox ui-solid` for a filled control.
-
-  <!-- tabs-open -->
-
-  ### Semantic
-
-  Palette variables for combobox ink and fill. Does not change surface treatment by itself.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `combobox` |
-  | Accent | `combobox ui-accent` |
-  | Brand | `combobox ui-brand` |
-  | Alert | `combobox ui-alert` |
-  | Info | `combobox ui-info` |
-  | Success | `combobox ui-success` |
-
-  ### Variant
-
-  Visual treatment of the input and trigger surfaces. Combine with a semantic modifier for palette-driven ink and fill.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Subtle (default) | `combobox` or `combobox ui-accent` |
-  | Solid | `combobox ui-accent ui-solid` |
-
-  ### Size
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | SM | `combobox ui-size-sm` |
-  | MD | `combobox ui-size-md` |
-  | LG | `combobox ui-size-lg` |
-  | XL | `combobox ui-size-xl` |
-
-  ### Max height
-
-  Overrides the default content max-height. Example: `combobox ui-max-height-sm`.
-
-  <!-- tabs-close -->
-
-  ## Form
-
-  Use `field={f[:key]}` with a form built from an Ecto changeset. Set the form `id` in `to_form/2` and use `<.form for={@form}>`. See [Select](`Corex.Select`) **Form** for full controller and LiveView examples.
-
-  For cross-cutting invalid styling and error presentation, see the [Forms](forms.html) guide. With `field={@form[:…]}`, pass `auto_invalid` for alert borders from visible errors, or `invalid={true}` to force the alert state.
-
-  ### Localization
-
-  Pass `translation={%Corex.Combobox.Translation{}}` for partial overrides. See [`Corex.Combobox.Translation`](`Corex.Combobox.Translation`) for defaults.
-
+  Events, forms, API, and styling live in the [combobox guide](components/combobox.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
 
@@ -565,7 +286,8 @@ defmodule Corex.Combobox do
       |> assign(:field_used, field_used)
 
     items = normalize_items(assigns.items)
-    value_list = normalize_value_to_ids(items, field_value_list(Map.get(assigns, :value)))
+    raw_value = Map.get(assigns, :value)
+    value_list = normalize_value_to_ids(items, field_value_list(raw_value))
 
     assigns =
       assigns
@@ -574,6 +296,7 @@ defmodule Corex.Combobox do
       |> assign(:has_groups, has_groups?(items))
       |> assign(:grouped_items, named_groups(items))
       |> assign(:value, value_list)
+      |> assign(:raw_value, raw_value)
       |> assign(:selected_label, selected_label(items, value_list))
       |> assign(:value_for_hidden_input, value_for_hidden_input(value_list, assigns.multiple))
       |> assign_array_submit(field_used)
@@ -610,7 +333,7 @@ defmodule Corex.Combobox do
     {Corex.Hook.loading()}
     {@rest}
     {@hook_attrs}>
-      <div {Connect.mounted_root(%{id: @id, invalid: @invalid, read_only: @read_only, orientation: @orientation, dir: @dir})}>
+      <div {Connect.root(%{id: @id, invalid: @invalid, read_only: @read_only, orientation: @orientation, dir: @dir})}>
         <div
           :if={@submit_name}
           data-combobox-array-inputs
@@ -657,53 +380,53 @@ defmodule Corex.Combobox do
         phx-mounted={JS.ignore_attributes(["value"], to: Selectors.css_id("#{@id}:hidden-input"))}
       />
 
-        <div :if={!Enum.empty?(@label)} {Connect.mounted_label(%{id: @id, invalid: @invalid, read_only: @read_only, required: @required, disabled: @disabled, dir: @dir, orientation: @orientation})}>
+        <div :if={!Enum.empty?(@label)} {Connect.label(%{id: @id, invalid: @invalid, read_only: @read_only, required: @required, disabled: @disabled, dir: @dir, orientation: @orientation})}>
           {render_slot(@label)}
         </div>
-        <div {Connect.mounted_control(%{id: @id, invalid: @invalid, dir: @dir, disabled: @disabled, orientation: @orientation})}>
-          <input value={@selected_label || ""} {Connect.mounted_input(%{id: @id, value: @value, selected_label: @selected_label, form: nil, invalid: @invalid, dir: @dir, disabled: @disabled, required: @required, placeholder: @placeholder, name: nil, auto_focus: @auto_focus, orientation: @orientation})} />
-          <button :if={!Enum.empty?(@clear_trigger)} hidden={Enum.empty?(@value)} {Connect.mounted_clear_trigger(%{id: @id, dir: @dir, disabled: @disabled, invalid: @invalid, orientation: @orientation})} aria-label={@translation.clear_selection}>
+        <div {Connect.control(%{id: @id, invalid: @invalid, dir: @dir, disabled: @disabled, orientation: @orientation})}>
+          <input value={@selected_label || ""} {Connect.input(%{id: @id, value: @value, selected_label: @selected_label, form: nil, invalid: @invalid, dir: @dir, disabled: @disabled, required: @required, placeholder: @placeholder, name: nil, auto_focus: @auto_focus, orientation: @orientation})} />
+          <button :if={!Enum.empty?(@clear_trigger)} hidden={Enum.empty?(@value)} {Connect.clear_trigger(%{id: @id, dir: @dir, disabled: @disabled, invalid: @invalid, orientation: @orientation})} aria-label={@translation.clear_selection}>
             {render_slot(@clear_trigger)}
           </button>
-          <button {Connect.mounted_trigger(%{id: @id, dir: @dir, disabled: @disabled, invalid: @invalid, orientation: @orientation})} aria-label={@translation.trigger}>
+          <button {Connect.trigger(%{id: @id, dir: @dir, disabled: @disabled, invalid: @invalid, orientation: @orientation})} aria-label={@translation.trigger}>
             {render_slot(@trigger)}
           </button>
         </div>
 
-        <div {Connect.mounted_positioner(%{id: @id, dir: @dir, orientation: @orientation})}>
-          <div {Connect.mounted_content(%{id: @id, dir: @dir, orientation: @orientation})}>
-            <ul {Connect.mounted_list(%{id: @id, dir: @dir, orientation: @orientation})}>
-              <li :if={@items == []} {Connect.mounted_empty(%{id: @id, dir: @dir, orientation: @orientation})}>
+        <div {Connect.positioner(%{id: @id, dir: @dir, orientation: @orientation})}>
+          <div {Connect.content(%{id: @id, dir: @dir, orientation: @orientation})}>
+            <ul {Connect.list(%{id: @id, dir: @dir, orientation: @orientation})}>
+              <li :if={@items == []} {Connect.empty(%{id: @id, dir: @dir, orientation: @orientation})}>
                 {if Enum.empty?(@empty), do: @empty_text, else: render_slot(@empty)}
               </li>
 
-              <li :if={@has_groups} :for={{group_id, group_items} <- @grouped_items} {Connect.mounted_item_group(%{id: @id, group_id: group_id, dir: @dir, orientation: @orientation})}>
-                <div {Connect.mounted_item_group_label(%{id: @id, html_for: group_id, dir: @dir, orientation: @orientation})}>
+              <li :if={@has_groups} :for={{group_id, group_items} <- @grouped_items} {Connect.item_group(%{id: @id, group_id: group_id, dir: @dir, orientation: @orientation})}>
+                <div {Connect.item_group_label(%{id: @id, group_id: group_id, html_for: group_id, dir: @dir, orientation: @orientation})}>
                   {group_id}
                 </div>
                 <ul>
-                  <li :for={entry <- group_items} phx-mounted={Connect.ignore_item(%{id: @id, item: entry, value: entry_value(entry), dir: @dir, orientation: @orientation})} {item_attrs(@id, entry, @dir, @orientation)}>
-                    <span :if={Enum.empty?(@item)} {Connect.mounted_item_text(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
+                  <li :for={entry <- group_items} {item_attrs(@id, entry, @dir, @orientation)}>
+                    <span :if={Enum.empty?(@item)} {Connect.item_text(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
                       {entry.label}
                     </span>
-                    <span :if={!Enum.empty?(@item)} {Connect.mounted_item_text(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
+                    <span :if={!Enum.empty?(@item)} {Connect.item_text(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
                       {render_slot(@item, entry)}
                     </span>
-                    <span :if={!Enum.empty?(@item_indicator)} {Connect.mounted_item_indicator(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
+                    <span :if={!Enum.empty?(@item_indicator)} {Connect.item_indicator(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
                       {render_slot(@item_indicator)}
                     </span>
                   </li>
                 </ul>
               </li>
 
-              <li :for={entry <- if(@has_groups, do: [], else: @items)} phx-mounted={Connect.ignore_item(%{id: @id, item: entry, value: entry_value(entry), dir: @dir, orientation: @orientation})} {item_attrs(@id, entry, @dir, @orientation)}>
-                <span :if={Enum.empty?(@item)} {Connect.mounted_item_text(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
+              <li :for={entry <- if(@has_groups, do: [], else: @items)} {item_attrs(@id, entry, @dir, @orientation)}>
+                <span :if={Enum.empty?(@item)} {Connect.item_text(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
                   {entry.label}
                 </span>
-                <span :if={!Enum.empty?(@item)} {Connect.mounted_item_text(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
+                <span :if={!Enum.empty?(@item)} {Connect.item_text(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
                   {render_slot(@item, entry)}
                 </span>
-                <span :if={!Enum.empty?(@item_indicator)} {Connect.mounted_item_indicator(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
+                <span :if={!Enum.empty?(@item_indicator)} {Connect.item_indicator(%{id: @id, item: entry, dir: @dir, orientation: @orientation})}>
                   {render_slot(@item_indicator)}
                 </span>
               </li>
@@ -718,7 +441,7 @@ defmodule Corex.Combobox do
         </li>
 
         <li :if={@has_groups} :for={{group_id, group_items} <- @grouped_items} {Connect.item_group_template(%{id: @id, group_id: group_id, dir: @dir, orientation: @orientation})} data-template="true">
-          <div {Connect.item_group_label_template(%{id: @id, html_for: group_id, dir: @dir, orientation: @orientation})}>
+          <div {Connect.item_group_label_template(%{id: @id, group_id: group_id, html_for: group_id, dir: @dir, orientation: @orientation})}>
             {group_id}
           </div>
           <ul>
@@ -799,97 +522,27 @@ defmodule Corex.Combobox do
     end
   end
 
-  api_doc(~S"""
-  Set selected value(s) from a control (`phx-click`). Pass a list, comma-separated string, or single value (normalized like the component).
-
-  ```heex
-  <.action phx-click={Corex.Combobox.set_value("my-combobox", "bel")}>Belgium</.action>
-  <.combobox
-    id="my-combobox"
-    class="combobox"
-    translation={%Corex.Combobox.Translation{placeholder: "Country", empty: "None"}}
-    items={Corex.List.new([
-      %{label: "Belgium", value: "bel"},
-      %{label: "Germany", value: "deu"}
-    ])}
-  >
-    <:trigger><.heroicon name="hero-chevron-down" /></:trigger>
-  </.combobox>
-  ```
-
-  ```javascript
-  document.getElementById("my-combobox")?.dispatchEvent(
-    new CustomEvent("corex:combobox:set-value", {
-      bubbles: false,
-      detail: { value: ["bel"] },
-    })
-  );
-  ```
-  """)
+  api_doc(
+    "Set selected value(s) from a control (`phx-click`). Pass a list, comma-separated string, or single value (normalized like the component)."
+  )
 
   @spec set_value(String.t(), term()) :: Phoenix.LiveView.JS.t()
   @spec set_value(Phoenix.LiveView.Socket.t(), String.t(), term()) ::
           Phoenix.LiveView.Socket.t()
   defdelegate set_value(combobox_id, value), to: Api
 
-  api_doc(~S"""
-  Set selection from `handle_event`. Pushes `combobox_set_value`.
-
-  ```heex
-  <.action phx-click="pick_bel" phx-value-value="bel">Belgium</.action>
-  <.combobox
-    id="my-combobox"
-    class="combobox"
-    translation={%Corex.Combobox.Translation{placeholder: "Country", empty: "None"}}
-    items={Corex.List.new([
-      %{label: "Belgium", value: "bel"},
-      %{label: "Germany", value: "deu"}
-    ])}
-  >
-    <:trigger><.heroicon name="hero-chevron-down" /></:trigger>
-  </.combobox>
-  ```
-
-  ```elixir
-  def handle_event("pick_bel", %{"value" => v}, socket) do
-    {:noreply, Corex.Combobox.set_value(socket, "my-combobox", v)}
-  end
-  ```
-  """)
+  api_doc("Set selection from `handle_event`. Pushes `combobox_set_value`.")
 
   defdelegate set_value(socket, combobox_id, value), to: Api
 
-  api_doc(~S"""
-  Open or close the menu from a control (`phx-click`).
-
-  ```heex
-  <.action phx-click={Corex.Combobox.set_open("my-combobox", true)}>Open</.action>
-  ```
-
-  ```javascript
-  document.getElementById("my-combobox")?.dispatchEvent(
-    new CustomEvent("corex:combobox:set-open", {
-      bubbles: false,
-      detail: { open: true },
-    })
-  );
-  ```
-  """)
+  api_doc("Open or close the menu from a control (`phx-click`).")
 
   @spec set_open(String.t(), boolean()) :: Phoenix.LiveView.JS.t()
   @spec set_open(Phoenix.LiveView.Socket.t(), String.t(), boolean()) ::
           Phoenix.LiveView.Socket.t()
   defdelegate set_open(combobox_id, open), to: Api
 
-  api_doc(~S"""
-  Open or close the menu from `handle_event`. Pushes `combobox_set_open`.
-
-  ```elixir
-  def handle_event("open_combobox", _, socket) do
-    {:noreply, Corex.Combobox.set_open(socket, "my-combobox", true)}
-  end
-  ```
-  """)
+  api_doc("Open or close the menu from `handle_event`. Pushes `combobox_set_open`.")
 
   defdelegate set_open(socket, combobox_id, open), to: Api
 
@@ -899,9 +552,8 @@ defmodule Corex.Combobox do
       items: assigns.items,
       items_json: Map.get(assigns, :items_json),
       form_field: assigns[:form_field] == true,
-      controlled: assigns[:controlled] == true or assigns[:form_field] == true,
       placeholder: assigns.placeholder,
-      value: assigns.value,
+      value: Map.get(assigns, :raw_value, assigns.value),
       name: assigns.name,
       form: assigns.form,
       translation: assigns.translation,

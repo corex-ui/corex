@@ -90,8 +90,8 @@ defmodule Corex.PinInputTest do
         })
 
       assert result["data-controlled"] == nil
-      assert result["data-default-value"] == ~S(["1","2","",""])
-      assert result["data-value"] == nil
+      assert result["data-value"] == ~S(["1","2","",""])
+      assert result["data-default-value"] == nil
       assert result["data-orientation"] == "vertical"
       assert result["data-dir"] == "rtl"
       assert result["data-on-value-change"] == "vc"
@@ -104,7 +104,6 @@ defmodule Corex.PinInputTest do
         Connect.props(%{
           id: "pin",
           form_field: true,
-          controlled: true,
           value: ["1"],
           count: 4,
           disabled: false,
@@ -127,7 +126,6 @@ defmodule Corex.PinInputTest do
           on_value_complete_client: nil
         })
 
-      assert result["data-controlled"] == ""
       assert result["data-form-field"] == "true"
       assert result["data-value"] == ~S(["1","","",""])
       assert result["data-default-value"] == nil
@@ -228,7 +226,7 @@ defmodule Corex.PinInputTest do
 
       assert html =~ "Code"
       assert html =~ ~S(data-pin-input-)
-      assert html =~ ~r/data-controlled/
+      refute html =~ ~r/data-controlled/
       assert html =~ ~S(data-value=")
       assert html =~ ~r/name="user\[code\]"/
       assert html =~ ~r/data-pin-input-hidden-input/

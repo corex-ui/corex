@@ -19,12 +19,12 @@ defmodule E2eWeb.AngleSliderFormLiveTest do
     |> form("#angle-slider-live-form-phoenix")
     |> render_submit(%{"angle_slider_phoenix" => %{"angle" => "12.5"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: angle=12.5",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: angle=12.5",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
@@ -57,12 +57,12 @@ defmodule E2eWeb.AngleSliderFormLiveTest do
     |> form("#angle-slider-validate-form-live")
     |> render_submit(%{"angle_slider_validate" => %{"angle" => "45"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: angle=45.0",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: angle=45.0",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 

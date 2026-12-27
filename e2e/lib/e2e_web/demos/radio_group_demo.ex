@@ -543,10 +543,6 @@ defmodule E2eWeb.Demos.RadioGroupDemo do
     }
   end
 
-  def api_overview_code, do: api_set_value_client_binding_heex()
-
-  def api_overview_example(assigns), do: api_set_value_client_binding_example(assigns)
-
   def events_server_heex do
     items = E2eWeb.Demos.DocExamples.code_radio_items() |> String.trim()
 
@@ -615,7 +611,6 @@ defmodule E2eWeb.Demos.RadioGroupDemo do
         %{value: "donec", label: "Donec condimentum ex mi"}
       ]}
       value={@value}
-      controlled
       on_value_change="patterns_radio_value"
     >
       <:label>Choose one</:label>
@@ -653,7 +648,6 @@ defmodule E2eWeb.Demos.RadioGroupDemo do
         class="radio-group"
         items={@items}
         value={@value}
-        controlled
         on_value_change="patterns_dynamic_value"
       >
         <:label>Choose one</:label>
@@ -735,7 +729,6 @@ defmodule E2eWeb.Demos.RadioGroupDemo do
             class="radio-group"
             items={@items}
             value={@value}
-            controlled
             on_value_change="patterns_dynamic_value"
           >
             <:label>Choose one</:label>
@@ -834,75 +827,6 @@ defmodule E2eWeb.Demos.RadioGroupDemo do
         Submit
       </.action>
     </.form>
-    """
-  end
-
-  def form_doc_controller_changeset_heex do
-    ~S"""
-    <.form
-      for={@form}
-      action="/account/choice"
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.radio_group
-        field={@form[:choice]}
-        class="radio-group"
-        items={[
-          %{value: "lorem", label: "Lorem ipsum dolor sit amet"},
-          %{value: "duis", label: "Duis dictum gravida odio ac pharetra?"},
-          %{value: "donec", label: "Donec condimentum ex mi"}
-        ]}
-      >
-        <:label>Choose one</:label>
-        <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.radio_group>
-
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  def form_doc_controller_changeset_elixir do
-    ~S"""
-    def account_choice_page(conn, _params) do
-      changeset = MyApp.Forms.RadioChoiceForm.changeset(%MyApp.Forms.RadioChoiceForm{}, %{})
-
-      form =
-        Phoenix.Component.to_form(changeset,
-          as: :radio_group_changeset,
-          id: "account-choice-changeset-form"
-        )
-
-      render(conn, :account_choice, form: form)
-    end
-
-    def account_choice_create(conn, %{"radio_group_changeset" => params}) do
-      case MyApp.Forms.RadioChoiceForm.changeset(%MyApp.Forms.RadioChoiceForm{}, params) do
-        %Ecto.Changeset{valid?: true} = changeset ->
-          data = Ecto.Changeset.apply_changes(changeset)
-          conn
-          |> put_flash(:info, "Saved: choice=#{data.choice}")
-          |> redirect(to: "/account")
-
-        changeset ->
-          changeset = Map.put(changeset, :action, :insert)
-
-          form =
-            Phoenix.Component.to_form(changeset,
-              as: :radio_group_changeset,
-              id: "account-choice-changeset-form"
-            )
-
-          render(conn, :account_choice, form: form)
-      end
-    end
     """
   end
 
@@ -1007,119 +931,6 @@ defmodule E2eWeb.Demos.RadioGroupDemo do
 
   def form_native_elixir, do: form_doc_controller_native_elixir()
 
-  def form_doc_live_changeset_heex do
-    ~S"""
-    <.form
-      for={@form}
-     
-      phx-change="validate"
-      phx-submit="save"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.radio_group
-        field={@form[:choice]}
-        class="radio-group"
-        items={[
-          %{value: "lorem", label: "Lorem ipsum dolor sit amet"},
-          %{value: "duis", label: "Duis dictum gravida odio ac pharetra?"},
-          %{value: "donec", label: "Donec condimentum ex mi"}
-        ]}
-        on_value_change="choice_changed"
-      >
-        <:label>Choose one</:label>
-        <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.radio_group>
-
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  def form_doc_live_changeset_elixir do
-    ~S"""
-    def mount(_params, _session, socket) do
-      form =
-        %MyApp.Forms.RadioChoiceForm{}
-        |> MyApp.Forms.RadioChoiceForm.changeset(%{})
-        |> Phoenix.Component.to_form(as: :radio_group_live, id: "radio-group-live-form")
-
-      {:ok, assign(socket, :form, form)}
-    end
-
-    def handle_event("choice_changed", %{"value" => v}, socket) do
-      params = %{"choice" => v}
-
-      changeset =
-        %MyApp.Forms.RadioChoiceForm{}
-        |> MyApp.Forms.RadioChoiceForm.changeset(params)
-        |> Map.put(:action, :validate)
-
-      {:noreply,
-       assign(
-         socket,
-         :form,
-         Phoenix.Component.to_form(changeset,
-           action: :validate,
-           as: :radio_group_live,
-           id: "radio-group-live-form"
-         )
-       )}
-    end
-
-    def handle_event("validate", %{"radio_group_live" => params}, socket) do
-      changeset =
-        %MyApp.Forms.RadioChoiceForm{}
-        |> MyApp.Forms.RadioChoiceForm.changeset(params)
-        |> Map.put(:action, :validate)
-
-      {:noreply,
-       assign(
-         socket,
-         :form,
-         Phoenix.Component.to_form(changeset,
-           action: :validate,
-           as: :radio_group_live,
-           id: "radio-group-live-form"
-         )
-       )}
-    end
-
-    def handle_event("save", %{"radio_group_live" => params}, socket) do
-      case MyApp.Forms.RadioChoiceForm.changeset(%MyApp.Forms.RadioChoiceForm{}, params) do
-        %Ecto.Changeset{valid?: true} ->
-          {:noreply,
-           assign(
-             socket,
-             :form,
-             Phoenix.Component.to_form(
-               MyApp.Forms.RadioChoiceForm.changeset(%MyApp.Forms.RadioChoiceForm{}, %{}),
-               as: :radio_group_live,
-               id: "radio-group-live-form"
-             )
-           )}
-
-        changeset ->
-          {:noreply,
-           assign(
-             socket,
-             :form,
-             Phoenix.Component.to_form(changeset,
-               action: :insert,
-               as: :radio_group_live,
-               id: "radio-group-live-form"
-             )
-           )}
-      end
-    end
-    """
-  end
-
   def form_doc_live_validate_heex do
     ~S"""
     <.form
@@ -1154,125 +965,9 @@ defmodule E2eWeb.Demos.RadioGroupDemo do
     """
   end
 
-  def form_doc_live_validate_elixir do
-    ~S"""
-    def mount(_params, _session, socket) do
-      form =
-        %MyApp.Forms.RadioChoiceForm{}
-        |> MyApp.Forms.RadioChoiceForm.changeset_validate(%{})
-        |> Phoenix.Component.to_form(as: :radio_group_strict, id: "radio-group-strict-form-live")
-
-      {:ok, assign(socket, :strict_form, form)}
-    end
-
-    def handle_event("choice_changed_strict", %{"value" => v}, socket) do
-      params = %{"choice" => v}
-
-      changeset =
-        %MyApp.Forms.RadioChoiceForm{}
-        |> MyApp.Forms.RadioChoiceForm.changeset_validate(params)
-        |> Map.put(:action, :validate)
-
-      {:noreply,
-       assign(
-         socket,
-         :strict_form,
-         Phoenix.Component.to_form(changeset,
-           action: :validate,
-           as: :radio_group_strict,
-           id: "radio-group-strict-form-live"
-         )
-       )}
-    end
-
-    def handle_event("validate_strict", %{"radio_group_strict" => params}, socket) do
-      changeset =
-        %MyApp.Forms.RadioChoiceForm{}
-        |> MyApp.Forms.RadioChoiceForm.changeset_validate(params)
-        |> Map.put(:action, :validate)
-
-      {:noreply,
-       assign(
-         socket,
-         :strict_form,
-         Phoenix.Component.to_form(changeset,
-           action: :validate,
-           as: :radio_group_strict,
-           id: "radio-group-strict-form-live"
-         )
-       )}
-    end
-
-    def handle_event("save_strict", %{"radio_group_strict" => params}, socket) do
-      case MyApp.Forms.RadioChoiceForm.changeset_validate(%MyApp.Forms.RadioChoiceForm{}, params) do
-        %Ecto.Changeset{valid?: true} ->
-          {:noreply,
-           assign(
-             socket,
-             :strict_form,
-             Phoenix.Component.to_form(
-               MyApp.Forms.RadioChoiceForm.changeset_validate(%MyApp.Forms.RadioChoiceForm{}, %{}),
-               as: :radio_group_strict,
-               id: "radio-group-strict-form-live"
-             )
-           )}
-
-        changeset ->
-          {:noreply,
-           assign(
-             socket,
-             :strict_form,
-             Phoenix.Component.to_form(changeset,
-               action: :insert,
-               as: :radio_group_strict,
-               id: "radio-group-strict-form-live"
-             )
-           )}
-      end
-    end
-    """
-  end
-
-  def form_changeset_heex, do: form_doc_controller_changeset_heex()
-  def form_changeset_elixir, do: form_doc_controller_changeset_elixir()
   def form_validate_heex, do: form_doc_controller_validate_heex()
   def form_validate_elixir, do: form_doc_controller_validate_elixir()
   def form_native_heex, do: form_doc_native_heex()
-
-  attr(:form, :any, required: true)
-
-  def form_preview_controller_changeset(assigns) do
-    ~H"""
-    <.form
-      :let={f}
-      for={@form}
-      action={~p"/radio-group/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.radio_group
-        field={f[:choice]}
-        class="radio-group"
-        items={items()}
-      >
-        <:label>Choose one</:label>
-        <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.radio_group>
-
-      <.action
-        type="submit"
-        id="radio-group-changeset-submit"
-        class="button ui-accent"
-      >
-        Submit
-      </.action>
-    </.form>
-    """
-  end
 
   attr(:form, :any, required: true)
 
@@ -1338,37 +1033,6 @@ defmodule E2eWeb.Demos.RadioGroupDemo do
 
   attr(:form, :any, required: true)
 
-  def form_preview_live_changeset(assigns) do
-    ~H"""
-    <.form
-      for={@form}
-      phx-change="validate"
-      phx-submit="save"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.radio_group
-        field={@form[:choice]}
-        class="radio-group"
-        items={items()}
-        on_value_change="choice_changed"
-      >
-        <:label>Choose one</:label>
-        <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.radio_group>
-
-      <.action type="submit" id="radio-group-form-live-submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  attr(:form, :any, required: true)
-
   def form_preview_live_validate(assigns) do
     ~H"""
     <.form
@@ -1381,7 +1045,6 @@ defmodule E2eWeb.Demos.RadioGroupDemo do
         field={@form[:choice]}
         class="radio-group"
         items={items()}
-        controlled
       >
         <:label>Choose one</:label>
         <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>
@@ -1485,86 +1148,6 @@ defmodule E2eWeb.Demos.RadioGroupDemo do
     >
       <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>
     </.radio_group>
-    """
-  end
-
-  def styling_variant_code do
-    """
-    <.radio_group name="rg-style-variant-subtle" class="radio-group" value="lorem" #{@styling_items_heex}>
-      #{@styling_item_control_heex}
-    </.radio_group>
-    <.radio_group name="rg-style-variant-solid" class="radio-group ui-solid" value="lorem" #{@styling_items_heex}>
-      #{@styling_item_control_heex}
-    </.radio_group>
-    """
-  end
-
-  def styling_variant_example(assigns) do
-    _ = assigns
-
-    ~H"""
-    <div class="flex flex-col gap-space-xl w-full max-w-md">
-      <.radio_group
-        id="radio-group-style-variant-subtle"
-        name="rg-style-variant-subtle"
-        class="radio-group"
-        value="lorem"
-        items={styling_items()}
-      >
-        <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>
-      </.radio_group>
-      <.radio_group
-        id="radio-group-style-variant-solid"
-        name="rg-style-variant-solid"
-        class="radio-group ui-solid"
-        value="lorem"
-        items={styling_items()}
-      >
-        <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>
-      </.radio_group>
-    </div>
-    """
-  end
-
-  def styling_variant_matrix_code do
-    for semantic <- DemoScales.styling_semantic_axis_steps("radio-group"),
-        variant <- DemoScales.styling_variant_axis_steps("radio-group") do
-      class = DemoScales.join_matrix_modifiers("radio-group", semantic.modifier, variant.modifier)
-
-      """
-      <.radio_group name="rg-style-matrix-#{semantic.label}-#{variant.label}" class="#{class}" value="lorem" #{@styling_items_heex}>
-        #{@styling_item_control_heex}
-      </.radio_group>
-      """
-    end
-    |> DemoScales.join_code()
-  end
-
-  def styling_variant_matrix_example(assigns) do
-    assigns =
-      assigns
-      |> assign(:matrix_semantics, DemoScales.styling_semantic_axis_steps("radio-group"))
-      |> assign(:matrix_variants, DemoScales.styling_variant_axis_steps("radio-group"))
-
-    ~H"""
-    <div class="w-full overflow-x-auto scrollbar scrollbar--sm">
-      <div class="grid grid-cols-4 gap-space items-start min-w-max">
-        <div :for={{semantic, semantic_index} <- Enum.with_index(@matrix_semantics)} class="contents">
-          <.radio_group
-            :for={{variant, variant_index} <- Enum.with_index(@matrix_variants)}
-            id={"radio-group-matrix-#{semantic_index}-#{variant_index}"}
-            name={"rg-style-matrix-#{semantic.label}-#{variant.label}"}
-            class={
-              DemoScales.join_matrix_modifiers("radio-group", semantic.modifier, variant.modifier)
-            }
-            value="lorem"
-            items={styling_items()}
-          >
-            <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>
-          </.radio_group>
-        </div>
-      </div>
-    </div>
     """
   end
 
@@ -1932,7 +1515,6 @@ defmodule E2eWeb.Demos.RadioGroupDemo do
         field={@ecto_controlled_form[:choice]}
         class="radio-group"
         items={items()}
-        controlled
       >
         <:label>Choose one</:label>
         <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>
@@ -1989,7 +1571,6 @@ defmodule E2eWeb.Demos.RadioGroupDemo do
         field={@form[:choice]}
         class="radio-group"
         items={items()}
-        controlled
       >
         <:label>Choose one</:label>
         <:item_control><.heroicon name="hero-check" class="data-checked" /></:item_control>

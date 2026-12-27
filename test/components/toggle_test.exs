@@ -16,22 +16,19 @@ defmodule Corex.ToggleTest do
     test "controlled pressed true sets data-pressed" do
       html =
         render_component(&CorexTest.ComponentHelpers.render_toggle/1,
-          controlled: true,
           pressed: true
         )
 
-      assert html =~ ~r/data-controlled/
+      refute html =~ ~r/data-controlled/
       assert html =~ ~r/data-pressed="true"/
     end
 
-    test "uncontrolled pressed default uses data-default-pressed" do
+    test "omitting pressed writes neither data-pressed nor data-default-pressed" do
       html =
-        render_component(&CorexTest.ComponentHelpers.render_toggle/1,
-          controlled: false,
-          pressed: true
-        )
+        render_component(&CorexTest.ComponentHelpers.render_toggle/1, [])
 
-      assert html =~ ~r/data-default-pressed="true"/
+      refute html =~ ~r/\bdata-pressed="/
+      refute html =~ ~r/data-default-pressed/
     end
   end
 
@@ -71,29 +68,26 @@ defmodule Corex.ToggleTest do
         on_pressed_change_client: nil
       }
 
-      on = Connect.props(Map.merge(base, %{controlled: true, pressed: true}))
-      assert on["data-controlled"] == ""
+      on = Connect.props(Map.merge(base, %{pressed: true}))
       assert on["data-pressed"] == "true"
       assert on["data-default-pressed"] == nil
 
-      off = Connect.props(Map.merge(base, %{controlled: true, pressed: false}))
+      off = Connect.props(Map.merge(base, %{pressed: false}))
       assert off["data-pressed"] == "false"
     end
 
-    test "uncontrolled omits data-pressed and sets default when pressed" do
+    test "omitting pressed writes neither data-pressed nor data-default-pressed" do
       p =
         Connect.props(%{
           id: "t",
-          controlled: false,
-          pressed: true,
           disabled: false,
           dir: "rtl",
           on_pressed_change: nil,
           on_pressed_change_client: nil
         })
 
+      assert p["data-default-pressed"] == nil
       assert p["data-pressed"] == nil
-      assert p["data-default-pressed"] == "true"
       assert p["data-dir"] == "rtl"
     end
 
@@ -101,7 +95,6 @@ defmodule Corex.ToggleTest do
       p =
         Connect.props(%{
           id: "t",
-          controlled: false,
           pressed: false,
           disabled: true,
           dir: "ltr",

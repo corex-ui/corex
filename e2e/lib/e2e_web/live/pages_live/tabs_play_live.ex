@@ -148,7 +148,6 @@ defmodule E2eWeb.TabsPlayLive do
           <.tabs
             id="tabs-playground"
             class="tabs w-full"
-            controlled
             value={@tab_value}
             on_value_change="tab_value_changed"
             dir={@dir}

@@ -1,7 +1,5 @@
 defmodule Corex.RadioGroup.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -37,9 +35,16 @@ defmodule Corex.RadioGroup.Connect do
   alias Corex.Spec.Connect
 
   alias Corex.FormField
+  alias Corex.RadioGroup.Props
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("radio-group", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     form_field = Map.get(assigns, :form_field, false)
     controlled = Map.get(assigns, :controlled, false)
     value_dataset = FormField.dataset_default_string(Map.get(assigns, :value))
@@ -59,10 +64,8 @@ defmodule Corex.RadioGroup.Connect do
       end
 
     %{
-      "id" => Map.get(assigns, :id),
       "data-value" => value_str,
       "data-default-value" => default_value_str,
-      "data-controlled" => presence_attr(controlled),
       "data-name" => Map.get(assigns, :name),
       "data-form" => Map.get(assigns, :form),
       "data-disabled" => presence_attr(Map.get(assigns, :disabled)),

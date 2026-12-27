@@ -772,7 +772,7 @@ defmodule E2eWeb.AccordionTest do
     end
 
     @tag :accordion_patterns_controlled
-    feature "patterns controlled  -  axe matrix theme and mode", %{session: session} do
+    feature "patterns  -  axe matrix theme and mode", %{session: session} do
       {path, ready_sel} = E2eWeb.ComponentBehaviorSpec.page(:accordion, :patterns)
 
       for {theme, mode} <- E2eWeb.A11yThemeMode.combos(), reduce: session do

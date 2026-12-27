@@ -10,7 +10,7 @@ defmodule E2eWeb.SelectTest do
   | api | set_value x3 (binding, JS, server), assert hidden input |
   | events | server log + client log grow, mention value |
   | playground | hook mounts |
-  | patterns | controlled selection |
+  | patterns | selection |
   """
 
   use ExUnit.Case, async: false
@@ -141,7 +141,7 @@ defmodule E2eWeb.SelectTest do
   end
 
   describe "patterns" do
-    feature "controlled  -  France updates controlled value", %{session: session} do
+    feature "controlled  -  France updates value", %{session: session} do
       session =
         session
         |> ComponentBehaviorSpec.visit_ready(Select, :select, :patterns)

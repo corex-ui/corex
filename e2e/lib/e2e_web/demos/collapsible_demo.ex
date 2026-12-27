@@ -660,7 +660,6 @@ defmodule E2eWeb.Demos.CollapsibleDemo do
     ~S"""
     <.collapsible
       class="collapsible"
-      controlled
       open={@open}
       on_open_change="patterns_collapsible_changed"
     >

@@ -1,7 +1,5 @@
 defmodule Corex.Avatar.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -13,12 +11,19 @@ defmodule Corex.Avatar.Connect do
       skeleton: {"avatar:{{id}}:skeleton", ["id", "hidden", "data-state", "style"]}
     ]
 
+  alias Corex.Avatar.Props
+  alias Corex.Spec
   alias Corex.Spec.Connect
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("avatar", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     %{
-      "id" => Map.get(assigns, :id),
       "data-on-status-change" => Map.get(assigns, :on_status_change),
       "data-on-status-change-client" => Map.get(assigns, :on_status_change_client),
       "data-dir" => Map.get(assigns, :dir)
@@ -52,6 +57,7 @@ defmodule Corex.Avatar.Connect do
   end
 
   @spec skeleton(map()) :: map()
+
   def skeleton(assigns) do
     Connect.part("avatar", :skeleton, assigns)
   end

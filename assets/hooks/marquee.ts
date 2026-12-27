@@ -1,8 +1,10 @@
 import { Marquee } from "../components/marquee";
 import type { Props } from "@zag-js/marquee";
-import { getBoolean, getDir, getNumber, getString, canPushEvent } from "../lib/util";
+import { getBoolean, getNumber, getString, canPushEvent } from "../lib/util";
 import { idMatches, readPayloadId } from "../lib/respond-to";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { zagHook } from "../lib/zag-hook";
+import { specBind } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 
 type MarqueeHookState = {
   marquee?: Marquee;
@@ -11,6 +13,7 @@ type MarqueeHookState = {
 export function readMarqueeProps(el: HTMLElement) {
   return {
     id: el.id,
+    ...specBind("marquee", el, SPEC_BINDINGS["marquee"]),
     translations: { root: getString(el, "ariaLabel") },
     duration: getNumber(el, "duration"),
     side: getString<"start" | "end" | "top" | "bottom">(el, "side"),
@@ -22,12 +25,13 @@ export function readMarqueeProps(el: HTMLElement) {
     delay: getNumber(el, "delay"),
     loopCount: getNumber(el, "loopCount"),
     reverse: getBoolean(el, "reverse"),
-    dir: getDir(el),
   };
 }
 
-const MarqueeHook = createZagLiveHook<MarqueeHookState, Marquee>({
+const MarqueeHook = zagHook<MarqueeHookState, Marquee>({
   key: "marquee",
+  scope: "marquee",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -82,17 +86,17 @@ const MarqueeHook = createZagLiveHook<MarqueeHookState, Marquee>({
     dom.add("corex:marquee:resume", () => zag.api.play());
     dom.add("corex:marquee:toggle-pause", () => zag.api.togglePlaying());
 
-    server.add("marquee_pause", (payload: unknown) => {
+    server.add("corex:marquee:pause", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.pause();
     });
 
-    server.add("marquee_resume", (payload: unknown) => {
+    server.add("corex:marquee:resume", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.play();
     });
 
-    server.add("marquee_toggle_pause", (payload: unknown) => {
+    server.add("corex:marquee:toggle-pause", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.togglePlaying();
     });

@@ -1,7 +1,5 @@
 defmodule Corex.Select.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
   use Corex.Spec.Ignore,
@@ -29,10 +27,17 @@ defmodule Corex.Select.Connect do
 
   alias Corex.FormField
 
+  alias Corex.Select.Props
   alias Corex.ValueBinding
 
-  @spec props(map()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("select", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     vlist = Map.get(assigns, :value) || []
     controlled = Map.get(assigns, :controlled, false)
 
@@ -42,9 +47,7 @@ defmodule Corex.Select.Connect do
       Map.get(assigns, :items_json) || Corex.Dataset.encode_json(Map.get(assigns, :items) || [])
 
     base = %{
-      "id" => Map.get(assigns, :id),
       "data-items" => items_json,
-      "data-controlled" => presence_attr(controlled),
       "data-value" => value_str,
       "data-default-value" => default_value_str,
       "data-placeholder" => Map.get(assigns, :placeholder) || "",
