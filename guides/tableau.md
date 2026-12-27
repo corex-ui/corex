@@ -38,8 +38,8 @@ Run **`mix help corex.tableau.new`** or see **`Mix.Tasks.Corex.Tableau.New`**.
 Add deps:
 
 ```elixir
-{:corex, "~> 0.2"},
-{:corex_design, "~> 0.2", runtime: false},
+{:corex, "~> 0.3"},
+{:corex_design, "~> 0.3", runtime: false},
 ```
 
 ```bash

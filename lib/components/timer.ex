@@ -5,199 +5,12 @@ defmodule Corex.Timer do
 
   ## Anatomy
 
-  <!-- tabs-open -->
-
-  ### Minimal
-
   ```heex
-  <.timer start_ms={60_000} class="timer" />
+  <.timer id="timer-1" start_ms={60_000} class="timer" />
   ```
 
-  ### With triggers
-
-  ```heex
-  <.timer start_ms={60_000} class="timer">
-    <:start_trigger><.heroicon name="hero-play" /></:start_trigger>
-    <:pause_trigger><.heroicon name="hero-pause" /></:pause_trigger>
-    <:resume_trigger><.heroicon name="hero-play" /></:resume_trigger>
-    <:reset_trigger><.heroicon name="hero-arrow-path" /></:reset_trigger>
-  </.timer>
-  ```
-
-  ### Countdown
-
-  ```heex
-  <.timer countdown start_ms={60_000} target_ms={0} class="timer">
-    <:start_trigger><.heroicon name="hero-play" /></:start_trigger>
-    <:pause_trigger><.heroicon name="hero-pause" /></:pause_trigger>
-    <:resume_trigger><.heroicon name="hero-play" /></:resume_trigger>
-    <:reset_trigger><.heroicon name="hero-arrow-path" /></:reset_trigger>
-  </.timer>
-  ```
-
-  ### Interval tick
-
-  ```heex
-  <.timer start_ms={60_000} interval={2000} auto_start class="timer">
-    <:start_trigger><.heroicon name="hero-play" /></:start_trigger>
-    <:pause_trigger><.heroicon name="hero-pause" /></:pause_trigger>
-    <:resume_trigger><.heroicon name="hero-play" /></:resume_trigger>
-    <:reset_trigger><.heroicon name="hero-arrow-path" /></:reset_trigger>
-  </.timer>
-  ```
-
-  <!-- tabs-close -->
-
-  ## API
-
-  Requires a stable `id` on `<.timer>`. Use trigger slots and `auto_start` for built-in controls; use the API for imperative control from LiveView or the client.
-
-  | Function | Action | Returns |
-  | -------- | ------ | ------- |
-  | [`start/1`](#start/1) | Start timer (client) | `%Phoenix.LiveView.JS{}` |
-  | [`start/2`](#start/2) | Start timer (server) | `socket` |
-  | [`pause/1`](#pause/1) | Pause timer (client) | `%Phoenix.LiveView.JS{}` |
-  | [`pause/2`](#pause/2) | Pause timer (server) | `socket` |
-  | [`resume/1`](#resume/1) | Resume timer (client) | `%Phoenix.LiveView.JS{}` |
-  | [`resume/2`](#resume/2) | Resume timer (server) | `socket` |
-  | [`reset/1`](#reset/1) | Reset timer (client) | `%Phoenix.LiveView.JS{}` |
-  | [`reset/2`](#reset/2) | Reset timer (server) | `socket` |
-  | [`restart/1`](#restart/1) | Restart timer (client) | `%Phoenix.LiveView.JS{}` |
-  | [`restart/2`](#restart/2) | Restart timer (server) | `socket` |
-  | [`state/1`](#state/1) | Read machine state (client) | `%Phoenix.LiveView.JS{}` |
-  | [`state/2`](#state/2) | Read machine state (client, opts) | `%Phoenix.LiveView.JS{}` |
-  | [`state/3`](#state/3) | Read machine state (server) | `socket` |
-
-  ### Machine state (`state/2`, `state/3`)
-
-  Replies with `timer_state_response` (server) or `timer-state` on the host (client). Payload includes Zag machine fields:
-
-  | Field | Type | Meaning |
-  | ----- | ---- | ------- |
-  | `running` | boolean | Timer is running |
-  | `paused` | boolean | Timer is paused |
-  | `progressPercent` | number | Progress toward target |
-  | `time` | map | `{days, hours, minutes, seconds, milliseconds}` |
-  | `formattedTime` | map | Same keys, string values |
-
-  ## Events
-
-  Pick an event name and pass it to `on_*` on `<.timer>`.
-
-  ### Server events
-
-  | Event | When | Payload |
-  | ----- | ---- | ------- |
-  | `on_tick="timer_tick"` | Each tick | `%{"id" => id, "formattedTime" => string, ...}` |
-  | `on_complete="timer_complete"` | Countdown reaches target | `%{"id" => id}` |
-
-  <!-- tabs-open -->
-
-  ### on_tick
-
-  ```heex
-  <.timer
-    countdown
-    start_ms={3_600_000}
-    target_ms={0}
-    class="timer"
-    on_tick="timer_tick"
-    on_complete="timer_complete"
-  >
-    <:start_trigger><.heroicon name="hero-play" /></:start_trigger>
-    <:pause_trigger><.heroicon name="hero-pause" /></:pause_trigger>
-    <:resume_trigger><.heroicon name="hero-play" /></:resume_trigger>
-    <:reset_trigger><.heroicon name="hero-arrow-path" /></:reset_trigger>
-  </.timer>
-  ```
-
-  ```elixir
-  def handle_event("timer_tick", %{"id" => id} = params, socket) do
-    {:noreply, assign(socket, :last_tick, Map.get(params, "formattedTime"))}
-  end
-
-  def handle_event("timer_complete", %{"id" => _id}, socket) do
-    {:noreply, socket}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ### Client events
-
-  | Event | When | `event.detail` |
-  | ----- | ---- | -------------- |
-  | `on_tick_client="timer-tick"` | Each tick | `id`, formatted time fields |
-  | `on_complete_client="timer-complete"` | Countdown completes | `id` |
-
-  <!-- tabs-open -->
-
-  ### on_tick_client
-
-  ```heex
-  <.timer
-    id="timer-events-client"
-    countdown
-    start_ms={3_600_000}
-    target_ms={0}
-    class="timer"
-    on_tick_client="timer-tick"
-    on_complete_client="timer-complete"
-  >
-    <:start_trigger><.heroicon name="hero-play" /></:start_trigger>
-    <:pause_trigger><.heroicon name="hero-pause" /></:pause_trigger>
-    <:resume_trigger><.heroicon name="hero-play" /></:resume_trigger>
-    <:reset_trigger><.heroicon name="hero-arrow-path" /></:reset_trigger>
-  </.timer>
-  ```
-
-  ```javascript
-  const el = document.getElementById("timer-events-client");
-  el?.addEventListener("timer-tick", (e) => console.log(e.detail));
-  el?.addEventListener("timer-complete", (e) => console.log(e.detail));
-  ```
-
-  <!-- tabs-close -->
-
-  ## Style
-
-  Import `timer.css` and stack modifiers on the host (`class` on `<.timer>`). Use Tailwind `max-w-*` on the root for width caps.
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Size** (`ui-size-sm` … `ui-size-xl`), **Radius** (`ui-rounded-*`). No variant axis. See the [modifier guide](modifiers.html).
-
-  Semantic modifiers set palette variables on action triggers.
-
-  <!-- tabs-open -->
-
-  ### Semantic
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `timer` |
-  | Accent | `timer ui-accent` |
-  | Brand | `timer ui-brand` |
-  | Alert | `timer ui-alert` |
-  | Info | `timer ui-info` |
-  | Success | `timer ui-success` |
-
-
-  ### Size
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | SM | `timer ui-size-sm` |
-  | MD | `timer ui-size-md` |
-  | LG | `timer ui-size-lg` |
-  | XL | `timer ui-size-xl` |
-
-  <!-- tabs-close -->
-
+  Events, forms, API, and styling live in the [timer guide](components/timer.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
 
@@ -205,27 +18,10 @@ defmodule Corex.Timer do
 
   import Corex.Api.Doc
 
-  alias Corex.Timer.Anatomy.{
-    ActionTrigger,
-    Area,
-    Control,
-    Item,
-    ItemLabel,
-    Props,
-    Root,
-    Segment,
-    Separator
-  }
-
-  alias Corex.Selectors
-
   alias Corex.Timer.Connect
 
+  alias Corex.Spec.Commands
   alias Corex.Timer.Translation, as: TimerTranslation
-
-  alias Phoenix.LiveView
-
-  alias Phoenix.LiveView.JS
 
   @parts [:days, :hours, :minutes, :seconds]
 
@@ -343,7 +139,7 @@ defmodule Corex.Timer do
   defp prepare_timer(assigns) do
     assigns =
       assigns
-      |> Corex.FormField.assign_stable_id("timer")
+      |> Corex.FormField.require_id!("Corex component (timer)")
       |> assign(:translation, TimerTranslation.resolve(assigns.translation))
 
     segments = normalize_segments(assigns.segments)
@@ -371,14 +167,14 @@ defmodule Corex.Timer do
 
   defp assign_part_structs(%{id: id, dir: dir, orientation: orientation} = assigns) do
     assigns
-    |> assign(:root_struct, %Root{id: id, dir: dir, orientation: orientation})
-    |> assign(:area_struct, %Area{id: id, dir: dir, orientation: orientation})
-    |> assign(:control_struct, %Control{id: id, dir: dir, orientation: orientation})
+    |> assign(:root_struct, %{id: id, dir: dir, orientation: orientation})
+    |> assign(:area_struct, %{id: id, dir: dir, orientation: orientation})
+    |> assign(:control_struct, %{id: id, dir: dir, orientation: orientation})
   end
 
   defp assign_action_triggers(assigns) do
     Enum.reduce(@action_triggers, assigns, fn {key, action, visibility}, acc ->
-      assign(acc, key, %ActionTrigger{
+      assign(acc, key, %{
         id: assigns.id,
         action: action,
         hidden: trigger_hidden?(visibility, assigns.running),
@@ -403,33 +199,33 @@ defmodule Corex.Timer do
       {@rest}
       {Connect.props(@props_struct)}
     >
-      <div {Connect.mounted_root(@root_struct)}>
-        <div {Connect.mounted_area(@area_struct)}>
+      <div {Connect.root(@root_struct)}>
+        <div {Connect.area(@area_struct)}>
           <%= for {part, i} <- Enum.with_index([:days, :hours, :minutes, :seconds]) do %>
             <% hv = Enum.at(@visibility_hidden, i) %>
             <% ls = label_slot(assigns, part) %>
-            <% segment_struct = %Segment{id: @id, type: to_string(part), hidden: hv} %>
-            <% item_struct = %Item{id: @id, type: to_string(part), value: Map.fetch!(@time_values, part), dir: @dir, orientation: @orientation, hidden: hv} %>
-            <% item_label_struct = %ItemLabel{id: @id, type: to_string(part), dir: @dir, orientation: @orientation} %>
+            <% segment_struct = %{id: @id, type: to_string(part), hidden: hv} %>
+            <% item_struct = %{id: @id, type: to_string(part), value: Map.fetch!(@time_values, part), dir: @dir, orientation: @orientation, hidden: hv} %>
+            <% item_label_struct = %{id: @id, type: to_string(part), dir: @dir, orientation: @orientation} %>
             <div
-              {Connect.mounted_segment(segment_struct)}
+              {Connect.segment(segment_struct)}
             >
               <div
-                {Connect.mounted_item(item_struct)}
+                {Connect.item(item_struct)}
               >
               </div>
               <%= if ls != [] do %>
                 <span
-                  {Connect.mounted_item_label(item_label_struct)}
+                  {Connect.item_label(item_label_struct)}
                 >
                   {render_slot(ls)}
                 </span>
               <% end %>
             </div>
             <%= if i < 3 and @separator != [] do %>
-              <% separator_struct = %Separator{id: "timer:#{@id}:sep:#{i}", dir: @dir, orientation: @orientation, hidden: hv} %>
+              <% separator_struct = %{id: "timer:#{@id}:sep:#{i}", dir: @dir, orientation: @orientation, hidden: hv} %>
               <div
-                {Connect.mounted_separator(separator_struct)}
+                {Connect.separator(separator_struct)}
               >
                 {render_slot(@separator)}
               </div>
@@ -438,33 +234,33 @@ defmodule Corex.Timer do
         </div>
         <div
           :if={@has_timer_controls?}
-          {Connect.mounted_control(@control_struct)}
+          {Connect.control(@control_struct)}
         >
           <button
             :if={@start_trigger != []}
             type="button"
-            {Connect.mounted_action_trigger(@start_trigger_struct)}
+            {Connect.action_trigger(@start_trigger_struct)}
           >
             {render_slot(@start_trigger)}
           </button>
           <button
             :if={@pause_trigger != []}
             type="button"
-            {Connect.mounted_action_trigger(@pause_trigger_struct)}
+            {Connect.action_trigger(@pause_trigger_struct)}
           >
             {render_slot(@pause_trigger)}
           </button>
           <button
             :if={@resume_trigger != []}
             type="button"
-            {Connect.mounted_action_trigger(@resume_trigger_struct)}
+            {Connect.action_trigger(@resume_trigger_struct)}
           >
             {render_slot(@resume_trigger)}
           </button>
           <button
             :if={@reset_trigger != []}
             type="button"
-            {Connect.mounted_action_trigger(@reset_trigger_struct)}
+            {Connect.action_trigger(@reset_trigger_struct)}
           >
             {render_slot(@reset_trigger)}
           </button>
@@ -480,7 +276,7 @@ defmodule Corex.Timer do
   defp label_slot(assigns, :seconds), do: assigns.second_label
 
   defp props_struct(assigns, segments) do
-    %Props{
+    %{
       id: assigns.id,
       countdown: assigns.countdown,
       start_ms: assigns.start_ms,
@@ -568,195 +364,94 @@ defmodule Corex.Timer do
     end
   end
 
-  api_doc(~S"""
-  Start the timer from `phx-click`. Dispatches `corex:timer:start` on the timer root (`id` matches the DOM host).
-
-  ```heex
-  <.action phx-click={Corex.Timer.start("my-timer")}>Start</.action>
-  <.timer id="my-timer" start_ms={60_000} class="timer"></.timer>
-  ```
-
-  ```javascript
-  document.getElementById("my-timer")?.dispatchEvent(new CustomEvent("corex:timer:start", { bubbles: false }));
-  ```
-  """)
+  api_doc(
+    "Start the timer from `phx-click`. Dispatches `corex:timer:start` on the timer root (`id` matches the DOM host)."
+  )
 
   @spec start(String.t()) :: Phoenix.LiveView.JS.t()
   @spec start(Phoenix.LiveView.Socket.t(), String.t()) :: Phoenix.LiveView.Socket.t()
   def start(timer_id) when is_binary(timer_id) do
-    JS.dispatch("corex:timer:start", to: Selectors.css_id(timer_id), bubbles: false)
+    Commands.dispatch(timer_id, "timer", :start, %{})
   end
 
-  api_doc(~S"""
-  Start the timer from `handle_event` via [`push_event/3`](https://hexdocs.pm/phoenix_live_view/Phoenix.LiveView.html#push_event/3) (`timer_start`).
-
-  ```elixir
-  def handle_event("start_timer", _params, socket) do
-    {:noreply, Corex.Timer.start(socket, "my-timer")}
-  end
-  ```
-  """)
+  api_doc(
+    "Start the timer from `handle_event` via [`push_event/3`](https://hexdocs.pm/phoenix_live_view/Phoenix.LiveView.html#push_event/3) (`timer_start`)."
+  )
 
   def start(socket, timer_id)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(timer_id) do
-    LiveView.push_event(socket, "timer_start", %{id: timer_id})
+    Commands.push(socket, "timer", :start, %{id: timer_id})
   end
 
-  api_doc(~S"""
-  Pause the timer from `phx-click`. Dispatches `corex:timer:pause`.
-
-  ```heex
-  <.action phx-click={Corex.Timer.pause("my-timer")}>Pause</.action>
-  <.timer id="my-timer" start_ms={60_000} class="timer"></.timer>
-  ```
-  """)
+  api_doc("Pause the timer from `phx-click`. Dispatches `corex:timer:pause`.")
 
   @spec pause(String.t()) :: Phoenix.LiveView.JS.t()
   @spec pause(Phoenix.LiveView.Socket.t(), String.t()) :: Phoenix.LiveView.Socket.t()
   def pause(timer_id) when is_binary(timer_id) do
-    JS.dispatch("corex:timer:pause", to: Selectors.css_id(timer_id), bubbles: false)
+    Commands.dispatch(timer_id, "timer", :pause, %{})
   end
 
-  api_doc(~S"""
-  Pause the timer from `handle_event` (`timer_pause`).
-
-  ```elixir
-  def handle_event("pause_timer", _params, socket) do
-    {:noreply, Corex.Timer.pause(socket, "my-timer")}
-  end
-  ```
-  """)
+  api_doc("Pause the timer from `handle_event` (`timer_pause`).")
 
   def pause(socket, timer_id)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(timer_id) do
-    LiveView.push_event(socket, "timer_pause", %{id: timer_id})
+    Commands.push(socket, "timer", :pause, %{id: timer_id})
   end
 
-  api_doc(~S"""
-  Resume the timer from `phx-click`. Dispatches `corex:timer:resume`.
-
-  ```heex
-  <.action phx-click={Corex.Timer.resume("my-timer")}>Resume</.action>
-  <.timer id="my-timer" start_ms={60_000} class="timer"></.timer>
-  ```
-  """)
+  api_doc("Resume the timer from `phx-click`. Dispatches `corex:timer:resume`.")
 
   @spec resume(String.t()) :: Phoenix.LiveView.JS.t()
   @spec resume(Phoenix.LiveView.Socket.t(), String.t()) :: Phoenix.LiveView.Socket.t()
   def resume(timer_id) when is_binary(timer_id) do
-    JS.dispatch("corex:timer:resume", to: Selectors.css_id(timer_id), bubbles: false)
+    Commands.dispatch(timer_id, "timer", :resume, %{})
   end
 
-  api_doc(~S"""
-  Resume the timer from `handle_event` (`timer_resume`).
-
-  ```elixir
-  def handle_event("resume_timer", _params, socket) do
-    {:noreply, Corex.Timer.resume(socket, "my-timer")}
-  end
-  ```
-  """)
+  api_doc("Resume the timer from `handle_event` (`timer_resume`).")
 
   def resume(socket, timer_id)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(timer_id) do
-    LiveView.push_event(socket, "timer_resume", %{id: timer_id})
+    Commands.push(socket, "timer", :resume, %{id: timer_id})
   end
 
-  api_doc(~S"""
-  Reset the timer from `phx-click`. Dispatches `corex:timer:reset`.
-
-  ```heex
-  <.action phx-click={Corex.Timer.reset("my-timer")}>Reset</.action>
-  <.timer id="my-timer" start_ms={60_000} class="timer"></.timer>
-  ```
-  """)
+  api_doc("Reset the timer from `phx-click`. Dispatches `corex:timer:reset`.")
 
   @spec reset(String.t()) :: Phoenix.LiveView.JS.t()
   @spec reset(Phoenix.LiveView.Socket.t(), String.t()) :: Phoenix.LiveView.Socket.t()
   def reset(timer_id) when is_binary(timer_id) do
-    JS.dispatch("corex:timer:reset", to: Selectors.css_id(timer_id), bubbles: false)
+    Commands.dispatch(timer_id, "timer", :reset, %{})
   end
 
-  api_doc(~S"""
-  Reset the timer from `handle_event` (`timer_reset`).
-
-  ```elixir
-  def handle_event("reset_timer", _params, socket) do
-    {:noreply, Corex.Timer.reset(socket, "my-timer")}
-  end
-  ```
-  """)
+  api_doc("Reset the timer from `handle_event` (`timer_reset`).")
 
   def reset(socket, timer_id)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(timer_id) do
-    LiveView.push_event(socket, "timer_reset", %{id: timer_id})
+    Commands.push(socket, "timer", :reset, %{id: timer_id})
   end
 
-  api_doc(~S"""
-  Restart the timer from `phx-click`. Dispatches `corex:timer:restart`.
-
-  ```heex
-  <.action phx-click={Corex.Timer.restart("my-timer")}>Restart</.action>
-  <.timer id="my-timer" start_ms={60_000} class="timer"></.timer>
-  ```
-  """)
+  api_doc("Restart the timer from `phx-click`. Dispatches `corex:timer:restart`.")
 
   @spec restart(String.t()) :: Phoenix.LiveView.JS.t()
   @spec restart(Phoenix.LiveView.Socket.t(), String.t()) :: Phoenix.LiveView.Socket.t()
   def restart(timer_id) when is_binary(timer_id) do
-    JS.dispatch("corex:timer:restart", to: Selectors.css_id(timer_id), bubbles: false)
+    Commands.dispatch(timer_id, "timer", :restart, %{})
   end
 
-  api_doc(~S"""
-  Restart the timer from `handle_event` (`timer_restart`).
-
-  ```elixir
-  def handle_event("restart_timer", _params, socket) do
-    {:noreply, Corex.Timer.restart(socket, "my-timer")}
-  end
-  ```
-  """)
+  api_doc("Restart the timer from `handle_event` (`timer_restart`).")
 
   def restart(socket, timer_id)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(timer_id) do
-    LiveView.push_event(socket, "timer_restart", %{id: timer_id})
+    Commands.push(socket, "timer", :restart, %{id: timer_id})
   end
 
-  api_doc(~S"""
-  Read machine state from `phx-click`. Dispatches `corex:timer:state`. Optional `respond_to:` `:server`, `:client`, or `:both`.
-
-  | | Reply | Payload |
-  | - | ----- | ------- |
-  | Server | `timer_state_response` | `%{"id" => id}` plus `running`, `paused`, `progressPercent`, `time`, `formattedTime` |
-  | Client | `timer-state` on the timer root | same fields in `detail` |
-
-  ```heex
-  <.action phx-click={Corex.Timer.state("my-timer")}>State</.action>
-  <.timer id="my-timer" start_ms={60_000} class="timer"></.timer>
-  ```
-
-  ```elixir
-  def handle_event("timer_state_response", %{"id" => _, "running" => running}, socket) do
-    {:noreply, assign(socket, :running, running)}
-  end
-  ```
-
-  ```javascript
-  document.getElementById("my-timer")?.addEventListener("timer-state", (e) => {
-    console.log(e.detail.running, e.detail.paused);
-  });
-  ```
-  """)
+  api_doc(
+    "Read machine state from `phx-click`. Dispatches `corex:timer:state`. Optional `respond_to:` `:server`, `:client`, or `:both`."
+  )
 
   @spec state(String.t()) :: Phoenix.LiveView.JS.t()
   @spec state(String.t(), keyword()) :: Phoenix.LiveView.JS.t()
   @spec state(Phoenix.LiveView.Socket.t(), String.t(), keyword()) :: Phoenix.LiveView.Socket.t()
   def state(timer_id, opts) when is_binary(timer_id) and is_list(opts) do
-    JS.dispatch("corex:timer:state",
-      to: Selectors.css_id(timer_id),
-      detail: respond_to_fields(opts),
-      bubbles: false
-    )
+    Commands.dispatch(timer_id, "timer", :state, respond_to_fields(opts))
   end
 
   def state(socket, timer_id)
@@ -767,29 +462,16 @@ defmodule Corex.Timer do
   api_doc("Same as [`state/2`](#state/2) with default `respond_to:`.")
   def state(timer_id) when is_binary(timer_id), do: state(timer_id, [])
 
-  api_doc(~S"""
-  Read machine state from `handle_event` (`timer_state`). Same replies as [`state/2`](#state/2); server-side only unless you also use [`state/2`](#state/2) for a client DOM reply.
-
-  | Reply | Payload |
-  | ----- | ------- |
-  | `timer_state_response` | `%{"id" => id}` plus `running`, `paused`, `progressPercent`, `time`, `formattedTime` |
-
-  ```elixir
-  def handle_event("read_state", _params, socket) do
-    {:noreply, Corex.Timer.state(socket, "my-timer")}
-  end
-
-  def handle_event("timer_state_response", %{"id" => _, "running" => running}, socket) do
-    {:noreply, assign(socket, :running, running)}
-  end
-  ```
-  """)
+  api_doc(
+    "Read machine state from `handle_event` (`timer_state`). Same replies as [`state/2`](#state/2); server-side only unless you also use [`state/2`](#state/2) for a client DOM reply."
+  )
 
   def state(socket, timer_id, opts)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(timer_id) and is_list(opts) do
-    LiveView.push_event(
+    Commands.push(
       socket,
-      "timer_state",
+      "timer",
+      :state,
       Map.merge(%{id: timer_id}, respond_to_fields(opts))
     )
   end
@@ -801,29 +483,29 @@ defmodule Corex.Timer do
   def timer_skeleton(assigns) do
     ~H"""
     <div id={@id} {@rest}>
-      <div {Connect.root(%Root{id: @id, dir: "ltr", orientation: "horizontal"})}>
-        <div {Connect.area(%Area{id: @id, dir: "ltr", orientation: "horizontal"})}>
-          <div {Connect.segment(%Segment{id: @id, type: "days", hidden: false})}>
-            <div {Connect.item(%Item{id: @id, type: "days", value: 0, dir: "ltr", orientation: "horizontal", hidden: false})}></div>
+      <div {Connect.root(%{id: @id, dir: "ltr", orientation: "horizontal"})}>
+        <div {Connect.area(%{id: @id, dir: "ltr", orientation: "horizontal"})}>
+          <div {Connect.segment(%{id: @id, type: "days", hidden: false})}>
+            <div {Connect.item(%{id: @id, type: "days", value: 0, dir: "ltr", orientation: "horizontal", hidden: false})}></div>
           </div>
-          <div {Connect.separator(%Separator{id: "timer:#{@id}:sep:0", dir: "ltr", orientation: "horizontal"})}>:</div>
-          <div {Connect.segment(%Segment{id: @id, type: "hours", hidden: false})}>
-            <div {Connect.item(%Item{id: @id, type: "hours", value: 0, dir: "ltr", orientation: "horizontal", hidden: false})}></div>
+          <div {Connect.separator(%{id: "timer:#{@id}:sep:0", dir: "ltr", orientation: "horizontal"})}>:</div>
+          <div {Connect.segment(%{id: @id, type: "hours", hidden: false})}>
+            <div {Connect.item(%{id: @id, type: "hours", value: 0, dir: "ltr", orientation: "horizontal", hidden: false})}></div>
           </div>
-          <div {Connect.separator(%Separator{id: "timer:#{@id}:sep:1", dir: "ltr", orientation: "horizontal"})}>:</div>
-          <div {Connect.segment(%Segment{id: @id, type: "minutes", hidden: false})}>
-            <div {Connect.item(%Item{id: @id, type: "minutes", value: 0, dir: "ltr", orientation: "horizontal", hidden: false})}></div>
+          <div {Connect.separator(%{id: "timer:#{@id}:sep:1", dir: "ltr", orientation: "horizontal"})}>:</div>
+          <div {Connect.segment(%{id: @id, type: "minutes", hidden: false})}>
+            <div {Connect.item(%{id: @id, type: "minutes", value: 0, dir: "ltr", orientation: "horizontal", hidden: false})}></div>
           </div>
-          <div {Connect.separator(%Separator{id: "timer:#{@id}:sep:2", dir: "ltr", orientation: "horizontal"})}>:</div>
-          <div {Connect.segment(%Segment{id: @id, type: "seconds", hidden: false})}>
-            <div {Connect.item(%Item{id: @id, type: "seconds", value: 0, dir: "ltr", orientation: "horizontal", hidden: false})}></div>
+          <div {Connect.separator(%{id: "timer:#{@id}:sep:2", dir: "ltr", orientation: "horizontal"})}>:</div>
+          <div {Connect.segment(%{id: @id, type: "seconds", hidden: false})}>
+            <div {Connect.item(%{id: @id, type: "seconds", value: 0, dir: "ltr", orientation: "horizontal", hidden: false})}></div>
           </div>
         </div>
-        <div {Connect.control(%Control{id: @id, dir: "ltr", orientation: "horizontal"})}>
-          <div data-scope="timer" data-part="action-trigger" aria-hidden="true"></div>
-          <div data-scope="timer" data-part="action-trigger" aria-hidden="true"></div>
-          <div data-scope="timer" data-part="action-trigger" aria-hidden="true"></div>
-          <div data-scope="timer" data-part="action-trigger" aria-hidden="true"></div>
+        <div {Connect.control(%{id: @id, dir: "ltr", orientation: "horizontal"})}>
+          <div data-timer-action-trigger aria-hidden="true"></div>
+          <div data-timer-action-trigger aria-hidden="true"></div>
+          <div data-timer-action-trigger aria-hidden="true"></div>
+          <div data-timer-action-trigger aria-hidden="true"></div>
         </div>
       </div>
     </div>

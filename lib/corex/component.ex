@@ -11,7 +11,8 @@ defmodule Corex.Component do
     put_data_dir_attr: 2,
     put_dir_attr_from_assigns: 2,
     put_data_dir_attr_from_assigns: 2,
-    visually_hidden_style: 0
+    visually_hidden_style: 0,
+    orientation: 1
   ]
 
   @list [
@@ -158,16 +159,6 @@ defmodule Corex.Component do
                   "When true with `field`, set invalid from visible changeset errors (default false)"
                 )
               )
-          )
-        end
-      )
-      |> maybe_attr(
-        :controlled,
-        except,
-        quote do
-          attr(:controlled, :boolean,
-            default: false,
-            doc: unquote(doc.(:controlled, "Whether the control is controlled"))
           )
         end
       )

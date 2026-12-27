@@ -28,8 +28,8 @@ defmodule Corex.ClipboardTest do
   describe "clipboard/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_clipboard/1, [])
-      assert html =~ ~r/data-scope="clipboard"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-clipboard-/
+      assert html =~ ~r/data-clipboard-root/
     end
 
     test "raises when no copy, copied, or trigger content" do
@@ -47,8 +47,8 @@ defmodule Corex.ClipboardTest do
     test "renders copy and copied surfaces when slots are used" do
       html = rendered_to_string(clipboard_copy_copied_slots(%{}))
 
-      assert html =~ ~r/data-part="copy"/
-      assert html =~ ~r/data-part="copied"/
+      assert html =~ ~r/data-clipboard-copy/
+      assert html =~ ~r/data-clipboard-copied/
       assert html =~ ~r/copy-x/
       assert html =~ ~r/copied-x/
     end
@@ -56,7 +56,7 @@ defmodule Corex.ClipboardTest do
     test "omits input when input is false" do
       html = rendered_to_string(clipboard_input_false(%{}))
 
-      refute html =~ ~r/data-part="input"/
+      refute html =~ ~r/data-clipboard-input/
     end
   end
 
@@ -79,8 +79,8 @@ defmodule Corex.ClipboardTest do
     test "returns root attributes" do
       assigns = %{id: "test-clipboard", dir: "ltr"}
       result = Connect.root(assigns)
-      assert result["id"] == "clipboard:test-clipboard"
-      assert result["data-scope"] == "clipboard"
+      assert result["id"] == "test-clipboard:root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
     end
   end
 
@@ -88,14 +88,14 @@ defmodule Corex.ClipboardTest do
     test "returns input attributes" do
       assigns = %{id: "test-clipboard", dir: "ltr", value: "copy-me"}
       result = Connect.input(assigns)
-      assert result["id"] == "clipboard:test-clipboard:input"
+      assert result["id"] == "test-clipboard:input"
       assert result["value"] == "copy-me"
     end
   end
 
   describe "Connect.props/1" do
     test "sets default value and omits controlled keys" do
-      assigns = %Corex.Clipboard.Anatomy.Props{
+      assigns = %{
         id: "x",
         value: "hello",
         timeout: nil,
@@ -108,9 +108,9 @@ defmodule Corex.ClipboardTest do
       }
 
       result = Connect.props(assigns)
-      assert result["data-default-value"] == "hello"
+      assert result["data-value"] == "hello"
       refute Map.has_key?(result, "data-controlled")
-      refute Map.has_key?(result, "data-value")
+      refute Map.has_key?(result, "data-default-value")
     end
   end
 
@@ -118,8 +118,8 @@ defmodule Corex.ClipboardTest do
     test "returns copy surface attributes" do
       assigns = %{id: "t", dir: "ltr", orientation: "horizontal"}
       result = Connect.copy_part(assigns)
-      assert result["data-part"] == "copy"
-      assert result["id"] == "clipboard:t:copy"
+      assert result["data-clipboard-copy"] != nil
+      assert result["id"] == "t:copy"
     end
   end
 
@@ -127,8 +127,8 @@ defmodule Corex.ClipboardTest do
     test "returns copied surface attributes" do
       assigns = %{id: "t", dir: "ltr", orientation: "horizontal"}
       result = Connect.copied_part(assigns)
-      assert result["data-part"] == "copied"
-      assert result["id"] == "clipboard:t:copied"
+      assert result["data-clipboard-copied"] != nil
+      assert result["id"] == "t:copied"
     end
   end
 end

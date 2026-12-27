@@ -58,7 +58,7 @@ defmodule E2eWeb.CollapsibleTest do
       session
       |> Collapsible.click_trigger_in_host("collapsible-events-server")
       |> Collapsible.wait_for_has(
-        css("#collapsible-events-log-server tr[data-part='row']"),
+        css("#collapsible-events-log-server tr[data-data-table-row]"),
         timeout: 10_000
       )
 

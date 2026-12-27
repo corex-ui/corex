@@ -1,0 +1,466 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "date-picker",
+  "package": "@zag-js/date-picker",
+  "generated": true,
+  "parts": {
+    "clearTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-date-picker-clear-trigger": "props",
+        "dir": "structure",
+        "hidden": "state",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:clear-trigger"
+    },
+    "content": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-align": "props",
+        "data-date-picker-content": "props",
+        "data-placement": "state",
+        "data-side": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "application"
+      },
+      "id": "{{id}}:content"
+    },
+    "control": {
+      "attrs": {
+        "data-date-picker-control": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-placeholder-shown": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:control"
+    },
+    "input": {
+      "attrs": {
+        "aria-invalid": "state",
+        "autocomplete": "structure",
+        "autocorrect": "structure",
+        "data-date-picker-input": "props",
+        "data-index": "props",
+        "data-invalid": "state",
+        "data-placeholder-shown": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "name": "structure",
+        "placeholder": "structure",
+        "readonly": "structure",
+        "required": "structure",
+        "spellcheck": "structure",
+        "value": "structure"
+      },
+      "id": "{{id}}:input:{{index}}"
+    },
+    "label": {
+      "attrs": {
+        "data-date-picker-label": "props",
+        "data-disabled": "state",
+        "data-index": "props",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "for": "structure",
+        "id": "structure"
+      },
+      "id": "{{id}}:label:{{index}}"
+    },
+    "monthSelect": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-date-picker-month-select": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "value": "structure"
+      },
+      "id": "{{id}}:month-select"
+    },
+    "nextTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-date-picker-next-trigger": "props",
+        "data-disabled": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:next:{{value}}"
+    },
+    "positioner": {
+      "attrs": {
+        "data-date-picker-positioner": "props",
+        "dir": "structure",
+        "style": "state"
+      },
+      "id": "{{id}}:positioner"
+    },
+    "presetTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-date-picker-preset-trigger": "props",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:preset-trigger"
+    },
+    "previousTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-date-picker-previous-trigger": "props",
+        "data-disabled": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:previous:{{value}}"
+    },
+    "rangeText": {
+      "attrs": {
+        "data-date-picker-range-text": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:range-text"
+    },
+    "root": {
+      "attrs": {
+        "data-date-picker-root": "props",
+        "data-disabled": "state",
+        "data-empty": "props",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-state": "state",
+        "dir": "structure"
+      },
+      "id": "{{id}}:root"
+    },
+    "table": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-label": "structure",
+        "aria-readonly": "state",
+        "data-columns": "props",
+        "data-date-picker-table": "props",
+        "data-view": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "grid"
+      },
+      "id": "{{id}}:table:{{value}}"
+    },
+    "tableBody": {
+      "attrs": {
+        "data-date-picker-table-body": "props",
+        "data-disabled": "state",
+        "data-view": "props"
+      },
+      "id": "{{id}}:table-body"
+    },
+    "tableCell": {
+      "attrs": {},
+      "note": "no getTableCellProps",
+      "id": "{{id}}:table-cell"
+    },
+    "tableCellTrigger": {
+      "attrs": {},
+      "note": "no getTableCellTriggerProps",
+      "id": "{{id}}:table-cell-trigger"
+    },
+    "tableHead": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-date-picker-table-head": "props",
+        "data-disabled": "state",
+        "data-view": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:table-head"
+    },
+    "tableHeader": {
+      "attrs": {
+        "data-date-picker-table-header": "props",
+        "data-disabled": "state",
+        "data-view": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:table-header"
+    },
+    "tableRow": {
+      "attrs": {
+        "aria-disabled": "state",
+        "data-date-picker-table-row": "props",
+        "data-disabled": "state",
+        "data-view": "props"
+      },
+      "id": "{{id}}:table-row"
+    },
+    "trigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-expanded": "state",
+        "aria-haspopup": "structure",
+        "aria-label": "structure",
+        "data-align": "props",
+        "data-date-picker-trigger": "props",
+        "data-placeholder-shown": "props",
+        "data-placement": "state",
+        "data-side": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "aria-expanded": "false",
+        "aria-haspopup": "grid",
+        "type": "button"
+      },
+      "id": "{{id}}:trigger"
+    },
+    "view": {
+      "attrs": {
+        "data-date-picker-view": "props",
+        "data-view": "props",
+        "hidden": "state"
+      },
+      "id": "{{id}}:view"
+    },
+    "viewControl": {
+      "attrs": {
+        "data-date-picker-view-control": "props",
+        "data-view": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:view-control"
+    },
+    "viewTrigger": {
+      "attrs": {
+        "aria-description": "state",
+        "data-date-picker-view-trigger": "props",
+        "data-disabled": "state",
+        "data-view": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:view:{{value}}"
+    },
+    "yearSelect": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-date-picker-year-select": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "value": "structure"
+      },
+      "id": "{{id}}:year-select"
+    }
+  },
+  "props": {
+    "allowOutsideDaySelection": {
+      "attr": "allowOutsideDaySelection",
+      "kind": "boolean",
+      "assign": "allow_outside_day_selection",
+      "default": false
+    },
+    "allowUnavailableInRange": {
+      "attr": "allowUnavailableInRange",
+      "kind": "boolean",
+      "assign": "allow_unavailable_in_range",
+      "default": false
+    },
+    "closeOnSelect": {
+      "attr": "closeOnSelect",
+      "kind": "boolean",
+      "assign": "close_on_select",
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "fixedWeeks": {
+      "attr": "fixedWeeks",
+      "kind": "boolean",
+      "assign": "fixed_weeks",
+      "default": false
+    },
+    "focusedValue": {
+      "attr": "focusedValue",
+      "kind": "string",
+      "assign": "focused_value",
+      "defaultAttr": "defaultFocusedValue",
+      "control": true
+    },
+    "inline": {
+      "attr": "inline",
+      "kind": "boolean",
+      "assign": "inline",
+      "default": false
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "locale": {
+      "attr": "locale",
+      "kind": "string",
+      "assign": "locale"
+    },
+    "maxSelectedDates": {
+      "attr": "maxSelectedDates",
+      "kind": "number",
+      "assign": "max_selected_dates",
+      "default": 0
+    },
+    "maxView": {
+      "attr": "maxView",
+      "kind": "string",
+      "assign": "max_view"
+    },
+    "minView": {
+      "attr": "minView",
+      "kind": "string",
+      "assign": "min_view"
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "numOfMonths": {
+      "attr": "numOfMonths",
+      "kind": "number",
+      "assign": "num_of_months",
+      "default": 0
+    },
+    "open": {
+      "attr": "open",
+      "kind": "boolean",
+      "assign": "open",
+      "defaultAttr": "defaultOpen",
+      "control": true,
+      "default": false
+    },
+    "openOnClick": {
+      "attr": "openOnClick",
+      "kind": "boolean",
+      "assign": "open_on_click",
+      "default": false
+    },
+    "parentId": {
+      "attr": "parentId",
+      "kind": "string",
+      "assign": "parent_id"
+    },
+    "placeholder": {
+      "attr": "placeholder",
+      "kind": "string",
+      "assign": "placeholder"
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "required": {
+      "attr": "required",
+      "kind": "boolean",
+      "assign": "required",
+      "default": false
+    },
+    "selectionMode": {
+      "attr": "selectionMode",
+      "kind": "string",
+      "assign": "selection_mode"
+    },
+    "showWeekNumbers": {
+      "attr": "showWeekNumbers",
+      "kind": "boolean",
+      "assign": "show_week_numbers",
+      "default": false
+    },
+    "startOfWeek": {
+      "attr": "startOfWeek",
+      "kind": "number",
+      "assign": "start_of_week",
+      "default": 0
+    },
+    "timeZone": {
+      "attr": "timeZone",
+      "kind": "string",
+      "assign": "time_zone"
+    },
+    "value": {
+      "attr": "value",
+      "kind": "stringList",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true,
+      "default": []
+    },
+    "view": {
+      "attr": "view",
+      "kind": "string",
+      "assign": "view",
+      "defaultAttr": "defaultView",
+      "control": true
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    }
+  }
+}

@@ -127,41 +127,6 @@ defmodule E2eWeb.Demos.FileUploadDemo do
     """
   end
 
-  def anatomy_multipart_code do
-    ~S"""
-    <.form for={@form} action={~p"/file-upload/form"} method="post" multipart>
-      <input type="hidden" name="file_upload_changeset[_sent]" value="1" />
-      <.file_upload field={@form[:attachment]} class="file-upload">
-        <:label>Attachment</:label>
-        <:close>
-          <.heroicon name="hero-x-mark" />
-        </:close>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.file_upload>
-      <.action type="submit" class="button ui-accent w-full">Submit</.action>
-    </.form>
-    """
-  end
-
-  def live_form_with_submit_code do
-    ~S"""
-    <form phx-change="validate" phx-submit="save"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.file_upload_live upload={@uploads.attachment} upload_name={:attachment} class="file-upload">
-        <:label>Attachment</:label>
-        <:close>
-          <.heroicon name="hero-x-mark" />
-        </:close>
-      </.file_upload_live>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </form>
-    """
-  end
-
   def form_ecto do
     ~S"""
     defmodule MyApp.Form.FileUploadForm do
@@ -257,34 +222,6 @@ defmodule E2eWeb.Demos.FileUploadDemo do
     """
   end
 
-  def form_changeset_heex do
-    ~S"""
-    <.form for={@form} action={~p"/file-upload/form"} method="post" multipart
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <input type="hidden" name="file_upload_changeset[_sent]" value="1" />
-      <.file_upload field={@form[:attachment]} class="file-upload">
-        <:label>Attachment</:label>
-        <:close>
-          <.heroicon name="hero-x-mark" />
-        </:close>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.file_upload>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </.form>
-    """
-  end
-
-  def form_changeset_elixir do
-    ~S"""
-    changeset = MyApp.Form.FileUploadForm.changeset(%MyApp.Form.FileUploadForm{}, %{})
-    to_form(changeset, as: :file_upload_changeset, id: "file-upload-changeset-form")
-    """
-  end
-
   def form_validate_heex do
     ~S"""
     <.form for={@form} action={~p"/file-upload/form"} method="post" multipart
@@ -343,35 +280,6 @@ defmodule E2eWeb.Demos.FileUploadDemo do
   end
 
   def form_native_elixir, do: form_doc_controller_native_elixir()
-
-  attr(:form, :any, required: true)
-
-  def form_preview_controller_changeset(assigns) do
-    ~H"""
-    <.form
-      for={@form}
-      action={~p"/file-upload/form"}
-      method="post"
-      multipart
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <input type="hidden" name="file_upload_changeset[_sent]" value="1" />
-      <.file_upload id="file-upload-cs-field" field={@form[:attachment]} class="file-upload">
-        <:label>Attachment</:label>
-        <:close>
-          <.heroicon name="hero-x-mark" />
-        </:close>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.file_upload>
-      <.action type="submit" id="file-upload-cs-submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
 
   attr(:form, :any, required: true)
 
@@ -590,93 +498,6 @@ defmodule E2eWeb.Demos.FileUploadDemo do
       "fu_ev_client",
       ~S|%{"id" => id, "acceptedCount" => c, "rejectedCount" => r} = params|
     )
-  end
-
-  def form_live_upload_heex do
-    ~S"""
-    <form phx-change="validate" phx-submit="save"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.file_upload_live upload={@uploads.attachment} upload_name={:attachment}>
-        <:label>Attachment</:label>
-        <:close>
-          <.heroicon name="hero-x-mark" />
-        </:close>
-      </.file_upload_live>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </form>
-    """
-  end
-
-  def form_live_upload_file do
-    ~S"""
-    allow_upload(socket, :attachment,
-      accept: ~W(.jpg .jpeg .png .gif .webp .pdf .txt),
-      max_entries: 3,
-      max_file_size: 8_000_000
-    )
-    """
-  end
-
-  def form_live_upload_elixir do
-    ~S"""
-    def mount(_params, _session, socket) do
-      {:ok,
-       socket
-       |> allow_upload(:attachment,
-         accept: ~W(.jpg .jpeg .png .gif .webp .pdf .txt),
-         max_entries: 3,
-         max_file_size: 8_000_000
-       )}
-    end
-
-    def handle_event("validate", _params, socket), do: {:noreply, socket}
-
-    def handle_event("save", _params, socket) do
-      _results =
-        consume_uploaded_entries(socket, :attachment, fn %{path: path}, entry ->
-          File.rm!(path)
-          {:ok, entry.client_name}
-        end)
-
-      {:noreply, socket}
-    end
-
-    def handle_event("file_upload_live_cancel", params, socket) do
-      {:noreply, Corex.FileUploadLive.cancel_upload_from_params(socket, :attachment, params)}
-    end
-    """
-  end
-
-  def form_live_upload_code_tabs do
-    [
-      %{value: "heex", label: "Heex", language: :heex, code: form_live_upload_heex()},
-      %{value: "elixir", label: "Elixir", language: :elixir, code: form_live_upload_elixir()},
-      %{value: "file", label: "File", language: :elixir, code: form_live_upload_file()}
-    ]
-  end
-
-  def form_changeset_code_tabs do
-    [
-      %{value: "heex", label: "Heex", language: :heex, code: form_changeset_heex()},
-      %{value: "elixir", label: "Elixir", language: :elixir, code: form_changeset_elixir()},
-      %{value: "ecto", label: "Ecto", language: :elixir, code: form_ecto()}
-    ]
-  end
-
-  def form_validate_code_tabs do
-    [
-      %{value: "heex", label: "Heex", language: :heex, code: form_validate_heex()},
-      %{value: "elixir", label: "Elixir", language: :elixir, code: form_validate_elixir()},
-      %{value: "ecto", label: "Ecto", language: :elixir, code: form_ecto()}
-    ]
-  end
-
-  def form_native_code_tabs do
-    [
-      %{value: "heex", label: "Heex", language: :heex, code: form_native_heex()},
-      %{value: "ecto", label: "Ecto", language: :elixir, code: form_ecto()}
-    ]
   end
 
   attr(:form, :any, required: true)

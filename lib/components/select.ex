@@ -1,13 +1,8 @@
 defmodule Corex.Select do
   @moduledoc ~S'''
   Select for Phoenix LiveView forms and navigation. Behavior follows [Zag.js Select](https://zagjs.com/components/react/select).
+
   ## Anatomy
-
-  <!-- tabs-open -->
-
-  The placeholder text comes from the `translation` attribute (default English `"Select"` is passed through the host Phoenix gettext backend at render time when unchanged). Pass `translation={%Select.Translation{placeholder: …}}` to customize.
-
-  ### Minimal
 
   ```heex
   <.select
@@ -27,531 +22,8 @@ defmodule Corex.Select do
   </.select>
   ```
 
-  ### Grouped
-
-  ```heex
-  <.select
-    class="select"
-    items={Corex.List.new([
-      %{label: "France", value: "fra", group: "Europe"},
-      %{label: "Belgium", value: "bel", group: "Europe"},
-      %{label: "Germany", value: "deu", group: "Europe"},
-      %{label: "Netherlands", value: "nld", group: "Europe"},
-      %{label: "Switzerland", value: "che", group: "Europe"},
-      %{label: "Austria", value: "aut", group: "Europe"},
-      %{label: "Japan", value: "jpn", group: "Asia"},
-      %{label: "China", value: "chn", group: "Asia"},
-      %{label: "South Korea", value: "kor", group: "Asia"},
-      %{label: "Thailand", value: "tha", group: "Asia"},
-      %{label: "USA", value: "usa", group: "North America"},
-      %{label: "Canada", value: "can", group: "North America"},
-      %{label: "Mexico", value: "mex", group: "North America"}
-    ])}
-  >
-    <:trigger>
-      <.heroicon name="hero-chevron-down" />
-    </:trigger>
-  </.select>
-  ```
-
-  ### Custom
-
-  This example requires the installation of [Flagpack](https://hex.pm/packages/flagpack) to display the use of custom item rendering.
-  ```heex
-  <.select
-    class="select"
-    items={Corex.List.new([
-      %{label: "France", value: "fra"},
-      %{label: "Belgium", value: "bel"},
-      %{label: "Germany", value: "deu"},
-      %{label: "Netherlands", value: "nld"},
-      %{label: "Switzerland", value: "che"},
-      %{label: "Austria", value: "aut"}
-    ])}
-  >
-    <:label>
-      Country of residence
-    </:label>
-    <:item :let={item}>
-      <% Code.ensure_loaded!(Flagpack) %>
-      <Flagpack.flag name={String.to_existing_atom(to_string(item.value))} />
-      {item.label}
-    </:item>
-    <:trigger>
-      <.heroicon name="hero-chevron-down" />
-    </:trigger>
-    <:item_indicator>
-      <.heroicon name="hero-check" />
-    </:item_indicator>
-  </.select>
-  ```
-
-  ### Custom Grouped
-
-  This example requires the installation of [Flagpack](https://hex.pm/packages/flagpack) to display the use of custom item rendering.
-  ```heex
-  <.select
-    class="select"
-    items={Corex.List.new([
-      %{label: "France", value: "fra", group: "Europe"},
-      %{label: "Belgium", value: "bel", group: "Europe"},
-      %{label: "Germany", value: "deu", group: "Europe"},
-      %{label: "Japan", value: "jpn", group: "Asia"},
-      %{label: "China", value: "chn", group: "Asia"},
-      %{label: "South Korea", value: "kor", group: "Asia"}
-    ])}
-  >
-    <:item :let={item}>
-      <% Code.ensure_loaded!(Flagpack) %>
-      <Flagpack.flag name={String.to_existing_atom(to_string(item.value))} />
-      {item.label}
-    </:item>
-    <:trigger>
-      <.heroicon name="hero-chevron-down" />
-    </:trigger>
-    <:item_indicator>
-      <.heroicon name="hero-check" />
-    </:item_indicator>
-  </.select>
-  ```
-
-  <!-- tabs-close -->
-
-  ## Patterns
-
-  <!-- tabs-open -->
-
-  ### Navigation
-
-  Set `redirect` on the component so the first selected value is used as the destination URL.
-  Per item, choose the navigation kind explicitly via the item's `:redirect` field:
-
-    * `:href` (default) - full page redirect via `window.location` (safe everywhere)
-    * `:patch` - LiveView `js().patch(url)` (caller asserts: same LV mount + matching live route)
-    * `:navigate` - LiveView `js().navigate(url)` (caller asserts: another LV in the same `live_session`)
-    * `false` - disable redirect for this item (e.g. let your `on_value_change` server handler decide)
-
-  Set `new_tab: true` on an item to open its destination in a new tab via `window.open`.
-  An item may also set `:to` to override the destination (defaults to the item id).
-
-  Build items with `Corex.List.new/1`. When `redirect` is true, the client runs **single-select in Zag** even if `multiple` is set on the component.
-
-  ### Controller
-
-  When not connected to LiveView, the hook always performs a full page redirect via `window.location`.
-
-  ```heex
-  <.select
-    class="select"
-    redirect
-    translation={%Corex.Select.Translation{placeholder: "Go to"}}
-    items={Corex.List.new([
-      %{label: "Account", id: ~p"/account"},
-      %{label: "Settings", id: ~p"/settings"}
-    ])}
-  >
-    <:trigger>
-      <.heroicon name="hero-chevron-down" />
-    </:trigger>
-  </.select>
-  ```
-
-  ### LiveView
-
-  When connected to LiveView, use `on_value_change` and redirect in the callback. The payload includes `value` (list); use `Enum.at(value, 0)` for the destination.
-
-  ```elixir
-  defmodule MyAppWeb.NavLive do
-    use MyAppWeb, :live_view
-
-    def handle_event("nav_change", %{"value" => value}, socket) do
-      path = Enum.at(value, 0) || ~p"/"
-      {:noreply, push_navigate(socket, to: path)}
-    end
-
-    def render(assigns) do
-      ~H"""
-      <.select
-        id="nav-select"
-        class="select"
-        redirect
-        on_value_change="nav_change"
-        translation={%Corex.Select.Translation{placeholder: "Go to"}}
-        items={Corex.List.new([
-          %{label: "Account", id: ~p"/account"},
-          %{label: "Settings", id: ~p"/settings"}
-        ])}
-      >
-        <:trigger>
-          <.heroicon name="hero-chevron-down" />
-        </:trigger>
-      </.select>
-      """
-    end
-  end
-  ```
-
-  ### Dynamic items
-
-  Grow or shrink options at runtime by updating a list assign and passing `Corex.List.new(@items)` as `items`. Select options are rebuilt from props after morph (not a LiveView stream consumer); use `Phoenix.LiveView.stream/3` only with components that render `@streams.*` (for example `data_table`).
-
-  ```heex
-  <.select class="select" items={Corex.List.new(@items)}>
-    <:label>Country</:label>
-    <:trigger>
-      <.heroicon name="hero-chevron-down" class="icon" />
-    </:trigger>
-  </.select>
-  ```
-
-  <!-- tabs-close -->
-
-  ## Form
-
-  When using with Phoenix forms, set the form `id` in `to_form/2` (for example `to_form(changeset, as: :name, id: "my-form")`) and use `<.form for={@form}>`.
-
-  For cross-cutting invalid styling and error presentation, see the [Forms](forms.html) guide. With `field={@form[:…]}`, pass `auto_invalid` for alert borders from visible errors, or `invalid={true}` to force the alert state.
-
-  ### Multiple selection and `{:array, :string}` fields
-
-  With `multiple` and `field={f[:tags]}`, the hidden native `<select>` submits list params (`post[tags][]`), matching Phoenix's multi-select convention:
-
-  ```elixir
-  %{"post" => %{"tags" => ["option1", "option2"]}}
-  ```
-
-  Pair with `field :tags, {:array, :string}` in your schema. Single-select forms still submit one scalar through the hidden `value-input`.
-
-  ```heex
-  <.select
-    field={@form[:tags]}
-    class="select"
-    multiple
-    controlled
-    items={Corex.List.new([
-      %{label: "Option 1", value: "option1"},
-      %{label: "Option 2", value: "option2"}
-    ])}
-    translation={%Corex.Select.Translation{placeholder: "Choose tags"}}
-  >
-    <:label>Tags</:label>
-    <:trigger><.heroicon name="hero-chevron-down" /></:trigger>
-    <:error :let={msg}>
-      <.heroicon name="hero-exclamation-circle" class="icon" />
-      {msg}
-    </:error>
-  </.select>
-  ```
-
-  For **free-form** tags (not limited to `items`), use [`Corex.TagsInput`](Corex.TagsInput.html) with the same `{:array, :string}` field type.
-
-  ### Controller
-
-  Build the form from an Ecto changeset:
-
-  ```elixir
-  def form_page(conn, _params) do
-    form =
-      %MyApp.Form.SelectForm{}
-      |> MyApp.Form.SelectForm.changeset(%{})
-      |> Phoenix.Component.to_form(as: :select_form, id: "select-form")
-    render(conn, :form_page, form: form)
-  end
-  ```
-
-  ```heex
-  <.form :let={f} for={@form} action={@action} method="post">
-    <.select
-      field={f[:country]}
-      class="select"
-      translation={%Corex.Select.Translation{placeholder: "Select a country"}}
-      items={Corex.List.new([
-        %{label: "France", value: "fra", disabled: true},
-        %{label: "Belgium", value: "bel"},
-        %{label: "Germany", value: "deu"},
-        %{label: "Netherlands", value: "nld"},
-        %{label: "Switzerland", value: "che"},
-        %{label: "Austria", value: "aut"}
-      ])}
-    >
-      <:label>Your country of residence</:label>
-      <:trigger>
-        <.heroicon name="hero-chevron-down" />
-      </:trigger>
-      <:error :let={msg}>
-        <.heroicon name="hero-exclamation-circle" class="icon" />
-        {msg}
-      </:error>
-    </.select>
-    <button type="submit">Submit</button>
-  </.form>
-  ```
-
-  ### Live View
-
-  When using in a Live view you must add controlled mode. Prefer building the form from an Ecto changeset (see "With Ecto changeset" below).
-
-  ### With Ecto changeset
-
-  When using Ecto changeset for validation and inside a Live view you must enable the controlled mode.
-
-  This allows the Live View to be the source of truth and the component to be in sync accordingly.
-
-  First create your schema and changeset:
-
-  ```elixir
-  defmodule MyApp.Accounts.User do
-    use Ecto.Schema
-    import Ecto.Changeset
-
-    schema "users" do
-      field :name, :string
-      field :country, :string
-      timestamps(type: :utc_datetime)
-    end
-
-    def changeset(user, attrs) do
-      user
-      |> cast(attrs, [:name, :country])
-      |> validate_required([:name, :country])
-    end
-  end
-  ```
-
-  ```elixir
-  defmodule MyAppWeb.UserLive do
-    use MyAppWeb, :live_view
-    alias MyApp.Accounts.User
-
-    def mount(_params, _session, socket) do
-      {:ok, assign(socket, :form, to_form(User.changeset(%User{}, %{})))}
-    end
-
-    def handle_event("validate", %{"user" => user_params}, socket) do
-      changeset = User.changeset(%User{}, user_params)
-      {:noreply, assign(socket, form: to_form(changeset, action: :validate))}
-    end
-
-    def render(assigns) do
-      ~H"""
-      <.form for={@form} phx-change="validate">
-        <.select
-          field={@form[:country]}
-          class="select"
-          controlled
-          translation={%Corex.Select.Translation{placeholder: "Select a country"}}
-          items={Corex.List.new([
-            %{label: "France", value: "fra"},
-            %{label: "Belgium", value: "bel"},
-            %{label: "Germany", value: "deu"}
-          ])}
-        >
-          <:label>Your country of residence</:label>
-          <:trigger>
-            <.heroicon name="hero-chevron-down" />
-          </:trigger>
-          <:error :let={msg}>
-            <.heroicon name="hero-exclamation-circle" class="icon" />
-            {msg}
-          </:error>
-        </.select>
-      </.form>
-      """
-    end
-  end
-  ```
-
-  ## API
-
-  Requires a stable `id` on `<.select>`.
-
-  | Function | Action | Returns |
-  | -------- | ------ | ------- |
-  | [`set_value/2`](#set_value/2) | Set selection (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_value/3`](#set_value/3) | Set selection (server) | `socket` |
-  | [`set_open/2`](#set_open/2) | Open or close menu (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_open/3`](#set_open/3) | Open or close menu (server) | `socket` |
-
-  <!-- tabs-open -->
-
-  ### set_value
-
-  ```heex
-  <.action phx-click={Corex.Select.set_value("select-api-bind", ["fra"])} class="button ui-size-sm">France</.action>
-  <.select id="select-api-bind" class="select" items={
-    Corex.List.new([
-      %{label: "France", value: "fra"},
-      %{label: "Belgium", value: "bel"},
-      %{label: "Germany", value: "deu"}
-    ])
-  }>
-    <:trigger><.heroicon name="hero-chevron-down" /></:trigger>
-  </.select>
-  ```
-
-  ```elixir
-  def handle_event("select_api_set_value", _, socket) do
-    {:noreply, Corex.Select.set_value(socket, "select-api-srv", ["fra"])}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ## Events
-
-  ### Server events
-
-  | Event | When | Payload |
-  | ----- | ---- | ------- |
-  | `on_value_change="select_value_changed"` | Selection changes | `%{"id" => id, "value" => values, "path" => path, "items" => items}` |
-
-  <!-- tabs-open -->
-
-  ### on_value_change
-
-  ```heex
-  <.select
-    class="select"
-    items={Corex.List.new([
-      %{label: "France", value: "fra"},
-      %{label: "Belgium", value: "bel"},
-      %{label: "Germany", value: "deu"}
-    ])}
-    on_value_change="select_value_changed"
-  >
-    <:trigger><.heroicon name="hero-chevron-down" /></:trigger>
-  </.select>
-  ```
-
-  ```elixir
-  def handle_event("select_value_changed", %{"value" => value}, socket) do
-    {:noreply, assign(socket, :selected, value)}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ### Client events
-
-  | Event | When | `event.detail` |
-  | ----- | ---- | -------------- |
-  | `on_value_change_client="select-value-changed"` | Selection changes | `id`, `value`, `items` |
-
-  <!-- tabs-open -->
-
-  ### on_value_change_client
-
-  ```heex
-  <.select
-    id="select-events-client"
-    class="select"
-    items={Corex.List.new([
-      %{label: "France", value: "fra"},
-      %{label: "Belgium", value: "bel"},
-      %{label: "Germany", value: "deu"}
-    ])}
-    on_value_change_client="select-value-changed"
-  >
-    <:trigger><.heroicon name="hero-chevron-down" /></:trigger>
-  </.select>
-  ```
-
-  ```javascript
-  document.getElementById("select-events-client")?.addEventListener("select-value-changed", (e) => {
-    console.log(e.detail);
-  });
-  ```
-
-  <!-- tabs-close -->
-
-  ## Style
-
-  Target parts with `data-scope` and `data-part`:
-
-  ```css
-  [data-scope="select"][data-part="root"] {}
-  [data-scope="select"][data-part="control"] {}
-  [data-scope="select"][data-part="label"] {}
-  [data-scope="select"][data-part="input"] {}
-  [data-scope="select"][data-part="error"] {}
-  [data-scope="select"][data-part="trigger"] {}
-  [data-scope="select"][data-part="item-group"] {}
-  [data-scope="select"][data-part="item-group-label"] {}
-  [data-scope="select"][data-part="item"] {}
-  [data-scope="select"][data-part="item-text"] {}
-  [data-scope="select"][data-part="item-indicator"] {}
-  ```
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  Stack modifiers on `<.select class="select ...">`. Combine axes, for example `select ui-accent ui-size-lg` or `select ui-info ui-solid`.
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Variant** (`ui-solid`), **Size** (`ui-size-sm` … `ui-size-xl`), **Radius** (`ui-rounded-*`), **Max height** (`ui-max-height-*` on the host; clamps content). See the [modifier guide](modifiers.html).
-
-  Semantic modifiers set palette variables on the trigger. Variant modifiers control trigger surface treatment. Default is subtle; add `ui-solid` for a filled trigger. Selected menu items still use the semantic palette.
-
-  <!-- tabs-open -->
-
-  ### Semantic
-
-  Palette variables for select ink and fill. Does not change surface treatment by itself.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `select` |
-  | Accent | `select ui-accent` |
-  | Brand | `select ui-brand` |
-  | Alert | `select ui-alert` |
-  | Success | `select ui-success` |
-  | Info | `select ui-info` |
-
-  ### Variant
-
-  Visual treatment of the trigger surface. Combine with a semantic modifier for palette-driven ink and fill.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Subtle (default) | `select` or `select ui-accent` |
-  | Solid | `select ui-accent ui-solid` |
-
-  ### Size
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | SM | `select ui-size-sm` |
-  | MD | `select ui-size-md` |
-  | LG | `select ui-size-lg` |
-  | XL | `select ui-size-xl` |
-
-  ### Max height
-
-  Opt-in clamp on the dropdown content. Example: `select ui-max-height-xs`.
-
-  ### Rounded
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | None | `select ui-rounded-none` |
-  | SM | `select ui-rounded-sm` |
-  | MD | `select ui-rounded-md` |
-  | LG | `select ui-rounded-lg` |
-  | XL | `select ui-rounded-xl` |
-  | Full | `select ui-rounded-full` |
-
-  ### Max width
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | SM | `select max-w-sm` |
-  | MD | `select max-w-md` |
-  | LG | `select max-w-lg` |
-  | XL | `select max-w-xl` |
-
-  <!-- tabs-close -->
+  Events, forms, API, and styling live in the [select guide](components/select.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
 
@@ -562,23 +34,6 @@ defmodule Corex.Select do
   import Corex.Api.Doc
 
   import Corex.Component, only: [form_control_attrs: 1]
-
-  alias Corex.Select.Anatomy.{
-    Content,
-    Control,
-    HiddenSelect,
-    Item,
-    ItemGroup,
-    ItemGroupLabel,
-    ItemIndicator,
-    ItemText,
-    Label,
-    Positioner,
-    Props,
-    Root,
-    Trigger,
-    ValueInput
-  }
 
   alias Corex.Select.Connect
 
@@ -604,7 +59,7 @@ defmodule Corex.Select do
   attr(:form_field, :boolean, default: false, doc: false)
   attr(:field_used, :boolean, default: false, doc: false)
 
-  attr(:value, :list, default: [], doc: "The value of the select")
+  attr(:value, :list, default: nil, doc: "The value of the select")
   attr(:close_on_select, :boolean, default: true, doc: "Whether to close the select on select")
 
   attr(:dir, :string,
@@ -720,66 +175,62 @@ defmodule Corex.Select do
     {Corex.Hook.loading()}
     {@rest}
     {@connect_props}>
-      <div {Connect.mounted_root(%Root{id: @id, invalid: @invalid, read_only: @read_only, orientation: @orientation, dir: @dir})}>
-
-      <input
-        {Connect.mounted_value_input(%ValueInput{id: @id, dir: @dir, orientation: @orientation})}
-        name={@value_input_name}
-        value={@value_for_hidden_input}
-      />
+      <div {Connect.root(%{id: @id, invalid: @invalid, read_only: @read_only, orientation: @orientation, dir: @dir})}>
 
       <select
-        {Connect.mounted_hidden_select(%HiddenSelect{id: @id, dir: @dir, orientation: @orientation})}
+        {Connect.hidden_select(%{id: @id, dir: @dir, orientation: @orientation})}
         name={@hidden_select_name}
         multiple={@multiple}
       >
         {Phoenix.HTML.Form.options_for_select(@options_with_prompt, @selected_for_options)}
       </select>
 
-        <div :if={!Enum.empty?(@label)} class={Map.get(Enum.at(@label, 0), :class, nil)} {Connect.mounted_label(%Label{id: @id, invalid: @invalid, read_only: @read_only, required: @required, disabled: @disabled, dir: @dir, orientation: @orientation})}>
+        <div :if={!Enum.empty?(@label)} class={Map.get(Enum.at(@label, 0), :class, nil)} {Connect.label(%{id: @id, invalid: @invalid, read_only: @read_only, required: @required, disabled: @disabled, dir: @dir, orientation: @orientation})}>
           {render_slot(@label)}
         </div>
-        <div {Connect.mounted_control(%Control{id: @id, invalid: @invalid, dir: @dir, disabled: @disabled, orientation: @orientation})}>
-          <button {Connect.mounted_trigger(%Trigger{id: @id, invalid: @invalid, dir: @dir, disabled: @disabled, orientation: @orientation})} :if={!Enum.empty?(@trigger)} aria-label={@selected_label}>
-            <span {Connect.mounted_item_text(%ItemText{id: @id, value: "value-label", orientation: @orientation})}>
+        <div {Connect.control(%{id: @id, invalid: @invalid, dir: @dir, disabled: @disabled, orientation: @orientation})}>
+          <button {Connect.trigger(%{id: @id, invalid: @invalid, dir: @dir, disabled: @disabled, orientation: @orientation})} :if={!Enum.empty?(@trigger)} aria-label={@selected_label}>
+            <span {Connect.item_text(%{id: @id, value: "value-label", orientation: @orientation})}>
               {@selected_label}
             </span>
             {render_slot(@trigger)}
           </button>
         </div>
         <Corex.Component.Errors.field_errors scope="select" errors={@errors} error={@error} />
-        <div {Connect.mounted_positioner(%Positioner{id: @id, dir: @dir, orientation: @orientation})}>
-          <ul {Connect.mounted_content(%Content{id: @id, dir: @dir, orientation: @orientation})}>
-            <li :if={@has_groups} :for={{group, group_items} <- @grouped_items} {Connect.mounted_item_group(%ItemGroup{id: @id, group_id: group || "default", dir: @dir, orientation: @orientation})}>
-              <div :if={group} {Connect.mounted_item_group_label(%ItemGroupLabel{id: @id, group_id: group, dir: @dir, orientation: @orientation})}>
+        <div {Connect.positioner(%{id: @id, dir: @dir, orientation: @orientation})}>
+          <div {Connect.content(%{id: @id, dir: @dir, orientation: @orientation})}>
+            <ul {Connect.list(%{id: @id, dir: @dir, orientation: @orientation})}>
+            <li :if={@has_groups} :for={{group, group_items} <- @grouped_items} {Connect.item_group(%{id: @id, group_id: group || "default", dir: @dir, orientation: @orientation})}>
+              <div :if={group} {Connect.item_group_label(%{id: @id, group_id: group, dir: @dir, orientation: @orientation})}>
                 {group}
               </div>
               <ul>
-                <li :for={item <- group_items} phx-mounted={Connect.ignore_item(%Item{id: @id, value: to_string(Map.fetch!(item, :value)), dir: @dir, orientation: @orientation})} {Connect.item(%Item{id: @id, value: to_string(Map.fetch!(item, :value)), dir: @dir, orientation: @orientation, to: Map.get(item, :to), redirect: Map.get(item, :redirect), new_tab: Map.get(item, :new_tab, false)})}>
-                  <span :if={!Enum.empty?(@item)} {Connect.mounted_item_text(%ItemText{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
+                <li :for={item <- group_items} {Connect.item(%{id: @id, value: to_string(Map.fetch!(item, :value)), dir: @dir, orientation: @orientation, to: Map.get(item, :to), redirect: Map.get(item, :redirect), new_tab: Map.get(item, :new_tab, false)})}>
+                  <span :if={!Enum.empty?(@item)} {Connect.item_text(%{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
                     {render_slot(@item, item)}
                   </span>
-                  <span :if={Enum.empty?(@item)} {Connect.mounted_item_text(%ItemText{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
+                  <span :if={Enum.empty?(@item)} {Connect.item_text(%{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
                     {item.label}
                   </span>
-                  <span :if={!Enum.empty?(@item_indicator)} {Connect.mounted_item_indicator(%ItemIndicator{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
+                  <span :if={!Enum.empty?(@item_indicator)} {Connect.item_indicator(%{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
                     {render_slot(@item_indicator)}
                   </span>
                 </li>
               </ul>
             </li>
-            <li :if={!@has_groups} :for={item <- @items} phx-mounted={Connect.ignore_item(%Item{id: @id, value: to_string(Map.fetch!(item, :value)), dir: @dir, orientation: @orientation})} {Connect.item(%Item{id: @id, value: to_string(Map.fetch!(item, :value)), dir: @dir, orientation: @orientation, to: Map.get(item, :to), redirect: Map.get(item, :redirect), new_tab: Map.get(item, :new_tab, false)})}>
-              <span :if={!Enum.empty?(@item)} {Connect.mounted_item_text(%ItemText{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
+            <li :if={!@has_groups} :for={item <- @items} {Connect.item(%{id: @id, value: to_string(Map.fetch!(item, :value)), dir: @dir, orientation: @orientation, to: Map.get(item, :to), redirect: Map.get(item, :redirect), new_tab: Map.get(item, :new_tab, false)})}>
+              <span :if={!Enum.empty?(@item)} {Connect.item_text(%{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
                 {render_slot(@item, item)}
               </span>
-              <span :if={Enum.empty?(@item)} {Connect.mounted_item_text(%ItemText{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
+              <span :if={Enum.empty?(@item)} {Connect.item_text(%{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
                 {item.label}
               </span>
-              <span :if={!Enum.empty?(@item_indicator)} {Connect.mounted_item_indicator(%ItemIndicator{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
+              <span :if={!Enum.empty?(@item_indicator)} {Connect.item_indicator(%{id: @id, value: to_string(Map.fetch!(item, :value)), orientation: @orientation})}>
                 {render_slot(@item_indicator)}
               </span>
             </li>
-          </ul>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -795,13 +246,15 @@ defmodule Corex.Select do
       |> assign_new(:form, fn -> nil end)
 
     items = normalize_items(assigns.items)
-    value_list = field_value_list(assigns[:value])
+    raw_value = assigns[:value]
+    value_list = field_value_list(raw_value)
     grouped_items = grouped_items(items)
     sorted_items = Enum.flat_map(grouped_items, fn {_group, group_items} -> group_items end)
 
     assigns
     |> assign(:items, items)
     |> assign(:value, value_list)
+    |> assign(:raw_value, raw_value)
     |> assign(:grouped_items, grouped_items)
     |> assign(:sorted_items, sorted_items)
     |> assign(:items_json, Corex.Dataset.encode_json(sorted_items))
@@ -833,123 +286,35 @@ defmodule Corex.Select do
     assigns
     |> assign(:array_form_submit, true)
     |> assign(:hidden_select_name, Corex.FormField.list_submit_name(name))
-    |> assign(:value_input_name, nil)
   end
 
   defp assign_select_submit_names(assigns) do
     assigns
     |> assign(:array_form_submit, false)
-    |> assign(:hidden_select_name, nil)
-    |> assign(:value_input_name, assigns.name)
+    |> assign(:hidden_select_name, assigns.name)
   end
 
-  api_doc(~S"""
-  Set selected value(s) from a control (`phx-click`). Pass one value or a list (wrapped internally).
-
-  ```heex
-  <.action phx-click={Corex.Select.set_value("my-select", "bel")}>Belgium</.action>
-  <.select
-    id="my-select"
-    class="select"
-    items={Corex.List.new([
-      %{label: "Belgium", value: "bel"},
-      %{label: "Germany", value: "deu"}
-    ])}
-  >
-    <:trigger><.heroicon name="hero-chevron-down" /></:trigger>
-  </.select>
-  ```
-
-  ```javascript
-  document.getElementById("my-select")?.dispatchEvent(
-    new CustomEvent("corex:select:set-value", {
-      bubbles: false,
-      detail: { value: ["bel"] },
-    })
-  );
-  ```
-  """)
+  api_doc(
+    "Set selected value(s) from a control (`phx-click`). Pass one value or a list (wrapped internally)."
+  )
 
   @spec set_value(String.t(), term()) :: Phoenix.LiveView.JS.t()
   @spec set_value(Phoenix.LiveView.Socket.t(), String.t(), term()) ::
           Phoenix.LiveView.Socket.t()
   defdelegate set_value(select_id, value), to: Api
 
-  api_doc(~S"""
-  Set selected value(s) from `handle_event`. Pushes `select_set_value`.
-
-  ```heex
-  <.action phx-click="pick_bel" phx-value-value="bel">Belgium</.action>
-  <.select
-    id="my-select"
-    class="select"
-    items={Corex.List.new([
-      %{label: "Belgium", value: "bel"},
-      %{label: "Germany", value: "deu"}
-    ])}
-  >
-    <:trigger><.heroicon name="hero-chevron-down" /></:trigger>
-  </.select>
-  ```
-
-  ```elixir
-  def handle_event("pick_bel", %{"value" => v}, socket) do
-    {:noreply, Corex.Select.set_value(socket, "my-select", v)}
-  end
-  ```
-  """)
+  api_doc("Set selected value(s) from `handle_event`. Pushes `select_set_value`.")
 
   defdelegate set_value(socket, select_id, value), to: Api
 
-  api_doc(~S"""
-  Open or close the listbox from a control (`phx-click`).
-
-  ```heex
-  <.action phx-click={Corex.Select.set_open("my-select", true)}>Open</.action>
-  <.select
-    id="my-select"
-    class="select"
-    items={Corex.List.new([%{label: "Belgium", value: "bel"}])}
-  >
-    <:trigger><.heroicon name="hero-chevron-down" /></:trigger>
-  </.select>
-  ```
-
-  ```javascript
-  document.getElementById("my-select")?.dispatchEvent(
-    new CustomEvent("corex:select:set-open", {
-      bubbles: false,
-      detail: { open: true },
-    })
-  );
-  ```
-  """)
+  api_doc("Open or close the listbox from a control (`phx-click`).")
 
   @spec set_open(String.t(), boolean()) :: Phoenix.LiveView.JS.t()
   @spec set_open(Phoenix.LiveView.Socket.t(), String.t(), boolean()) ::
           Phoenix.LiveView.Socket.t()
   defdelegate set_open(select_id, open), to: Api
 
-  api_doc(~S"""
-  Set open state from `handle_event`. Pushes `select_set_open`.
-
-  ```heex
-  <.action phx-click="open_select">Open</.action>
-  <.select
-    id="my-select"
-    class="select"
-    items={Corex.List.new([%{label: "Belgium", value: "bel"}])}
-  >
-    <:trigger><.heroicon name="hero-chevron-down" /></:trigger>
-  </.select>
-  ```
-
-  ```elixir
-  def handle_event("open_select", _, socket) do
-    {:noreply, Corex.Select.set_open(socket, "my-select", true)}
-  end
-  ```
-  """)
+  api_doc("Set open state from `handle_event`. Pushes `select_set_open`.")
 
   defdelegate set_open(socket, select_id, open), to: Api
 
@@ -972,14 +337,13 @@ defmodule Corex.Select do
   defp group_to_options({group, items}), do: [{group, Enum.map(items, &{&1.label, &1.value})}]
 
   defp select_connect_props(assigns) do
-    props = %Props{
+    props = %{
       id: assigns.id,
       items: Map.get(assigns, :sorted_items) || assigns.items,
       items_json: Map.get(assigns, :items_json),
-      controlled: assigns.controlled,
       form_field: assigns[:form_field] == true,
       placeholder: assigns.translation.placeholder,
-      value: assigns.value,
+      value: Map.get(assigns, :raw_value, assigns.value),
       disabled: assigns.disabled,
       close_on_select: assigns.close_on_select,
       dir: assigns.dir,

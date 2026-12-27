@@ -1,60 +1,59 @@
 import {
-  memo
-} from "./chunks/chunk-HWUNIC34.mjs";
-import {
   isAllowedRedirectDestination
-} from "./chunks/chunk-5CUB6Y47.mjs";
-import {
-  idMatches,
-  notifyChange,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+} from "./chunks/chunk-ORB3TABY.mjs";
 import {
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
   canPushEvent,
   cloneTemplateChildren,
   createAnatomy,
   createMachine,
-  createZagLiveHook,
   dataAttr,
-  getBoolean,
-  getDir,
   getNumber,
   getString,
+  idMatches,
   isNumber,
-  mergeWithDefault
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+  isOpeningInNewTab,
+  memo,
+  mergeWithDefault,
+  notifyChange,
+  readPayloadId,
+  specBind,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
-// ../node_modules/.pnpm/@zag-js+pagination@1.43.3/node_modules/@zag-js/pagination/dist/pagination.anatomy.mjs
-var anatomy = createAnatomy("pagination").parts(
-  "root",
-  "item",
-  "ellipsis",
-  "firstTrigger",
-  "prevTrigger",
-  "nextTrigger",
-  "lastTrigger"
-);
+// ../node_modules/.pnpm/@zag-js+pagination@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/pagination/dist/pagination.anatomy.mjs
+var anatomy = createAnatomy("pagination").parts("root", "item", "ellipsis", "firstTrigger", "previousTrigger", "nextTrigger", "lastTrigger");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+pagination@1.43.3/node_modules/@zag-js/pagination/dist/pagination.dom.mjs
-var getRootId = (ctx) => ctx.ids?.root ?? `pagination:${ctx.id}`;
-var getFirstTriggerId = (ctx) => ctx.ids?.firstTrigger ?? `pagination:${ctx.id}:first`;
-var getPrevTriggerId = (ctx) => ctx.ids?.prevTrigger ?? `pagination:${ctx.id}:prev`;
-var getNextTriggerId = (ctx) => ctx.ids?.nextTrigger ?? `pagination:${ctx.id}:next`;
-var getLastTriggerId = (ctx) => ctx.ids?.lastTrigger ?? `pagination:${ctx.id}:last`;
-var getEllipsisId = (ctx, index) => ctx.ids?.ellipsis?.(index) ?? `pagination:${ctx.id}:ellipsis:${index}`;
-var getItemId = (ctx, page) => ctx.ids?.item?.(page) ?? `pagination:${ctx.id}:item:${page}`;
+// ../node_modules/.pnpm/@zag-js+pagination@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/pagination/dist/pagination.dom.mjs
+var getItemId = (ctx, page) => ctx.ids?.item?.(page) ?? `${ctx.id}:item:${page}`;
 
-// ../node_modules/.pnpm/@zag-js+pagination@1.43.3/node_modules/@zag-js/pagination/dist/pagination.utils.mjs
+// ../node_modules/.pnpm/@zag-js+pagination@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/pagination/dist/pagination.translations.mjs
+var defaultTranslations = {
+  rootLabel: "pagination",
+  firstTriggerLabel: "first page",
+  previousTriggerLabel: "previous page",
+  nextTriggerLabel: "next page",
+  lastTriggerLabel: "last page",
+  itemLabel({ page, totalPages }) {
+    return `${totalPages > 1 && page === totalPages ? "last page, " : ""}page ${page}`;
+  }
+};
+
+// ../node_modules/.pnpm/@zag-js+pagination@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/pagination/dist/pagination.utils.mjs
 var range = (start, end) => {
   let length = end - start + 1;
   return Array.from({ length }, (_, idx) => idx + start);
 };
 var transform = (items) => {
   return items.map((value) => {
-    if (isNumber(value)) return { type: "page", value };
+    if (isNumber(value)) return {
+      type: "page",
+      value
+    };
     return { type: "ellipsis" };
   });
 };
@@ -68,9 +67,7 @@ var getRange = (ctx) => {
   const leftSiblingIndex = Math.max(page - siblingCount, firstPageIndex);
   const rightSiblingIndex = Math.min(page + siblingCount, lastPageIndex);
   const totalPageNumbers = Math.min(siblingCount * 2 + 3 + boundaryCount * 2, totalPages);
-  if (totalPages <= totalPageNumbers) {
-    return range(firstPageIndex, lastPageIndex);
-  }
+  if (totalPages <= totalPageNumbers) return range(firstPageIndex, lastPageIndex);
   const itemCount = totalPageNumbers - 1 - boundaryCount;
   const showLeftEllipsis = leftSiblingIndex > firstPageIndex + boundaryCount + 1 && Math.abs(leftSiblingIndex - firstPageIndex) > boundaryCount + 1;
   const showRightEllipsis = rightSiblingIndex < lastPageIndex - boundaryCount - 1 && Math.abs(lastPageIndex - rightSiblingIndex) > boundaryCount + 1;
@@ -91,34 +88,16 @@ var getRange = (ctx) => {
     pages.push(...middleRange);
     pages.push(ELLIPSIS);
     pages.push(...range(lastPageIndex - boundaryCount + 1, lastPageIndex));
-  } else {
-    pages.push(...range(firstPageIndex, lastPageIndex));
-  }
-  for (let i = 0; i < pages.length; i++) {
-    if (pages[i] === ELLIPSIS) {
-      const prevPage = isNumber(pages[i - 1]) ? pages[i - 1] : 0;
-      const nextPage = isNumber(pages[i + 1]) ? pages[i + 1] : totalPages + 1;
-      if (nextPage - prevPage === 2) {
-        pages[i] = prevPage + 1;
-      }
-    }
+  } else pages.push(...range(firstPageIndex, lastPageIndex));
+  for (let i = 0; i < pages.length; i++) if (pages[i] === ELLIPSIS) {
+    const prevPage = isNumber(pages[i - 1]) ? pages[i - 1] : 0;
+    if ((isNumber(pages[i + 1]) ? pages[i + 1] : totalPages + 1) - prevPage === 2) pages[i] = prevPage + 1;
   }
   return pages;
 };
 var getTransformedRange = (ctx) => transform(getRange(ctx));
 
-// ../node_modules/.pnpm/@zag-js+pagination@1.43.3/node_modules/@zag-js/pagination/dist/pagination.connect.mjs
-var defaultTranslations = {
-  rootLabel: "pagination",
-  firstTriggerLabel: "first page",
-  prevTriggerLabel: "previous page",
-  nextTriggerLabel: "next page",
-  lastTriggerLabel: "last page",
-  itemLabel({ page, totalPages }) {
-    const isLastPage = totalPages > 1 && page === totalPages;
-    return `${isLastPage ? "last page, " : ""}page ${page}`;
-  }
-};
+// ../node_modules/.pnpm/@zag-js+pagination@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/pagination/dist/pagination.connect.mjs
 function connect(service, normalize) {
   const { send, scope, prop, computed, context } = service;
   const totalPages = computed("totalPages");
@@ -131,147 +110,215 @@ function connect(service, normalize) {
   const previousPage = computed("previousPage");
   const nextPage = computed("nextPage");
   const pageRange = computed("pageRange");
+  const disabled = !!prop("disabled");
   const isFirstPage = page === 1;
   const isLastPage = page >= totalPages;
-  const pages = getTransformedRange({
-    page,
-    totalPages,
-    siblingCount: prop("siblingCount"),
-    boundaryCount: prop("boundaryCount")
-  });
+  const getTriggerTypeProps = (targetPage, inactive) => {
+    if (type === "button") return { type: "button" };
+    if (inactive || targetPage == null) return {
+      role: "link",
+      tabIndex: 0
+    };
+    if (getPageUrl) return { href: getPageUrl({
+      page: targetPage,
+      pageSize
+    }) };
+  };
+  const getTriggerProps = (targetPage, atEnd) => {
+    const inactive = disabled || atEnd;
+    return {
+      "aria-disabled": inactive || void 0,
+      "data-disabled": dataAttr(inactive),
+      ...getTriggerTypeProps(targetPage, inactive)
+    };
+  };
+  const ignorePress = (event, inactive) => {
+    if (inactive) {
+      event.preventDefault();
+      return true;
+    }
+    return type === "link" && isOpeningInNewTab(event);
+  };
+  function getItemState(props) {
+    return {
+      value: props.value,
+      current: props.value === page
+    };
+  }
   return {
     count,
     page,
     pageSize,
     totalPages,
-    pages,
+    pages: getTransformedRange({
+      page,
+      totalPages,
+      siblingCount: prop("siblingCount"),
+      boundaryCount: prop("boundaryCount")
+    }),
     previousPage,
     nextPage,
     pageRange,
+    type,
+    getPageUrl(page2) {
+      return getPageUrl?.({
+        page: page2,
+        pageSize
+      });
+    },
     slice(data) {
       return data.slice(pageRange.start, pageRange.end);
     },
     setPageSize(size) {
-      send({ type: "SET_PAGE_SIZE", size });
+      send({
+        type: "PAGE_SIZE.SET",
+        size,
+        src: "script"
+      });
     },
     setPage(page2) {
-      send({ type: "SET_PAGE", page: page2 });
+      send({
+        type: "PAGE.SET",
+        page: page2,
+        src: "script"
+      });
     },
     goToNextPage() {
-      send({ type: "NEXT_PAGE" });
+      send({
+        type: "PAGE.NEXT",
+        src: "script"
+      });
     },
-    goToPrevPage() {
-      send({ type: "PREVIOUS_PAGE" });
+    goToPreviousPage() {
+      send({
+        type: "PAGE.PREV",
+        src: "script"
+      });
     },
     goToFirstPage() {
-      send({ type: "FIRST_PAGE" });
+      send({
+        type: "PAGE.FIRST",
+        src: "script"
+      });
     },
     goToLastPage() {
-      send({ type: "LAST_PAGE" });
+      send({
+        type: "PAGE.LAST",
+        src: "script"
+      });
     },
     getRootProps() {
       return normalize.element({
-        id: getRootId(scope),
-        ...parts.root.attrs,
+        ...parts.root.attrs(scope.id),
         dir: prop("dir"),
-        "aria-label": translations.rootLabel
+        "aria-label": translations.rootLabel,
+        "data-disabled": dataAttr(disabled)
       });
     },
     getEllipsisProps(props) {
       return normalize.element({
-        id: getEllipsisId(scope, props.index),
-        ...parts.ellipsis.attrs,
-        dir: prop("dir")
+        ...parts.ellipsis.attrs(scope.id),
+        dir: prop("dir"),
+        "data-index": props.index,
+        "aria-hidden": true
       });
     },
+    getItemState,
     getItemProps(props) {
       const index = props.value;
-      const isCurrentPage = index === page;
+      const itemState = getItemState(props);
       return normalize.element({
         id: getItemId(scope, index),
-        ...parts.item.attrs,
+        ...parts.item.attrs(scope.id),
         dir: prop("dir"),
         "data-index": index,
-        "data-selected": dataAttr(isCurrentPage),
-        "aria-current": isCurrentPage ? "page" : void 0,
-        "aria-label": translations.itemLabel?.({ page: index, totalPages }),
-        onClick() {
-          send({ type: "SET_PAGE", page: index });
+        "data-selected": dataAttr(itemState.current),
+        "aria-current": itemState.current ? "page" : void 0,
+        "aria-label": translations.itemLabel?.({
+          page: index,
+          totalPages
+        }),
+        "aria-disabled": disabled || void 0,
+        "data-disabled": dataAttr(disabled),
+        onClick(event) {
+          if (ignorePress(event, disabled)) return;
+          send({
+            type: "PAGE.SET",
+            page: index,
+            src: "item-click"
+          });
         },
         ...type === "button" && { type: "button" },
-        ...type === "link" && getPageUrl && {
-          href: getPageUrl({ page: index, pageSize })
-        }
+        ...type === "link" && getPageUrl && { href: getPageUrl({
+          page: index,
+          pageSize
+        }) }
       });
     },
-    getPrevTriggerProps() {
+    getPreviousTriggerProps() {
       return normalize.element({
-        id: getPrevTriggerId(scope),
-        ...parts.prevTrigger.attrs,
+        ...parts.previousTrigger.attrs(scope.id),
         dir: prop("dir"),
-        "data-disabled": dataAttr(isFirstPage),
-        "aria-label": translations.prevTriggerLabel,
-        onClick() {
-          send({ type: "PREVIOUS_PAGE" });
-        },
-        ...type === "button" && { disabled: isFirstPage, type: "button" },
-        ...type === "link" && getPageUrl && previousPage && {
-          href: getPageUrl({ page: previousPage, pageSize })
+        "aria-label": translations.previousTriggerLabel,
+        ...getTriggerProps(previousPage, isFirstPage),
+        onClick(event) {
+          if (ignorePress(event, disabled || isFirstPage)) return;
+          send({
+            type: "PAGE.PREV",
+            src: "previous-trigger"
+          });
         }
       });
     },
     getFirstTriggerProps() {
       return normalize.element({
-        id: getFirstTriggerId(scope),
-        ...parts.firstTrigger.attrs,
+        ...parts.firstTrigger.attrs(scope.id),
         dir: prop("dir"),
-        "data-disabled": dataAttr(isFirstPage),
         "aria-label": translations.firstTriggerLabel,
-        onClick() {
-          send({ type: "FIRST_PAGE" });
-        },
-        ...type === "button" && { disabled: isFirstPage, type: "button" },
-        ...type === "link" && getPageUrl && {
-          href: getPageUrl({ page: 1, pageSize })
+        ...getTriggerProps(1, isFirstPage),
+        onClick(event) {
+          if (ignorePress(event, disabled || isFirstPage)) return;
+          send({
+            type: "PAGE.FIRST",
+            src: "first-trigger"
+          });
         }
       });
     },
     getNextTriggerProps() {
       return normalize.element({
-        id: getNextTriggerId(scope),
-        ...parts.nextTrigger.attrs,
+        ...parts.nextTrigger.attrs(scope.id),
         dir: prop("dir"),
-        "data-disabled": dataAttr(isLastPage),
         "aria-label": translations.nextTriggerLabel,
-        onClick() {
-          send({ type: "NEXT_PAGE" });
-        },
-        ...type === "button" && { disabled: isLastPage, type: "button" },
-        ...type === "link" && getPageUrl && nextPage && {
-          href: getPageUrl({ page: nextPage, pageSize })
+        ...getTriggerProps(nextPage, isLastPage),
+        onClick(event) {
+          if (ignorePress(event, disabled || isLastPage)) return;
+          send({
+            type: "PAGE.NEXT",
+            src: "next-trigger"
+          });
         }
       });
     },
     getLastTriggerProps() {
       return normalize.element({
-        id: getLastTriggerId(scope),
-        ...parts.lastTrigger.attrs,
+        ...parts.lastTrigger.attrs(scope.id),
         dir: prop("dir"),
-        "data-disabled": dataAttr(isLastPage),
         "aria-label": translations.lastTriggerLabel,
-        onClick() {
-          send({ type: "LAST_PAGE" });
-        },
-        ...type === "button" && { disabled: isLastPage, type: "button" },
-        ...type === "link" && getPageUrl && {
-          href: getPageUrl({ page: totalPages, pageSize })
+        ...getTriggerProps(totalPages, isLastPage),
+        onClick(event) {
+          if (ignorePress(event, disabled || isLastPage)) return;
+          send({
+            type: "PAGE.LAST",
+            src: "last-trigger"
+          });
         }
       });
     }
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+pagination@1.43.3/node_modules/@zag-js/pagination/dist/pagination.machine.mjs
+// ../node_modules/.pnpm/@zag-js+pagination@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/pagination/dist/pagination.machine.mjs
 var machine = createMachine({
   props({ props }) {
     return {
@@ -287,14 +334,19 @@ var machine = createMachine({
   initialState() {
     return "idle";
   },
-  context({ prop, bindable, getContext }) {
+  context({ prop, bindable, getContext, getEvent }) {
     return {
       page: bindable(() => ({
         value: prop("page"),
         defaultValue: prop("defaultPage"),
         onChange(value) {
           const context = getContext();
-          prop("onPageChange")?.({ page: value, pageSize: context.get("pageSize") });
+          const reason = getEvent().src;
+          prop("onPageChange")?.({
+            page: value,
+            pageSize: context.get("pageSize"),
+            reason
+          });
         }
       })),
       pageSize: bindable(() => ({
@@ -306,64 +358,61 @@ var machine = createMachine({
       }))
     };
   },
-  watch({ track, context, action }) {
+  entry: ["clampPageIfNeeded"],
+  watch({ track, context, prop, send }) {
     track([() => context.get("pageSize")], () => {
-      action(["setPageIfNeeded"]);
+      send({
+        type: "PAGE_SIZE.CHANGE",
+        src: "page-size-change"
+      });
+    });
+    track([() => prop("count")], () => {
+      send({ type: "COUNT.CHANGE" });
     });
   },
   computed: {
-    totalPages: memo(
-      ({ prop, context }) => [context.get("pageSize"), prop("count")],
-      ([pageSize, count]) => Math.ceil(count / pageSize)
-    ),
-    pageRange: memo(
-      ({ context, prop }) => [context.get("page"), context.get("pageSize"), prop("count")],
-      ([page, pageSize, count]) => {
-        const start = (page - 1) * pageSize;
-        return { start, end: Math.min(start + pageSize, count) };
-      }
-    ),
+    totalPages: memo(({ prop, context }) => [context.get("pageSize"), prop("count")], ([pageSize, count]) => Math.max(1, Math.ceil(count / pageSize))),
+    pageRange: memo(({ context, prop }) => [
+      context.get("page"),
+      context.get("pageSize"),
+      prop("count")
+    ], ([page, pageSize, count]) => {
+      const start = (page - 1) * pageSize;
+      return {
+        start,
+        end: Math.min(start + pageSize, count)
+      };
+    }),
     previousPage: ({ context }) => context.get("page") === 1 ? null : context.get("page") - 1,
     nextPage: ({ context, computed }) => context.get("page") === computed("totalPages") ? null : context.get("page") + 1,
     isValidPage: ({ context, computed }) => context.get("page") >= 1 && context.get("page") <= computed("totalPages")
   },
   on: {
-    SET_PAGE: {
-      guard: "isValidPage",
-      actions: ["setPage"]
+    "PAGE.SET": { actions: ["setPage"] },
+    "PAGE_SIZE.SET": { actions: ["setPageSize"] },
+    "PAGE_SIZE.CHANGE": { actions: ["resetPageIfNeeded"] },
+    "COUNT.CHANGE": { actions: ["clampPageIfNeeded"] },
+    "PAGE.FIRST": { actions: ["goToFirstPage"] },
+    "PAGE.LAST": { actions: ["goToLastPage"] },
+    "PAGE.PREV": {
+      guard: "canGoToPreviousPage",
+      actions: ["goToPreviousPage"]
     },
-    SET_PAGE_SIZE: {
-      actions: ["setPageSize"]
-    },
-    FIRST_PAGE: {
-      actions: ["goToFirstPage"]
-    },
-    LAST_PAGE: {
-      actions: ["goToLastPage"]
-    },
-    PREVIOUS_PAGE: {
-      guard: "canGoToPrevPage",
-      actions: ["goToPrevPage"]
-    },
-    NEXT_PAGE: {
+    "PAGE.NEXT": {
       guard: "canGoToNextPage",
       actions: ["goToNextPage"]
     }
   },
-  states: {
-    idle: {}
-  },
+  states: { idle: {} },
   implementations: {
     guards: {
-      isValidPage: ({ event, computed }) => event.page >= 1 && event.page <= computed("totalPages"),
-      isValidCount: ({ context, event }) => context.get("page") > event.count,
       canGoToNextPage: ({ context, computed }) => context.get("page") < computed("totalPages"),
-      canGoToPrevPage: ({ context }) => context.get("page") > 1
+      canGoToPreviousPage: ({ context }) => context.get("page") > 1
     },
     actions: {
       setPage({ context, event, computed }) {
-        const page = clampPage(event.page, computed("totalPages"));
-        context.set("page", page);
+        if (!Number.isFinite(event.page)) return;
+        context.set("page", clampPage(Math.trunc(event.page), computed("totalPages")));
       },
       setPageSize({ context, event }) {
         context.set("pageSize", event.size);
@@ -374,15 +423,19 @@ var machine = createMachine({
       goToLastPage({ context, computed }) {
         context.set("page", computed("totalPages"));
       },
-      goToPrevPage({ context, computed }) {
+      goToPreviousPage({ context, computed }) {
         context.set("page", (prev) => clampPage(prev - 1, computed("totalPages")));
       },
       goToNextPage({ context, computed }) {
         context.set("page", (prev) => clampPage(prev + 1, computed("totalPages")));
       },
-      setPageIfNeeded({ context, computed }) {
+      resetPageIfNeeded({ context, computed }) {
         if (computed("isValidPage")) return;
         context.set("page", 1);
+      },
+      clampPageIfNeeded({ context, computed }) {
+        if (computed("isValidPage")) return;
+        context.set("page", clampPage(context.get("page"), computed("totalPages")));
       }
     }
   }
@@ -391,16 +444,14 @@ var clampPage = (page, totalPages) => Math.min(Math.max(page, 1), totalPages);
 
 // components/pagination-connect.ts
 function adjustDeadLinkTriggerProps(props) {
-  if (props.href != null && props.href !== "") return props;
-  if (props.type === "button") return props;
-  return { ...props, "aria-label": void 0 };
+  return props;
 }
 function corexPaginationConnect(service, normalize) {
   const api = connect(service, normalize);
   return {
     ...api,
-    getPrevTriggerProps() {
-      return adjustDeadLinkTriggerProps(api.getPrevTriggerProps());
+    getPreviousTriggerProps() {
+      return adjustDeadLinkTriggerProps(api.getPreviousTriggerProps());
     },
     getNextTriggerProps() {
       return adjustDeadLinkTriggerProps(api.getNextTriggerProps());
@@ -409,25 +460,20 @@ function corexPaginationConnect(service, normalize) {
 }
 
 // components/pagination.ts
+var parts2 = anatomy.build();
 var Pagination = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("pagination", props));
   }
   initApi() {
     return this.zagConnect(corexPaginationConnect);
   }
   render() {
-    const rootEl = this.el.querySelector(
-      '[data-scope="pagination"][data-part="root"]'
-    );
+    const rootEl = this.queryPart(parts2.root);
     if (rootEl) this.spreadProps(rootEl, this.api.getRootProps());
-    const prevEl = this.el.querySelector(
-      '[data-scope="pagination"][data-part="prev-trigger"]'
-    );
-    if (prevEl) this.spreadProps(prevEl, this.api.getPrevTriggerProps());
-    const nextEl = this.el.querySelector(
-      '[data-scope="pagination"][data-part="next-trigger"]'
-    );
+    const prevEl = this.queryPart(parts2.previousTrigger);
+    if (prevEl) this.spreadProps(prevEl, this.api.getPreviousTriggerProps());
+    const nextEl = this.queryPart(parts2.nextTrigger);
     if (nextEl) this.spreadProps(nextEl, this.api.getNextTriggerProps());
     this.syncPages();
     applyPhoenixLinkAttrsToNavigableParts(this.el);
@@ -460,10 +506,8 @@ var Pagination = class extends Component {
         items = this.directPageElements(list);
         li = items[index];
       }
-      const itemEl = li.querySelector('[data-scope="pagination"][data-part="item"]');
-      const ellipsisEl = li.querySelector(
-        '[data-scope="pagination"][data-part="ellipsis"]'
-      );
+      const itemEl = this.queryPart(parts2.item, { root: li });
+      const ellipsisEl = this.queryPart(parts2.ellipsis, { root: li });
       if (page.type === "page") {
         if (ellipsisEl) ellipsisEl.remove();
         let control = itemEl;
@@ -507,8 +551,9 @@ function parsePaginationTranslations(el) {
     if (typeof o.rootLabel === "string" && o.rootLabel.length > 0) {
       translations.rootLabel = o.rootLabel;
     }
-    if (typeof o.prevTriggerLabel === "string" && o.prevTriggerLabel.length > 0) {
-      translations.prevTriggerLabel = o.prevTriggerLabel;
+    const previousLabel = o.previousTriggerLabel ?? o.previousTriggerLabel;
+    if (typeof previousLabel === "string" && previousLabel.length > 0) {
+      translations.previousTriggerLabel = previousLabel;
     }
     if (typeof o.nextTriggerLabel === "string" && o.nextTriggerLabel.length > 0) {
       translations.nextTriggerLabel = o.nextTriggerLabel;
@@ -539,9 +584,9 @@ function applyPhoenixLinkAttrs(rootEl, anchorEl) {
 }
 function applyPhoenixLinkAttrsToNavigableParts(rootEl) {
   const selectors = [
-    '[data-scope="pagination"][data-part="item"]',
-    '[data-scope="pagination"][data-part="prev-trigger"]',
-    '[data-scope="pagination"][data-part="next-trigger"]'
+    "[data-pagination-item]",
+    "[data-pagination-previous-trigger]",
+    "[data-pagination-next-trigger]"
   ];
   for (const selector of selectors) {
     rootEl.querySelectorAll(selector).forEach((el) => {
@@ -579,10 +624,8 @@ function paginationPropsBase(el, pushEvent, canPush) {
   const count = getNumber(el, "count") ?? 0;
   return {
     id: el.id,
+    ...specBind("pagination", el, SPEC_BINDINGS["pagination"]),
     count,
-    siblingCount: getNumber(el, "siblingCount"),
-    boundaryCount: getNumber(el, "boundaryCount"),
-    dir: getDir(el),
     type: triggerType,
     translations: uniquePaginationTranslations(el, parsePaginationTranslations(el)),
     getPageUrl: buildGetPageUrl(el),
@@ -609,30 +652,18 @@ function paginationPropsBase(el, pushEvent, canPush) {
   };
 }
 function buildPaginationProps(el, pushEvent, canPush) {
-  const controlled = getBoolean(el, "controlled");
-  const controlledPageSize = getBoolean(el, "controlledPageSize");
-  return {
-    ...paginationPropsBase(el, pushEvent, canPush),
-    ...controlled ? { page: getNumber(el, "page") } : { defaultPage: getNumber(el, "defaultPage") ?? getNumber(el, "page") },
-    ...controlledPageSize ? { pageSize: getNumber(el, "pageSize") } : {
-      defaultPageSize: getNumber(el, "defaultPageSize") ?? getNumber(el, "pageSize")
-    }
-  };
+  return paginationPropsBase(el, pushEvent, canPush);
 }
 function buildPaginationPropsForUpdate(el, pushEvent, canPush) {
-  const controlled = getBoolean(el, "controlled");
-  const controlledPageSize = getBoolean(el, "controlledPageSize");
   const base = paginationPropsBase(el, pushEvent, canPush);
   delete base.onPageChange;
   delete base.onPageSizeChange;
-  return {
-    ...base,
-    ...controlled ? { page: getNumber(el, "page") } : {},
-    ...controlledPageSize ? { pageSize: getNumber(el, "pageSize") } : {}
-  };
+  return base;
 }
-var PaginationHook = createZagLiveHook({
+var PaginationHook = zagHook({
   key: "pagination",
+  scope: "pagination",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -650,7 +681,7 @@ var PaginationHook = createZagLiveHook({
       pagination.api.goToNextPage();
     });
     dom.add("corex:pagination:go-to-prev-page", () => {
-      pagination.api.goToPrevPage();
+      pagination.api.goToPreviousPage();
     });
     dom.add("corex:pagination:go-to-first-page", () => {
       pagination.api.goToFirstPage();
@@ -658,29 +689,29 @@ var PaginationHook = createZagLiveHook({
     dom.add("corex:pagination:go-to-last-page", () => {
       pagination.api.goToLastPage();
     });
-    server.add("pagination_set_page", (payload) => {
+    server.add("corex:pagination:set-page", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       const page = readPayloadPage(payload);
       if (page != null) pagination.api.setPage(page);
     });
-    server.add("pagination_set_page_size", (payload) => {
+    server.add("corex:pagination:set-page-size", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       const pageSize = readPayloadPageSize(payload);
       if (pageSize != null) pagination.api.setPageSize(pageSize);
     });
-    server.add("pagination_go_to_next_page", (payload) => {
+    server.add("corex:pagination:go-to-next-page", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       pagination.api.goToNextPage();
     });
-    server.add("pagination_go_to_prev_page", (payload) => {
+    server.add("corex:pagination:go-to-prev-page", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
-      pagination.api.goToPrevPage();
+      pagination.api.goToPreviousPage();
     });
-    server.add("pagination_go_to_first_page", (payload) => {
+    server.add("corex:pagination:go-to-first-page", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       pagination.api.goToFirstPage();
     });
-    server.add("pagination_go_to_last_page", (payload) => {
+    server.add("corex:pagination:go-to-last-page", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       pagination.api.goToLastPage();
     });

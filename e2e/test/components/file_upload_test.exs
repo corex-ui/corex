@@ -41,7 +41,7 @@ defmodule E2eWeb.FileUploadTest do
       assert has?(
                session,
                css(
-                 ~s|section##{section} [data-scope="file-upload"][data-part="dropzone"]|,
+                 ~s|section##{section} [data-file-upload-dropzone]|,
                  visible: :any
                )
              )
@@ -57,7 +57,7 @@ defmodule E2eWeb.FileUploadTest do
 
       assert has?(
                session,
-               css("#file-upload-api-phx [data-scope='file-upload'][data-part='trigger']",
+               css("#file-upload-api-phx [data-file-upload-trigger]",
                  visible: :any
                )
              )
@@ -77,7 +77,7 @@ defmodule E2eWeb.FileUploadTest do
       assert has?(
                session,
                css(
-                 ~S|#file-upload-playground [data-scope="file-upload"][data-part="item"]|,
+                 ~S|#file-upload-playground [data-file-upload-item]|,
                  count: 1,
                  visible: :any
                )

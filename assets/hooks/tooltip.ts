@@ -6,10 +6,9 @@ import type {
   TriggerValueChangeDetails,
 } from "@zag-js/tooltip";
 
-import { getString, getBoolean, getNumber, getDir, canPushEvent } from "../lib/util";
+import { getString, getBoolean, getNumber, canPushEvent } from "../lib/util";
 import { readPositioningOptions } from "../lib/positioning";
-import { idMatches, readPayloadId } from "../lib/respond-to";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { zagHook } from "../lib/zag-hook";
 
 type TooltipHookState = {
   tooltip?: Tooltip;
@@ -63,43 +62,16 @@ export function getCloseDelay(el: HTMLElement): number | undefined {
   return raw;
 }
 
-function tooltipProps(el: HTMLElement, hook: HookInterface<HTMLElement>): TooltipProps {
-  return {
-    id: el.id,
-    defaultOpen: getBoolean(el, "defaultOpen"),
-    disabled: getBoolean(el, "disabled"),
-    dir: getDir(el),
-    openDelay: getNumber(el, "openDelay"),
-    closeDelay: getCloseDelay(el),
-    positioning: readPositioningOptions(el),
-    closeOnEscape: getBoolean(el, "closeOnEscape"),
-    closeOnClick: getBoolean(el, "closeOnClick"),
-    closeOnPointerDown: getBoolean(el, "closeOnPointerDown"),
-    closeOnScroll: getBoolean(el, "closeOnScroll"),
-    interactive: getBoolean(el, "interactive"),
-    ...createTooltipCallbacks(el, hook.pushEvent.bind(hook), hook.liveSocket),
-  };
-}
-
-const TooltipHook = createZagLiveHook<TooltipHookState, Tooltip>({
+const TooltipHook = zagHook<TooltipHookState, Tooltip>({
+  scope: "tooltip",
   key: "tooltip",
-  mount(hook, { dom, server }) {
-    const el = hook.el;
-    const tooltip = new Tooltip(el, tooltipProps(el, hook));
-
-    dom.add<CustomEvent<{ open: boolean }>>("corex:tooltip:set-open", (event) => {
-      tooltip.api.setOpen(event.detail.open);
-    });
-
-    server.add("tooltip_set_open", (payload: { tooltip_id?: string; open: boolean }) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      tooltip.api.setOpen(payload.open);
-    });
-
-    return tooltip;
-  },
-  update(hook, tooltip) {
-    tooltip.updateProps(tooltipProps(hook.el, hook));
+  component: Tooltip,
+  props(el, hook) {
+    return {
+      closeDelay: getCloseDelay(el),
+      positioning: readPositioningOptions(el),
+      ...createTooltipCallbacks(el, hook.pushEvent.bind(hook), hook.liveSocket),
+    };
   },
 });
 

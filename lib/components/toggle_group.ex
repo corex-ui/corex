@@ -1,231 +1,26 @@
 defmodule Corex.ToggleGroup do
   @moduledoc ~S'''
   Toggle group for Phoenix LiveView. Behavior follows [Zag.js Toggle Group](https://zagjs.com/components/react/toggle-group).
+
   ## Anatomy
 
-  <!-- tabs-open -->
-
-  ### Minimal
-
   ```heex
-  <.toggle_group class="toggle-group">
+  <.toggle_group id="toggle-group-1" class="toggle-group">
     <:item value="lorem">Lorem</:item>
     <:item value="duis">Duis</:item>
     <:item value="donec">Donec</:item>
   </.toggle_group>
   ```
 
-  ### With indicator
-
-  ```heex
-  <.toggle_group class="toggle-group">
-    <:item value="bold">
-      <.heroicon name="hero-bold" />
-      Bold
-    </:item>
-  </.toggle_group>
-
-  <.toggle_group class="toggle-group">
-    <:item value="bold" aria_label="Bold">
-      <.heroicon name="hero-bold" />
-      <span class="sr-only">Bold</span>
-    </:item>
-  </.toggle_group>
-  ```
-
-  ### Single selection
-
-  Set `multiple={false}` so only one item can be selected at a time.
-
-  ```heex
-  <.toggle_group
-    class="toggle-group"
-    multiple={false}
-    value={["duis"]}
-  >
-    <:item value="lorem">Lorem</:item>
-    <:item value="duis">Duis</:item>
-    <:item value="donec">Donec</:item>
-  </.toggle_group>
-  ```
-
-  <!-- tabs-close -->
-
-  ## API
-
-  Requires a stable `id` on `<.toggle_group>`.
-
-  | Function | Action | Returns |
-  | -------- | ------ | ------- |
-  | [`set_value/2`](#set_value/2) | Set selected values (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_value/3`](#set_value/3) | Set selected values (server) | `socket` |
-
-  ## Events
-
-  Pick an event name and pass it to `on_*` on `<.toggle_group>`.
-
-  ### Server events
-
-  | Event | When | Payload |
-  | ----- | ---- | ------- |
-  | `on_value_change="toggle_group_changed"` | Selected values change | `%{"id" => id, "value" => values}` — list of selected item `value` strings |
-
-  <!-- tabs-open -->
-
-  ### on_value_change
-
-  ```heex
-  <.toggle_group
-    class="toggle-group"
-    on_value_change="toggle_group_changed"
-    multiple
-  >
-    <:item value="lorem">Lorem</:item>
-    <:item value="duis">Duis</:item>
-    <:item value="donec">Donec</:item>
-  </.toggle_group>
-  ```
-
-  ```elixir
-  def handle_event("toggle_group_changed", %{"id" => id, "value" => value}, socket) do
-    {:noreply, assign(socket, :toggle_group_value, value)}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ### Client events
-
-  | Event | When | `event.detail` |
-  | ----- | ---- | -------------- |
-  | `on_value_change_client="toggle-group-changed"` | Selected values change | `id`, `value` |
-
-  <!-- tabs-open -->
-
-  ### on_value_change_client
-
-  ```heex
-  <.toggle_group
-    id="toggle-group-events-client"
-    class="toggle-group"
-    on_value_change_client="toggle-group-changed"
-    multiple
-  >
-    <:item value="lorem">Lorem</:item>
-    <:item value="duis">Duis</:item>
-    <:item value="donec">Donec</:item>
-  </.toggle_group>
-  ```
-
-  ```javascript
-  const el = document.getElementById("toggle-group-events-client");
-  el?.addEventListener("toggle-group-changed", (event) => console.log(event.detail));
-  ```
-
-  <!-- tabs-close -->
-
-  ## Patterns
-
-  <!-- tabs-open -->
-
-  ### Controlled
-
-  For server-owned selection, set `controlled`, bind `value`, and handle `on_value_change` in LiveView.
-
-  ```heex
-  <.toggle_group
-    class="toggle-group"
-    value={@value}
-    multiple
-    controlled
-    on_value_change="toggle_group_pattern"
-  >
-    <:item value="lorem">Lorem</:item>
-    <:item value="duis">Duis</:item>
-    <:item value="donec">Donec</:item>
-  </.toggle_group>
-  ```
-
-  ```elixir
-  def mount(_params, _session, socket) do
-    {:ok, assign(socket, :value, ["lorem"])}
-  end
-
-  def handle_event("toggle_group_pattern", %{"value" => v}, socket) do
-    {:noreply, assign(socket, :value, v || [])}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ## Style
-
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `toggle-group.css`, then set `class="toggle-group"` on `<.toggle_group>`.
-
-  ```css
-  [data-scope="toggle-group"][data-part="root"] {}
-  [data-scope="toggle-group"][data-part="item"] {}
-  ```
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  Stack modifiers on the host (`class` on `<.toggle_group>`). Combine axes, for example `toggle-group ui-accent ui-size-lg`.
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Size** (`ui-size-sm` … `ui-size-xl`), **Radius** (`ui-rounded-*`). No variant axis. See the [modifier guide](modifiers.html).
-
-  Semantic modifiers set palette variables for the filled selected state. Idle items stay neutral. Selected items always fill.
-
-  <!-- tabs-open -->
-
-  ### Semantic
-
-  Palette variables for the filled selected state.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `toggle-group` |
-  | Accent | `toggle-group ui-accent` |
-  | Brand | `toggle-group ui-brand` |
-  | Alert | `toggle-group ui-alert` |
-  | Info | `toggle-group ui-info` |
-  | Success | `toggle-group ui-success` |
-
-  ### Size
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | SM | `toggle-group ui-size-sm` |
-  | MD | `toggle-group ui-size-md` |
-  | LG | `toggle-group ui-size-lg` |
-  | XL | `toggle-group ui-size-xl` |
-
-  ### Rounded
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | None | `toggle-group ui-rounded-none` |
-  | SM | `toggle-group ui-rounded-sm` |
-  | MD | `toggle-group ui-rounded-md` |
-  | LG | `toggle-group ui-rounded-lg` |
-  | XL | `toggle-group ui-rounded-xl` |
-  | Full | `toggle-group ui-rounded-full` |
-
-  <!-- tabs-close -->
-
+  Events, forms, API, and styling live in the [toggle_group guide](components/toggle_group.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
 
   import Corex.Api.Doc
 
-  alias Corex.Selectors
-  alias Corex.ToggleGroup.Anatomy.{Item, Props, Root}
+  alias Corex.Spec.Commands
   alias Corex.ToggleGroup.Connect
-  alias Phoenix.LiveView
-  alias Phoenix.LiveView.JS
 
   @doc """
   Renders a toggle group component.
@@ -237,12 +32,10 @@ defmodule Corex.ToggleGroup do
   )
 
   attr(:value, :list,
-    default: [],
-    doc:
-      "The initial value or the controlled value of the toggle group, must be a list of strings"
+    default: nil,
+    doc: "The initial value or the value of the toggle group, must be a list of strings"
   )
 
-  attr(:controlled, :boolean, default: false, doc: "Whether the toggle group is controlled")
   attr(:deselectable, :boolean, default: false, doc: "Whether the toggle group is deselectable")
   attr(:loopFocus, :boolean, default: true, doc: "Whether the toggle group is loopFocus")
   attr(:rovingFocus, :boolean, default: true, doc: "Whether the toggle group is rovingFocus")
@@ -284,7 +77,7 @@ defmodule Corex.ToggleGroup do
 
   slot :item, required: true do
     attr(:value, :string,
-      doc: "The value of the item, useful in controlled mode and for API to identify the item"
+      doc: "The value of the item, useful in mode and for API to identify the item"
     )
 
     attr(:disabled, :boolean, doc: "Whether the item is disabled")
@@ -299,8 +92,9 @@ defmodule Corex.ToggleGroup do
   def toggle_group(assigns) do
     assigns =
       assigns
-      |> Corex.FormField.assign_stable_id("toggle-group")
+      |> Corex.FormField.require_id!("Corex component (toggle-group)")
       |> assign_new(:dir, fn -> "ltr" end)
+      |> then(fn assigns -> assign(assigns, :values, assigns.value || []) end)
 
     label_id =
       case Map.get(assigns, :label, []) do
@@ -312,9 +106,8 @@ defmodule Corex.ToggleGroup do
 
     ~H"""
     <div id={@id} phx-hook="ToggleGroup" {Corex.Hook.loading()}{@rest}
-    {Connect.props(%Props{
+    {Connect.props(%{
       id: @id,
-      controlled: @controlled,
       value: @value,
       deselectable: @deselectable,
       loopFocus: @loopFocus,
@@ -329,14 +122,14 @@ defmodule Corex.ToggleGroup do
       <span :if={@label != []} id={@label_id} class={Map.get(Enum.at(@label, 0), :class)}>
         {render_slot(@label)}
       </span>
-      <div {Connect.mounted_root(%Root{id: @id, disabled: @disabled, orientation: @orientation, dir: @dir, aria_labelledby: @label_id})}>
+      <div {Connect.root(%{id: @id, disabled: @disabled, orientation: @orientation, dir: @dir, aria_labelledby: @label_id})}>
         <button :for={{item_entry, index} <- Enum.with_index(@item)}
-        {Connect.mounted_item(%Item{
+        {Connect.item(%{
           id: @id,
           value: Map.get(item_entry, :value, "item-#{index}"),
           disabled: Map.get(item_entry, :disabled, false),
           aria_label: Map.get(item_entry, :aria_label),
-          values: @value, orientation: @orientation,
+          values: @values, orientation: @orientation,
           dir: @dir,
           disabled_root: @disabled})}
           class={Map.get(item_entry, :class, nil)}>
@@ -347,57 +140,24 @@ defmodule Corex.ToggleGroup do
     """
   end
 
-  api_doc(~S"""
-  Set selected values from a control (`phx-click`). Pass a list of item `value` strings (or compatible input validated by the component).
-
-  ```heex
-  <.action phx-click={Corex.ToggleGroup.set_value("my-toggle-group", ["a"])}>Pick A</.action>
-  <.toggle_group id="my-toggle-group" class="toggle-group" multiple={false} value={[]}>
-    <:item value="a">A</:item>
-    <:item value="b">B</:item>
-  </.toggle_group>
-  ```
-
-  ```javascript
-  document.getElementById("my-toggle-group")?.dispatchEvent(
-    new CustomEvent("corex:toggle-group:set-value", {
-      detail: { value: ["a"] },
-    })
-  );
-  ```
-  """)
+  api_doc(
+    "Set selected values from a control (`phx-click`). Pass a list of item `value` strings (or compatible input validated by the component)."
+  )
 
   @spec set_value(String.t(), term()) :: Phoenix.LiveView.JS.t()
   @spec set_value(Phoenix.LiveView.Socket.t(), String.t(), term()) ::
           Phoenix.LiveView.Socket.t()
   def set_value(toggle_group_id, value) when is_binary(toggle_group_id) do
-    JS.dispatch("corex:toggle-group:set-value",
-      to: Selectors.css_id(toggle_group_id),
-      detail: %{value: Corex.Value.coerce_string_list(value, "Corex.ToggleGroup.set_value/2")}
-    )
+    Commands.dispatch(toggle_group_id, "toggle-group", :set_value, %{
+      value: Corex.Value.coerce_string_list(value, "Corex.ToggleGroup.set_value/2")
+    })
   end
 
-  api_doc(~S"""
-  Set selected values from `handle_event`.
-
-  ```heex
-  <.action phx-click="pick_a">Pick A</.action>
-  <.toggle_group id="my-toggle-group" class="toggle-group" multiple={false} value={[]}>
-    <:item value="a">A</:item>
-    <:item value="b">B</:item>
-  </.toggle_group>
-  ```
-
-  ```elixir
-  def handle_event("pick_a", _, socket) do
-    {:noreply, Corex.ToggleGroup.set_value(socket, "my-toggle-group", ["a"])}
-  end
-  ```
-  """)
+  api_doc("Set selected values from `handle_event`.")
 
   def set_value(socket, toggle_group_id, value)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(toggle_group_id) do
-    LiveView.push_event(socket, "toggle_group_set_value", %{
+    Commands.push(socket, "toggle-group", :set_value, %{
       id: toggle_group_id,
       value: Corex.Value.coerce_string_list(value, "Corex.ToggleGroup.set_value/2")
     })

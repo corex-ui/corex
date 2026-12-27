@@ -1,23 +1,14 @@
 defmodule Corex.ConnectIgnoreHelpersTest do
   use CorexTest.ComponentCase, async: true
-
-  alias Corex.Collapsible.Anatomy.{Content, Root, Trigger}
   alias Corex.Collapsible.Connect, as: CollConnect
-  alias Corex.ColorPicker.Anatomy, as: CP
   alias Corex.ColorPicker.Connect, as: ColorConnect
   alias Corex.Combobox.Connect, as: ComboboxConnect
-  alias Corex.DatePicker.Anatomy, as: DP
   alias Corex.DatePicker.Connect, as: DateConnect
   alias Corex.FileUpload.Connect, as: FileConnect
-  alias Corex.Pagination.Anatomy.{NextTrigger, PrevTrigger}
-  alias Corex.Pagination.Anatomy.Root, as: PaginationRoot
   alias Corex.Pagination.Connect, as: PageConnect
-  alias Corex.PinInput.Anatomy.{Control, HiddenInput, Input, Label}
-  alias Corex.PinInput.Anatomy.Root, as: PinRoot
   alias Corex.PinInput.Connect, as: PinConnect
   alias Corex.SignaturePad.Connect, as: SigConnect
   alias Corex.TagsInput.Connect, as: TagsConnect
-  alias Corex.Timer.Anatomy.{Props, Separator}
   alias Corex.Timer.Connect, as: TimerConnect
   alias Corex.Toggle.Connect, as: ToggleConnect
   alias Corex.TreeView.Connect, as: TreeConnect
@@ -28,7 +19,7 @@ defmodule Corex.ConnectIgnoreHelpersTest do
       id = "cp"
       dir = "ltr"
 
-      trigger = %CP.Trigger{
+      trigger = %{
         id: id,
         disabled: false,
         read_only: false,
@@ -40,28 +31,28 @@ defmodule Corex.ConnectIgnoreHelpersTest do
       assert %JS{} = ColorConnect.ignore_trigger(trigger)
       assert ColorConnect.trigger(trigger)["data-state"] == "open"
 
-      assert %JS{} = ColorConnect.ignore_hidden_input(%CP.HiddenInput{id: id, name: "color"})
+      assert %JS{} = ColorConnect.ignore_hidden_input(%{id: id, name: "color"})
 
       assert %JS{} =
-               ColorConnect.ignore_transparency_grid(%CP.TransparencyGrid{id: id, size: "8px"})
+               ColorConnect.ignore_transparency_grid(%{id: id, size: "8px", variant: "main"})
 
       assert %JS{} =
-               ColorConnect.ignore_preset_swatch(%CP.PresetSwatch{
+               ColorConnect.ignore_preset_swatch(%{
                  id: id,
                  value: "#000",
                  index: 0
                })
 
       assert %JS{} =
-               ColorConnect.ignore_channel_input(%CP.ChannelInput{
+               ColorConnect.ignore_channel_input(%{
                  picker_id: id,
                  qualifier: "channel",
                  channel: "red"
                })
 
-      assert ColorConnect.channel_slider(%CP.ChannelSlider{picker_id: id, channel: "hue"})[
-               "data-part"
-             ] == "channel-slider"
+      assert ColorConnect.channel_slider(%{picker_id: id, channel: "hue"})[
+               "data-color-picker-channel-slider"
+             ] == id
     end
   end
 
@@ -81,20 +72,23 @@ defmodule Corex.ConnectIgnoreHelpersTest do
         assert %JS{} = fun.(base)
       end
 
-      assert %JS{} = FileConnect.ignore_item_group(Map.put(base, :type, "accepted"))
+      assert %JS{} =
+               FileConnect.ignore_item_group(
+                 Map.merge(base, %{type: "accepted", group_id: "accepted"})
+               )
     end
   end
 
   describe "Pagination.Connect" do
     test "ignore helpers" do
-      root = %PaginationRoot{id: "pg", dir: "ltr"}
-      prev = %PrevTrigger{id: "pg", dir: "ltr", disabled: false}
+      root = %{id: "pg", dir: "ltr"}
+      prev = %{id: "pg", dir: "ltr", disabled: false}
 
       assert %JS{} = PageConnect.ignore_root(root)
-      assert %JS{} = PageConnect.ignore_prev_trigger(prev)
+      assert %JS{} = PageConnect.ignore_previous_trigger(prev)
 
       assert %JS{} =
-               PageConnect.ignore_next_trigger(%NextTrigger{id: "pg", dir: "ltr", disabled: true})
+               PageConnect.ignore_next_trigger(%{id: "pg", dir: "ltr", disabled: true})
     end
   end
 
@@ -106,9 +100,8 @@ defmodule Corex.ConnectIgnoreHelpersTest do
             &TagsConnect.ignore_root/1,
             &TagsConnect.ignore_label/1,
             &TagsConnect.ignore_control/1,
-            &TagsConnect.ignore_main_input/1,
-            &TagsConnect.ignore_hidden_input/1,
-            &TagsConnect.ignore_value_input/1
+            &TagsConnect.ignore_input/1,
+            &TagsConnect.ignore_hidden_input/1
           ] do
         assert %JS{} = fun.(base)
       end
@@ -130,15 +123,13 @@ defmodule Corex.ConnectIgnoreHelpersTest do
             &TreeConnect.ignore_root/1,
             &TreeConnect.ignore_label/1,
             &TreeConnect.ignore_tree/1,
-            &TreeConnect.ignore_item/1,
-            &TreeConnect.ignore_branch/1,
-            &TreeConnect.ignore_branch_trigger/1,
-            &TreeConnect.ignore_branch_content/1,
-            &TreeConnect.ignore_branch_indicator/1,
-            &TreeConnect.ignore_branch_text/1,
-            &TreeConnect.ignore_item_text/1,
-            &TreeConnect.ignore_item_indicator/1,
-            &TreeConnect.ignore_branch_indent_guide/1
+            &TreeConnect.ignore_node/1,
+            &TreeConnect.ignore_node_group/1,
+            &TreeConnect.ignore_node_group_content/1,
+            &TreeConnect.ignore_node_indicator/1,
+            &TreeConnect.ignore_node_text/1,
+            &TreeConnect.ignore_indent_guide/1,
+            &TreeConnect.ignore_cell/1
           ] do
         assert %JS{} = fun.(base)
       end
@@ -150,7 +141,7 @@ defmodule Corex.ConnectIgnoreHelpersTest do
       id = "t-extra"
 
       props =
-        TimerConnect.props(%Props{
+        TimerConnect.props(%{
           id: id,
           countdown: true,
           start_ms: 1000,
@@ -167,8 +158,9 @@ defmodule Corex.ConnectIgnoreHelpersTest do
 
       assert props["data-countdown"] == ""
 
-      assert TimerConnect.separator(%Separator{id: "timer:#{id}:s", hidden: false})["data-part"] ==
-               "separator"
+      assert TimerConnect.separator(%{id: "timer:#{id}:s", hidden: false})[
+               "data-timer-separator"
+             ] == "timer:#{id}:s"
     end
   end
 
@@ -186,12 +178,12 @@ defmodule Corex.ConnectIgnoreHelpersTest do
                })
 
       assert ToggleConnect.root(%{id: "tog", dir: "ltr", pressed: true, disabled: false})[
-               "data-state"
-             ] == "on"
+               "data-pressed"
+             ] == ""
 
-      trigger = %Trigger{id: "col-t", dir: "ltr", open: true, disabled: false}
-      content = %Content{id: "col-c", dir: "ltr", open: true, disabled: false}
-      assert %JS{} = CollConnect.ignore_root(%Root{id: "col", dir: "ltr", open: true})
+      trigger = %{id: "col-t", dir: "ltr", open: true, disabled: false}
+      content = %{id: "col-c", dir: "ltr", open: true, disabled: false}
+      assert %JS{} = CollConnect.ignore_root(%{id: "col", dir: "ltr", open: true})
       assert %JS{} = CollConnect.ignore_trigger(trigger)
       assert %JS{} = CollConnect.ignore_content(content)
     end
@@ -202,18 +194,18 @@ defmodule Corex.ConnectIgnoreHelpersTest do
       id = "dp"
       dir = "ltr"
 
-      assert %JS{} = DateConnect.ignore_root(%DP.Root{id: id, dir: dir})
-      assert %JS{} = DateConnect.ignore_label(%DP.Label{id: id, dir: dir})
-      assert %JS{} = DateConnect.ignore_control(%DP.Control{id: id, dir: dir})
-      assert %JS{} = DateConnect.ignore_input(%DP.Input{id: id, dir: dir})
-      assert %JS{} = DateConnect.ignore_trigger(%DP.Trigger{id: id, dir: dir})
-      assert %JS{} = DateConnect.ignore_positioner(%DP.Positioner{id: id, dir: dir})
-      assert %JS{} = DateConnect.ignore_content(%DP.Content{id: id, dir: dir})
+      assert %JS{} = DateConnect.ignore_root(%{id: id, dir: dir})
+      assert %JS{} = DateConnect.ignore_label(%{id: id, dir: dir, index: 0})
+      assert %JS{} = DateConnect.ignore_control(%{id: id, dir: dir})
+      assert %JS{} = DateConnect.ignore_input(%{id: id, dir: dir})
+      assert %JS{} = DateConnect.ignore_trigger(%{id: id, dir: dir})
+      assert %JS{} = DateConnect.ignore_positioner(%{id: id, dir: dir})
+      assert %JS{} = DateConnect.ignore_content(%{id: id, dir: dir})
       assert %JS{} = DateConnect.ignore_view_prev(%{id: id, view: "day"})
       assert %JS{} = DateConnect.ignore_view_next(%{id: id, view: "month"})
       assert %JS{} = DateConnect.ignore_view_trigger(%{id: id, view: "year"})
-      assert %JS{} = DateConnect.ignore_decade(%DP.Decade{id: id, dir: dir})
-      assert %JS{} = DateConnect.ignore_error(%DP.Error{id: id, index: 0})
+      assert %JS{} = DateConnect.ignore_decade(%{id: id, dir: dir})
+      assert %JS{} = DateConnect.ignore_error(%{id: id, index: 0})
     end
   end
 
@@ -257,40 +249,28 @@ defmodule Corex.ConnectIgnoreHelpersTest do
     test "ignore helpers" do
       id = "pin"
 
-      assert %JS{} = PinConnect.ignore_root(%PinRoot{id: id})
-      assert %JS{} = PinConnect.ignore_label(%Label{id: id})
-      assert %JS{} = PinConnect.ignore_hidden_input(%HiddenInput{id: id, name: "pin", value: "1"})
-      assert %JS{} = PinConnect.ignore_control(%Control{id: id})
-      assert %JS{} = PinConnect.ignore_input(%Input{id: id, index: 0, aria_label: "Digit 1"})
+      assert %JS{} = PinConnect.ignore_root(%{id: id})
+      assert %JS{} = PinConnect.ignore_label(%{id: id})
+      assert %JS{} = PinConnect.ignore_hidden_input(%{id: id, name: "pin", value: "1"})
+      assert %JS{} = PinConnect.ignore_control(%{id: id})
+      assert %JS{} = PinConnect.ignore_input(%{id: id, index: 0, aria_label: "Digit 1"})
     end
   end
 
   describe "SignaturePad.Connect" do
     test "ignore helpers" do
-      alias Corex.SignaturePad.Anatomy.{
-        ClearTrigger,
-        Control,
-        Error,
-        Guide,
-        HiddenInput,
-        Label,
-        Path,
-        Root,
-        Segment
-      }
-
       id = "sig"
       dir = "ltr"
 
-      assert %JS{} = SigConnect.ignore_root(%Root{id: id, dir: dir})
-      assert %JS{} = SigConnect.ignore_label(%Label{id: id, dir: dir})
-      assert %JS{} = SigConnect.ignore_control(%Control{id: id, dir: dir})
-      assert %JS{} = SigConnect.ignore_segment(%Segment{id: id, dir: dir})
-      assert %JS{} = SigConnect.ignore_path(%Path{id: id, index: 0})
-      assert %JS{} = SigConnect.ignore_guide(%Guide{id: id, dir: dir})
-      assert %JS{} = SigConnect.ignore_clear_trigger(%ClearTrigger{id: id, dir: dir})
-      assert %JS{} = SigConnect.ignore_hidden_input(%HiddenInput{id: id, dir: dir, name: "sig"})
-      assert %JS{} = SigConnect.ignore_error(%Error{id: id, index: 0})
+      assert %JS{} = SigConnect.ignore_root(%{id: id, dir: dir})
+      assert %JS{} = SigConnect.ignore_label(%{id: id, dir: dir})
+      assert %JS{} = SigConnect.ignore_control(%{id: id, dir: dir})
+      assert %JS{} = SigConnect.ignore_segment(%{id: id, dir: dir})
+      assert %JS{} = SigConnect.ignore_path(%{id: id, index: 0})
+      assert %JS{} = SigConnect.ignore_guide(%{id: id, dir: dir})
+      assert %JS{} = SigConnect.ignore_clear_trigger(%{id: id, dir: dir})
+      assert %JS{} = SigConnect.ignore_hidden_input(%{id: id, dir: dir, name: "sig"})
+      assert %JS{} = SigConnect.ignore_error(%{id: id, index: 0})
     end
   end
 end

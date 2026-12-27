@@ -37,21 +37,6 @@ defmodule E2eWeb.Demos.SignatureDemo do
     """
   end
 
-  def with_presets_code do
-    ~S"""
-    <.signature_pad
-      drawing_fill="blue"
-      drawing_size={3}
-      drawing_simulate_pressure
-      class="signature-pad">
-      <:label>Sign here</:label>
-      <:clear_trigger>
-        <.heroicon name="hero-x-mark" />
-      </:clear_trigger>
-    </.signature_pad>
-    """
-  end
-
   def with_label_example(assigns) do
     _ = assigns
 
@@ -201,9 +186,6 @@ defmodule E2eWeb.Demos.SignatureDemo do
     """
   end
 
-  def api_client_binding_code, do: api_clear_client_binding_heex()
-  def api_client_binding_example(assigns), do: api_clear_client_binding_example(assigns)
-
   def api_codes do
     %{
       clear_client_binding: api_clear_client_binding_heex(),
@@ -258,8 +240,6 @@ defmodule E2eWeb.Demos.SignatureDemo do
     );
     """
   end
-
-  def form_code, do: form_changeset_heex()
 
   def form_ecto do
     ~S"""
@@ -541,113 +521,6 @@ defmodule E2eWeb.Demos.SignatureDemo do
          )}
       end
     end
-    """
-  end
-
-  def form_changeset_heex do
-    ~S"""
-    <.form
-      for={@form}
-      action={~p"/signature-pad/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <input type="hidden" name="signature_changeset[_sent]" value="1" />
-      <.signature_pad field={@form[:signature]} class="signature-pad w-full max-w-none">
-        <:label>Sign here</:label>
-        <:clear_trigger>
-          <.heroicon name="hero-x-mark" />
-        </:clear_trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.signature_pad>
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  def form_changeset_elixir do
-    ~S"""
-    def form_page(conn, _params) do
-      form =
-        %MyApp.Forms.SignatureForm{}
-        |> MyApp.Forms.SignatureForm.changeset(%{})
-        |> Phoenix.Component.to_form(as: :signature_changeset, id: "signature-changeset-form")
-
-      render(conn, :form_page, form: form)
-    end
-    """
-  end
-
-  def form_validate_heex do
-    ~S"""
-    <.form
-      for={@form}
-      action={~p"/signature-pad/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <input type="hidden" name="signature_validate[_sent]" value="1" />
-      <.signature_pad field={@form[:signature]} class="signature-pad w-full max-w-none">
-        <:label>Sign here</:label>
-        <:clear_trigger>
-          <.heroicon name="hero-x-mark" />
-        </:clear_trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.signature_pad>
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  def form_validate_elixir do
-    ~S"""
-    def form_page(conn, _params) do
-      form =
-        %MyApp.Forms.SignatureForm{}
-        |> MyApp.Forms.SignatureForm.changeset_validate(%{})
-        |> Phoenix.Component.to_form(as: :signature_validate, id: "signature-validate-form")
-
-      render(conn, :form_page, form: form)
-    end
-    """
-  end
-
-  attr(:form, :any, required: true)
-
-  def form_preview_controller_changeset(assigns) do
-    ~H"""
-    <.form
-      :let={f}
-      for={@form}
-      action={~p"/signature-pad/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <input type="hidden" name="signature_changeset[_sent]" value="1" />
-      <.signature_pad field={f[:signature]} class="signature-pad w-full max-w-none">
-        <:label>Sign here</:label>
-        <:clear_trigger>
-          <.heroicon name="hero-x-mark" />
-        </:clear_trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.signature_pad>
-      <.action type="submit" id="signature-changeset-submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
     """
   end
 

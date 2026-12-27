@@ -13,6 +13,6 @@ defmodule E2eWeb.FileUploadEventsLiveTest do
         "rejectedCount" => 0
       })
 
-    assert html =~ ~S(data-part="row")
+    assert html =~ ~S(data-data-table-row)
   end
 end

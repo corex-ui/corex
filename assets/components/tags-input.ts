@@ -1,11 +1,11 @@
-import { connect, machine, type Props, type Api } from "@zag-js/tags-input";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf } from "../lib/core";
+import { connect, machine, type Props, anatomy, type Api } from "@zag-js/tags-input";
+import { Component, corexPart, type SchemaOf, withSpecIds } from "../lib/core";
 import { getString, templatesContentRoot } from "../lib/util";
 type ZagTagsInputTranslations = NonNullable<Props["translations"]>;
 
 export type TagsInputMessageMap = {
-  deleteTagTriggerLabel?: string;
+  removeTagTriggerLabel?: string;
   tagEdited?: string;
 };
 
@@ -19,10 +19,10 @@ function formatTagTemplate(template: string, tag: string): string {
 }
 
 export function buildZagTagsInputTranslations(m: TagsInputMessageMap): ZagTagsInputTranslations {
-  const deleteTemplate = m.deleteTagTriggerLabel ?? DEFAULT_DELETE_TEMPLATE;
+  const deleteTemplate = m.removeTagTriggerLabel ?? DEFAULT_DELETE_TEMPLATE;
   const editTemplate = m.tagEdited ?? DEFAULT_TAG_EDITED_TEMPLATE;
   return {
-    deleteTagTriggerLabel: (value: string) => formatTagTemplate(deleteTemplate, value),
+    removeTagTriggerLabel: (value: string) => formatTagTemplate(deleteTemplate, value),
     tagEdited: (value: string) => formatTagTemplate(editTemplate, value),
   } as ZagTagsInputTranslations;
 }
@@ -43,9 +43,7 @@ export function resolveZagTagsInputTranslations(el: HTMLElement): {
 }
 
 function directItemElements(controlEl: HTMLElement): HTMLElement[] {
-  return Array.from(
-    controlEl.querySelectorAll<HTMLElement>(':scope > [data-scope="tags-input"][data-part="item"]')
-  );
+  return Array.from(controlEl.querySelectorAll<HTMLElement>(":scope > [data-tags-input-item]"));
 }
 
 function itemInputIsEditing(input: HTMLElement | null): boolean {
@@ -79,9 +77,11 @@ export function normalizeDeleteTriggerContent(delEl: HTMLElement): void {
 
 type Schema = SchemaOf<typeof machine>;
 
+const parts = anatomy.build();
+
 export class TagsInput extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("tags-input", props));
   }
 
   initApi(): Api {
@@ -90,20 +90,14 @@ export class TagsInput extends Component<Props, Api, Schema> {
 
   private spreadItemParts(itemEl: HTMLElement, index: number, value: string): void {
     this.spreadProps(itemEl, this.api.getItemProps({ index, value }));
-    const previewEl = itemEl.querySelector<HTMLElement>(
-      '[data-scope="tags-input"][data-part="item-preview"]'
-    );
+    const previewEl = this.queryPart(parts.itemPreview, { root: itemEl });
     if (previewEl) this.spreadProps(previewEl, this.api.getItemPreviewProps({ index, value }));
-    const textEl = itemEl.querySelector<HTMLElement>(
-      '[data-scope="tags-input"][data-part="item-text"]'
-    );
+    const textEl = this.queryPart(parts.itemText, { root: itemEl });
     if (textEl) this.spreadProps(textEl, this.api.getItemTextProps({ index, value }));
-    const delEl = itemEl.querySelector<HTMLElement>(
-      '[data-scope="tags-input"][data-part="item-delete-trigger"]'
-    );
+    const delEl = this.queryPart(parts.itemRemoveTrigger, { root: itemEl });
     if (delEl) {
       normalizeDeleteTriggerContent(delEl);
-      const deleteProps = this.api.getItemDeleteTriggerProps({ index, value });
+      const deleteProps = this.api.getItemRemoveTriggerProps({ index, value });
       const onPointerDown = deleteProps.onPointerDown;
       deleteProps.onPointerDown = (event: PointerEvent) => {
         event.stopPropagation();
@@ -113,9 +107,7 @@ export class TagsInput extends Component<Props, Api, Schema> {
       };
       this.spreadProps(delEl, deleteProps);
     }
-    const itemInputEl = itemEl.querySelector<HTMLElement>(
-      '[data-scope="tags-input"][data-part="item-input"]'
-    );
+    const itemInputEl = this.queryPart(parts.itemInput, { root: itemEl });
     if (itemInputEl) this.spreadProps(itemInputEl, this.api.getItemInputProps({ index, value }));
     if (textEl && !itemInputIsEditing(itemInputEl)) {
       textEl.textContent = value;
@@ -123,21 +115,17 @@ export class TagsInput extends Component<Props, Api, Schema> {
   }
 
   private renderItems(): void {
-    const controlEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="tags-input"][data-part="control"]'
-    );
+    const controlEl = this.queryPart(parts.control);
     if (!controlEl) return;
 
-    const mainInputEl = controlEl.querySelector<HTMLElement>(
-      ':scope > [data-scope="tags-input"][data-part="input"]'
-    );
+    const mainInputEl = this.queryPart(parts.input, { root: controlEl, direct: true });
     if (!mainInputEl) return;
 
     const templatesRoot = templatesContentRoot(this.el, "tags-input");
     if (!templatesRoot) return;
 
     const template = templatesRoot.querySelector<HTMLElement>(
-      '[data-scope="tags-input"][data-part="item"][data-template]'
+      "[data-tags-input-item][data-template]"
     );
     if (!template) return;
 
@@ -153,9 +141,7 @@ export class TagsInput extends Component<Props, Api, Schema> {
       const value = values[index]!;
       items = directItemElements(controlEl);
       let itemEl = items[index];
-      const isItem =
-        itemEl?.getAttribute("data-scope") === "tags-input" &&
-        itemEl?.getAttribute("data-part") === "item";
+      const isItem = itemEl?.hasAttribute("data-tags-input-item");
 
       if (!itemEl || !isItem) {
         const fresh = template.cloneNode(true) as HTMLElement;
@@ -167,9 +153,7 @@ export class TagsInput extends Component<Props, Api, Schema> {
         itemEl = items[index]!;
       }
 
-      const itemInputEl = itemEl.querySelector<HTMLElement>(
-        '[data-scope="tags-input"][data-part="item-input"]'
-      );
+      const itemInputEl = this.queryPart(parts.itemInput, { root: itemEl });
       const editing = itemInputIsEditing(itemInputEl);
 
       if (!editing && itemEl.dataset.value !== value) {
@@ -181,27 +165,19 @@ export class TagsInput extends Component<Props, Api, Schema> {
   }
 
   render(): void {
-    const rootEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="tags-input"][data-part="root"]'
-    );
+    const rootEl = this.queryPart(parts.root);
     if (!rootEl) return;
     this.spreadProps(rootEl, this.api.getRootProps());
 
-    const labelEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="tags-input"][data-part="label"]'
-    );
+    const labelEl = this.queryPart(parts.label);
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
 
-    const controlEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="tags-input"][data-part="control"]'
-    );
+    const controlEl = this.queryPart(parts.control);
     if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
 
     this.renderItems();
 
-    const inputEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="tags-input"][data-part="input"]'
-    );
+    const inputEl = this.queryPart(parts.input);
     if (inputEl) {
       this.spreadProps(inputEl, this.api.getInputProps());
       if (getString(this.el, "submitName")) {
@@ -210,9 +186,7 @@ export class TagsInput extends Component<Props, Api, Schema> {
       }
     }
 
-    const hiddenEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="tags-input"][data-part="hidden-input"]'
-    );
+    const hiddenEl = this.queryPart<HTMLInputElement>(corexPart("tags-input", "hidden-input"));
     if (hiddenEl) {
       this.spreadProps(hiddenEl, this.api.getHiddenInputProps());
       hiddenEl.removeAttribute("name");

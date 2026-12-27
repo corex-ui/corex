@@ -187,68 +187,6 @@ defmodule E2eWeb.Demos.NativeInputDemo do
     """
   end
 
-  def playground_code do
-    ~S"""
-    <.native_input type="text" name="demo[name]" class="native-input" disabled={false}>
-      <:label>Text</:label>
-    </.native_input>
-    """
-  end
-
-  def playground_example(assigns) do
-    assigns = assign_new(assigns, :disabled, fn -> false end)
-
-    ~H"""
-    <.native_input
-      type="text"
-      id="native-input-play"
-      name="demo[name]"
-      class="native-input"
-      disabled={@disabled}
-    >
-      <:label>Text</:label>
-    </.native_input>
-    """
-  end
-
-  def anatomy_textarea_code do
-    ~S"""
-    <.native_input type="textarea" name="user[bio]" class="native-input">
-      <:label>Bio</:label>
-    </.native_input>
-    """
-  end
-
-  def form_field_code do
-    ~S"""
-    <.form for={@form}
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.native_input type="email" field={@form[:email]} class="native-input">
-        <:label>Email</:label>
-        <:error :let={msg}>{msg}</:error>
-      </.native_input>
-    </.form>
-    """
-  end
-
-  def anatomy_basic_code do
-    ~S"""
-    <.native_input type="text" name="user[name]" class="native-input">
-      <:label>Name</:label>
-    </.native_input>
-    """
-  end
-
-  def anatomy_with_icon_code do
-    ~S"""
-    <.native_input type="email" name="user[email]" class="native-input">
-      <:label>Email</:label>
-      <:icon><.heroicon name="hero-envelope" class="icon" /></:icon>
-    </.native_input>
-    """
-  end
-
   def anatomy_text_code do
     ~S"""
     <div class="flex flex-col gap-space-lg">
@@ -539,13 +477,6 @@ defmodule E2eWeb.Demos.NativeInputDemo do
     """
   end
 
-  def showcase_code, do: anatomy_all_code()
-
-  def showcase_example(assigns) do
-    _ = assigns
-    anatomy_all_example(assigns)
-  end
-
   def styling_color_code do
     styling_modifier_code("native-input-style-color", "ui-accent")
   end
@@ -558,81 +489,6 @@ defmodule E2eWeb.Demos.NativeInputDemo do
       id_prefix="native-input-style-color"
       variants={@variants}
     />
-    """
-  end
-
-  def styling_variant_code do
-    ~S"""
-    <.native_input type="text" name="user[name]" class="native-input">
-      <:label>Subtle (default)</:label>
-    </.native_input>
-    <.native_input type="text" name="user[name]" class="native-input ui-solid">
-      <:label>Solid</:label>
-    </.native_input>
-
-    """
-  end
-
-  def styling_variant_example(assigns) do
-    ~H"""
-    <div class="flex flex-col gap-space-lg max-w-md">
-      <.native_input
-        id="native-input-style-variant-subtle"
-        type="text"
-        name="user[name]"
-        class="native-input"
-      >
-        <:label>Subtle (default)</:label>
-      </.native_input>
-      <.native_input
-        id="native-input-style-variant-solid"
-        type="text"
-        name="user[name]"
-        class="native-input ui-solid"
-      >
-        <:label>Solid</:label>
-      </.native_input>
-    </div>
-    """
-  end
-
-  def styling_variant_matrix_code do
-    for semantic <- DemoScales.styling_semantic_axis_steps("native-input"),
-        variant <- DemoScales.styling_variant_axis_steps("native-input") do
-      class =
-        DemoScales.join_matrix_modifiers("native-input", semantic.modifier, variant.modifier)
-
-      ~s(<.native_input type="text" name="user[name]" class="#{class}">
-        <:label>#{semantic.label}</:label>
-      </.native_input>)
-    end
-    |> DemoScales.join_code()
-  end
-
-  def styling_variant_matrix_example(assigns) do
-    assigns =
-      assigns
-      |> assign(:matrix_semantics, DemoScales.styling_semantic_axis_steps("native-input"))
-      |> assign(:matrix_variants, DemoScales.styling_variant_axis_steps("native-input"))
-
-    ~H"""
-    <div class="w-full overflow-x-auto scrollbar scrollbar--sm">
-      <div class="grid grid-cols-4 gap-space items-start min-w-max">
-        <div :for={{semantic, semantic_index} <- Enum.with_index(@matrix_semantics)} class="contents">
-          <.native_input
-            :for={{variant, variant_index} <- Enum.with_index(@matrix_variants)}
-            id={"native-input-matrix-#{semantic_index}-#{variant_index}"}
-            type="text"
-            name="user[name]"
-            class={
-              DemoScales.join_matrix_modifiers("native-input", semantic.modifier, variant.modifier)
-            }
-          >
-            <:label>{semantic.label}</:label>
-          </.native_input>
-        </div>
-      </div>
-    </div>
     """
   end
 
@@ -718,8 +574,6 @@ defmodule E2eWeb.Demos.NativeInputDemo do
     """
   end
 
-  def form_changeset_heex, do: form_doc_controller_changeset_heex()
-  def form_changeset_elixir, do: form_doc_controller_changeset_elixir()
   def form_validate_heex, do: form_doc_controller_validate_heex()
   def form_validate_elixir, do: form_doc_controller_validate_elixir()
   def form_native_heex, do: form_doc_native_heex()
@@ -903,51 +757,6 @@ defmodule E2eWeb.Demos.NativeInputDemo do
     """
   end
 
-  def form_doc_controller_changeset_elixir do
-    ~S"""
-    def native_input_form_page(conn, _params) do
-      changeset = MyApp.Forms.NativeInputProfile.changeset(%MyApp.Forms.NativeInputProfile{}, %{})
-
-      validate_changeset =
-        MyApp.Forms.NativeInputProfile.changeset_validate(%MyApp.Forms.NativeInputProfile{}, %{})
-
-      form =
-        Phoenix.Component.to_form(changeset,
-          as: :profile_changeset,
-          id: "native-input-changeset-form"
-        )
-
-      validate_form =
-        Phoenix.Component.to_form(validate_changeset,
-          as: :profile_validate,
-          id: "native-input-validate-form"
-        )
-
-      render(conn, :native_input_form_page, form: form, validate_form: validate_form)
-    end
-
-    def native_input_form_create(conn, %{"profile_changeset" => params}) do
-      case MyApp.Forms.NativeInputProfile.changeset(%MyApp.Forms.NativeInputProfile{}, params) do
-        %Ecto.Changeset{valid?: true} = changeset ->
-          _data = Ecto.Changeset.apply_changes(changeset)
-          conn
-          |> put_flash(:info, "Saved profile")
-          |> redirect(to: "/native-input/form#native-input-form-changeset")
-
-        changeset ->
-          changeset = Map.put(changeset, :action, :insert)
-          form = Phoenix.Component.to_form(changeset, as: :profile_changeset, id: "native-input-changeset-form")
-
-          validate_form =
-            MyApp.Forms.NativeInputProfile.changeset_validate(%MyApp.Forms.NativeInputProfile{}, %{})
-            |> Phoenix.Component.to_form(as: :profile_validate, id: "native-input-validate-form")
-
-          render(conn, :native_input_form_page, form: form, validate_form: validate_form)
-      end
-    end
-    """
-  end
-
   def form_doc_controller_validate_heex do
     form_doc_controller_changeset_heex()
     |> String.replace("native-input-changeset", "native-input-validate")
@@ -1102,8 +911,6 @@ defmodule E2eWeb.Demos.NativeInputDemo do
     """
   end
 
-  def form_preview_controller_validate(assigns), do: form_preview_controller_ecto(assigns)
-
   def form_preview_controller_native(assigns) do
     _ = assigns
 
@@ -1141,14 +948,6 @@ defmodule E2eWeb.Demos.NativeInputDemo do
     </.form>
     """
   end
-
-  def form_preview_live_validate(assigns), do: form_preview_live_ecto(assigns)
-
-  def form_preview_controller_changeset(assigns), do: form_preview_controller_ecto(assigns)
-
-  def form_preview_live_changeset(assigns), do: form_preview_live_ecto(assigns)
-
-  def form_code, do: form_native_heex()
 
   attr(:form, :any, required: true)
 
@@ -1192,8 +991,6 @@ defmodule E2eWeb.Demos.NativeInputDemo do
     </.form>
     """
   end
-
-  def form_doc_live_validate_heex, do: form_doc_live_ecto_heex()
 
   attr(:form, :any, required: true)
 

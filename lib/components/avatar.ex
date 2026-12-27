@@ -1,189 +1,19 @@
 defmodule Corex.Avatar do
   @moduledoc ~S'''
   Avatar image with fallback for Phoenix LiveView. Behavior follows [Zag.js Avatar](https://zagjs.com/components/react/avatar).
+
   ## Anatomy
 
-  <!-- tabs-open -->
-
-  ### Fallback
-
   ```heex
-  <.avatar src="" class="avatar">
+  <.avatar id="avatar-1" src="" class="avatar">
     <:fallback>
       <span class="font-semibold">AB</span>
     </:fallback>
   </.avatar>
   ```
 
-  ### Value slot
-
-  Override fallback body and receive the current `src` as `value`. When `:value` is omitted, `<:fallback>` is used.
-
-  ```heex
-  <.avatar src="https://corex-ui.com/images/avatar.png" alt="" class="avatar">
-    <:value :let={src}>
-      {if src, do: "IMG", else: " - "}
-    </:value>
-  </.avatar>
-  ```
-
-  ### Pending
-
-  With `pending={true}`, the hook and `<img>` are not mounted until `pending={false}`. Use `:loading` or `avatar_skeleton/1`.
-
-  ```heex
-  <.avatar pending class="avatar">
-    <:loading><span class="text-sm">Loading</span></:loading>
-  </.avatar>
-  ```
-
-  <!-- tabs-close -->
-
-  ## API
-
-  Requires a stable `id` on `<.avatar>`.
-
-  | Function | Action | Returns |
-  | -------- | ------ | ------- |
-  | [`set_src/2`](#set_src/2) | Set image URL (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_src/3`](#set_src/3) | Set image URL (server) | `socket` |
-  | [`loaded/1`](#loaded/1) | Read loaded state (client) | `%Phoenix.LiveView.JS{}` |
-  | [`loaded/2`](#loaded/2) | Read loaded state with `respond_to` (client) | `%Phoenix.LiveView.JS{}` |
-  | [`loaded/3`](#loaded/3) | Read loaded state (server) | `socket` |
-
-  For `loaded`, use `respond_to: :server | :client | :both`. LiveView receives `avatar_loaded_response`; the DOM receives `avatar-loaded`.
-
-  ## Events
-
-  Pick an event name and pass it to `on_*` on `<.avatar>`.
-
-  ### Server events
-
-  | Event | When | Payload |
-  | ----- | ---- | ------- |
-  | `on_status_change="avatar_status_changed"` | Image load status changes | `%{"id" => id, "status" => "loaded" \| "error"}` |
-
-  <!-- tabs-open -->
-
-  ### on_status_change
-
-  ```heex
-  <.avatar
-    class="avatar"
-    src="https://corex-ui.com/images/avatar.png"
-    alt="Avatar"
-    on_status_change="avatar_status_changed"
-  >
-    <:fallback>JD</:fallback>
-  </.avatar>
-  ```
-
-  ```elixir
-  def handle_event("avatar_status_changed", %{"id" => _id, "status" => status}, socket) do
-    {:noreply, assign(socket, :avatar_status, status)}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ### Client events
-
-  | Event | When | `event.detail` |
-  | ----- | ---- | -------------- |
-  | `on_status_change_client="avatar-status-changed"` | Image load status changes | `id`, `status` |
-
-  <!-- tabs-open -->
-
-  ### on_status_change_client
-
-  ```heex
-  <.avatar
-    id="avatar-events-client"
-    class="avatar"
-    src="https://corex-ui.com/images/avatar.png"
-    on_status_change_client="avatar-status-changed"
-  >
-    <:fallback>JD</:fallback>
-  </.avatar>
-  ```
-
-  ```javascript
-  const el = document.getElementById("avatar-events-client");
-  el?.addEventListener("avatar-status-changed", (e) => console.log(e.detail));
-  ```
-
-  <!-- tabs-close -->
-
-  ## Style
-
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `avatar.css`, then set `class="avatar"` on `<.avatar>`.
-
-  ```css
-  [data-scope="avatar"][data-part="root"] {}
-  [data-scope="avatar"][data-part="image"] {}
-  [data-scope="avatar"][data-part="fallback"] {}
-  [data-scope="avatar"][data-part="skeleton"] {}
-  ```
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  Stack modifiers on the host (`class` on `<.avatar>`).
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Variant** (`ui-solid`), **Size** (`ui-size-sm` … `ui-size-xl`), **Radius** (`ui-rounded-*`). See the [modifier guide](modifiers.html).
-
-  Semantic modifiers set palette variables on the fallback surface. Variant modifiers control fallback surface treatment. Default is subtle; add `ui-solid` for a filled fallback chip.
-
-  <!-- tabs-open -->
-
-  ### Semantic
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `avatar` |
-  | Accent | `avatar ui-accent` |
-  | Brand | `avatar ui-brand` |
-  | Alert | `avatar ui-alert` |
-  | Info | `avatar ui-info` |
-  | Success | `avatar ui-success` |
-
-  ### Variant
-
-  Visual treatment of `[data-part="fallback"]`.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Subtle (default) | `avatar` or `avatar ui-accent` |
-  | Solid | `avatar ui-accent ui-solid` |
-
-  ### Size
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | SM | `avatar ui-size-sm` |
-  | MD | `avatar ui-size-md` |
-  | LG | `avatar ui-size-lg` |
-  | XL | `avatar ui-size-xl` |
-
-  ### Radius
-
-  Default is a circle (`rounded-full`). Override with `ui-rounded-*`.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `avatar` |
-  | None | `avatar ui-rounded-none` |
-  | SM | `avatar ui-rounded-sm` |
-  | MD | `avatar ui-rounded-md` |
-  | LG | `avatar ui-rounded-lg` |
-  | XL | `avatar ui-rounded-xl` |
-  | Full | `avatar ui-rounded-full` |
-
-  <!-- tabs-close -->
-
+  Events, forms, API, and styling live in the [avatar guide](components/avatar.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
 
@@ -191,15 +21,8 @@ defmodule Corex.Avatar do
 
   import Corex.Api.Doc
 
-  alias Corex.Avatar.Anatomy.{Fallback, Image, Props, Root, Skeleton}
-
   alias Corex.Avatar.Connect
-
-  alias Corex.Selectors
-
-  alias Phoenix.LiveView
-
-  alias Phoenix.LiveView.JS
+  alias Corex.Spec.Commands
 
   attr(:id, :string, required: false, doc: "The id of the avatar")
   attr(:src, :string, default: nil, doc: "Image source URL")
@@ -246,7 +69,7 @@ defmodule Corex.Avatar do
   def avatar(assigns) do
     assigns =
       assigns
-      |> Corex.FormField.assign_stable_id("avatar")
+      |> Corex.FormField.require_id!("Corex component (avatar)")
       |> assign_new(:dir, fn -> nil end)
 
     ~H"""
@@ -265,7 +88,7 @@ defmodule Corex.Avatar do
       data-src={@src}
       {Corex.Hook.loading()}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         dir: @dir,
         on_status_change: @on_status_change,
@@ -273,22 +96,21 @@ defmodule Corex.Avatar do
       })}
     >
       <div
-        {Connect.mounted_root(%Root{id: @id, dir: @dir})}
+        {Connect.root(%{id: @id, dir: @dir})}
       >
         <span
-          {Connect.mounted_fallback(%Fallback{id: @id, dir: @dir})}
+          {Connect.fallback(%{id: @id, dir: @dir})}
         >
           {if @value != [], do: render_slot(@value, @src), else: render_slot(@fallback)}
         </span>
         <img
           :if={@src}
-          phx-mounted={Connect.ignore_image(%Image{id: @id, src: @src, dir: @dir})}
           alt={@alt}
-          {Connect.image(%Image{id: @id, src: @src, dir: @dir})}
+          {Connect.image(%{id: @id, src: @src, dir: @dir})}
         />
         <span
           :if={@src}
-          {Connect.mounted_skeleton(%Skeleton{id: @id})}
+          {Connect.skeleton(%{id: @id})}
         />
       </div>
     </div>
@@ -305,61 +127,28 @@ defmodule Corex.Avatar do
   def avatar_skeleton(assigns) do
     ~H"""
     <div {@rest}>
-      <div data-scope="avatar" data-part="root" data-loading>
-        <span data-scope="avatar" data-part="fallback" aria-hidden="true"></span>
-        <span data-scope="avatar" data-part="skeleton"></span>
+      <div data-avatar-root data-loading>
+        <span data-avatar-fallback aria-hidden="true"></span>
+        <span data-avatar-skeleton></span>
       </div>
     </div>
     """
   end
 
-  api_doc(~S"""
-  Set the image `src` from a control (`phx-click`).
-
-  ```heex
-  <.action phx-click={Corex.Avatar.set_src("my-avatar", "https://example.com/a.png")}>A</.action>
-  <.avatar id="my-avatar" class="avatar" src={nil} />
-  ```
-
-  ```javascript
-  document.getElementById("my-avatar")?.dispatchEvent(
-    new CustomEvent("corex:avatar:set-src", {
-      bubbles: false,
-      detail: { src: "https://example.com/a.png" },
-    })
-  );
-  ```
-  """)
+  api_doc("Set the image `src` from a control (`phx-click`).")
 
   @spec set_src(String.t(), String.t()) :: Phoenix.LiveView.JS.t()
   @spec set_src(Phoenix.LiveView.Socket.t(), String.t(), String.t()) ::
           Phoenix.LiveView.Socket.t()
   def set_src(avatar_id, src) when is_binary(avatar_id) and is_binary(src) do
-    JS.dispatch("corex:avatar:set-src",
-      to: Selectors.css_id(avatar_id),
-      detail: %{src: src},
-      bubbles: false
-    )
+    Commands.dispatch(avatar_id, "avatar", :set_src, %{src: src})
   end
 
-  api_doc(~S"""
-  Set `src` from `handle_event`.
-
-  ```heex
-  <.action phx-click="avatar_a" phx-value-src="https://example.com/a.png">A</.action>
-  <.avatar id="my-avatar" class="avatar" src={nil} />
-  ```
-
-  ```elixir
-  def handle_event("avatar_a", %{"src" => src}, socket) do
-    {:noreply, Corex.Avatar.set_src(socket, "my-avatar", src)}
-  end
-  ```
-  """)
+  api_doc("Set `src` from `handle_event`.")
 
   def set_src(socket, avatar_id, src)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(avatar_id) and is_binary(src) do
-    LiveView.push_event(socket, "avatar_set_src", %{id: avatar_id, src: src})
+    Commands.push(socket, "avatar", :set_src, %{id: avatar_id, src: src})
   end
 
   @doc false
@@ -368,46 +157,17 @@ defmodule Corex.Avatar do
   @spec loaded(Phoenix.LiveView.Socket.t(), String.t(), keyword()) :: Phoenix.LiveView.Socket.t()
   def loaded(avatar_id) when is_binary(avatar_id), do: loaded(avatar_id, [])
 
-  api_doc(~S"""
-  Read image load status from `phx-click`. Optional `respond_to:` `:server` (default), `:client`, or `:both`.
-
-  ```heex
-  <.action phx-click={Corex.Avatar.loaded("my-avatar", respond_to: :both)}>Status</.action>
-  <.avatar id="my-avatar" class="avatar" src="https://example.com/a.png" />
-  ```
-
-  ```javascript
-  document.getElementById("my-avatar")?.dispatchEvent(
-    new CustomEvent("corex:avatar:loaded", {
-      bubbles: false,
-      detail: { respond_to: "both" },
-    })
-  );
-  ```
-  """)
+  api_doc(
+    "Read image load status from `phx-click`. Optional `respond_to:` `:server` (default), `:client`, or `:both`."
+  )
 
   def loaded(avatar_id, opts) when is_binary(avatar_id) and is_list(opts) do
-    JS.dispatch("corex:avatar:loaded",
-      to: Selectors.css_id(avatar_id),
-      detail: respond_to_fields(opts),
-      bubbles: false
-    )
+    Commands.dispatch(avatar_id, "avatar", :loaded, respond_to_fields(opts))
   end
 
-  api_doc(~S"""
-  Read load status from `handle_event`. Same `respond_to` behavior as [`loaded/2`](#loaded/2).
-
-  ```heex
-  <.action phx-click="avatar_status">Status</.action>
-  <.avatar id="my-avatar" class="avatar" src="https://example.com/a.png" />
-  ```
-
-  ```elixir
-  def handle_event("avatar_status", _, socket) do
-    {:noreply, Corex.Avatar.loaded(socket, "my-avatar", respond_to: :server)}
-  end
-  ```
-  """)
+  api_doc(
+    "Read load status from `handle_event`. Same `respond_to` behavior as [`loaded/2`](#loaded/2)."
+  )
 
   def loaded(socket, avatar_id, opts \\ [])
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(avatar_id) and is_list(opts) do
@@ -416,6 +176,6 @@ defmodule Corex.Avatar do
       |> respond_to_fields()
       |> Map.new(fn {k, v} -> {to_string(k), v} end)
 
-    LiveView.push_event(socket, "avatar_loaded", Map.merge(%{"id" => avatar_id}, attrs))
+    Commands.push(socket, "avatar", :loaded, Map.merge(%{"id" => avatar_id}, attrs))
   end
 end

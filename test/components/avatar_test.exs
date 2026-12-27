@@ -7,8 +7,8 @@ defmodule Corex.AvatarTest do
   describe "avatar/1" do
     test "renders without src" do
       html = render_component(&CorexTest.ComponentHelpers.render_avatar/1, [])
-      assert html =~ ~r/data-scope="avatar"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-avatar-/
+      assert html =~ ~r/data-avatar-root/
       assert html =~ ~r//
       assert html =~ ~r/phx-mounted=/
       assert html =~ ~r/JD/
@@ -24,7 +24,7 @@ defmodule Corex.AvatarTest do
 
       assert html =~ "image.png"
       assert html =~ ~S(phx-mounted=)
-      assert html =~ ~S(data-part="image")
+      assert html =~ ~S(data-avatar-image)
     end
   end
 
@@ -32,9 +32,9 @@ defmodule Corex.AvatarTest do
     test "returns root attributes" do
       assigns = %{id: "test-avatar"}
       result = Connect.root(assigns)
-      assert result["id"] == "avatar:test-avatar"
-      assert result["data-scope"] == "avatar"
-      assert result["data-part"] == "root"
+      assert result["id"] == "test-avatar:root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-avatar-root"] != nil
     end
   end
 
@@ -42,8 +42,8 @@ defmodule Corex.AvatarTest do
     test "returns image attributes with src" do
       assigns = %{id: "test-avatar", src: "https://example.com/avatar.png"}
       result = Connect.image(assigns)
-      assert result["id"] == "avatar:test-avatar:image"
-      assert result["data-part"] == "image"
+      assert result["id"] == "test-avatar:image"
+      assert result["data-avatar-image"] != nil
       assert result["src"] == "https://example.com/avatar.png"
     end
 
@@ -58,8 +58,8 @@ defmodule Corex.AvatarTest do
     test "returns fallback attributes" do
       assigns = %{id: "test-avatar"}
       result = Connect.fallback(assigns)
-      assert result["id"] == "avatar:test-avatar:fallback"
-      assert result["data-part"] == "fallback"
+      assert result["id"] == "test-avatar:fallback"
+      assert result["data-avatar-fallback"] != nil
     end
   end
 
@@ -67,8 +67,8 @@ defmodule Corex.AvatarTest do
     test "returns skeleton attributes" do
       assigns = %{id: "test-avatar"}
       result = Connect.skeleton(assigns)
-      assert result["id"] == "avatar:test-avatar:skeleton"
-      assert result["data-part"] == "skeleton"
+      assert result["id"] == "test-avatar:skeleton"
+      assert result["data-avatar-skeleton"] != nil
     end
   end
 

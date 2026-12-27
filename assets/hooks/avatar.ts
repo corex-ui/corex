@@ -1,8 +1,18 @@
 import { Avatar } from "../components/avatar";
-import type { Props, StatusChangeDetails } from "@zag-js/avatar";
+import { anatomy, type Props, type StatusChangeDetails } from "@zag-js/avatar";
+import { partSelector } from "../lib/core";
+
+const avatarParts = anatomy.build();
+
+function setAvatarSrc(root: HTMLElement, src: string): void {
+  const image = root.querySelector<HTMLImageElement>(partSelector(avatarParts.image));
+  if (!image) return;
+  if (src === "") image.removeAttribute("src");
+  else image.src = src;
+}
 import { getString, canPushEvent } from "../lib/util";
 import type { Direction } from "@zag-js/types";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { zagHook } from "../lib/zag-hook";
 import {
   parseRespondTo,
   idMatches,
@@ -10,6 +20,8 @@ import {
   notifyChange,
   createValueEmitter,
 } from "../lib/respond-to";
+import { specBind } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 
 type AvatarHookState = {
   avatar?: Avatar;
@@ -23,8 +35,10 @@ export function statusPayload(
   return { id: el.id, status: details.status };
 }
 
-const AvatarHook = createZagLiveHook<AvatarHookState, Avatar>({
+const AvatarHook = zagHook<AvatarHookState, Avatar>({
   key: "avatar",
+  scope: "avatar",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -33,6 +47,7 @@ const AvatarHook = createZagLiveHook<AvatarHookState, Avatar>({
 
     const zag = new Avatar(el, {
       id: el.id,
+      ...specBind("avatar", el, SPEC_BINDINGS["avatar"]),
       dir: getString<Direction>(el, "dir"),
       onStatusChange: (details: StatusChangeDetails) => {
         const flat = statusPayload(el, details);
@@ -52,15 +67,15 @@ const AvatarHook = createZagLiveHook<AvatarHookState, Avatar>({
       { el, pushEvent, canPushServer: canPush },
       {
         getPayload: () => ({ id: el.id, loaded: zag.api.loaded }),
-        serverEventName: "avatar_loaded_response",
-        domEventName: "avatar-loaded",
+        serverEventName: "corex:avatar:loaded-response",
+        domEventName: "corex:avatar:loaded",
       }
     );
 
     dom.add<CustomEvent<{ src: string }>>("corex:avatar:set-src", (event) => {
       const next = event.detail?.src;
       if (typeof next !== "string") return;
-      zag.api.setSrc(next);
+      setAvatarSrc(el, next);
       hook.lastSrc = next;
       el.dataset.src = next;
     });
@@ -69,14 +84,14 @@ const AvatarHook = createZagLiveHook<AvatarHookState, Avatar>({
       emitLoaded(parseRespondTo(event.detail));
     });
 
-    server.add("avatar_set_src", (payload: { id?: string; src: string }) => {
+    server.add("corex:avatar:set-src", (payload: { id?: string; src: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
-      zag.api.setSrc(payload.src);
+      setAvatarSrc(el, payload.src);
       hook.lastSrc = payload.src;
       el.dataset.src = payload.src;
     });
 
-    server.add("avatar_loaded", (payload: { id?: string; respond_to?: string }) => {
+    server.add("corex:avatar:loaded", (payload: { id?: string; respond_to?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitLoaded(parseRespondTo(payload));
     });
@@ -92,11 +107,11 @@ const AvatarHook = createZagLiveHook<AvatarHookState, Avatar>({
     } as Partial<Props>);
 
     if (src !== undefined && src !== hook.lastSrc) {
-      zag.api.setSrc(src);
+      setAvatarSrc(hook.el, src);
       hook.lastSrc = src;
     }
     if (src === undefined && hook.lastSrc !== undefined) {
-      zag.api.setSrc("");
+      setAvatarSrc(hook.el, "");
       hook.lastSrc = undefined;
     }
   },

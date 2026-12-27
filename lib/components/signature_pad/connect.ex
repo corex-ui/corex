@@ -1,30 +1,29 @@
 defmodule Corex.SignaturePad.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "signature-pad",
+    parts: [
+      :segment,
+      :guide,
+      :clear_trigger,
+      :root,
+      :label,
+      :control,
+      :hidden_input,
+      path: {"{{id}}:path:{{index}}", ["id", "d", "style", "stroke", "fill", "opacity"]},
+      error: {"{{id}}:error:{{index}}", ["id", "role", "aria-live"]}
+    ]
+
+  alias Corex.Spec.Connect
 
   alias Corex.FormField
-
-  alias Corex.SignaturePad.Anatomy.{
-    ClearTrigger,
-    Control,
-    Error,
-    Guide,
-    HiddenInput,
-    Label,
-    Path,
-    Props,
-    Root,
-    Segment
-  }
-
-  alias Phoenix.LiveView.JS
+  alias Corex.SignaturePad.Props
+  alias Corex.Spec
 
   defp default_paths_attr(assigns) do
-    paths = assigns.paths
+    paths = Map.get(assigns, :paths)
 
     encoded =
       case paths do
@@ -45,33 +44,45 @@ defmodule Corex.SignaturePad.Connect do
     %{"data-default-paths" => encoded}
   end
 
-  @spec props(Props.t()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("signature-pad", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     base_attrs = %{
-      "id" => assigns.id,
-      "data-drawing-fill" => assigns.drawing_fill,
-      "data-drawing-size" => Integer.to_string(assigns.drawing_size),
-      "data-drawing-simulate-pressure" => presence_attr(assigns.drawing_simulate_pressure),
-      "data-dir" => assigns.dir,
-      "data-on-draw-end" => assigns.on_draw_end,
-      "data-on-draw-end-client" => assigns.on_draw_end_client,
-      "data-invalid" => presence_attr(assigns.invalid)
+      "data-drawing-fill" => Map.get(assigns, :drawing_fill),
+      "data-drawing-size" => Integer.to_string(Map.get(assigns, :drawing_size)),
+      "data-drawing-simulate-pressure" =>
+        presence_attr(Map.get(assigns, :drawing_simulate_pressure)),
+      "data-dir" => Map.get(assigns, :dir),
+      "data-on-draw-end" => Map.get(assigns, :on_draw_end),
+      "data-on-draw-end-client" => Map.get(assigns, :on_draw_end_client),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid))
     }
 
     paths_attrs = default_paths_attr(assigns)
 
-    smooth = assigns.drawing_smoothing
-    thin = if(assigns.drawing_thinning != nil, do: assigns.drawing_thinning, else: 0.7)
-    stream = assigns.drawing_streamline
+    smooth = Map.get(assigns, :drawing_smoothing)
+
+    thin =
+      if(Map.get(assigns, :drawing_thinning) != nil,
+        do: Map.get(assigns, :drawing_thinning),
+        else: 0.7
+      )
+
+    stream = Map.get(assigns, :drawing_streamline)
 
     base_attrs
     |> Map.merge(paths_attrs)
-    |> maybe_put_name(assigns.name)
+    |> maybe_put_name(Map.get(assigns, :name))
     |> maybe_put_submit_name(Map.get(assigns, :submit_name))
     |> Map.put("data-drawing-smoothing", to_string(smooth))
     |> Map.put("data-drawing-thinning", to_string(thin))
     |> Map.put("data-drawing-streamline", to_string(stream))
-    |> maybe_put_drawing_easing(assigns.drawing_easing)
+    |> maybe_put_drawing_easing(Map.get(assigns, :drawing_easing))
     |> FormField.put_form_field_attrs(assigns)
   end
 
@@ -86,144 +97,74 @@ defmodule Corex.SignaturePad.Connect do
   defp maybe_put_submit_name(attrs, nil), do: attrs
   defp maybe_put_submit_name(attrs, name), do: Map.put(attrs, "data-submit-name", name)
 
-  defp zag_root_id(id), do: "signature-#{id}"
-  defp zag_label_id(id), do: "signature-label-#{id}"
-  defp zag_control_id(id), do: "signature-control-#{id}"
-  defp zag_hidden_input_id(id), do: "signature-input-#{id}"
-
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
-    %{
-      "data-scope" => "signature-pad",
-      "data-part" => "root",
-      "dir" => assigns.dir,
-      "id" => zag_root_id(assigns.id)
-    }
+    Connect.part("signature-pad", :root, assigns, %{
+      "dir" => Map.get(assigns, :dir)
+    })
   end
 
-  def ignore_root(%Root{} = assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id(zag_root_id(assigns.id))
-    )
-  end
-
-  @spec label(Label.t()) :: map()
+  @spec label(map()) :: map()
   def label(assigns) do
-    %{
-      "data-scope" => "signature-pad",
-      "data-part" => "label",
-      "dir" => assigns.dir,
-      "id" => zag_label_id(assigns.id)
-    }
+    Connect.part("signature-pad", :label, assigns, %{
+      "dir" => Map.get(assigns, :dir)
+    })
   end
 
-  def ignore_label(%Label{} = assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id(zag_label_id(assigns.id))
-    )
-  end
-
-  @spec control(Control.t()) :: map()
+  @spec control(map()) :: map()
   def control(assigns) do
-    %{
-      "data-scope" => "signature-pad",
-      "data-part" => "control",
-      "dir" => assigns.dir,
-      "id" => zag_control_id(assigns.id)
-    }
+    Connect.part("signature-pad", :control, assigns, %{
+      "dir" => Map.get(assigns, :dir)
+    })
   end
 
-  def ignore_control(%Control{} = assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id(zag_control_id(assigns.id))
-    )
-  end
-
-  @spec segment(Segment.t()) :: map()
+  @spec segment(map()) :: map()
   def segment(assigns) do
-    %{
-      "data-scope" => "signature-pad",
-      "data-part" => "segment",
-      "dir" => assigns.dir,
-      "id" => "signature-pad:#{assigns.id}:segment"
-    }
+    Connect.part("signature-pad", :segment, assigns, %{
+      "dir" => Map.get(assigns, :dir)
+    })
   end
 
-  def ignore_segment(%Segment{} = assigns) do
-    JS.ignore_attributes(Segment.ignored_attrs(),
-      to: Selectors.css_id("signature-pad:#{assigns.id}:segment")
-    )
-  end
-
-  @spec path(Path.t()) :: map()
+  @spec path(map()) :: map()
   def path(assigns) do
-    %{
-      "data-scope" => "signature-pad",
-      "data-part" => "path",
-      "id" => "signature-pad:#{assigns.id}:path:#{assigns.index}"
-    }
+    Connect.part("signature-pad", :path, assigns)
   end
 
-  def ignore_path(%Path{} = assigns) do
-    JS.ignore_attributes(Path.ignored_attrs(),
-      to: Selectors.css_id("signature-pad:#{assigns.id}:path:#{assigns.index}")
-    )
-  end
-
-  @spec guide(Guide.t()) :: map()
+  @spec guide(map()) :: map()
   def guide(assigns) do
-    %{
-      "data-scope" => "signature-pad",
-      "data-part" => "guide",
-      "dir" => assigns.dir,
-      "id" => "signature-pad:#{assigns.id}:guide"
-    }
+    Connect.part("signature-pad", :guide, assigns, %{
+      "dir" => Map.get(assigns, :dir)
+    })
   end
 
-  def ignore_guide(%Guide{} = assigns) do
-    JS.ignore_attributes(Guide.ignored_attrs(),
-      to: Selectors.css_id("signature-pad:#{assigns.id}:guide")
-    )
-  end
-
-  @spec clear_trigger(ClearTrigger.t()) :: map()
+  @spec clear_trigger(map()) :: map()
   def clear_trigger(assigns) do
-    base = %{
-      "data-scope" => "signature-pad",
-      "data-part" => "clear-trigger",
-      "type" => "button",
-      "dir" => assigns.dir,
-      "id" => "signature-pad:#{assigns.id}:clear-trigger",
-      "aria-label" => assigns.aria_label || "Clear signature"
-    }
+    base =
+      Connect.part("signature-pad", :clear_trigger, assigns, %{
+        "type" => "button",
+        "dir" => Map.get(assigns, :dir),
+        "aria-label" => Map.get(assigns, :aria_label) || "Clear signature"
+      })
 
-    if assigns.has_paths do
+    if Map.get(assigns, :has_paths) do
       base
     else
       Map.put(base, "hidden", "true")
     end
   end
 
-  def ignore_clear_trigger(%ClearTrigger{} = assigns) do
-    JS.ignore_attributes(ClearTrigger.ignored_attrs(),
-      to: Selectors.css_id("signature-pad:#{assigns.id}:clear-trigger")
-    )
-  end
-
-  @spec hidden_input(HiddenInput.t()) :: map()
+  @spec hidden_input(map()) :: map()
   def hidden_input(assigns) do
-    base = %{
-      "data-scope" => "signature-pad",
-      "data-part" => "hidden-input",
-      "type" => "text",
-      "dir" => assigns.dir,
-      "id" => zag_hidden_input_id(assigns.id),
-      "hidden" => "true",
-      "readonly" => "true",
-      "autocomplete" => "off",
-      "tabindex" => "-1",
-      "aria-hidden" => "true"
-    }
+    base =
+      Connect.part("signature-pad", :hidden_input, assigns, %{
+        "type" => "text",
+        "dir" => Map.get(assigns, :dir),
+        "hidden" => "true",
+        "readonly" => "true",
+        "autocomplete" => "off",
+        "tabindex" => "-1",
+        "aria-hidden" => "true"
+      })
 
     base
     |> maybe_put_input_name(Map.get(assigns, :name))
@@ -236,24 +177,8 @@ defmodule Corex.SignaturePad.Connect do
   defp maybe_put_input_form(attrs, nil), do: attrs
   defp maybe_put_input_form(attrs, form), do: Map.put(attrs, "form", form)
 
-  def ignore_hidden_input(%HiddenInput{} = assigns) do
-    JS.ignore_attributes(HiddenInput.ignored_attrs(),
-      to: Selectors.css_id(zag_hidden_input_id(assigns.id))
-    )
-  end
-
-  @spec error(Error.t()) :: map()
+  @spec error(map()) :: map()
   def error(assigns) do
-    %{
-      "data-scope" => "signature-pad",
-      "data-part" => "error",
-      "id" => "signature-pad:#{assigns.id}:error:#{assigns.index}"
-    }
-  end
-
-  def ignore_error(%Error{} = assigns) do
-    JS.ignore_attributes(Error.ignored_attrs(),
-      to: Selectors.css_id("signature-pad:#{assigns.id}:error:#{assigns.index}")
-    )
+    Connect.part("signature-pad", :error, assigns)
   end
 end

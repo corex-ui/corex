@@ -25,16 +25,14 @@ function linkPaginationHost(id = "pager") {
   });
 
   const nav = document.createElement("nav");
-  nav.dataset.scope = "pagination";
-  nav.dataset.part = "root";
+  nav.setAttribute("data-pagination-root", "");
   nav.id = `pagination:${id}`;
 
   const ul = document.createElement("ul");
 
   const prevLi = document.createElement("li");
   const prev = document.createElement("a");
-  prev.dataset.scope = "pagination";
-  prev.dataset.part = "prev-trigger";
+  prev.setAttribute("data-pagination-previous-trigger", "");
   prev.dataset.paginationPart = "prev";
   prev.id = `pagination:${id}:prev`;
   prevLi.appendChild(prev);
@@ -42,8 +40,7 @@ function linkPaginationHost(id = "pager") {
   const nextLi = document.createElement("li");
   nextLi.setAttribute("data-pagination-part", "next");
   const next = document.createElement("a");
-  next.dataset.scope = "pagination";
-  next.dataset.part = "next-trigger";
+  next.setAttribute("data-pagination-next-trigger", "");
   next.dataset.paginationPart = "next";
   next.id = `pagination:${id}:next`;
   nextLi.appendChild(next);
@@ -112,18 +109,18 @@ describe("applyPhoenixLinkAttrsToNavigableParts", () => {
     elTree.dataset.to = "/items";
     elTree.dataset.redirect = "patch";
     applyPhoenixLinkAttrsToNavigableParts(elTree);
-    const item = elTree.querySelector('[data-part="item"]');
+    const item = elTree.querySelector("[data-pagination-item]");
     expect(item?.getAttribute("data-phx-link")).toBe("patch");
   });
 });
 
 describe("adjustDeadLinkTriggerProps", () => {
-  it("strips aria-label on dead link triggers without href", () => {
+  it("keeps aria-label on dead link triggers without href", () => {
     const adjusted = adjustDeadLinkTriggerProps({
       "aria-label": "Previous",
       "data-disabled": "",
     });
-    expect(adjusted["aria-label"]).toBeUndefined();
+    expect(adjusted["aria-label"]).toBe("Previous");
   });
 
   it("keeps aria-label when href is set", () => {
@@ -146,7 +143,7 @@ describe("adjustDeadLinkTriggerProps", () => {
 });
 
 describe("Pagination link trigger aria-label", () => {
-  it("omits aria-label on dead prev link on page 1", () => {
+  it("keeps aria-label on dead prev link on page 1", () => {
     const host = linkPaginationHost();
     const pagination = new Pagination(host, {
       id: "pager",
@@ -158,10 +155,10 @@ describe("Pagination link trigger aria-label", () => {
     });
     pagination.init();
 
-    const prev = host.querySelector<HTMLElement>('[data-part="prev-trigger"]');
+    const prev = host.querySelector<HTMLElement>("[data-pagination-previous-trigger]");
     expect(prev?.hasAttribute("data-disabled")).toBe(true);
     expect(prev?.hasAttribute("href")).toBe(false);
-    expect(prev?.hasAttribute("aria-label")).toBe(false);
+    expect(prev?.hasAttribute("aria-label")).toBe(true);
 
     pagination.destroy();
   });
@@ -176,20 +173,20 @@ describe("Pagination link trigger aria-label", () => {
       type: "link",
       getPageUrl: ({ page, pageSize }) => `/items?page=${page}&page_size=${pageSize}`,
       translations: {
-        prevTriggerLabel: "Previous",
+        previousTriggerLabel: "Previous",
         nextTriggerLabel: "Next",
       },
     });
     pagination.init();
 
-    const prev = host.querySelector<HTMLElement>('[data-part="prev-trigger"]');
+    const prev = host.querySelector<HTMLElement>("[data-pagination-previous-trigger]");
     expect(prev?.getAttribute("href")).toContain("page=1");
     expect(prev?.hasAttribute("aria-label")).toBe(true);
 
     pagination.destroy();
   });
 
-  it("omits aria-label on dead next link on last page", () => {
+  it("keeps aria-label on dead next link on last page", () => {
     const host = linkPaginationHost();
     const pagination = new Pagination(host, {
       id: "pager",
@@ -201,10 +198,10 @@ describe("Pagination link trigger aria-label", () => {
     });
     pagination.init();
 
-    const next = host.querySelector<HTMLElement>('[data-part="next-trigger"]');
+    const next = host.querySelector<HTMLElement>("[data-pagination-next-trigger]");
     expect(next?.hasAttribute("data-disabled")).toBe(true);
     expect(next?.hasAttribute("href")).toBe(false);
-    expect(next?.hasAttribute("aria-label")).toBe(false);
+    expect(next?.hasAttribute("aria-label")).toBe(true);
 
     pagination.destroy();
   });
@@ -227,8 +224,7 @@ describe("Pagination ellipsis template", () => {
     root.appendChild(nav);
 
     const paginationRoot = document.createElement("div");
-    paginationRoot.dataset.scope = "pagination";
-    paginationRoot.dataset.part = "root";
+    paginationRoot.setAttribute("data-pagination-root", "");
     root.appendChild(paginationRoot);
 
     const ellipsisTemplate = document.createElement("div");
@@ -251,9 +247,7 @@ describe("Pagination ellipsis template", () => {
     });
     pagination.init();
 
-    const ellipsis = root.querySelector<HTMLElement>(
-      '[data-scope="pagination"][data-part="ellipsis"]'
-    );
+    const ellipsis = root.querySelector<HTMLElement>("[data-pagination-ellipsis]");
     expect(ellipsis?.querySelector("[data-testid='ellipsis-icon']")).toBeTruthy();
     expect(ellipsisTemplate.querySelector("[data-testid='ellipsis-icon']")).toBeTruthy();
 

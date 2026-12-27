@@ -29,8 +29,8 @@ defmodule Corex.CheckboxTest do
       html =
         render_component(&Checkbox.checkbox/1, id: "test-checkbox", checked: false, name: "cb")
 
-      assert html =~ ~r/data-scope="checkbox"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-checkbox-/
+      assert html =~ ~r/data-checkbox-root/
       assert html =~ ~r//
     end
 
@@ -41,25 +41,23 @@ defmodule Corex.CheckboxTest do
       assert html =~ ~r/data-state="checked"/
     end
 
-    test "renders controlled with checked true has data-checked and no data-default-checked" do
+    test "renders with checked true has data-checked and no data-checked" do
       html =
         render_component(&Checkbox.checkbox/1,
           id: "test-checkbox",
-          controlled: true,
           checked: true,
           name: "cb"
         )
 
-      assert html =~ ~r/data-controlled/
+      refute html =~ ~r/data-controlled/
       assert html =~ ~r/data-checked="true"/
       refute html =~ ~r/data-default-checked/
     end
 
-    test "renders controlled with checked false has data-checked false" do
+    test "renders with checked false has data-checked false" do
       html =
         render_component(&Checkbox.checkbox/1,
           id: "test-checkbox",
-          controlled: true,
           checked: false,
           name: "cb"
         )
@@ -67,43 +65,40 @@ defmodule Corex.CheckboxTest do
       assert html =~ ~r/data-checked="false"/
     end
 
-    test "renders uncontrolled with checked true has data-default-checked and no data-checked" do
+    test "omitting checked writes neither data-checked nor data-default-checked" do
       html =
         render_component(&Checkbox.checkbox/1,
           id: "test-checkbox",
-          controlled: false,
-          checked: true,
           name: "cb"
         )
 
-      assert html =~ ~r/data-default-checked="true"/
       refute html =~ ~r/data-checked=/
+      refute html =~ ~r/data-default-checked/
     end
 
     test "renders indeterminate visual state and default attr" do
       html =
         render_component(&Checkbox.checkbox/1,
           id: "test-checkbox",
-          controlled: false,
           checked: :indeterminate,
           name: "cb"
         )
 
       assert html =~ ~r/data-state="indeterminate"/
-      assert html =~ ~r/data-default-checked="indeterminate"/
+      assert html =~ ~r/data-checked="indeterminate"/
     end
 
     test "omits indicator and indeterminate surfaces when slots are empty" do
       html = render_component(&Checkbox.checkbox/1, id: "test-checkbox", name: "cb")
-      refute html =~ ~r/data-part="indicator"/
-      refute html =~ ~r/data-part="indeterminate"/
+      refute html =~ ~r/data-checkbox-indicator/
+      refute html =~ ~r/data-checkbox-indeterminate/
     end
 
     test "renders indicator and indeterminate parts when slots are used" do
       html = rendered_to_string(checkbox_with_indicator_slots(%{}))
 
-      assert html =~ ~r/data-part="indicator"/
-      assert html =~ ~r/data-part="indeterminate"/
+      assert html =~ ~r/data-checkbox-indicator/
+      assert html =~ ~r/data-checkbox-indeterminate/
       assert html =~ ~r/ind-test/
       assert html =~ ~r/indet-test/
     end
@@ -116,13 +111,13 @@ defmodule Corex.CheckboxTest do
           errors: ["is required"]
         )
 
-      refute html =~ ~r/data-part="error"/
+      refute html =~ ~r/data-checkbox-error/
     end
 
     test "renders error container when error slot is used" do
       html = rendered_to_string(checkbox_with_error_slot(%{}))
 
-      assert html =~ ~r/data-part="error"/
+      assert html =~ ~r/data-checkbox-error/
       assert html =~ "is required"
     end
 
@@ -137,12 +132,12 @@ defmodule Corex.CheckboxTest do
   describe "checkbox_skeleton/1" do
     test "renders loading root, control, label placeholder, and indicator" do
       html = render_component(&Checkbox.checkbox_skeleton/1, class: "checkbox")
-      assert html =~ ~r/data-scope="checkbox"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-checkbox-/
+      assert html =~ ~r/data-checkbox-root/
       assert html =~ ~r/data-loading/
-      assert html =~ ~r/data-part="control"/
-      assert html =~ ~r/data-part="indicator"/
-      assert html =~ ~r/data-part="label"/
+      assert html =~ ~r/data-checkbox-control/
+      assert html =~ ~r/data-checkbox-indicator/
+      assert html =~ ~r/data-checkbox-label/
       refute html =~ ~r/\bdir=/
       assert html =~ ~r/data-orientation="horizontal"/
     end
@@ -164,8 +159,8 @@ defmodule Corex.CheckboxTest do
         render_component(&Checkbox.checkbox_skeleton/1, skeleton_label: false, class: "checkbox")
 
       assert html =~ ~r/data-loading/
-      assert html =~ ~r/data-part="control"/
-      refute html =~ ~r/data-part="label"/
+      assert html =~ ~r/data-checkbox-control/
+      refute html =~ ~r/data-checkbox-label/
     end
   end
 
@@ -195,7 +190,7 @@ defmodule Corex.CheckboxTest do
       result = Checkbox.set_checked_many(socket, ["a", "b"], true)
       events = get_in(result.private, [:live_temp, :push_events]) || []
 
-      assert ["checkbox_set_checked_many", %{"checked" => true, "ids" => ["a", "b"]}] in events
+      assert ["corex:checkbox:set-checked-many", %{"checked" => true, "ids" => ["a", "b"]}] in events
     end
   end
 
@@ -218,9 +213,9 @@ defmodule Corex.CheckboxTest do
     test "returns root attributes" do
       assigns = %{id: "test-checkbox", dir: "ltr", checked: false, orientation: "horizontal"}
       result = Connect.root(assigns)
-      assert result["id"] == "checkbox:test-checkbox"
-      assert result["data-scope"] == "checkbox"
-      assert result["data-part"] == "root"
+      assert result["id"] == "test-checkbox:root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-checkbox-root"] != nil
       assert result["data-state"] == "unchecked"
     end
 
@@ -258,12 +253,11 @@ defmodule Corex.CheckboxTest do
         disabled: false,
         required: false,
         invalid: false,
-        value: "true",
-        controlled: false
+        value: "true"
       }
 
       result = Connect.hidden_input(assigns)
-      assert result["id"] == "checkbox:test-checkbox:input"
+      assert result["id"] == "test-checkbox:input"
       assert result["type"] == "checkbox"
       assert result["value"] == "true"
     end
@@ -273,8 +267,8 @@ defmodule Corex.CheckboxTest do
     test "returns control attributes" do
       assigns = %{id: "test-checkbox", dir: "ltr", checked: false}
       result = Connect.control(assigns)
-      assert result["id"] == "checkbox:test-checkbox:control"
-      assert result["data-scope"] == "checkbox"
+      assert result["id"] == "test-checkbox:control"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
     end
   end
 
@@ -282,8 +276,8 @@ defmodule Corex.CheckboxTest do
     test "returns label attributes" do
       assigns = %{id: "test-checkbox", dir: "ltr", checked: false}
       result = Connect.label(assigns)
-      assert result["id"] == "checkbox:test-checkbox:label"
-      assert result["data-part"] == "label"
+      assert result["id"] == "test-checkbox:label"
+      assert result["data-checkbox-label"] != nil
     end
   end
 
@@ -291,8 +285,8 @@ defmodule Corex.CheckboxTest do
     test "returns indicator attributes" do
       assigns = %{id: "test-checkbox", dir: "ltr", checked: false}
       result = Connect.indicator(assigns)
-      assert result["id"] == "checkbox:test-checkbox:indicator"
-      assert result["data-part"] == "indicator"
+      assert result["id"] == "test-checkbox:indicator"
+      assert result["data-checkbox-indicator"] != nil
       assert result["data-state"] == "unchecked"
     end
 
@@ -307,8 +301,8 @@ defmodule Corex.CheckboxTest do
     test "returns indeterminate surface attributes" do
       assigns = %{id: "test-checkbox", dir: "ltr", checked: false}
       result = Connect.indeterminate(assigns)
-      assert result["id"] == "checkbox:test-checkbox:indeterminate"
-      assert result["data-part"] == "indeterminate"
+      assert result["id"] == "test-checkbox:indeterminate"
+      assert result["data-checkbox-indeterminate"] != nil
       assert result["data-state"] == "unchecked"
     end
 

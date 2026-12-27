@@ -27,7 +27,7 @@ describe("combobox hook module", () => {
 
 describe("comboboxValueBinding", () => {
   it("returns defaultValue when uncontrolled", () => {
-    expect(comboboxValueBinding(el({ defaultValue: "x" }))).toEqual({ defaultValue: ["x"] });
+    expect(comboboxValueBinding(el({ defaultValue: "x" })).defaultValue).toEqual(["x"]);
   });
 });
 
@@ -58,7 +58,7 @@ describe("formatComboboxHiddenValue", () => {
 describe("syncVisibleInputAttribute", () => {
   it("sets value attribute on visible input", () => {
     const root = document.createElement("div");
-    root.innerHTML = `<input data-scope="combobox" data-part="input" />`;
+    root.innerHTML = `<input data-combobox-input />`;
     syncVisibleInputAttribute(root, "query");
     expect(root.querySelector("input")?.getAttribute("value")).toBe("query");
   });
@@ -105,7 +105,7 @@ describe("Combobox hook lifecycle", () => {
     const { hook } = mountComboboxHook("combobox-api-open-server");
     const setOpenSpy = vi.spyOn(hook.combobox!.api, "setOpen");
     const setOpenHandler = hook.handleEvent.mock.calls.find(
-      ([event]) => event === "combobox_set_open"
+      ([event]) => event === "corex:combobox:set-open"
     )?.[1];
     expect(setOpenHandler).toBeDefined();
 
@@ -165,9 +165,7 @@ describe("Combobox hook lifecycle", () => {
     callHookMounted(ComboboxHook, hook);
     expect(hook.combobox!.api.value).toEqual(["fra"]);
 
-    const hidden = root.querySelector<HTMLInputElement>(
-      '[data-scope="combobox"][data-part="hidden-input"]'
-    )!;
+    const hidden = root.querySelector<HTMLInputElement>("[data-combobox-hidden-input]")!;
     expect(hidden.value).toBe("fra");
 
     hidden.value = "";

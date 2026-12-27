@@ -111,7 +111,7 @@ describe("component render smoke", () => {
   });
 
   smoke("Carousel", () => {
-    const c = new Carousel(carouselTree(2), { id: smokeId, slideCount: 2, defaultPage: 0 });
+    const c = new Carousel(carouselTree(2), { id: smokeId, count: 2, defaultPage: 0 });
     return { render: () => c.render(), destroy: () => c.destroy() };
   });
 
@@ -162,7 +162,7 @@ describe("component render smoke", () => {
   });
 
   smoke("Editable", () => {
-    const c = new Editable(editableTree(), { id: smokeId, defaultValue: "text" });
+    const c = new Editable(editableTree(), { id: smokeId, getValueText: () => "" });
     return { render: () => c.render(), destroy: () => c.destroy() };
   });
 
@@ -250,7 +250,7 @@ describe("component render smoke", () => {
   });
 
   smoke("Tabs", () => {
-    const c = new Tabs(tabsTree(), { id: smokeId, defaultValue: "home" });
+    const c = new Tabs(tabsTree(), { id: smokeId });
     return { render: () => c.render(), destroy: () => c.destroy() };
   });
 
@@ -304,7 +304,7 @@ describe("component init smoke", () => {
   });
 
   smokeInit("Tabs", () => {
-    const c = new Tabs(tabsTree(), { id: smokeId, defaultValue: "home" });
+    const c = new Tabs(tabsTree(), { id: smokeId });
     return { init: () => c.init(), destroy: () => c.destroy() };
   });
 
@@ -314,7 +314,7 @@ describe("component init smoke", () => {
   });
 
   smokeInit("Carousel", () => {
-    const c = new Carousel(carouselTree(2), { id: smokeId, slideCount: 2, defaultPage: 0 });
+    const c = new Carousel(carouselTree(2), { id: smokeId, count: 2, defaultPage: 0 });
     return { init: () => c.init(), destroy: () => c.destroy() };
   });
 });

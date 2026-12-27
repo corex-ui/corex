@@ -1,6 +1,7 @@
 import type { Hook } from "phoenix_live_view";
 import type { HookInterface } from "phoenix_live_view/assets/js/types/view_hook";
 import { snapshotDataset, type DatasetSnapshot } from "./controlled-attr-snapshot";
+import { SPEC_BINDINGS } from "./spec-bindings.generated";
 import { createDomEventRegistry, type DomEventRegistry } from "./dom-events";
 import { createHookHandleEventRegistry, type HookHandleEventRegistry } from "./hook-handlers";
 
@@ -31,7 +32,7 @@ export type ZagLiveHookConfig<
   TComponent extends ZagComponent,
 > = {
   key: keyof TState & string;
-  controlledKeys?: readonly string[];
+  scope?: string;
   /**
    * Builds the component and wires its listeners. Returning `undefined` mounts
    * nothing, for a host that has to wait for markup the server has not sent
@@ -91,8 +92,9 @@ export function createZagLiveHook<
     },
 
     beforeUpdate(this: Context, _toEl: HTMLElement) {
-      if (config.controlledKeys) {
-        this.beforeAttrs = snapshotDataset(this.el, config.controlledKeys);
+      const keys = keysForScope(config.scope);
+      if (keys) {
+        this.beforeAttrs = snapshotDataset(this.el, keys);
       }
       config.beforeUpdate?.(this);
     },
@@ -127,4 +129,16 @@ export function createZagLiveHook<
       this.beforeAttrs = undefined;
     },
   };
+}
+
+function keysForScope(scope: string | undefined): string[] | undefined {
+  if (!scope) return undefined;
+  const bindings = SPEC_BINDINGS[scope]?.bindings ?? [];
+  const keys = new Set<string>();
+  for (const binding of bindings) {
+    if (!binding.defaultAttr) continue;
+    keys.add(binding.attr);
+    keys.add(binding.defaultAttr);
+  }
+  return keys.size > 0 ? [...keys] : undefined;
 }

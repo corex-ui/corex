@@ -1,112 +1,112 @@
 defmodule Corex.Accordion.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, [:connect, :api]
 
-  alias Corex.Accordion.Anatomy.{Item, ItemContent, ItemIndicator, ItemTrigger, Props, Root}
+  use Corex.Spec.Ignore,
+    scope: "accordion",
+    parts: [
+      :root,
+      :item,
+      :item_header,
+      :item_trigger,
+      :item_content,
+      :item_indicator
+    ]
 
   alias Corex.Animation.Height
 
-  alias Corex.Selectors
+  alias Corex.Spec
+  alias Corex.Spec.Connect
 
-  alias Phoenix.LiveView.JS
-
+  alias Corex.Accordion.Props
   alias Corex.ValueBinding
 
-  @spec props(Props.t()) :: map()
-  def props(assigns) do
-    vlist = (assigns.value || []) |> coerce_string_list()
-    {value_str, default_value_str} = ValueBinding.list_pair(vlist, assigns.controlled)
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("accordion", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
+    vlist = (Map.get(assigns, :value) || []) |> coerce_string_list()
+
+    {value_str, default_value_str} =
+      ValueBinding.list_pair(vlist, Map.get(assigns, :controlled, false))
 
     base = %{
-      "data-collapsible" => presence_attr(assigns.collapsible),
+      "data-collapsible" => presence_attr(Map.get(assigns, :collapsible, true)),
       "data-default-value" => default_value_str,
       "data-value" => value_str,
-      "data-controlled" => presence_attr(assigns.controlled),
-      "data-multiple" => presence_attr(assigns.multiple),
-      "data-orientation" => assigns.orientation,
-      "data-on-value-change" => assigns.on_value_change,
-      "data-on-value-change-client" => assigns.on_value_change_client,
-      "data-on-focus-change" => assigns.on_focus_change,
-      "data-on-focus-change-client" => assigns.on_focus_change_client,
-      "data-animation" => assigns.animation
+      "data-multiple" => presence_attr(Map.get(assigns, :multiple, true)),
+      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
+      "data-on-value-change" => Map.get(assigns, :on_value_change),
+      "data-on-value-change-client" => Map.get(assigns, :on_value_change_client),
+      "data-on-focus-change" => Map.get(assigns, :on_focus_change),
+      "data-on-focus-change-client" => Map.get(assigns, :on_focus_change_client),
+      "data-animation" => Map.get(assigns, :animation, "js")
     }
 
     merged =
-      if assigns.animation == "js" do
-        Map.merge(base, Height.to_dataset(assigns.animation_options))
+      if Map.get(assigns, :animation, "js") == "js" do
+        Map.merge(base, Height.to_dataset(Map.get(assigns, :animation_options, %Height{})))
       else
         base
       end
 
-    put_data_dir_attr(merged, assigns.dir)
+    put_data_dir_attr(merged, Map.get(assigns, :dir))
   end
 
-  # IDs match Zag's default scheme so the JS hook does not have to pass a
-  # custom `ids` map. See @zag-js/accordion/dist/accordion.dom.mjs.
-
-  defp root_id(id), do: "accordion:#{id}"
-  defp item_id(id, value), do: "accordion:#{id}:item:#{value}"
-  defp content_id(id, value), do: "accordion:#{id}:content:#{value}"
-  defp trigger_id(id, value), do: "accordion:#{id}:trigger:#{value}"
-
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
-    %{
-      "data-scope" => "accordion",
-      "data-part" => "root",
-      "data-orientation" => assigns.orientation,
-      "id" => root_id(assigns.id)
-    }
-    |> put_dir_attr(assigns.dir)
+    Connect.part("accordion", :root, assigns, %{
+      "data-orientation" => Map.get(assigns, :orientation)
+    })
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(), to: Selectors.css_id(root_id(assigns.id)))
-  end
+  @spec item_header(map()) :: map()
+  def item_header(assigns) do
+    expanded = Map.get(assigns, :value) in Map.get(assigns, :values)
 
-  @spec item(Item.t()) :: map()
-  def item(assigns) do
-    %{
-      "data-scope" => "accordion",
-      "data-part" => "item",
-      "data-value" => assigns.value,
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-focus" => presence_attr(false),
-      "data-orientation" => assigns.orientation,
-      "data-state" => if(assigns.value in assigns.values, do: "open", else: "closed"),
-      "id" => item_id(assigns.id, assigns.value)
-    }
-    |> put_dir_attr(assigns.dir)
-  end
-
-  @spec ignore_item(Item.t()) :: JS.t()
-  def ignore_item(assigns) do
-    JS.ignore_attributes(Item.ignored_attrs(),
-      to: Selectors.css_id(item_id(assigns.id, assigns.value))
-    )
-  end
-
-  @spec trigger(Item.t()) :: map()
-  def trigger(assigns) do
-    expanded = assigns.value in assigns.values
-
-    base_trigger = %{
-      "data-scope" => "accordion",
-      "data-part" => "item-trigger",
-      "type" => "button",
-      "aria-expanded" => if(expanded, do: "true", else: "false"),
-      "aria-disabled" => if(assigns.disabled, do: "true", else: "false"),
-      "disabled" => assigns.disabled,
-      "data-focus" => presence_attr(false),
-      "data-orientation" => assigns.orientation,
+    Connect.part("accordion", :item_header, assigns, %{
+      "data-orientation" => Map.get(assigns, :orientation),
       "data-state" => if(expanded, do: "open", else: "closed"),
-      "id" => trigger_id(assigns.id, assigns.value),
-      "data-controls" => content_id(assigns.id, assigns.value),
-      "aria-controls" => content_id(assigns.id, assigns.value),
-      "data-ownedby" => root_id(assigns.id)
-    }
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled))
+    })
+    |> put_dir_attr(Map.get(assigns, :dir))
+  end
+
+  @spec item(map()) :: map()
+  def item(assigns) do
+    Connect.part("accordion", :item, assigns, %{
+      "data-value" => Map.get(assigns, :value),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-focus" => presence_attr(false),
+      "data-orientation" => Map.get(assigns, :orientation),
+      "data-state" =>
+        if(Map.get(assigns, :value) in Map.get(assigns, :values), do: "open", else: "closed")
+    })
+    |> put_dir_attr(Map.get(assigns, :dir))
+  end
+
+  @spec item_trigger(map()) :: map()
+  def item_trigger(assigns) do
+    expanded = Map.get(assigns, :value) in Map.get(assigns, :values)
+
+    base_trigger =
+      Connect.part("accordion", :item_trigger, assigns, %{
+        "type" => "button",
+        "aria-expanded" => if(expanded, do: "true", else: "false"),
+        "aria-disabled" => if(Map.get(assigns, :disabled), do: "true", else: "false"),
+        "disabled" => Map.get(assigns, :disabled),
+        "data-focus" => presence_attr(false),
+        "data-orientation" => Map.get(assigns, :orientation),
+        "data-state" => if(expanded, do: "open", else: "closed"),
+        "data-controls" => Spec.id("accordion", :item_content, assigns),
+        "aria-controls" => Spec.id("accordion", :item_content, assigns),
+        "data-ownedby" => Spec.id("accordion", :root, assigns)
+      })
 
     base_trigger =
       case trigger_aria_label(assigns) do
@@ -114,33 +114,24 @@ defmodule Corex.Accordion.Connect do
         aria_label -> Map.put(base_trigger, "aria-label", aria_label)
       end
 
-    put_dir_attr(base_trigger, assigns.dir)
+    put_dir_attr(base_trigger, Map.get(assigns, :dir))
   end
 
-  @spec ignore_trigger(Item.t()) :: JS.t()
-  def ignore_trigger(assigns) do
-    JS.ignore_attributes(ItemTrigger.ignored_attrs(),
-      to: Selectors.css_id(trigger_id(assigns.id, assigns.value))
-    )
-  end
+  @spec item_content(map(), String.t()) :: map()
+  def item_content(assigns, animation \\ "instant") do
+    expanded = Map.get(assigns, :value) in Map.get(assigns, :values)
 
-  @spec content(Item.t(), String.t()) :: map()
-  def content(assigns, animation \\ "instant") do
-    expanded = assigns.value in assigns.values
+    base =
+      Connect.part("accordion", :item_content, assigns, %{
+        "role" => "region",
+        "tabindex" => "0",
+        "data-state" => if(expanded, do: "open", else: "closed"),
+        "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+        "data-focus" => presence_attr(false),
+        "data-orientation" => Map.get(assigns, :orientation)
+      })
 
-    base = %{
-      "data-scope" => "accordion",
-      "data-part" => "item-content",
-      "role" => "region",
-      "tabindex" => "0",
-      "data-state" => if(expanded, do: "open", else: "closed"),
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-focus" => presence_attr(false),
-      "data-orientation" => assigns.orientation,
-      "id" => content_id(assigns.id, assigns.value)
-    }
-
-    base = Map.put(base, "aria-labelledby", trigger_id(assigns.id, assigns.value))
+    base = Map.put(base, "aria-labelledby", Spec.id("accordion", :item_trigger, assigns))
 
     result =
       cond do
@@ -154,47 +145,31 @@ defmodule Corex.Accordion.Connect do
           Map.put(base, "hidden", true)
       end
 
-    put_dir_attr(result, assigns.dir)
+    put_dir_attr(result, Map.get(assigns, :dir))
   end
 
   defp trigger_aria_label(%{label: label, id: id, value: value})
        when is_binary(label) and label != "" and is_binary(id) and is_binary(value) do
-    "#{label} (#{trigger_id(id, value)})"
+    "#{label} (#{Spec.id("accordion", :item_trigger, %{id: id, value: value})})"
   end
 
   defp trigger_aria_label(%{id: id, value: value}) when is_binary(id) and is_binary(value) do
-    trigger_id(id, value)
+    Spec.id("accordion", :item_trigger, %{id: id, value: value})
   end
 
   defp trigger_aria_label(_), do: nil
 
-  @spec ignore_content(Item.t()) :: JS.t()
-  def ignore_content(assigns) do
-    JS.ignore_attributes(ItemContent.ignored_attrs(),
-      to: Selectors.css_id(content_id(assigns.id, assigns.value))
-    )
-  end
+  @spec item_indicator(map()) :: map()
+  def item_indicator(assigns) do
+    expanded = Map.get(assigns, :value) in Map.get(assigns, :values)
 
-  @spec indicator(Item.t()) :: map()
-  def indicator(assigns) do
-    expanded = assigns.value in assigns.values
-
-    %{
-      "data-scope" => "accordion",
-      "data-part" => "item-indicator",
+    Connect.part("accordion", :item_indicator, assigns, %{
       "aria-hidden" => "true",
       "data-state" => if(expanded, do: "open", else: "closed"),
-      "data-disabled" => presence_attr(assigns.disabled),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
       "data-focus" => presence_attr(false),
-      "data-orientation" => assigns.orientation
-    }
-    |> put_dir_attr(assigns.dir)
-  end
-
-  @spec ignore_indicator(Item.t()) :: JS.t()
-  def ignore_indicator(assigns) do
-    JS.ignore_attributes(ItemIndicator.ignored_attrs(),
-      to: Selectors.css_id("accordion:#{assigns.id}:indicator:#{assigns.value}")
-    )
+      "data-orientation" => Map.get(assigns, :orientation)
+    })
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 end

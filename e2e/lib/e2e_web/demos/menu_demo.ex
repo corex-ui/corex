@@ -11,11 +11,9 @@ defmodule E2eWeb.Demos.MenuDemo do
     ]
   end
 
-  def anatomy_shared_leaf_items, do: demo_leaf_items()
-
   def anatomy_minimal_code do
     ~S"""
-    <.menu
+    <.menu id="menu-1"
       class="menu"
       items={[
         %Corex.Tree.Item{
@@ -53,9 +51,6 @@ defmodule E2eWeb.Demos.MenuDemo do
     """
   end
 
-  def basic_code, do: anatomy_minimal_code()
-  def basic_example(assigns), do: anatomy_minimal_example(assigns)
-
   def demo_grouped_items do
     [
       %Corex.Tree.Item{value: "combobox", label: "Combobox", group: "Pickers"},
@@ -67,7 +62,7 @@ defmodule E2eWeb.Demos.MenuDemo do
 
   def anatomy_grouped_code do
     ~S"""
-    <.menu
+    <.menu id="menu-2"
       class="menu"
       items={[
         %Corex.Tree.Item{
@@ -113,9 +108,6 @@ defmodule E2eWeb.Demos.MenuDemo do
     """
   end
 
-  def grouped_code, do: anatomy_grouped_code()
-  def grouped_example(assigns), do: anatomy_grouped_example(assigns)
-
   def anatomy_custom_items do
     [
       %Corex.Tree.Item{value: "fra", label: "France"},
@@ -127,7 +119,7 @@ defmodule E2eWeb.Demos.MenuDemo do
 
   def anatomy_custom_item_code do
     ~S"""
-    <.menu
+    <.menu id="menu-3"
       class="menu"
       items={[
         %Corex.Tree.Item{value: "fra", label: "France"},
@@ -166,7 +158,7 @@ defmodule E2eWeb.Demos.MenuDemo do
 
   def anatomy_nested_code do
     ~S"""
-    <.menu
+    <.menu id="menu-4"
       class="menu"
       items={[
         %Corex.Tree.Item{
@@ -202,28 +194,6 @@ defmodule E2eWeb.Demos.MenuDemo do
     """
   end
 
-  def nested_menu_code do
-    ~S"""
-    <.menu
-      class="menu"
-      items={[
-        %Corex.Tree.Item{
-          value: "share",
-          label: "Share",
-          children: [
-            %Corex.Tree.Item{value: "messages", label: "Messages"}
-          ]
-        }
-      ]}
-    >
-      <:trigger>Click me</:trigger>
-      <:nested_indicator>
-        <.heroicon name="hero-arrow-right" />
-      </:nested_indicator>
-    </.menu>
-    """
-  end
-
   def anatomy_nested_example(assigns) do
     ~H"""
     <.menu
@@ -246,9 +216,6 @@ defmodule E2eWeb.Demos.MenuDemo do
     """
   end
 
-  def nested_code, do: anatomy_nested_code()
-  def nested_example(assigns), do: anatomy_nested_example(assigns)
-
   def demo_nested_grouped_children do
     [
       %Corex.Tree.Item{value: "combobox", label: "Combobox", group: "Pickers"},
@@ -269,7 +236,7 @@ defmodule E2eWeb.Demos.MenuDemo do
 
   def anatomy_nested_grouped_code do
     ~S"""
-    <.menu
+    <.menu id="menu-6"
       class="menu"
       items={[
         %Corex.Tree.Item{value: "tabs", label: "Tabs"},
@@ -381,7 +348,7 @@ defmodule E2eWeb.Demos.MenuDemo do
 
   def api_client_js_js do
     ~S"""
-    const root = document.getElementById("menu:menu-api-js");
+    const root = document.getElementById("menu-api-js");
     document.querySelector("[data-menu-api-open]")?.addEventListener("click", () => {
       root?.dispatchEvent(new CustomEvent("corex:menu:set-open", { bubbles: false, detail: { open: true } }));
     });
@@ -393,7 +360,7 @@ defmodule E2eWeb.Demos.MenuDemo do
 
   def api_client_js_ts do
     ~S"""
-    const root: HTMLElement | null = document.getElementById("menu:menu-api-js");
+    const root: HTMLElement | null = document.getElementById("menu-api-js");
     document.querySelector("[data-menu-api-open]")?.addEventListener("click", () => {
       root?.dispatchEvent(
         new CustomEvent<{ open: boolean }>("corex:menu:set-open", { bubbles: false, detail: { open: true } })
@@ -426,7 +393,7 @@ defmodule E2eWeb.Demos.MenuDemo do
       <script :type={Phoenix.LiveView.ColocatedHook} name=".MenuApiJsDemo">
         export default {
           mounted() {
-            const root = document.getElementById("menu:menu-api-js");
+            const root = document.getElementById("menu-api-js");
             this.el.querySelector("[data-menu-api-open]")?.addEventListener("click", () => {
               root?.dispatchEvent(
                 new CustomEvent("corex:menu:set-open", { bubbles: false, detail: { open: true } })
@@ -498,7 +465,7 @@ defmodule E2eWeb.Demos.MenuDemo do
 
   def events_binding_code do
     ~S"""
-    <.menu
+    <.menu id="menu-7"
       class="menu"
       on_select="menu_bind_selected"
       on_open_change="menu_bind_open"
@@ -538,7 +505,7 @@ defmodule E2eWeb.Demos.MenuDemo do
 
   def events_server_heex do
     ~S"""
-    <.menu
+    <.menu id="menu-8"
       class="menu"
       on_select="menu_selected"
       on_open_change="menu_open_changed"
@@ -582,7 +549,7 @@ defmodule E2eWeb.Demos.MenuDemo do
 
   def events_client_js do
     ~S"""
-    const el = document.getElementById("menu:menu-events-client");
+    const el = document.getElementById("menu-events-client");
     el?.addEventListener("menu-open-changed", (e) => console.log(e.detail));
     el?.addEventListener("menu-item-selected", (e) => console.log(e.detail));
     """
@@ -590,7 +557,7 @@ defmodule E2eWeb.Demos.MenuDemo do
 
   def events_client_ts do
     ~S"""
-    const el = document.getElementById("menu:menu-events-client");
+    const el = document.getElementById("menu-events-client");
     el?.addEventListener("menu-open-changed", (e: Event) =>
       console.log((e as CustomEvent<unknown>).detail)
     );
@@ -609,7 +576,7 @@ defmodule E2eWeb.Demos.MenuDemo do
       end)
 
     """
-    <.menu class="menu" redirect items={[
+    <.menu id="menu-9" class="menu" redirect items={[
       #{item_lines}
     ]}>
       <:trigger>Navigate</:trigger>
@@ -636,7 +603,7 @@ defmodule E2eWeb.Demos.MenuDemo do
 
   def patterns_redirect_external_code do
     ~S"""
-    <.menu
+    <.menu id="menu-10"
       class="menu"
       redirect
       items={[
@@ -684,7 +651,7 @@ defmodule E2eWeb.Demos.MenuDemo do
       end)
 
     """
-    <.menu
+    <.menu id="menu-11"
       class="menu"
       redirect
       items={[
@@ -726,53 +693,31 @@ defmodule E2eWeb.Demos.MenuDemo do
     ]}|
   end
 
-  def styling_canonical_code do
-    items = styling_items_attr()
-
-    """
-    <.menu class="menu" value="menu" #{items}>
-      <:trigger>Subtle (default)</:trigger>
-      <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
-    </.menu>
-    """
-  end
-
-  def styling_canonical_example(assigns) do
-    assigns = assign(assigns, :items, demo_leaf_items())
-
-    ~H"""
-    <.menu id="menu-style-canonical" class="menu w-full" items={@items} value="menu">
-      <:trigger>Subtle (default)</:trigger>
-      <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
-    </.menu>
-    """
-  end
-
   def styling_color_code do
     items = styling_items_attr()
 
     """
-    <.menu class="menu" value="menu" #{items}>
+    <.menu id="menu-13" class="menu" value="menu" #{items}>
       <:trigger>Default</:trigger>
       <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
     </.menu>
-    <.menu class="menu ui-accent" value="menu" #{items}>
+    <.menu id="menu-14" class="menu ui-accent" value="menu" #{items}>
       <:trigger>Accent</:trigger>
       <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
     </.menu>
-    <.menu class="menu ui-brand" value="menu" #{items}>
+    <.menu id="menu-15" class="menu ui-brand" value="menu" #{items}>
       <:trigger>Brand</:trigger>
       <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
     </.menu>
-    <.menu class="menu ui-alert" value="menu" #{items}>
+    <.menu id="menu-16" class="menu ui-alert" value="menu" #{items}>
       <:trigger>Alert</:trigger>
       <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
     </.menu>
-    <.menu class="menu ui-info" value="menu" #{items}>
+    <.menu id="menu-17" class="menu ui-info" value="menu" #{items}>
       <:trigger>Info</:trigger>
       <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
     </.menu>
-    <.menu class="menu ui-success" value="menu" #{items}>
+    <.menu id="menu-18" class="menu ui-success" value="menu" #{items}>
       <:trigger>Success</:trigger>
       <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
     </.menu>
@@ -821,15 +766,15 @@ defmodule E2eWeb.Demos.MenuDemo do
     items = styling_items_attr()
 
     """
-    <.menu class="menu" value="menu" #{items}>
+    <.menu id="menu-19" class="menu" value="menu" #{items}>
       <:trigger>Subtle (default)</:trigger>
       <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
     </.menu>
-    <.menu class="menu ui-solid" value="menu" #{items}>
+    <.menu id="menu-20" class="menu ui-solid" value="menu" #{items}>
       <:trigger>Solid</:trigger>
       <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
     </.menu>
-    <.menu class="menu ui-ghost" value="menu" #{items}>
+    <.menu id="menu-21" class="menu ui-ghost" value="menu" #{items}>
       <:trigger>Ghost</:trigger>
       <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
     </.menu>
@@ -876,7 +821,7 @@ defmodule E2eWeb.Demos.MenuDemo do
       class = DemoScales.join_matrix_modifiers("menu", semantic.modifier, variant.modifier)
 
       """
-      <.menu class="#{class}" value="menu" #{items}>
+      <.menu id="menu-22" class="#{class}" value="menu" #{items}>
         <:trigger>#{semantic.label}</:trigger>
         <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
       </.menu>
@@ -898,6 +843,7 @@ defmodule E2eWeb.Demos.MenuDemo do
         <div :for={semantic <- @matrix_semantics} class="contents">
           <.menu
             :for={variant <- @matrix_variants}
+            id="menu-23"
             class={DemoScales.join_matrix_modifiers("menu", semantic.modifier, variant.modifier) <> " w-full"}
             items={@items}
             value="menu"
@@ -915,19 +861,19 @@ defmodule E2eWeb.Demos.MenuDemo do
     items = styling_items_attr()
 
     """
-    <.menu class="menu ui-size-sm" #{items}>
+    <.menu id="menu-24" class="menu ui-size-sm" #{items}>
       <:trigger>SM</:trigger>
       <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
     </.menu>
-    <.menu class="menu ui-size-md" #{items}>
+    <.menu id="menu-25" class="menu ui-size-md" #{items}>
       <:trigger>MD</:trigger>
       <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
     </.menu>
-    <.menu class="menu ui-size-lg" #{items}>
+    <.menu id="menu-26" class="menu ui-size-lg" #{items}>
       <:trigger>LG</:trigger>
       <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
     </.menu>
-    <.menu class="menu ui-size-xl" #{items}>
+    <.menu id="menu-27" class="menu ui-size-xl" #{items}>
       <:trigger>XL</:trigger>
       <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
     </.menu>
@@ -963,27 +909,27 @@ defmodule E2eWeb.Demos.MenuDemo do
     items = styling_items_attr()
 
     """
-    <.menu class="menu ui-rounded-none" #{items}>
+    <.menu id="menu-28" class="menu ui-rounded-none" #{items}>
       <:trigger>None</:trigger>
       <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
     </.menu>
-    <.menu class="menu ui-rounded-sm" #{items}>
+    <.menu id="menu-29" class="menu ui-rounded-sm" #{items}>
       <:trigger>SM</:trigger>
       <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
     </.menu>
-    <.menu class="menu ui-rounded-md" #{items}>
+    <.menu id="menu-30" class="menu ui-rounded-md" #{items}>
       <:trigger>MD</:trigger>
       <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
     </.menu>
-    <.menu class="menu ui-rounded-lg" #{items}>
+    <.menu id="menu-31" class="menu ui-rounded-lg" #{items}>
       <:trigger>LG</:trigger>
       <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
     </.menu>
-    <.menu class="menu ui-rounded-xl" #{items}>
+    <.menu id="menu-32" class="menu ui-rounded-xl" #{items}>
       <:trigger>XL</:trigger>
       <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
     </.menu>
-    <.menu class="menu ui-rounded-full" #{items}>
+    <.menu id="menu-33" class="menu ui-rounded-full" #{items}>
       <:trigger>Full</:trigger>
       <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
     </.menu>
@@ -1073,7 +1019,7 @@ defmodule E2eWeb.Demos.MenuDemo do
       class = DemoScales.join_modifiers("menu", modifier)
 
       """
-      <.menu class="#{class} w-full" value="fra" #{items}>
+      <.menu id="menu-34" class="#{class} w-full" value="fra" #{items}>
         <:trigger>Menu</:trigger>
         <:indicator><.heroicon name="hero-chevron-down" /></:indicator>
       </.menu>

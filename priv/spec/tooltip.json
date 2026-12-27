@@ -1,0 +1,136 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "tooltip",
+  "package": "@zag-js/tooltip",
+  "generated": true,
+  "parts": {
+    "trigger": {
+      "attrs": {
+        "aria-describedby": "structure",
+        "data-expanded": "state",
+        "data-state": "state",
+        "data-tooltip-trigger": "props",
+        "data-value": "props",
+        "dir": "structure",
+        "id": "structure"
+      },
+      "id": "{{id}}:trigger"
+    },
+    "arrow": {
+      "attrs": {
+        "data-state": "state",
+        "data-tooltip-arrow": "props",
+        "dir": "structure",
+        "style": "state"
+      },
+      "id": "{{id}}:arrow"
+    },
+    "arrowTip": {
+      "attrs": {
+        "data-tooltip-arrow-tip": "props",
+        "dir": "structure",
+        "style": "state"
+      },
+      "id": "{{id}}:arrow-tip"
+    },
+    "positioner": {
+      "attrs": {
+        "data-tooltip-positioner": "props",
+        "dir": "structure",
+        "style": "state"
+      },
+      "id": "{{id}}:positioner"
+    },
+    "viewport": {
+      "attrs": {
+        "data-align": "props",
+        "data-side": "props",
+        "data-state": "state",
+        "data-tooltip-viewport": "props",
+        "dir": "structure",
+        "hidden": "state",
+        "style": "state"
+      },
+      "id": "{{id}}:viewport"
+    },
+    "content": {
+      "attrs": {
+        "data-align": "props",
+        "data-placement": "state",
+        "data-side": "props",
+        "data-state": "state",
+        "data-tooltip-content": "props",
+        "data-value": "props",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure",
+        "style": "state"
+      },
+      "paint": {
+        "role": "tooltip"
+      },
+      "id": "{{id}}:content"
+    }
+  },
+  "props": {
+    "closeDelay": {
+      "attr": "closeDelay",
+      "kind": "number",
+      "assign": "close_delay",
+      "default": 0
+    },
+    "closeOnClick": {
+      "attr": "closeOnClick",
+      "kind": "boolean",
+      "assign": "close_on_click",
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "interactive": {
+      "attr": "interactive",
+      "kind": "boolean",
+      "assign": "interactive",
+      "default": false
+    },
+    "open": {
+      "attr": "open",
+      "kind": "boolean",
+      "assign": "open",
+      "defaultAttr": "defaultOpen",
+      "control": true,
+      "default": false
+    },
+    "openDelay": {
+      "attr": "openDelay",
+      "kind": "number",
+      "assign": "open_delay",
+      "default": 0
+    },
+    "triggerValue": {
+      "attr": "triggerValue",
+      "kind": "string",
+      "assign": "trigger_value",
+      "defaultAttr": "defaultTriggerValue",
+      "control": true
+    }
+  },
+  "commands": {
+    "set_open": {
+      "api": "setOpen",
+      "payload": [
+        "open"
+      ]
+    }
+  }
+}

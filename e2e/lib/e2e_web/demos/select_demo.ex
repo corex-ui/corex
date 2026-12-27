@@ -730,22 +730,6 @@ defmodule E2eWeb.Demos.SelectDemo do
     """
   end
 
-  def api_binding_example(assigns) do
-    ~H"""
-    <.select
-      id="select-api-overview"
-      class="select ui-accent"
-      items={Corex.List.new(items_minimal())}
-      translation={%Corex.Select.Translation{placeholder: "Select"}}
-    >
-      <:trigger><.heroicon name="hero-chevron-down" class="icon" /></:trigger>
-    </.select>
-    """
-  end
-
-  def api_overview_code, do: api_set_value_client_binding_code()
-  def api_overview_example(assigns), do: api_binding_example(assigns)
-
   def events_server_heex do
     items_attr =
       ~S|items={Corex.List.new([%{label: "France", value: "fra"}, %{label: "Belgium", value: "bel"}, %{label: "Germany", value: "deu"}])}|
@@ -800,8 +784,6 @@ defmodule E2eWeb.Demos.SelectDemo do
     """
   end
 
-  def form_code, do: form_changeset_heex()
-
   def form_country_items do
     Corex.List.new([
       %{label: "France", value: "fra"},
@@ -828,57 +810,6 @@ defmodule E2eWeb.Demos.SelectDemo do
         |> cast(attrs, [:country])
         |> validate_required([:country], message: "can't be blank")
       end
-    end
-    """
-  end
-
-  def form_changeset_heex do
-    ~S"""
-    <.form
-      for={@form}
-      action={~p"/select/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.select
-        field={@form[:country]}
-        class="select"
-        translation={%Corex.Select.Translation{placeholder: "Select a country"}}
-        items={Corex.List.new([
-          %{label: "France", value: "fra"},
-          %{label: "Belgium", value: "bel"},
-          %{label: "Germany", value: "deu"},
-          %{label: "Netherlands", value: "nld"},
-          %{label: "Switzerland", value: "che"},
-          %{label: "Austria", value: "aut"}
-        ])}
-        deselectable
-      >
-        <:label>Country</:label>
-        <:trigger>
-          <.heroicon name="hero-chevron-down" class="icon" />
-        </:trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.select>
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  def form_changeset_elixir do
-    ~S"""
-    def form_page(conn, _params) do
-      form =
-        %MyApp.Forms.CountryForm{}
-        |> MyApp.Forms.CountryForm.changeset(%{})
-        |> Phoenix.Component.to_form(as: :select_changeset, id: "select-changeset-form")
-
-      render(conn, :form_page, form: form)
     end
     """
   end
@@ -976,234 +907,6 @@ defmodule E2eWeb.Demos.SelectDemo do
   end
 
   def form_native_elixir, do: form_doc_controller_native_elixir()
-
-  def form_doc_live_changeset_heex do
-    ~S"""
-    <.form
-      for={@form}
-     
-      phx-change="validate"
-      phx-submit="save"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.select
-        class="select"
-        field={@form[:country]}
-        items={Corex.List.new([
-          %{label: "France", value: "fra"},
-          %{label: "Belgium", value: "bel"},
-          %{label: "Germany", value: "deu"},
-          %{label: "Netherlands", value: "nld"},
-          %{label: "Switzerland", value: "che"},
-          %{label: "Austria", value: "aut"}
-        ])}
-        translation={%Corex.Select.Translation{placeholder: "Select a country"}}
-        deselectable
-        on_value_change="select_country_changed"
-      >
-        <:label>Country</:label>
-        <:trigger>
-          <.heroicon name="hero-chevron-down" class="icon" />
-        </:trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.select>
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  def form_doc_live_validate_heex do
-    ~S"""
-    <.form
-      for={@form}
-     
-      phx-change="validate_strict"
-      phx-submit="save_strict"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.select
-        class="select"
-        field={@form[:country]}
-        items={Corex.List.new([
-          %{label: "France", value: "fra"},
-          %{label: "Belgium", value: "bel"},
-          %{label: "Germany", value: "deu"},
-          %{label: "Netherlands", value: "nld"},
-          %{label: "Switzerland", value: "che"},
-          %{label: "Austria", value: "aut"}
-        ])}
-        translation={%Corex.Select.Translation{placeholder: "Select a country"}}
-        deselectable
-        on_value_change="select_country_changed_strict"
-      >
-        <:label>Country</:label>
-        <:trigger>
-          <.heroicon name="hero-chevron-down" class="icon" />
-        </:trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.select>
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  def form_doc_live_changeset_elixir do
-    ~S"""
-    def mount(_params, _session, socket) do
-      form =
-        %MyApp.Forms.CountryForm{}
-        |> MyApp.Forms.CountryForm.changeset(%{})
-        |> Phoenix.Component.to_form(as: :select_form, id: "select-form")
-
-      {:ok, assign(socket, :form, form)}
-    end
-
-    def handle_event("select_country_changed", %{"value" => value}, socket) do
-      country = List.first(value) || ""
-      params = %{"country" => country}
-
-      changeset =
-        %MyApp.Forms.CountryForm{}
-        |> MyApp.Forms.CountryForm.changeset(params)
-        |> Map.put(:action, :validate)
-
-      {:noreply,
-       assign(
-         socket,
-         :form,
-         Phoenix.Component.to_form(changeset,
-           action: :validate,
-           as: :select_form,
-           id: "select-form"
-         )
-       )}
-    end
-
-    def handle_event("validate", %{"select_form" => params}, socket) do
-      changeset =
-        %MyApp.Forms.CountryForm{}
-        |> MyApp.Forms.CountryForm.changeset(params)
-        |> Map.put(:action, :validate)
-
-      {:noreply,
-       assign(
-         socket,
-         :form,
-         Phoenix.Component.to_form(changeset,
-           action: :validate,
-           as: :select_form,
-           id: "select-form"
-         )
-       )}
-    end
-
-    def handle_event("save", %{"select_form" => params}, socket) do
-      case MyApp.Forms.CountryForm.changeset(%MyApp.Forms.CountryForm{}, params) do
-        %Ecto.Changeset{valid?: true} = changeset ->
-          _data = Ecto.Changeset.apply_changes(changeset)
-          {:noreply, assign(socket, :form, Phoenix.Component.to_form(
-            MyApp.Forms.CountryForm.changeset(%MyApp.Forms.CountryForm{}, %{}),
-            as: :select_form, id: "select-form"
-          ))}
-
-        %Ecto.Changeset{} = changeset ->
-          {:noreply,
-           assign(
-             socket,
-             :form,
-             Phoenix.Component.to_form(changeset, action: :insert, as: :select_form, id: "select-form")
-           )}
-      end
-    end
-    """
-  end
-
-  def form_doc_live_validate_elixir do
-    ~S"""
-    def mount(_params, _session, socket) do
-      form =
-        %MyApp.Forms.CountryForm{}
-        |> MyApp.Forms.CountryForm.changeset(%{})
-        |> Phoenix.Component.to_form(as: :select_strict, id: "select-strict-form-live")
-
-      {:ok, assign(socket, :strict_form, form)}
-    end
-
-    def handle_event("select_country_changed_strict", %{"value" => value}, socket) do
-      country = List.first(value) || ""
-      params = %{"country" => country}
-
-      changeset =
-        %MyApp.Forms.CountryForm{}
-        |> MyApp.Forms.CountryForm.changeset(params)
-        |> Map.put(:action, :validate)
-
-      {:noreply,
-       assign(
-         socket,
-         :strict_form,
-         Phoenix.Component.to_form(changeset,
-           action: :validate,
-           as: :select_strict,
-           id: "select-strict-form-live"
-         )
-       )}
-    end
-
-    def handle_event("validate_strict", %{"select_strict" => params}, socket) do
-      changeset =
-        %MyApp.Forms.CountryForm{}
-        |> MyApp.Forms.CountryForm.changeset(params)
-        |> Map.put(:action, :validate)
-
-      {:noreply,
-       assign(
-         socket,
-         :strict_form,
-         Phoenix.Component.to_form(changeset,
-           action: :validate,
-           as: :select_strict,
-           id: "select-strict-form-live"
-         )
-       )}
-    end
-
-    def handle_event("save_strict", %{"select_strict" => params}, socket) do
-      case MyApp.Forms.CountryForm.changeset(%MyApp.Forms.CountryForm{}, params) do
-        %Ecto.Changeset{valid?: true} = changeset ->
-          _data = Ecto.Changeset.apply_changes(changeset)
-          {:noreply,
-           assign(
-             socket,
-             :strict_form,
-             Phoenix.Component.to_form(
-               MyApp.Forms.CountryForm.changeset(%MyApp.Forms.CountryForm{}, %{}),
-               as: :select_strict,
-               id: "select-strict-form-live"
-             )
-           )}
-
-        %Ecto.Changeset{} = changeset ->
-          {:noreply,
-           assign(
-             socket,
-             :strict_form,
-             Phoenix.Component.to_form(changeset, action: :insert, as: :select_strict, id: "select-strict-form-live")
-           )}
-      end
-    end
-    """
-  end
 
   def form_doc_controller_phoenix_heex do
     ~S"""
@@ -1384,40 +1087,6 @@ defmodule E2eWeb.Demos.SelectDemo do
 
   attr(:form, :any, required: true)
 
-  def form_preview_controller_changeset(assigns) do
-    ~H"""
-    <.form
-      :let={f}
-      for={@form}
-      action={~p"/select/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.select
-        field={f[:country]}
-        class="select"
-        translation={%Corex.Select.Translation{placeholder: "Select a country"}}
-        items={form_country_items()}
-        deselectable
-      >
-        <:label>Country</:label>
-        <:trigger>
-          <.heroicon name="hero-chevron-down" class="icon" />
-        </:trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.select>
-      <.action type="submit" id="select-changeset-submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  attr(:form, :any, required: true)
-
   def form_preview_controller_validate(assigns) do
     ~H"""
     <.form
@@ -1482,76 +1151,6 @@ defmodule E2eWeb.Demos.SelectDemo do
     """
   end
 
-  attr(:form, :any, required: true)
-
-  def form_preview_live_changeset(assigns) do
-    ~H"""
-    <.form
-      for={@form}
-      phx-change="validate"
-      phx-submit="save"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.select
-        id="select-form-live-country"
-        class="select"
-        field={@form[:country]}
-        items={form_country_items()}
-        translation={%Corex.Select.Translation{placeholder: "Select a country"}}
-        deselectable
-        on_value_change="select_country_changed"
-      >
-        <:label>Country</:label>
-        <:trigger>
-          <.heroicon name="hero-chevron-down" class="icon" />
-        </:trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.select>
-      <.action type="submit" id="select-form-live-submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  attr(:form, :any, required: true)
-
-  def form_preview_live_validate(assigns) do
-    ~H"""
-    <.form
-      for={@form}
-      phx-change="validate_strict"
-      phx-submit="save_strict"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.select
-        id="select-form-live-strict"
-        class="select"
-        field={@form[:country]}
-        items={form_country_items()}
-        translation={%Corex.Select.Translation{placeholder: "Select a country"}}
-        deselectable
-        on_value_change="select_country_changed_strict"
-      >
-        <:label>Country</:label>
-        <:trigger>
-          <.heroicon name="hero-chevron-down" class="icon" />
-        </:trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.select>
-      <.action type="submit" id="select-form-live-strict-submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
   def patterns_items_flat do
     Corex.List.new([
       %{label: "France", value: "fra"},
@@ -1563,26 +1162,10 @@ defmodule E2eWeb.Demos.SelectDemo do
     ])
   end
 
-  def patterns_items_grouped do
-    Corex.List.new([
-      %{label: "France", value: "fra", group: "Europe"},
-      %{label: "Belgium", value: "bel", group: "Europe"},
-      %{label: "Germany", value: "deu", group: "Europe"},
-      %{label: "Japan", value: "jpn", group: "Asia"},
-      %{label: "China", value: "chn", group: "Asia"},
-      %{label: "South Korea", value: "kor", group: "Asia"},
-      %{label: "Thailand", value: "tha", group: "Asia"},
-      %{label: "USA", value: "usa", group: "North America"},
-      %{label: "Canada", value: "can", group: "North America"},
-      %{label: "Mexico", value: "mex", group: "North America"}
-    ])
-  end
-
   def patterns_controlled_heex do
     ~S"""
     <.select
       class="select"
-      controlled
       value={@value}
       items={@items}
       on_value_change="value_changed"
@@ -1725,186 +1308,6 @@ defmodule E2eWeb.Demos.SelectDemo do
     '''
   end
 
-  def patterns_flat_example(assigns) do
-    ~H"""
-    <.select
-      id="select-patterns-flat"
-      class="select"
-      items={patterns_items_flat()}
-      translation={%Corex.Select.Translation{placeholder: "Select a country"}}
-    >
-      <:trigger>
-        <.heroicon name="hero-chevron-down" class="icon" />
-      </:trigger>
-    </.select>
-    """
-  end
-
-  def patterns_grouped_example(assigns) do
-    ~H"""
-    <.select
-      id="select-patterns-grouped"
-      class="select"
-      items={patterns_items_grouped()}
-      translation={%Corex.Select.Translation{placeholder: "Select a country"}}
-    >
-      <:trigger>
-        <.heroicon name="hero-chevron-down" class="icon" />
-      </:trigger>
-    </.select>
-    """
-  end
-
-  def patterns_extended_example(assigns) do
-    ~H"""
-    <.select
-      id="select-patterns-extended"
-      class="select"
-      items={patterns_items_flat()}
-      translation={%Corex.Select.Translation{placeholder: "Select a country"}}
-    >
-      <:label>Country of residence</:label>
-      <:item :let={item}>
-        <Flagpack.flag name={flag_name(item.value)} />
-        {item.label}
-      </:item>
-      <:trigger>
-        <.heroicon name="hero-chevron-down" class="icon" />
-      </:trigger>
-      <:item_indicator>
-        <.heroicon name="hero-check" class="icon" />
-      </:item_indicator>
-    </.select>
-    """
-  end
-
-  def patterns_extended_grouped_example(assigns) do
-    ~H"""
-    <.select
-      id="select-patterns-extended-grouped"
-      class="select"
-      items={patterns_items_grouped()}
-      translation={%Corex.Select.Translation{placeholder: "Select a country"}}
-    >
-      <:label>Country of residence</:label>
-      <:item :let={item}>
-        <Flagpack.flag name={flag_name(item.value)} />
-        {item.label}
-      </:item>
-      <:trigger>
-        <.heroicon name="hero-chevron-down" class="icon" />
-      </:trigger>
-      <:item_indicator>
-        <.heroicon name="hero-check" class="icon" />
-      </:item_indicator>
-    </.select>
-    """
-  end
-
-  def patterns_flat_code do
-    ~S"""
-    <.select
-      class="select"
-      items={Corex.List.new([
-        %{label: "France", value: "fra"},
-        %{label: "Belgium", value: "bel"},
-        %{label: "Germany", value: "deu"},
-        %{label: "Netherlands", value: "nld"},
-        %{label: "Switzerland", value: "che"},
-        %{label: "Austria", value: "aut"}
-      ])}
-      translation={%Corex.Select.Translation{placeholder: "Select a country"}}
-    >
-      <:trigger>
-        <.heroicon name="hero-chevron-down" class="icon" />
-      </:trigger>
-    </.select>
-    """
-  end
-
-  def patterns_grouped_code do
-    ~S"""
-    <.select
-      class="select"
-      items={Corex.List.new([
-        %{label: "France", value: "fra", group: "Europe"},
-        %{label: "Belgium", value: "bel", group: "Europe"},
-        %{label: "Germany", value: "deu", group: "Europe"},
-        %{label: "Japan", value: "jpn", group: "Asia"},
-        %{label: "China", value: "chn", group: "Asia"},
-        %{label: "South Korea", value: "kor", group: "Asia"},
-        %{label: "Thailand", value: "tha", group: "Asia"},
-        %{label: "USA", value: "usa", group: "North America"},
-        %{label: "Canada", value: "can", group: "North America"},
-        %{label: "Mexico", value: "mex", group: "North America"}
-      ])}
-      translation={%Corex.Select.Translation{placeholder: "Select a country"}}
-    >
-      <:trigger>
-        <.heroicon name="hero-chevron-down" class="icon" />
-      </:trigger>
-    </.select>
-    """
-  end
-
-  def patterns_extended_code do
-    ~S"""
-    <.select
-      class="select"
-      items={Corex.List.new([
-        %{label: "France", value: "fra"},
-        %{label: "Belgium", value: "bel"},
-        %{label: "Germany", value: "deu"},
-        %{label: "Netherlands", value: "nld"},
-        %{label: "Switzerland", value: "che"},
-        %{label: "Austria", value: "aut"}
-      ])}
-      translation={%Corex.Select.Translation{placeholder: "Select a country"}}
-    >
-      <:label>Country of residence</:label>
-      <:item :let={item}>
-        <Flagpack.flag name={flag_name(item.value)} />
-        {item.label}
-      </:item>
-      <:trigger>
-        <.heroicon name="hero-chevron-down" class="icon" />
-      </:trigger>
-      <:item_indicator>
-        <.heroicon name="hero-check" class="icon" />
-      </:item_indicator>
-    </.select>
-    """
-  end
-
-  def patterns_extended_grouped_code do
-    ~S"""
-    <.select
-      class="select"
-      items={Corex.List.new([
-        %{label: "France", value: "fra", group: "Europe"},
-        %{label: "Belgium", value: "bel", group: "Europe"},
-        %{label: "Germany", value: "deu", group: "Europe"},
-        %{label: "Japan", value: "jpn", group: "Asia"},
-        %{label: "China", value: "chn", group: "Asia"},
-        %{label: "South Korea", value: "kor", group: "Asia"}
-      ])}
-      translation={%Corex.Select.Translation{placeholder: "Select a country"}}
-    >
-      <:label>Country of residence</:label>
-      <:item :let={item}>
-        <Flagpack.flag name={flag_name(item.value)} />
-        {item.label}
-      </:item>
-      <:trigger>
-        <.heroicon name="hero-chevron-down" class="icon" />
-      </:trigger>
-      <:item_indicator>
-        <.heroicon name="hero-check" class="icon" />
-      </:item_indicator>
-    </.select>
-    """
-  end
-
   attr(:form, :any, required: true)
 
   def form_preview_controller_phoenix(assigns) do
@@ -2037,7 +1440,6 @@ defmodule E2eWeb.Demos.SelectDemo do
         items={form_country_items()}
         translation={%Corex.Select.Translation{placeholder: "Select a country"}}
         deselectable
-        controlled
       >
         <:label>Country</:label>
         <:trigger>
@@ -2102,7 +1504,6 @@ defmodule E2eWeb.Demos.SelectDemo do
         items={form_country_items()}
         translation={%Corex.Select.Translation{placeholder: "Select a country"}}
         deselectable
-        controlled
       >
         <:label>Country</:label>
         <:trigger>

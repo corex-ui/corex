@@ -1,3 +1,4 @@
+import { corexPart, partSelector } from "../lib/core";
 import type { HookInterface } from "phoenix_live_view/assets/js/types/view_hook";
 import {
   Combobox,
@@ -12,6 +13,7 @@ import type {
   HighlightChangeDetails,
   SelectionDetails,
 } from "@zag-js/combobox";
+import { anatomy } from "@zag-js/combobox";
 import {
   getString,
   getBoolean,
@@ -20,10 +22,18 @@ import {
   canPushEvent,
   getBooleanValue,
 } from "../lib/util";
-import { mountStringListBinding, readUpdatedServerStringList } from "../lib/read-props";
+import { bindProps, readUpdatedProps, requireBindings } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
+
+const BINDINGS = requireBindings(SPEC_BINDINGS["combobox"], "combobox");
+
+export function comboboxValueBinding(el: HTMLElement) {
+  return bindProps(el, BINDINGS);
+}
 import { idMatches, readPayloadId, notifyChange } from "../lib/respond-to";
 import { readPositioningOptions } from "../lib/positioning";
-import { markUsed, setArrayValues, syncFormInput } from "../lib/phoenix-form-bridge";
+import { markUsed, syncFormInput } from "../lib/form/scalar";
+import { setArrayValues } from "../lib/form/array";
 import {
   firstSelectedValue,
   initCollectionItems,
@@ -32,7 +42,9 @@ import {
   redirectCollectionItem,
   refreshItemsIfChanged,
 } from "../lib/collection-hook";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { zagHook } from "../lib/zag-hook";
+
+const parts = anatomy.build();
 
 type ComboboxHookState = {
   combobox?: Combobox;
@@ -62,7 +74,7 @@ export function syncComboboxHiddenInputForPhoenix(
   }
 
   const hidden = el.querySelector<HTMLInputElement>(
-    '[data-scope="combobox"][data-part="hidden-input"]'
+    partSelector(corexPart("combobox", "hidden-input"))
   );
   if (!hidden) return;
   syncFormInput(hidden, () => formatComboboxHiddenValue(el, values), onTouched);
@@ -70,12 +82,10 @@ export function syncComboboxHiddenInputForPhoenix(
 
 function reapplyComboboxHiddenInputUsage(el: HTMLElement): void {
   const hidden = el.querySelector<HTMLInputElement>(
-    '[data-scope="combobox"][data-part="hidden-input"]'
+    partSelector(corexPart("combobox", "hidden-input"))
   );
   if (hidden) markUsed(hidden);
 }
-
-export { mountStringListBinding as comboboxValueBinding };
 
 export function selectedItemLabel(items: ReadonlyArray<unknown>): string {
   const first = items?.[0] as { label?: unknown } | undefined;
@@ -84,14 +94,14 @@ export function selectedItemLabel(items: ReadonlyArray<unknown>): string {
 }
 
 export function syncVisibleInputAttribute(el: HTMLElement, value: string): void {
-  const visible = el.querySelector<HTMLInputElement>('[data-scope="combobox"][data-part="input"]');
+  const visible = el.querySelector<HTMLElement>(partSelector(parts.input));
   if (visible) visible.setAttribute("value", value);
 }
 
 function zagName(el: HTMLElement): string | undefined {
   if (getString(el, "submitName")) return undefined;
   const hidden = el.querySelector<HTMLInputElement>(
-    '[data-scope="combobox"][data-part="hidden-input"]'
+    partSelector(corexPart("combobox", "hidden-input"))
   );
   if (hidden?.name) return undefined;
   return getString(el, "name");
@@ -250,9 +260,10 @@ function comboboxMachineDomPropsForUpdate(
   return rest as Partial<Props>;
 }
 
-const ComboboxHook = createZagLiveHook<ComboboxHookState, Combobox>({
+const ComboboxHook = zagHook<ComboboxHookState, Combobox>({
   key: "combobox",
-  controlledKeys: ["value"],
+  scope: "combobox",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -280,7 +291,7 @@ const ComboboxHook = createZagLiveHook<ComboboxHookState, Combobox>({
         () => comboboxRef,
         markFieldTouched
       ),
-      ...mountStringListBinding(el),
+      ...bindProps(el, BINDINGS),
     } as Props;
 
     const combobox = new Combobox(el, props, allItems, hasGroups);
@@ -294,12 +305,12 @@ const ComboboxHook = createZagLiveHook<ComboboxHookState, Combobox>({
       combobox.api.setOpen(event.detail.open);
     });
 
-    server.add("combobox_set_value", (payload: { id?: string; value: string[] }) => {
+    server.add("corex:combobox:set-value", (payload: { id?: string; value: string[] }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       combobox.api.setValue(payload.value);
     });
 
-    server.add("combobox_set_open", (payload: { id?: string; open?: boolean }) => {
+    server.add("corex:combobox:set-open", (payload: { id?: string; open?: boolean }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       if (typeof payload.open !== "boolean") return;
       combobox.api.setOpen(payload.open);
@@ -318,7 +329,7 @@ const ComboboxHook = createZagLiveHook<ComboboxHookState, Combobox>({
 
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
-    const valuePatch = readUpdatedServerStringList(hook.el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(hook.el, BINDINGS, hook.beforeAttrs);
 
     const propsApplied = combobox.updateProps(
       {

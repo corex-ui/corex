@@ -15,9 +15,7 @@ defmodule Corex.ComponentRenderPathsTest do
     TreeView
   }
 
-  alias Corex.PinInput.Anatomy.{Control, HiddenInput, Input, Label, Root}
   alias Corex.PinInput.Connect, as: PinConnect
-  alias Corex.Timer.Anatomy.{ActionTrigger, Item, ItemLabel, Segment, Separator}
   alias Corex.Timer.Connect, as: TimerConnect
 
   describe "tabs compound and skeleton" do
@@ -50,13 +48,13 @@ defmodule Corex.ComponentRenderPathsTest do
 
       assert html =~ "Tab A"
       assert html =~ "Panel A"
-      assert html =~ ~S(data-part="item-indicator")
+      assert html =~ ~S(data-tabs-indicator)
     end
 
     test "tabs_skeleton renders loading parts" do
       html = render_component(&Tabs.tabs_skeleton/1, count: 2)
       assert html =~ ~S(data-loading)
-      assert html =~ ~S(data-part="item-trigger")
+      assert html =~ ~S(data-tabs-item-trigger)
     end
 
     test "tabs with controlled and multiple" do
@@ -66,7 +64,6 @@ defmodule Corex.ComponentRenderPathsTest do
             ~H"""
             <Tabs.tabs
               id="ctrl-tabs"
-              controlled
               value="tab-1"
               multiple
               items={@items}
@@ -82,7 +79,7 @@ defmodule Corex.ComponentRenderPathsTest do
           }
         )
 
-      assert html =~ "data-controlled"
+      refute html =~ "data-controlled"
     end
   end
 
@@ -103,25 +100,25 @@ defmodule Corex.ComponentRenderPathsTest do
             ~H"""
             <TreeView.tree_view :let={ctx} compound id="compound-tree" items={@items}>
               <TreeView.tree_view_root ctx={ctx}>
-                <TreeView.tree_view_branch
+                <TreeView.tree_view_node_group
                   :let={branch}
                   :for={item <- ctx.items}
                   ctx={ctx}
                   item={item}
                 >
-                  <TreeView.tree_view_branch_trigger branch={branch}>
+                  <TreeView.tree_view_node branch={branch}>
                     {item.label}
-                  </TreeView.tree_view_branch_trigger>
-                  <TreeView.tree_view_branch_content branch={branch}>
-                    <TreeView.tree_view_item
+                  </TreeView.tree_view_node>
+                  <TreeView.tree_view_node_group_content branch={branch}>
+                    <TreeView.tree_view_node
                       :for={child <- item.children || []}
                       ctx={ctx}
                       item={child}
                     >
                       {child.label}
-                    </TreeView.tree_view_item>
-                  </TreeView.tree_view_branch_content>
-                </TreeView.tree_view_branch>
+                    </TreeView.tree_view_node>
+                  </TreeView.tree_view_node_group_content>
+                </TreeView.tree_view_node_group>
               </TreeView.tree_view_root>
             </TreeView.tree_view>
             """
@@ -138,18 +135,18 @@ defmodule Corex.ComponentRenderPathsTest do
     test "item, segment, separator, and action_trigger attrs" do
       id = "timer-paths"
 
-      item = TimerConnect.item(%Item{id: id, type: "seconds", value: 5, hidden: true})
+      item = TimerConnect.item(%{id: id, type: "seconds", value: 5, hidden: true})
       assert item["hidden"] == ""
       assert item["style"] =~ "5"
 
-      segment = TimerConnect.segment(%Segment{id: id, type: "minutes", hidden: true})
+      segment = TimerConnect.segment(%{id: id, type: "minutes", hidden: true})
       assert segment["hidden"] == ""
 
-      sep = TimerConnect.separator(%Separator{id: "timer:#{id}:sep", hidden: true})
+      sep = TimerConnect.separator(%{id: "timer:#{id}:sep", hidden: true})
       assert sep["hidden"] == ""
 
       trigger =
-        TimerConnect.action_trigger(%ActionTrigger{
+        TimerConnect.action_trigger(%{
           id: id,
           action: "start",
           hidden: true,
@@ -158,22 +155,23 @@ defmodule Corex.ComponentRenderPathsTest do
 
       assert trigger["hidden"] == ""
 
-      label = TimerConnect.item_label(%ItemLabel{id: id, type: "hours"})
-      assert label["data-part"] == "item-label"
-
-      assert %Phoenix.LiveView.JS{} = TimerConnect.ignore_item(%Item{id: id, type: "seconds"})
+      label = TimerConnect.item_label(%{id: id, type: "hours"})
+      assert label["data-timer-item-label"]
 
       assert %Phoenix.LiveView.JS{} =
-               TimerConnect.ignore_segment(%Segment{id: id, type: "minutes"})
+               TimerConnect.ignore_item(%{id: id, type: "seconds", value: 5})
 
       assert %Phoenix.LiveView.JS{} =
-               TimerConnect.ignore_separator(%Separator{id: "timer:#{id}:sep"})
+               TimerConnect.ignore_segment(%{id: id, type: "minutes"})
 
       assert %Phoenix.LiveView.JS{} =
-               TimerConnect.ignore_item_label(%ItemLabel{id: id, type: "hours"})
+               TimerConnect.ignore_separator(%{id: "timer:#{id}:sep"})
 
       assert %Phoenix.LiveView.JS{} =
-               TimerConnect.ignore_action_trigger(%ActionTrigger{id: id, action: "pause"})
+               TimerConnect.ignore_item_label(%{id: id, type: "hours"})
+
+      assert %Phoenix.LiveView.JS{} =
+               TimerConnect.ignore_action_trigger(%{id: id, action: "pause"})
     end
   end
 
@@ -243,7 +241,7 @@ defmodule Corex.ComponentRenderPathsTest do
               ]}
               page={1}
             >
-              <:prev_trigger>Prev</:prev_trigger>
+              <:previous_trigger>Prev</:previous_trigger>
               <:next_trigger>Next</:next_trigger>
             </Carousel.carousel>
             """
@@ -253,7 +251,7 @@ defmodule Corex.ComponentRenderPathsTest do
 
       assert html =~ ~S(alt="Slide A")
       assert html =~ "/b.jpg"
-      assert html =~ ~S(data-part="indicator")
+      assert html =~ ~S(data-carousel-indicator)
     end
 
     test "renders item slot entries" do
@@ -270,7 +268,7 @@ defmodule Corex.ComponentRenderPathsTest do
               <:item :let={post}>
                 <h3>{post.title}</h3>
               </:item>
-              <:prev_trigger>Prev</:prev_trigger>
+              <:previous_trigger>Prev</:previous_trigger>
               <:next_trigger>Next</:next_trigger>
             </Carousel.carousel>
             """
@@ -289,7 +287,7 @@ defmodule Corex.ComponentRenderPathsTest do
 
             ~H"""
             <Carousel.carousel id="carousel-bad" items={["/a.jpg"]}>
-              <:prev_trigger>Prev</:prev_trigger>
+              <:previous_trigger>Prev</:previous_trigger>
               <:next_trigger>Next</:next_trigger>
             </Carousel.carousel>
             """
@@ -306,12 +304,12 @@ defmodule Corex.ComponentRenderPathsTest do
             ~H"""
             <Carousel.carousel id="compound-carousel" compound :let={ctx} item_count={2}>
               <Carousel.carousel_root ctx={ctx}>
-                <Carousel.carousel_item_group ctx={ctx}>
+                <Carousel.carousel_viewport ctx={ctx}>
                   <Carousel.carousel_item ctx={ctx} index={0}>One</Carousel.carousel_item>
                   <Carousel.carousel_item ctx={ctx} index={1}>Two</Carousel.carousel_item>
-                </Carousel.carousel_item_group>
+                </Carousel.carousel_viewport>
                 <Carousel.carousel_control ctx={ctx}>
-                  <Carousel.carousel_prev_trigger ctx={ctx}>Prev</Carousel.carousel_prev_trigger>
+                  <Carousel.carousel_previous_trigger ctx={ctx}>Prev</Carousel.carousel_previous_trigger>
                   <Carousel.carousel_indicator_group ctx={ctx}>
                     <Carousel.carousel_indicator ctx={ctx} index={0} />
                     <Carousel.carousel_indicator ctx={ctx} index={1} />
@@ -326,7 +324,7 @@ defmodule Corex.ComponentRenderPathsTest do
         )
 
       assert html =~ "One"
-      assert html =~ ~S(data-part="indicator-group")
+      assert html =~ ~S(data-carousel-indicator-group)
     end
   end
 
@@ -356,7 +354,7 @@ defmodule Corex.ComponentRenderPathsTest do
         )
 
       assert html =~ "Angle"
-      assert html =~ ~S(data-part="thumb")
+      assert html =~ ~S(data-angle-slider-thumb)
     end
 
     test "compound mode with markers, value text, and hidden input" do
@@ -386,7 +384,7 @@ defmodule Corex.ComponentRenderPathsTest do
           %{}
         )
 
-      assert html =~ ~S(data-part="marker")
+      assert html =~ ~S(data-angle-slider-marker)
       assert html =~ "45"
       assert html =~ ~S(type="hidden")
     end
@@ -394,7 +392,7 @@ defmodule Corex.ComponentRenderPathsTest do
     test "angle_slider_skeleton renders loading markup" do
       html = render_component(&AngleSlider.angle_slider_skeleton/1, [])
       assert html =~ ~S(data-loading)
-      assert html =~ ~S(data-part="marker-group")
+      assert html =~ ~S(data-angle-slider-marker-group)
     end
   end
 
@@ -425,7 +423,7 @@ defmodule Corex.ComponentRenderPathsTest do
       assert html =~ "Custom"
       assert html =~ "120"
       assert html =~ "Too low"
-      assert html =~ ~S(data-part="marker-group")
+      assert html =~ ~S(data-angle-slider-marker-group)
     end
   end
 
@@ -460,9 +458,9 @@ defmodule Corex.ComponentRenderPathsTest do
         )
 
       assert html =~ "Volume"
-      assert html =~ ~S(data-part="thumb")
-      assert html =~ ~S(data-part="track")
-      assert html =~ ~S(data-part="range")
+      assert html =~ ~S(data-slider-thumb)
+      assert html =~ ~S(data-slider-track)
+      assert html =~ ~S(data-slider-range)
       assert html =~ ~S(data-index="0")
     end
 
@@ -498,7 +496,7 @@ defmodule Corex.ComponentRenderPathsTest do
           %{}
         )
 
-      assert html =~ ~S(data-part="marker")
+      assert html =~ ~S(data-slider-marker)
       assert html =~ "20 – 80"
       assert html =~ ~S(type="hidden")
       assert html =~ ~S(data-index="1")
@@ -507,7 +505,7 @@ defmodule Corex.ComponentRenderPathsTest do
     test "slider_skeleton renders loading markup" do
       html = render_component(&Slider.slider_skeleton/1, [])
       assert html =~ ~S(data-loading)
-      assert html =~ ~S(data-part="marker-group")
+      assert html =~ ~S(data-slider-marker-group)
     end
   end
 
@@ -538,7 +536,7 @@ defmodule Corex.ComponentRenderPathsTest do
       assert html =~ "Custom"
       assert html =~ "40"
       assert html =~ "Too low"
-      assert html =~ ~S(data-part="marker-group")
+      assert html =~ ~S(data-slider-marker-group)
     end
   end
 
@@ -587,9 +585,9 @@ defmodule Corex.ComponentRenderPathsTest do
         )
 
       assert html =~ ":"
-      assert html =~ ~S(data-part="item-label")
+      assert html =~ ~S(data-timer-item-label)
       assert html =~ ~S(data-type="hours")
-      assert html =~ ~S(data-part="separator")
+      assert html =~ ~S(data-timer-separator)
     end
   end
 
@@ -597,7 +595,7 @@ defmodule Corex.ComponentRenderPathsTest do
     test "renders full file upload helper" do
       html = render_component(&CorexTest.ComponentHelpers.render_file_upload_full/1, [])
       assert html =~ "Attachment"
-      assert html =~ ~S(data-scope="file-upload")
+      assert html =~ ~S(data-file-upload-)
     end
 
     test "renders file upload with form field" do
@@ -632,32 +630,32 @@ defmodule Corex.ComponentRenderPathsTest do
 
       assert html =~ "Code"
       assert html =~ "Invalid"
-      assert html =~ ~S(data-part="control")
+      assert html =~ ~S(data-pin-input-control)
       assert html =~ ~S(autocomplete="one-time-code")
     end
 
     test "pin connect helpers" do
       id = "pin-connect"
 
-      assert PinConnect.root(%Root{id: id})["data-part"] == "root"
-      assert PinConnect.label(%Label{id: id})["id"] =~ "label"
+      assert PinConnect.root(%{id: id})["data-pin-input-root"]
+      assert PinConnect.label(%{id: id})["id"] =~ "label"
 
-      assert PinConnect.hidden_input(%HiddenInput{id: id, name: "pin", value: "1"})["value"] ==
+      assert PinConnect.hidden_input(%{id: id, name: "pin", value: "1"})["value"] ==
                "1"
 
-      assert PinConnect.control(%Control{id: id})["data-part"] == "control"
-      assert PinConnect.input(%Input{id: id, index: 0, aria_label: "Digit 1"})["id"] =~ "input"
+      assert PinConnect.control(%{id: id})["data-pin-input-control"]
+      assert PinConnect.input(%{id: id, index: 0, aria_label: "Digit 1"})["id"] =~ "0"
 
-      assert %Phoenix.LiveView.JS{} = PinConnect.ignore_root(%Root{id: id})
-      assert %Phoenix.LiveView.JS{} = PinConnect.ignore_label(%Label{id: id})
-
-      assert %Phoenix.LiveView.JS{} =
-               PinConnect.ignore_hidden_input(%HiddenInput{id: id, name: "pin", value: ""})
-
-      assert %Phoenix.LiveView.JS{} = PinConnect.ignore_control(%Control{id: id})
+      assert %Phoenix.LiveView.JS{} = PinConnect.ignore_root(%{id: id})
+      assert %Phoenix.LiveView.JS{} = PinConnect.ignore_label(%{id: id})
 
       assert %Phoenix.LiveView.JS{} =
-               PinConnect.ignore_input(%Input{id: id, index: 0, aria_label: "Digit 1"})
+               PinConnect.ignore_hidden_input(%{id: id, name: "pin", value: ""})
+
+      assert %Phoenix.LiveView.JS{} = PinConnect.ignore_control(%{id: id})
+
+      assert %Phoenix.LiveView.JS{} =
+               PinConnect.ignore_input(%{id: id, index: 0, aria_label: "Digit 1"})
     end
   end
 end

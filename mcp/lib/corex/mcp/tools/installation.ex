@@ -156,7 +156,7 @@ defmodule Corex.MCP.Tools.Installation do
       mcp_mount_optional_dev: mcp_mount_snippet(),
       design_assets: %{
         steps: [
-          "Add {:corex_design, \"~> 0.2\", runtime: false} to mix.exs",
+          "Add {:corex_design, \"~> 0.3\", runtime: false} to mix.exs",
           "Add config :corex_design to config/config.exs (see manual_installation guide)",
           "Add corex.design.build to assets.build and assets.deploy aliases",
           "Run mix corex.design.build"
@@ -170,7 +170,7 @@ defmodule Corex.MCP.Tools.Installation do
   defp corex_hex_version do
     case Application.spec(:corex, :vsn) do
       nil ->
-        "0.2"
+        "0.3"
 
       v when is_list(v) ->
         List.to_string(v)

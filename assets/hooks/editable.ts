@@ -1,15 +1,18 @@
 import { Editable } from "../components/editable";
-import type { Props, ValueChangeDetails } from "@zag-js/editable";
+import type { Props } from "@zag-js/editable";
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
-import { mountStringBinding, readUpdatedServerString } from "../lib/read-props";
 import { idMatches, notifyChange, readPayloadId, readPayloadValue } from "../lib/respond-to";
-import { setScalarValue, type NotifyPhoenixFormChangeOptions } from "../lib/phoenix-form-bridge";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { setScalarValue, type NotifyPhoenixFormChangeOptions } from "../lib/form/scalar";
+import { zagHook } from "../lib/zag-hook";
+import { specBind } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 
 type EditableHookState = {
   editable?: Editable;
   fieldTouched?: boolean;
   unbindFormSubmit?: () => void;
+  /** Last committed text; v2 has no `value` on the api. */
+  committed?: string;
 };
 
 export function dataDefaultValue(el: HTMLElement): string {
@@ -17,7 +20,7 @@ export function dataDefaultValue(el: HTMLElement): string {
 }
 
 function formValueInput(el: HTMLElement): HTMLInputElement | null {
-  return el.querySelector<HTMLInputElement>(`#${el.id}-value`);
+  return el.querySelector<HTMLInputElement>("[data-editable-input]");
 }
 
 function syncEditableFormValue(
@@ -25,18 +28,9 @@ function syncEditableFormValue(
   value: string,
   options: NotifyPhoenixFormChangeOptions = {}
 ): void {
-  const hidden = formValueInput(el);
-  if (hidden) {
-    setScalarValue(hidden, value, options);
-    return;
-  }
-
-  const inputEl = el.querySelector('[data-scope="editable"][data-part="input"]') as {
-    value: string;
-    dispatchEvent: (e: Event) => boolean;
-  } | null;
+  const inputEl = formValueInput(el);
   if (inputEl) {
-    setScalarValue(inputEl as HTMLInputElement, value, options);
+    setScalarValue(inputEl, value, options);
   }
 }
 
@@ -53,35 +47,26 @@ function notifyEditableValueChange(
     hook.fieldTouched = true;
   }
 
-  syncEditableFormValue(el, value, {
-    markUsed: !isMountEcho,
-  });
+  syncEditableFormValue(el, value, { markUsed: !isMountEcho });
 
   notifyChange({
     el,
     canPushServer: canPush(),
     pushEvent,
-    payload: {
-      id: el.id,
-      value,
-    },
+    payload: { id: el.id, value },
     serverEventName: getString(el, "onValueChange"),
     clientEventName: getString(el, "onValueChangeClient"),
   });
 }
 
-function bindFormSubmitSync(el: HTMLElement, zag: Editable): () => void {
+function bindFormSubmitSync(el: HTMLElement, hook: EditableHookState): () => void {
   const form = el.closest("form");
   if (!form) return () => {};
 
   const onSubmit = () => {
-    if (!zag.api.editing) return;
-
-    const inputEl = el.querySelector(
-      '[data-scope="editable"][data-part="input"]'
-    ) as HTMLInputElement | null;
-
-    syncEditableFormValue(el, inputEl?.value ?? zag.api.value, { markUsed: false });
+    if (!hook.editable?.api.editing) return;
+    const inputEl = el.querySelector("[data-editable-input]") as HTMLInputElement | null;
+    syncEditableFormValue(el, inputEl?.value ?? hook.committed ?? "", { markUsed: false });
   };
 
   form.addEventListener("submit", onSubmit, true);
@@ -89,84 +74,96 @@ function bindFormSubmitSync(el: HTMLElement, zag: Editable): () => void {
 }
 
 function zagName(el: HTMLElement): string | undefined {
-  if (formValueInput(el)) return undefined;
   return getString(el, "name");
 }
 
-const EditableHook = createZagLiveHook<EditableHookState, Editable>({
+/**
+ * The v1 API accepted `value` / `defaultValue` and reported every change.
+ * The v2 machine tracks `editingValue` (which item is open) and `inputValue`
+ * (the text being typed), and reports on commit and cancel. Corex maps the
+ * committed text onto the v1 `value` contract so forms and `on_value_change`
+ * keep working.
+ */
+const EditableHook = zagHook<EditableHookState, Editable>({
   key: "editable",
-  controlledKeys: ["value"],
+  scope: "editable",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
     const canPush = () => canPushEvent(hook.liveSocket);
     const placeholder = getString(el, "placeholder");
-    const activationMode = getString(el, "activationMode") as "focus" | "dblclick" | undefined;
-    const selectOnFocus = getBoolean(el, "selectOnFocus");
+    const activationMode = getString(el, "activationMode") as
+      "click" | "dblclick" | "manual" | undefined;
+    const controlled = el.dataset.value !== undefined;
 
     hook.fieldTouched = false;
 
-    const valueBinding = mountStringBinding(el, "value", "defaultValue");
-    const initialValue =
-      "value" in valueBinding ? (valueBinding.value ?? "") : (valueBinding.defaultValue ?? "");
+    const initialValue = getString(el, "value") ?? getString(el, "defaultValue") ?? "";
+    hook.committed = initialValue;
+
     const zag = new Editable(el, {
       id: el.id,
-      ...("value" in valueBinding
-        ? { value: valueBinding.value ?? "" }
-        : { defaultValue: valueBinding.defaultValue ?? "" }),
+      ...specBind("editable", el, SPEC_BINDINGS["editable"]),
+      ...(controlled ? { editingValue: "" } : {}),
       disabled: getBoolean(el, "disabled"),
-      readOnly: getBoolean(el, "readonly"),
-      required: getBoolean(el, "required"),
-      invalid: getBoolean(el, "invalid"),
       name: zagName(el),
-      form: formValueInput(el) ? undefined : getString(el, "form"),
+      form: getString(el, "form"),
       dir: getDir(el),
       ...(placeholder !== undefined ? { placeholder } : {}),
       ...(activationMode !== undefined ? { activationMode } : {}),
-      ...(selectOnFocus !== undefined ? { selectOnFocus } : {}),
-      defaultEdit: getBoolean(el, "defaultEdit"),
-      onValueChange: (details: ValueChangeDetails) => {
-        notifyEditableValueChange(el, pushEvent, canPush, details.value, hook, initialValue);
+      getValueText: () => hook.committed ?? "",
+      onCommit: (details: { value: string; text: string }) => {
+        hook.committed = details.text;
+        notifyEditableValueChange(el, pushEvent, canPush, details.text, hook, initialValue);
       },
-      onValueCommit: (details: ValueChangeDetails) => {
-        notifyEditableValueChange(el, pushEvent, canPush, details.value, hook, initialValue);
+      onCancel: () => {
+        notifyEditableValueChange(el, pushEvent, canPush, hook.committed ?? "", hook, initialValue);
       },
     } as Props);
 
-    hook.unbindFormSubmit = bindFormSubmitSync(el, zag);
+    hook.editable = zag;
+    hook.unbindFormSubmit = bindFormSubmitSync(el, hook);
 
     dom.add<CustomEvent<{ value?: string }>>("corex:editable:set-value", (event) => {
       const raw = event.detail?.value;
-      zag.api.setValue(raw === undefined || raw === null ? "" : String(raw));
+      zag.setValue(raw === undefined || raw === null ? "" : String(raw));
     });
 
-    server.add("editable_set_value", (payload: unknown) => {
+    server.add("corex:editable:set-value", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
-      zag.api.setValue(readPayloadValue(payload));
+      zag.setValue(readPayloadValue(payload));
     });
 
     return zag;
   },
 
-  afterInit(hook, zag) {
-    syncEditableFormValue(hook.el, zag.api.value, { markUsed: false });
+  afterInit(hook) {
+    syncEditableFormValue(hook.el, hook.committed ?? "", { markUsed: false });
   },
 
   update(hook, zag) {
     const el = hook.el;
-    const valuePatch = readUpdatedServerString(el, hook.beforeAttrs);
+    const serverValue = getString(el, "value");
+
+    // Controlled: the server owns the committed text.
+    if (
+      el.dataset.value !== undefined &&
+      serverValue !== undefined &&
+      serverValue !== hook.committed
+    ) {
+      hook.committed = serverValue;
+      syncEditableFormValue(el, serverValue, { markUsed: false });
+    }
 
     zag.updateProps({
       id: el.id,
+      ...specBind("editable", el, SPEC_BINDINGS["editable"]),
       disabled: getBoolean(el, "disabled"),
-      readOnly: getBoolean(el, "readonly"),
-      required: getBoolean(el, "required"),
-      invalid: getBoolean(el, "invalid"),
       name: zagName(el),
-      form: formValueInput(el) ? undefined : getString(el, "form"),
+      form: getString(el, "form"),
       dir: getDir(el),
-      ...(valuePatch.value !== undefined ? { value: valuePatch.value ?? "" } : {}),
-    });
+    } as Partial<Props>);
   },
 
   destroy(hook) {

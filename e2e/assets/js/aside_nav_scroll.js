@@ -1,5 +1,6 @@
-const selectedSelector =
-  '[data-scope="tree-view"][data-part="item"][data-selected], [data-scope="tree-view"][data-part="branch-control"][data-selected]'
+// v2 writes one attribute per part, so a selected row is any node part with
+// `data-selected`. Branch triggers and leaves share `data-tree-view-node`.
+const selectedSelector = "[data-tree-view-node][data-selected]"
 
 export default {
   mounted() {

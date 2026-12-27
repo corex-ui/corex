@@ -1,60 +1,41 @@
 defmodule Corex.TreeView.Api do
   @moduledoc false
   use Corex.Component, :api
-
-  alias Corex.Api.RespondTo
-
-  alias Corex.Selectors
-
-  alias Phoenix.LiveView
-
-  alias Phoenix.LiveView.JS
+  alias Corex.Spec.Commands
 
   @expanded "Corex.TreeView.set_expanded_value/2"
   @selected "Corex.TreeView.set_selected_value/2"
 
   def set_expanded_value(tree_view_id, value) when is_binary(tree_view_id) do
-    JS.dispatch("corex:tree-view:set-expanded-value",
-      to: Selectors.css_id(tree_view_id),
-      detail: %{value: coerce_string_list(value, @expanded)},
-      bubbles: false
-    )
+    Commands.dispatch(tree_view_id, "tree-view", :set_expanded_value, %{
+      value: coerce_string_list(value, @expanded)
+    })
   end
 
   def set_selected_value(tree_view_id, value) when is_binary(tree_view_id) do
-    JS.dispatch("corex:tree-view:set-selected-value",
-      to: Selectors.css_id(tree_view_id),
-      detail: %{value: coerce_string_list(value, @selected)},
-      bubbles: false
-    )
+    Commands.dispatch(tree_view_id, "tree-view", :set_selected_value, %{
+      value: coerce_string_list(value, @selected)
+    })
   end
 
   def set_expanded_value(socket, tree_view_id, value)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(tree_view_id) do
-    RespondTo.push_set_value(
-      socket,
-      "tree_view_set_expanded_value",
-      tree_view_id,
-      coerce_string_list(value, @expanded)
-    )
+    Commands.push(socket, "tree-view", :set_expanded_value, %{
+      id: tree_view_id,
+      value: coerce_string_list(value, @expanded)
+    })
   end
 
   def set_selected_value(socket, tree_view_id, value)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(tree_view_id) do
-    RespondTo.push_set_value(
-      socket,
-      "tree_view_set_selected_value",
-      tree_view_id,
-      coerce_string_list(value, @selected)
-    )
+    Commands.push(socket, "tree-view", :set_selected_value, %{
+      id: tree_view_id,
+      value: coerce_string_list(value, @selected)
+    })
   end
 
   def value(tree_view_id, opts) when is_binary(tree_view_id) and is_list(opts) do
-    JS.dispatch("corex:tree-view:value",
-      to: Selectors.css_id(tree_view_id),
-      detail: respond_to_fields(opts),
-      bubbles: false
-    )
+    Commands.dispatch(tree_view_id, "tree-view", :value, respond_to_fields(opts))
   end
 
   def value(tree_view_id) when is_binary(tree_view_id), do: value(tree_view_id, [])
@@ -62,18 +43,20 @@ defmodule Corex.TreeView.Api do
   def value(socket, tree_view_id, opts \\ [])
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(tree_view_id) and
              is_list(opts) do
-    LiveView.push_event(
+    Commands.push(
       socket,
-      "tree_view_value",
+      "tree-view",
+      :value,
       Map.merge(%{id: tree_view_id}, respond_to_fields(opts))
     )
   end
 
   def expanded_value(tree_view_id, opts) when is_binary(tree_view_id) and is_list(opts) do
-    JS.dispatch("corex:tree-view:expanded-value",
-      to: Selectors.css_id(tree_view_id),
-      detail: respond_to_fields(opts),
-      bubbles: false
+    Commands.dispatch(
+      tree_view_id,
+      "tree-view",
+      :expanded_value,
+      respond_to_fields(opts)
     )
   end
 
@@ -83,9 +66,10 @@ defmodule Corex.TreeView.Api do
   def expanded_value(socket, tree_view_id, opts \\ [])
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(tree_view_id) and
              is_list(opts) do
-    LiveView.push_event(
+    Commands.push(
       socket,
-      "tree_view_expanded_value",
+      "tree-view",
+      :expanded_value,
       Map.merge(%{id: tree_view_id}, respond_to_fields(opts))
     )
   end

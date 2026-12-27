@@ -1,16 +1,42 @@
+import { corexPart, partSelector } from "../lib/core";
 import { SignaturePad } from "../components/signature-pad";
 import type { Props } from "@zag-js/signature-pad";
 
 import { getBoolean, getDir, getNumber, getString, canPushEvent } from "../lib/util";
-import { getJsonStringList, readFormFieldServerPaths } from "../lib/read-props";
+import { parseDatasetValueList } from "../lib/prop-bindings";
 import { idMatches, readPayloadId } from "../lib/respond-to";
-import { createZagLiveHook } from "../lib/zag-live-hook";
-import {
-  bindArrayFieldSubmitIntent,
-  isFormFieldUsed,
-  setArrayValues,
-  syncFormInput,
-} from "../lib/phoenix-form-bridge";
+import { zagHook } from "../lib/zag-hook";
+import { syncFormInput } from "../lib/form/scalar";
+import { bindArrayFieldSubmitIntent, isFormFieldUsed, setArrayValues } from "../lib/form/array";
+import { specBind } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
+
+function getJsonStringList(el: HTMLElement, datasetKey: string): string[] | undefined {
+  const raw = el.dataset[datasetKey];
+  if (raw === undefined) return undefined;
+  if (!raw || raw.trim() === "") return [];
+  if (!raw.trim().startsWith("[")) return undefined;
+  return parseDatasetValueList(raw);
+}
+
+function readFormFieldServerPaths(
+  el: HTMLElement,
+  datasetKey = "defaultPaths"
+): string[] | undefined {
+  if (!getBoolean(el, "formField")) {
+    return undefined;
+  }
+
+  const json = getJsonStringList(el, datasetKey);
+  if (json !== undefined) return json;
+
+  const raw = el.dataset[datasetKey];
+  if (!raw) return [];
+  return raw
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
 
 export function parsePathsFromDataset(el: HTMLElement, key: "defaultPaths" | "paths"): string[] {
   const json = getJsonStringList(el, key);
@@ -63,7 +89,7 @@ function syncSignatureFormForPhoenix(
   }
 
   const input = el.querySelector<HTMLInputElement>(
-    '[data-scope="signature-pad"][data-part="hidden-input"]'
+    partSelector(corexPart("signature-pad", "hidden-input"))
   );
   if (!input) return;
 
@@ -81,8 +107,10 @@ type SignaturePadHookState = {
   unbindSubmitIntent?: () => void;
 };
 
-const SignaturePadHook = createZagLiveHook<SignaturePadHookState, SignaturePad>({
+const SignaturePadHook = zagHook<SignaturePadHookState, SignaturePad>({
   key: "signaturePad",
+  scope: "signature-pad",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -95,6 +123,7 @@ const SignaturePadHook = createZagLiveHook<SignaturePadHookState, SignaturePad>(
 
     const signaturePad = new SignaturePad(el, {
       id: el.id,
+      ...specBind("signature-pad", el, SPEC_BINDINGS["signature-pad"]),
       name: zagNameForForm(el),
       dir: getDir(el),
       ...(defaultPaths.length > 0 ? { defaultPaths } : {}),
@@ -173,7 +202,7 @@ const SignaturePadHook = createZagLiveHook<SignaturePadHookState, SignaturePad>(
       clearPad();
     });
 
-    server.add("signature_pad_clear", (payload: unknown) => {
+    server.add("corex:signature-pad:clear", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       clearPad();
     });
@@ -186,6 +215,7 @@ const SignaturePadHook = createZagLiveHook<SignaturePadHookState, SignaturePad>(
 
     signaturePad.updateProps({
       id: el.id,
+      ...specBind("signature-pad", el, SPEC_BINDINGS["signature-pad"]),
       name: zagNameForForm(el),
       dir: getDir(el),
       drawing: buildDrawingOptions(el),

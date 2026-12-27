@@ -1,161 +1,130 @@
 defmodule Corex.Listbox.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, [:connect, :api]
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "listbox",
+    parts: [
+      :root,
+      :label,
+      :content,
+      :list,
+      :item_group,
+      :item_group_label,
+      :item
+    ]
 
-  alias Corex.Listbox.Anatomy.{
-    Content,
-    Item,
-    ItemGroup,
-    ItemGroupLabel,
-    ItemIndicator,
-    ItemText,
-    Label,
-    Props,
-    Root
-  }
+  alias Corex.Spec
+  alias Corex.Spec.Connect
+
+  alias Corex.Selectors
 
   alias Corex.Connect.ItemNav
 
   alias Phoenix.LiveView.JS
 
+  alias Corex.Listbox.Props
   alias Corex.ValueBinding
 
-  @spec props(Props.t()) :: map()
-  def props(assigns) do
-    vlist = (assigns.value || []) |> coerce_string_list()
-    {value_str, default_value_str} = ValueBinding.list_pair(vlist, assigns.controlled)
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("listbox", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
+    vlist = (Map.get(assigns, :value) || []) |> coerce_string_list()
+
+    {value_str, default_value_str} =
+      ValueBinding.list_pair(vlist, Map.get(assigns, :controlled, false) == true)
 
     items_json =
-      Map.get(assigns, :items_json) || Corex.Dataset.encode_json(assigns.items)
+      Map.get(assigns, :items_json) || Corex.Dataset.encode_json(Map.get(assigns, :items))
 
     %{
-      "id" => assigns.id,
       "data-items" => items_json,
       "data-value" => value_str,
       "data-default-value" => default_value_str,
-      "data-controlled" => presence_attr(assigns.controlled),
-      "data-disabled" => presence_attr(assigns.disabled),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
       "data-dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "data-loop-focus" => presence_attr(assigns.loop_focus),
-      "data-selection-mode" => assigns.selection_mode,
-      "data-select-on-highlight" => presence_attr(assigns.select_on_highlight),
-      "data-deselectable" => presence_attr(assigns.deselectable),
-      "data-typeahead" => presence_attr(assigns.typeahead),
-      "data-on-value-change" => assigns.on_value_change,
-      "data-on-value-change-client" => assigns.on_value_change_client,
-      "data-redirect" => presence_attr(assigns.redirect)
+      "data-loop-focus" => presence_attr(Map.get(assigns, :loop_focus)),
+      "data-selection-mode" => Map.get(assigns, :selection_mode),
+      "data-select-on-highlight" => presence_attr(Map.get(assigns, :select_on_highlight)),
+      "data-deselectable" => presence_attr(Map.get(assigns, :deselectable)),
+      "data-typeahead" => presence_attr(Map.get(assigns, :typeahead)),
+      "data-on-value-change" => Map.get(assigns, :on_value_change),
+      "data-on-value-change-client" => Map.get(assigns, :on_value_change_client),
+      "data-redirect" => presence_attr(Map.get(assigns, :redirect))
     }
   end
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
-    %{
-      "data-scope" => "listbox",
-      "data-part" => "root",
+    Connect.part("listbox", :root, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "listbox:#{assigns.id}"
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("listbox:#{assigns.id}")
-    )
-  end
-
-  @spec label(Label.t()) :: map()
+  @spec label(map()) :: map()
   def label(assigns) do
-    %{
-      "data-scope" => "listbox",
-      "data-part" => "label",
+    Connect.part("listbox", :label, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "listbox:#{assigns.id}:label"
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("listbox:#{assigns.id}:label")
-    )
-  end
-
-  @spec content(Content.t()) :: map()
+  @spec content(map()) :: map()
   def content(assigns) do
-    %{
-      "data-scope" => "listbox",
-      "data-part" => "content",
+    Connect.part("listbox", :content, assigns, %{
+      "dir" => Map.get(assigns, :dir),
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
+  end
+
+  @spec list(map()) :: map()
+  def list(assigns) do
+    Connect.part("listbox", :list, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "listbox:#{assigns.id}:content"
-    }
+      "role" => "listbox",
+      "tabindex" => 0
+    })
   end
 
-  def ignore_content(assigns) do
-    JS.ignore_attributes(Content.ignored_attrs(),
-      to: Selectors.css_id("listbox:#{assigns.id}:content")
-    )
-  end
-
-  @spec item_group(ItemGroup.t()) :: map()
+  @spec item_group(map()) :: map()
   def item_group(assigns) do
-    %{
-      "data-scope" => "listbox",
-      "data-part" => "item-group",
-      "data-id" => assigns.group_id,
+    Connect.part("listbox", :item_group, assigns, %{
+      "data-id" => Map.get(assigns, :group_id),
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "listbox:#{assigns.id}:item-group:#{assigns.group_id}"
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
-  def ignore_item_group(assigns) do
-    JS.ignore_attributes(ItemGroup.ignored_attrs(),
-      to: Selectors.css_id("listbox:#{assigns.id}:item-group:#{assigns.group_id}")
-    )
-  end
-
-  @spec item_group_label(ItemGroupLabel.t()) :: map()
+  @spec item_group_label(map()) :: map()
   def item_group_label(assigns) do
-    %{
-      "data-scope" => "listbox",
-      "data-part" => "item-group-label",
+    Connect.part("listbox", :item_group_label, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "listbox:#{assigns.id}:item-group-label:#{assigns.html_for}"
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
-  def ignore_item_group_label(assigns) do
-    JS.ignore_attributes(ItemGroupLabel.ignored_attrs(),
-      to: Selectors.css_id("listbox:#{assigns.id}:item-group-label:#{assigns.html_for}")
-    )
-  end
-
-  @spec item(Item.t()) :: map()
+  @spec item(map()) :: map()
   def item(assigns) do
-    base = %{
-      "data-scope" => "listbox",
-      "data-part" => "item",
-      "data-value" => assigns.value,
-      "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "listbox:#{assigns.id}:item:#{assigns.value}"
-    }
+    selected = Map.get(assigns, :selected, false)
+
+    base =
+      Connect.part("listbox", :item, assigns, %{
+        "data-value" => Map.get(assigns, :value),
+        "dir" => Map.get(assigns, :dir),
+        "data-orientation" => Map.get(assigns, :orientation, "vertical"),
+        "role" => "option",
+        "aria-selected" => if(selected, do: "true", else: "false")
+      })
 
     ItemNav.put_item_nav_attrs(base, assigns)
-  end
-
-  def ignore_item(assigns) do
-    JS.ignore_attributes(Item.ignored_attrs(),
-      to: Selectors.css_id("listbox:#{assigns.id}:item:#{assigns.value}")
-    )
   end
 
   defp item_value(item) when is_map(item) do
@@ -164,42 +133,38 @@ defmodule Corex.Listbox.Connect do
     |> then(fn m -> Map.get(m, "value") || "" end)
   end
 
-  @spec item_text(ItemText.t()) :: map()
+  @spec item_text(map()) :: map()
   def item_text(assigns) do
-    val = item_value(assigns.item)
+    val = item_value(Map.get(assigns, :item))
 
-    %{
-      "data-scope" => "listbox",
-      "data-part" => "item-text",
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "listbox:#{assigns.id}:item-text:#{val}"
-    }
+    Connect.part("listbox", :item_text, Map.put(assigns, :value, val), %{
+      "data-value" => val,
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   def ignore_item_text(assigns) do
-    val = item_value(assigns.item)
+    val = item_value(Map.get(assigns, :item))
 
-    JS.ignore_attributes(ItemText.ignored_attrs(),
-      to: Selectors.css_id("listbox:#{assigns.id}:item-text:#{val}")
+    JS.ignore_attributes(Spec.ignored_attrs("listbox", "itemText"),
+      to: Selectors.css_id(Spec.id("listbox", :item_text, Map.put(assigns, :value, val)))
     )
   end
 
-  @spec item_indicator(ItemIndicator.t()) :: map()
+  @spec item_indicator(map()) :: map()
   def item_indicator(assigns) do
-    val = item_value(assigns.item)
+    val = item_value(Map.get(assigns, :item))
 
-    %{
-      "data-scope" => "listbox",
-      "data-part" => "item-indicator",
-      "id" => "listbox:#{assigns.id}:item-indicator:#{val}"
-    }
+    Connect.part("listbox", :item_indicator, Map.put(assigns, :value, val), %{
+      "data-value" => val
+    })
   end
 
   def ignore_item_indicator(assigns) do
-    val = item_value(assigns.item)
+    val = item_value(Map.get(assigns, :item))
 
-    JS.ignore_attributes(ItemIndicator.ignored_attrs(),
-      to: Selectors.css_id("listbox:#{assigns.id}:item-indicator:#{val}")
+    JS.ignore_attributes(Spec.ignored_attrs("listbox", "itemIndicator"),
+      to: Selectors.css_id(Spec.id("listbox", :item_indicator, Map.put(assigns, :value, val)))
     )
   end
 end

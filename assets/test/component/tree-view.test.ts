@@ -12,10 +12,9 @@ describe("TreeView", () => {
   it("render with branch DOM and data-path", () => {
     const el = treeViewTree();
     const branch = document.createElement("div");
-    branch.dataset.scope = "tree-view";
-    branch.dataset.part = "branch";
+    branch.setAttribute("data-tree-view-node-group", "");
     branch.setAttribute("data-path", "0");
-    el.querySelector('[data-part="tree"]')?.appendChild(branch);
+    el.querySelector("[data-tree-view-tree]")?.appendChild(branch);
     const c = new TreeView(el, { id: "tv", rootNode: sampleTreeRoot });
     expect(() => c.render()).not.toThrow();
     c.destroy();

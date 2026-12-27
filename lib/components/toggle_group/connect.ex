@@ -1,50 +1,57 @@
 defmodule Corex.ToggleGroup.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "toggle-group",
+    parts: [
+      :root,
+      :item
+    ]
 
-  alias Corex.ToggleGroup.Anatomy.{Item, Props, Root}
+  alias Corex.Spec
+  alias Corex.Spec.Connect
 
-  alias Phoenix.LiveView.JS
-
+  alias Corex.ToggleGroup.Props
   alias Corex.ValueBinding
 
-  @spec props(Props.t()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("toggle-group", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     {value_str, default_value_str} =
-      ValueBinding.list_pair(assigns.value || [], assigns.controlled)
+      ValueBinding.list_pair(
+        Map.get(assigns, :value) || [],
+        Map.get(assigns, :controlled, false) == true
+      )
 
     %{
-      "id" => assigns.id,
-      "data-deselectable" => presence_attr(assigns.deselectable),
-      "data-loop-focus" => presence_attr(assigns.loopFocus),
-      "data-roving-focus" => presence_attr(assigns.rovingFocus),
-      "data-controlled" => presence_attr(assigns.controlled),
+      "data-deselectable" => presence_attr(Map.get(assigns, :deselectable)),
+      "data-loop-focus" => presence_attr(Map.get(assigns, :loopFocus)),
+      "data-roving-focus" => presence_attr(Map.get(assigns, :rovingFocus)),
       "data-value" => value_str,
       "data-default-value" => default_value_str,
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-multiple" => presence_attr(assigns.multiple),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-multiple" => presence_attr(Map.get(assigns, :multiple)),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "data-on-value-change" => assigns.on_value_change,
-      "data-on-value-change-client" => assigns.on_value_change_client
+      "data-on-value-change" => Map.get(assigns, :on_value_change),
+      "data-on-value-change-client" => Map.get(assigns, :on_value_change_client)
     }
     |> put_data_dir_attr_from_assigns(assigns)
   end
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
     base =
-      %{
-        "data-scope" => "toggle-group",
-        "data-part" => "root",
+      Connect.part("toggle-group", :root, assigns, %{
         "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-        "id" => "toggle-group:#{assigns.id}",
-        "data-disabled" => assigns.disabled,
+        "data-disabled" => Map.get(assigns, :disabled),
         "style" => "outline: none;"
-      }
+      })
       |> put_dir_attr_from_assigns(assigns)
 
     case Map.get(assigns, :aria_labelledby) do
@@ -53,39 +60,21 @@ defmodule Corex.ToggleGroup.Connect do
     end
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("toggle-group:#{assigns.id}")
-    )
-  end
-
-  @spec item(Item.t()) :: map()
+  @spec item(map()) :: map()
   def item(assigns) do
-    value = assigns.value
-    data_state = if(value in assigns.values, do: "on", else: "off")
-    aria_label = assigns.aria_label || value
+    value = Map.get(assigns, :value)
+    aria_label = Map.get(assigns, :aria_label) || value
 
-    %{
-      "data-scope" => "toggle-group",
-      "data-part" => "item",
+    Connect.part("toggle-group", :item, assigns, %{
       "data-value" => value,
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
       "type" => "button",
-      "data-disabled" => assigns.disabled_root || assigns.disabled,
-      "data-ownedby" => "toggle-group:#{assigns.id}",
-      "disabled" => assigns.disabled_root || assigns.disabled,
-      "data-state" => data_state,
-      "id" => "toggle-group:#{assigns.id}:#{value}",
+      "data-disabled" => Map.get(assigns, :disabled_root) || Map.get(assigns, :disabled),
+      "data-ownedby" => Spec.id("toggle-group", :root, assigns),
+      "disabled" => Map.get(assigns, :disabled_root) || Map.get(assigns, :disabled),
+      "data-pressed" => presence_attr(value in Map.get(assigns, :values)),
       "aria-label" => aria_label
-    }
+    })
     |> put_dir_attr_from_assigns(assigns)
-  end
-
-  def ignore_item(assigns) do
-    value = assigns.value
-
-    JS.ignore_attributes(Item.ignored_attrs(),
-      to: Selectors.css_id("toggle-group:#{assigns.id}:#{value}")
-    )
   end
 end

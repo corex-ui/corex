@@ -1,0 +1,69 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "editable",
+  "package": "@zag-js/editable",
+  "generated": true,
+  "parts": {
+    "preview": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-editable-preview": "props",
+        "data-value": "props",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "button"
+      },
+      "id": "{{id}}:preview"
+    },
+    "input": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-editable-input": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "value": "structure"
+      },
+      "id": "{{id}}:input"
+    }
+  },
+  "props": {
+    "activationMode": {
+      "attr": "activationMode",
+      "kind": "string",
+      "assign": "activation_mode"
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "editingValue": {
+      "attr": "editingValue",
+      "kind": "string",
+      "assign": "editing_value",
+      "defaultAttr": "defaultEditingValue",
+      "control": true
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    }
+  }
+}

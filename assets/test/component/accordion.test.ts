@@ -4,7 +4,7 @@ import { accordionTree } from "../helpers/component-smoke";
 import { scopeTree } from "../helpers/component-fixture";
 
 function contentEl(host: HTMLElement) {
-  return host.querySelector<HTMLElement>('[data-part="item-content"]')!;
+  return host.querySelector<HTMLElement>("[data-accordion-item-content]")!;
 }
 
 describe("Accordion", () => {
@@ -15,7 +15,7 @@ describe("Accordion", () => {
       c.init();
       c.render();
     }).not.toThrow();
-    expect(el.querySelector('[data-part="item-trigger"]')).toBeTruthy();
+    expect(el.querySelector("[data-accordion-item-trigger]")).toBeTruthy();
     c.destroy();
   });
 
@@ -26,7 +26,7 @@ describe("Accordion", () => {
         children: [
           {
             part: "item",
-            attrs: { "data-value": "one", id: "accordion:instant-host:item:one" },
+            attrs: { "data-value": "one", id: "instant-host:item:one" },
             children: [
               { part: "item-trigger" },
               { part: "item-indicator" },
@@ -46,14 +46,14 @@ describe("Accordion", () => {
     c.destroy();
   });
 
-  it.each(["js", "custom"] as const)("%s animation strips hidden from content props", (mode) => {
+  it.each(["js", "custom"] as const)("%s animation uses presence for collapsed content", (mode) => {
     const el = scopeTree("accordion", [
       {
         part: "root",
         children: [
           {
             part: "item",
-            attrs: { "data-value": "one", id: `accordion:${mode}:item:one` },
+            attrs: { "data-value": "one", id: `${mode}:item:one` },
             children: [
               { part: "item-trigger" },
               { part: "item-indicator" },
@@ -68,7 +68,7 @@ describe("Accordion", () => {
     const c = new Accordion(el, { id: el.id, value: [] });
     c.init();
     c.render();
-    expect(contentEl(el).hasAttribute("hidden")).toBe(false);
+    expect(contentEl(el).hidden || contentEl(el).hasAttribute("hidden")).toBe(true);
     c.destroy();
   });
 });

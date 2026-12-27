@@ -22,7 +22,7 @@ defmodule Corex.NativeInputTest do
         )
 
       elements =
-        find_in_html(result, ~S([data-scope="native-input"] input[type=text][name="user[name]"]))
+        find_in_html(result, ~S([data-native-input-input][type=text][name="user[name]"]))
 
       assert [_] = elements
       assert Floki.attribute(elements, "value") == ["John"]
@@ -206,7 +206,7 @@ defmodule Corex.NativeInputTest do
         )
 
       assert result =~ "can&#39;t be blank"
-      assert [_] = find_in_html(result, ~S([data-part="error"]))
+      assert [_] = find_in_html(result, ~S([data-native-input-error]))
     end
 
     test "renders checkbox with label slot and invalid state" do

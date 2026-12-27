@@ -36,6 +36,7 @@ defmodule Corex.New.Patches do
 
     updated =
       content
+      |> ensure_live_view_requirement()
       |> ensure_corex_dep(opts)
       |> maybe_ensure_localize_web_dep(opts)
       |> maybe_ensure_gettext_sigils_dep(opts)
@@ -378,6 +379,19 @@ defmodule Corex.New.Patches do
     end
 
     :ok
+  end
+
+  # Corex 0.3 requires LiveView 1.2. phx_new 1.8.7 still writes ~> 1.1.0, and
+  # older Tableau scaffolds write ~> 1.0. Raise any existing pin so Hex can
+  # resolve the generated app. Idempotent when the pin is already ~> 1.2.
+  @live_view_requirement "~> 1.2"
+
+  defp ensure_live_view_requirement(content) do
+    Regex.replace(
+      ~r/\{:phoenix_live_view,\s*"[^"]+"/,
+      content,
+      "{:phoenix_live_view, \"#{@live_view_requirement}\""
+    )
   end
 
   defp ensure_corex_dep(content, opts) do

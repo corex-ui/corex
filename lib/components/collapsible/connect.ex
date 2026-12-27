@@ -1,137 +1,100 @@
 defmodule Corex.Collapsible.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
-  alias Corex.Collapsible.Anatomy.{Closed, Content, Opened, Props, Root, Trigger}
+  use Corex.Spec.Ignore,
+    scope: "collapsible",
+    parts: [
+      :root,
+      :trigger,
+      :content,
+      closed_part: {"{{id}}:closed", ["aria-hidden", "dir", "id", "data-disabled"]},
+      opened_part: {"{{id}}:opened", ["aria-hidden", "dir", "id", "data-disabled"]}
+    ]
 
-  alias Corex.Selectors
+  alias Corex.Collapsible.Props
+  alias Corex.Spec
+  alias Corex.Spec.Connect
 
-  alias Phoenix.LiveView.JS
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
 
-  @spec props(Props.t()) :: map()
-  def props(assigns) do
-    %{
-      "id" => assigns.id,
-      "data-default-open" => default_presence_attr(assigns.controlled, assigns.open),
-      "data-open" => presence_attr(assigns.controlled, assigns.open),
-      "data-controlled" => presence_attr(assigns.controlled),
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-dir" => assigns.dir,
+  def props(assigns) when is_map(assigns) do
+    "collapsible"
+    |> Spec.Dataset.write(assigns)
+    |> Map.merge(%{
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "data-on-open-change" => assigns.on_open_change,
-      "data-on-open-change-client" => assigns.on_open_change_client
-    }
+      "data-on-open-change" => Map.get(assigns, :on_open_change),
+      "data-on-open-change-client" => Map.get(assigns, :on_open_change_client)
+    })
   end
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
-    %{
-      "data-scope" => "collapsible",
-      "data-part" => "root",
-      "dir" => assigns.dir,
+    Connect.part("collapsible", :root, assigns, %{
+      "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "collapsible:#{assigns.id}",
-      "data-state" => data_state(assigns.open, "open", "closed")
-    }
+      "data-state" => data_state(Map.get(assigns, :open), "open", "closed")
+    })
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("collapsible:#{assigns.id}")
-    )
-  end
-
-  @spec trigger(Trigger.t()) :: map()
+  @spec trigger(map()) :: map()
   def trigger(assigns) do
-    %{
-      "data-scope" => "collapsible",
-      "data-part" => "trigger",
+    Connect.part("collapsible", :trigger, assigns, %{
       "type" => "button",
-      "tabindex" => if(assigns.disabled, do: -1, else: 0),
-      "aria-expanded" => if(assigns.open, do: "true", else: "false"),
-      "aria-disabled" => if(assigns.disabled, do: "true", else: "false"),
-      "data-disabled" => assigns.disabled,
-      "disabled" => assigns.disabled,
-      "dir" => assigns.dir,
+      "tabindex" => if(Map.get(assigns, :disabled), do: -1, else: 0),
+      "aria-expanded" => if(Map.get(assigns, :open), do: "true", else: "false"),
+      "aria-disabled" => if(Map.get(assigns, :disabled), do: "true", else: "false"),
+      "data-disabled" => Map.get(assigns, :disabled),
+      "disabled" => Map.get(assigns, :disabled),
+      "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "data-state" => data_state(assigns.open, "open", "closed"),
-      "id" => "collapsible:#{assigns.id}:trigger",
-      "data-controls" => "collapsible:#{assigns.id}:content",
-      "aria-controls" => "collapsible:#{assigns.id}:content"
-    }
+      "data-state" => data_state(Map.get(assigns, :open), "open", "closed"),
+      "data-controls" => Spec.id("collapsible", :content, assigns),
+      "aria-controls" => Spec.id("collapsible", :content, assigns)
+    })
   end
 
-  def ignore_trigger(assigns) do
-    JS.ignore_attributes(Trigger.ignored_attrs(),
-      to: Selectors.css_id("collapsible:#{assigns.id}:trigger")
-    )
-  end
-
-  @spec content(Content.t()) :: map()
+  @spec content(map()) :: map()
   def content(assigns) do
-    %{
-      "data-scope" => "collapsible",
-      "data-part" => "content",
+    Connect.part("collapsible", :content, assigns, %{
       "data-collapsible" => "",
-      "id" => "collapsible:#{assigns.id}:content",
       "tabindex" => "0",
-      "data-state" => data_state(assigns.open, "open", "closed"),
-      "data-disabled" => assigns.disabled,
-      "hidden" => !assigns.open,
-      "dir" => assigns.dir,
+      "data-state" => data_state(Map.get(assigns, :open), "open", "closed"),
+      "data-disabled" => Map.get(assigns, :disabled),
+      "hidden" => !Map.get(assigns, :open),
+      "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "aria-labelledby" => "collapsible:#{assigns.id}:trigger",
+      "aria-labelledby" => Spec.id("collapsible", :trigger, assigns),
       "style" => content_style()
-    }
-  end
-
-  def ignore_content(assigns) do
-    JS.ignore_attributes(Content.ignored_attrs(),
-      to: Selectors.css_id("collapsible:#{assigns.id}:content")
-    )
+    })
   end
 
   defp content_style do
     "--height: 0px; --width: 0px; --collapsed-height: 0px; --collapsed-width: 0px"
   end
 
-  @spec closed_part(Closed.t()) :: map()
+  @spec closed_part(map()) :: map()
   def closed_part(assigns) do
-    %{
-      "data-scope" => "collapsible",
-      "data-part" => "closed",
+    Connect.part("collapsible", :closed_part, assigns, %{
+      "data-collapsible-closed" => Map.get(assigns, :id),
       "aria-hidden" => true,
-      "id" => "collapsible:#{assigns.id}:closed",
-      "dir" => assigns.dir,
+      "id" => "#{Map.get(assigns, :id)}:closed",
+      "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "data-disabled" => assigns.disabled
-    }
+      "data-disabled" => Map.get(assigns, :disabled)
+    })
   end
 
-  def ignore_closed_part(assigns) do
-    JS.ignore_attributes(Closed.ignored_attrs(),
-      to: Selectors.css_id("collapsible:#{assigns.id}:closed")
-    )
-  end
-
-  @spec opened_part(Opened.t()) :: map()
+  @spec opened_part(map()) :: map()
   def opened_part(assigns) do
-    %{
-      "data-scope" => "collapsible",
-      "data-part" => "opened",
+    Connect.part("collapsible", :opened_part, assigns, %{
+      "data-collapsible-opened" => Map.get(assigns, :id),
       "aria-hidden" => true,
-      "id" => "collapsible:#{assigns.id}:opened",
-      "dir" => assigns.dir,
+      "id" => "#{Map.get(assigns, :id)}:opened",
+      "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "data-disabled" => assigns.disabled
-    }
-  end
-
-  def ignore_opened_part(assigns) do
-    JS.ignore_attributes(Opened.ignored_attrs(),
-      to: Selectors.css_id("collapsible:#{assigns.id}:opened")
-    )
+      "data-disabled" => Map.get(assigns, :disabled)
+    })
   end
 end

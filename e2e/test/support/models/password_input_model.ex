@@ -73,7 +73,7 @@ defmodule E2eWeb.PasswordInputModel do
         session,
         """
         const section = document.querySelector(arguments[0]);
-        const input = section?.querySelector('[data-scope="password-input"][data-part="input"]');
+        const input = section?.querySelector('[data-password-input-input]');
         return input?.value ?? "";
         """,
         ["section#" <> section_dom_id],
@@ -89,7 +89,7 @@ defmodule E2eWeb.PasswordInputModel do
         session,
         """
         const section = document.getElementById(arguments[0]);
-        const input = section?.querySelector('[data-scope="password-input"][data-part="input"]');
+        const input = section?.querySelector('[data-password-input-input]');
         if (input) {
           input.value = arguments[1];
           input.dispatchEvent(new Event("input", { bubbles: true }));
@@ -106,7 +106,7 @@ defmodule E2eWeb.PasswordInputModel do
     click(
       session,
       css(
-        ~s|section##{section_dom_id} [data-scope="password-input"][data-part="visibility-trigger"]|,
+        ~s|section##{section_dom_id} [data-password-input-visibility-trigger]|,
         visible: :any
       )
     )
@@ -128,11 +128,11 @@ defmodule E2eWeb.PasswordInputModel do
   end
 
   def password_input_events_server_log_has_row?(session) do
-    has?(session, css("#password-input-events-log-server tr[data-part='row']"))
+    has?(session, css("#password-input-events-log-server tr[data-data-table-row]"))
   end
 
   def password_input_events_client_log_has_row?(session) do
-    has?(session, css("#password-input-events-log-client tr[data-part='row']"))
+    has?(session, css("#password-input-events-log-client tr[data-data-table-row]"))
   end
 
   def goto_form(session, mode) do
@@ -151,7 +151,7 @@ defmodule E2eWeb.PasswordInputModel do
     script = """
     (function() {
       var root = document.getElementById('password-input-native-password');
-      var el = root?.querySelector('[data-scope="password-input"][data-part="input"]') || root;
+      var el = root?.querySelector('[data-password-input-input]') || root;
       if (!el) return 'not found';
       el.value = '#{escaped}';
       el.dispatchEvent(new Event('input', { bubbles: true }));
@@ -185,7 +185,7 @@ defmodule E2eWeb.PasswordInputModel do
         session,
         """
         const host = document.getElementById(arguments[0]);
-        const input = host?.querySelector('[data-scope="password-input"][data-part="input"]');
+        const input = host?.querySelector('[data-password-input-input]');
         if (!input) throw new Error("password input not found");
         input.value = '#{escaped}';
         input.dispatchEvent(new Event("input", { bubbles: true }));

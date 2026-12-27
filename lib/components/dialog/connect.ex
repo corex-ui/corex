@@ -1,49 +1,48 @@
 defmodule Corex.Dialog.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
+  use Corex.Spec.Ignore,
+    scope: "dialog",
+    parts: [
+      :trigger,
+      :backdrop,
+      :positioner,
+      :content,
+      :title,
+      :description,
+      :close_trigger
+    ]
+
+  alias Corex.Spec.Connect
+
   alias Corex.Animation.Scale
+  alias Corex.Dialog.Props
+  alias Corex.Spec
 
-  alias Corex.Selectors
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
 
-  alias Corex.Dialog.Anatomy.{
-    Backdrop,
-    CloseTrigger,
-    Content,
-    Description,
-    Positioner,
-    Props,
-    Title,
-    Trigger
-  }
+  def props(assigns) when is_map(assigns) do
+    animation = Map.get(assigns, :animation)
+    animation_options = Map.get(assigns, :animation_options)
 
-  alias Phoenix.LiveView.JS
-
-  @spec props(Props.t()) :: map()
-  def props(assigns) do
-    animation = assigns.animation
-    animation_options = assigns.animation_options
-
-    base = %{
-      "id" => assigns.id,
-      "data-default-open" => default_presence_attr(assigns.controlled, assigns.open),
-      "data-open" => presence_attr(assigns.controlled, assigns.open),
-      "data-controlled" => presence_attr(assigns.controlled),
-      "data-modal" => presence_attr(assigns.modal),
-      "data-close-on-interact-outside" => presence_attr(assigns.close_on_interact_outside),
-      "data-close-on-escape-key-down" => presence_attr(assigns.close_on_escape),
-      "data-prevent-scroll" => presence_attr(assigns.prevent_scroll),
-      "data-restore-focus" => presence_attr(assigns.restore_focus),
-      "data-role" => assigns.role,
-      "data-initial-focus" => assigns.initial_focus,
-      "data-final-focus" => assigns.final_focus,
-      "data-dir" => Map.get(assigns, :dir),
-      "data-on-open-change" => assigns.on_open_change,
-      "data-on-open-change-client" => assigns.on_open_change_client,
-      "data-animation" => animation
-    }
+    base =
+      "dialog"
+      |> Spec.Dataset.write(assigns)
+      |> Map.merge(%{
+        "data-modal" => presence_attr(Map.get(assigns, :modal)),
+        "data-close-on-interact-outside" =>
+          presence_attr(Map.get(assigns, :close_on_interact_outside)),
+        "data-close-on-escape-key-down" => presence_attr(Map.get(assigns, :close_on_escape)),
+        "data-prevent-scroll" => presence_attr(Map.get(assigns, :prevent_scroll)),
+        "data-restore-focus" => presence_attr(Map.get(assigns, :restore_focus)),
+        "data-initial-focus" => Map.get(assigns, :initial_focus),
+        "data-final-focus" => Map.get(assigns, :final_focus),
+        "data-on-open-change" => Map.get(assigns, :on_open_change),
+        "data-on-open-change-client" => Map.get(assigns, :on_open_change_client),
+        "data-animation" => animation
+      })
 
     merged =
       if animation == "js" do
@@ -52,155 +51,95 @@ defmodule Corex.Dialog.Connect do
         base
       end
 
-    Map.put(merged, "data-dialog-default-label", assigns.label)
+    Map.put(merged, "data-dialog-default-label", Map.get(assigns, :label))
   end
 
-  @spec trigger(Trigger.t()) :: map()
+  @spec trigger(map()) :: map()
+
   def trigger(assigns) do
-    %{
-      "data-scope" => "dialog",
-      "data-part" => "trigger",
-      "data-state" => data_state(assigns.open, "open", "closed"),
+    Connect.part("dialog", :trigger, assigns, %{
+      "data-state" => data_state(Map.get(assigns, :open), "open", "closed"),
       "type" => "button",
       "dir" => Map.get(assigns, :dir),
-      "id" => "dialog:#{assigns.id}:trigger",
       "aria-haspopup" => "dialog",
-      "aria-expanded" => if(assigns.open, do: "true", else: "false"),
-      "aria-controls" => "dialog:#{assigns.id}:content"
-    }
+      "aria-expanded" => if(Map.get(assigns, :open), do: "true", else: "false"),
+      "aria-controls" => "#{Map.get(assigns, :id)}:content"
+    })
   end
 
-  def ignore_trigger(assigns) do
-    JS.ignore_attributes(Trigger.ignored_attrs(),
-      to: Selectors.css_id("dialog:#{assigns.id}:trigger")
-    )
-  end
-
-  @spec backdrop(Backdrop.t(), String.t()) :: map()
+  @spec backdrop(map(), String.t()) :: map()
   def backdrop(assigns, animation \\ "instant") do
-    base = %{
-      "data-scope" => "dialog",
-      "data-part" => "backdrop",
-      "data-state" => data_state(assigns.open, "open", "closed"),
-      "dir" => Map.get(assigns, :dir),
-      "id" => "dialog:#{assigns.id}:backdrop"
-    }
+    base =
+      Connect.part("dialog", :backdrop, assigns, %{
+        "data-state" => data_state(Map.get(assigns, :open), "open", "closed"),
+        "dir" => Map.get(assigns, :dir)
+      })
 
     cond do
-      assigns.open -> base
+      Map.get(assigns, :open) -> base
       animation in ["js", "custom"] -> base
       true -> Map.put(base, "hidden", "")
     end
   end
 
-  def ignore_backdrop(assigns) do
-    JS.ignore_attributes(Backdrop.ignored_attrs(),
-      to: Selectors.css_id("dialog:#{assigns.id}:backdrop")
-    )
-  end
-
-  @spec positioner(Positioner.t()) :: map()
+  @spec positioner(map()) :: map()
   def positioner(assigns) do
-    %{
-      "data-scope" => "dialog",
-      "data-part" => "positioner",
+    Connect.part("dialog", :positioner, assigns, %{
       "data-state" => data_state(Map.get(assigns, :open, false), "open", "closed"),
-      "dir" => Map.get(assigns, :dir),
-      "id" => "dialog:#{assigns.id}:positioner"
-    }
+      "dir" => Map.get(assigns, :dir)
+    })
   end
 
-  def ignore_positioner(assigns) do
-    JS.ignore_attributes(Positioner.ignored_attrs(),
-      to: Selectors.css_id("dialog:#{assigns.id}:positioner")
-    )
-  end
-
-  @spec content(Content.t(), String.t()) :: map()
+  @spec content(map(), String.t()) :: map()
   def content(assigns, animation \\ "instant") do
-    base = %{
-      "data-scope" => "dialog",
-      "data-part" => "content",
-      "data-state" => data_state(assigns.open, "open", "closed"),
-      "role" => Map.get(assigns, :role, "dialog"),
-      "dir" => Map.get(assigns, :dir),
-      "id" => "dialog:#{assigns.id}:content"
-    }
+    base =
+      Connect.part("dialog", :content, assigns, %{
+        "data-state" => data_state(Map.get(assigns, :open), "open", "closed"),
+        "role" => Map.get(assigns, :role, "dialog"),
+        "dir" => Map.get(assigns, :dir)
+      })
 
     base =
       if Map.get(assigns, :has_title, false) do
-        Map.put(base, "aria-labelledby", "dialog:#{assigns.id}:title")
+        Map.put(base, "aria-labelledby", "#{Map.get(assigns, :id)}:title")
       else
         Map.put(base, "aria-label", Map.get(assigns, :label) || "Dialog")
       end
 
     base =
       if Map.get(assigns, :has_description, false) do
-        Map.put(base, "aria-describedby", "dialog:#{assigns.id}:description")
+        Map.put(base, "aria-describedby", "#{Map.get(assigns, :id)}:description")
       else
         base
       end
 
     cond do
-      assigns.open -> base
+      Map.get(assigns, :open) -> base
       animation in ["js", "custom"] -> base
       true -> Map.put(base, "hidden", "")
     end
   end
 
-  def ignore_content(assigns) do
-    JS.ignore_attributes(Content.ignored_attrs(),
-      to: Selectors.css_id("dialog:#{assigns.id}:content")
-    )
-  end
-
-  @spec title(Title.t()) :: map()
+  @spec title(map()) :: map()
   def title(assigns) do
-    %{
-      "data-scope" => "dialog",
-      "data-part" => "title",
-      "dir" => Map.get(assigns, :dir),
-      "id" => "dialog:#{assigns.id}:title"
-    }
+    Connect.part("dialog", :title, assigns, %{
+      "dir" => Map.get(assigns, :dir)
+    })
   end
 
-  def ignore_title(assigns) do
-    JS.ignore_attributes(Title.ignored_attrs(),
-      to: Selectors.css_id("dialog:#{assigns.id}:title")
-    )
-  end
-
-  @spec description(Description.t()) :: map()
+  @spec description(map()) :: map()
   def description(assigns) do
-    %{
-      "data-scope" => "dialog",
-      "data-part" => "description",
-      "dir" => Map.get(assigns, :dir),
-      "id" => "dialog:#{assigns.id}:description"
-    }
+    Connect.part("dialog", :description, assigns, %{
+      "dir" => Map.get(assigns, :dir)
+    })
   end
 
-  def ignore_description(assigns) do
-    JS.ignore_attributes(Description.ignored_attrs(),
-      to: Selectors.css_id("dialog:#{assigns.id}:description")
-    )
-  end
-
-  @spec close_trigger(CloseTrigger.t()) :: map()
+  @spec close_trigger(map()) :: map()
   def close_trigger(assigns) do
-    %{
-      "data-scope" => "dialog",
-      "data-part" => "close-trigger",
+    Connect.part("dialog", :close_trigger, assigns, %{
       "type" => "button",
       "dir" => Map.get(assigns, :dir),
-      "id" => "dialog:#{assigns.id}:close-trigger",
-      "aria-label" => assigns.aria_label
-    }
-  end
-
-  def ignore_close_trigger(assigns) do
-    JS.ignore_attributes(CloseTrigger.ignored_attrs(),
-      to: Selectors.css_id("dialog:#{assigns.id}:close-trigger")
-    )
+      "aria-label" => Map.get(assigns, :aria_label)
+    })
   end
 end

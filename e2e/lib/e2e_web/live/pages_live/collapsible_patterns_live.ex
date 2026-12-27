@@ -81,7 +81,6 @@ defmodule E2eWeb.CollapsiblePatternsLive do
             <.collapsible
               id={@id_controlled}
               class="collapsible"
-              controlled
               open={@open}
               on_open_change="patterns_collapsible_changed"
             >

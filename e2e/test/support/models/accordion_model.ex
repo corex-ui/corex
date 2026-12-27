@@ -66,14 +66,14 @@ defmodule E2eWeb.AccordionModel do
 
   defp first_item_trigger_query(section_dom_id) do
     css(
-      ~s|##{section_dom_id} [data-scope="accordion"][data-part="item-trigger"]|,
+      ~s|##{section_dom_id} [data-accordion-item-trigger]|,
       at: 0
     )
   end
 
   defp nth_item_trigger_query(section_dom_id, n) when is_integer(n) and n > 0 do
     css(
-      ~s|##{section_dom_id} [data-scope="accordion"][data-part="item-trigger"]|,
+      ~s|##{section_dom_id} [data-accordion-item-trigger]|,
       at: n - 1
     )
   end
@@ -111,7 +111,7 @@ defmodule E2eWeb.AccordionModel do
     assert_has(
       session,
       css(
-        ~s|##{section_dom_id} [data-scope="accordion"][data-part="item-trigger"][aria-expanded="#{flipped}"]|,
+        ~s|##{section_dom_id} [data-accordion-item-trigger][aria-expanded="#{flipped}"]|,
         count: :any,
         visible: :any
       )
@@ -148,7 +148,7 @@ defmodule E2eWeb.AccordionModel do
   def lorem_trigger_expanded?(session) do
     has?(
       session,
-      css(~S([id="accordion:api-set-value-client:trigger:lorem"][aria-expanded="true"]))
+      css(~S([id="api-set-value-client:trigger:lorem"][aria-expanded="true"]))
     )
   end
 
@@ -169,21 +169,21 @@ defmodule E2eWeb.AccordionModel do
   def trigger_expanded?(session, accordion_id, value, expected \\ "true") do
     has?(
       session,
-      css(~s([id="accordion:#{accordion_id}:trigger:#{value}"][aria-expanded="#{expected}"]))
+      css(~s([id="#{accordion_id}:trigger:#{value}"][aria-expanded="#{expected}"]))
     )
   end
 
   def trigger_aria_disabled?(session, accordion_id, value) do
     has?(
       session,
-      css(~s([id="accordion:#{accordion_id}:trigger:#{value}"][disabled]))
+      css(~s([id="#{accordion_id}:trigger:#{value}"][disabled]))
     )
   end
 
   def item_data_disabled?(session, accordion_id, value) do
     has?(
       session,
-      css(~s([id="accordion:#{accordion_id}:item:#{value}"][data-disabled]), visible: :any)
+      css(~s([id="#{accordion_id}:item:#{value}"][data-disabled]), visible: :any)
     )
   end
 
@@ -196,7 +196,7 @@ defmodule E2eWeb.AccordionModel do
     el =
       find(
         session,
-        css(~S(#my-accordion [data-scope="accordion"][data-part="root"]))
+        css(~S(#my-accordion [data-accordion-root]))
       )
 
     Wallaby.Element.attr(el, "data-orientation")
@@ -208,7 +208,7 @@ defmodule E2eWeb.AccordionModel do
     click(
       session,
       css(
-        ~S|#accordion-events-server [data-scope="accordion"][data-part="item"][data-value="duis"] [data-part="item-trigger"]|
+        ~S|#accordion-events-server [data-accordion-item][data-value="duis"] [data-accordion-item-trigger]|
       )
     )
 
@@ -221,7 +221,7 @@ defmodule E2eWeb.AccordionModel do
     click(
       session,
       css(
-        ~S|#accordion-events-server [data-scope="accordion"][data-part="item"][data-value="lorem"] [data-part="item-trigger"]|
+        ~S|#accordion-events-server [data-accordion-item][data-value="lorem"] [data-accordion-item-trigger]|
       )
     )
 
@@ -234,7 +234,7 @@ defmodule E2eWeb.AccordionModel do
     click(
       session,
       css(
-        ~S|#accordion-events-client [data-part="item"][data-value="duis"] [data-part="item-trigger"]|
+        ~S|#accordion-events-client [data-accordion-item][data-value="duis"] [data-accordion-item-trigger]|
       )
     )
 
@@ -242,11 +242,11 @@ defmodule E2eWeb.AccordionModel do
   end
 
   def events_server_log_has_row?(session) do
-    has?(session, css("#accordion-events-log-server tr[data-part='row']"))
+    has?(session, css("#accordion-events-log-server tr[data-data-table-row]"))
   end
 
   def events_client_log_has_row?(session) do
-    has?(session, css("#accordion-events-log-client tr[data-part='row']"))
+    has?(session, css("#accordion-events-log-client tr[data-data-table-row]"))
   end
 
   def assert_active_element_inside_id(session, dom_id) when is_binary(dom_id) do
@@ -270,12 +270,12 @@ defmodule E2eWeb.AccordionModel do
 
   def trigger_id(accordion_id, value)
       when is_binary(accordion_id) and is_binary(value) do
-    "accordion:#{accordion_id}:trigger:#{value}"
+    "#{accordion_id}:trigger:#{value}"
   end
 
   def content_id(accordion_id, value)
       when is_binary(accordion_id) and is_binary(value) do
-    "accordion:#{accordion_id}:content:#{value}"
+    "#{accordion_id}:content:#{value}"
   end
 
   def focus_trigger(session, accordion_id, value)
@@ -311,10 +311,10 @@ defmodule E2eWeb.AccordionModel do
       """
       const section = document.getElementById('#{section_dom_id}');
       const item = section && section.querySelector(
-        '[data-scope="accordion"][data-part="item"][data-value="#{value}"]'
+        '[data-accordion-item][data-value="#{value}"]'
       );
       const trigger = item && item.querySelector(
-        '[data-scope="accordion"][data-part="item-trigger"]'
+        '[data-accordion-item-trigger]'
       );
       if (trigger) trigger.focus();
       return !!(trigger && document.activeElement === trigger);
@@ -357,10 +357,10 @@ defmodule E2eWeb.AccordionModel do
       """
       const section = document.getElementById('#{section_dom_id}');
       const item = section && section.querySelector(
-        '[data-scope="accordion"][data-part="item"][data-value="#{value}"]'
+        '[data-accordion-item][data-value="#{value}"]'
       );
       const trigger = item && item.querySelector(
-        '[data-scope="accordion"][data-part="item-trigger"]'
+        '[data-accordion-item-trigger]'
       );
       return !!(trigger && document.activeElement === trigger);
       """,
@@ -400,10 +400,10 @@ defmodule E2eWeb.AccordionModel do
       """
       const section = document.getElementById('#{section_dom_id}');
       const item = section && section.querySelector(
-        '[data-scope="accordion"][data-part="item"][data-value="#{value}"]'
+        '[data-accordion-item][data-value="#{value}"]'
       );
       const trigger = item && item.querySelector(
-        '[data-scope="accordion"][data-part="item-trigger"]'
+        '[data-accordion-item-trigger]'
       );
       const controls = trigger && trigger.getAttribute('aria-controls');
       const content = controls && document.getElementById(controls);
@@ -427,7 +427,7 @@ defmodule E2eWeb.AccordionModel do
     case find(
            session,
            css(
-             ~s|##{section_dom_id} [data-scope="accordion"][data-part="item-trigger"]|,
+             ~s|##{section_dom_id} [data-accordion-item-trigger]|,
              count: :any,
              visible: :any
            )
@@ -455,24 +455,24 @@ defmodule E2eWeb.AccordionModel do
   end
 
   def click_playground_collapsible(session) do
-    click(session, css(~S|[id^="playground-collapsible-"] [data-part="control"]|))
+    click(session, css(~S|[id^="playground-collapsible-"] [data-switch-control]|))
     session
   end
 
   def click_playground_multiple(session) do
-    click(session, css("#multiple [data-part='control']"))
+    click(session, css("#multiple [data-switch-control]"))
     session
   end
 
   def set_playground_disabled_item(session, value) when is_binary(value) do
     item_q =
       css(
-        ~s|[id="select:playground-disabled-items:content"] [data-part="item"][data-value="#{value}"]|,
+        ~s|[id="playground-disabled-items:content"] [data-select-item][data-value="#{value}"]|,
         visible: :any
       )
 
     session
-    |> click(css("#playground-disabled-items [data-part='trigger']"))
+    |> click(css("#playground-disabled-items [data-select-trigger]"))
     |> assert_has(item_q)
     |> click(item_q)
     |> wait(300)

@@ -40,8 +40,8 @@ defmodule E2eWeb.MarkdownCodeBlocksTest do
 
     html = E2eWeb.Markdown.to_html!(body)
 
-    assert html =~ ~S(data-scope="code")
-    assert html =~ ~S(data-part="root")
+    assert html =~ "data-code-root"
+    assert html =~ "data-code-content"
     assert html =~ "sdfsdf"
     assert html =~ ":item"
     refute html =~ "blog__inline-code"

@@ -8,7 +8,7 @@ defmodule E2eWeb.PinInputFormPageTest do
     assert html =~ "pin-input-form-page"
     assert html =~ ~S(id="pin-input-form-phoenix_pin")
     assert html =~ ~S(phx-hook="PinInput")
-    assert html =~ ~S(data-part="input")
+    assert html =~ "data-pin-input-input"
     assert html =~ ~S(data-index="0")
     refute html =~ ~S(id="pin-input-form-phoenix-section-tabs-content-preview" hidden)
   end

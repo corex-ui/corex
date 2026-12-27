@@ -806,10 +806,6 @@ defmodule E2eWeb.TetrexLive do
         placeholder={~t"Name"}
         on_value_change="tetrex_player_name_changed"
       >
-        <:label class="sr-only">{~t"Name"}</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.navigate
         :if={@show_replay_link}
@@ -876,8 +872,7 @@ defmodule E2eWeb.TetrexLive do
       ]}
     >
       <div
-        data-scope="checkbox"
-        data-part="control"
+        data-checkbox-control
         data-state={if @cell.filled, do: "checked", else: "unchecked"}
         class="w-full h-full min-h-0"
         aria-hidden="true"

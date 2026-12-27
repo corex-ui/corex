@@ -1,26 +1,25 @@
 defmodule Corex.Carousel.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
-  alias Corex.Carousel.Anatomy.{
-    Control,
-    Indicator,
-    IndicatorGroup,
-    Item,
-    ItemGroup,
-    NextTrigger,
-    PrevTrigger,
-    Props,
-    Root
-  }
+  use Corex.Spec.Ignore,
+    scope: "carousel",
+    parts: [
+      :root,
+      :control,
+      :viewport,
+      :item,
+      :previous_trigger,
+      :next_trigger,
+      :indicator_group,
+      :indicator
+    ]
 
+  alias Corex.Spec.Connect
+
+  alias Corex.Carousel.Props
   alias Corex.Dataset
-
-  alias Corex.Selectors
-
-  alias Phoenix.LiveView.JS
+  alias Corex.Spec
 
   defp slides_per_move_value(nil), do: nil
   defp slides_per_move_value("auto"), do: "auto"
@@ -28,37 +27,48 @@ defmodule Corex.Carousel.Connect do
   defp slides_per_move_value(n) when is_integer(n), do: to_string(n)
   defp slides_per_move_value(n) when is_binary(n), do: n
 
-  @spec props(Props.t()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("carousel", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     base = %{
-      "id" => assigns.id,
-      "data-slide-count" => to_string(assigns.slide_count),
-      "data-default-page" => to_string(assigns.page),
-      "data-orientation" => assigns.orientation,
-      "data-slides-per-page" => to_string(assigns.slides_per_page),
-      "data-loop" => presence_attr(assigns.loop),
-      "data-autoplay" => presence_attr(assigns.autoplay),
+      "data-slide-count" => to_string(Map.get(assigns, :slide_count)),
+      "data-default-page" => to_string(Map.get(assigns, :page)),
+      "data-orientation" => Map.get(assigns, :orientation),
+      "data-slides-per-page" => to_string(Map.get(assigns, :slides_per_page)),
+      "data-loop" => presence_attr(Map.get(assigns, :loop)),
+      "data-autoplay" => presence_attr(Map.get(assigns, :autoplay)),
       "data-autoplay-delay" =>
-        if(assigns.autoplay, do: to_string(assigns.autoplay_delay), else: nil),
-      "data-allow-mouse-drag" => presence_attr(assigns.allow_mouse_drag),
-      "data-spacing" => assigns.spacing,
-      "data-in-view-threshold" => to_string(assigns.in_view_threshold),
-      "data-snap-type" => assigns.snap_type,
-      "data-auto-size" => presence_attr(assigns.auto_size),
-      "data-on-page-change" => assigns.on_page_change,
-      "data-on-page-change-client" => assigns.on_page_change_client
+        if(Map.get(assigns, :autoplay),
+          do: to_string(Map.get(assigns, :autoplay_delay)),
+          else: nil
+        ),
+      "data-allow-mouse-drag" => presence_attr(Map.get(assigns, :allow_mouse_drag)),
+      "data-spacing" => Map.get(assigns, :spacing),
+      "data-in-view-threshold" => to_string(Map.get(assigns, :in_view_threshold)),
+      "data-snap-type" => Map.get(assigns, :snap_type),
+      "data-auto-size" => presence_attr(Map.get(assigns, :auto_size)),
+      "data-on-page-change" => Map.get(assigns, :on_page_change),
+      "data-on-page-change-client" => Map.get(assigns, :on_page_change_client)
     }
 
     base
-    |> put_data_dir_attr(assigns.dir)
-    |> Dataset.put_string("data-slides-per-move", slides_per_move_value(assigns.slides_per_move))
-    |> Dataset.put_string("data-padding", assigns.padding)
+    |> put_data_dir_attr(Map.get(assigns, :dir))
+    |> Dataset.put_string(
+      "data-slides-per-move",
+      slides_per_move_value(Map.get(assigns, :slides_per_move))
+    )
+    |> Dataset.put_string("data-padding", Map.get(assigns, :padding))
   end
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
-    slides_per_page = assigns.slides_per_page || 1
-    spacing = assigns.spacing || "0px"
+    slides_per_page = Map.get(assigns, :slides_per_page) || 1
+    spacing = Map.get(assigns, :spacing) || "0px"
 
     slide_item_size =
       "calc(100% / var(--slides-per-page) - var(--slide-spacing) * (var(--slides-per-page) - 1) / var(--slides-per-page))"
@@ -67,46 +77,28 @@ defmodule Corex.Carousel.Connect do
       "--slides-per-page:#{slides_per_page};--slide-spacing:#{spacing};--slide-item-size:#{slide_item_size}"
 
     base =
-      %{
-        "data-scope" => "carousel",
-        "data-part" => "root",
-        "data-orientation" => assigns.orientation || "horizontal",
-        "id" => "carousel:#{assigns.id}",
+      Connect.part("carousel", :root, assigns, %{
+        "data-orientation" => Map.get(assigns, :orientation) || "horizontal",
         "style" => style
-      }
-      |> put_dir_attr(assigns.dir)
+      })
+      |> put_dir_attr(Map.get(assigns, :dir))
 
     case Map.get(assigns, :aria_label) do
-      nil -> Map.put(base, "aria-label", "Carousel #{assigns.id}")
+      nil -> Map.put(base, "aria-label", "Carousel #{Map.get(assigns, :id)}")
       label -> Map.put(base, "aria-label", label)
     end
   end
 
-  def ignore_root(%Root{} = assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("carousel:#{assigns.id}")
-    )
-  end
-
-  @spec control(Control.t()) :: map()
+  @spec control(map()) :: map()
   def control(assigns) do
-    %{
-      "data-scope" => "carousel",
-      "data-part" => "control",
-      "data-orientation" => assigns.orientation || "horizontal",
-      "id" => "carousel:#{assigns.id}:control"
-    }
+    Connect.part("carousel", :control, assigns, %{
+      "data-orientation" => Map.get(assigns, :orientation) || "horizontal"
+    })
   end
 
-  def ignore_control(%Control{} = assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("carousel:#{assigns.id}:control")
-    )
-  end
-
-  @spec item_group(ItemGroup.t()) :: map()
-  def item_group(assigns) do
-    horizontal = (assigns.orientation || "horizontal") == "horizontal"
+  @spec viewport(map()) :: map()
+  def viewport(assigns) do
+    horizontal = (Map.get(assigns, :orientation) || "horizontal") == "horizontal"
 
     style =
       if horizontal do
@@ -115,61 +107,41 @@ defmodule Corex.Carousel.Connect do
         "min-height:0;display:grid;gap:var(--slide-spacing);scroll-snap-type:y mandatory;grid-auto-flow:row;scrollbar-width:none;overscroll-behavior-y:contain;grid-auto-rows:var(--slide-item-size);overflow-y:auto"
       end
 
-    %{
-      "data-scope" => "carousel",
-      "data-part" => "item-group",
-      "data-orientation" => assigns.orientation || "horizontal",
-      "id" => "carousel:#{assigns.id}:item-group",
+    Connect.part("carousel", :viewport, assigns, %{
+      "data-orientation" => Map.get(assigns, :orientation) || "horizontal",
       "aria-live" => "polite",
       "style" => style,
       "tabindex" => "0"
-    }
-    |> put_dir_attr(assigns.dir)
-  end
-
-  def ignore_item_group(%ItemGroup{} = assigns) do
-    JS.ignore_attributes(ItemGroup.ignored_attrs(),
-      to: Selectors.css_id("carousel:#{assigns.id}:item-group")
-    )
-  end
-
-  @spec item(Item.t()) :: map()
-  def item(assigns) do
-    horizontal = (assigns.orientation || "horizontal") == "horizontal"
-    size_style = if horizontal, do: "max-width:100%", else: "max-height:100%"
-    slide_count = assigns.slide_count || 1
-
-    style = "flex:0 0 auto;#{size_style};scroll-snap-align:start"
-
-    %{
-      "data-scope" => "carousel",
-      "data-part" => "item",
-      "data-index" => to_string(assigns.index),
-      "data-orientation" => assigns.orientation || "horizontal",
-      "id" => "carousel:#{assigns.id}:item:#{assigns.index}",
-      "role" => "group",
-      "aria-roledescription" => "slide",
-      "aria-label" => "#{assigns.index + 1} of #{slide_count}",
-      "style" => style
-    }
+    })
     |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  def ignore_item(%Item{} = assigns) do
-    JS.ignore_attributes(Item.ignored_attrs(),
-      to: Selectors.css_id("carousel:#{assigns.id}:item:#{assigns.index}")
-    )
+  @spec item(map()) :: map()
+  def item(assigns) do
+    horizontal = (Map.get(assigns, :orientation) || "horizontal") == "horizontal"
+    size_style = if horizontal, do: "max-width:100%", else: "max-height:100%"
+    slide_count = Map.get(assigns, :slide_count) || 1
+
+    style = "flex:0 0 auto;#{size_style};scroll-snap-align:start"
+
+    Connect.part("carousel", :item, assigns, %{
+      "data-index" => to_string(Map.get(assigns, :index)),
+      "data-orientation" => Map.get(assigns, :orientation) || "horizontal",
+      "role" => "group",
+      "aria-roledescription" => "slide",
+      "aria-label" => "#{Map.get(assigns, :index) + 1} of #{slide_count}",
+      "style" => style
+    })
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  @spec prev_trigger(PrevTrigger.t()) :: map()
-  def prev_trigger(assigns) do
-    base = %{
-      "data-scope" => "carousel",
-      "data-part" => "prev-trigger",
-      "type" => "button",
-      "aria-label" => "Previous slide",
-      "id" => "carousel:#{assigns.id}:prev"
-    }
+  @spec previous_trigger(map()) :: map()
+  def previous_trigger(assigns) do
+    base =
+      Connect.part("carousel", :previous_trigger, assigns, %{
+        "type" => "button",
+        "aria-label" => "Previous slide"
+      })
 
     if Map.get(assigns, :disabled, false) do
       Map.put(base, "disabled", "")
@@ -178,21 +150,13 @@ defmodule Corex.Carousel.Connect do
     end
   end
 
-  def ignore_prev_trigger(%PrevTrigger{} = assigns) do
-    JS.ignore_attributes(PrevTrigger.ignored_attrs(),
-      to: Selectors.css_id("carousel:#{assigns.id}:prev")
-    )
-  end
-
-  @spec next_trigger(NextTrigger.t()) :: map()
+  @spec next_trigger(map()) :: map()
   def next_trigger(assigns) do
-    base = %{
-      "data-scope" => "carousel",
-      "data-part" => "next-trigger",
-      "type" => "button",
-      "aria-label" => "Next slide",
-      "id" => "carousel:#{assigns.id}:next"
-    }
+    base =
+      Connect.part("carousel", :next_trigger, assigns, %{
+        "type" => "button",
+        "aria-label" => "Next slide"
+      })
 
     if Map.get(assigns, :disabled, false) do
       Map.put(base, "disabled", "")
@@ -201,48 +165,24 @@ defmodule Corex.Carousel.Connect do
     end
   end
 
-  def ignore_next_trigger(%NextTrigger{} = assigns) do
-    JS.ignore_attributes(NextTrigger.ignored_attrs(),
-      to: Selectors.css_id("carousel:#{assigns.id}:next")
-    )
-  end
-
-  @spec indicator_group(IndicatorGroup.t()) :: map()
+  @spec indicator_group(map()) :: map()
   def indicator_group(assigns) do
-    %{
-      "data-scope" => "carousel",
-      "data-part" => "indicator-group",
-      "data-orientation" => assigns.orientation || "horizontal",
-      "id" => "carousel:#{assigns.id}:indicator-group"
-    }
-    |> put_dir_attr(assigns.dir)
+    Connect.part("carousel", :indicator_group, assigns, %{
+      "data-orientation" => Map.get(assigns, :orientation) || "horizontal"
+    })
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  def ignore_indicator_group(%IndicatorGroup{} = assigns) do
-    JS.ignore_attributes(IndicatorGroup.ignored_attrs(),
-      to: Selectors.css_id("carousel:#{assigns.id}:indicator-group")
-    )
-  end
-
-  @spec indicator(Indicator.t()) :: map()
+  @spec indicator(map()) :: map()
   def indicator(assigns) do
     page = Map.get(assigns, :page, 1)
 
-    %{
-      "data-scope" => "carousel",
-      "data-part" => "indicator",
-      "data-index" => to_string(assigns.index),
-      "data-current" => presence_attr(assigns.index + 1 == page),
-      "data-orientation" => assigns.orientation || "horizontal",
-      "type" => "button",
-      "id" => "carousel:#{assigns.id}:indicator:#{assigns.index}"
-    }
-    |> put_dir_attr(assigns.dir)
-  end
-
-  def ignore_indicator(%Indicator{} = assigns) do
-    JS.ignore_attributes(Indicator.ignored_attrs(),
-      to: Selectors.css_id("carousel:#{assigns.id}:indicator:#{assigns.index}")
-    )
+    Connect.part("carousel", :indicator, assigns, %{
+      "data-index" => to_string(Map.get(assigns, :index)),
+      "data-current" => presence_attr(Map.get(assigns, :index) + 1 == page),
+      "data-orientation" => Map.get(assigns, :orientation) || "horizontal",
+      "type" => "button"
+    })
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 end

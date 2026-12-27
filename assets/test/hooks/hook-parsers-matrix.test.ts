@@ -10,7 +10,7 @@ import {
   syncVisibleInputAttribute,
 } from "../../hooks/combobox";
 import { readCorexPage, readInstant } from "../../hooks/carousel";
-import { parseSingleExecJsEffect, parseActionSpec } from "../../hooks/toast";
+import { parseActionSpec } from "../../hooks/toast";
 import { parseTimerTranslations } from "../../hooks/timer";
 
 describe("parseSize matrix", () => {
@@ -115,7 +115,7 @@ describe("combobox helpers matrix", () => {
 
   it("syncVisibleInputAttribute sets value on input", () => {
     const root = document.createElement("div");
-    root.innerHTML = '<input data-scope="combobox" data-part="input" />';
+    root.innerHTML = "<input data-combobox-input />";
     syncVisibleInputAttribute(root, "hello");
     expect(root.querySelector("input")?.getAttribute("value")).toBe("hello");
   });
@@ -153,35 +153,16 @@ describe("carousel parsers matrix", () => {
 
 describe("toast action parsers matrix", () => {
   it.each([
-    [{ kind: "exec_js", encoded: "js()" }, "js()"],
-    [{ kind: "other" }, null],
-    [{ kind: "exec_js", encoded: "" }, null],
-    [null, null],
-  ] as const)("parseSingleExecJsEffect %#", (raw, expected) => {
-    expect(parseSingleExecJsEffect(raw)).toBe(expected);
-  });
-
-  it.each([
-    [{ label: "Undo", effects: [{ kind: "exec_js", encoded: "x()" }] }, "Undo"],
-    [{ label: "", effects: [] }, null],
-    [{ label: "Ok", effects: [] }, null],
-    [
-      {
-        label: "Ok",
-        effects: [
-          { kind: "exec_js", encoded: "a()" },
-          { kind: "exec_js", encoded: "b()" },
-        ],
-      },
-      null,
-    ],
-    [{ label: "Styled", effects: [{ kind: "exec_js", encoded: "z()" }], class: " btn " }, "Styled"],
+    [{ label: "Undo", event: "undo" }, "Undo"],
+    [{ label: "", event: "undo" }, null],
+    [{ label: "Ok" }, null],
+    [{ label: "Styled", event: "go", class: " btn " }, "Styled"],
   ] as const)("parseActionSpec %#", (raw, label) => {
     const spec = parseActionSpec(raw);
     if (label == null) expect(spec).toBeNull();
     else {
       expect(spec?.label).toBe(label);
-      expect(spec?.encoded).toBeTruthy();
+      expect(spec?.event).toBeTruthy();
     }
   });
 });

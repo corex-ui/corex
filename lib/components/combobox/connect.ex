@@ -1,86 +1,95 @@
 defmodule Corex.Combobox.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, [:connect, :api]
 
+  use Corex.Spec.Ignore,
+    scope: "combobox",
+    parts: [
+      :root,
+      :label,
+      :control,
+      :input,
+      :trigger,
+      :clear_trigger,
+      :positioner,
+      :content,
+      :list,
+      :item_group,
+      :item_group_label,
+      :item,
+      :empty
+    ]
+
+  alias Corex.Spec
+  alias Corex.Spec.Connect
+
   alias Corex.Selectors
-
-  alias Corex.Combobox.Anatomy.{
-    ClearTrigger,
-    Content,
-    Control,
-    Empty,
-    Input,
-    Item,
-    ItemGroup,
-    ItemGroupLabel,
-    ItemIndicator,
-    ItemText,
-    Label,
-    List,
-    Positioner,
-    Props,
-    Root,
-    Trigger
-  }
-
-  alias Corex.Combobox.Translation, as: ComboboxTranslation
 
   alias Corex.Connect.ItemNav
 
   alias Phoenix.LiveView.JS
 
+  alias Corex.Combobox.Props
   alias Corex.ValueBinding
 
-  @spec props(Props.t()) :: map()
-  def props(assigns) do
-    vlist = coerce_string_list(assigns.value)
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    attrs = Spec.Dataset.write_merge("combobox", assigns, props_raw(assigns))
+
+    if Map.get(assigns, :form_field, false) do
+      Map.drop(attrs, ["data-name", "data-form"])
+    else
+      attrs
+    end
+  end
+
+  defp props_raw(assigns) do
+    vlist = coerce_string_list(Map.get(assigns, :value))
     controlled = Map.get(assigns, :controlled, false)
     {value_str, default_value_str} = ValueBinding.list_pair(vlist, controlled)
 
     items_json =
-      Map.get(assigns, :items_json) || Corex.Dataset.encode_json(assigns.items)
+      Map.get(assigns, :items_json) || Corex.Dataset.encode_json(Map.get(assigns, :items))
 
     base = %{
-      "id" => assigns.id,
       "data-items" => items_json,
-      "data-controlled" => presence_attr(controlled),
       "data-value" => value_str,
       "data-default-value" => default_value_str,
-      "data-placeholder" => assigns.placeholder,
-      "data-close-on-select" => presence_attr(assigns.close_on_select),
-      "data-always-submit-on-enter" => presence_attr(assigns.always_submit_on_enter),
-      "data-auto-focus" => presence_attr(assigns.auto_focus),
+      "data-placeholder" => Map.get(assigns, :placeholder),
+      "data-close-on-select" => presence_attr(Map.get(assigns, :close_on_select)),
+      "data-always-submit-on-enter" => presence_attr(Map.get(assigns, :always_submit_on_enter)),
+      "data-auto-focus" => presence_attr(Map.get(assigns, :auto_focus)),
       "data-dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "data-input-behavior" => assigns.input_behavior,
-      "data-loop-focus" => presence_attr(assigns.loop_focus),
-      "data-multiple" => presence_attr(assigns.multiple),
-      "data-invalid" => presence_attr(assigns.invalid),
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-readonly" => presence_attr(assigns.read_only),
-      "data-required" => presence_attr(assigns.required),
-      "data-on-open-change" => assigns.on_open_change,
-      "data-on-open-change-client" => assigns.on_open_change_client,
-      "data-on-input-value-change" => assigns.on_input_value_change,
-      "data-on-input-value-change-client" => assigns.on_input_value_change_client,
-      "data-on-value-change" => assigns.on_value_change,
-      "data-on-value-change-client" => assigns.on_value_change_client,
-      "data-on-highlight-change" => assigns.on_highlight_change,
-      "data-on-highlight-change-client" => assigns.on_highlight_change_client,
-      "data-on-select" => assigns.on_select,
-      "data-on-select-client" => assigns.on_select_client,
-      "data-filter" => presence_attr(assigns.filter),
-      "data-redirect" => presence_attr(assigns.redirect),
-      "data-allow-custom-value" => presence_attr(assigns.allow_custom_value),
-      "data-selection-behavior" => assigns.selection_behavior,
-      "data-clear-on-empty" => presence_attr(assigns.clear_on_empty),
+      "data-input-behavior" => Map.get(assigns, :input_behavior),
+      "data-loop-focus" => presence_attr(Map.get(assigns, :loop_focus)),
+      "data-multiple" => presence_attr(Map.get(assigns, :multiple)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-readonly" => presence_attr(Map.get(assigns, :read_only)),
+      "data-required" => presence_attr(Map.get(assigns, :required)),
+      "data-on-open-change" => Map.get(assigns, :on_open_change),
+      "data-on-open-change-client" => Map.get(assigns, :on_open_change_client),
+      "data-on-input-value-change" => Map.get(assigns, :on_input_value_change),
+      "data-on-input-value-change-client" => Map.get(assigns, :on_input_value_change_client),
+      "data-on-value-change" => Map.get(assigns, :on_value_change),
+      "data-on-value-change-client" => Map.get(assigns, :on_value_change_client),
+      "data-on-highlight-change" => Map.get(assigns, :on_highlight_change),
+      "data-on-highlight-change-client" => Map.get(assigns, :on_highlight_change_client),
+      "data-on-select" => Map.get(assigns, :on_select),
+      "data-on-select-client" => Map.get(assigns, :on_select_client),
+      "data-filter" => presence_attr(Map.get(assigns, :filter)),
+      "data-redirect" => presence_attr(Map.get(assigns, :redirect)),
+      "data-allow-custom-value" => presence_attr(Map.get(assigns, :allow_custom_value)),
+      "data-selection-behavior" => Map.get(assigns, :selection_behavior),
+      "data-clear-on-empty" => presence_attr(Map.get(assigns, :clear_on_empty)),
       "data-translation" => translation_json(assigns)
     }
 
     base
-    |> Map.merge(Corex.Positioning.to_dataset(assigns.positioning))
+    |> Map.merge(Corex.Positioning.to_dataset(Map.get(assigns, :positioning)))
     |> maybe_put_submit_name(Map.get(assigns, :submit_name))
     |> maybe_put_optional_boolean("data-open-on-click", Map.get(assigns, :open_on_click))
     |> maybe_put_optional_boolean("data-open-on-change", Map.get(assigns, :open_on_change))
@@ -105,92 +114,49 @@ defmodule Corex.Combobox.Connect do
     end
   end
 
-  defp translation_json(assigns) do
-    case Map.get(assigns, :translation) do
-      %ComboboxTranslation{} = t ->
-        t
-        |> ComboboxTranslation.to_camel_map()
-        |> Enum.reject(fn {_, v} -> v in [nil, ""] end)
-        |> Map.new()
-        |> then(fn
-          m when map_size(m) == 0 -> nil
-          m -> Corex.Dataset.encode_json(m)
-        end)
-
-      _ ->
-        nil
-    end
-  end
+  defp translation_json(assigns),
+    do: Corex.Translation.dataset_json(Map.get(assigns, :translation))
 
   defp maybe_put_submit_name(attrs, nil), do: attrs
   defp maybe_put_submit_name(attrs, name), do: Map.put(attrs, "data-submit-name", name)
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
-    %{
-      "data-scope" => "combobox",
-      "data-part" => "root",
+    Connect.part("combobox", :root, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "combobox:#{assigns.id}",
-      "data-invalid" => presence_attr(assigns.invalid),
-      "data-readonly" => presence_attr(assigns.read_only)
-    }
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "data-readonly" => presence_attr(Map.get(assigns, :read_only))
+    })
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}")
-    )
-  end
-
-  @spec label(Label.t()) :: map()
+  @spec label(map()) :: map()
   def label(assigns) do
-    %{
-      "data-scope" => "combobox",
-      "data-part" => "label",
+    Connect.part("combobox", :label, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "combobox:#{assigns.id}:label",
-      "htmlFor" => "combobox:#{assigns.id}:input",
-      "for" => "combobox:#{assigns.id}:input",
-      "data-required" => presence_attr(assigns.required),
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-invalid" => presence_attr(assigns.invalid),
-      "data-readonly" => presence_attr(assigns.read_only)
-    }
+      "htmlFor" => "#{Map.get(assigns, :id)}:input",
+      "for" => "#{Map.get(assigns, :id)}:input",
+      "data-required" => presence_attr(Map.get(assigns, :required)),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "data-readonly" => presence_attr(Map.get(assigns, :read_only))
+    })
   end
 
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:label")
-    )
-  end
-
-  @spec control(Control.t()) :: map()
+  @spec control(map()) :: map()
   def control(assigns) do
-    %{
-      "data-scope" => "combobox",
-      "data-part" => "control",
+    Connect.part("combobox", :control, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "combobox:#{assigns.id}:control",
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-invalid" => presence_attr(assigns.invalid)
-    }
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid))
+    })
   end
 
-  def ignore_control(assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:control")
-    )
-  end
-
-  @spec input(Input.t()) :: map()
+  @spec input(map()) :: map()
   def input(assigns) do
-    %{
-      "data-scope" => "combobox",
-      "data-part" => "input",
+    Connect.part("combobox", :input, assigns, %{
       "autoComplete" => "off",
       "autoCorrect" => "off",
       "autoCapitalize" => "off",
@@ -199,178 +165,100 @@ defmodule Corex.Combobox.Connect do
       "role" => "combobox",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "combobox:#{assigns.id}:input",
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-invalid" => presence_attr(assigns.invalid),
-      "aria-controls" => "combobox:#{assigns.id}:content",
-      "placeholder" => assigns.placeholder,
-      "autoFocus" => presence_attr(assigns.auto_focus),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "aria-controls" => "#{Map.get(assigns, :id)}:content",
+      "placeholder" => Map.get(assigns, :placeholder),
+      "autoFocus" => presence_attr(Map.get(assigns, :auto_focus)),
       "aria-expanded" => "false"
-    }
+    })
   end
 
-  def ignore_input(assigns) do
-    JS.ignore_attributes(Input.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:input")
-    )
-  end
-
-  @spec trigger(Trigger.t()) :: map()
+  @spec trigger(map()) :: map()
   def trigger(assigns) do
-    %{
-      "data-scope" => "combobox",
-      "data-part" => "trigger",
+    Connect.part("combobox", :trigger, assigns, %{
       "type" => "button",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "combobox:#{assigns.id}:toggle-btn",
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-invalid" => presence_attr(assigns.invalid)
-    }
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid))
+    })
   end
 
-  def ignore_trigger(assigns) do
-    JS.ignore_attributes(Trigger.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:toggle-btn")
-    )
-  end
-
-  @spec clear_trigger(ClearTrigger.t()) :: map()
+  @spec clear_trigger(map()) :: map()
   def clear_trigger(assigns) do
-    %{
-      "data-scope" => "combobox",
-      "data-part" => "clear-trigger",
+    Connect.part("combobox", :clear_trigger, assigns, %{
       "type" => "button",
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "combobox:#{assigns.id}:clear-btn",
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-invalid" => presence_attr(assigns.invalid)
-    }
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid))
+    })
   end
 
-  def ignore_clear_trigger(assigns) do
-    JS.ignore_attributes(ClearTrigger.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:clear-btn")
-    )
-  end
-
-  @spec positioner(Positioner.t()) :: map()
+  @spec positioner(map()) :: map()
   def positioner(assigns) do
-    %{
-      "data-scope" => "combobox",
-      "data-part" => "positioner",
+    Connect.part("combobox", :positioner, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "style" => "display: none;",
-      "id" => "combobox:#{assigns.id}:popper"
-    }
+      "style" => "display: none;"
+    })
   end
 
-  def ignore_positioner(assigns) do
-    JS.ignore_attributes(Positioner.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:popper")
-    )
-  end
-
-  @spec content(Content.t()) :: map()
+  @spec content(map()) :: map()
   def content(assigns) do
-    %{
-      "data-scope" => "combobox",
-      "data-part" => "content",
+    Connect.part("combobox", :content, assigns, %{
       "dir" => Map.get(assigns, :dir),
       "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "combobox:#{assigns.id}:content",
       "tabindex" => -1,
       "role" => "listbox",
       "hidden" => "true",
-      "aria-labelledby" => "combobox:#{assigns.id}:label"
-    }
+      "aria-labelledby" => "#{Map.get(assigns, :id)}:label"
+    })
   end
 
-  def ignore_content(assigns) do
-    JS.ignore_attributes(Content.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:content")
-    )
-  end
-
-  @spec list(List.t()) :: map()
+  @spec list(map()) :: map()
   def list(assigns) do
-    %{
-      "data-scope" => "combobox",
-      "data-part" => "list",
+    Connect.part("combobox", :list, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "combobox:#{assigns.id}:list"
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
-  def ignore_list(assigns) do
-    JS.ignore_attributes(List.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:list")
-    )
-  end
-
-  @spec item_group(ItemGroup.t()) :: map()
+  @spec item_group(map()) :: map()
   def item_group(assigns) do
-    %{
-      "data-scope" => "combobox",
-      "data-part" => "item-group",
-      "data-id" => assigns.group_id,
+    Connect.part("combobox", :item_group, assigns, %{
+      "data-id" => Map.get(assigns, :group_id),
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "combobox:#{assigns.id}:optgroup:#{assigns.group_id}"
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   def item_group_template(assigns), do: Map.drop(item_group(assigns), ["id"])
 
-  def ignore_item_group(assigns) do
-    JS.ignore_attributes(ItemGroup.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:optgroup:#{assigns.group_id}")
-    )
-  end
-
-  @spec item_group_label(ItemGroupLabel.t()) :: map()
+  @spec item_group_label(map()) :: map()
   def item_group_label(assigns) do
-    %{
-      "data-scope" => "combobox",
-      "data-part" => "item-group-label",
+    Connect.part("combobox", :item_group_label, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "combobox:#{assigns.id}:optgroup-label:#{assigns.html_for}"
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   def item_group_label_template(assigns), do: Map.drop(item_group_label(assigns), ["id"])
 
-  def ignore_item_group_label(assigns) do
-    JS.ignore_attributes(ItemGroupLabel.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:optgroup-label:#{assigns.html_for}")
-    )
-  end
-
-  @spec item(Item.t()) :: map()
+  @spec item(map()) :: map()
   def item(assigns) do
-    base = %{
-      "data-scope" => "combobox",
-      "data-part" => "item",
-      "data-value" => assigns.value,
-      "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "combobox:#{assigns.id}:option:#{assigns.value}"
-    }
+    base =
+      Connect.part("combobox", :item, assigns, %{
+        "data-value" => Map.get(assigns, :value),
+        "dir" => Map.get(assigns, :dir),
+        "data-orientation" => Map.get(assigns, :orientation, "vertical")
+      })
 
     ItemNav.put_item_nav_attrs(base, assigns)
   end
 
   def item_template(assigns), do: Map.drop(item(assigns), ["id"])
-
-  def ignore_item(assigns) do
-    JS.ignore_attributes(Item.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:option:#{assigns.value}")
-    )
-  end
 
   defp item_value(item) when is_map(item) do
     item
@@ -378,68 +266,55 @@ defmodule Corex.Combobox.Connect do
     |> then(fn m -> Map.get(m, "value") || "" end)
   end
 
-  @spec item_text(ItemText.t()) :: map()
+  @spec item_text(map()) :: map()
   def item_text(assigns) do
-    val = item_value(assigns.item)
+    val = item_value(Map.get(assigns, :item))
 
-    %{
-      "data-scope" => "combobox",
-      "data-part" => "item-text",
+    Connect.part("combobox", :item_text, Map.put(assigns, :value, val), %{
+      "data-value" => val,
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "combobox:#{assigns.id}:item-text:#{val}"
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   def item_text_template(assigns), do: Map.drop(item_text(assigns), ["id"])
 
   def ignore_item_text(assigns) do
-    val = item_value(assigns.item)
+    val = item_value(Map.get(assigns, :item))
 
-    JS.ignore_attributes(ItemText.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:item-text:#{val}")
+    JS.ignore_attributes(Spec.ignored_attrs("combobox", "itemText"),
+      to: Selectors.css_id(Spec.id("combobox", :item_text, Map.put(assigns, :value, val)))
     )
   end
 
-  @spec item_indicator(ItemIndicator.t()) :: map()
+  @spec item_indicator(map()) :: map()
   def item_indicator(assigns) do
-    val = item_value(assigns.item)
+    val = item_value(Map.get(assigns, :item))
 
-    %{
-      "data-scope" => "combobox",
-      "data-part" => "item-indicator",
+    Connect.part("combobox", :item_indicator, Map.put(assigns, :value, val), %{
+      "data-value" => val,
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "combobox:#{assigns.id}:item-indicator:#{val}"
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   def item_indicator_template(assigns), do: Map.drop(item_indicator(assigns), ["id"])
 
   def ignore_item_indicator(assigns) do
-    val = item_value(assigns.item)
+    val = item_value(Map.get(assigns, :item))
 
-    JS.ignore_attributes(ItemIndicator.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:item-indicator:#{val}")
+    JS.ignore_attributes(Spec.ignored_attrs("combobox", "itemIndicator"),
+      to: Selectors.css_id(Spec.id("combobox", :item_indicator, Map.put(assigns, :value, val)))
     )
   end
 
-  @spec empty(Empty.t()) :: map()
+  @spec empty(map()) :: map()
   def empty(assigns) do
-    %{
-      "data-scope" => "combobox",
-      "data-part" => "empty",
+    Connect.part("combobox", :empty, assigns, %{
       "dir" => Map.get(assigns, :dir),
-      "data-orientation" => Map.get(assigns, :orientation, "vertical"),
-      "id" => "combobox:#{assigns.id}:empty"
-    }
+      "data-orientation" => Map.get(assigns, :orientation, "vertical")
+    })
   end
 
   def empty_template(assigns), do: Map.drop(empty(assigns), ["id"])
-
-  def ignore_empty(assigns) do
-    JS.ignore_attributes(Empty.ignored_attrs(),
-      to: Selectors.css_id("combobox:#{assigns.id}:empty")
-    )
-  end
 end

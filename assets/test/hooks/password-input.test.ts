@@ -16,6 +16,9 @@ describe("visibilityChangePayload", () => {
   ] as const)("%#", (visible, expected) => {
     const el = document.createElement("div");
     el.id = "pw";
-    expect(visibilityChangePayload(el, { visible })).toEqual({ id: "pw", visible: expected });
+    expect(visibilityChangePayload(el, { visible, reason: "trigger-click" })).toEqual({
+      id: "pw",
+      visible: expected,
+    });
   });
 });

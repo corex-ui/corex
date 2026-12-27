@@ -2,10 +2,10 @@ import type { HookInterface } from "phoenix_live_view/assets/js/types/view_hook"
 import { Listbox } from "../components/listbox";
 import type { Props, ValueChangeDetails } from "@zag-js/listbox";
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
-import {
-  readStringListControlledZagProps,
-  readStringListControlledZagUpdate,
-} from "../lib/read-props";
+import { bindProps, readUpdatedProps, requireBindings } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
+
+const BINDINGS = requireBindings(SPEC_BINDINGS["listbox"], "listbox");
 import {
   parseRespondTo,
   idMatches,
@@ -23,7 +23,7 @@ import {
   refreshItemsIfChanged,
 } from "../lib/collection-hook";
 
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { zagHook } from "../lib/zag-hook";
 
 type ListboxItem = ValueLabelItem;
 
@@ -72,9 +72,10 @@ type ListboxHookState = {
   lastItemsJson?: string;
 };
 
-const ListboxHook = createZagLiveHook<ListboxHookState, Listbox>({
+const ListboxHook = zagHook<ListboxHookState, Listbox>({
   key: "listbox",
-  controlledKeys: ["value"],
+  scope: "listbox",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const { items: allItems, hasGroups } = initCollectionItems<ListboxItem>(el, hook);
@@ -83,7 +84,7 @@ const ListboxHook = createZagLiveHook<ListboxHookState, Listbox>({
     const zag = new Listbox(el, {
       ...listboxZagPropsBase(el, hook.liveSocket, pushEvent),
       collection: buildCollection(allItems, hasGroups),
-      ...readStringListControlledZagProps(el, "value", "defaultValue"),
+      ...bindProps(el, BINDINGS),
     } as Props<ListboxItem>);
     applyItems(zag, allItems, hasGroups);
 
@@ -91,8 +92,8 @@ const ListboxHook = createZagLiveHook<ListboxHookState, Listbox>({
       { el, pushEvent, canPushServer: canPush },
       {
         getValue: () => zag.api.value,
-        serverEventName: "listbox_value_response",
-        domEventName: "listbox-value",
+        serverEventName: "corex:listbox:value-response",
+        domEventName: "corex:listbox:value",
       }
     );
 
@@ -104,12 +105,12 @@ const ListboxHook = createZagLiveHook<ListboxHookState, Listbox>({
       emitValue(parseRespondTo(event.detail));
     });
 
-    server.add("listbox_set_value", (payload: { id?: string; value: string[] }) => {
+    server.add("corex:listbox:set-value", (payload: { id?: string; value: string[] }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.setValue(payload.value);
     });
 
-    server.add("listbox_value", (payload: { id?: string; respond_to?: string }) => {
+    server.add("corex:listbox:value", (payload: { id?: string; respond_to?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitValue(parseRespondTo(payload));
     });
@@ -124,7 +125,7 @@ const ListboxHook = createZagLiveHook<ListboxHookState, Listbox>({
       {
         ...listboxZagPropsBase(hook.el, hook.liveSocket, hook.pushEvent.bind(hook)),
         collection: zag.getCollection(),
-        ...readStringListControlledZagUpdate(hook.el, "value", "defaultValue", hook.beforeAttrs),
+        ...readUpdatedProps(hook.el, BINDINGS, hook.beforeAttrs),
       } as Partial<Props<ListboxItem>>,
       { force: itemsChanged }
     );

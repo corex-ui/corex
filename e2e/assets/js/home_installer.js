@@ -35,7 +35,7 @@ function buildCommand(generator, name, selectedFlags) {
 
 function setCodeContent(rootEl, value) {
   if (!rootEl) return
-  const content = rootEl.querySelector('[data-scope="code"][data-part="content"]')
+  const content = rootEl.querySelector("[data-code-content]")
   if (content) {
     content.textContent = value
     return
@@ -68,7 +68,7 @@ function parseListAttr(raw) {
 
 function readToggleValue(el) {
   if (!el) return []
-  const selected = el.querySelectorAll('[data-part="item"][data-state="on"]')
+  const selected = el.querySelectorAll('[data-toggle-group-item][data-state="on"]')
   if (selected.length > 0) {
     return Array.from(selected)
       .map((item) => item.getAttribute("data-value"))
@@ -87,7 +87,7 @@ const HomeInstaller = {
     this.addonsEl = document.getElementById("home-installer-addons")
     this.nameEl =
       document.getElementById("home-installer-name-input") ||
-      document.querySelector('#home-installer-name [data-part="input"]')
+      document.querySelector('#home-installer-name [data-native-input-input]')
     this.commandEl = document.getElementById("home-installer-command")
     this.clipboardEl = document.getElementById("home-installer-clipboard")
     this.archivesEl = document.getElementById("home-installer-archives")

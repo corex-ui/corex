@@ -1,0 +1,153 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "checkbox",
+  "package": "@zag-js/checkbox",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-checkbox-root": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "for": "structure"
+      },
+      "id": "{{id}}:root"
+    },
+    "label": {
+      "attrs": {
+        "data-checkbox-label": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "id": "structure"
+      },
+      "id": "{{id}}:label"
+    },
+    "control": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-checkbox-control": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "data-state": "state",
+        "dir": "structure"
+      },
+      "id": "{{id}}:control"
+    },
+    "indicator": {
+      "attrs": {
+        "data-checkbox-indicator": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state"
+      },
+      "id": "{{id}}:indicator"
+    },
+    "hiddenInput": {
+      "attrs": {
+        "aria-invalid": "state",
+        "aria-labelledby": "structure",
+        "checked": "structure",
+        "data-checkbox-hidden-input": "props",
+        "disabled": "structure",
+        "form": "structure",
+        "id": "structure",
+        "name": "structure",
+        "required": "structure",
+        "style": "state",
+        "type": "structure",
+        "value": "structure"
+      },
+      "paint": {
+        "type": "checkbox"
+      },
+      "id": "{{id}}:input"
+    }
+  },
+  "props": {
+    "checked": {
+      "attr": "checked",
+      "kind": "checked",
+      "assign": "checked",
+      "defaultAttr": "defaultChecked",
+      "control": true,
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "form": {
+      "attr": "form",
+      "kind": "string",
+      "assign": "form"
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "required": {
+      "attr": "required",
+      "kind": "boolean",
+      "assign": "required",
+      "default": false
+    },
+    "value": {
+      "attr": "value",
+      "kind": "string",
+      "assign": "value"
+    }
+  },
+  "commands": {
+    "set_checked": {
+      "api": "setChecked",
+      "payload": [
+        "checked"
+      ]
+    },
+    "set_checked_many": {
+      "api": "setChecked",
+      "payload": [
+        "ids",
+        "checked"
+      ]
+    },
+    "toggle_checked": {
+      "api": "toggleChecked",
+      "payload": []
+    }
+  }
+}

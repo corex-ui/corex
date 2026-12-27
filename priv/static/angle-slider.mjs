@@ -1,98 +1,76 @@
+import "./chunks/chunk-AWAO67BS.mjs";
 import {
-  createRect
-} from "./chunks/chunk-UZJUBX5G.mjs";
-import {
-  snapValueToStep
-} from "./chunks/chunk-AJX2XHOK.mjs";
+  trackDrag
+} from "./chunks/chunk-OQYR57F5.mjs";
+import "./chunks/chunk-5NMYTOUX.mjs";
+import "./chunks/chunk-3VWX5LGG.mjs";
 import {
   notifyPhoenixFormChange,
   syncHiddenInputValue
-} from "./chunks/chunk-F6YUZM6O.mjs";
+} from "./chunks/chunk-C4HPXJE2.mjs";
 import {
-  mountNumberBinding,
-  readUpdatedServerNumber
-} from "./chunks/chunk-I5HWU3ET.mjs";
+  dispatchInputValueEvent
+} from "./chunks/chunk-HB7DKNR2.mjs";
 import {
-  emitResponse,
-  idMatches,
-  notifyChange,
-  parseRespondTo,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
-import {
+  AnimationFrame,
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
+  bindProps,
   canPushEvent,
+  corexPart,
   createAnatomy,
   createMachine,
-  createZagLiveHook,
+  createRect,
   dataAttr,
+  emitResponse,
   getBoolean,
   getDir,
-  getEventKey,
+  getEventMove,
   getEventPoint,
-  getEventStep,
   getNativeEvent,
+  getPointAngle,
   getString,
+  idMatches,
   isLeftClick,
-  raf,
-  setElementValue,
-  trackPointerMove
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+  mod,
+  notifyChange,
+  parseRespondTo,
+  partSelector,
+  readPayloadId,
+  readUpdatedProps,
+  requireBindings,
+  roundToStepPrecision,
+  snapValueToStep,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
-// ../node_modules/.pnpm/@zag-js+angle-slider@1.43.3/node_modules/@zag-js/angle-slider/dist/angle-slider.anatomy.mjs
-var anatomy = createAnatomy("angle-slider").parts(
-  "root",
-  "label",
-  "thumb",
-  "valueText",
-  "control",
-  "track",
-  "markerGroup",
-  "marker"
-);
+// ../node_modules/.pnpm/@zag-js+angle-slider@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/angle-slider/dist/angle-slider.anatomy.mjs
+var anatomy = createAnatomy("angle-slider").parts("root", "label", "thumb", "valueText", "control", "track", "markerGroup", "marker", "hiddenInput");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+angle-slider@1.43.3/node_modules/@zag-js/angle-slider/dist/angle-slider.dom.mjs
-var getRootId = (ctx) => ctx.ids?.root ?? `angle-slider:${ctx.id}`;
-var getThumbId = (ctx) => ctx.ids?.thumb ?? `angle-slider:${ctx.id}:thumb`;
-var getHiddenInputId = (ctx) => ctx.ids?.hiddenInput ?? `angle-slider:${ctx.id}:input`;
-var getControlId = (ctx) => ctx.ids?.control ?? `angle-slider:${ctx.id}:control`;
-var getValueTextId = (ctx) => ctx.ids?.valueText ?? `angle-slider:${ctx.id}:value-text`;
-var getLabelId = (ctx) => ctx.ids?.label ?? `angle-slider:${ctx.id}:label`;
+// ../node_modules/.pnpm/@zag-js+angle-slider@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/angle-slider/dist/angle-slider.dom.mjs
+var getThumbId = (ctx) => ctx.ids?.thumb ?? `${ctx.id}:thumb`;
+var getHiddenInputId = (ctx) => ctx.ids?.hiddenInput ?? `${ctx.id}:input`;
+var getLabelId = (ctx) => ctx.ids?.label ?? `${ctx.id}:label`;
 var getHiddenInputEl = (ctx) => ctx.getById(getHiddenInputId(ctx));
-var getControlEl = (ctx) => ctx.getById(getControlId(ctx));
-var getThumbEl = (ctx) => ctx.getById(getThumbId(ctx));
+var getControlEl = (ctx) => ctx.query(ctx.selector(parts.control));
+var getThumbEl = (ctx) => ctx.query(ctx.selector(parts.thumb));
 
-// ../node_modules/.pnpm/@zag-js+rect-utils@1.43.3/node_modules/@zag-js/rect-utils/dist/angle.mjs
-function getPointAngle(rect, point, reference = rect.center) {
-  const x = point.x - reference.x;
-  const y = point.y - reference.y;
-  const deg = Math.atan2(x, y) * (180 / Math.PI) + 180;
-  return 360 - deg;
-}
-
-// ../node_modules/.pnpm/@zag-js+angle-slider@1.43.3/node_modules/@zag-js/angle-slider/dist/angle-slider.utils.mjs
-var MIN_VALUE = 0;
-var MAX_VALUE = 359;
+// ../node_modules/.pnpm/@zag-js+angle-slider@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/angle-slider/dist/angle-slider.utils.mjs
 function mirrorAngle(angle) {
   return (360 - angle) % 360;
 }
 function getAngle(controlEl, point, angularOffset, dir) {
   const rect = createRect(controlEl.getBoundingClientRect());
   let angle = getPointAngle(rect, point);
-  if (angularOffset != null) {
-    return angle - angularOffset;
-  }
-  if (dir === "rtl") {
-    angle = mirrorAngle(angle);
-  }
+  if (angularOffset != null) return angle - angularOffset;
+  if (dir === "rtl") angle = mirrorAngle(angle);
   return angle;
 }
 function getPointerValue(controlEl, point, angularOffset, value, dir) {
-  if (angularOffset == null) {
-    return getAngle(controlEl, point, null, dir);
-  }
+  if (angularOffset == null) return getAngle(controlEl, point, null, dir);
   const angle = getAngle(controlEl, point);
   const clickAngle = value + angularOffset;
   return dir === "rtl" ? value + clickAngle - angle : angle - angularOffset;
@@ -101,19 +79,16 @@ function getDisplayAngle(value, dir) {
   return dir === "rtl" ? mirrorAngle(value) : value;
 }
 function clampAngle(degree) {
-  return Math.min(Math.max(degree, MIN_VALUE), MAX_VALUE);
+  return Math.min(Math.max(degree, 0), 359);
 }
 function constrainAngle(degree, step) {
-  const clampedDegree = clampAngle(degree);
-  const upperStep = Math.ceil(clampedDegree / step);
-  const nearestStep = Math.round(clampedDegree / step);
-  return upperStep >= clampedDegree / step ? upperStep * step === MAX_VALUE ? MIN_VALUE : upperStep * step : nearestStep * step;
+  return roundToStepPrecision(mod(Math.round(degree / step) * step, 360), step);
 }
 function snapAngleToStep(value, step) {
-  return snapValueToStep(value, MIN_VALUE, MAX_VALUE, step);
+  return snapValueToStep(value, 0, 359, step);
 }
 
-// ../node_modules/.pnpm/@zag-js+angle-slider@1.43.3/node_modules/@zag-js/angle-slider/dist/angle-slider.connect.mjs
+// ../node_modules/.pnpm/@zag-js+angle-slider@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/angle-slider/dist/angle-slider.connect.mjs
 function connect(service, normalize) {
   const { state, send, context, prop, computed, scope } = service;
   const dragging = state.matches("dragging");
@@ -121,27 +96,51 @@ function connect(service, normalize) {
   const valueAsDegree = computed("valueAsDegree");
   const dir = prop("dir");
   const displayAngle = getDisplayAngle(value, dir);
-  const disabled = prop("disabled");
-  const invalid = prop("invalid");
-  const readOnly = prop("readOnly");
+  const disabled = !!prop("disabled");
+  const invalid = !!prop("invalid");
+  const readOnly = !!prop("readOnly");
   const interactive = computed("interactive");
   const ariaLabel = prop("aria-label");
   const ariaLabelledBy = prop("aria-labelledby");
+  function getRootState() {
+    return {
+      disabled,
+      invalid,
+      readOnly
+    };
+  }
+  function getMarkerState(props) {
+    const { value: markerValue } = props;
+    let markerState;
+    if (markerValue < value) markerState = "under-value";
+    else if (markerValue > value) markerState = "over-value";
+    else markerState = "at-value";
+    return {
+      value: markerValue,
+      disabled,
+      state: markerState
+    };
+  }
   return {
     value,
     valueAsDegree,
     dragging,
     setValue(value2) {
-      send({ type: "VALUE.SET", value: value2 });
+      send({
+        type: "VALUE.SET",
+        value: value2,
+        src: "script"
+      });
     },
+    getRootState,
     getRootProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.root.attrs,
-        id: getRootId(scope),
+        ...parts.root.attrs(scope.id),
         dir: prop("dir"),
-        "data-disabled": dataAttr(disabled),
-        "data-invalid": dataAttr(invalid),
-        "data-readonly": dataAttr(readOnly),
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-invalid": dataAttr(rootState.invalid),
+        "data-readonly": dataAttr(rootState.readOnly),
         style: {
           "--value": value,
           "--angle": `${displayAngle}deg`
@@ -149,39 +148,42 @@ function connect(service, normalize) {
       });
     },
     getLabelProps() {
+      const rootState = getRootState();
       return normalize.label({
-        ...parts.label.attrs,
+        ...parts.label.attrs(scope.id),
         id: getLabelId(scope),
         htmlFor: getHiddenInputId(scope),
         dir: prop("dir"),
-        "data-disabled": dataAttr(disabled),
-        "data-invalid": dataAttr(invalid),
-        "data-readonly": dataAttr(readOnly),
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-invalid": dataAttr(rootState.invalid),
+        "data-readonly": dataAttr(rootState.readOnly),
         onClick(event) {
           if (!interactive) return;
           event.preventDefault();
-          getThumbEl(scope)?.focus();
+          getThumbEl(scope)?.focus({ focusVisible: false });
         }
       });
     },
     getHiddenInputProps() {
-      return normalize.element({
+      return normalize.input({
+        ...parts.hiddenInput.attrs(scope.id),
         type: "hidden",
         value,
         name: prop("name"),
+        disabled,
         id: getHiddenInputId(scope),
         dir: prop("dir")
       });
     },
     getControlProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.control.attrs,
+        ...parts.control.attrs(scope.id),
         role: "presentation",
-        id: getControlId(scope),
         dir: prop("dir"),
-        "data-disabled": dataAttr(disabled),
-        "data-invalid": dataAttr(invalid),
-        "data-readonly": dataAttr(readOnly),
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-invalid": dataAttr(rootState.invalid),
+        "data-readonly": dataAttr(rootState.readOnly),
         onPointerDown(event) {
           if (!interactive) return;
           if (!isLeftClick(event)) return;
@@ -191,11 +193,14 @@ function connect(service, normalize) {
           const composedPath = getNativeEvent(event).composedPath();
           const isOverThumb = thumbEl && composedPath.includes(thumbEl);
           let angularOffset = null;
-          if (isOverThumb) {
-            const clickAngle = getAngle(controlEl, point);
-            angularOffset = clickAngle - value;
-          }
-          send({ type: "CONTROL.POINTER_DOWN", point, angularOffset });
+          if (isOverThumb) angularOffset = getAngle(controlEl, point) - value;
+          send({
+            type: "CONTROL.POINTER_DOWN",
+            point,
+            angularOffset,
+            pointerId: event.pointerId,
+            src: isOverThumb ? "drag" : "track-click"
+          });
           event.stopPropagation();
         },
         style: {
@@ -206,20 +211,22 @@ function connect(service, normalize) {
       });
     },
     getThumbProps() {
+      const rootState = getRootState();
       return normalize.element({
-        ...parts.thumb.attrs,
+        ...parts.thumb.attrs(scope.id),
         id: getThumbId(scope),
         role: "slider",
         dir: prop("dir"),
         "aria-label": ariaLabel,
-        "aria-labelledby": ariaLabelledBy ?? getLabelId(scope),
+        "aria-labelledby": ariaLabelledBy ?? prop("field")?.labelId ?? getLabelId(scope),
+        "aria-describedby": prop("field")?.ariaDescribedby,
         "aria-valuemax": 360,
         "aria-valuemin": 0,
         "aria-valuenow": value,
-        tabIndex: readOnly || interactive ? 0 : void 0,
-        "data-disabled": dataAttr(disabled),
-        "data-invalid": dataAttr(invalid),
-        "data-readonly": dataAttr(readOnly),
+        tabIndex: rootState.readOnly || interactive ? 0 : void 0,
+        "data-disabled": dataAttr(rootState.disabled),
+        "data-invalid": dataAttr(rootState.invalid),
+        "data-readonly": dataAttr(rootState.readOnly),
         onFocus() {
           send({ type: "THUMB.FOCUS" });
         },
@@ -228,71 +235,47 @@ function connect(service, normalize) {
         },
         onKeyDown(event) {
           if (!interactive) return;
-          const step = getEventStep(event) * prop("step");
-          const keyMap = {
-            ArrowLeft() {
-              send({ type: "THUMB.ARROW_DEC", step });
-            },
-            ArrowUp() {
-              send({ type: "THUMB.ARROW_DEC", step });
-            },
-            ArrowRight() {
-              send({ type: "THUMB.ARROW_INC", step });
-            },
-            ArrowDown() {
-              send({ type: "THUMB.ARROW_INC", step });
-            },
-            Home() {
-              send({ type: "THUMB.HOME" });
-            },
-            End() {
-              send({ type: "THUMB.END" });
-            }
-          };
-          const key = getEventKey(event, {
-            dir: prop("dir"),
-            orientation: "horizontal"
+          const move = getEventMove(event, { dir: prop("dir") });
+          if (!move) return;
+          if ("bound" in move) send({
+            type: move.bound === "min" ? "THUMB.HOME" : "THUMB.END",
+            src: "keyboard"
           });
-          const exec = keyMap[key];
-          if (exec) {
-            exec(event);
-            event.preventDefault();
+          else {
+            const step = move.size === "large" ? prop("step") * 10 : prop("step");
+            send({
+              type: move.direction > 0 ? "THUMB.ARROW_INC" : "THUMB.ARROW_DEC",
+              step,
+              src: "keyboard"
+            });
           }
+          event.preventDefault();
         },
-        style: {
-          rotate: `var(--angle)`
-        }
+        style: { rotate: `var(--angle)` }
       });
     },
     getValueTextProps() {
       return normalize.element({
-        ...parts.valueText.attrs,
-        id: getValueTextId(scope),
+        ...parts.valueText.attrs(scope.id),
         dir: prop("dir")
       });
     },
     getMarkerGroupProps() {
       return normalize.element({
-        ...parts.markerGroup.attrs,
+        ...parts.markerGroup.attrs(scope.id),
         dir: prop("dir")
       });
     },
+    getMarkerState,
     getMarkerProps(props) {
-      let markerState;
-      if (props.value < value) {
-        markerState = "under-value";
-      } else if (props.value > value) {
-        markerState = "over-value";
-      } else {
-        markerState = "at-value";
-      }
+      const markerState = getMarkerState(props);
       const markerDisplayAngle = getDisplayAngle(props.value, dir);
       return normalize.element({
-        ...parts.marker.attrs,
+        ...parts.marker.attrs(scope.id),
         dir: prop("dir"),
-        "data-value": props.value,
-        "data-state": markerState,
-        "data-disabled": dataAttr(disabled),
+        "data-value": markerState.value,
+        "data-state": markerState.state,
+        "data-disabled": dataAttr(markerState.disabled),
         style: {
           "--marker-value": props.value,
           "--marker-display-value": markerDisplayAngle,
@@ -303,29 +286,37 @@ function connect(service, normalize) {
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+angle-slider@1.43.3/node_modules/@zag-js/angle-slider/dist/angle-slider.machine.mjs
+// ../node_modules/.pnpm/@zag-js+angle-slider@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/angle-slider/dist/angle-slider.machine.mjs
 var machine = createMachine({
   props({ props }) {
     return {
       step: 1,
       defaultValue: 0,
-      ...props
+      ...props,
+      disabled: props.disabled || props.field?.disabled,
+      invalid: props.invalid || props.field?.invalid,
+      readOnly: props.readOnly || props.field?.readOnly
     };
   },
-  context({ prop, bindable }) {
-    return {
-      value: bindable(() => ({
-        defaultValue: prop("defaultValue"),
-        value: prop("value"),
-        onChange(value) {
-          prop("onValueChange")?.({ value, valueAsDegree: `${value}deg` });
-        }
-      }))
-    };
+  context({ prop, bindable, getEvent }) {
+    return { value: bindable(() => ({
+      defaultValue: prop("defaultValue"),
+      value: prop("value"),
+      onChange(value) {
+        const reason = getEvent().src;
+        prop("onValueChange")?.({
+          value,
+          valueAsDegree: `${value}deg`,
+          reason
+        });
+      }
+    })) };
   },
   refs() {
     return {
-      thumbDragOffset: null
+      thumbDragOffset: null,
+      pointerReason: void 0,
+      focusFrame: AnimationFrame.create()
     };
   },
   computed: {
@@ -340,83 +331,93 @@ var machine = createMachine({
   initialState() {
     return "idle";
   },
-  on: {
-    "VALUE.SET": {
-      actions: ["setValue"]
-    }
-  },
+  exit: ["cancelFocusFrame"],
+  on: { "VALUE.SET": { actions: ["setValue"] } },
   states: {
-    idle: {
-      on: {
-        "CONTROL.POINTER_DOWN": {
-          target: "dragging",
-          actions: ["setThumbDragOffset", "setPointerValue", "focusThumb"]
-        },
-        "THUMB.FOCUS": {
-          target: "focused"
-        }
-      }
-    },
-    focused: {
-      on: {
-        "CONTROL.POINTER_DOWN": {
-          target: "dragging",
-          actions: ["setThumbDragOffset", "setPointerValue", "focusThumb"]
-        },
-        "THUMB.ARROW_DEC": {
-          actions: ["decrementValue", "invokeOnChangeEnd"]
-        },
-        "THUMB.ARROW_INC": {
-          actions: ["incrementValue", "invokeOnChangeEnd"]
-        },
-        "THUMB.HOME": {
-          actions: ["setValueToMin", "invokeOnChangeEnd"]
-        },
-        "THUMB.END": {
-          actions: ["setValueToMax", "invokeOnChangeEnd"]
-        },
-        "THUMB.BLUR": {
-          target: "idle"
-        }
-      }
-    },
+    idle: { on: {
+      "CONTROL.POINTER_DOWN": {
+        target: "dragging",
+        actions: [
+          "setThumbDragOffset",
+          "setPointerReason",
+          "setPointerValue",
+          "focusThumb"
+        ]
+      },
+      "THUMB.FOCUS": { target: "focused" }
+    } },
+    focused: { on: {
+      "CONTROL.POINTER_DOWN": {
+        target: "dragging",
+        actions: [
+          "setThumbDragOffset",
+          "setPointerReason",
+          "setPointerValue",
+          "focusThumb"
+        ]
+      },
+      "THUMB.ARROW_DEC": { actions: ["decrementValue", "invokeOnChangeEnd"] },
+      "THUMB.ARROW_INC": { actions: ["incrementValue", "invokeOnChangeEnd"] },
+      "THUMB.HOME": { actions: ["setValueToMin", "invokeOnChangeEnd"] },
+      "THUMB.END": { actions: ["setValueToMax", "invokeOnChangeEnd"] },
+      "THUMB.BLUR": { target: "idle" }
+    } },
     dragging: {
       entry: ["focusThumb"],
-      effects: ["trackPointerMove"],
+      effects: ["trackDrag"],
       on: {
         "DOC.POINTER_UP": {
           target: "focused",
-          actions: ["invokeOnChangeEnd", "clearThumbDragOffset"]
+          actions: [
+            "invokeOnChangeEnd",
+            "clearThumbDragOffset",
+            "clearPointerReason"
+          ]
         },
-        "DOC.POINTER_MOVE": {
-          actions: ["setPointerValue"]
-        }
+        "DOC.POINTER_MOVE": { actions: ["setDragReason", "setPointerValue"] }
       }
     }
   },
   implementations: {
-    effects: {
-      trackPointerMove({ scope, send }) {
-        return trackPointerMove(scope.getDoc(), {
-          onPointerMove(info) {
-            send({ type: "DOC.POINTER_MOVE", point: info.point });
-          },
-          onPointerUp() {
-            send({ type: "DOC.POINTER_UP" });
-          }
-        });
-      }
-    },
+    effects: { trackDrag({ scope, send, event, refs }) {
+      return trackDrag(scope.getDoc(), {
+        startPoint: event.point,
+        pointerId: event.pointerId,
+        onMove({ point }) {
+          send({
+            type: "DOC.POINTER_MOVE",
+            point,
+            src: "drag"
+          });
+        },
+        onEnd() {
+          send({
+            type: "DOC.POINTER_UP",
+            src: refs.get("pointerReason")
+          });
+        }
+      });
+    } },
     actions: {
       syncInputElement({ scope, context }) {
-        const inputEl = getHiddenInputEl(scope);
-        setElementValue(inputEl, context.get("value").toString());
+        dispatchInputValueEvent(getHiddenInputEl(scope), { value: context.get("value") });
       },
-      invokeOnChangeEnd({ context, prop, computed }) {
+      invokeOnChangeEnd({ context, prop, computed, event }) {
+        const reason = event.src;
         prop("onValueChangeEnd")?.({
           value: context.get("value"),
-          valueAsDegree: computed("valueAsDegree")
+          valueAsDegree: computed("valueAsDegree"),
+          reason
         });
+      },
+      setPointerReason({ refs, event }) {
+        refs.set("pointerReason", event.src);
+      },
+      setDragReason({ refs }) {
+        refs.set("pointerReason", "drag");
+      },
+      clearPointerReason({ refs }) {
+        refs.set("pointerReason", void 0);
       },
       setPointerValue({ scope, event, context, prop, refs }) {
         const controlEl = getControlEl(scope);
@@ -427,26 +428,32 @@ var machine = createMachine({
         context.set("value", constrainAngle(deg, prop("step")));
       },
       setValueToMin({ context }) {
-        context.set("value", MIN_VALUE);
+        context.set("value", 0);
       },
       setValueToMax({ context }) {
-        context.set("value", MAX_VALUE);
+        context.set("value", 359);
       },
       setValue({ context, event }) {
         context.set("value", clampAngle(event.value));
       },
       decrementValue({ context, event, prop }) {
-        const value = snapAngleToStep(context.get("value") - event.step, event.step ?? prop("step"));
+        const value = snapAngleToStep(context.get("value") - event.step, prop("step"));
         context.set("value", value);
       },
       incrementValue({ context, event, prop }) {
-        const value = snapAngleToStep(context.get("value") + event.step, event.step ?? prop("step"));
+        const value = snapAngleToStep(context.get("value") + event.step, prop("step"));
         context.set("value", value);
       },
-      focusThumb({ scope }) {
-        raf(() => {
-          getThumbEl(scope)?.focus({ preventScroll: true });
+      focusThumb({ scope, refs }) {
+        refs.get("focusFrame").request(() => {
+          getThumbEl(scope)?.focus({
+            preventScroll: true,
+            focusVisible: false
+          });
         });
+      },
+      cancelFocusFrame({ refs }) {
+        refs.get("focusFrame").cancel();
       },
       setThumbDragOffset({ refs, event }) {
         refs.set("thumbDragOffset", event.angularOffset ?? null);
@@ -459,22 +466,21 @@ var machine = createMachine({
 });
 
 // components/angle-slider.ts
+var parts2 = anatomy.build();
 var AngleSlider = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("angle-slider", props));
   }
   initApi() {
     return this.zagConnect(connect);
   }
   render() {
-    const rootEl = this.el.querySelector('[data-scope="angle-slider"][data-part="root"]') ?? this.el;
+    const rootEl = this.queryPart(parts2.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
-    const labelEl = this.el.querySelector(
-      '[data-scope="angle-slider"][data-part="label"]'
-    );
+    const labelEl = this.queryPart(parts2.label);
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
-    const hiddenInputEl = this.el.querySelector(
-      '[data-scope="angle-slider"][data-part="hidden-input"]'
+    const hiddenInputEl = this.queryPart(
+      corexPart("angle-slider", "hidden-input")
     );
     if (hiddenInputEl instanceof HTMLInputElement) {
       syncHiddenInputValue(
@@ -491,31 +497,23 @@ var AngleSlider = class extends Component {
         hiddenInputEl.removeAttribute("form");
       }
     }
-    const controlEl = this.el.querySelector(
-      '[data-scope="angle-slider"][data-part="control"]'
-    );
+    const controlEl = this.queryPart(parts2.control);
     if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
-    const thumbEl = this.el.querySelector(
-      '[data-scope="angle-slider"][data-part="thumb"]'
-    );
+    const thumbEl = this.queryPart(parts2.thumb);
     if (thumbEl) this.spreadProps(thumbEl, this.api.getThumbProps());
-    const valueTextEl = this.el.querySelector(
-      '[data-scope="angle-slider"][data-part="value-text"]'
-    );
+    const valueTextEl = this.queryPart(parts2.valueText);
     if (valueTextEl) {
       this.spreadProps(valueTextEl, this.api.getValueTextProps());
-      const valueSpan = valueTextEl.querySelector(
-        '[data-scope="angle-slider"][data-part="value"]'
-      );
+      const valueSpan = this.queryPart(corexPart("angle-slider", "value"), {
+        root: valueTextEl
+      });
       const format = this.el.dataset.valueTextAs;
       const nextValue = format === "raw" ? String(this.api.value) : String(this.api.valueAsDegree ?? this.api.value);
       if (valueSpan && valueSpan.textContent !== nextValue) valueSpan.textContent = nextValue;
     }
-    const markerGroupEl = this.el.querySelector(
-      '[data-scope="angle-slider"][data-part="marker-group"]'
-    );
+    const markerGroupEl = this.queryPart(parts2.markerGroup);
     if (markerGroupEl) this.spreadProps(markerGroupEl, this.api.getMarkerGroupProps());
-    this.el.querySelectorAll('[data-scope="angle-slider"][data-part="marker"]').forEach((markerEl) => {
+    this.el.querySelectorAll("[data-angle-slider-marker]").forEach((markerEl) => {
       const valueStr = markerEl.dataset.value;
       if (valueStr == null) return;
       const value = Number(valueStr);
@@ -526,6 +524,7 @@ var AngleSlider = class extends Component {
 };
 
 // hooks/angle-slider.ts
+var BINDINGS = requireBindings(SPEC_BINDINGS["angle-slider"], "angle-slider");
 function valueChangePayload(el, details) {
   return {
     id: el.id,
@@ -538,7 +537,7 @@ function formSubmitName(el) {
 }
 function hiddenInput(el) {
   return el.querySelector(
-    '[data-scope="angle-slider"][data-part="hidden-input"]'
+    partSelector(corexPart("angle-slider", "hidden-input"))
   );
 }
 function ensureHiddenInputName(el) {
@@ -573,9 +572,10 @@ function queueFormBubblingInputForPhoenix(el, getZag, opts = {}) {
 function shouldGateHiddenName(el) {
   return Boolean(formSubmitName(el)) && getString(el, "name") === void 0;
 }
-var AngleSliderHook = createZagLiveHook({
+var AngleSliderHook = zagHook({
   key: "angleSlider",
-  controlledKeys: ["value", "defaultValue"],
+  scope: "angle-slider",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -583,7 +583,7 @@ var AngleSliderHook = createZagLiveHook({
     hook.fieldTouched = getBoolean(el, "fieldUsed") === true;
     const zag = new AngleSlider(el, {
       id: el.id,
-      ...mountNumberBinding(el),
+      ...bindProps(el, BINDINGS),
       disabled: getBoolean(el, "disabled"),
       readOnly: getBoolean(el, "readonly"),
       invalid: getBoolean(el, "invalid"),
@@ -620,7 +620,7 @@ var AngleSliderHook = createZagLiveHook({
         respondTo,
         canPushServer: canPush(),
         pushEvent,
-        serverEventName: "angle_slider_value_response",
+        serverEventName: "corex:angle-slider:value-response",
         serverPayload: {
           id: el.id,
           value: zag.api.value,
@@ -628,7 +628,7 @@ var AngleSliderHook = createZagLiveHook({
           dragging: zag.api.dragging
         },
         el,
-        domEventName: "angle-slider-value",
+        domEventName: "corex:angle-slider:value",
         domDetail: {
           id: el.id,
           value: zag.api.value,
@@ -645,12 +645,12 @@ var AngleSliderHook = createZagLiveHook({
     dom.add("corex:angle-slider:value", (event) => {
       emitValue(parseRespondTo(event.detail));
     });
-    server.add("angle_slider_set_value", (payload) => {
+    server.add("corex:angle-slider:set-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.setValue(payload.value);
       queueFormBubblingInputForPhoenix(el, () => zag, { markUsed: false });
     });
-    server.add("angle_slider_value", (payload) => {
+    server.add("corex:angle-slider:value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitValue(parseRespondTo(payload));
     });
@@ -665,7 +665,7 @@ var AngleSliderHook = createZagLiveHook({
   },
   update(hook, zag) {
     const el = hook.el;
-    const valuePatch = readUpdatedServerNumber(el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, BINDINGS, hook.beforeAttrs);
     if (getBoolean(el, "fieldUsed")) {
       hook.fieldTouched = true;
     }

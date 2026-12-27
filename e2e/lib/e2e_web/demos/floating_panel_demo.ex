@@ -5,7 +5,7 @@ defmodule E2eWeb.Demos.FloatingPanelDemo do
 
   def anatomy_basic_code do
     ~S"""
-    <.floating_panel class="floating-panel">
+    <.floating_panel id="floating-panel-1" class="floating-panel">
       <:trigger class="button ui-size-sm">
         <span data-closed>Open panel</span>
         <span data-open>Close panel</span>
@@ -282,7 +282,7 @@ defmodule E2eWeb.Demos.FloatingPanelDemo do
         </button>
       </div>
       #{anatomy_no_trigger_external_controls_script()}
-      <.floating_panel class="floating-panel">
+      <.floating_panel id="floating-panel-2" class="floating-panel">
         <:trigger class="sr-only">
           <span data-closed>Open auxiliary panel</span>
           <span data-open>Close auxiliary panel</span>
@@ -333,7 +333,7 @@ defmodule E2eWeb.Demos.FloatingPanelDemo do
   def anatomy_positioning_code do
     ~S"""
     <div class="inline-block rounded-md border border-border p-space">
-      <.floating_panel
+      <.floating_panel id="floating-panel-3"
         class="floating-panel"
         positioning={%Corex.Positioning{placement: "top-start", gutter: 20, flip: true}}
       >
@@ -386,7 +386,7 @@ defmodule E2eWeb.Demos.FloatingPanelDemo do
 
   def anatomy_size_code do
     ~S"""
-    <.floating_panel
+    <.floating_panel id="floating-panel-4"
       class="floating-panel"
       size={%{width: 380, height: 220}}
       min_size={%{width: 280, height: 160}}
@@ -429,8 +429,7 @@ defmodule E2eWeb.Demos.FloatingPanelDemo do
         <p>
           <code class="text-sm">{"size={%{width: 380, height: 220}}"}</code>
           maps to Zag <code class="text-sm">defaultSize</code>; optional
-          <code class="text-sm">min_size</code>
-          constrains resize.
+          <code class="text-sm">min_size</code> constrains resize.
         </p>
       </:content>
     </.floating_panel>
@@ -469,7 +468,7 @@ defmodule E2eWeb.Demos.FloatingPanelDemo do
 
   def events_server_heex do
     ~S"""
-    <.floating_panel
+    <.floating_panel id="floating-panel-5"
       class="floating-panel"
       on_open_change="floating_panel_open_changed"
     >
@@ -612,7 +611,7 @@ defmodule E2eWeb.Demos.FloatingPanelDemo do
 
   def styling_canonical_code do
     """
-    <.floating_panel class="floating-panel">
+    <.floating_panel id="floating-panel-6" class="floating-panel">
       <:trigger class="button ui-size-sm">Subtle (default)</:trigger>
       <:title>Notes</:title>
       #{styling_panel_controls_code()}
@@ -643,37 +642,37 @@ defmodule E2eWeb.Demos.FloatingPanelDemo do
 
   def styling_color_code do
     """
-    <.floating_panel class="floating-panel">
+    <.floating_panel id="floating-panel-7" class="floating-panel">
       <:trigger class="button ui-size-sm">Default</:trigger>
       <:title>Notes</:title>
       #{styling_panel_controls_code()}
       <:content><p>Drag, resize, and minimize this panel while you work.</p></:content>
     </.floating_panel>
-    <.floating_panel class="floating-panel ui-accent">
+    <.floating_panel id="floating-panel-8" class="floating-panel ui-accent">
       <:trigger class="button ui-size-sm">Accent</:trigger>
       <:title>Notes</:title>
       #{styling_panel_controls_code()}
       <:content><p>Drag, resize, and minimize this panel while you work.</p></:content>
     </.floating_panel>
-    <.floating_panel class="floating-panel ui-brand">
+    <.floating_panel id="floating-panel-9" class="floating-panel ui-brand">
       <:trigger class="button ui-size-sm">Brand</:trigger>
       <:title>Notes</:title>
       #{styling_panel_controls_code()}
       <:content><p>Drag, resize, and minimize this panel while you work.</p></:content>
     </.floating_panel>
-    <.floating_panel class="floating-panel ui-alert">
+    <.floating_panel id="floating-panel-10" class="floating-panel ui-alert">
       <:trigger class="button ui-size-sm">Alert</:trigger>
       <:title>Notes</:title>
       #{styling_panel_controls_code()}
       <:content><p>Drag, resize, and minimize this panel while you work.</p></:content>
     </.floating_panel>
-    <.floating_panel class="floating-panel ui-info">
+    <.floating_panel id="floating-panel-11" class="floating-panel ui-info">
       <:trigger class="button ui-size-sm">Info</:trigger>
       <:title>Notes</:title>
       #{styling_panel_controls_code()}
       <:content><p>Drag, resize, and minimize this panel while you work.</p></:content>
     </.floating_panel>
-    <.floating_panel class="floating-panel ui-success">
+    <.floating_panel id="floating-panel-12" class="floating-panel ui-success">
       <:trigger class="button ui-size-sm">Success</:trigger>
       <:title>Notes</:title>
       #{styling_panel_controls_code()}
@@ -786,19 +785,19 @@ defmodule E2eWeb.Demos.FloatingPanelDemo do
 
   def styling_variant_code do
     """
-    <.floating_panel class="floating-panel">
+    <.floating_panel id="floating-panel-13" class="floating-panel">
       <:trigger class="button ui-size-sm">Subtle (default)</:trigger>
       <:title>Notes</:title>
       #{styling_panel_controls_code()}
       <:content><p>Drag, resize, and minimize this panel while you work.</p></:content>
     </.floating_panel>
-    <.floating_panel class="floating-panel ui-solid">
+    <.floating_panel id="floating-panel-14" class="floating-panel ui-solid">
       <:trigger class="button ui-size-sm">Solid</:trigger>
       <:title>Notes</:title>
       #{styling_panel_controls_code()}
       <:content><p>Drag, resize, and minimize this panel while you work.</p></:content>
     </.floating_panel>
-    <.floating_panel class="floating-panel ui-ghost">
+    <.floating_panel id="floating-panel-15" class="floating-panel ui-ghost">
       <:trigger class="button ui-size-sm">Ghost</:trigger>
       <:title>Notes</:title>
       #{styling_panel_controls_code()}
@@ -869,7 +868,7 @@ defmodule E2eWeb.Demos.FloatingPanelDemo do
         DemoScales.join_matrix_modifiers("floating-panel", semantic.modifier, variant.modifier)
 
       """
-      <.floating_panel class="#{class}">
+      <.floating_panel id="floating-panel-16" class="#{class}">
         <:trigger class="button ui-size-sm">#{semantic.label}</:trigger>
         <:title>Notes</:title>
         #{styling_panel_controls_code()}
@@ -892,6 +891,7 @@ defmodule E2eWeb.Demos.FloatingPanelDemo do
         <div :for={semantic <- @matrix_semantics} class="contents">
           <.floating_panel
             :for={variant <- @matrix_variants}
+            id="floating-panel-17"
             class={
               DemoScales.join_matrix_modifiers("floating-panel", semantic.modifier, variant.modifier)
             }
@@ -921,7 +921,7 @@ defmodule E2eWeb.Demos.FloatingPanelDemo do
       label = String.upcase(size)
 
       """
-      <.floating_panel class="floating-panel ui-size-#{size}">
+      <.floating_panel id="floating-panel-18" class="floating-panel ui-size-#{size}">
         <:trigger class="button ui-size-sm">#{label}</:trigger>
         <:title>#{label}</:title>
         #{styling_panel_controls_code()}
@@ -1003,7 +1003,7 @@ defmodule E2eWeb.Demos.FloatingPanelDemo do
           {"full", "Full"}
         ] do
       """
-      <.floating_panel class="floating-panel ui-rounded-#{suffix}">
+      <.floating_panel id="floating-panel-19" class="floating-panel ui-rounded-#{suffix}">
         <:trigger class="button ui-size-sm">#{label}</:trigger>
         <:title>#{label}</:title>
         #{styling_panel_controls_code()}
@@ -1129,7 +1129,7 @@ defmodule E2eWeb.Demos.FloatingPanelDemo do
       class = DemoScales.join_modifiers("floating-panel", modifier)
 
       """
-      <.floating_panel class="#{class}">
+      <.floating_panel id="floating-panel-20" class="#{class}">
         <:trigger class="button ui-size-sm">Open</:trigger>
         <:title>Notes</:title>
         #{styling_panel_controls_code()}

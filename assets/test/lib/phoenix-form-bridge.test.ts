@@ -1,18 +1,16 @@
 import { describe, expect, it, vi } from "vitest";
 import {
-  PHX_HAS_FOCUSED,
   dispatchFormInputEvents,
   hiddenInputPropsWithoutChecked,
   hiddenInputPropsWithoutValue,
-  isFormFieldUsed,
   markUsed,
-  setArrayValues,
   setScalarValue,
   syncCheckableHiddenInput,
   syncCheckedHiddenInput,
   syncFormInput,
   syncHiddenInputValue,
-} from "../../lib/phoenix-form-bridge";
+} from "../../lib/form/scalar";
+import { isFormFieldUsed, setArrayValues } from "../../lib/form/array";
 
 describe("phoenix-form-bridge re-exports", () => {
   it("exposes leaf form sync helpers", () => {
@@ -25,7 +23,6 @@ describe("phoenix-form-bridge re-exports", () => {
     expect(typeof syncCheckedHiddenInput).toBe("function");
     expect(typeof dispatchFormInputEvents).toBe("function");
     expect(typeof isFormFieldUsed).toBe("function");
-    expect(PHX_HAS_FOCUSED).toBe("phx-has-focused");
   });
 
   it("aliases markUsed setScalarValue syncFormInput", () => {
@@ -36,10 +33,8 @@ describe("phoenix-form-bridge re-exports", () => {
 
     markUsed(input);
     expect(
-      (input as HTMLInputElement & { phxPrivate?: Record<string, boolean> }).phxPrivate?.[
-        PHX_HAS_FOCUSED
-      ]
-    ).toBe(true);
+      (input as HTMLInputElement & { phxPrivate?: Record<string, boolean> }).phxPrivate
+    ).toBeUndefined();
 
     const changeHandler = vi.fn();
     input.addEventListener("change", changeHandler);
@@ -58,8 +53,7 @@ describe("phoenix-form-bridge re-exports", () => {
     host.id = "bridge-tags";
     host.dataset.submitName = "tags[]";
     const container = document.createElement("div");
-    container.setAttribute("data-scope", "tags-input");
-    container.setAttribute("data-part", "array-inputs");
+    container.setAttribute("data-tags-input-array-inputs", "");
     host.appendChild(container);
     document.body.appendChild(host);
 
@@ -70,9 +64,7 @@ describe("phoenix-form-bridge re-exports", () => {
       fieldTouched: true,
     });
 
-    expect(
-      container.querySelectorAll('[data-scope="tags-input"][data-part="array-input"]')
-    ).toHaveLength(2);
+    expect(container.querySelectorAll("[data-tags-input-array-input]")).toHaveLength(2);
 
     host.remove();
   });

@@ -1,0 +1,458 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "color-picker",
+  "package": "@zag-js/color-picker",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-color-picker-root": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "dir": "structure",
+        "style": "state"
+      },
+      "id": "{{id}}:root"
+    },
+    "label": {
+      "attrs": {
+        "data-color-picker-label": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "dir": "structure",
+        "for": "structure",
+        "id": "structure"
+      },
+      "id": "{{id}}:label"
+    },
+    "control": {
+      "attrs": {
+        "data-color-picker-control": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-state": "state",
+        "dir": "structure"
+      },
+      "id": "{{id}}:control"
+    },
+    "trigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-expanded": "state",
+        "aria-haspopup": "structure",
+        "aria-label": "structure",
+        "aria-labelledby": "structure",
+        "data-align": "props",
+        "data-color-picker-trigger": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-placement": "state",
+        "data-readonly": "state",
+        "data-side": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "style": "state",
+        "type": "structure"
+      },
+      "paint": {
+        "aria-expanded": "false",
+        "aria-haspopup": "dialog",
+        "type": "button"
+      },
+      "id": "{{id}}:trigger"
+    },
+    "positioner": {
+      "attrs": {
+        "data-color-picker-positioner": "props",
+        "dir": "structure",
+        "style": "state"
+      },
+      "id": "{{id}}:positioner"
+    },
+    "content": {
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-align": "props",
+        "data-color-picker-content": "props",
+        "data-placement": "state",
+        "data-side": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "dialog"
+      },
+      "id": "{{id}}:content"
+    },
+    "area": {
+      "attrs": {
+        "data-color-picker-area": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "role": "structure",
+        "style": "state"
+      },
+      "paint": {
+        "role": "group"
+      },
+      "id": "{{id}}:area"
+    },
+    "areaThumb": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-invalid": "state",
+        "aria-label": "structure",
+        "aria-roledescription": "state",
+        "aria-valuemax": "state",
+        "aria-valuemin": "state",
+        "aria-valuenow": "state",
+        "aria-valuetext": "state",
+        "data-color-picker-area-thumb": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "slider"
+      },
+      "id": "{{id}}:area-thumb"
+    },
+    "gamutOverlay": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-color-picker-gamut-overlay": "props",
+        "data-state": "state",
+        "preserveAspectRatio": "structure",
+        "style": "state",
+        "viewBox": "structure",
+        "xmlns": "structure"
+      },
+      "id": "{{id}}:gamut-overlay"
+    },
+    "valueText": {
+      "attrs": {
+        "data-color-picker-value-text": "props",
+        "data-disabled": "state",
+        "dir": "structure"
+      },
+      "id": "{{id}}:value-text"
+    },
+    "areaBackground": {
+      "attrs": {
+        "data-color-picker-area-background": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "style": "state"
+      },
+      "id": "{{id}}:area-background"
+    },
+    "channelSlider": {
+      "attrs": {
+        "data-channel": "props",
+        "data-color-picker-channel-slider": "props",
+        "data-orientation": "props",
+        "role": "structure",
+        "style": "state"
+      },
+      "paint": {
+        "role": "presentation"
+      },
+      "id": "{{id}}:channel-slider:{{channel}}"
+    },
+    "channelSliderLabel": {
+      "attrs": {
+        "data-channel": "props",
+        "data-color-picker-channel-slider-label": "props",
+        "style": "state"
+      },
+      "id": "{{id}}:channel-slider-label:{{channel}}"
+    },
+    "channelSliderTrack": {
+      "attrs": {
+        "data-channel": "props",
+        "data-color-picker-channel-slider-track": "props",
+        "data-orientation": "props",
+        "role": "structure",
+        "style": "state"
+      },
+      "paint": {
+        "role": "group"
+      },
+      "id": "{{id}}:channel-slider-track:{{channel}}"
+    },
+    "channelSliderThumb": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-invalid": "state",
+        "aria-label": "structure",
+        "aria-orientation": "structure",
+        "aria-valuemax": "state",
+        "aria-valuemin": "state",
+        "aria-valuenow": "state",
+        "aria-valuetext": "state",
+        "data-channel": "props",
+        "data-color-picker-channel-slider-thumb": "props",
+        "data-disabled": "state",
+        "data-orientation": "props",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      },
+      "paint": {
+        "aria-orientation": "horizontal",
+        "role": "slider"
+      },
+      "id": "{{id}}:slider-thumb:{{channel}}"
+    },
+    "channelSliderValueText": {
+      "attrs": {
+        "data-channel": "props",
+        "data-color-picker-channel-slider-value-text": "props"
+      },
+      "id": "{{id}}:channel-slider-value-text:{{channel}}"
+    },
+    "channelInput": {
+      "attrs": {
+        "aria-invalid": "state",
+        "aria-label": "structure",
+        "autocomplete": "structure",
+        "data-channel": "props",
+        "data-color-picker-channel-input": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "max": "structure",
+        "min": "structure",
+        "readonly": "structure",
+        "spellcheck": "structure",
+        "step": "structure",
+        "style": "state",
+        "type": "structure",
+        "value": "structure"
+      },
+      "paint": {
+        "type": "number"
+      },
+      "id": "{{id}}:channel-input:{{channel}}:{{qualifier}}"
+    },
+    "transparencyGrid": {
+      "attrs": {
+        "data-color-picker-transparency-grid": "props",
+        "style": "state"
+      },
+      "id": "{{id}}:transparency-grid:{{variant}}"
+    },
+    "swatchGroup": {
+      "attrs": {
+        "data-color-picker-swatch-group": "props",
+        "role": "structure"
+      },
+      "paint": {
+        "role": "group"
+      },
+      "id": "{{id}}:swatch-group"
+    },
+    "swatchTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "aria-pressed": "state",
+        "data-color-picker-swatch-trigger": "props",
+        "data-disabled": "state",
+        "data-state": "state",
+        "data-value": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "style": "state",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:swatch-trigger:{{value}}"
+    },
+    "swatchIndicator": {
+      "attrs": {
+        "data-color-picker-swatch-indicator": "props",
+        "dir": "structure",
+        "hidden": "state"
+      },
+      "id": "{{id}}:swatch-indicator:{{value}}"
+    },
+    "swatch": {
+      "attrs": {
+        "data-color-picker-swatch": "props",
+        "data-state": "state",
+        "data-value": "props",
+        "dir": "structure",
+        "style": "state"
+      },
+      "id": "{{id}}:swatch:{{variant}}:{{value}}"
+    },
+    "eyeDropperTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-color-picker-eye-dropper-trigger": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-unsupported": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:eye-dropper-trigger"
+    },
+    "formatTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-color-picker-format-trigger": "props",
+        "dir": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:format-trigger"
+    },
+    "formatSelect": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-color-picker-format-select": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "value": "structure"
+      },
+      "id": "{{id}}:format-select"
+    },
+    "hiddenInput": {
+      "attrs": {
+        "data-color-picker-hidden-input": "props",
+        "disabled": "structure",
+        "id": "structure",
+        "name": "structure",
+        "readonly": "structure",
+        "required": "structure",
+        "style": "state",
+        "tabindex": "state",
+        "type": "structure",
+        "value": "structure"
+      },
+      "paint": {
+        "type": "text"
+      },
+      "id": "{{id}}:hidden-input"
+    }
+  },
+  "props": {
+    "closeOnSelect": {
+      "attr": "closeOnSelect",
+      "kind": "boolean",
+      "assign": "close_on_select",
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "format": {
+      "attr": "format",
+      "kind": "string",
+      "assign": "format",
+      "defaultAttr": "defaultFormat",
+      "control": true
+    },
+    "inline": {
+      "attr": "inline",
+      "kind": "boolean",
+      "assign": "inline",
+      "default": false
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "locale": {
+      "attr": "locale",
+      "kind": "string",
+      "assign": "locale"
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "open": {
+      "attr": "open",
+      "kind": "boolean",
+      "assign": "open",
+      "defaultAttr": "defaultOpen",
+      "control": true,
+      "default": false
+    },
+    "parentId": {
+      "attr": "parentId",
+      "kind": "string",
+      "assign": "parent_id"
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "required": {
+      "attr": "required",
+      "kind": "boolean",
+      "assign": "required",
+      "default": false
+    },
+    "value": {
+      "attr": "value",
+      "kind": "string",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    }
+  }
+}

@@ -18,9 +18,9 @@ defmodule Corex.MCP.ComponentDocsTest do
   end
 
   test "enrich/2 reports hidden moduledoc" do
-    spec = %{id: :anatomy, module: "Corex.RadioGroup.Anatomy", function_components: []}
+    spec = %{id: :connect, module: "Corex.RadioGroup.Connect", function_components: []}
 
-    enriched = ComponentDocs.enrich(spec, Corex.RadioGroup.Anatomy)
+    enriched = ComponentDocs.enrich(spec, Corex.RadioGroup.Connect)
 
     assert enriched.docs == nil
     assert enriched.docs_note =~ "hidden"

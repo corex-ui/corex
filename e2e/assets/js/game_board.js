@@ -426,7 +426,7 @@ const GameBoard = {
       const mod = cell.theme ? ` ui-${cell.theme}` : ""
       tile.className = PREVIEW_TILE + mod
 
-      const control = tile.querySelector('[data-part="control"]')
+      const control = tile.querySelector("[data-checkbox-control]")
       if (control) {
         control.setAttribute("data-state", cell.filled ? "checked" : "unchecked")
       }

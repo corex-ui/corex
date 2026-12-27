@@ -3,7 +3,6 @@ defmodule Corex.SliderTest do
   import Phoenix.Component
 
   alias Corex.Slider
-  alias Corex.Slider.Anatomy.Props
   alias Corex.Slider.Connect
 
   describe "slider/1" do
@@ -15,20 +14,20 @@ defmodule Corex.SliderTest do
           name: "volume"
         )
 
-      assert html =~ ~r/data-scope="slider"/
-      assert html =~ ~r/data-part="root"/
-      assert html =~ ~r/data-part="control"/
-      assert html =~ ~r/data-part="track"/
-      assert html =~ ~r/data-part="range"/
-      assert html =~ ~r/data-part="thumb"/
+      assert html =~ ~r/data-slider-/
+      assert html =~ ~r/data-slider-root/
+      assert html =~ ~r/data-slider-control/
+      assert html =~ ~r/data-slider-track/
+      assert html =~ ~r/data-slider-range/
+      assert html =~ ~r/data-slider-thumb/
       assert html =~ ~S(role="slider")
       assert html =~ ~S(aria-valuemin="0")
       assert html =~ ~S(aria-valuemax="100")
       assert html =~ ~S(aria-valuenow="30")
-      assert html =~ ~r/data-part="hidden-input"/
-      assert html =~ ~r/data-part="value-text"/
-      assert html =~ ~S(data-default-value="[30)
-      refute html =~ ~r/\bdata-value="/
+      assert html =~ ~r/data-slider-hidden-input/
+      assert html =~ ~r/data-slider-value-text/
+      assert html =~ ~S(data-value="[30)
+      refute html =~ ~r/\bdata-default-value="/
     end
 
     test "renders two thumbs for a range value" do
@@ -49,10 +48,10 @@ defmodule Corex.SliderTest do
   describe "slider_skeleton/1" do
     test "renders static parts" do
       html = render_component(&Slider.slider_skeleton/1, [])
-      assert html =~ ~r/data-scope="slider"/
-      assert html =~ ~r/data-part="root"/
-      assert html =~ ~r/data-part="track"/
-      assert html =~ ~r/data-part="marker-group"/
+      assert html =~ ~r/data-slider-/
+      assert html =~ ~r/data-slider-root/
+      assert html =~ ~r/data-slider-track/
+      assert html =~ ~r/data-slider-marker-group/
       assert html =~ ~r/data-loading/
     end
   end
@@ -133,7 +132,7 @@ defmodule Corex.SliderTest do
           %{}
         )
 
-      refute html =~ ~S(data-part="marker-group")
+      refute html =~ ~S(data-slider-marker-group)
     end
 
     test "renders with all attributes and markers" do
@@ -171,8 +170,8 @@ defmodule Corex.SliderTest do
       assert html =~ "data-disabled"
       assert html =~ "data-invalid"
       assert html =~ "data-step=\"5\""
-      assert html =~ "data-part=\"marker-group\""
-      assert html =~ "data-part=\"marker\""
+      assert html =~ "data-slider-marker-group"
+      assert html =~ "data-slider-marker"
 
       doc =
         case Floki.parse_document(html) do
@@ -180,8 +179,8 @@ defmodule Corex.SliderTest do
           {:error, reason} -> flunk("failed to parse slider HTML: #{inspect(reason)}")
         end
 
-      assert Floki.find(doc, ~S([data-part="control"] [data-part="marker-group"])) == []
-      assert [_] = Floki.find(doc, ~S([data-part="root"] > [data-part="marker-group"]))
+      assert Floki.find(doc, ~S([data-slider-control] [data-slider-marker-group])) == []
+      assert [_] = Floki.find(doc, ~S([data-slider-root] > [data-slider-marker-group]))
     end
   end
 
@@ -200,9 +199,9 @@ defmodule Corex.SliderTest do
           read_only: false
         })
 
-      assert result["id"] == "slider:test-slider"
-      assert result["data-scope"] == "slider"
-      assert result["data-part"] == "root"
+      assert result["id"] == "test-slider:root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-slider-root"] != nil
     end
 
     test "computes range offsets for a single thumb" do
@@ -260,16 +259,16 @@ defmodule Corex.SliderTest do
           read_only: false
         })
 
-      assert result["id"] == "slider:test-slider:label"
-      assert result["data-part"] == "label"
-      assert result["for"] == "slider:test-slider:input:0"
+      assert result["id"] == "test-slider:label"
+      assert result["data-slider-label"] != nil
+      assert result["for"] == "test-slider:input:0"
     end
   end
 
   describe "Connect.props/1" do
     test "maps flags and step to default value dataset" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "s",
           step: 5,
           disabled: true,
@@ -287,8 +286,8 @@ defmodule Corex.SliderTest do
       assert m["data-readonly"] == ""
       assert m["data-invalid"] == ""
       assert m["data-range"] == nil
-      assert m["data-default-value"] == "[30]"
-      assert m["data-value"] == nil
+      assert m["data-value"] == "[30]"
+      assert m["data-default-value"] == nil
       assert m["data-on-value-change"] == "a"
       assert m["data-orientation"] == "horizontal"
       assert m["data-submit-name"] == "volume"
@@ -296,7 +295,7 @@ defmodule Corex.SliderTest do
 
     test "sets data-range for multi-thumb values" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "s",
           value: [20, 80],
           min: 0,
@@ -319,12 +318,12 @@ defmodule Corex.SliderTest do
       }
 
       c = Connect.control(base)
-      assert c["data-part"] == "control"
-      assert c["id"] == "slider:x:control"
+      assert c["data-slider-control"] != nil
+      assert c["id"] == "x:control"
 
       t = Connect.thumb(Map.merge(base, %{index: 0, value: 30, min: 0, max: 100}))
-      assert t["data-part"] == "thumb"
-      assert t["id"] == "slider:x:thumb:0"
+      assert t["data-slider-thumb"] != nil
+      assert t["id"] == "x:thumb:0"
       assert t["data-index"] == "0"
       assert t["role"] == "slider"
       assert t["aria-valuemin"] == "0"
@@ -349,24 +348,24 @@ defmodule Corex.SliderTest do
       assert m["type"] == "hidden"
       assert m["name"] == "volume"
       assert m["value"] == "45"
-      assert m["id"] == "slider:x:input:0"
+      assert m["id"] == "x:input:0"
     end
   end
 
   describe "Connect.value_text/1 and Connect.marker_group/1" do
     test "returns value_text and marker_group" do
       vt = Connect.value_text(%{id: "x", dir: "ltr", value: [0], orientation: "horizontal"})
-      assert vt["data-part"] == "value-text"
+      assert vt["data-slider-value-text"] != nil
 
       mg = Connect.marker_group(%{id: "x", dir: "ltr", orientation: "horizontal"})
-      assert mg["data-part"] == "marker-group"
-      assert mg["id"] == "slider:x:marker-group"
+      assert mg["data-slider-marker-group"] != nil
+      assert mg["id"] == "x:marker-group"
     end
   end
 
   describe "Connect.value/1" do
     test "returns value part" do
-      assert Connect.value(%{})["data-part"] == "value"
+      assert Connect.value(%{})["data-slider-value"] != nil
     end
   end
 

@@ -166,6 +166,9 @@ jobs:
       - name: TypeScript — Zag.js lockstep
         run: pnpm run check:zag
 
+      - name: TypeScript — component specs
+        run: pnpm run check:spec
+
       - name: TypeScript — typecheck
         run: pnpm run typecheck
 
@@ -258,6 +261,9 @@ jobs:
       - name: Install JavaScript dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Component specs match Zag
+        run: pnpm run check:spec
+
       - name: Vitest — hooks and components
         run: pnpm test
 
@@ -338,13 +344,11 @@ jobs:
           test "$COREX_V" = "$PKG_V" && test "$COREX_V" = "$INST_V" && test "$COREX_V" = "$DESIGN_V" && test "$COREX_V" = "$MCP_V"
 
       - name: Set up pnpm
-        if: matrix.coveralls
         uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1
         with:
           version: 10.33.0
 
       - name: Set up Node.js
-        if: matrix.coveralls
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "24"
@@ -352,7 +356,6 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
 
       - name: Install JavaScript dependencies
-        if: matrix.coveralls
         run: pnpm install --frozen-lockfile
 
       - name: Run tests and post coverage to Coveralls

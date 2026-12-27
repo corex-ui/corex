@@ -60,7 +60,7 @@ defmodule E2eWeb.SelectModel do
     click(
       session,
       css(
-        ~s|section##{section_dom_id} [phx-hook="Select"] [data-scope="select"][data-part="trigger"]|,
+        ~s|section##{section_dom_id} [phx-hook="Select"] [data-select-trigger]|,
         visible: :any
       )
     )
@@ -74,7 +74,7 @@ defmodule E2eWeb.SelectModel do
     click(
       session,
       css(
-        ~s|##{host_dom_id}[phx-hook="Select"] [data-scope="select"][data-part="trigger"]|,
+        ~s|##{host_dom_id}[phx-hook="Select"] [data-select-trigger]|,
         visible: :any
       )
     )
@@ -95,14 +95,14 @@ defmodule E2eWeb.SelectModel do
 
     item_query =
       css(
-        ~s|section##{section_dom_id} [phx-hook="Select"] [data-scope="select"][data-part="item"][data-value="#{value}"]:not([data-template])|,
+        ~s|section##{section_dom_id} [phx-hook="Select"] [data-select-item][data-value="#{value}"]:not([data-template])|,
         visible: :any
       )
 
     session = wait_for_has(session, item_query, timeout: timeout)
 
     item_sel =
-      ~s|[data-scope="select"][data-part="item"][data-value="#{value}"]:not([data-template])|
+      ~s|[data-select-item][data-value="#{value}"]:not([data-template])|
 
     _ =
       execute_script(
@@ -116,7 +116,7 @@ defmodule E2eWeb.SelectModel do
           const item = root.querySelector(#{Jason.encode!(item_sel)});
           if (!item) return;
           item.scrollIntoView({block: 'center'});
-          const text = item.querySelector('[data-part="item-text"]');
+          const text = item.querySelector('[data-select-item-text]');
           (text || item).click();
         })();
         """,
@@ -139,14 +139,14 @@ defmodule E2eWeb.SelectModel do
 
     item_query =
       css(
-        ~s|##{host_dom_id} [data-scope="select"][data-part="item"][data-value="#{value}"]:not([data-template])|,
+        ~s|##{host_dom_id} [data-select-item][data-value="#{value}"]:not([data-template])|,
         visible: :any
       )
 
     session = wait_for_has(session, item_query, timeout: timeout)
 
     item_sel =
-      ~s|[data-scope="select"][data-part="item"][data-value="#{value}"]:not([data-template])|
+      ~s|[data-select-item][data-value="#{value}"]:not([data-template])|
 
     _ =
       execute_script(
@@ -159,7 +159,7 @@ defmodule E2eWeb.SelectModel do
           const item = root.querySelector(#{Jason.encode!(item_sel)});
           if (!item) return;
           item.scrollIntoView({block: 'center'});
-          const text = item.querySelector('[data-part="item-text"]');
+          const text = item.querySelector('[data-select-item-text]');
           (text || item).click();
         })();
         """,
@@ -185,8 +185,14 @@ defmodule E2eWeb.SelectModel do
         session,
         """
         const root = document.querySelector(arguments[0]);
+        const select = root?.querySelector('[data-select-hidden-select]');
+        if (select) {
+          return Array.from(select.selectedOptions)
+            .map((option) => option.value)
+            .filter(Boolean)
+            .join(",");
+        }
         const input =
-          root?.querySelector('[data-part="value-input"]') ||
           root?.querySelector('input[type="text"][hidden]') ||
           root?.querySelector('input');
         return input?.value ?? "";
@@ -249,7 +255,7 @@ defmodule E2eWeb.SelectModel do
         session
       end
 
-    click(session, css("##{form_id} [data-scope='select'][data-part='trigger']"))
+    click(session, css("##{form_id} [data-select-trigger]"))
   end
 
   def submit_form(session, mode \\ :static, form \\ :phoenix) do
@@ -287,11 +293,11 @@ defmodule E2eWeb.SelectModel do
   end
 
   def select_events_server_log_has_row?(session) do
-    has?(session, css("#select-events-log-server tr[data-part='row']"))
+    has?(session, css("#select-events-log-server tr[data-data-table-row]"))
   end
 
   def select_events_client_log_has_row?(session) do
-    has?(session, css("#select-events-log-client tr[data-part='row']"))
+    has?(session, css("#select-events-log-client tr[data-data-table-row]"))
   end
 
   def events_log_text(session, log_dom_id) when is_binary(log_dom_id) do
@@ -322,13 +328,13 @@ defmodule E2eWeb.SelectModel do
   def click_select_trigger(session) do
     session
     |> assert_has(css("[phx-hook='Select']:not([data-loading])"))
-    |> click(css("[data-scope='select'][data-part='trigger']"))
+    |> click(css("[data-select-trigger]"))
   end
 
   def select_item(session, value) when is_binary(value) do
     session
-    |> assert_has(css(~S([data-scope='select'][data-part='content'][data-state='open'])))
-    |> click(css("[data-scope='select'][data-part='item'][data-value='#{value}']"))
+    |> assert_has(css(~S([data-select-content][data-state='open'])))
+    |> click(css("[data-select-item][data-value='#{value}']"))
   end
 
   def set_select_value(session, id, value) do
@@ -338,8 +344,8 @@ defmodule E2eWeb.SelectModel do
 
   defp safe_dom_token?(token), do: String.match?(token, ~r/^[a-zA-Z0-9_-]+$/) and token != ""
 
-  def trigger_id(host_dom_id), do: "select:#{host_dom_id}:trigger"
-  def content_id(host_dom_id), do: "select:#{host_dom_id}:content"
+  def trigger_id(host_dom_id), do: "#{host_dom_id}:trigger"
+  def content_id(host_dom_id), do: "#{host_dom_id}:content"
 
   def focus_trigger(session, host_dom_id) when is_binary(host_dom_id) do
     tid = trigger_id(host_dom_id)
@@ -367,7 +373,7 @@ defmodule E2eWeb.SelectModel do
       """
       const section = document.getElementById('#{section_dom_id}');
       const trigger = section && section.querySelector(
-        '[data-scope="select"][data-part="trigger"]'
+        '[data-select-trigger]'
       );
       if (trigger) trigger.focus();
       return !!(trigger && document.activeElement === trigger);
@@ -405,7 +411,7 @@ defmodule E2eWeb.SelectModel do
     has?(
       session,
       css(
-        ~s|section##{section_dom_id} [data-scope="select"][data-part="content"][data-state="open"]|,
+        ~s|section##{section_dom_id} [data-select-content][data-state="open"]|,
         visible: :any
       )
     )
@@ -419,7 +425,7 @@ defmodule E2eWeb.SelectModel do
       const root = document.getElementById('#{host_dom_id}');
       if (!root) return false;
       const item = root.querySelector(
-        '[data-scope="select"][data-part="item"][data-value="#{value}"][data-highlighted]'
+        '[data-select-item][data-value="#{value}"][data-highlighted]'
       );
       return !!item;
       """,
@@ -439,7 +445,7 @@ defmodule E2eWeb.SelectModel do
       const section = document.getElementById('#{section_dom_id}');
       if (!section) return false;
       const item = section.querySelector(
-        '[data-scope="select"][data-part="item"][data-value="#{value}"][data-highlighted]'
+        '[data-select-item][data-value="#{value}"][data-highlighted]'
       );
       return !!item;
       """,
@@ -465,8 +471,11 @@ defmodule E2eWeb.SelectModel do
     tid = trigger_id(host_dom_id)
     cid = content_id(host_dom_id)
     trigger = find(session, css(~s|[id="#{tid}"]|, visible: :any))
-    controls = Wallaby.Element.attr(trigger, "aria-controls")
-    assert controls == cid
+    controls = Wallaby.Element.attr(trigger, "aria-controls") || ""
+
+    assert cid in String.split(controls),
+           "expected aria-controls to include #{cid}, got: #{inspect(controls)}"
+
     session
   end
 

@@ -10,7 +10,7 @@ defmodule E2eWeb.DialogTest do
   | api | set_open x3 (binding, JS, server), assert open state |
   | events | server log + client log grow, mention open value |
   | playground | hook mounts |
-  | patterns | controlled open, alert focus trap |
+  | patterns | open, alert focus trap |
   """
 
   use ExUnit.Case, async: false
@@ -163,7 +163,7 @@ defmodule E2eWeb.DialogTest do
     feature "alert  -  trigger receives final focus after close", %{session: session} do
       host = "patterns-dialog-alert"
       cancel_id = "patterns-dialog-alert-cancel"
-      trigger_id = "dialog:patterns-dialog-alert:trigger"
+      trigger_id = "patterns-dialog-alert:trigger"
 
       session =
         session

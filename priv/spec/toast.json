@@ -1,0 +1,165 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "toast",
+  "package": "@zag-js/toast",
+  "generated": true,
+  "parts": {
+    "group": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-align": "props",
+        "data-placement": "state",
+        "data-side": "props",
+        "data-toast-group": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "region"
+      },
+      "id": "{{id}}:group"
+    },
+    "root": {
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-align": "props",
+        "data-placement": "state",
+        "data-sibling": "props",
+        "data-side": "props",
+        "data-stack": "props",
+        "data-state": "state",
+        "data-toast-root": "props",
+        "data-type": "props",
+        "dir": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "group"
+      },
+      "id": "{{id}}:root"
+    },
+    "content": {
+      "attrs": {
+        "data-sibling": "props",
+        "data-stack": "props",
+        "data-state": "state",
+        "data-toast-content": "props"
+      },
+      "id": "{{id}}:content"
+    },
+    "title": {
+      "attrs": {
+        "data-toast-title": "props",
+        "id": "structure"
+      },
+      "id": "{{id}}:title"
+    },
+    "description": {
+      "attrs": {
+        "data-toast-description": "props",
+        "id": "structure"
+      },
+      "id": "{{id}}:description"
+    },
+    "actionTrigger": {
+      "attrs": {
+        "data-toast-action-trigger": "props",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:action-trigger"
+    },
+    "closeTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-toast-close-trigger": "props",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:close-trigger"
+    }
+  },
+  "props": {
+    "announce": {
+      "attr": "announce",
+      "kind": "string",
+      "assign": "announce"
+    },
+    "closable": {
+      "attr": "closable",
+      "kind": "boolean",
+      "assign": "closable",
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "duration": {
+      "attr": "duration",
+      "kind": "number",
+      "assign": "duration",
+      "default": 0
+    },
+    "gap": {
+      "attr": "gap",
+      "kind": "number",
+      "assign": "gap",
+      "default": 0
+    },
+    "index": {
+      "attr": "index",
+      "kind": "number",
+      "assign": "index",
+      "default": 0
+    },
+    "priority": {
+      "attr": "priority",
+      "kind": "number",
+      "assign": "priority",
+      "default": 0
+    },
+    "removeDelay": {
+      "attr": "removeDelay",
+      "kind": "number",
+      "assign": "remove_delay",
+      "default": 0
+    }
+  },
+  "commands": {
+    "create": {
+      "api": "create",
+      "payload": [
+        "toast"
+      ]
+    },
+    "update": {
+      "api": "update",
+      "payload": [
+        "toast"
+      ]
+    },
+    "remove": {
+      "api": "remove",
+      "payload": [
+        "id"
+      ]
+    },
+    "dismiss": {
+      "api": "dismiss",
+      "payload": [
+        "id"
+      ]
+    }
+  }
+}

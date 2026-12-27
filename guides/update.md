@@ -7,7 +7,7 @@ How to pull a newer Corex release into your app and refresh design assets.
 In `mix.exs`:
 
 ```elixir
-{:corex, "~> 0.2.0"}
+{:corex, "~> 0.3.0"}
 ```
 
 `~> 0.2.0` keeps you on **0.2.x**. Then:
@@ -41,7 +41,7 @@ Design and MCP are separate Hex packages (they no longer ship inside `corex`).
 **Design** (tokens, themes, component CSS):
 
 ```elixir
-{:corex_design, "~> 0.2", runtime: false}
+{:corex_design, "~> 0.3", runtime: false}
 ```
 
 Do not add `:corex_design` to `compilers`. Design CSS is an asset step: add `"corex.design.build"` to `assets.build` / `assets.deploy` (see [Manual installation](manual_installation.html)). If an earlier 0.2.x scaffold put `:corex_design` in `compilers`, remove it. After that, `mix compile` no longer regenerates `assets/corex/` — re-run `mix corex.design.build` (or `mix assets.build`) when config or tokens change.
@@ -51,7 +51,7 @@ Do not add `:corex_design` to `compilers`. Design CSS is an asset step: add `"co
 **MCP** (AI discovery; never enable in `:prod`):
 
 ```elixir
-{:corex_mcp, "~> 0.2", only: [:dev, :test]}
+{:corex_mcp, "~> 0.3", only: [:dev, :test]}
 ```
 
 Keep `plug Corex.MCP` on the endpoint. Move any `config :corex, mcp_*` / MCP `debug` settings to `config :corex_mcp` (`mcp_root`, `mcp_verbose_errors`, `debug`). See [MCP](MCP.html).
@@ -129,7 +129,7 @@ Axes: **semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`
 ### Forms
 
 - Form components require an explicit **`id`** when you do not pass **`field`**. Prefer `field={@form[:name]}` with Ecto + `to_form/1` so ids stay stable across LiveView patches.
-- Non-form hook hosts may still omit `:id` (derived from `:name` or a random prefix). Pass a stable `:id` when using `controlled` or server `on_*` handlers.
+- Hook hosts require a stable `:id` unless `field` is set. Pass that id when using server `on_*` handlers or the imperative API.
 - `field={@form[:name]}` no longer sets `invalid` by default. Pass `auto_invalid` for alert borders from visible errors, or set `invalid={true}` / `invalid={false}` explicitly (explicit wins).
 
 ```heex
@@ -151,7 +151,7 @@ Multi-select values (select, combobox, listbox, tags, pin, date-picker ranges, a
 | toast payload / detail `groupId` | `group_id` |
 | `toggle-group_set_value` | `toggle_group_set_value` |
 | marquee push `%{marquee_id: …}` | `%{id: …}` |
-| pagination `<:prev>` / `<:next>` | `<:prev_trigger>` / `<:next_trigger>` |
+| pagination `<:prev>` / `<:next>` | `<:previous_trigger>` / `<:next_trigger>` |
 | color_picker `label="…"` | `<:label>…</:label>` |
 | `file_upload_live` `field={:name}` | `upload_name={:name}` |
 | combobox / color_picker `positioning` as `:map` | `Corex.Positioning` |

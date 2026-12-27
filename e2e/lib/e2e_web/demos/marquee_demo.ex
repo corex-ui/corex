@@ -15,7 +15,7 @@ defmodule E2eWeb.Demos.MarqueeDemo do
 
   def anatomy_minimal_code do
     ~S"""
-    <.marquee
+    <.marquee id="marquee-1"
       class="marquee"
       items={[
         %{name: "Apple", logo: "🍎"},
@@ -58,7 +58,7 @@ defmodule E2eWeb.Demos.MarqueeDemo do
 
   def anatomy_custom_slots_code do
     ~S"""
-    <.marquee
+    <.marquee id="marquee-2"
       class="marquee"
       items={[
         %{name: "Home", icon: "hero-home"},
@@ -103,7 +103,7 @@ defmodule E2eWeb.Demos.MarqueeDemo do
 
   def anatomy_with_images_code do
     ~S"""
-    <.marquee
+    <.marquee id="marquee-3"
       class="marquee"
       items={[
         %{name: "Elixir", img: "/images/tech/elixir.svg"},
@@ -294,337 +294,9 @@ defmodule E2eWeb.Demos.MarqueeDemo do
     """
   end
 
-  def api_pause_client_binding_code do
-    """
-    <div class="flex flex-wrap items-center gap-space">
-      <.action phx-click={Corex.Marquee.pause("api-pause-client")} class="button ui-size-sm">
-        Pause
-      </.action>
-    </div>
-
-    #{api_marquee_snippet("api-pause-client")}
-    """
-  end
-
-  def api_pause_client_binding_example(assigns) do
-    ~H"""
-    <div class="flex flex-wrap items-center gap-space">
-      <.action phx-click={Corex.Marquee.pause("api-pause-client")} class="button ui-size-sm">
-        Pause
-      </.action>
-    </div>
-
-    <.marquee_api_fixture id="api-pause-client" items={api_demo_items()} />
-    """
-  end
-
-  def api_pause_client_js_heex do
-    """
-    <div class="flex flex-wrap items-center gap-space">
-      <button type="button" id="api-pause-js-btn" class="button ui-size-sm">Pause</button>
-    </div>
-
-    <script :type={Phoenix.LiveView.ColocatedHook} name=".MarqueeApiPauseJs">
-      export default {
-        mounted() {
-          const root = document.getElementById("api-pause-js")
-          document.getElementById("api-pause-js-btn")?.addEventListener("click", () => {
-            root?.dispatchEvent(new CustomEvent("corex:marquee:pause", { bubbles: false }))
-          })
-        },
-      }
-    </script>
-
-    #{api_marquee_snippet("api-pause-js")}
-    """
-  end
-
-  def api_pause_client_js_js do
-    """
-    const el = document.getElementById("api-pause-js");
-    el?.dispatchEvent(new CustomEvent("corex:marquee:pause", { bubbles: false }));
-    """
-  end
-
-  def api_pause_client_js_ts do
-    """
-    const el: HTMLElement | null = document.getElementById("api-pause-js");
-    el?.dispatchEvent(new CustomEvent("corex:marquee:pause", { bubbles: false }));
-    """
-  end
-
-  def api_pause_client_js_example(assigns) do
-    ~H"""
-    <div class="flex flex-wrap items-center gap-space">
-      <button type="button" id="api-pause-js-btn" class="button ui-size-sm">Pause</button>
-    </div>
-
-    <script :type={Phoenix.LiveView.ColocatedHook} name=".MarqueeApiPauseJs">
-      export default {
-        mounted() {
-          const root = document.getElementById("api-pause-js")
-          document.getElementById("api-pause-js-btn")?.addEventListener("click", () => {
-            root?.dispatchEvent(new CustomEvent("corex:marquee:pause", { bubbles: false }))
-          })
-        },
-      }
-    </script>
-
-    <.marquee_api_fixture id="api-pause-js" items={api_demo_items()} />
-    """
-  end
-
-  def api_pause_server_heex do
-    """
-    <div class="flex flex-wrap items-center gap-space">
-      <.action phx-click="marquee_api_server_pause" class="button ui-size-sm">Pause</.action>
-    </div>
-
-    #{api_marquee_snippet("api-pause-server")}
-    """
-  end
-
-  def api_pause_server_elixir do
-    ~S"""
-    def handle_event("marquee_api_server_pause", _, socket) do
-      {:noreply, Corex.Marquee.pause(socket, "api-pause-server")}
-    end
-    """
-  end
-
-  def api_pause_server_example(assigns) do
-    ~H"""
-    <div class="flex flex-wrap items-center gap-space">
-      <.action phx-click="marquee_api_server_pause" class="button ui-size-sm">Pause</.action>
-    </div>
-
-    <.marquee_api_fixture id="api-pause-server" items={api_demo_items()} />
-    """
-  end
-
-  def api_resume_client_binding_code do
-    """
-    <div class="flex flex-wrap items-center gap-space">
-      <.action phx-click={Corex.Marquee.resume("api-resume-client")} class="button ui-size-sm">
-        Resume
-      </.action>
-    </div>
-
-    #{api_marquee_snippet("api-resume-client")}
-    """
-  end
-
-  def api_resume_client_binding_example(assigns) do
-    ~H"""
-    <div class="flex flex-wrap items-center gap-space">
-      <.action phx-click={Corex.Marquee.resume("api-resume-client")} class="button ui-size-sm">
-        Resume
-      </.action>
-    </div>
-
-    <.marquee_api_fixture id="api-resume-client" items={api_demo_items()} />
-    """
-  end
-
-  def api_resume_client_js_heex do
-    """
-    <div class="flex flex-wrap items-center gap-space">
-      <button type="button" id="api-resume-js-btn" class="button ui-size-sm">Resume</button>
-    </div>
-
-    <script :type={Phoenix.LiveView.ColocatedHook} name=".MarqueeApiResumeJs">
-      export default {
-        mounted() {
-          const root = document.getElementById("api-resume-js")
-          document.getElementById("api-resume-js-btn")?.addEventListener("click", () => {
-            root?.dispatchEvent(new CustomEvent("corex:marquee:resume", { bubbles: false }))
-          })
-        },
-      }
-    </script>
-
-    #{api_marquee_snippet("api-resume-js")}
-    """
-  end
-
-  def api_resume_client_js_js do
-    """
-    const el = document.getElementById("api-resume-js");
-    el?.dispatchEvent(new CustomEvent("corex:marquee:resume", { bubbles: false }));
-    """
-  end
-
-  def api_resume_client_js_ts do
-    """
-    const el: HTMLElement | null = document.getElementById("api-resume-js");
-    el?.dispatchEvent(new CustomEvent("corex:marquee:resume", { bubbles: false }));
-    """
-  end
-
-  def api_resume_client_js_example(assigns) do
-    ~H"""
-    <div class="flex flex-wrap items-center gap-space">
-      <button type="button" id="api-resume-js-btn" class="button ui-size-sm">Resume</button>
-    </div>
-
-    <script :type={Phoenix.LiveView.ColocatedHook} name=".MarqueeApiResumeJs">
-      export default {
-        mounted() {
-          const root = document.getElementById("api-resume-js")
-          document.getElementById("api-resume-js-btn")?.addEventListener("click", () => {
-            root?.dispatchEvent(new CustomEvent("corex:marquee:resume", { bubbles: false }))
-          })
-        },
-      }
-    </script>
-
-    <.marquee_api_fixture id="api-resume-js" items={api_demo_items()} />
-    """
-  end
-
-  def api_resume_server_heex do
-    """
-    <div class="flex flex-wrap items-center gap-space">
-      <.action phx-click="marquee_api_server_resume" class="button ui-size-sm">Resume</.action>
-    </div>
-
-    #{api_marquee_snippet("api-resume-server")}
-    """
-  end
-
-  def api_resume_server_elixir do
-    ~S"""
-    def handle_event("marquee_api_server_resume", _, socket) do
-      {:noreply, Corex.Marquee.resume(socket, "api-resume-server")}
-    end
-    """
-  end
-
-  def api_resume_server_example(assigns) do
-    ~H"""
-    <div class="flex flex-wrap items-center gap-space">
-      <.action phx-click="marquee_api_server_resume" class="button ui-size-sm">Resume</.action>
-    </div>
-
-    <.marquee_api_fixture id="api-resume-server" items={api_demo_items()} />
-    """
-  end
-
-  def api_toggle_client_binding_code do
-    """
-    <div class="flex flex-wrap items-center gap-space">
-      <.action phx-click={Corex.Marquee.toggle_pause("api-toggle-client")} class="button ui-size-sm">
-        Toggle pause
-      </.action>
-    </div>
-
-    #{api_marquee_snippet("api-toggle-client")}
-    """
-  end
-
-  def api_toggle_client_binding_example(assigns) do
-    ~H"""
-    <div class="flex flex-wrap items-center gap-space">
-      <.action phx-click={Corex.Marquee.toggle_pause("api-toggle-client")} class="button ui-size-sm">
-        Toggle pause
-      </.action>
-    </div>
-
-    <.marquee_api_fixture id="api-toggle-client" items={api_demo_items()} />
-    """
-  end
-
-  def api_toggle_client_js_heex do
-    """
-    <div class="flex flex-wrap items-center gap-space">
-      <button type="button" id="api-toggle-js-btn" class="button ui-size-sm">Toggle pause</button>
-    </div>
-
-    <script :type={Phoenix.LiveView.ColocatedHook} name=".MarqueeApiToggleJs">
-      export default {
-        mounted() {
-          const root = document.getElementById("api-toggle-js")
-          document.getElementById("api-toggle-js-btn")?.addEventListener("click", () => {
-            root?.dispatchEvent(new CustomEvent("corex:marquee:toggle-pause", { bubbles: false }))
-          })
-        },
-      }
-    </script>
-
-    #{api_marquee_snippet("api-toggle-js")}
-    """
-  end
-
-  def api_toggle_client_js_js do
-    """
-    const el = document.getElementById("api-toggle-js");
-    el?.dispatchEvent(new CustomEvent("corex:marquee:toggle-pause", { bubbles: false }));
-    """
-  end
-
-  def api_toggle_client_js_ts do
-    """
-    const el: HTMLElement | null = document.getElementById("api-toggle-js");
-    el?.dispatchEvent(new CustomEvent("corex:marquee:toggle-pause", { bubbles: false }));
-    """
-  end
-
-  def api_toggle_client_js_example(assigns) do
-    ~H"""
-    <div class="flex flex-wrap items-center gap-space">
-      <button type="button" id="api-toggle-js-btn" class="button ui-size-sm">Toggle pause</button>
-    </div>
-
-    <script :type={Phoenix.LiveView.ColocatedHook} name=".MarqueeApiToggleJs">
-      export default {
-        mounted() {
-          const root = document.getElementById("api-toggle-js")
-          document.getElementById("api-toggle-js-btn")?.addEventListener("click", () => {
-            root?.dispatchEvent(new CustomEvent("corex:marquee:toggle-pause", { bubbles: false }))
-          })
-        },
-      }
-    </script>
-
-    <.marquee_api_fixture id="api-toggle-js" items={api_demo_items()} />
-    """
-  end
-
-  def api_toggle_server_heex do
-    """
-    <div class="flex flex-wrap items-center gap-space">
-      <.action phx-click="marquee_api_server_toggle_pause" class="button ui-size-sm">
-        Toggle pause
-      </.action>
-    </div>
-
-    #{api_marquee_snippet("api-toggle-server")}
-    """
-  end
-
-  def api_toggle_server_elixir do
-    ~S"""
-    def handle_event("marquee_api_server_toggle_pause", _, socket) do
-      {:noreply, Corex.Marquee.toggle_pause(socket, "api-toggle-server")}
-    end
-    """
-  end
-
-  def api_toggle_server_example(assigns) do
-    ~H"""
-    <div class="flex flex-wrap items-center gap-space">
-      <.action phx-click="marquee_api_server_toggle_pause" class="button ui-size-sm">
-        Toggle pause
-      </.action>
-    </div>
-
-    <.marquee_api_fixture id="api-toggle-server" items={api_demo_items()} />
-    """
-  end
-
   def events_server_heex do
     ~S"""
-    <.marquee
+    <.marquee id="marquee-4"
       class="marquee"
       on_pause_change="pause_changed"
       on_loop_complete="loop_complete"
@@ -765,16 +437,16 @@ defmodule E2eWeb.Demos.MarqueeDemo do
     slot = styling_marquee_slot()
 
     """
-    <.marquee class="marquee ui-size-sm" #{items} duration={20} spacing="2rem" pause_on_interaction>
+    <.marquee id="marquee-5" class="marquee ui-size-sm" #{items} duration={20} spacing="2rem" pause_on_interaction>
     #{slot}
     </.marquee>
-    <.marquee class="marquee ui-size-md" #{items} duration={20} spacing="2rem" pause_on_interaction>
+    <.marquee id="marquee-6" class="marquee ui-size-md" #{items} duration={20} spacing="2rem" pause_on_interaction>
     #{slot}
     </.marquee>
-    <.marquee class="marquee ui-size-lg" #{items} duration={20} spacing="2rem" pause_on_interaction>
+    <.marquee id="marquee-7" class="marquee ui-size-lg" #{items} duration={20} spacing="2rem" pause_on_interaction>
     #{slot}
     </.marquee>
-    <.marquee class="marquee ui-size-xl" #{items} duration={20} spacing="2rem" pause_on_interaction>
+    <.marquee id="marquee-8" class="marquee ui-size-xl" #{items} duration={20} spacing="2rem" pause_on_interaction>
     #{slot}
     </.marquee>
     """
@@ -852,7 +524,7 @@ defmodule E2eWeb.Demos.MarqueeDemo do
       class = DemoScales.join_modifiers("marquee", modifier)
 
       """
-      <.marquee class="#{class}" #{items} duration={20} spacing="2rem" pause_on_interaction>
+      <.marquee id="marquee-9" class="#{class}" #{items} duration={20} spacing="2rem" pause_on_interaction>
       #{slot}
       </.marquee>
       """

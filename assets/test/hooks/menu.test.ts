@@ -118,7 +118,7 @@ describe("Menu hook lifecycle", () => {
     callHookMounted(MenuHook, hook);
     const setOpenSpy = vi.spyOn(hook.menu!.api, "setOpen");
     const setOpenHandler = hook.handleEvent.mock.calls.find(
-      ([event]) => event === "menu_set_open"
+      ([event]) => event === "corex:menu:set-open"
     )?.[1];
     expect(setOpenHandler).toBeDefined();
 
@@ -132,44 +132,13 @@ describe("Menu hook lifecycle", () => {
     setOpenSpy.mockRestore();
   });
 
-  it("menu_open requires matching id and includes it in the response", () => {
-    const el = document.createElement("div");
-    el.id = "menu:menu-api-server";
-    el.setAttribute("phx-hook", "Menu");
-    document.body.appendChild(el);
-
-    const { hook } = mockHookContext(el, {
-      connected: false,
-      overrides: {
-        menu: undefined as MenuComponent | undefined,
-        handlers: [] as CallbackRef[],
-      },
-    });
-
-    callHookMounted(MenuHook, hook);
-    const openHandler = hook.handleEvent.mock.calls.find(([event]) => event === "menu_open")?.[1];
-    expect(openHandler).toBeDefined();
-
-    openHandler!({});
-    openHandler!({ id: "other-menu" });
-    expect(hook.pushEvent).not.toHaveBeenCalledWith("menu_open_response", expect.anything());
-
-    openHandler!({ id: "menu-api-server" });
-    expect(hook.pushEvent).toHaveBeenCalledWith("menu_open_response", {
-      id: "menu-api-server",
-      open: expect.any(Boolean),
-    });
-
-    callHookDestroyed(MenuHook, hook);
-  });
-
   it("updated re-syncs trigger aria-disabled when native disabled toggles", () => {
     const el = menuTree();
     el.id = "menu:menu-playground";
     el.setAttribute("phx-hook", "Menu");
     document.body.appendChild(el);
 
-    const trigger = el.querySelector<HTMLElement>('[data-part="trigger"]')!;
+    const trigger = el.querySelector<HTMLElement>("[data-menu-trigger]")!;
     const { hook } = mockHookContext(el, {
       connected: false,
       overrides: {

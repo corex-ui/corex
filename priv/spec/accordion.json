@@ -1,0 +1,153 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "accordion",
+  "package": "@zag-js/accordion",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-accordion-root": "props",
+        "data-orientation": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:root"
+    },
+    "item": {
+      "attrs": {
+        "data-accordion-item": "props",
+        "data-disabled": "state",
+        "data-orientation": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "id": "structure"
+      },
+      "id": "{{id}}:item:{{value}}"
+    },
+    "itemHeader": {
+      "attrs": {
+        "data-accordion-item-header": "props",
+        "data-disabled": "state",
+        "data-orientation": "props",
+        "data-state": "state",
+        "dir": "structure"
+      },
+      "id": "{{id}}:item-header:{{value}}"
+    },
+    "itemTrigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-expanded": "state",
+        "data-accordion-item-trigger": "props",
+        "data-controls": "props",
+        "data-orientation": "props",
+        "data-state": "state",
+        "data-value": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "aria-expanded": "false",
+        "type": "button"
+      },
+      "id": "{{id}}:trigger:{{value}}"
+    },
+    "itemContent": {
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-accordion-item-content": "props",
+        "data-disabled": "state",
+        "data-orientation": "props",
+        "data-state": "state",
+        "data-value": "props",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure"
+      },
+      "paint": {
+        "role": "region"
+      },
+      "id": "{{id}}:content:{{value}}"
+    },
+    "itemIndicator": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-accordion-item-indicator": "props",
+        "data-disabled": "state",
+        "data-orientation": "props",
+        "data-state": "state",
+        "dir": "structure"
+      },
+      "id": "{{id}}:item-indicator:{{value}}"
+    }
+  },
+  "props": {
+    "collapsible": {
+      "attr": "collapsible",
+      "kind": "boolean",
+      "assign": "collapsible",
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "hiddenUntilFound": {
+      "attr": "hiddenUntilFound",
+      "kind": "boolean",
+      "assign": "hidden_until_found",
+      "default": false
+    },
+    "multiple": {
+      "attr": "multiple",
+      "kind": "boolean",
+      "assign": "multiple",
+      "default": false
+    },
+    "orientation": {
+      "attr": "orientation",
+      "kind": "string",
+      "assign": "orientation"
+    },
+    "value": {
+      "attr": "value",
+      "kind": "stringList",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true,
+      "default": []
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "value": {
+      "query": [
+        "value"
+      ]
+    },
+    "focused": {
+      "query": [
+        "focusedValue"
+      ]
+    },
+    "item_state": {
+      "query": [
+        "itemState"
+      ]
+    }
+  }
+}

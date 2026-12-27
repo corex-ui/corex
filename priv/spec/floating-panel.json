@@ -1,0 +1,213 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "floating-panel",
+  "package": "@zag-js/floating-panel",
+  "generated": true,
+  "parts": {
+    "trigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "data-floating-panel-trigger": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:trigger"
+    },
+    "positioner": {
+      "attrs": {
+        "data-floating-panel-positioner": "props",
+        "dir": "structure",
+        "style": "state"
+      },
+      "id": "{{id}}:positioner"
+    },
+    "content": {
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-behind": "props",
+        "data-floating-panel-content": "props",
+        "data-state": "state",
+        "data-topmost": "props",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "dialog"
+      },
+      "id": "{{id}}:content"
+    },
+    "header": {
+      "attrs": {
+        "data-behind": "props",
+        "data-floating-panel-header": "props",
+        "data-topmost": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:header"
+    },
+    "body": {
+      "attrs": {
+        "data-floating-panel-body": "props",
+        "dir": "structure",
+        "hidden": "state"
+      },
+      "id": "{{id}}:body"
+    },
+    "title": {
+      "attrs": {
+        "data-floating-panel-title": "props",
+        "dir": "structure",
+        "id": "structure"
+      },
+      "id": "{{id}}:title"
+    },
+    "resizeTrigger": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-floating-panel-resize-trigger": "props",
+        "data-placement": "state",
+        "dir": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "button"
+      },
+      "id": "{{id}}:resize-trigger"
+    },
+    "dragTrigger": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-floating-panel-drag-trigger": "props",
+        "dir": "structure",
+        "style": "state"
+      },
+      "id": "{{id}}:drag-trigger"
+    },
+    "stageTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-floating-panel-stage-trigger": "props",
+        "data-stage": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "hidden": "state",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:stage-trigger"
+    },
+    "closeTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-floating-panel-close-trigger": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:close-trigger"
+    },
+    "control": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-floating-panel-control": "props",
+        "data-stage": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:control"
+    }
+  },
+  "props": {
+    "allowOverflow": {
+      "attr": "allowOverflow",
+      "kind": "boolean",
+      "assign": "allow_overflow",
+      "default": false
+    },
+    "closeOnEscape": {
+      "attr": "closeOnEscapeKeyDown",
+      "kind": "boolean",
+      "assign": "close_on_escape",
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "draggable": {
+      "attr": "draggable",
+      "kind": "boolean",
+      "assign": "draggable",
+      "default": false
+    },
+    "gridSize": {
+      "attr": "gridSize",
+      "kind": "number",
+      "assign": "grid_size",
+      "default": 0
+    },
+    "lockAspectRatio": {
+      "attr": "lockAspectRatio",
+      "kind": "boolean",
+      "assign": "lock_aspect_ratio",
+      "default": false
+    },
+    "open": {
+      "attr": "open",
+      "kind": "boolean",
+      "assign": "open",
+      "defaultAttr": "defaultOpen",
+      "control": true,
+      "default": false
+    },
+    "persistRect": {
+      "attr": "persistRect",
+      "kind": "boolean",
+      "assign": "persist_rect",
+      "default": false
+    },
+    "resizable": {
+      "attr": "resizable",
+      "kind": "boolean",
+      "assign": "resizable",
+      "default": false
+    },
+    "strategy": {
+      "attr": "strategy",
+      "kind": "string",
+      "assign": "strategy"
+    }
+  },
+  "commands": {
+    "set_open": {
+      "api": "setOpen",
+      "payload": [
+        "open"
+      ]
+    }
+  }
+}

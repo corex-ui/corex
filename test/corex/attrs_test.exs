@@ -16,12 +16,12 @@ defmodule Corex.AttrsTest do
   end
 
   describe "presence_attr/2" do
-    test "emits only when controlled and the value is truthy" do
+    test "emits only when and the value is truthy" do
       assert Attrs.presence_attr(true, true) == ""
       assert Attrs.presence_attr(true, "x") == ""
     end
 
-    test "omits when controlled and the value is falsy" do
+    test "omits when and the value is falsy" do
       assert Attrs.presence_attr(true, false) == nil
       assert Attrs.presence_attr(true, nil) == nil
     end

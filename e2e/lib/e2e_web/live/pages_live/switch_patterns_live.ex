@@ -47,7 +47,6 @@ defmodule E2eWeb.SwitchPatternsLive do
             <.switch
               id="switch-patterns-controlled"
               class="switch"
-              controlled
               checked={@checked}
               on_checked_change="patterns_checked"
             >

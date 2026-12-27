@@ -7,8 +7,8 @@ defmodule Corex.EditableTest do
   describe "editable/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_editable/1, [])
-      assert html =~ ~r/data-scope="editable"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-editable-preview/
+      assert html =~ ~r/data-editable-input/
     end
 
     test "uses default translation when not provided" do
@@ -30,7 +30,7 @@ defmodule Corex.EditableTest do
 
     test "renders error part when errors and error slot are set" do
       html = render_component(&CorexTest.ComponentHelpers.render_editable_with_errors/1, [])
-      assert html =~ ~r/data-part="error"/
+      assert html =~ ~r/data-editable-error/
       assert html =~ "blank"
     end
 
@@ -41,13 +41,12 @@ defmodule Corex.EditableTest do
           value: "Hello"
         })
 
-      assert html =~ ~r/id="test-editable-value"/
+      assert html =~ ~r/data-editable-input/
       assert html =~ ~r/name="title"/
-      assert html =~ ~r/data-part="form-value"/
-      refute html =~ ~r/data-part="input"[^>]*name=/
+      refute html =~ ~r/data-editable-form-value/
     end
 
-    test "renders form-value hidden input for form field" do
+    test "names the Zag input for form field" do
       form =
         Phoenix.Component.to_form(%{"text" => "Hi"},
           as: :editable_phoenix,
@@ -59,7 +58,7 @@ defmodule Corex.EditableTest do
           field: form[:text]
         })
 
-      assert html =~ ~r/id="editable-form-phoenix_text-value"/
+      assert html =~ ~r/data-editable-input/
       assert html =~ ~r/name="editable_phoenix\[text\]"/
       assert html =~ ~r/value="Hi"/
     end
@@ -80,49 +79,21 @@ defmodule Corex.EditableTest do
     end
   end
 
-  describe "Connect.root/1" do
-    test "returns root attributes" do
-      assigns = %{id: "test-editable", dir: "ltr"}
-      result = Connect.root(assigns)
-      assert result["id"] == "editable:test-editable"
-      assert result["data-scope"] == "editable"
-      assert result["data-part"] == "root"
-    end
-  end
-
-  describe "Connect.form_value/1" do
-    test "returns form submit attributes as visually hidden text" do
+  describe "Connect.preview/1" do
+    test "returns preview attributes" do
       result =
-        Connect.form_value(%Corex.Editable.Anatomy.FormValue{
-          id: "my-editable",
-          name: "user[title]",
-          value: "Hi",
-          form: nil
+        Connect.preview(%{
+          id: "test-editable",
+          dir: "ltr",
+          value_text: "Hi",
+          empty: false,
+          editing: false,
+          aria_label: "Edit",
+          orientation: "horizontal"
         })
 
-      assert result["id"] == "my-editable-value"
-      assert result["name"] == "user[title]"
-      assert result["value"] == "Hi"
-      assert result["type"] == "text"
-      assert result["hidden"] == "true"
-      assert result["tabindex"] == "-1"
-      assert result["aria-hidden"] == "true"
-    end
-  end
-
-  describe "Connect.area/1" do
-    test "returns area attributes" do
-      assigns = %{
-        id: "test-editable",
-        dir: "ltr",
-        editing: false,
-        empty: false,
-        auto_resize: true
-      }
-
-      result = Connect.area(assigns)
-      assert result["data-scope"] == "editable"
-      assert result["data-part"] == "area"
+      assert result["id"] == "test-editable:preview"
+      assert result["data-editable-preview"] != nil
     end
   end
 end

@@ -14,7 +14,9 @@ export default [
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: "module",
-      globals: globals.node,
+      // The spec generator builds a DOM with happy-dom, so it needs the
+      // browser globals it assigns onto `globalThis` as well as Node's.
+      globals: { ...globals.node, ...globals.browser },
     },
   },
   {

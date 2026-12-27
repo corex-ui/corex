@@ -1,0 +1,54 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "avatar",
+  "package": "@zag-js/avatar",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-avatar-root": "props",
+        "data-status": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:root"
+    },
+    "image": {
+      "attrs": {
+        "data-avatar-image": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state"
+      },
+      "id": "{{id}}:image"
+    },
+    "fallback": {
+      "attrs": {
+        "data-avatar-fallback": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state"
+      },
+      "id": "{{id}}:fallback"
+    }
+  },
+  "props": {
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    }
+  },
+  "commands": {
+    "set_src": {
+      "api": "setSrc",
+      "payload": [
+        "src"
+      ]
+    },
+    "loaded": {
+      "query": [
+        "loaded"
+      ]
+    }
+  }
+}

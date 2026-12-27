@@ -38,7 +38,7 @@ export function redirectCollectionItem(
 ): boolean {
   if (!value) return false;
   const itemEl = el.querySelector<HTMLElement>(
-    `[data-scope="${scope}"][data-part="item"][data-value="${CSS.escape(value)}"]`
+    `[data-${scope}-item][data-value="${CSS.escape(value)}"]`
   );
   return performRedirect(readDomItemRedirect(itemEl, value), { liveSocket });
 }

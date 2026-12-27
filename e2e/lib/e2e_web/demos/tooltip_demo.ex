@@ -477,62 +477,6 @@ defmodule E2eWeb.Demos.TooltipDemo do
     }
   end
 
-  def api_client_binding_code, do: api_set_open_client_binding_heex()
-
-  def api_client_binding_example(assigns), do: api_set_open_client_binding_example(assigns)
-
-  def patterns_set_open_heex do
-    ~S"""
-    <div class="flex flex-wrap items-center gap-space">
-      <.action phx-click={Corex.Tooltip.set_open("tooltip-patterns-set-open", true)} class="button ui-size-sm">Open</.action>
-      <.action phx-click={Corex.Tooltip.set_open("tooltip-patterns-set-open", false)} class="button ui-size-sm">Close</.action>
-    </div>
-    <.tooltip class="tooltip">
-      <:trigger>Hover or buttons</:trigger>
-      <:content>Open state from Corex.Tooltip.set_open/2</:content>
-    </.tooltip>
-    """
-  end
-
-  def patterns_set_open_elixir do
-    ~S"""
-    def handle_event("tooltip_pattern_open", _params, socket) do
-      {:noreply, Corex.Tooltip.set_open(socket, "tooltip-patterns-set-open", true)}
-    end
-
-    def handle_event("tooltip_pattern_close", _params, socket) do
-      {:noreply, Corex.Tooltip.set_open(socket, "tooltip-patterns-set-open", false)}
-    end
-    """
-  end
-
-  def patterns_set_open_example(assigns) do
-    _ = assigns
-
-    ~H"""
-    <div class="w-full max-w-4xl flex flex-col gap-space-lg items-center">
-      <div class="flex flex-wrap items-center gap-space">
-        <.action
-          phx-click={Corex.Tooltip.set_open("tooltip-patterns-set-open", true)}
-          class="button ui-size-sm"
-        >
-          Open
-        </.action>
-        <.action
-          phx-click={Corex.Tooltip.set_open("tooltip-patterns-set-open", false)}
-          class="button ui-size-sm"
-        >
-          Close
-        </.action>
-      </div>
-      <.tooltip id="tooltip-patterns-set-open" class="tooltip">
-        <:trigger>Hover or buttons</:trigger>
-        <:content>Open state from Corex.Tooltip.set_open/2</:content>
-      </.tooltip>
-    </div>
-    """
-  end
-
   def events_server_heex do
     ~S"""
     <.tooltip

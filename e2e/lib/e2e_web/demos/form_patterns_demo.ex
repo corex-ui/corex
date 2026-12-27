@@ -169,7 +169,7 @@ defmodule E2eWeb.Demos.FormPatternsDemo do
       <.date_picker field={@form[:birth_date]} class="date-picker relative">
         <:label>Select a date</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
         <:error :let={msg} class="absolute top-0 end-0">
           <.tooltip id="birth-date-tip" class="tooltip ui-size-sm" positioning={%Corex.Positioning{placement: "top-end"}}>
@@ -277,10 +277,6 @@ defmodule E2eWeb.Demos.FormPatternsDemo do
       </.angle_slider>
 
       <.editable field={@form[:title]} placeholder="Enter title" activation_mode="dblclick" select_on_focus class="editable relative">
-        <:label>Title</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
         <:error :let={msg} class="absolute top-0 end-0">
           <.tooltip id="title-tip" class="tooltip ui-size-sm" positioning={%Corex.Positioning{placement: "top-end"}}>
             <:trigger><.heroicon name="hero-exclamation-circle" class="icon text-alert-text" /></:trigger>
@@ -394,7 +390,7 @@ defmodule E2eWeb.Demos.FormPatternsDemo do
       <.date_picker field={@form[:birth_date]} class="date-picker" auto_invalid>
         <:label>Select a date</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
         <:error :let={msg}><.heroicon name="hero-exclamation-circle" class="icon" />{msg}</:error>
       </.date_picker>
@@ -452,10 +448,6 @@ defmodule E2eWeb.Demos.FormPatternsDemo do
       </.angle_slider>
 
       <.editable field={@form[:title]} placeholder="Enter title" activation_mode="dblclick" select_on_focus class="editable" auto_invalid>
-        <:label>Title</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
         <:error :let={msg}><.heroicon name="hero-exclamation-circle" class="icon" />{msg}</:error>
       </.editable>
 

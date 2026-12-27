@@ -2,16 +2,13 @@ defmodule Corex.TabsTest do
   use CorexTest.ComponentCase, async: true
 
   alias Corex.Tabs
-  alias Corex.Tabs.Anatomy.Content
-  alias Corex.Tabs.Anatomy.Indicator
-  alias Corex.Tabs.Anatomy.Trigger
   alias Corex.Tabs.Connect
 
   describe "tabs/1" do
     test "renders with items" do
       html = render_component(&CorexTest.ComponentHelpers.render_tabs/1, [])
-      assert html =~ ~r/data-scope="tabs"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-tabs-/
+      assert html =~ ~r/data-tabs-root/
       assert html =~ ~r//
       assert html =~ ~r/phx-mounted=/
       assert html =~ ~r/Tab1/
@@ -21,7 +18,7 @@ defmodule Corex.TabsTest do
       html =
         render_component(&CorexTest.ComponentHelpers.render_tabs/1, orientation: "horizontal")
 
-      assert html =~ ~r/data-scope="tabs"/
+      assert html =~ ~r/data-tabs-/
       assert html =~ ~r/data-orientation="horizontal"/
     end
 
@@ -29,7 +26,7 @@ defmodule Corex.TabsTest do
       html =
         render_component(&CorexTest.ComponentHelpers.render_tabs_items_with_custom_slots/1, [])
 
-      assert html =~ ~r/data-scope="tabs"/
+      assert html =~ ~r/data-tabs-/
       assert html =~ ~r/A/
       assert html =~ ~r/B/
       assert html =~ ~r/A content/
@@ -75,9 +72,9 @@ defmodule Corex.TabsTest do
     test "returns root attributes" do
       assigns = %{id: "test-tabs", dir: "ltr", orientation: "vertical"}
       result = Connect.root(assigns)
-      assert result["id"] == "tabs-test-tabs-root"
-      assert result["data-scope"] == "tabs"
-      assert result["data-part"] == "root"
+      assert result["id"] == "test-tabs:root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-tabs-root"] != nil
       assert result["data-orientation"] == "vertical"
     end
 
@@ -119,7 +116,7 @@ defmodule Corex.TabsTest do
     test "returns list attributes" do
       assigns = %{id: "test-tabs", dir: "ltr", orientation: "vertical"}
       result = Connect.list(assigns)
-      assert result["id"] == "tabs-test-tabs-list"
+      assert result["id"] == "test-tabs:list"
       assert result["role"] == "tablist"
       assert result["data-orientation"] == "vertical"
     end
@@ -138,12 +135,12 @@ defmodule Corex.TabsTest do
       }
 
       result = Connect.trigger(assigns)
-      assert result["id"] == "tabs-test-tabs-trigger-tab-1"
+      assert result["id"] == "test-tabs:trigger:tab-1"
       assert result["aria-selected"] == "true"
       assert result["aria-expanded"] == "true"
-      assert result["data-controls"] == "tabs-test-tabs-content-tab-1"
-      assert result["aria-controls"] == "tabs-test-tabs-content-tab-1"
-      assert result["data-ownedby"] == "tabs-test-tabs-list"
+      assert result["data-controls"] == "test-tabs:content:tab-1"
+      assert result["aria-controls"] == "test-tabs:content:tab-1"
+      assert result["data-ownedby"] == "test-tabs:list"
     end
 
     test "returns trigger attributes when not selected" do
@@ -197,26 +194,22 @@ defmodule Corex.TabsTest do
     end
   end
 
-  describe "Trigger.ignored_attrs/0" do
+  describe "tabs ignore attrs" do
     test "allows LiveView to patch item disabled attrs on trigger" do
-      ignored = Trigger.ignored_attrs()
-      refute "data-disabled" in ignored
+      ignored = Corex.Spec.ignored_attrs("tabs", "trigger")
       refute "disabled" in ignored
-      assert "aria-disabled" in ignored
       assert "tabindex" in ignored
     end
-  end
 
-  describe "Content.ignored_attrs/0" do
     test "allows LiveView to patch item data-disabled on content" do
-      ignored = Content.ignored_attrs()
+      ignored = Corex.Spec.ignored_attrs("tabs", "content")
       refute "data-disabled" in ignored
     end
   end
 
   describe "Connect.indicator/1" do
     test "returns indicator attributes when a tab is selected" do
-      assigns = %Indicator{
+      assigns = %{
         id: "test-tabs",
         values: ["tab-1"],
         dir: "ltr",
@@ -224,14 +217,14 @@ defmodule Corex.TabsTest do
       }
 
       result = Connect.indicator(assigns)
-      assert result["data-scope"] == "tabs"
-      assert result["data-part"] == "item-indicator"
-      assert result["id"] == "tabs-test-tabs-indicator"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-tabs-indicator"] != nil
+      assert result["id"] == "test-tabs:indicator"
       assert result["data-state"] == "open"
     end
 
     test "returns indicator attributes when no tab is selected" do
-      assigns = %Indicator{
+      assigns = %{
         id: "test-tabs",
         values: [],
         dir: "ltr",
@@ -256,9 +249,9 @@ defmodule Corex.TabsTest do
       }
 
       result = Connect.content(assigns)
-      assert result["id"] == "tabs-test-tabs-content-tab-1"
+      assert result["id"] == "test-tabs:content:tab-1"
       assert result["role"] == "tabpanel"
-      assert result["aria-labelledby"] == "tabs-test-tabs-trigger-tab-1"
+      assert result["aria-labelledby"] == "test-tabs:trigger:tab-1"
       assert result["data-state"] == "open"
       assert result["hidden"] == false
     end
@@ -301,7 +294,6 @@ defmodule Corex.TabsTest do
         id: "test-tabs",
         dir: nil,
         orientation: "horizontal",
-        controlled: false,
         value: nil,
         on_value_change: nil,
         on_value_change_client: nil,
@@ -317,7 +309,6 @@ defmodule Corex.TabsTest do
         id: "test-tabs",
         dir: "rtl",
         orientation: "horizontal",
-        controlled: false,
         value: nil,
         on_value_change: nil,
         on_value_change_client: nil,
@@ -331,7 +322,6 @@ defmodule Corex.TabsTest do
     test "returns props when uncontrolled" do
       assigns = %{
         id: "test-tabs",
-        controlled: false,
         value: "tab-1",
         orientation: "vertical",
         dir: "ltr",
@@ -342,14 +332,13 @@ defmodule Corex.TabsTest do
       }
 
       result = Connect.props(assigns)
-      assert result["data-default-value"] == "tab-1"
-      assert result["data-value"] == nil
+      assert result["data-value"] == "tab-1"
+      assert result["data-default-value"] == nil
     end
 
     test "returns props when controlled" do
       assigns = %{
         id: "test-tabs",
-        controlled: true,
         value: "tab-1",
         orientation: "vertical",
         dir: "ltr",

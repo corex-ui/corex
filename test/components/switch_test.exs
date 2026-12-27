@@ -7,8 +7,8 @@ defmodule Corex.SwitchTest do
   describe "switch/1" do
     test "renders" do
       html = render_component(&Switch.switch/1, id: "test-switch", checked: false, name: "sw")
-      assert html =~ ~r/data-scope="switch"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-switch-/
+      assert html =~ ~r/data-switch-root/
       assert html =~ ~r//
     end
 
@@ -16,27 +16,24 @@ defmodule Corex.SwitchTest do
       html =
         render_component(&Switch.switch/1,
           id: "test-switch",
-          controlled: true,
           checked: true,
           name: "sw"
         )
 
-      assert html =~ ~r/data-controlled/
+      refute html =~ ~r/data-controlled/
       assert html =~ ~r/data-checked/
       refute html =~ ~r/data-default-checked/
     end
 
-    test "renders uncontrolled with checked true has data-default-checked and no data-checked" do
+    test "omitting checked writes neither data-checked nor data-default-checked" do
       html =
         render_component(&Switch.switch/1,
           id: "test-switch",
-          controlled: false,
-          checked: true,
           name: "sw"
         )
 
-      assert html =~ ~r/data-default-checked/
-      refute html =~ ~r/data-checked/
+      refute html =~ ~r/data-checked=/
+      refute html =~ ~r/data-default-checked/
     end
 
     test "renders with field from form has correct hidden input name" do
@@ -91,11 +88,11 @@ defmodule Corex.SwitchTest do
     test "returns root attributes" do
       assigns = %{id: "test-switch", dir: "ltr", checked: false}
       result = Connect.root(assigns)
-      assert result["id"] == "switch:test-switch"
-      assert result["data-scope"] == "switch"
-      assert result["data-part"] == "root"
+      assert result["id"] == "test-switch:root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-switch-root"] != nil
       assert result["data-state"] == "unchecked"
-      assert result["htmlFor"] == "switch:test-switch:input"
+      assert result["htmlFor"] == "test-switch:input"
     end
 
     test "data-state is checked when checked is true" do
@@ -120,12 +117,11 @@ defmodule Corex.SwitchTest do
         disabled: false,
         required: false,
         invalid: false,
-        value: "true",
-        controlled: false
+        value: "true"
       }
 
       result = Connect.hidden_input(assigns)
-      assert result["id"] == "switch:test-switch:input"
+      assert result["id"] == "test-switch:input"
       assert result["type"] == "checkbox"
       assert result["name"] == "notifications"
       assert result["value"] == "true"
@@ -140,8 +136,7 @@ defmodule Corex.SwitchTest do
         disabled: false,
         required: false,
         invalid: false,
-        value: "true",
-        controlled: true
+        value: "true"
       }
 
       result = Connect.hidden_input(assigns)
@@ -156,8 +151,7 @@ defmodule Corex.SwitchTest do
         disabled: false,
         required: false,
         invalid: false,
-        value: "true",
-        controlled: true
+        value: "true"
       }
 
       result = Connect.hidden_input(assigns)
@@ -169,9 +163,9 @@ defmodule Corex.SwitchTest do
     test "returns control attributes when unchecked" do
       assigns = %{id: "test-switch", dir: "ltr", checked: false}
       result = Connect.control(assigns)
-      assert result["id"] == "switch:test-switch:control"
-      assert result["data-scope"] == "switch"
-      assert result["data-part"] == "control"
+      assert result["id"] == "test-switch:control"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-switch-control"] != nil
       assert result["data-state"] == "unchecked"
     end
 
@@ -186,8 +180,8 @@ defmodule Corex.SwitchTest do
     test "returns thumb attributes" do
       assigns = %{id: "test-switch", dir: "ltr", checked: false}
       result = Connect.thumb(assigns)
-      assert result["id"] == "switch:test-switch:thumb"
-      assert result["data-part"] == "thumb"
+      assert result["id"] == "test-switch:thumb"
+      assert result["data-switch-thumb"] != nil
     end
   end
 
@@ -195,8 +189,8 @@ defmodule Corex.SwitchTest do
     test "returns label attributes" do
       assigns = %{id: "test-switch", dir: "ltr", checked: false}
       result = Connect.label(assigns)
-      assert result["id"] == "switch:test-switch:label"
-      assert result["data-part"] == "label"
+      assert result["id"] == "test-switch:label"
+      assert result["data-switch-label"] != nil
     end
   end
 end

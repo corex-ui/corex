@@ -20,12 +20,12 @@ defmodule E2eWeb.SignatureFormLiveTest do
     |> form("#signature-live-form-ecto")
     |> render_submit(%{"signature_ecto" => %{"signature" => ["path-data-mv"]}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "signature=[\"path-data-mv\"]",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "signature=[\"path-data-mv\"]",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
@@ -36,10 +36,10 @@ defmodule E2eWeb.SignatureFormLiveTest do
     |> form("#signature-live-form-phoenix")
     |> render_submit(%{"signature_phoenix" => %{"signature" => ["M0,0L1,1Z"]}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "signature=[\"M0,0L1,1Z\"]",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "signature=[\"M0,0L1,1Z\"]",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 end

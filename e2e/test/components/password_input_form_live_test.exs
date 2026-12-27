@@ -20,12 +20,12 @@ defmodule E2eWeb.PasswordInputFormLiveTest do
     |> form("#password-input-live-form-ecto")
     |> render_submit(%{"password_input_ecto" => %{"password" => "secret123"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "password=***",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "password=***",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
@@ -47,12 +47,12 @@ defmodule E2eWeb.PasswordInputFormLiveTest do
     |> form("#password-input-live-form-ecto")
     |> render_submit(%{"password_input_ecto" => %{"password" => "longenough"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "password=***",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "password=***",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 end

@@ -1,0 +1,105 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "toggle-group",
+  "package": "@zag-js/toggle-group",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-orientation": "props",
+        "data-toggle-group-root": "props",
+        "dir": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "group"
+      },
+      "id": "{{id}}:root"
+    },
+    "item": {
+      "attrs": {
+        "aria-pressed": "state",
+        "data-disabled": "state",
+        "data-orientation": "props",
+        "data-pressed": "state",
+        "data-toggle-group-item": "props",
+        "data-value": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "tabindex": "state",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:{{value}}"
+    }
+  },
+  "props": {
+    "deselectable": {
+      "attr": "deselectable",
+      "kind": "boolean",
+      "assign": "deselectable",
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "loopFocus": {
+      "attr": "loopFocus",
+      "kind": "boolean",
+      "assign": "loopFocus",
+      "default": true
+    },
+    "multiple": {
+      "attr": "multiple",
+      "kind": "boolean",
+      "assign": "multiple",
+      "default": false
+    },
+    "orientation": {
+      "attr": "orientation",
+      "kind": "string",
+      "assign": "orientation"
+    },
+    "rovingFocus": {
+      "attr": "rovingFocus",
+      "kind": "boolean",
+      "assign": "rovingFocus",
+      "default": true
+    },
+    "value": {
+      "attr": "value",
+      "kind": "stringList",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true,
+      "default": []
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "value": {
+      "query": [
+        "value"
+      ]
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "carousel",
+  "package": "@zag-js/carousel",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "aria-roledescription": "state",
+        "data-carousel-root": "props",
+        "data-orientation": "props",
+        "dir": "structure",
+        "role": "structure",
+        "style": "state"
+      },
+      "paint": {
+        "role": "region"
+      },
+      "id": "{{id}}:root"
+    },
+    "viewport": {
+      "attrs": {
+        "aria-live": "state",
+        "data-carousel-viewport": "props",
+        "data-orientation": "props",
+        "dir": "structure",
+        "id": "structure",
+        "style": "state"
+      },
+      "id": "{{id}}:viewport"
+    },
+    "item": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "aria-label": "structure",
+        "aria-roledescription": "state",
+        "data-carousel-item": "props",
+        "data-index": "props",
+        "data-orientation": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "style": "state"
+      },
+      "paint": {
+        "role": "group"
+      },
+      "id": "{{id}}:item:{{index}}"
+    },
+    "control": {
+      "attrs": {
+        "data-carousel-control": "props",
+        "data-orientation": "props"
+      },
+      "id": "{{id}}:control"
+    },
+    "nextTrigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-label": "structure",
+        "data-carousel-next-trigger": "props",
+        "data-orientation": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:next-trigger"
+    },
+    "previousTrigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-label": "structure",
+        "data-carousel-previous-trigger": "props",
+        "data-orientation": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:previous-trigger"
+    },
+    "indicatorGroup": {
+      "attrs": {
+        "data-carousel-indicator-group": "props",
+        "data-orientation": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:indicator-group"
+    },
+    "indicator": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-carousel-indicator": "props",
+        "data-current": "state",
+        "data-index": "props",
+        "data-orientation": "props",
+        "dir": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:indicator:{{index}}"
+    },
+    "autoplayTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-carousel-autoplay-trigger": "props",
+        "data-orientation": "props",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:autoplay-trigger"
+    },
+    "progressText": {
+      "attrs": {
+        "data-carousel-progress-text": "props"
+      },
+      "id": "{{id}}:progress-text"
+    }
+  },
+  "props": {
+    "allowMouseDrag": {
+      "attr": "allowMouseDrag",
+      "kind": "boolean",
+      "assign": "allow_mouse_drag",
+      "default": false
+    },
+    "autoSize": {
+      "attr": "autoSize",
+      "kind": "boolean",
+      "assign": "auto_size",
+      "default": false
+    },
+    "count": {
+      "attr": "count",
+      "kind": "number",
+      "assign": "count",
+      "default": 0
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "loop": {
+      "attr": "loop",
+      "kind": "boolean",
+      "assign": "loop",
+      "default": false
+    },
+    "orientation": {
+      "attr": "orientation",
+      "kind": "string",
+      "assign": "orientation"
+    },
+    "page": {
+      "attr": "page",
+      "kind": "number",
+      "assign": "page",
+      "defaultAttr": "defaultPage",
+      "control": true,
+      "default": 1
+    },
+    "playing": {
+      "attr": "playing",
+      "kind": "boolean",
+      "assign": "playing",
+      "defaultAttr": "defaultPlaying",
+      "control": true,
+      "default": false
+    },
+    "slidesPerMove": {
+      "attr": "slidesPerMove",
+      "kind": "string",
+      "assign": "slides_per_move"
+    },
+    "slidesPerPage": {
+      "attr": "slidesPerPage",
+      "kind": "number",
+      "assign": "slides_per_page",
+      "default": 0
+    },
+    "snapType": {
+      "attr": "snapType",
+      "kind": "string",
+      "assign": "snap_type"
+    },
+    "spacing": {
+      "attr": "spacing",
+      "kind": "string",
+      "assign": "spacing"
+    }
+  },
+  "commands": {
+    "play": {
+      "api": "play",
+      "payload": []
+    },
+    "pause": {
+      "api": "pause",
+      "payload": []
+    },
+    "scroll_next": {
+      "api": "scrollNext",
+      "payload": [
+        "instant"
+      ]
+    },
+    "scroll_prev": {
+      "api": "scrollPrev",
+      "payload": [
+        "instant"
+      ]
+    }
+  }
+}

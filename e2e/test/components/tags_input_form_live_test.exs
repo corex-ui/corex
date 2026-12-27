@@ -65,12 +65,12 @@ defmodule E2eWeb.TagsInputFormLiveTest do
     |> form("#tags-input-live-form-phoenix")
     |> render_submit(%{"tags_input_phoenix" => %{"tags" => ["alpha", "beta"]}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "tags=[\"alpha\", \"beta\"]",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "tags=[\"alpha\", \"beta\"]",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
 
     html =
@@ -88,12 +88,12 @@ defmodule E2eWeb.TagsInputFormLiveTest do
     |> form("#tags-input-live-form-ecto")
     |> render_submit(%{"tags_input_ecto" => %{"tags" => ["alpha", "beta"]}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: tags=[\"alpha\", \"beta\"]",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: tags=[\"alpha\", \"beta\"]",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 end

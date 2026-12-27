@@ -5,7 +5,6 @@ defmodule Corex.Toast.Payload do
 
   alias Corex.Toast.Action, as: ToastAction
   alias Phoenix.HTML.Safe
-  alias Phoenix.LiveView.JS
 
   @toast_type_strings Map.new(~W(info success error warning loading)a, &{&1, Atom.to_string(&1)})
 
@@ -21,7 +20,7 @@ defmodule Corex.Toast.Payload do
     "priority" => :priority
   }
 
-  @action_string_keys MapSet.new(~W(label js class))
+  @action_string_keys MapSet.new(~W(label event value to mode dismiss class))
 
   @spec type_string(term()) :: String.t()
   def type_string(type) when is_atom(type) do
@@ -43,8 +42,9 @@ defmodule Corex.Toast.Payload do
 
   def normalize_action(%ToastAction{} = a) do
     with {:ok, html, label_html?} <- action_label(a.label),
-         %JS{ops: [_ | _]} = js <- a.js do
-      %{"label" => html, "effects" => [%{"kind" => "exec_js", "encoded" => encode_js_ops(js)}]}
+         {:ok, command} <- action_command(a) do
+      %{"label" => html}
+      |> Map.merge(command)
       |> maybe_put_class(a.class)
       |> maybe_put_label_html(label_html?)
     else
@@ -65,9 +65,18 @@ defmodule Corex.Toast.Payload do
     if valid_action_map_keys?(m) do
       s = stringify_action_keys(m)
 
-      case {Map.get(s, "label"), Map.get(s, "js")} do
-        {label, js} when not is_nil(label) and not is_nil(js) ->
-          {:ok, %ToastAction{label: label, js: js, class: Map.get(s, "class")}}
+      case Map.get(s, "label") do
+        label when not is_nil(label) ->
+          {:ok,
+           %ToastAction{
+             label: label,
+             event: Map.get(s, "event"),
+             value: Map.get(s, "value"),
+             to: Map.get(s, "to"),
+             mode: Map.get(s, "mode"),
+             dismiss: Map.get(s, "dismiss"),
+             class: Map.get(s, "class")
+           }}
 
         _ ->
           :error
@@ -130,7 +139,57 @@ defmodule Corex.Toast.Payload do
     |> IO.iodata_to_binary()
   end
 
-  defp encode_js_ops(%JS{} = js), do: Corex.Json.encode!(js.ops)
+  defp action_command(%ToastAction{} = action) do
+    command =
+      %{}
+      |> maybe_put_event(action.event)
+      |> maybe_put_value(action.value)
+      |> maybe_put_to(action.to, action.mode)
+      |> maybe_put_dismiss(action.dismiss)
+
+    if command == %{} do
+      :error
+    else
+      {:ok, command}
+    end
+  end
+
+  defp maybe_put_event(map, event) when is_binary(event) do
+    case String.trim(event) do
+      "" -> map
+      trimmed -> Map.put(map, "event", trimmed)
+    end
+  end
+
+  defp maybe_put_event(map, event) when is_atom(event) and not is_nil(event) do
+    maybe_put_event(map, Atom.to_string(event))
+  end
+
+  defp maybe_put_event(map, _), do: map
+
+  defp maybe_put_value(map, value) when is_map(value), do: Map.put(map, "value", value)
+  defp maybe_put_value(map, _), do: map
+
+  defp maybe_put_to(map, to, mode) when is_binary(to) do
+    case String.trim(to) do
+      "" ->
+        map
+
+      trimmed ->
+        map
+        |> Map.put("to", trimmed)
+        |> Map.put("mode", redirect_mode(mode))
+    end
+  end
+
+  defp maybe_put_to(map, _, _), do: map
+
+  defp redirect_mode(mode) when mode in [:navigate, "navigate"], do: "navigate"
+  defp redirect_mode(_), do: "patch"
+
+  defp maybe_put_dismiss(map, true), do: Map.put(map, "dismiss", true)
+  defp maybe_put_dismiss(map, "true"), do: Map.put(map, "dismiss", true)
+  defp maybe_put_dismiss(map, _), do: map
 
   defp legal_priority(nil), do: nil
   defp legal_priority(n) when is_integer(n) and n in 1..8, do: n

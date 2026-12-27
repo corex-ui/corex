@@ -28,6 +28,7 @@ defmodule CorexTest.ComponentHelpers do
   import Corex.RadioGroup
   import Corex.Select
   import Corex.SignaturePad
+  import Corex.Slider
   import Corex.Switch
   import Corex.Tabs
   import Corex.TagsInput
@@ -82,7 +83,7 @@ defmodule CorexTest.ComponentHelpers do
   def render_carousel(assigns) do
     ~H"""
     <.carousel id="test-carousel"  items={[Corex.Image.new("/img1.jpg", alt: "Slide")]}>
-      <:prev_trigger>Prev</:prev_trigger>
+      <:previous_trigger>Prev</:previous_trigger>
       <:next_trigger>Next</:next_trigger>
     </.carousel>
     """
@@ -225,7 +226,7 @@ defmodule CorexTest.ComponentHelpers do
     <.date_picker id="test-date-picker">
       <:label>Date</:label>
       <:trigger>Pick date</:trigger>
-      <:prev_trigger>Prev</:prev_trigger>
+      <:previous_trigger>Prev</:previous_trigger>
       <:next_trigger>Next</:next_trigger>
     </.date_picker>
     """
@@ -273,7 +274,7 @@ defmodule CorexTest.ComponentHelpers do
 
   def render_dialog_controlled(assigns) do
     ~H"""
-    <.dialog id="test-dialog-ctrl" controlled open={false}>
+    <.dialog id="test-dialog-ctrl" open={false}>
       <:trigger>Open</:trigger>
       <:title>Title</:title>
       <:description>Description</:description>
@@ -288,10 +289,6 @@ defmodule CorexTest.ComponentHelpers do
 
     ~H"""
     <.editable id="test-editable" name={@name} value={@value}>
-      <:label>Label</:label>
-      <:edit_trigger>Edit</:edit_trigger>
-      <:submit_trigger>Save</:submit_trigger>
-      <:cancel_trigger>Cancel</:cancel_trigger>
     </.editable>
     """
   end
@@ -299,10 +296,6 @@ defmodule CorexTest.ComponentHelpers do
   def render_editable_with_field(assigns) do
     ~H"""
     <.editable field={@field} class="editable">
-      <:label>Label</:label>
-      <:edit_trigger>Edit</:edit_trigger>
-      <:submit_trigger>Save</:submit_trigger>
-      <:cancel_trigger>Cancel</:cancel_trigger>
     </.editable>
     """
   end
@@ -310,10 +303,6 @@ defmodule CorexTest.ComponentHelpers do
   def render_editable_with_translation(assigns) do
     ~H"""
     <.editable id="test-editable"  value="text" translation={@translation}>
-      <:label>Label</:label>
-      <:edit_trigger>Edit</:edit_trigger>
-      <:submit_trigger>Save</:submit_trigger>
-      <:cancel_trigger>Cancel</:cancel_trigger>
     </.editable>
     """
   end
@@ -321,11 +310,7 @@ defmodule CorexTest.ComponentHelpers do
   def render_editable_with_errors(assigns) do
     ~H"""
     <.editable id="test-editable"  value="text" errors={["can't be blank"]}>
-      <:label>Label</:label>
       <:error :let={msg}>{msg}</:error>
-      <:edit_trigger>Edit</:edit_trigger>
-      <:submit_trigger>Save</:submit_trigger>
-      <:cancel_trigger>Cancel</:cancel_trigger>
     </.editable>
     """
   end
@@ -381,7 +366,7 @@ defmodule CorexTest.ComponentHelpers do
 
   def render_listbox_controlled(assigns) do
     ~H"""
-    <.listbox id="test-listbox"  items={Corex.List.new([%{label: "A", value: "a"}])} controlled value={["a"]} />
+    <.listbox id="test-listbox"  items={Corex.List.new([%{label: "A", value: "a"}])} value={["a"]} />
     """
   end
 
@@ -458,7 +443,7 @@ defmodule CorexTest.ComponentHelpers do
 
   def render_select_controlled_multiple(assigns) do
     ~H"""
-    <.select id="test-select"  items={Corex.List.new([%{label: "A", value: "a"}, %{label: "B", value: "b"}])} controlled value={["a"]} multiple>
+    <.select id="test-select"  items={Corex.List.new([%{label: "A", value: "a"}, %{label: "B", value: "b"}])} value={["a"]} multiple>
       <:trigger>Select</:trigger>
     </.select>
     """
@@ -639,16 +624,35 @@ defmodule CorexTest.ComponentHelpers do
   end
 
   def render_toggle(assigns) do
-    assigns =
-      assigns
-      |> assign_new(:id, fn -> "toggle-test" end)
-      |> assign_new(:controlled, fn -> false end)
-      |> assign_new(:pressed, fn -> false end)
+    assigns = assign_new(assigns, :id, fn -> "toggle-test" end)
 
     ~H"""
-    <.toggle id={@id} controlled={@controlled} pressed={@pressed}>
+    <.toggle id={@id} pressed={Map.get(assigns, :pressed)}>
       Label
     </.toggle>
+    """
+  end
+
+  def render_slider(assigns) do
+    assigns =
+      assigns
+      |> assign_new(:value, fn -> 40.0 end)
+      |> assign_new(:markers, fn -> true end)
+
+    ~H"""
+    <.slider id="slider-test" value={@value} markers={@markers} marker_values={[0, 50, 100]}>
+      <:label>Volume</:label>
+    </.slider>
+    """
+  end
+
+  def render_slider_range(assigns) do
+    assigns = assign_new(assigns, :value, fn -> [20.0, 80.0] end)
+
+    ~H"""
+    <.slider id="slider-range-test" value={@value}>
+      <:label>Price</:label>
+    </.slider>
     """
   end
 
@@ -672,7 +676,7 @@ defmodule CorexTest.ComponentHelpers do
 
     ~H"""
     <.pagination id="pagination-test" count={@count} page={@page} page_size={@page_size} class="pagination">
-      <:prev_trigger><span>Prev</span></:prev_trigger>
+      <:previous_trigger><span>Prev</span></:previous_trigger>
       <:next_trigger><span>Next</span></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
     </.pagination>
@@ -697,7 +701,7 @@ defmodule CorexTest.ComponentHelpers do
       to="/items"
       redirect={:patch}
     >
-      <:prev_trigger><span>Prev</span></:prev_trigger>
+      <:previous_trigger><span>Prev</span></:previous_trigger>
       <:next_trigger><span>Next</span></:next_trigger>
       <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
     </.pagination>
@@ -734,8 +738,6 @@ defmodule CorexTest.ComponentHelpers do
     <.tree_view
       id="tree-defaults"
       items={Corex.Tree.new([%{label: "Item", value: "1"}])}
-      expanded_value={[]}
-      value={[]}
     />
     """
   end
@@ -910,7 +912,7 @@ defmodule CorexTest.ComponentHelpers do
 
   def render_radio_group_controlled(assigns) do
     ~H"""
-    <.radio_group id="rg-ctrl" name="choice" items={[["a", "A"]]} controlled value="a">
+    <.radio_group id="rg-ctrl" name="choice" items={[["a", "A"]]} value="a">
       <:label>Choose</:label>
     </.radio_group>
     """

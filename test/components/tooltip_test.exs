@@ -3,8 +3,6 @@ defmodule Corex.TooltipTest do
 
   import Phoenix.Component
   import Corex.Tooltip, only: [tooltip: 1]
-
-  alias Corex.Tooltip.Anatomy.Props
   alias Corex.Tooltip.Connect
 
   describe "tooltip/1" do
@@ -22,11 +20,11 @@ defmodule Corex.TooltipTest do
           %{}
         )
 
-      assert html =~ ~S(data-scope="tooltip")
-      assert html =~ ~S(id="tooltip:tip-unit:popper")
+      assert html =~ ~S(data-tooltip-)
+      assert html =~ ~S(id="tip-unit:positioner")
       assert html =~ "Hover"
       assert html =~ "Details"
-      assert html =~ ~S(data-part="arrow")
+      assert html =~ ~S(data-tooltip-arrow)
     end
 
     test "omits arrow when show_arrow is false" do
@@ -43,7 +41,7 @@ defmodule Corex.TooltipTest do
           %{}
         )
 
-      refute html =~ ~S(data-part="arrow")
+      refute html =~ ~S(data-tooltip-arrow)
     end
 
     test "renders multiple triggers with distinct ids and data-value" do
@@ -61,8 +59,8 @@ defmodule Corex.TooltipTest do
           %{}
         )
 
-      assert html =~ ~S(id="tooltip:tip-multi:trigger:x")
-      assert html =~ ~S(id="tooltip:tip-multi:trigger:y")
+      assert html =~ ~S(id="tip-multi:trigger:x")
+      assert html =~ ~S(id="tip-multi:trigger:y")
       assert html =~ ~S(data-value="x")
       assert html =~ ~S(data-value="y")
       assert html =~ "Shared"
@@ -85,12 +83,12 @@ defmodule Corex.TooltipTest do
       end
     end
 
-    test "renders span trigger and controlled open" do
+    test "renders span trigger and open" do
       html =
         render_component(
           fn assigns ->
             ~H"""
-            <.tooltip id="tip-span" controlled open={true} trigger_tag={:span}>
+            <.tooltip id="tip-span" open={true} trigger_tag={:span}>
               <:trigger><span>Hover</span></:trigger>
               <:content><span>Open</span></:content>
             </.tooltip>
@@ -123,31 +121,31 @@ defmodule Corex.TooltipTest do
 
   describe "Connect.trigger_id/2" do
     test "nil value uses single-trigger id suffix" do
-      assert Connect.trigger_id("t1", nil) == "tooltip:t1:trigger"
+      assert Connect.trigger_id("t1", nil) == "t1:trigger"
     end
 
     test "value appends to id" do
-      assert Connect.trigger_id("t1", "v") == "tooltip:t1:trigger:v"
+      assert Connect.trigger_id("t1", "v") == "t1:trigger:v"
     end
   end
 
   describe "Connect.props/1" do
     test "maps props to data attributes" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "id1",
           positioning: %Corex.Positioning{placement: "top-start"},
           on_open_change: "evt"
         })
 
-      assert m["id"] == "id1"
+      refute Map.has_key?(m, "id")
       assert m["data-position-placement"] == "top-start"
       assert m["data-on-open-change"] == "evt"
     end
 
     test "maps on_trigger_value_change to data attribute" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "id1",
           positioning: %Corex.Positioning{},
           on_trigger_value_change: "tooltip_trigger"
@@ -158,7 +156,7 @@ defmodule Corex.TooltipTest do
 
     test "maps on_trigger_value_change_client to data attribute" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "id1",
           positioning: %Corex.Positioning{},
           on_trigger_value_change_client: "tooltip_trigger_client"
@@ -169,7 +167,7 @@ defmodule Corex.TooltipTest do
 
     test "maps delays and close flags" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "id1",
           positioning: %Corex.Positioning{},
           open_delay: 100,
@@ -183,8 +181,8 @@ defmodule Corex.TooltipTest do
           dir: "rtl"
         })
 
-      assert m["data-open-delay"] == 100
-      assert m["data-close-delay"] == 50
+      assert m["data-open-delay"] == "100"
+      assert m["data-close-delay"] == "50"
       assert m["data-close-on-escape"] == nil
       assert m["data-interactive"] == ""
       assert m["data-dir"] == "rtl"
@@ -202,7 +200,7 @@ defmodule Corex.TooltipTest do
       t = Connect.trigger(%{id: "t", open: false, disabled: true, dir: "ltr", tag: :button})
       assert t["type"] == "button"
       assert t["tabindex"] == -1
-      assert t["data-value"] == nil
+      assert t["data-default-value"] == nil
     end
 
     test "includes data-value when set" do
@@ -259,10 +257,10 @@ defmodule Corex.TooltipTest do
     test "return attrs and ignore JS" do
       base = %{id: "t", dir: "ltr", open: true, disabled: false, orientation: "vertical"}
 
-      assert Connect.positioner(base)["id"] == "tooltip:t:popper"
-      assert Connect.content(base)["data-part"] == "content"
-      assert Connect.arrow(base)["data-part"] == "arrow"
-      assert Connect.arrow_tip(base)["data-part"] == "arrow-tip"
+      assert Connect.positioner(base)["id"] == "t:positioner"
+      assert Connect.content(base)["data-tooltip-content"] != nil
+      assert Connect.arrow(base)["data-tooltip-arrow"] != nil
+      assert Connect.arrow_tip(base)["data-tooltip-arrow-tip"] != nil
 
       for fun <- [
             &Connect.ignore_trigger/1,

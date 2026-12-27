@@ -8,8 +8,8 @@ defmodule Corex.ListboxTest do
   describe "listbox/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_listbox/1, [])
-      assert html =~ ~r/data-scope="listbox"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-listbox-/
+      assert html =~ ~r/data-listbox-root/
     end
 
     test "renders with all attributes and slots" do
@@ -21,7 +21,6 @@ defmodule Corex.ListboxTest do
             ~H"""
             <Corex.Listbox.listbox id="test-listbox" 
               items={[%{value: "1", label: "One", disabled: true, group: "G"}, %{value: "2", label: "Two", group: "G"}]}
-              controlled={true}
               disabled={true}
               dir="rtl"
               orientation="horizontal"
@@ -67,7 +66,7 @@ defmodule Corex.ListboxTest do
         )
 
       assert html =~ "Empty state"
-      assert html =~ "data-part=\"empty\""
+      assert html =~ "data-listbox-empty"
     end
   end
 
@@ -75,8 +74,8 @@ defmodule Corex.ListboxTest do
     test "returns root attributes" do
       assigns = %{id: "test-listbox", dir: "ltr"}
       result = Connect.root(assigns)
-      assert result["id"] == "listbox:test-listbox"
-      assert result["data-scope"] == "listbox"
+      assert result["id"] == "test-listbox:root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
     end
   end
 
@@ -84,8 +83,8 @@ defmodule Corex.ListboxTest do
     test "returns label attributes" do
       assigns = %{id: "test-listbox", dir: "ltr"}
       result = Connect.label(assigns)
-      assert result["id"] == "listbox:test-listbox:label"
-      assert result["data-part"] == "label"
+      assert result["id"] == "test-listbox:label"
+      assert result["data-listbox-label"] != nil
     end
   end
 
@@ -93,7 +92,7 @@ defmodule Corex.ListboxTest do
     test "returns content attributes" do
       assigns = %{id: "test-listbox", dir: "ltr"}
       result = Connect.content(assigns)
-      assert result["id"] == "listbox:test-listbox:content"
+      assert result["id"] == "test-listbox:content"
     end
   end
 
@@ -101,18 +100,18 @@ defmodule Corex.ListboxTest do
     test "returns item group attributes" do
       assigns = %{id: "test-listbox", group_id: "g1"}
       result = Connect.item_group(assigns)
-      assert result["id"] == "listbox:test-listbox:item-group:g1"
-      assert result["data-part"] == "item-group"
+      assert result["id"] == "test-listbox:item-group:g1"
+      assert result["data-listbox-item-group"] != nil
       assert result["data-id"] == "g1"
     end
   end
 
   describe "Connect.item_group_label/1" do
     test "returns item group label attributes" do
-      assigns = %{id: "test-listbox", html_for: "g1"}
+      assigns = %{id: "test-listbox", group_id: "g1", html_for: "g1"}
       result = Connect.item_group_label(assigns)
-      assert result["id"] == "listbox:test-listbox:item-group-label:g1"
-      assert result["data-part"] == "item-group-label"
+      assert result["id"] == "test-listbox:item-group-label:g1"
+      assert result["data-listbox-item-group-label"] != nil
     end
   end
 
@@ -120,8 +119,8 @@ defmodule Corex.ListboxTest do
     test "returns item attributes" do
       assigns = %{id: "test-listbox", value: "opt1"}
       result = Connect.item(assigns)
-      assert result["id"] == "listbox:test-listbox:item:opt1"
-      assert result["data-part"] == "item"
+      assert result["id"] == "test-listbox:item:opt1"
+      assert result["data-listbox-item"] != nil
       assert result["data-value"] == "opt1"
     end
 
@@ -160,14 +159,14 @@ defmodule Corex.ListboxTest do
     test "returns item text attributes" do
       assigns = %{id: "test-listbox", item: %{value: "x", label: "X"}}
       result = Connect.item_text(assigns)
-      assert result["id"] == "listbox:test-listbox:item-text:x"
-      assert result["data-part"] == "item-text"
+      assert result["id"] == "test-listbox:item-text:x"
+      assert result["data-listbox-item-text"] != nil
     end
 
     test "uses value when item has value key" do
       assigns = %{id: "test-listbox", item: %{value: "v1", label: "L"}}
       result = Connect.item_text(assigns)
-      assert result["id"] == "listbox:test-listbox:item-text:v1"
+      assert result["id"] == "test-listbox:item-text:v1"
     end
   end
 
@@ -175,8 +174,8 @@ defmodule Corex.ListboxTest do
     test "returns item indicator attributes" do
       assigns = %{id: "test-listbox", item: %{value: "y", label: "Y"}}
       result = Connect.item_indicator(assigns)
-      assert result["id"] == "listbox:test-listbox:item-indicator:y"
-      assert result["data-part"] == "item-indicator"
+      assert result["id"] == "test-listbox:item-indicator:y"
+      assert result["data-listbox-item-indicator"] != nil
     end
   end
 
@@ -185,7 +184,6 @@ defmodule Corex.ListboxTest do
       assigns = %{
         id: "test-listbox",
         items: [%{value: "a", label: "A"}],
-        controlled: true,
         value: ["a"],
         dir: "ltr",
         orientation: "vertical",
@@ -202,14 +200,12 @@ defmodule Corex.ListboxTest do
 
       result = Connect.props(assigns)
       assert result["data-value"] == ~S(["a"])
-      assert result["data-controlled"] == ""
     end
 
     test "returns props when uncontrolled" do
       assigns = %{
         id: "test-listbox",
         items: [%{value: "a", label: "A"}],
-        controlled: false,
         value: ["a"],
         dir: "ltr",
         orientation: "vertical",
@@ -225,8 +221,8 @@ defmodule Corex.ListboxTest do
       }
 
       result = Connect.props(assigns)
-      assert result["data-default-value"] == ~S(["a"])
-      assert result["data-value"] == nil
+      assert result["data-value"] == ~S(["a"])
+      assert result["data-default-value"] == nil
     end
   end
 
@@ -234,16 +230,16 @@ defmodule Corex.ListboxTest do
     test "renders with grouped collection" do
       html = render_component(&CorexTest.ComponentHelpers.render_listbox_grouped/1, [])
 
-      groups = find_in_html(html, ~S([data-scope="listbox"][data-part="item-group"]))
+      groups = find_in_html(html, ~S([data-listbox-item-group]))
       assert length(groups) == 2
 
       assert Enum.sort(Floki.attribute(groups, "data-id")) == ["Asia", "Europe"]
 
-      labels = find_in_html(html, ~S([data-scope="listbox"][data-part="item-group-label"]))
+      labels = find_in_html(html, ~S([data-listbox-item-group-label]))
       assert length(labels) == 2
       assert Enum.sort(Enum.map(labels, &Floki.text/1)) == ["Asia", "Europe"]
 
-      items = find_in_html(html, ~S([data-scope="listbox"][data-part="item"]))
+      items = find_in_html(html, ~S([data-listbox-item]))
       assert length(items) == 2
       assert Enum.sort(Floki.attribute(items, "data-value")) == ["a1", "e1"]
       assert text_in_html(html) =~ "E1"
@@ -252,13 +248,13 @@ defmodule Corex.ListboxTest do
 
     test "renders with controlled" do
       html = render_component(&CorexTest.ComponentHelpers.render_listbox_controlled/1, [])
-      assert html =~ ~r/data-scope="listbox"/
-      assert html =~ ~r/data-controlled/
+      assert html =~ ~r/data-listbox-/
+      refute html =~ ~r/data-controlled/
     end
 
     test "renders with Corex.List.Item collection" do
       html = render_component(&CorexTest.ComponentHelpers.render_listbox_list_items/1, [])
-      assert html =~ ~r/data-scope="listbox"/
+      assert html =~ ~r/data-listbox-/
       assert html =~ ~r/Item 1/
       assert html =~ ~r/Item 2/
     end
@@ -281,7 +277,7 @@ defmodule Corex.ListboxTest do
         )
 
       assert html =~ "Countries"
-      assert html =~ ~S(aria-labelledby="listbox:lb-aria:label")
+      assert html =~ ~S(aria-labelledby="lb-aria:label")
     end
 
     test "renders ungrouped items without custom item slot" do
@@ -302,7 +298,7 @@ defmodule Corex.ListboxTest do
 
       assert html =~ "One"
       assert html =~ "Two"
-      refute html =~ ~S(data-part="item-group")
+      refute html =~ ~S(data-listbox-item-group)
     end
 
     test "marks disabled items and shows selected indicator" do

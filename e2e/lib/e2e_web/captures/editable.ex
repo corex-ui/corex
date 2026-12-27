@@ -8,13 +8,7 @@ defmodule CorexWeb.Editable do
   capture variants: [
             basic: %{
               class: "editable",
-              value: "Click to edit",
-              label: [%{inner_block: "Name"}],
-              edit_trigger: [
-                %{inner_block: ~S(<.heroicon name="hero-pencil-square" class="icon" />)}
-              ],
-              submit_trigger: [%{inner_block: ~S(<.heroicon name="hero-check" class="icon" />)}],
-              cancel_trigger: [%{inner_block: ~S(<.heroicon name="hero-x-mark" class="icon" />)}]
+              value: "Click to edit"
             }
           ]
 

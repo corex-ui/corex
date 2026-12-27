@@ -38,16 +38,16 @@ defmodule E2eWeb.SelectFormLiveTest do
     |> form(@form_id)
     |> render_submit(%{"select_ecto" => %{"country" => "fra"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "country=fra",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "country=fra",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
-  test "ecto controlled submit empty shows required error", %{conn: conn} do
+  test "ecto bound submit empty shows required error", %{conn: conn} do
     {view, _html} = live_ok!(conn, ~p"/select/live-form")
 
     html =
@@ -59,7 +59,7 @@ defmodule E2eWeb.SelectFormLiveTest do
     assert controlled_html =~ "can&#39;t be blank"
   end
 
-  test "ecto controlled change with country clears error and syncs value", %{conn: conn} do
+  test "ecto bound change with country clears error and syncs value", %{conn: conn} do
     {view, _html} = live_ok!(conn, ~p"/select/live-form")
 
     html =
@@ -81,19 +81,19 @@ defmodule E2eWeb.SelectFormLiveTest do
              ~r/id="select-live-form-ecto-controlled_country"[^>]*data-value="\[&quot;fra&quot;\]"/
   end
 
-  test "ecto controlled save with country pushes toast_create", %{conn: conn} do
+  test "ecto bound save with country pushes toast_create", %{conn: conn} do
     {view, _html} = live_ok!(conn, ~p"/select/live-form")
 
     view
     |> form(@controlled_form_id)
     |> render_submit(%{"select_ecto_controlled" => %{"country" => "fra"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "country=fra",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "country=fra",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
@@ -132,6 +132,6 @@ defmodule E2eWeb.SelectFormLiveTest do
     refute invalid_html =~ ~r/id="select-live-form-ecto-invalid_country"[^>]*data-invalid=""/
 
     assert invalid_html =~
-             ~r/id="select-live-form-ecto-invalid_country"[^>]*data-default-value="\[&quot;fra&quot;\]"/
+             ~r/id="select-live-form-ecto-invalid_country"[^>]*data-value="\[&quot;fra&quot;\]"/
   end
 end

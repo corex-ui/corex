@@ -1,0 +1,205 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "pin-input",
+  "package": "@zag-js/pin-input",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-filled": "props",
+        "data-invalid": "state",
+        "data-pin-input-root": "props",
+        "data-readonly": "state",
+        "dir": "structure"
+      },
+      "id": "{{id}}:root"
+    },
+    "label": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-pin-input-label": "props",
+        "data-readonly": "state",
+        "data-required": "state",
+        "dir": "structure",
+        "for": "structure",
+        "id": "structure"
+      },
+      "id": "{{id}}:label"
+    },
+    "input": {
+      "attrs": {
+        "aria-invalid": "state",
+        "aria-label": "structure",
+        "autocapitalize": "structure",
+        "autocomplete": "structure",
+        "data-disabled": "state",
+        "data-filled": "props",
+        "data-index": "props",
+        "data-invalid": "state",
+        "data-pin-input-input": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "enterkeyhint": "structure",
+        "id": "structure",
+        "inputmode": "structure",
+        "readonly": "structure",
+        "required": "structure",
+        "tabindex": "state",
+        "type": "structure",
+        "value": "structure"
+      },
+      "paint": {
+        "type": "tel"
+      },
+      "id": "{{id}}:{{index}}"
+    },
+    "control": {
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-pin-input-control": "props",
+        "dir": "structure",
+        "role": "structure"
+      },
+      "paint": {
+        "role": "group"
+      },
+      "id": "{{id}}:control"
+    },
+    "hiddenInput": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-pin-input-hidden-input": "props",
+        "disabled": "structure",
+        "form": "structure",
+        "id": "structure",
+        "maxlength": "structure",
+        "minlength": "structure",
+        "name": "structure",
+        "pattern": "structure",
+        "readonly": "structure",
+        "required": "structure",
+        "style": "state",
+        "tabindex": "state",
+        "type": "structure",
+        "value": "structure"
+      },
+      "paint": {
+        "type": "text"
+      },
+      "id": "{{id}}:hidden"
+    }
+  },
+  "props": {
+    "autoFocus": {
+      "attr": "autoFocus",
+      "kind": "boolean",
+      "assign": "auto_focus",
+      "default": false
+    },
+    "autoSubmit": {
+      "attr": "autoSubmit",
+      "kind": "boolean",
+      "assign": "auto_submit",
+      "default": false
+    },
+    "count": {
+      "attr": "count",
+      "kind": "number",
+      "assign": "count",
+      "default": 0
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "form": {
+      "attr": "form",
+      "kind": "string",
+      "assign": "form"
+    },
+    "inputMode": {
+      "attr": "inputMode",
+      "kind": "string",
+      "assign": "input_mode"
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "mask": {
+      "attr": "mask",
+      "kind": "boolean",
+      "assign": "mask",
+      "default": false
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "otp": {
+      "attr": "otp",
+      "kind": "boolean",
+      "assign": "otp",
+      "default": false
+    },
+    "pattern": {
+      "attr": "pattern",
+      "kind": "string",
+      "assign": "pattern"
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "required": {
+      "attr": "required",
+      "kind": "boolean",
+      "assign": "required",
+      "default": false
+    },
+    "validationType": {
+      "attr": "validationType",
+      "kind": "string",
+      "assign": "validation_type"
+    },
+    "value": {
+      "attr": "value",
+      "kind": "stringList",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true,
+      "default": []
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "clear": {
+      "api": "clearValue",
+      "payload": []
+    },
+    "value": {
+      "query": [
+        "value"
+      ]
+    }
+  }
+}

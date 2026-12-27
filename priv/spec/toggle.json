@@ -1,0 +1,58 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "toggle",
+  "package": "@zag-js/toggle",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "aria-pressed": "state",
+        "data-disabled": "state",
+        "data-pressed": "state",
+        "data-toggle-root": "props",
+        "disabled": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:root"
+    },
+    "indicator": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-pressed": "state",
+        "data-toggle-indicator": "props"
+      },
+      "id": "{{id}}:indicator"
+    }
+  },
+  "props": {
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "pressed": {
+      "attr": "pressed",
+      "kind": "boolean",
+      "assign": "pressed",
+      "defaultAttr": "defaultPressed",
+      "control": true,
+      "default": false
+    }
+  },
+  "commands": {
+    "set_pressed": {
+      "api": "setPressed",
+      "payload": [
+        "pressed"
+      ]
+    },
+    "toggle_pressed": {
+      "api": "togglePressed",
+      "payload": []
+    }
+  }
+}

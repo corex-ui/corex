@@ -5,180 +5,14 @@ defmodule Corex.AngleSlider do
 
   ## Anatomy
 
-  <!-- tabs-open -->
-
-  ### Basic
-
   ```heex
   <.angle_slider class="angle-slider">
     <:label>Angle</:label>
   </.angle_slider>
   ```
 
-  ### With marks
-
-  ```heex
-  <.angle_slider class="angle-slider" markers marker_values={[0, 90, 180, 270]}>
-    <:label>Angle</:label>
-  </.angle_slider>
-  ```
-
-  <!-- tabs-close -->
-
-  ## API
-
-  Requires a stable `id` on `<.angle_slider>`.
-
-  | Function | Action | Returns |
-  | -------- | ------ | ------- |
-  | [`set_value/2`](#set_value/2) | Set angle in degrees (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_value/3`](#set_value/3) | Set angle in degrees (server) | `socket` |
-  | [`value/2`](#value/2) | Read angle (client) | `%Phoenix.LiveView.JS{}` |
-  | [`value/3`](#value/3) | Read angle (server) | `socket` |
-
-  For `value`, use `respond_to: :server | :client | :both`. LiveView receives `angle_slider_value_response`; the DOM receives `angle-slider-value`.
-
-  ## Events
-
-  Pick an event name and pass it to `on_*` on `<.angle_slider>`.
-
-  ### Server events
-
-  | Event | When | Payload |
-  | ----- | ---- | ------- |
-  | `on_value_change="angle_changed"` | Value changes while dragging | `%{"id" => id, "value" => number, "valueAsDegree" => number}` |
-  | `on_value_change_end="angle_changed_end"` | User releases thumb | `%{"id" => id, "value" => number, "valueAsDegree" => number}` |
-
-  <!-- tabs-open -->
-
-  ### on_value_change
-
-  ```heex
-  <.angle_slider
-    class="angle-slider"
-    on_value_change="angle_changed"
-    markers
-    marker_values={[0, 90, 180, 270]}
-  >
-    <:label>Angle</:label>
-  </.angle_slider>
-  ```
-
-  ```elixir
-  def handle_event("angle_changed", %{"value" => value}, socket) do
-    {:noreply, assign(socket, :value, value)}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ### Client events
-
-  | Event | When | `event.detail` |
-  | ----- | ---- | -------------- |
-  | `on_value_change_client="angle-changed"` | Value changes while dragging | `id`, `value`, `valueAsDegree` |
-  | `on_value_change_end_client="angle-changed-end"` | User releases thumb | `id`, `value`, `valueAsDegree` |
-
-  ## Style
-
-  Use data attributes to target elements:
-
-  ```css
-  [data-scope="angle-slider"][data-part="root"] {}
-  [data-scope="angle-slider"][data-part="control"] {}
-  [data-scope="angle-slider"][data-part="thumb"] {}
-  [data-scope="angle-slider"][data-part="value-text"] {}
-  [data-scope="angle-slider"][data-part="marker-group"] {}
-  [data-scope="angle-slider"][data-part="marker"] {}
-  ```
-
-  If you wish to use the default Corex styling, you can use the class `angle-slider` on the component.
-  This requires the `corex_design` dependency and `mix corex.design.build`; import the component css file.
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  Stack modifiers on the host (`class` on `<.angle_slider>`). Combine axes, for example `angle-slider ui-accent ui-size-lg` or `angle-slider ui-info`.
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Size** (`ui-size-sm` … `ui-size-xl`), **Radius** (`ui-rounded-*`). No variant axis. See the [modifier guide](modifiers.html).
-
-  Semantic modifiers set palette variables on the control and thumb handle. Selection paint always fills; there is no variant axis.
-
-  <!-- tabs-open -->
-
-  ### Semantic
-
-  Palette variables for control fill and thumb ink.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `angle-slider` |
-  | Accent | `angle-slider ui-accent` |
-  | Brand | `angle-slider ui-brand` |
-  | Alert | `angle-slider ui-alert` |
-  | Info | `angle-slider ui-info` |
-  | Success | `angle-slider ui-success` |
-
-
-  ### Size
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | SM | `angle-slider ui-size-sm` |
-  | MD | `angle-slider ui-size-md` |
-  | LG | `angle-slider ui-size-lg` |
-  | XL | `angle-slider ui-size-xl` |
-
-  <!-- tabs-close -->
-
-  ## Patterns
-
-  ### Async and skeleton
-
-  Use `assign_async/3` with `<.async_result>` and show `angle_slider_skeleton/1` while loading.
-
-  ```elixir
-  <.async_result :let={slider} assign={@slider}>
-    <:loading>
-      <.angle_slider_skeleton class="angle-slider" />
-    </:loading>
-    <:failed>Could not load.</:failed>
-    <.angle_slider id="async-angle" class="angle-slider" value={slider.value} />
-  </.async_result>
-  ```
-
-  ## Form
-
-  When using with Phoenix forms, set the form `id` in `to_form/2` (for example `to_form(changeset, as: :name, id: "my-form")`) and use `<.form for={@form}>`.
-
-  For cross-cutting invalid styling and error presentation, see the [Forms](forms.html) guide. With `field={@form[:…]}`, pass `auto_invalid` for alert borders from visible errors, or `invalid={true}` to force the alert state.
-
-  ```elixir
-  def angle_slider_form_page(conn, _params) do
-    form =
-      %MyApp.Form.AngleSliderForm{}
-      |> MyApp.Form.AngleSliderForm.changeset(%{})
-      |> Phoenix.Component.to_form(as: :angle_slider_form, id: "angle-slider-form")
-
-    render(conn, :angle_slider_form_page, form: form)
-  end
-  ```
-
-  ```heex
-  <.form :let={f} for={@form} action={@action} method="post">
-    <.angle_slider field={f[:angle]} class="angle-slider" markers marker_values={[0, 90, 180, 270]}>
-      <:label>Angle</:label>
-      <:error :let={msg}>
-        <.heroicon name="hero-exclamation-circle" class="icon" />
-        {msg}
-      </:error>
-    </.angle_slider>
-    <button type="submit">Submit</button>
-  </.form>
-  ```
+  Events, forms, API, and styling live in the [angle_slider guide](components/angle_slider.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
 
@@ -186,27 +20,8 @@ defmodule Corex.AngleSlider do
 
   import Corex.Api.Doc
 
-  alias Corex.AngleSlider.Anatomy.{
-    Control,
-    HiddenInput,
-    Label,
-    Marker,
-    MarkerGroup,
-    Props,
-    Root,
-    Text,
-    Thumb,
-    Value,
-    ValueText
-  }
-
   alias Corex.AngleSlider.Connect
-
-  alias Corex.Selectors
-
-  alias Phoenix.LiveView
-
-  alias Phoenix.LiveView.JS
+  alias Corex.Spec.Commands
 
   form_control_attrs(
     except: [:form, :controlled, :required],
@@ -219,7 +34,7 @@ defmodule Corex.AngleSlider do
     ]
   )
 
-  attr(:value, :float, default: 0.0, doc: "The initial value in degrees")
+  attr(:value, :float, default: nil, doc: "The initial value in degrees")
   attr(:step, :float, default: 1.0, doc: "Step value")
   attr(:dir, :string, default: nil, values: [nil, "ltr", "rtl"], doc: "Direction")
   attr(:orientation, :string, default: "horizontal", values: ["horizontal", "vertical"])
@@ -331,7 +146,7 @@ defmodule Corex.AngleSlider do
       phx-hook="AngleSlider"
       {Corex.Hook.loading()}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         form_field: @form_field,
         field_used: @field_used,
@@ -355,46 +170,46 @@ defmodule Corex.AngleSlider do
 
       <div
         :if={not @compound}
-        {Connect.mounted_root(%Root{id: @id, dir: @dir, value: @value, disabled: @disabled, read_only: @read_only, invalid: @invalid, orientation: @orientation})}
+        {Connect.root(%{id: @id, dir: @dir, value: @value, disabled: @disabled, read_only: @read_only, invalid: @invalid, orientation: @orientation})}
       >
         <div
           :if={@label != []}
-          {Connect.mounted_label(%Label{id: @id, dir: @dir, disabled: @disabled, read_only: @read_only, invalid: @invalid, orientation: @orientation})}
+          {Connect.label(%{id: @id, dir: @dir, disabled: @disabled, read_only: @read_only, invalid: @invalid, orientation: @orientation})}
         >
           {render_slot(@label)}
         </div>
         <div
-          {Connect.mounted_control(%Control{id: @id, dir: @dir, disabled: @disabled, read_only: @read_only, invalid: @invalid, orientation: @orientation})}
+          {Connect.control(%{id: @id, dir: @dir, disabled: @disabled, read_only: @read_only, invalid: @invalid, orientation: @orientation})}
         >
           <div
-            {Connect.mounted_thumb(%Thumb{id: @id, dir: @dir, value: @value, disabled: @disabled, read_only: @read_only, invalid: @invalid, orientation: @orientation})}
+            {Connect.thumb(%{id: @id, dir: @dir, value: @value, disabled: @disabled, read_only: @read_only, invalid: @invalid, orientation: @orientation})}
             title="Thumb"
             />
           <div
             :if={@marker_values != []}
-            {Connect.mounted_marker_group(%MarkerGroup{id: @id, dir: @dir, orientation: @orientation})}
+            {Connect.marker_group(%{id: @id, dir: @dir, orientation: @orientation})}
           >
             <div
               :for={val <- @marker_values}
-              {Connect.mounted_marker(%Marker{id: @id, value: val, slider_value: @value, disabled: @disabled, dir: @dir, orientation: @orientation})}
+              {Connect.marker(%{id: @id, value: val, slider_value: @value, disabled: @disabled, dir: @dir, orientation: @orientation})}
             />
           </div>
         </div>
         <div
-          {Connect.mounted_value_text(%ValueText{id: @id, dir: @dir, value: @value, orientation: @orientation})}
+          {Connect.value_text(%{id: @id, dir: @dir, value: @value, orientation: @orientation})}
         >
           {render_slot(@value_text, value_text_string(@value, @value_text_as))}
           <span
             :if={@value_text != []}
             class={Map.get(Enum.at(@value_text, 0), :class, nil)}
-            {Connect.value(%Value{})}
+            {Connect.value(%{})}
           >
             {value_text_string(@value, @value_text_as)}
           </span>
-          <span :if={@value_text == []} {Connect.value(%Value{})}>{value_text_string(@value, @value_text_as)}</span>
+          <span :if={@value_text == []} {Connect.value(%{})}>{value_text_string(@value, @value_text_as)}</span>
         </div>
         <input
-          {Connect.mounted_hidden_input(%HiddenInput{id: @id, name: @hidden_name, value: @value, disabled: @disabled, dir: @dir, orientation: @orientation})}
+          {Connect.hidden_input(%{id: @id, name: @hidden_name, value: @value, disabled: @disabled, dir: @dir, orientation: @orientation})}
         />
       </div>
 
@@ -414,7 +229,7 @@ defmodule Corex.AngleSlider do
 
   def angle_slider_root(assigns) do
     root =
-      %Root{
+      %{
         id: assigns.ctx.id,
         dir: assigns.ctx.dir,
         orientation: assigns.ctx.orientation,
@@ -427,7 +242,7 @@ defmodule Corex.AngleSlider do
     assigns = assign(assigns, :root, root)
 
     ~H"""
-    <div {Connect.mounted_root(@root)} {@rest}>
+    <div {Connect.root(@root)} {@rest}>
       {render_slot(@inner_block)}
     </div>
     """
@@ -440,7 +255,7 @@ defmodule Corex.AngleSlider do
 
   def angle_slider_label(assigns) do
     label =
-      %Label{
+      %{
         id: assigns.ctx.id,
         dir: assigns.ctx.dir,
         orientation: assigns.ctx.orientation,
@@ -452,7 +267,7 @@ defmodule Corex.AngleSlider do
     assigns = assign(assigns, :label, label)
 
     ~H"""
-    <div {Connect.mounted_label(@label)} {@rest}>
+    <div {Connect.label(@label)} {@rest}>
       {render_slot(@inner_block)}
     </div>
     """
@@ -465,7 +280,7 @@ defmodule Corex.AngleSlider do
 
   def angle_slider_control(assigns) do
     control =
-      %Control{
+      %{
         id: assigns.ctx.id,
         dir: assigns.ctx.dir,
         orientation: assigns.ctx.orientation,
@@ -477,7 +292,7 @@ defmodule Corex.AngleSlider do
     assigns = assign(assigns, :control, control)
 
     ~H"""
-    <div {Connect.mounted_control(@control)} {@rest}>
+    <div {Connect.control(@control)} {@rest}>
       {render_slot(@inner_block)}
     </div>
     """
@@ -489,7 +304,7 @@ defmodule Corex.AngleSlider do
 
   def angle_slider_thumb(assigns) do
     thumb =
-      %Thumb{
+      %{
         id: assigns.ctx.id,
         dir: assigns.ctx.dir,
         value: assigns.ctx.value,
@@ -502,7 +317,7 @@ defmodule Corex.AngleSlider do
     assigns = assign(assigns, :thumb, thumb)
 
     ~H"""
-    <div {Connect.mounted_thumb(@thumb)} {@rest} />
+    <div {Connect.thumb(@thumb)} {@rest} />
     """
   end
 
@@ -515,7 +330,7 @@ defmodule Corex.AngleSlider do
   end
 
   def angle_slider_value_text(assigns) do
-    value_text_props = %ValueText{
+    value_text_props = %{
       id: assigns.ctx.id,
       dir: assigns.ctx.dir,
       value: assigns.ctx.value,
@@ -526,7 +341,7 @@ defmodule Corex.AngleSlider do
 
     ~H"""
     <div
-      {Connect.mounted_value_text(@value_text_props)}
+      {Connect.value_text(@value_text_props)}
       {@rest}
     >
       {render_slot(@value_text, value_text_string(@ctx.value, @ctx.value_text_as))}
@@ -551,7 +366,7 @@ defmodule Corex.AngleSlider do
 
   def angle_slider_value(assigns) do
     ~H"""
-    <span {Connect.value(%Value{})} {@rest}>
+    <span {Connect.value(%{})} {@rest}>
       {render_slot(@inner_block)}
     </span>
     """
@@ -563,7 +378,7 @@ defmodule Corex.AngleSlider do
 
   def angle_slider_text(assigns) do
     ~H"""
-    <span {Connect.text(%Text{})} {@rest}>
+    <span {Connect.text(%{})} {@rest}>
       {render_slot(@inner_block)}
     </span>
     """
@@ -575,7 +390,7 @@ defmodule Corex.AngleSlider do
   slot(:inner_block, required: false)
 
   def angle_slider_marker_group(assigns) do
-    marker_group = %MarkerGroup{
+    marker_group = %{
       id: assigns.ctx.id,
       dir: assigns.ctx.dir,
       orientation: assigns.ctx.orientation
@@ -584,7 +399,7 @@ defmodule Corex.AngleSlider do
     assigns = assign(assigns, :marker_group, marker_group)
 
     ~H"""
-    <div {Connect.mounted_marker_group(@marker_group)} {@rest}>
+    <div {Connect.marker_group(@marker_group)} {@rest}>
       {render_slot(@inner_block)}
     </div>
     """
@@ -598,7 +413,7 @@ defmodule Corex.AngleSlider do
 
   def angle_slider_marker(assigns) do
     marker =
-      %Marker{
+      %{
         id: assigns.ctx.id,
         value: assigns.value,
         slider_value: assigns.ctx.value,
@@ -610,7 +425,7 @@ defmodule Corex.AngleSlider do
     assigns = assign(assigns, :marker, marker)
 
     ~H"""
-    <div {Connect.mounted_marker(@marker)} {@rest} />
+    <div {Connect.marker(@marker)} {@rest} />
     """
   end
 
@@ -620,7 +435,7 @@ defmodule Corex.AngleSlider do
 
   def angle_slider_hidden_input(assigns) do
     hidden_input =
-      %HiddenInput{
+      %{
         id: assigns.ctx.id,
         name: assigns.ctx.name,
         value: assigns.ctx.value,
@@ -632,13 +447,13 @@ defmodule Corex.AngleSlider do
     assigns = assign(assigns, :hidden_input, hidden_input)
 
     ~H"""
-    <input {Connect.mounted_hidden_input(@hidden_input)} {@rest} />
+    <input {Connect.hidden_input(@hidden_input)} {@rest} />
     """
   end
 
   @doc type: :component
   @doc """
-  Renders a loading skeleton for the angle slider. No hook; static `data-part` markup for styling.
+  Renders a loading skeleton for the angle slider. No hook; static `data-angle-slider-*` markup for styling.
   """
 
   attr(:rest, :global)
@@ -646,73 +461,40 @@ defmodule Corex.AngleSlider do
   def angle_slider_skeleton(assigns) do
     ~H"""
     <div {@rest}>
-      <div data-scope="angle-slider" data-part="root" data-loading>
-        <div data-scope="angle-slider" data-part="label" aria-hidden="true"></div>
-        <div data-scope="angle-slider" data-part="control">
-          <div data-scope="angle-slider" data-part="thumb"></div>
-          <div data-scope="angle-slider" data-part="marker-group">
-            <span data-scope="angle-slider" data-part="marker" data-value="0"></span>
-            <span data-scope="angle-slider" data-part="marker" data-value="90"></span>
-            <span data-scope="angle-slider" data-part="marker" data-value="180"></span>
-            <span data-scope="angle-slider" data-part="marker" data-value="270"></span>
+      <div data-angle-slider-root data-loading>
+        <div data-angle-slider-label aria-hidden="true"></div>
+        <div data-angle-slider-control>
+          <div data-angle-slider-thumb></div>
+          <div data-angle-slider-marker-group>
+            <span data-angle-slider-marker data-value="0"></span>
+            <span data-angle-slider-marker data-value="90"></span>
+            <span data-angle-slider-marker data-value="180"></span>
+            <span data-angle-slider-marker data-value="270"></span>
           </div>
         </div>
-        <div data-scope="angle-slider" data-part="value-text">
-          <span data-scope="angle-slider" data-part="value"></span>
-          <span data-scope="angle-slider" data-part="text"></span>
+        <div data-angle-slider-value-text>
+          <span data-angle-slider-value></span>
+          <span data-angle-slider-text></span>
         </div>
       </div>
     </div>
     """
   end
 
-  api_doc(~S"""
-  Set the angle from a control (`phx-click`). `value` is degrees (number).
-
-  ```heex
-  <.action phx-click={Corex.AngleSlider.set_value("my-angle-slider", 90.0)}>90°</.action>
-  <.angle_slider id="my-angle-slider" class="angle-slider" value={0.0} name="angle" />
-  ```
-
-  ```javascript
-  document.getElementById("my-angle-slider")?.dispatchEvent(
-    new CustomEvent("corex:angle-slider:set-value", {
-      bubbles: false,
-      detail: { value: 90 },
-    })
-  );
-  ```
-  """)
+  api_doc("Set the angle from a control (`phx-click`). `value` is degrees (number).")
 
   @spec set_value(String.t(), number()) :: Phoenix.LiveView.JS.t()
   @spec set_value(Phoenix.LiveView.Socket.t(), String.t(), term()) ::
           Phoenix.LiveView.Socket.t()
   def set_value(angle_slider_id, value) when is_binary(angle_slider_id) and is_number(value) do
-    JS.dispatch("corex:angle-slider:set-value",
-      to: Selectors.css_id(angle_slider_id),
-      detail: %{value: value},
-      bubbles: false
-    )
+    Commands.dispatch(angle_slider_id, "angle-slider", :set_value, %{value: value})
   end
 
-  api_doc(~S"""
-  Set the angle from `handle_event`. Accepts a number or a numeric string.
-
-  ```heex
-  <.action phx-click="set_angle" phx-value-value="90">90°</.action>
-  <.angle_slider id="my-angle-slider" class="angle-slider" value={0.0} name="angle" />
-  ```
-
-  ```elixir
-  def handle_event("set_angle", %{"value" => value}, socket) do
-    {:noreply, Corex.AngleSlider.set_value(socket, "my-angle-slider", value)}
-  end
-  ```
-  """)
+  api_doc("Set the angle from `handle_event`. Accepts a number or a numeric string.")
 
   def set_value(socket, angle_slider_id, value)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(angle_slider_id) do
-    LiveView.push_event(socket, "angle_slider_set_value", %{
+    Commands.push(socket, "angle-slider", :set_value, %{
       id: angle_slider_id,
       value: coerce_angle(value)
     })
@@ -768,53 +550,25 @@ defmodule Corex.AngleSlider do
   @spec value(Phoenix.LiveView.Socket.t(), String.t(), keyword()) :: Phoenix.LiveView.Socket.t()
   def value(angle_slider_id) when is_binary(angle_slider_id), do: value(angle_slider_id, [])
 
-  api_doc(~S"""
-  Read the current value from `phx-click`. Optional `respond_to:` `:server` (default), `:client`, or `:both`.
-
-  ```heex
-  <.action phx-click={Corex.AngleSlider.value("my-angle-slider", respond_to: :both)}>Read</.action>
-  <.angle_slider id="my-angle-slider" class="angle-slider" value={45.0} name="angle" />
-  ```
-
-  ```javascript
-  document.getElementById("my-angle-slider")?.dispatchEvent(
-    new CustomEvent("corex:angle-slider:value", {
-      bubbles: false,
-      detail: { respond_to: "both" },
-    })
-  );
-  ```
-  """)
+  api_doc(
+    "Read the current value from `phx-click`. Optional `respond_to:` `:server` (default), `:client`, or `:both`."
+  )
 
   def value(angle_slider_id, opts) when is_binary(angle_slider_id) and is_list(opts) do
-    JS.dispatch("corex:angle-slider:value",
-      to: Selectors.css_id(angle_slider_id),
-      detail: respond_to_fields(opts),
-      bubbles: false
-    )
+    Commands.dispatch(angle_slider_id, "angle-slider", :value, respond_to_fields(opts))
   end
 
-  api_doc(~S"""
-  Read the value from `handle_event`. Same `respond_to` behavior as [`value/2`](#value/2).
-
-  ```heex
-  <.action phx-click="read_angle">Read</.action>
-  <.angle_slider id="my-angle-slider" class="angle-slider" value={45.0} name="angle" />
-  ```
-
-  ```elixir
-  def handle_event("read_angle", _, socket) do
-    {:noreply, Corex.AngleSlider.value(socket, "my-angle-slider", respond_to: :server)}
-  end
-  ```
-  """)
+  api_doc(
+    "Read the value from `handle_event`. Same `respond_to` behavior as [`value/2`](#value/2)."
+  )
 
   def value(socket, angle_slider_id, opts \\ [])
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(angle_slider_id) and
              is_list(opts) do
-    LiveView.push_event(
+    Commands.push(
       socket,
-      "angle_slider_value",
+      "angle-slider",
+      :value,
       Map.merge(%{id: angle_slider_id}, respond_to_fields(opts))
     )
   end
@@ -826,14 +580,7 @@ defmodule Corex.AngleSlider do
   defp normalize_angle_value(nil), do: nil
   defp normalize_angle_value(value), do: clamp_angle(value)
 
-  # Gate the form `name` until the field is used or has a bound value so Zag's
-  # visual default (0°) is not submitted on sibling `phx-change` validates.
-  defp angle_hidden_input_name(%{field_used: used} = assigns) when used not in [nil, false],
-    do: assigns.name
-
-  defp angle_hidden_input_name(%{value: value} = assigns) when not is_nil(value), do: assigns.name
-
-  defp angle_hidden_input_name(_assigns), do: nil
+  defp angle_hidden_input_name(assigns), do: assigns.name
 
   defp angle_value_to_float(value) when is_float(value), do: value
 

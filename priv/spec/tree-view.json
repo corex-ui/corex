@@ -1,0 +1,252 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "tree-view",
+  "package": "@zag-js/tree-view",
+  "generated": true,
+  "parts": {
+    "cell": {
+      "attrs": {
+        "data-tree-view-cell": "props",
+        "data-value": "props",
+        "role": "structure"
+      },
+      "paint": {
+        "role": "gridcell"
+      },
+      "id": "{{id}}:cell:{{value}}"
+    },
+    "indentGuide": {
+      "attrs": {
+        "data-depth": "props",
+        "data-tree-view-indent-guide": "props"
+      },
+      "id": "{{id}}:indent-guide:{{value}}"
+    },
+    "label": {
+      "attrs": {
+        "data-tree-view-label": "props",
+        "dir": "structure",
+        "id": "structure"
+      },
+      "id": "{{id}}:label"
+    },
+    "node": {
+      "attrs": {
+        "aria-expanded": "state",
+        "aria-level": "state",
+        "aria-posinset": "state",
+        "aria-selected": "state",
+        "aria-setsize": "state",
+        "data-branch": "props",
+        "data-depth": "props",
+        "data-focus": "state",
+        "data-path": "props",
+        "data-state": "state",
+        "data-tree-view-node": "props",
+        "data-value": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      },
+      "paint": {
+        "aria-expanded": "false",
+        "aria-selected": "false",
+        "role": "row"
+      },
+      "id": "{{id}}:node:{{value}}"
+    },
+    "nodeCheckbox": {
+      "attrs": {
+        "aria-checked": "state",
+        "aria-label": "structure",
+        "data-state": "state",
+        "data-tree-view-node-checkbox": "props",
+        "role": "structure",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "checkbox"
+      },
+      "id": "{{id}}:node-checkbox:{{value}}"
+    },
+    "nodeExpandTrigger": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-state": "state",
+        "data-tree-view-node-expand-trigger": "props",
+        "data-value": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "role": "structure",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "button"
+      },
+      "id": "{{id}}:node-expand-trigger:{{value}}"
+    },
+    "nodeGroup": {
+      "attrs": {
+        "data-depth": "props",
+        "data-path": "props",
+        "data-state": "state",
+        "data-tree-view-node-group": "props",
+        "data-value": "props",
+        "dir": "structure",
+        "style": "state"
+      },
+      "id": "{{id}}:node-group:{{value}}"
+    },
+    "nodeGroupContent": {
+      "attrs": {
+        "data-depth": "props",
+        "data-path": "props",
+        "data-state": "state",
+        "data-tree-view-node-group-content": "props",
+        "data-value": "props",
+        "dir": "structure",
+        "hidden": "state",
+        "role": "structure"
+      },
+      "paint": {
+        "role": "group"
+      },
+      "id": "{{id}}:node-group-content:{{value}}"
+    },
+    "nodeIndicator": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-focus": "state",
+        "data-state": "state",
+        "data-tree-view-node-indicator": "props",
+        "data-type": "props",
+        "hidden": "state"
+      },
+      "id": "{{id}}:node-indicator:{{value}}"
+    },
+    "nodeRenameInput": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-tree-view-node-rename-input": "props",
+        "hidden": "state",
+        "id": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "text"
+      },
+      "id": "{{id}}:rename-input:{{value}}"
+    },
+    "nodeText": {
+      "attrs": {
+        "data-focus": "state",
+        "data-state": "state",
+        "data-tree-view-node-text": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:node-text:{{value}}"
+    },
+    "root": {
+      "attrs": {
+        "data-tree-view-root": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:root"
+    },
+    "tree": {
+      "attrs": {
+        "aria-label": "structure",
+        "aria-labelledby": "structure",
+        "data-tree-view-tree": "props",
+        "dir": "structure",
+        "role": "structure",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "treegrid"
+      },
+      "id": "{{id}}:tree"
+    }
+  },
+  "props": {
+    "checkedValue": {
+      "attr": "checkedValue",
+      "kind": "stringList",
+      "assign": "checked_value",
+      "defaultAttr": "defaultCheckedValue",
+      "control": true,
+      "default": []
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "expandedValue": {
+      "attr": "expandedValue",
+      "kind": "stringList",
+      "assign": "expanded_value",
+      "defaultAttr": "defaultExpandedValue",
+      "control": true,
+      "default": []
+    },
+    "expandOnClick": {
+      "attr": "expandOnClick",
+      "kind": "boolean",
+      "assign": "expand_on_click",
+      "default": false
+    },
+    "focusedValue": {
+      "attr": "focusedValue",
+      "kind": "string",
+      "assign": "focused_value",
+      "defaultAttr": "defaultFocusedValue",
+      "control": true
+    },
+    "selectedValue": {
+      "attr": "selectedValue",
+      "kind": "stringList",
+      "assign": "value",
+      "defaultAttr": "defaultSelectedValue",
+      "control": true,
+      "default": []
+    },
+    "selectionMode": {
+      "attr": "selectionMode",
+      "kind": "string",
+      "assign": "selection_mode"
+    },
+    "typeahead": {
+      "attr": "typeahead",
+      "kind": "boolean",
+      "assign": "typeahead",
+      "default": true
+    }
+  },
+  "commands": {
+    "set_expanded_value": {
+      "api": "setExpandedValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "set_selected_value": {
+      "api": "setSelectedValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "value": {
+      "query": [
+        "selectedValue"
+      ]
+    },
+    "expanded_value": {
+      "query": [
+        "expandedValue"
+      ]
+    }
+  }
+}

@@ -1,5 +1,61 @@
 # Changelog
 
+## 0.3.0 - 2026-12-25
+
+A breaking release: Corex now runs on Zag.js v2. See
+[Upgrading to 0.3.0](guides/upgrade-0.3.md) for the migration steps.
+
+### Breaking changes
+
+- **One attribute per part.** `data-scope="slider" data-part="thumb"` becomes
+  `data-slider-thumb="<machine id>"`. Any CSS, JS, or test selector matching
+  the two-attribute form must be rewritten.
+- **Renamed parts.** Carousel `item-group` is now `viewport`; file-upload and
+  tags-input `item-delete-trigger` is now `item-remove-trigger`; pagination and
+  date-picker `prev-trigger` is now `previous-trigger`; radio-group's root
+  `indicator` is now a per-item `hidden-input`. `carousel_item_group/1` is now
+  `carousel_viewport/1`.
+- **Editable follows Zag's v2 machine.** Editing starts by clicking the
+  preview. The public parts are `preview` and `input`. Corex still accepts
+  `value`, `default_value`, and `on_value_change`.
+- **Hidden inputs follow Zag.** Where Zag v2 ships a `hiddenInput` or
+  `hiddenSelect` control, Corex renders that named input. Select submits
+  through Zag's hidden `<select>`. Radio group submits through Zag's per-item
+  radio inputs. Pin input submits the joined digits on Zag's hidden input.
+  Editable names Zag's input. List fields keep Phoenix `name[]` inputs.
+  `field` implies controlled state.
+- **Anatomy structs are gone.** Connect and HEEx pass maps. Part ids, paint,
+  and ignore lists come from `Corex.Spec`.
+- **Minimum versions.** Elixir 1.17, Phoenix LiveView 1.2.
+
+### Added
+
+- `Corex.Spec` and `Corex.Spec.Ignore`: component specs are generated from the
+  installed Zag package (`node assets/scripts/spec-gen.mjs`), so the list of
+  attributes the client must not overwrite can no longer drift from the machine.
+- Compound mode for `collapsible` (`collapsible_root`, `collapsible_trigger`,
+  `collapsible_content`).
+- `@zag-js/testing` models run against Corex markup in Vitest, starting with
+  slider and switch.
+- `assets/lib/agent.ts`: `mountAgent()` exposes the same models as tools for
+  runtime control of a dev page.
+- `guides/upgrade-0.3.md`.
+
+### Changed
+
+- One `prop-bindings` implementation replaces 22 hand-written mount/read
+  helpers. Controlled mode is per bindable prop, so every component that binds
+  a value supports it.
+- Component wrappers share one machine bootstrap; `render` stays per component.
+- Ignore lists are derived from the spec. Stale v1 entries (`data-hover`,
+  `data-focus`, `data-active`, `data-readonly`, `data-scope`, `data-part`) are
+  gone; ignoring them was how the accordion indicator reset on re-render.
+
+### Dependencies
+
+- Zag.js **2.0.0-next.7**, pinned exactly across all 41 packages.
+- `@zag-js/testing` and `@zag-js/agent` **2.0.0-next.7**.
+
 ## 0.2.4 - 2026-12-06
 
 ### Security

@@ -1,120 +1,86 @@
 defmodule Corex.Switch.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "switch",
+    parts: [
+      :root,
+      :hidden_input,
+      :control,
+      :thumb,
+      :label
+    ]
 
-  alias Corex.Switch.Anatomy.{Control, HiddenInput, Label, Props, Root, Thumb}
+  alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.Checkable.Connect, as: CheckableConnect
+  alias Corex.Switch.Props
 
-  alias Phoenix.LiveView.JS
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
 
-  @spec props(Props.t()) :: map()
-  def props(assigns) do
+  def props(assigns) when is_map(assigns) do
     CheckableConnect.props(assigns, "switch")
   end
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
-    state = data_state(assigns.checked, "checked", "unchecked")
+    state = data_state(Map.get(assigns, :checked), "checked", "unchecked")
     orientation = Map.get(assigns, :orientation, "horizontal")
 
-    %{
-      "data-scope" => "switch",
-      "data-part" => "root",
+    Connect.part("switch", :root, assigns, %{
       "data-orientation" => orientation,
-      "id" => "switch:#{assigns.id}",
-      "htmlFor" => "switch:#{assigns.id}:input",
-      "for" => "switch:#{assigns.id}:input",
+      "htmlFor" => Spec.id("switch", :hidden_input, assigns),
+      "for" => Spec.id("switch", :hidden_input, assigns),
       "data-state" => state,
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
-    }
-    |> put_dir_attr(assigns.dir)
+    })
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("switch:#{assigns.id}")
-    )
-  end
-
-  @spec hidden_input(HiddenInput.t()) :: map()
+  @spec hidden_input(map()) :: map()
   def hidden_input(assigns) do
     CheckableConnect.hidden_input(assigns, "switch")
   end
 
-  def ignore_hidden_input(assigns) do
-    JS.ignore_attributes(HiddenInput.ignored_attrs(),
-      to: Selectors.css_id("switch:#{assigns.id}:input")
-    )
-  end
-
-  @spec control(Control.t()) :: map()
+  @spec control(map()) :: map()
   def control(assigns) do
-    state = data_state(assigns.checked, "checked", "unchecked")
+    state = data_state(Map.get(assigns, :checked), "checked", "unchecked")
     orientation = Map.get(assigns, :orientation, "horizontal")
 
-    %{
-      "data-scope" => "switch",
-      "data-part" => "control",
+    Connect.part("switch", :control, assigns, %{
       "data-orientation" => orientation,
       "aria-hidden" => "true",
-      "id" => "switch:#{assigns.id}:control",
       "data-state" => state
-    }
-    |> put_dir_attr(assigns.dir)
+    })
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  def ignore_control(assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("switch:#{assigns.id}:control")
-    )
-  end
-
-  @spec thumb(Thumb.t()) :: map()
+  @spec thumb(map()) :: map()
   def thumb(assigns) do
-    state = data_state(assigns.checked, "checked", "unchecked")
+    state = data_state(Map.get(assigns, :checked), "checked", "unchecked")
     orientation = Map.get(assigns, :orientation, "horizontal")
 
-    %{
-      "data-scope" => "switch",
-      "data-part" => "thumb",
+    Connect.part("switch", :thumb, assigns, %{
       "data-orientation" => orientation,
       "aria-hidden" => "true",
-      "id" => "switch:#{assigns.id}:thumb",
       "data-state" => state
-    }
-    |> put_dir_attr(assigns.dir)
+    })
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  def ignore_thumb(assigns) do
-    JS.ignore_attributes(Thumb.ignored_attrs(),
-      to: Selectors.css_id("switch:#{assigns.id}:thumb")
-    )
-  end
-
-  @spec label(Label.t()) :: map()
+  @spec label(map()) :: map()
   def label(assigns) do
-    state = data_state(assigns.checked, "checked", "unchecked")
+    state = data_state(Map.get(assigns, :checked), "checked", "unchecked")
     orientation = Map.get(assigns, :orientation, "horizontal")
 
-    %{
-      "data-scope" => "switch",
-      "data-part" => "label",
+    Connect.part("switch", :label, assigns, %{
       "data-orientation" => orientation,
       "aria-hidden" => "true",
-      "id" => "switch:#{assigns.id}:label",
       "data-state" => state
-    }
-    |> put_dir_attr(assigns.dir)
-  end
-
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("switch:#{assigns.id}:label")
-    )
+    })
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 end

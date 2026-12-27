@@ -1,188 +1,15 @@
 defmodule Corex.Switch do
   @moduledoc ~S'''
   Switch for Phoenix LiveView forms. Behavior follows [Zag.js Switch](https://zagjs.com/components/react/switch).
+
   ## Anatomy
-
-  <!-- tabs-open -->
-
-  ### Minimal
 
   ```heex
   <.switch class="switch" aria_label="Enable notifications" />
   ```
 
-  ### With label
-
-  ```heex
-  <.switch class="switch">
-    <:label>Enable</:label>
-  </.switch>
-  ```
-
-  <!-- tabs-close -->
-
-  ## API
-
-  Requires a stable `id` on `<.switch>`.
-
-  | Function | Action | Returns |
-  | -------- | ------ | ------- |
-  | [`set_checked/2`](#set_checked/2) | Set checked state (client) | `%Phoenix.LiveView.JS{}` |
-  | [`set_checked/3`](#set_checked/3) | Set checked state (server) | `socket` |
-  | [`toggle_checked/2`](#toggle_checked/2) | Toggle checked (client) | `%Phoenix.LiveView.JS{}` |
-  | [`toggle_checked/3`](#toggle_checked/3) | Toggle checked (server) | `socket` |
-
-  ## Events
-
-  Pick an event name and pass it to `on_*` on `<.switch>`.
-
-  ### Server events
-
-  | Event | When | Payload |
-  | ----- | ---- | ------- |
-  | `on_checked_change="switch_changed"` | Checked state changes | `%{"id" => id, "checked" => boolean}` |
-
-  <!-- tabs-open -->
-
-  ### on_checked_change
-
-  ```heex
-  <.switch class="switch" on_checked_change="switch_changed">
-    <:label>Subscribe</:label>
-  </.switch>
-  ```
-
-  ```elixir
-  def handle_event("switch_changed", %{"id" => id, "checked" => checked}, socket) do
-    {:noreply, assign(socket, :checked, checked)}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ### Client events
-
-  | Event | When | `event.detail` |
-  | ----- | ---- | -------------- |
-  | `on_checked_change_client="switch-changed"` | Checked state changes | `id`, `checked` |
-
-  <!-- tabs-open -->
-
-  ### on_checked_change_client
-
-  ```heex
-  <.switch id="switch-on-checked-change-client" class="switch" on_checked_change_client="switch-changed">
-    <:label>Subscribe</:label>
-  </.switch>
-  ```
-
-  ```javascript
-  const el = document.getElementById("switch-on-checked-change-client");
-  el?.addEventListener("switch-changed", (event) => console.log(event.detail));
-  ```
-
-  <!-- tabs-close -->
-
-  ## Patterns
-
-  <!-- tabs-open -->
-
-  ### Controlled
-
-  For server-owned checked state, set `controlled`, bind `checked`, and handle `on_checked_change` in LiveView.
-
-  ```heex
-  <.switch
-    class="switch"
-    controlled
-    checked={@checked}
-    on_checked_change="patterns_checked"
-  >
-    <:label>Enable</:label>
-  </.switch>
-  ```
-
-  ```elixir
-  def mount(_params, _session, socket) do
-    {:ok, assign(socket, :checked, false)}
-  end
-
-  def handle_event("patterns_checked", %{"checked" => checked}, socket) do
-    {:noreply, assign(socket, :checked, checked == true or checked == "true")}
-  end
-  ```
-
-  <!-- tabs-close -->
-
-  ## Form
-
-  Set the form `id` in `to_form/2` and use `<.form for={@form}>`. Use `field={@form[:notifications]}` so the switch name matches the form. For Ecto validation in LiveView, add `phx-change` on the form so params stay in sync.
-
-  For cross-cutting invalid styling and error presentation, see the [Forms](forms.html) guide. With `field={@form[:…]}`, pass `auto_invalid` for alert borders from visible errors, or `invalid={true}` to force the alert state.
-
-  ```heex
-  <.form for={@form} phx-change="validate">
-    <.switch field={@form[:notifications]} class="switch">
-      <:label>Enable notifications</:label>
-      <:error :let={msg}>
-        <.heroicon name="hero-exclamation-circle" class="icon" />
-        {msg}
-      </:error>
-    </.switch>
-  </.form>
-  ```
-
-  ## Style
-
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `switch.css`, then set `class="switch"` on `<.switch>`.
-
-  ```css
-  [data-scope="switch"][data-part="root"] {}
-  [data-scope="switch"][data-part="control"] {}
-  [data-scope="switch"][data-part="thumb"] {}
-  [data-scope="switch"][data-part="label"] {}
-  [data-scope="switch"][data-part="input"] {}
-  [data-scope="switch"][data-part="error"] {}
-  ```
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  Stack modifiers on the host (`class` on `<.switch>`). Combine axes, for example `switch ui-accent ui-size-lg`.
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Size** (`ui-size-sm` … `ui-size-xl`), **Radius** (`ui-rounded-*`). No variant axis. See the [modifier guide](modifiers.html).
-
-  Semantic modifiers set the checked track fill and thumb ink. Unchecked stays a neutral track; checked uses the semantic fill with on-color thumb ink. Switch has no variant axis.
-
-  <!-- tabs-open -->
-
-  ### Semantic
-
-  Palette for the checked track fill and thumb ink.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `switch` |
-  | Accent | `switch ui-accent` |
-  | Brand | `switch ui-brand` |
-  | Alert | `switch ui-alert` |
-  | Info | `switch ui-info` |
-  | Success | `switch ui-success` |
-
-  ### Size
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | SM | `switch ui-size-sm` |
-  | MD | `switch ui-size-md` |
-  | LG | `switch ui-size-lg` |
-  | XL | `switch ui-size-xl` |
-
-  <!-- tabs-close -->
-
+  Events, forms, API, and styling live in the [switch guide](components/switch.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
 
@@ -192,17 +19,11 @@ defmodule Corex.Switch do
 
   alias Corex.Checkable.Helpers, as: CheckableHelpers
 
-  alias Corex.Selectors
-
-  alias Corex.Switch.Anatomy.{Control, HiddenInput, Label, Props, Root, Thumb}
-
   alias Corex.Switch.Connect
 
   alias Phoenix.HTML.Form
 
-  alias Phoenix.LiveView
-
-  alias Phoenix.LiveView.JS
+  alias Corex.Spec.Commands
 
   @doc """
   Renders a switch component.
@@ -219,8 +40,8 @@ defmodule Corex.Switch do
   )
 
   attr(:checked, :boolean,
-    default: false,
-    doc: "The initial checked state or the controlled checked state"
+    default: nil,
+    doc: "The initial checked state or the checked state"
   )
 
   attr(:aria_label, :string,
@@ -294,6 +115,13 @@ defmodule Corex.Switch do
       |> assign_new(:name, fn -> nil end)
       |> assign_new(:form, fn -> nil end)
       |> assign_new(:form_field, fn -> false end)
+      |> then(fn assigns ->
+        assign(
+          assigns,
+          :checked_present,
+          assigns.form_field == true or not is_nil(assigns.checked)
+        )
+      end)
       |> assign(:checked, CheckableHelpers.normalize_checked(assigns.checked))
 
     ~H"""
@@ -302,11 +130,10 @@ defmodule Corex.Switch do
       phx-hook="Switch"
       {Corex.Hook.loading()}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
-        controlled: @controlled,
         form_field: @form_field,
-        checked: @checked,
+        checked: if(@checked_present, do: @checked),
         name: @name,
         form: @form,
         dir: @dir,
@@ -323,33 +150,33 @@ defmodule Corex.Switch do
     >
       <input type="hidden" name={@name} value="false" disabled={@disabled} />
 
-      <label {Connect.mounted_root(%Root{id: @id, dir: @dir, checked: @checked, orientation: @orientation, read_only: @read_only})}>
+      <label {Connect.root(%{id: @id, dir: @dir, checked: @checked, orientation: @orientation, read_only: @read_only})}>
         <input
-          {Connect.mounted_hidden_input(%HiddenInput{id: @id, name: @name, checked: @checked, disabled: @disabled, required: @required, invalid: @invalid, value: @value, controlled: @controlled})}
+          {Connect.hidden_input(%{id: @id, name: @name, checked: @checked, disabled: @disabled, required: @required, invalid: @invalid, value: @value})}
         />
         <span
           :for={label <- @label}
           :if={Map.get(label, :position, :post) == :pre}
           class={Map.get(label, :class, nil)}
-          {Connect.mounted_label(%Label{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}
+          {Connect.label(%{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}
         >
           {render_slot(@label)}
         </span>
-        <span {Connect.mounted_control(%Control{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}>
-          <span {Connect.mounted_thumb(%Thumb{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}></span>
+        <span {Connect.control(%{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}>
+          <span {Connect.thumb(%{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}></span>
         </span>
         <span
           :for={label <- @label}
           :if={Map.get(label, :position, :post) == :post}
           class={Map.get(label, :class, nil)}
-          {Connect.mounted_label(%Label{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}
+          {Connect.label(%{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}
         >
           {render_slot(@label)}
         </span>
         <span
           :if={@label == [] and @aria_label}
           style={Corex.Attrs.visually_hidden_style()}
-          {Connect.mounted_label(%Label{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}
+          {Connect.label(%{id: @id, dir: @dir, checked: @checked, orientation: @orientation})}
         >
           {@aria_label}
         </span>
@@ -359,110 +186,35 @@ defmodule Corex.Switch do
     """
   end
 
-  api_doc(~S"""
-  Set checked state from a control (`phx-click`).
-
-  ```heex
-  <.action phx-click={Corex.Switch.set_checked("my-switch", true)}>On</.action>
-  <.switch id="my-switch" class="switch" name="s" value="on">
-    <:label>Notify</:label>
-  </.switch>
-  ```
-
-  ```javascript
-  document.getElementById("my-switch")?.dispatchEvent(
-    new CustomEvent("corex:switch:set-checked", {
-      bubbles: false,
-      detail: { checked: true },
-    })
-  );
-  ```
-  """)
+  api_doc("Set checked state from a control (`phx-click`).")
 
   @spec set_checked(String.t(), boolean()) :: Phoenix.LiveView.JS.t()
   @spec set_checked(Phoenix.LiveView.Socket.t(), String.t(), boolean()) ::
           Phoenix.LiveView.Socket.t()
   def set_checked(switch_id, checked) when is_binary(switch_id) and is_boolean(checked) do
-    JS.dispatch("corex:switch:set-checked",
-      to: Selectors.css_id(switch_id),
-      detail: %{checked: checked},
-      bubbles: false
-    )
+    Commands.dispatch(switch_id, "switch", :set_checked, %{checked: checked})
   end
 
-  api_doc(~S"""
-  Set checked state from `handle_event`.
-
-  ```heex
-  <.action phx-click="switch_on">On</.action>
-  <.switch id="my-switch" class="switch" name="s" value="on">
-    <:label>Notify</:label>
-  </.switch>
-  ```
-
-  ```elixir
-  def handle_event("switch_on", _, socket) do
-    {:noreply, Corex.Switch.set_checked(socket, "my-switch", true)}
-  end
-  ```
-  """)
+  api_doc("Set checked state from `handle_event`.")
 
   def set_checked(socket, switch_id, checked)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(switch_id) and
              is_boolean(checked) do
-    LiveView.push_event(socket, "switch_set_checked", %{
-      id: switch_id,
-      checked: checked
-    })
+    Commands.push(socket, "switch", :set_checked, %{id: switch_id, checked: checked})
   end
 
-  api_doc(~S"""
-  Toggle checked state from a control (`phx-click`).
-
-  ```heex
-  <.action phx-click={Corex.Switch.toggle_checked("my-switch")}>Toggle</.action>
-  <.switch id="my-switch" class="switch" name="s" value="on">
-    <:label>Notify</:label>
-  </.switch>
-  ```
-
-  ```javascript
-  document.getElementById("my-switch")?.dispatchEvent(
-    new CustomEvent("corex:switch:toggle-checked", { bubbles: false })
-  );
-  ```
-  """)
+  api_doc("Toggle checked state from a control (`phx-click`).")
 
   @spec toggle_checked(String.t()) :: Phoenix.LiveView.JS.t()
   @spec toggle_checked(Phoenix.LiveView.Socket.t(), String.t()) :: Phoenix.LiveView.Socket.t()
   def toggle_checked(switch_id) when is_binary(switch_id) do
-    JS.dispatch("corex:switch:toggle-checked",
-      to: Selectors.css_id(switch_id),
-      bubbles: false
-    )
+    Commands.dispatch(switch_id, "switch", :toggle_checked)
   end
 
-  api_doc(~S"""
-  Toggle checked state from `handle_event`.
-
-  ```heex
-  <.action phx-click="flip_switch">Toggle</.action>
-  <.switch id="my-switch" class="switch" name="s" value="on">
-    <:label>Notify</:label>
-  </.switch>
-  ```
-
-  ```elixir
-  def handle_event("flip_switch", _, socket) do
-    {:noreply, Corex.Switch.toggle_checked(socket, "my-switch")}
-  end
-  ```
-  """)
+  api_doc("Toggle checked state from `handle_event`.")
 
   def toggle_checked(socket, switch_id)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(switch_id) do
-    LiveView.push_event(socket, "switch_toggle_checked", %{
-      id: switch_id
-    })
+    Commands.push(socket, "switch", :toggle_checked, %{id: switch_id})
   end
 end

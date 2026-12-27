@@ -1,146 +1,312 @@
+import "./chunks/chunk-AWAO67BS.mjs";
 import {
-  memo
-} from "./chunks/chunk-HWUNIC34.mjs";
-import {
-  clampPercent,
-  clampValue,
-  getNextStepValue,
-  getPercentValue,
-  getPreviousStepValue,
-  getValuePercent,
-  getValueRanges,
-  getValueTransformer,
-  isValueWithinRange,
-  setValueAtIndex,
-  snapValueToStep,
-  toPx
-} from "./chunks/chunk-AJX2XHOK.mjs";
+  trackDrag
+} from "./chunks/chunk-OQYR57F5.mjs";
+import "./chunks/chunk-5NMYTOUX.mjs";
+import "./chunks/chunk-3VWX5LGG.mjs";
 import {
   notifyPhoenixFormChange,
   syncHiddenInputValue
-} from "./chunks/chunk-F6YUZM6O.mjs";
+} from "./chunks/chunk-C4HPXJE2.mjs";
 import {
-  mountNumberListBinding,
-  readUpdatedServerNumberList
-} from "./chunks/chunk-I5HWU3ET.mjs";
+  dispatchInputValueEvent,
+  setElementValue,
+  trackFormControl
+} from "./chunks/chunk-HB7DKNR2.mjs";
 import {
-  emitResponse,
-  idMatches,
-  notifyChange,
-  parseRespondTo,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+  resizeObserverBorderBox
+} from "./chunks/chunk-WHJHXKLB.mjs";
 import {
+  AnimationFrame,
   Component,
+  SPEC_BINDINGS,
   VanillaMachine,
   ariaAttr,
+  bindProps,
   callAll,
   canPushEvent,
+  clampPercent,
+  clampValue,
+  corexPart,
   createAnatomy,
   createMachine,
-  createZagLiveHook,
   dataAttr,
-  dispatchInputValueEvent,
-  first,
+  emitResponse,
   getBoolean,
   getDir,
-  getEventKey,
+  getEventMove,
   getEventPoint,
-  getEventStepValue,
   getNumber,
+  getPercentValue,
   getString,
+  getValuePercent,
+  getValueRanges,
+  idMatches,
   isEqual,
   isLeftClick,
   isModifierKey,
-  last,
-  pick,
-  queryAll,
-  raf,
-  resizeObserverBorderBox,
-  setElementValue,
-  trackFormControl,
-  trackPointerMove
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+  isValueWithinRange,
+  memo,
+  notifyChange,
+  parseRespondTo,
+  partSelector,
+  readPayloadId,
+  readUpdatedProps,
+  requireBindings,
+  setValueAtIndex,
+  snapValueToStep,
+  toPx,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
-// ../node_modules/.pnpm/@zag-js+slider@1.43.3/node_modules/@zag-js/slider/dist/slider.anatomy.mjs
-var anatomy = createAnatomy("slider").parts(
-  "root",
-  "label",
-  "thumb",
-  "valueText",
-  "track",
-  "range",
-  "control",
-  "markerGroup",
-  "marker",
-  "draggingIndicator"
-);
+// ../node_modules/.pnpm/@zag-js+slider@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/slider/dist/slider.anatomy.mjs
+var anatomy = createAnatomy("slider").parts("root", "label", "thumb", "valueText", "track", "range", "control", "markerGroup", "marker", "draggingIndicator", "hiddenInput");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+slider@1.43.3/node_modules/@zag-js/slider/dist/slider.dom.mjs
-var getRootId = (ctx) => ctx.ids?.root ?? `slider:${ctx.id}`;
-var getThumbId = (ctx, index) => ctx.ids?.thumb?.(index) ?? `slider:${ctx.id}:thumb:${index}`;
-var getHiddenInputId = (ctx, index) => ctx.ids?.hiddenInput?.(index) ?? `slider:${ctx.id}:input:${index}`;
-var getControlId = (ctx) => ctx.ids?.control ?? `slider:${ctx.id}:control`;
-var getTrackId = (ctx) => ctx.ids?.track ?? `slider:${ctx.id}:track`;
-var getRangeId = (ctx) => ctx.ids?.range ?? `slider:${ctx.id}:range`;
-var getLabelId = (ctx) => ctx.ids?.label ?? `slider:${ctx.id}:label`;
-var getValueTextId = (ctx) => ctx.ids?.valueText ?? `slider:${ctx.id}:value-text`;
-var getMarkerId = (ctx, value) => ctx.ids?.marker?.(value) ?? `slider:${ctx.id}:marker:${value}`;
-var getRootEl = (ctx) => ctx.getById(getRootId(ctx));
-var getThumbEl = (ctx, index) => ctx.getById(getThumbId(ctx, index));
-var getThumbEls = (ctx) => queryAll(getControlEl(ctx), "[role=slider]");
-var getFirstThumbEl = (ctx) => getThumbEls(ctx)[0];
-var getHiddenInputEl = (ctx, index) => ctx.getById(getHiddenInputId(ctx, index));
-var getControlEl = (ctx) => ctx.getById(getControlId(ctx));
-var getThumbInset = (thumbSize, thumbAlignment, orientation) => {
-  const isContain = thumbAlignment === "contain";
-  const isVertical = orientation === "vertical";
-  return isContain ? (isVertical ? thumbSize?.height ?? 0 : thumbSize?.width ?? 0) / 2 : 0;
+// ../node_modules/.pnpm/@zag-js+slider@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/slider/dist/slider.utils.mjs
+var NO_DISABLED = /* @__PURE__ */ new Set();
+function getThumbBounds(ctx) {
+  const { index, values, min, max, gap } = ctx;
+  const prevThumb = values[index - 1];
+  const nextThumb = values[index + 1];
+  return {
+    min: prevThumb != null ? prevThumb + gap : min,
+    max: nextThumb != null ? nextThumb - gap : max
+  };
+}
+function round(value) {
+  return Math.round(value * 1e10) / 1e10;
+}
+function handleNone(ctx) {
+  const { index, value, values } = ctx;
+  const bounds = getThumbBounds(ctx);
+  const nextValues = values.slice();
+  nextValues[index] = round(clampValue(value, bounds.min, bounds.max));
+  return {
+    values: nextValues,
+    index,
+    swapped: false
+  };
+}
+function getDisabledBounds(ctx) {
+  const { index, values, gap, disabled } = ctx;
+  let lower = -Infinity;
+  let upper = Infinity;
+  for (let i = index - 1; i >= 0; i--) if (disabled.has(i)) {
+    lower = values[i] + (index - i) * gap;
+    break;
+  }
+  for (let i = index + 1; i < values.length; i++) if (disabled.has(i)) {
+    upper = values[i] - (i - index) * gap;
+    break;
+  }
+  return {
+    lower,
+    upper
+  };
+}
+function handlePush(ctx) {
+  const { index, value, values, min, max, gap } = ctx;
+  const nextValues = values.slice();
+  const walls = getDisabledBounds(ctx);
+  const absoluteMin = Math.max(min + index * gap, walls.lower);
+  const absoluteMax = Math.min(max - (values.length - 1 - index) * gap, walls.upper);
+  nextValues[index] = round(clampValue(value, absoluteMin, absoluteMax));
+  for (let i = index + 1; i < values.length; i++) {
+    const minAllowed = nextValues[i - 1] + gap;
+    if (nextValues[i] < minAllowed) nextValues[i] = round(minAllowed);
+  }
+  for (let i = index - 1; i >= 0; i--) {
+    const maxAllowed = nextValues[i + 1] - gap;
+    if (nextValues[i] > maxAllowed) nextValues[i] = round(maxAllowed);
+  }
+  return {
+    values: nextValues,
+    index,
+    swapped: false
+  };
+}
+function handleSwap(ctx, startValue) {
+  const { index, value, values, gap } = ctx;
+  const prevThumb = values[index - 1];
+  const nextThumb = values[index + 1];
+  const crossingNext = nextThumb != null && value >= nextThumb && value > startValue;
+  const crossingPrev = prevThumb != null && value <= prevThumb && value < startValue;
+  if (!crossingNext && !crossingPrev) return handleNone(ctx);
+  const swapIndex = crossingNext ? index + 1 : index - 1;
+  if (ctx.disabled.has(swapIndex)) return handleNone(ctx);
+  const nextValues = values.slice();
+  const bounds = getThumbBounds({
+    ...ctx,
+    index: swapIndex
+  });
+  nextValues[swapIndex] = round(clampValue(value, bounds.min, bounds.max));
+  nextValues[index] = values[swapIndex];
+  if (crossingNext && nextValues[index] > nextValues[swapIndex] - gap) nextValues[index] = round(nextValues[swapIndex] - gap);
+  else if (crossingPrev && nextValues[index] < nextValues[swapIndex] + gap) nextValues[index] = round(nextValues[swapIndex] + gap);
+  return {
+    values: nextValues,
+    index: swapIndex,
+    swapped: true
+  };
+}
+function resolveThumbCollision(behavior, index, value, values, min, max, step, minStepsBetweenThumbs, startValue, disabled = NO_DISABLED) {
+  if (values.length === 1) return {
+    values: [round(clampValue(value, min, max))],
+    index: 0,
+    swapped: false
+  };
+  const ctx = {
+    behavior,
+    index,
+    value,
+    values,
+    min,
+    max,
+    gap: step * minStepsBetweenThumbs,
+    disabled
+  };
+  switch (behavior) {
+    case "push":
+      return handlePush(ctx);
+    case "swap":
+      return handleSwap(ctx, startValue ?? values[index]);
+    default:
+      return handleNone(ctx);
+  }
+}
+function normalizeValues(params, nextValues) {
+  return nextValues.map((value, index) => {
+    return constrainValue(params, value, index);
+  });
+}
+function getRangeAtIndex(params, index) {
+  const { context, prop } = params;
+  const step = prop("step") * prop("minStepsBetweenThumbs");
+  return getValueRanges(context.get("value"), prop("min"), prop("max"), step)[index];
+}
+function constrainValue(params, value, index) {
+  const { prop } = params;
+  const range = getRangeAtIndex(params, index);
+  const snapValue = snapValueToStep(value, prop("min"), prop("max"), prop("step"));
+  return clampValue(snapValue, range.min, range.max);
+}
+function stepThumb(params, delta, index) {
+  const { context, prop } = params;
+  const idx = index ?? context.get("focusedIndex");
+  const values = context.get("value");
+  const value = values[idx];
+  const scale = prop("scale");
+  let next = value + delta;
+  if (scale !== "linear") {
+    const distance = Math.abs(delta) >= prop("largeStep") ? 0.1 : 0.01;
+    const percent = getValuePercent(value, prop("min"), prop("max"), scale) + Math.sign(delta) * distance;
+    const scaled = getPercentValue(clampPercent(percent), prop("min"), prop("max"), prop("step"), scale);
+    if (scaled !== value) next = scaled;
+  }
+  return setValueAtIndex(values, idx, constrainValue(params, next, idx));
+}
+function getClosestIndex(params, pointValue, disabled = NO_DISABLED) {
+  const { context } = params;
+  const values = context.get("value");
+  let closestIndex = -1;
+  let minDistance = Infinity;
+  for (let i = 0; i < values.length; i++) {
+    if (disabled.has(i)) continue;
+    const distance = Math.abs(values[i] - pointValue);
+    if (distance <= minDistance) {
+      closestIndex = i;
+      minDistance = distance;
+    }
+  }
+  return closestIndex === -1 ? -1 : selectMovableThumb(params, closestIndex, disabled);
+}
+function resolveStackedThumb(values, index, pointValue, disabled = NO_DISABLED) {
+  const value = values[index];
+  const dir = pointValue < value ? -1 : pointValue > value ? 1 : 0;
+  if (dir === 0) return index;
+  let next = index;
+  while (values[next + dir] === value && !disabled.has(next + dir)) next += dir;
+  return next;
+}
+function selectMovableThumb(params, index, disabled = NO_DISABLED) {
+  const { context, prop } = params;
+  const values = context.get("value");
+  const max = prop("max");
+  if (values[index] === max) {
+    let movableIndex = index;
+    while (movableIndex > 0 && values[movableIndex - 1] === max && !disabled.has(movableIndex - 1)) movableIndex -= 1;
+    return movableIndex;
+  }
+  return index;
+}
+function getOriginPercent(origin, min, max, scale = "linear") {
+  if (typeof origin === "number") return clampValue(100 * getValuePercent(origin, min, max, scale), 0, 100);
+  switch (origin) {
+    case "end":
+      return 100;
+    case "center":
+      return 50;
+    default:
+      return 0;
+  }
+}
+function getFillSpan(params) {
+  const { computed, prop } = params;
+  const percents = computed("valuePercent");
+  if (percents.length > 1) return [percents[0], percents[percents.length - 1]];
+  const origin = getOriginPercent(prop("origin"), prop("min"), prop("max"), prop("scale"));
+  const value = percents[0];
+  return value < origin ? [value, origin] : [origin, value];
+}
+function getThumbExtent(params) {
+  const { context, prop } = params;
+  if (prop("thumbAlignment") !== "contain") return 0;
+  const size = context.get("thumbSize");
+  return (prop("orientation") === "vertical" ? size?.height : size?.width) ?? 0;
+}
+var toThumbSize = (size) => {
+  if (size == null) return null;
+  return typeof size === "number" ? {
+    width: size,
+    height: size
+  } : size;
 };
+
+// ../node_modules/.pnpm/@zag-js+slider@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/slider/dist/slider.dom.mjs
+var getHiddenInputId = (ctx, index) => ctx.ids?.hiddenInput?.(index) ?? `${ctx.id}:input:${index}`;
+var getLabelId = (ctx) => ctx.ids?.label ?? `${ctx.id}:label`;
+var getRootEl = (ctx) => ctx.query(ctx.selector(parts.root));
+var getThumbEl = (ctx, index) => ctx.query(`${ctx.selector(parts.thumb)}[data-index="${index}"]`);
+var getThumbEls = (ctx) => ctx.queryAll(ctx.selector(parts.thumb));
+var isThumbDisabled = (el) => !!el?.hasAttribute("data-disabled");
+var getFirstEnabledThumbEl = (ctx) => getThumbEls(ctx).find((el) => !isThumbDisabled(el));
+var getDisabledThumbIndices = (ctx) => {
+  const indices = /* @__PURE__ */ new Set();
+  for (const el of getThumbEls(ctx)) if (isThumbDisabled(el)) indices.add(Number(el.getAttribute("data-index")));
+  return indices;
+};
+var getHiddenInputEl = (ctx, index) => ctx.getById(getHiddenInputId(ctx, index));
+var getControlEl = (ctx) => ctx.query(ctx.selector(parts.control));
 var getPointValue = (params, point) => {
-  const { context, prop, scope, refs } = params;
+  const { prop, scope, refs } = params;
   const controlEl = getControlEl(scope);
   if (!controlEl) return;
   const offset = refs.get("thumbDragOffset");
-  const adjustedPoint = {
-    x: point.x - (offset?.x ?? 0),
-    y: point.y - (offset?.y ?? 0)
-  };
-  const thumbInset = getThumbInset(context.get("thumbSize"), prop("thumbAlignment"), prop("orientation"));
-  const relativePoint = getRelativePointWithInset(adjustedPoint, controlEl, thumbInset);
-  const percent = relativePoint.getPercentValue({
-    orientation: prop("orientation"),
-    dir: prop("dir"),
-    inverted: { y: true }
-  });
-  return getPercentValue(percent, prop("min"), prop("max"), prop("step"));
-};
-function getRelativePointWithInset(point, element, inset) {
-  const { left, top, width, height } = element.getBoundingClientRect();
-  const effectiveWidth = width - inset * 2;
-  const effectiveHeight = height - inset * 2;
-  const effectiveLeft = left + inset;
-  const effectiveTop = top + inset;
-  const offset = {
-    x: point.x - effectiveLeft,
-    y: point.y - effectiveTop
-  };
-  const percent = {
-    x: effectiveWidth > 0 ? clampPercent(offset.x / effectiveWidth) : 0,
-    y: effectiveHeight > 0 ? clampPercent(offset.y / effectiveHeight) : 0
-  };
-  function getPercentValue2(options = {}) {
-    const { dir = "ltr", orientation = "horizontal", inverted } = options;
-    const invertX = typeof inverted === "object" ? inverted.x : inverted;
-    const invertY = typeof inverted === "object" ? inverted.y : inverted;
-    if (orientation === "horizontal") {
-      return dir === "rtl" || invertX ? 1 - percent.x : percent.x;
-    }
-    return invertY ? 1 - percent.y : percent.y;
+  const rect = controlEl.getBoundingClientRect();
+  const inset = getThumbExtent(params) / 2;
+  let percent;
+  if (prop("orientation") === "vertical") {
+    const length = rect.height - inset * 2;
+    percent = length > 0 ? 1 - clampPercent((point.y - (offset?.y ?? 0) - rect.top - inset) / length) : 0;
+  } else {
+    const length = rect.width - inset * 2;
+    const x = length > 0 ? clampPercent((point.x - (offset?.x ?? 0) - rect.left - inset) / length) : 0;
+    percent = prop("dir") === "rtl" ? 1 - x : x;
   }
-  return { offset, percent, getPercentValue: getPercentValue2 };
-}
+  return getPercentValue(percent, prop("min"), prop("max"), prop("step"), prop("scale"));
+};
 var dispatchChangeEvent = (ctx, value) => {
   value.forEach((value2, index) => {
     const inputEl = getHiddenInputEl(ctx, index);
@@ -148,88 +314,50 @@ var dispatchChangeEvent = (ctx, value) => {
     dispatchInputValueEvent(inputEl, { value: value2 });
   });
 };
-var getOffsetRect = (el) => ({
-  left: el?.offsetLeft ?? 0,
-  top: el?.offsetTop ?? 0,
-  width: el?.offsetWidth ?? 0,
-  height: el?.offsetHeight ?? 0
-});
 
-// ../node_modules/.pnpm/@zag-js+slider@1.43.3/node_modules/@zag-js/slider/dist/slider.style.mjs
-function getBounds(value) {
-  const firstValue = value[0];
-  const lastThumb = value[value.length - 1];
-  return [firstValue, lastThumb];
-}
+// ../node_modules/.pnpm/@zag-js+slider@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/slider/dist/slider.style.mjs
 function getRangeOffsets(params) {
-  const { prop, computed } = params;
-  const valuePercent = computed("valuePercent");
-  const [firstPercent, lastPercent] = getBounds(valuePercent);
-  if (valuePercent.length === 1) {
-    if (prop("origin") === "center") {
-      const isNegative = valuePercent[0] < 50;
-      const start = isNegative ? `${valuePercent[0]}%` : "50%";
-      const end = isNegative ? "50%" : `${100 - valuePercent[0]}%`;
-      return { start, end };
-    }
-    if (prop("origin") === "end") {
-      return { start: `${lastPercent}%`, end: "0%" };
-    }
-    return { start: "0%", end: `${100 - lastPercent}%` };
-  }
-  return { start: `${firstPercent}%`, end: `${100 - lastPercent}%` };
+  const [from, to] = getFillSpan(params);
+  const extent = getThumbExtent(params);
+  const toEdge = (percent, flip = false) => {
+    const inset = percent === 0 || percent === 100 ? 0 : toInset(percent, extent);
+    const edge = flip ? 100 - percent : percent;
+    if (!inset) return `${edge}%`;
+    return flip ? `calc(${edge}% + ${inset}px)` : `calc(${edge}% - ${inset}px)`;
+  };
+  return {
+    start: toEdge(from),
+    end: toEdge(to, true)
+  };
 }
 function getRangeStyle(params) {
   const { computed } = params;
   const isVertical = computed("isVertical");
   const isRtl = computed("isRtl");
-  if (isVertical) {
-    return {
-      position: "absolute",
-      bottom: "var(--slider-range-start)",
-      top: "var(--slider-range-end)"
-    };
-  }
+  if (isVertical) return {
+    position: "absolute",
+    bottom: "var(--slider-range-start)",
+    top: "var(--slider-range-end)"
+  };
   return {
     position: "absolute",
     [isRtl ? "right" : "left"]: "var(--slider-range-start)",
     [isRtl ? "left" : "right"]: "var(--slider-range-end)"
   };
 }
-function getVerticalThumbOffset(params, value) {
-  const { context, prop } = params;
-  const { height = 0 } = context.get("thumbSize") ?? {};
-  const getValue = getValueTransformer([prop("min"), prop("max")], [-height / 2, height / 2]);
-  return parseFloat(getValue(value).toFixed(2));
-}
-function getHorizontalThumbOffset(params, value) {
-  const { computed, context, prop } = params;
-  const { width = 0 } = context.get("thumbSize") ?? {};
-  const isRtl = computed("isRtl");
-  if (isRtl) {
-    const getValue2 = getValueTransformer([prop("max"), prop("min")], [-width / 2, width / 2]);
-    return -1 * parseFloat(getValue2(value).toFixed(2));
-  }
-  const getValue = getValueTransformer([prop("min"), prop("max")], [-width / 2, width / 2]);
-  return parseFloat(getValue(value).toFixed(2));
-}
-function getOffset(params, percent, value) {
-  const { computed, prop } = params;
-  if (prop("thumbAlignment") === "center") return `${percent}%`;
-  const offset = computed("isVertical") ? getVerticalThumbOffset(params, value) : getHorizontalThumbOffset(params, value);
-  return `calc(${percent}% - ${offset}px)`;
+function toInset(percent, extent) {
+  return +(extent * (percent / 100 - 0.5)).toFixed(2);
 }
 function getThumbOffset(params, value) {
   const { prop } = params;
-  const percent = getValuePercent(value, prop("min"), prop("max")) * 100;
-  return getOffset(params, percent, value);
+  const percent = getValuePercent(value, prop("min"), prop("max"), prop("scale")) * 100;
+  const inset = toInset(percent, getThumbExtent(params));
+  return inset ? `calc(${percent}% - ${inset}px)` : `${percent}%`;
 }
 function getVisibility(params) {
   const { computed, prop } = params;
   let visibility = "visible";
-  if (prop("thumbAlignment") === "contain" && !computed("hasMeasuredThumbSize")) {
-    visibility = "hidden";
-  }
+  if (prop("thumbAlignment") === "contain" && !computed("hasMeasuredThumbSize")) visibility = "hidden";
   return visibility;
 }
 function getThumbStyle(params, index) {
@@ -258,12 +386,14 @@ function getRootStyle(params) {
   const isRtl = computed("isRtl");
   const range = getRangeOffsets(params);
   const thumbSize = context.get("thumbSize");
-  const offsetStyles = context.get("value").reduce((styles, value, index) => {
-    const offset = getThumbOffset(params, value);
-    return { ...styles, [`--slider-thumb-offset-${index}`]: offset };
-  }, {});
   return {
-    ...offsetStyles,
+    ...context.get("value").reduce((styles, value, index) => {
+      const offset = getThumbOffset(params, value);
+      return {
+        ...styles,
+        [`--slider-thumb-offset-${index}`]: offset
+      };
+    }, {}),
     "--slider-thumb-width": toPx(thumbSize?.width),
     "--slider-thumb-height": toPx(thumbSize?.height),
     "--slider-thumb-transform": isVertical ? "translateY(50%)" : isRtl ? "translateX(50%)" : "translateX(-50%)",
@@ -294,185 +424,88 @@ function getMarkerGroupStyle() {
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+slider@1.43.3/node_modules/@zag-js/slider/dist/slider.utils.mjs
-function getThumbBounds(ctx) {
-  const { index, values, min, max, gap } = ctx;
-  const prevThumb = values[index - 1];
-  const nextThumb = values[index + 1];
-  return {
-    min: prevThumb != null ? prevThumb + gap : min,
-    max: nextThumb != null ? nextThumb - gap : max
-  };
-}
-function round(value) {
-  return Math.round(value * 1e10) / 1e10;
-}
-function handleNone(ctx) {
-  const { index, value, values } = ctx;
-  const bounds = getThumbBounds(ctx);
-  const nextValues = values.slice();
-  nextValues[index] = round(clampValue(value, bounds.min, bounds.max));
-  return { values: nextValues, index, swapped: false };
-}
-function handlePush(ctx) {
-  const { index, value, values, min, max, gap } = ctx;
-  const nextValues = values.slice();
-  const absoluteMin = min + index * gap;
-  const absoluteMax = max - (values.length - 1 - index) * gap;
-  nextValues[index] = round(clampValue(value, absoluteMin, absoluteMax));
-  for (let i = index + 1; i < values.length; i++) {
-    const minAllowed = nextValues[i - 1] + gap;
-    if (nextValues[i] < minAllowed) {
-      nextValues[i] = round(minAllowed);
-    }
-  }
-  for (let i = index - 1; i >= 0; i--) {
-    const maxAllowed = nextValues[i + 1] - gap;
-    if (nextValues[i] > maxAllowed) {
-      nextValues[i] = round(maxAllowed);
-    }
-  }
-  return { values: nextValues, index, swapped: false };
-}
-function handleSwap(ctx, startValue) {
-  const { index, value, values, gap } = ctx;
-  const prevThumb = values[index - 1];
-  const nextThumb = values[index + 1];
-  const crossingNext = nextThumb != null && value >= nextThumb && value > startValue;
-  const crossingPrev = prevThumb != null && value <= prevThumb && value < startValue;
-  if (!crossingNext && !crossingPrev) {
-    return handleNone(ctx);
-  }
-  const swapIndex = crossingNext ? index + 1 : index - 1;
-  const nextValues = values.slice();
-  const newCtx = { ...ctx, index: swapIndex };
-  const bounds = getThumbBounds(newCtx);
-  nextValues[swapIndex] = round(clampValue(value, bounds.min, bounds.max));
-  nextValues[index] = values[swapIndex];
-  if (crossingNext && nextValues[index] > nextValues[swapIndex] - gap) {
-    nextValues[index] = round(nextValues[swapIndex] - gap);
-  } else if (crossingPrev && nextValues[index] < nextValues[swapIndex] + gap) {
-    nextValues[index] = round(nextValues[swapIndex] + gap);
-  }
-  return { values: nextValues, index: swapIndex, swapped: true };
-}
-function resolveThumbCollision(behavior, index, value, values, min, max, step, minStepsBetweenThumbs, startValue) {
-  if (values.length === 1) {
-    return { values: [round(clampValue(value, min, max))], index: 0, swapped: false };
-  }
-  const gap = step * minStepsBetweenThumbs;
-  const ctx = { behavior, index, value, values, min, max, gap };
-  switch (behavior) {
-    case "push":
-      return handlePush(ctx);
-    case "swap":
-      return handleSwap(ctx, startValue ?? values[index]);
-    case "none":
-    default:
-      return handleNone(ctx);
-  }
-}
-function normalizeValues(params, nextValues) {
-  return nextValues.map((value, index) => {
-    return constrainValue(params, value, index);
-  });
-}
-function getRangeAtIndex(params, index) {
-  const { context, prop } = params;
-  const step = prop("step") * prop("minStepsBetweenThumbs");
-  return getValueRanges(context.get("value"), prop("min"), prop("max"), step)[index];
-}
-function constrainValue(params, value, index) {
-  const { prop } = params;
-  const range = getRangeAtIndex(params, index);
-  const snapValue = snapValueToStep(value, prop("min"), prop("max"), prop("step"));
-  return clampValue(snapValue, range.min, range.max);
-}
-function decrement(params, index, step) {
-  const { context, prop } = params;
-  const idx = index ?? context.get("focusedIndex");
-  const range = getRangeAtIndex(params, idx);
-  const nextValues = getPreviousStepValue(idx, {
-    ...range,
-    step: step ?? prop("step"),
-    values: context.get("value")
-  });
-  nextValues[idx] = clampValue(nextValues[idx], range.min, range.max);
-  return nextValues;
-}
-function increment(params, index, step) {
-  const { context, prop } = params;
-  const idx = index ?? context.get("focusedIndex");
-  const range = getRangeAtIndex(params, idx);
-  const nextValues = getNextStepValue(idx, {
-    ...range,
-    step: step ?? prop("step"),
-    values: context.get("value")
-  });
-  nextValues[idx] = clampValue(nextValues[idx], range.min, range.max);
-  return nextValues;
-}
-function getClosestIndex(params, pointValue) {
-  const { context } = params;
-  const values = context.get("value");
-  let closestIndex = 0;
-  let minDistance = Math.abs(values[0] - pointValue);
-  for (let i = 1; i < values.length; i++) {
-    const distance = Math.abs(values[i] - pointValue);
-    if (distance <= minDistance) {
-      closestIndex = i;
-      minDistance = distance;
-    }
-  }
-  return selectMovableThumb(params, closestIndex);
-}
-function selectMovableThumb(params, index) {
-  const { context, prop } = params;
-  const values = context.get("value");
-  const max = prop("max");
-  const thumbValue = values[index];
-  if (thumbValue === max) {
-    let movableIndex = index;
-    while (movableIndex > 0 && values[movableIndex - 1] === max) {
-      movableIndex -= 1;
-    }
-    return movableIndex;
-  }
-  return index;
-}
-
-// ../node_modules/.pnpm/@zag-js+slider@1.43.3/node_modules/@zag-js/slider/dist/slider.connect.mjs
+// ../node_modules/.pnpm/@zag-js+slider@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/slider/dist/slider.connect.mjs
 function connect(service, normalize2) {
   const { state, send, context, prop, computed, scope } = service;
-  const ariaLabel = prop("aria-label");
-  const ariaLabelledBy = prop("aria-labelledby");
   const sliderValue = context.get("value");
   const focusedIndex = context.get("focusedIndex");
   const focused = state.matches("focus");
   const dragging = state.matches("dragging");
   const disabled = computed("isDisabled");
-  const invalid = prop("invalid");
+  const invalid = !!prop("invalid");
+  const readOnly = !!prop("readOnly");
   const interactive = computed("isInteractive");
-  const isHorizontal = prop("orientation") === "horizontal";
-  const isVertical = prop("orientation") === "vertical";
   function getValuePercentFn(value) {
-    return getValuePercent(value, prop("min"), prop("max"));
+    return getValuePercent(value, prop("min"), prop("max"), prop("scale"));
   }
   function getPercentValueFn(percent) {
-    return getPercentValue(percent, prop("min"), prop("max"), prop("step"));
+    return getPercentValue(percent, prop("min"), prop("max"), prop("step"), prop("scale"));
+  }
+  function getRootState() {
+    return {
+      disabled,
+      readOnly,
+      invalid,
+      dragging,
+      focused,
+      orientation: prop("orientation")
+    };
+  }
+  const stateAttrs = {
+    dir: prop("dir"),
+    "data-disabled": dataAttr(disabled),
+    "data-readonly": dataAttr(readOnly),
+    "data-orientation": prop("orientation"),
+    "data-dragging": dataAttr(dragging),
+    "data-invalid": dataAttr(invalid),
+    "data-focus": dataAttr(focused)
+  };
+  function getThumbState(props) {
+    const { index } = props;
+    return {
+      index,
+      value: sliderValue[index],
+      disabled: disabled || !!props.disabled,
+      focused: focused && focusedIndex === index,
+      dragging: dragging && focusedIndex === index
+    };
+  }
+  function getMarkerState(props) {
+    const { value } = props;
+    let markerState;
+    if (value < sliderValue[0]) markerState = "under-value";
+    else if (value > sliderValue[sliderValue.length - 1]) markerState = "over-value";
+    else markerState = "at-value";
+    const [fillFrom, fillTo] = getFillSpan(service);
+    const percent = getValuePercentFn(value) * 100;
+    return {
+      value,
+      disabled,
+      state: markerState,
+      inRange: percent >= fillFrom && percent <= fillTo
+    };
   }
   return {
     value: sliderValue,
     dragging,
     focused,
     setValue(value) {
-      send({ type: "SET_VALUE", value });
+      send({
+        type: "SET_VALUE",
+        value,
+        src: "script"
+      });
     },
     getThumbValue(index) {
       return sliderValue[index];
     },
     setThumbValue(index, value) {
-      send({ type: "SET_VALUE", index, value });
+      send({
+        type: "SET_VALUE",
+        index,
+        value,
+        src: "script"
+      });
     },
     getValuePercent: getValuePercentFn,
     getPercentValue: getPercentValueFn,
@@ -481,7 +514,12 @@ function connect(service, normalize2) {
     },
     setThumbPercent(index, percent) {
       const value = getPercentValueFn(percent);
-      send({ type: "SET_VALUE", index, value });
+      send({
+        type: "SET_VALUE",
+        index,
+        value,
+        src: "script"
+      });
     },
     getThumbMin(index) {
       return getRangeAtIndex(service, index).min;
@@ -490,30 +528,38 @@ function connect(service, normalize2) {
       return getRangeAtIndex(service, index).max;
     },
     increment(index) {
-      send({ type: "INCREMENT", index });
+      send({
+        type: "INCREMENT",
+        index,
+        src: "script"
+      });
     },
     decrement(index) {
-      send({ type: "DECREMENT", index });
+      send({
+        type: "DECREMENT",
+        index,
+        src: "script"
+      });
     },
     focus() {
       if (!interactive) return;
-      send({ type: "FOCUS", index: 0 });
+      const thumbEl = getFirstEnabledThumbEl(scope);
+      if (thumbEl) send({
+        type: "FOCUS",
+        index: Number(thumbEl.getAttribute("data-index"))
+      });
     },
+    getRootState,
     getLabelProps() {
       return normalize2.label({
-        ...parts.label.attrs,
-        dir: prop("dir"),
-        "data-disabled": dataAttr(disabled),
-        "data-orientation": prop("orientation"),
-        "data-invalid": dataAttr(invalid),
-        "data-dragging": dataAttr(dragging),
-        "data-focus": dataAttr(focused),
+        ...parts.label.attrs(scope.id),
+        ...stateAttrs,
         id: getLabelId(scope),
         htmlFor: getHiddenInputId(scope, 0),
         onClick(event) {
           if (!interactive) return;
           event.preventDefault();
-          getFirstThumbEl(scope)?.focus();
+          getFirstEnabledThumbEl(scope)?.focus({ focusVisible: false });
         },
         style: {
           userSelect: "none",
@@ -523,75 +569,70 @@ function connect(service, normalize2) {
     },
     getRootProps() {
       return normalize2.element({
-        ...parts.root.attrs,
-        "data-disabled": dataAttr(disabled),
-        "data-orientation": prop("orientation"),
-        "data-dragging": dataAttr(dragging),
-        "data-invalid": dataAttr(invalid),
-        "data-focus": dataAttr(focused),
-        id: getRootId(scope),
-        dir: prop("dir"),
+        ...parts.root.attrs(scope.id),
+        ...stateAttrs,
         style: getRootStyle(service)
       });
     },
     getValueTextProps() {
       return normalize2.element({
-        ...parts.valueText.attrs,
-        dir: prop("dir"),
-        "data-disabled": dataAttr(disabled),
-        "data-orientation": prop("orientation"),
-        "data-invalid": dataAttr(invalid),
-        "data-focus": dataAttr(focused),
-        id: getValueTextId(scope)
+        ...parts.valueText.attrs(scope.id),
+        ...stateAttrs
       });
     },
     getTrackProps() {
       return normalize2.element({
-        ...parts.track.attrs,
-        dir: prop("dir"),
-        id: getTrackId(scope),
-        "data-disabled": dataAttr(disabled),
-        "data-invalid": dataAttr(invalid),
-        "data-dragging": dataAttr(dragging),
-        "data-orientation": prop("orientation"),
-        "data-focus": dataAttr(focused),
+        ...parts.track.attrs(scope.id),
+        ...stateAttrs,
         style: { position: "relative" }
       });
     },
+    getThumbState,
     getThumbProps(props) {
       const { index = 0, name } = props;
-      const value = sliderValue[index];
+      const thumbState = getThumbState({
+        ...props,
+        index
+      });
+      const thumbInteractive = interactive && !thumbState.disabled;
       const range = getRangeAtIndex(service, index);
-      const valueText = prop("getAriaValueText")?.({ value, index });
-      const _ariaLabel = Array.isArray(ariaLabel) ? ariaLabel[index] : ariaLabel;
-      const _ariaLabelledBy = Array.isArray(ariaLabelledBy) ? ariaLabelledBy[index] : ariaLabelledBy;
+      const valueText = prop("getAriaValueText")?.({
+        value: thumbState.value,
+        index
+      });
+      const ariaLabel = prop("getAriaLabel")?.({ index });
+      const ariaLabelledBy = prop("getAriaLabelledBy")?.({ index }) ?? (ariaLabel ? void 0 : prop("field")?.labelId ?? getLabelId(scope));
       return normalize2.element({
-        ...parts.thumb.attrs,
+        ...parts.thumb.attrs(scope.id),
         dir: prop("dir"),
         "data-index": index,
         "data-name": name,
-        id: getThumbId(scope, index),
-        "data-disabled": dataAttr(disabled),
+        "data-disabled": dataAttr(thumbState.disabled),
+        "data-readonly": dataAttr(readOnly),
+        "data-invalid": dataAttr(invalid),
         "data-orientation": prop("orientation"),
-        "data-focus": dataAttr(focused && focusedIndex === index),
-        "data-dragging": dataAttr(dragging && focusedIndex === index),
+        "data-focus": dataAttr(thumbState.focused),
+        "data-dragging": dataAttr(thumbState.dragging),
         draggable: false,
-        "aria-disabled": ariaAttr(disabled),
-        "aria-label": _ariaLabel,
-        "aria-labelledby": _ariaLabelledBy ?? getLabelId(scope),
+        "aria-disabled": ariaAttr(thumbState.disabled),
+        "aria-invalid": ariaAttr(invalid),
+        "aria-readonly": ariaAttr(prop("readOnly")),
+        "aria-label": ariaLabel,
+        "aria-labelledby": ariaLabelledBy,
+        "aria-describedby": prop("field")?.ariaDescribedby,
         "aria-orientation": prop("orientation"),
         "aria-valuemax": range.max,
         "aria-valuemin": range.min,
-        "aria-valuenow": sliderValue[index],
+        "aria-valuenow": thumbState.value,
         "aria-valuetext": valueText,
         role: "slider",
-        tabIndex: disabled ? void 0 : 0,
+        tabIndex: thumbState.disabled ? void 0 : 0,
         style: getThumbStyle(service, index),
         onPointerDown(event) {
-          if (!interactive) return;
+          if (thumbState.disabled) event.stopPropagation();
+          if (!thumbInteractive) return;
           if (!isLeftClick(event)) return;
-          const thumbEl = event.currentTarget;
-          const rect = thumbEl.getBoundingClientRect();
+          const rect = event.currentTarget.getBoundingClientRect();
           const midpoint = {
             x: rect.left + rect.width / 2,
             y: rect.top + rect.height / 2
@@ -600,105 +641,93 @@ function connect(service, normalize2) {
             x: event.clientX - midpoint.x,
             y: event.clientY - midpoint.y
           };
-          send({ type: "THUMB_POINTER_DOWN", index, offset });
+          send({
+            type: "THUMB_POINTER_DOWN",
+            index,
+            offset,
+            point: getEventPoint(event),
+            pointerId: event.pointerId
+          });
           event.stopPropagation();
         },
         onBlur() {
-          if (!interactive) return;
+          if (!thumbInteractive) return;
           send({ type: "BLUR" });
         },
         onFocus() {
-          if (!interactive) return;
-          send({ type: "FOCUS", index });
+          if (!thumbInteractive) return;
+          send({
+            type: "FOCUS",
+            index
+          });
         },
         onKeyDown(event) {
           if (event.defaultPrevented) return;
-          if (!interactive) return;
-          const step = getEventStepValue(event, { step: prop("step"), largeStep: prop("largeStep") });
-          const keyMap = {
-            ArrowUp() {
-              if (isHorizontal) return;
-              send({ type: "ARROW_INC", step, src: "ArrowUp" });
-            },
-            ArrowDown() {
-              if (isHorizontal) return;
-              send({ type: "ARROW_DEC", step, src: "ArrowDown" });
-            },
-            ArrowLeft() {
-              if (isVertical) return;
-              send({ type: "ARROW_DEC", step, src: "ArrowLeft" });
-            },
-            ArrowRight() {
-              if (isVertical) return;
-              send({ type: "ARROW_INC", step, src: "ArrowRight" });
-            },
-            PageUp() {
-              send({ type: "ARROW_INC", step, src: "PageUp" });
-            },
-            PageDown() {
-              send({ type: "ARROW_DEC", step, src: "PageDown" });
-            },
-            Home() {
-              send({ type: "HOME" });
-            },
-            End() {
-              send({ type: "END" });
-            }
-          };
-          const key = getEventKey(event, {
+          if (!thumbInteractive) return;
+          const move = getEventMove(event, {
             dir: prop("dir"),
-            orientation: prop("orientation")
+            orientation: prop("orientation"),
+            arrows: prop("orientation")
           });
-          const exec = keyMap[key];
-          if (exec) {
-            exec(event);
-            event.preventDefault();
-            event.stopPropagation();
+          if (!move) return;
+          if ("bound" in move) send({
+            type: move.bound === "min" ? "HOME" : "END",
+            src: "keyboard"
+          });
+          else {
+            const step = move.size === "large" ? prop("largeStep") : prop("step");
+            send({
+              type: move.direction > 0 ? "ARROW_INC" : "ARROW_DEC",
+              step,
+              src: "keyboard"
+            });
           }
+          event.preventDefault();
+          event.stopPropagation();
         }
       });
     },
     getHiddenInputProps(props) {
       const { index = 0, name } = props;
+      const thumbState = getThumbState({
+        ...props,
+        index
+      });
       return normalize2.input({
-        name: name ?? (prop("name") ? prop("name") + (sliderValue.length > 1 ? "[]" : "") : void 0),
+        ...parts.hiddenInput.attrs(scope.id),
+        name: name ?? prop("name"),
         form: prop("form"),
         type: "text",
         hidden: true,
-        defaultValue: sliderValue[index],
+        disabled: thumbState.disabled,
+        defaultValue: thumbState.value,
         id: getHiddenInputId(scope, index)
       });
     },
     getRangeProps() {
       return normalize2.element({
-        id: getRangeId(scope),
-        ...parts.range.attrs,
-        dir: prop("dir"),
-        "data-dragging": dataAttr(dragging),
-        "data-focus": dataAttr(focused),
-        "data-invalid": dataAttr(invalid),
-        "data-disabled": dataAttr(disabled),
-        "data-orientation": prop("orientation"),
+        ...parts.range.attrs(scope.id),
+        ...stateAttrs,
         style: getRangeStyle(service)
       });
     },
     getControlProps() {
       return normalize2.element({
-        ...parts.control.attrs,
-        dir: prop("dir"),
-        id: getControlId(scope),
-        "data-dragging": dataAttr(dragging),
-        "data-disabled": dataAttr(disabled),
-        "data-orientation": prop("orientation"),
-        "data-invalid": dataAttr(invalid),
-        "data-focus": dataAttr(focused),
+        ...parts.control.attrs(scope.id),
+        ...stateAttrs,
         style: getControlStyle(),
         onPointerDown(event) {
           if (!interactive) return;
           if (!isLeftClick(event)) return;
           if (isModifierKey(event)) return;
+          if (!getFirstEnabledThumbEl(scope)) return;
           const point = getEventPoint(event);
-          send({ type: "POINTER_DOWN", point });
+          send({
+            type: "POINTER_DOWN",
+            point,
+            src: "track-click",
+            pointerId: event.pointerId
+          });
           event.preventDefault();
           event.stopPropagation();
         }
@@ -706,7 +735,7 @@ function connect(service, normalize2) {
     },
     getMarkerGroupProps() {
       return normalize2.element({
-        ...parts.markerGroup.attrs,
+        ...parts.markerGroup.attrs(scope.id),
         role: "presentation",
         dir: prop("dir"),
         "aria-hidden": true,
@@ -714,58 +743,45 @@ function connect(service, normalize2) {
         style: getMarkerGroupStyle()
       });
     },
+    getMarkerState,
     getMarkerProps(props) {
       const style = getMarkerStyle(service, props.value);
-      let markerState;
-      if (props.value < first(sliderValue)) {
-        markerState = "under-value";
-      } else if (props.value > last(sliderValue)) {
-        markerState = "over-value";
-      } else {
-        markerState = "at-value";
-      }
+      const markerState = getMarkerState(props);
       return normalize2.element({
-        ...parts.marker.attrs,
-        id: getMarkerId(scope, props.value),
+        ...parts.marker.attrs(scope.id),
         role: "presentation",
         dir: prop("dir"),
         "data-orientation": prop("orientation"),
-        "data-value": props.value,
-        "data-disabled": dataAttr(disabled),
-        "data-state": markerState,
+        "data-value": markerState.value,
+        "data-disabled": dataAttr(markerState.disabled),
+        "data-state": markerState.state,
+        "data-in-range": dataAttr(markerState.inRange),
         style
       });
     },
     getDraggingIndicatorProps(props) {
       const { index = 0 } = props;
-      const isDragging = index === focusedIndex && dragging;
+      const thumbState = getThumbState({ index });
       return normalize2.element({
-        ...parts.draggingIndicator.attrs,
+        ...parts.draggingIndicator.attrs(scope.id),
         role: "presentation",
         dir: prop("dir"),
-        hidden: !isDragging,
+        hidden: !thumbState.dragging,
         "data-orientation": prop("orientation"),
-        "data-state": isDragging ? "open" : "closed",
+        "data-state": thumbState.dragging ? "open" : "closed",
         style: getThumbStyle(service, index)
       });
     }
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+slider@1.43.3/node_modules/@zag-js/slider/dist/slider.machine.mjs
-var isEqualSize = (a, b) => {
-  return a?.width === b?.width && a?.height === b?.height;
-};
+// ../node_modules/.pnpm/@zag-js+slider@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/slider/dist/slider.machine.mjs
 var normalize = (value, min, max, step, minStepsBetweenThumbs) => {
-  const ranges = getValueRanges(value, min, max, minStepsBetweenThumbs * step);
-  return ranges.map((range) => {
+  const clamped = value.map((v) => clampValue(v, min, max));
+  return getValueRanges(clamped, min, max, minStepsBetweenThumbs * step).map((range) => {
     const snapValue = snapValueToStep(range.value, range.min, range.max, step);
     const rangeValue = clampValue(snapValue, range.min, range.max);
-    if (!isValueWithinRange(rangeValue, min, max)) {
-      throw new Error(
-        "[zag-js/slider] The configured `min`, `max`, `step` or `minStepsBetweenThumbs` values are invalid"
-      );
-    }
+    if (!isValueWithinRange(rangeValue, min, max)) throw new Error("[zag-js/slider] The configured `min`, `max`, `step` or `minStepsBetweenThumbs` values are invalid");
     return rangeValue;
   });
 };
@@ -780,10 +796,14 @@ var machine = createMachine({
       dir: "ltr",
       thumbAlignment: "contain",
       origin: "start",
+      scale: "linear",
       orientation: "horizontal",
       thumbCollisionBehavior: "none",
       minStepsBetweenThumbs,
       ...props,
+      disabled: props.disabled || props.field?.disabled,
+      invalid: props.invalid || props.field?.invalid,
+      readOnly: props.readOnly || props.field?.readOnly,
       largeStep: props.largeStep ?? 10 * step,
       defaultValue: normalize(defaultValue, min, max, step, minStepsBetweenThumbs),
       value: props.value ? normalize(props.value, min, max, step, minStepsBetweenThumbs) : void 0,
@@ -795,11 +815,9 @@ var machine = createMachine({
   initialState() {
     return "idle";
   },
-  context({ prop, bindable, getContext }) {
+  context({ prop, bindable, getContext, getEvent }) {
     return {
-      thumbSize: bindable(() => ({
-        defaultValue: prop("thumbSize") || null
-      })),
+      thumbSize: bindable(() => ({ defaultValue: toThumbSize(prop("thumbSize")) })),
       value: bindable(() => ({
         defaultValue: prop("defaultValue"),
         value: prop("value"),
@@ -808,25 +826,31 @@ var machine = createMachine({
           return a.join(",");
         },
         onChange(value) {
-          prop("onValueChange")?.({ value });
+          prop("onValueChange")?.({
+            value,
+            reason: getEvent().src
+          });
         }
       })),
       focusedIndex: bindable(() => ({
         defaultValue: -1,
         onChange(value) {
           const ctx = getContext();
-          prop("onFocusChange")?.({ focusedIndex: value, value: ctx.get("value") });
+          prop("onFocusChange")?.({
+            focusedIndex: value,
+            value: ctx.get("value")
+          });
         }
       })),
-      fieldsetDisabled: bindable(() => ({
-        defaultValue: false
-      }))
+      fieldsetDisabled: bindable(() => ({ defaultValue: false }))
     };
   },
   refs() {
     return {
       thumbDragOffset: null,
-      thumbDragStartValue: null
+      startValue: null,
+      pointerReason: void 0,
+      focusFrame: AnimationFrame.create()
     };
   },
   computed: {
@@ -836,107 +860,141 @@ var machine = createMachine({
     isDisabled: ({ context, prop }) => !!prop("disabled") || context.get("fieldsetDisabled"),
     isInteractive: ({ prop, computed }) => !(prop("readOnly") || computed("isDisabled")),
     hasMeasuredThumbSize: ({ context }) => context.get("thumbSize") != null,
-    valuePercent: memo(
-      ({ context, prop }) => [context.get("value"), prop("min"), prop("max")],
-      ([value, min, max]) => value.map((value2) => 100 * getValuePercent(value2, min, max))
-    )
+    valuePercent: memo(({ context, prop }) => [
+      context.get("value"),
+      prop("min"),
+      prop("max"),
+      prop("scale")
+    ], ([value, min, max, scale]) => value.map((value2) => 100 * getValuePercent(value2, min, max, scale)))
   },
-  watch({ track, action, context, computed, send }) {
+  watch({ track, action, context, computed, prop, send }) {
+    track([() => prop("min"), () => prop("max")], () => {
+      send({
+        type: "BOUNDS.CHANGE",
+        src: "script"
+      });
+    });
     track([() => context.hash("value")], () => {
       action(["syncInputElements", "dispatchChangeEvent"]);
     });
     track([() => computed("isDisabled")], () => {
-      if (computed("isDisabled")) {
-        send({ type: "POINTER_CANCEL" });
-      }
+      if (computed("isDisabled")) send({ type: "POINTER_CANCEL" });
     });
   },
   effects: ["trackFormControlState", "trackThumbSize"],
+  exit: ["cancelFocusFrame"],
   on: {
-    SET_VALUE: [
-      {
-        guard: "hasIndex",
-        actions: ["setValueAtIndex", "invokeOnChangeEnd"]
-      },
-      {
-        actions: ["setValue", "invokeOnChangeEnd"]
-      }
-    ],
-    INCREMENT: {
-      actions: ["incrementThumbAtIndex", "invokeOnChangeEnd"]
-    },
-    DECREMENT: {
-      actions: ["decrementThumbAtIndex", "invokeOnChangeEnd"]
-    }
+    "BOUNDS.CHANGE": { actions: ["constrainValueToBounds"] },
+    SET_VALUE: [{
+      guard: "hasIndex",
+      actions: [
+        "setStartValue",
+        "setValueAtIndex",
+        "invokeOnChangeEnd"
+      ]
+    }, { actions: [
+      "setStartValue",
+      "setValue",
+      "invokeOnChangeEnd"
+    ] }],
+    INCREMENT: { actions: [
+      "setStartValue",
+      "incrementThumbAtIndex",
+      "invokeOnChangeEnd"
+    ] },
+    DECREMENT: { actions: [
+      "setStartValue",
+      "decrementThumbAtIndex",
+      "invokeOnChangeEnd"
+    ] }
   },
   states: {
-    idle: {
-      on: {
-        POINTER_DOWN: {
-          target: "dragging",
-          actions: ["setClosestThumbIndex", "setThumbDragStartValue", "setPointerValue", "focusActiveThumb"]
-        },
-        FOCUS: {
-          target: "focus",
-          actions: ["setFocusedIndex"]
-        },
-        THUMB_POINTER_DOWN: {
-          target: "dragging",
-          actions: ["setFocusedIndex", "setThumbDragOffset", "setThumbDragStartValue", "focusActiveThumb"]
-        }
+    idle: { on: {
+      POINTER_DOWN: {
+        target: "dragging",
+        actions: [
+          "setClosestThumbIndex",
+          "setStartValue",
+          "setPointerValue",
+          "focusThumbFromPointer"
+        ]
+      },
+      FOCUS: {
+        target: "focus",
+        actions: ["setFocusedIndex", "focusActiveThumb"]
+      },
+      THUMB_POINTER_DOWN: {
+        target: "dragging",
+        actions: [
+          "setFocusedIndex",
+          "setThumbDragOffset",
+          "setStartValue",
+          "focusThumbFromPointer"
+        ]
       }
-    },
-    focus: {
-      entry: ["focusActiveThumb"],
-      on: {
-        POINTER_DOWN: {
-          target: "dragging",
-          actions: ["setClosestThumbIndex", "setThumbDragStartValue", "setPointerValue", "focusActiveThumb"]
-        },
-        THUMB_POINTER_DOWN: {
-          target: "dragging",
-          actions: ["setFocusedIndex", "setThumbDragOffset", "setThumbDragStartValue", "focusActiveThumb"]
-        },
-        ARROW_DEC: {
-          actions: ["decrementThumbAtIndex", "invokeOnChangeEnd"]
-        },
-        ARROW_INC: {
-          actions: ["incrementThumbAtIndex", "invokeOnChangeEnd"]
-        },
-        HOME: {
-          actions: ["setFocusedThumbToMin", "invokeOnChangeEnd"]
-        },
-        END: {
-          actions: ["setFocusedThumbToMax", "invokeOnChangeEnd"]
-        },
-        BLUR: {
-          target: "idle",
-          actions: ["clearFocusedIndex"]
-        }
+    } },
+    focus: { on: {
+      POINTER_DOWN: {
+        target: "dragging",
+        actions: [
+          "setClosestThumbIndex",
+          "setStartValue",
+          "setPointerValue",
+          "focusThumbFromPointer"
+        ]
+      },
+      THUMB_POINTER_DOWN: {
+        target: "dragging",
+        actions: [
+          "setFocusedIndex",
+          "setThumbDragOffset",
+          "setStartValue",
+          "focusThumbFromPointer"
+        ]
+      },
+      ARROW_DEC: { actions: [
+        "setStartValue",
+        "decrementThumbAtIndex",
+        "invokeOnChangeEnd"
+      ] },
+      ARROW_INC: { actions: [
+        "setStartValue",
+        "incrementThumbAtIndex",
+        "invokeOnChangeEnd"
+      ] },
+      HOME: { actions: [
+        "setStartValue",
+        "setFocusedThumbToMin",
+        "invokeOnChangeEnd"
+      ] },
+      END: { actions: [
+        "setStartValue",
+        "setFocusedThumbToMax",
+        "invokeOnChangeEnd"
+      ] },
+      BLUR: {
+        target: "idle",
+        actions: ["clearFocusedIndex"]
       }
-    },
+    } },
     dragging: {
-      entry: ["focusActiveThumb"],
-      effects: ["trackPointerMove"],
+      entry: ["focusThumbFromPointer"],
+      effects: ["trackDrag"],
       on: {
         POINTER_UP: {
           target: "focus",
-          actions: ["invokeOnChangeEnd", "clearThumbDragOffset", "clearThumbDragStartValue"]
+          actions: ["invokeOnChangeEnd", "clearDragState"]
         },
-        POINTER_MOVE: {
-          actions: ["setPointerValue"]
-        },
+        POINTER_MOVE: { actions: ["setPointerValue"] },
         POINTER_CANCEL: {
           target: "idle",
-          actions: ["clearFocusedIndex", "clearThumbDragOffset", "clearThumbDragStartValue"]
+          actions: ["clearFocusedIndex", "clearDragState"]
         }
       }
     }
   },
   implementations: {
-    guards: {
-      hasIndex: ({ event }) => event.index != null
-    },
+    guards: { hasIndex: ({ event }) => event.index != null },
     effects: {
       trackFormControlState({ context, scope }) {
         return trackFormControl(getRootEl(scope), {
@@ -948,22 +1006,33 @@ var machine = createMachine({
           }
         });
       },
-      trackPointerMove({ scope, send }) {
-        return trackPointerMove(scope.getDoc(), {
-          onPointerMove(info) {
-            send({ type: "POINTER_MOVE", point: info.point });
+      trackDrag({ scope, send, event, refs }) {
+        return trackDrag(scope.getDoc(), {
+          startPoint: event.point,
+          pointerId: event.pointerId,
+          onMove({ point }) {
+            send({
+              type: "POINTER_MOVE",
+              point,
+              src: "drag"
+            });
           },
-          onPointerUp() {
-            send({ type: "POINTER_UP" });
+          onEnd() {
+            send({
+              type: "POINTER_UP",
+              src: refs.get("pointerReason")
+            });
           }
         });
       },
       trackThumbSize({ context, scope, prop }) {
         if (prop("thumbAlignment") !== "contain" || prop("thumbSize")) return;
         const exec = (el) => {
-          const rect = getOffsetRect(el);
-          const size = pick(rect, ["width", "height"]);
-          if (isEqualSize(context.get("thumbSize"), size)) return;
+          const size = {
+            width: el.offsetWidth,
+            height: el.offsetHeight
+          };
+          if (isEqual(context.get("thumbSize"), size)) return;
           context.set("thumbSize", size);
         };
         const thumbEls = getThumbEls(scope);
@@ -973,6 +1042,13 @@ var machine = createMachine({
       }
     },
     actions: {
+      constrainValueToBounds({ context, prop }) {
+        const value = context.get("value");
+        const min = prop("min");
+        const max = prop("max");
+        if (value.every((v) => isValueWithinRange(v, min, max))) return;
+        context.set("value", normalize(value, min, max, prop("step"), prop("minStepsBetweenThumbs")));
+      },
       dispatchChangeEvent({ context, scope }) {
         dispatchChangeEvent(scope, context.get("value"));
       },
@@ -982,21 +1058,35 @@ var machine = createMachine({
           setElementValue(inputEl, value.toString());
         });
       },
-      invokeOnChangeEnd({ prop, context }) {
+      invokeOnChangeEnd({ prop, context, refs, event }) {
+        const startValue = refs.get("startValue");
+        const reason = event.src;
         queueMicrotask(() => {
-          prop("onValueChangeEnd")?.({ value: context.get("value") });
+          const value = context.get("value");
+          if (startValue && isEqual(startValue, value)) return;
+          prop("onValueChangeEnd")?.({
+            value,
+            reason
+          });
         });
+      },
+      setStartValue({ refs, context }) {
+        refs.set("startValue", context.get("value").slice());
+      },
+      clearDragState({ refs }) {
+        refs.set("thumbDragOffset", null);
+        refs.set("pointerReason", void 0);
       },
       setClosestThumbIndex(params) {
         const { context, event } = params;
         const pointValue = getPointValue(params, event.point);
         if (pointValue == null) return;
-        const focusedIndex = getClosestIndex(params, pointValue);
+        const focusedIndex = getClosestIndex(params, pointValue, getDisabledThumbIndices(params.scope));
         context.set("focusedIndex", focusedIndex);
       },
       setFocusedIndex(params) {
         const { context, event } = params;
-        const movableIndex = selectMovableThumb(params, event.index);
+        const movableIndex = selectMovableThumb(params, event.index, getDisabledThumbIndices(params.scope));
         context.set("focusedIndex", movableIndex);
       },
       clearFocusedIndex({ context }) {
@@ -1006,66 +1096,70 @@ var machine = createMachine({
         const { refs, event } = params;
         refs.set("thumbDragOffset", event.offset ?? null);
       },
-      clearThumbDragOffset({ refs }) {
-        refs.set("thumbDragOffset", null);
-      },
-      setThumbDragStartValue({ refs, context }) {
-        refs.set("thumbDragStartValue", context.get("value").slice());
-      },
-      clearThumbDragStartValue({ refs }) {
-        refs.set("thumbDragStartValue", null);
-      },
       setPointerValue(params) {
         queueMicrotask(() => {
-          const { context, event, prop, refs } = params;
+          const { context, event, prop, refs, scope } = params;
           const pointValue = getPointValue(params, event.point);
           if (pointValue == null) return;
-          const focusedIndex = context.get("focusedIndex");
-          const startValues = refs.get("thumbDragStartValue");
-          const result = resolveThumbCollision(
-            prop("thumbCollisionBehavior"),
-            focusedIndex,
-            pointValue,
-            context.get("value"),
-            prop("min"),
-            prop("max"),
-            prop("step"),
-            prop("minStepsBetweenThumbs"),
-            startValues?.[focusedIndex]
-          );
-          if (result.swapped) {
-            context.set("focusedIndex", result.index);
+          let focusedIndex = context.get("focusedIndex");
+          if (focusedIndex < 0) return;
+          const startValues = refs.get("startValue");
+          const disabledIndices = getDisabledThumbIndices(scope);
+          refs.set("pointerReason", event.src);
+          let stackedIndex;
+          const notMovedYet = startValues?.[focusedIndex] === context.get("value")[focusedIndex];
+          if (prop("thumbCollisionBehavior") === "none" && notMovedYet) {
+            const index = resolveStackedThumb(context.get("value"), focusedIndex, pointValue, disabledIndices);
+            if (index !== focusedIndex) {
+              focusedIndex = index;
+              stackedIndex = index;
+              context.set("focusedIndex", index);
+            }
           }
+          const result = resolveThumbCollision(prop("thumbCollisionBehavior"), focusedIndex, pointValue, context.get("value"), prop("min"), prop("max"), prop("step"), prop("minStepsBetweenThumbs"), startValues?.[focusedIndex], disabledIndices);
+          if (result.swapped) context.set("focusedIndex", result.index);
           context.set("value", result.values);
+          if (stackedIndex != null) getThumbEl(scope, stackedIndex)?.focus({
+            preventScroll: true,
+            focusVisible: false
+          });
         });
       },
-      focusActiveThumb({ scope, context }) {
-        raf(() => {
-          const thumbEl = getThumbEl(scope, context.get("focusedIndex"));
-          thumbEl?.focus({ preventScroll: true });
+      focusActiveThumb({ scope, context, refs }) {
+        refs.get("focusFrame").request(() => {
+          getThumbEl(scope, context.get("focusedIndex"))?.focus({ preventScroll: true });
         });
+      },
+      focusThumbFromPointer({ scope, context, refs }) {
+        refs.get("focusFrame").request(() => {
+          getThumbEl(scope, context.get("focusedIndex"))?.focus({
+            preventScroll: true,
+            focusVisible: false
+          });
+        });
+      },
+      cancelFocusFrame({ refs }) {
+        refs.get("focusFrame").cancel();
       },
       decrementThumbAtIndex(params) {
-        const { context, event } = params;
-        const value = decrement(params, event.index, event.step);
-        context.set("value", value);
+        const { context, event, prop } = params;
+        context.set("value", stepThumb(params, -(event.step ?? prop("step")), event.index));
       },
       incrementThumbAtIndex(params) {
-        const { context, event } = params;
-        const value = increment(params, event.index, event.step);
-        context.set("value", value);
+        const { context, event, prop } = params;
+        context.set("value", stepThumb(params, event.step ?? prop("step"), event.index));
       },
       setFocusedThumbToMin(params) {
         const { context } = params;
         const index = context.get("focusedIndex");
         const { min } = getRangeAtIndex(params, index);
-        context.set("value", (prev) => setValueAtIndex(prev, index, min));
+        context.set("value", (prev) => setValueAtIndex(prev, index, constrainValue(params, min, index)));
       },
       setFocusedThumbToMax(params) {
         const { context } = params;
         const index = context.get("focusedIndex");
         const { max } = getRangeAtIndex(params, index);
-        context.set("value", (prev) => setValueAtIndex(prev, index, max));
+        context.set("value", (prev) => setValueAtIndex(prev, index, constrainValue(params, max, index)));
       },
       setValueAtIndex(params) {
         const { context, event } = params;
@@ -1082,6 +1176,7 @@ var machine = createMachine({
 });
 
 // components/slider.ts
+var parts2 = anatomy.build();
 function formatSliderNumber(n) {
   if (Number.isFinite(n) && n === Math.trunc(n)) return String(Math.trunc(n));
   return String(n);
@@ -1095,14 +1190,14 @@ function thumbIndex(el) {
   return Number.isFinite(n) ? n : 0;
 }
 function cssThumbSize(el) {
-  const sized = el.querySelector('[data-scope="slider"][data-part="control"]') ?? el.querySelector('[data-scope="slider"][data-part="root"]') ?? el;
+  const sized = el.querySelector(partSelector(parts2.control)) ?? el.querySelector(partSelector(parts2.root)) ?? el;
   const raw = getComputedStyle(sized).getPropertyValue("--thumb-size").trim();
   const px = Number.parseFloat(raw);
   if (Number.isFinite(px) && px > 0) return { width: px, height: px };
   return void 0;
 }
 function readSliderThumbSize(el) {
-  const thumb = el.querySelector('[data-scope="slider"][data-part="thumb"]');
+  const thumb = el.querySelector(partSelector(parts2.thumb));
   if (!thumb) return cssThumbSize(el);
   const { width, height } = thumb.getBoundingClientRect();
   if (width > 0 && height > 0) return { width, height };
@@ -1126,32 +1221,33 @@ function withMeasuredThumbSize(props, el) {
 }
 var Slider = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, withMeasuredThumbSize(props, this.el));
+    return new VanillaMachine(
+      machine,
+      withSpecIds("slider", withMeasuredThumbSize(props, this.el))
+    );
   }
   initApi() {
     return this.zagConnect(connect);
   }
   render() {
-    const rootEl = this.el.querySelector('[data-scope="slider"][data-part="root"]') ?? this.el;
+    const rootEl = this.queryPart(parts2.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
-    const labelEl = this.el.querySelector('[data-scope="slider"][data-part="label"]');
+    const labelEl = this.queryPart(parts2.label);
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
-    const controlEl = this.el.querySelector(
-      '[data-scope="slider"][data-part="control"]'
-    );
+    const controlEl = this.queryPart(parts2.control);
     if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
-    const trackEl = this.el.querySelector('[data-scope="slider"][data-part="track"]');
+    const trackEl = this.queryPart(parts2.track);
     if (trackEl) this.spreadProps(trackEl, this.api.getTrackProps());
-    const rangeEl = this.el.querySelector('[data-scope="slider"][data-part="range"]');
+    const rangeEl = this.queryPart(parts2.range);
     if (rangeEl) this.spreadProps(rangeEl, this.api.getRangeProps());
     const submitName = this.el.dataset.submitName;
     const gatedName = this.el.dataset.name;
     const gateHiddenName = Boolean(submitName && !gatedName);
-    this.el.querySelectorAll('[data-scope="slider"][data-part="thumb"]').forEach((thumbEl) => {
+    this.el.querySelectorAll("[data-slider-thumb]").forEach((thumbEl) => {
       const index = thumbIndex(thumbEl);
       this.spreadProps(thumbEl, this.api.getThumbProps({ index }));
     });
-    this.el.querySelectorAll('[data-scope="slider"][data-part="hidden-input"]').forEach((hiddenEl) => {
+    this.el.querySelectorAll("[data-slider-hidden-input]").forEach((hiddenEl) => {
       if (!(hiddenEl instanceof HTMLInputElement)) return;
       const index = thumbIndex(hiddenEl);
       const value = this.api.value[index];
@@ -1169,22 +1265,16 @@ var Slider = class extends Component {
         hiddenEl.setAttribute("name", submitName);
       }
     });
-    const valueTextEl = this.el.querySelector(
-      '[data-scope="slider"][data-part="value-text"]'
-    );
+    const valueTextEl = this.queryPart(parts2.valueText);
     if (valueTextEl) {
       this.spreadProps(valueTextEl, this.api.getValueTextProps());
-      const valueSpan = valueTextEl.querySelector(
-        '[data-scope="slider"][data-part="value"]'
-      );
+      const valueSpan = this.queryPart(corexPart("slider", "value"), { root: valueTextEl });
       const nextValue = formatSliderValues(this.api.value);
       if (valueSpan && valueSpan.textContent !== nextValue) valueSpan.textContent = nextValue;
     }
-    const markerGroupEl = this.el.querySelector(
-      '[data-scope="slider"][data-part="marker-group"]'
-    );
+    const markerGroupEl = this.queryPart(parts2.markerGroup);
     if (markerGroupEl) this.spreadProps(markerGroupEl, this.api.getMarkerGroupProps());
-    this.el.querySelectorAll('[data-scope="slider"][data-part="marker"]').forEach((markerEl) => {
+    this.el.querySelectorAll("[data-slider-marker]").forEach((markerEl) => {
       const valueStr = markerEl.dataset.value;
       if (valueStr == null) return;
       const value = Number(valueStr);
@@ -1195,6 +1285,7 @@ var Slider = class extends Component {
 };
 
 // hooks/slider.ts
+var SLIDER_BINDINGS = requireBindings(SPEC_BINDINGS.slider, "slider");
 function valueChangePayload(el, details) {
   return {
     id: el.id,
@@ -1206,7 +1297,7 @@ function formSubmitName(el) {
 }
 function hiddenInputs(el) {
   return Array.from(
-    el.querySelectorAll('[data-scope="slider"][data-part="hidden-input"]')
+    el.querySelectorAll(partSelector(corexPart("slider", "hidden-input")))
   ).filter((node) => node instanceof HTMLInputElement);
 }
 function ensureHiddenInputNames(el) {
@@ -1303,9 +1394,10 @@ function sliderStaticProps(el) {
     form: shouldGateHiddenName(el) ? void 0 : getString(el, "form")
   };
 }
-var SliderHook = createZagLiveHook({
+var SliderHook = zagHook({
   key: "slider",
-  controlledKeys: ["value", "defaultValue"],
+  scope: "slider",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -1313,7 +1405,7 @@ var SliderHook = createZagLiveHook({
     hook.fieldTouched = getBoolean(el, "fieldUsed") === true;
     const zag = new Slider(el, {
       id: el.id,
-      ...mountNumberListBinding(el),
+      ...bindProps(el, SLIDER_BINDINGS),
       ...sliderStaticProps(el),
       onValueChange: (details) => {
         hook.fieldTouched = true;
@@ -1344,14 +1436,14 @@ var SliderHook = createZagLiveHook({
         respondTo,
         canPushServer: canPush(),
         pushEvent,
-        serverEventName: "slider_value_response",
+        serverEventName: "corex:slider:value-response",
         serverPayload: {
           id: el.id,
           value: zag.api.value,
           dragging: zag.api.dragging
         },
         el,
-        domEventName: "slider-value",
+        domEventName: "corex:slider:value",
         domDetail: {
           id: el.id,
           value: zag.api.value,
@@ -1388,30 +1480,30 @@ var SliderHook = createZagLiveHook({
     dom.add("corex:slider:value", (event) => {
       emitValue(parseRespondTo(event.detail));
     });
-    server.add("slider_set_value", (payload) => {
+    server.add("corex:slider:set-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.setValue(coerceSliderValues(payload.value));
       queueFormBubblingInputForPhoenix(el, () => zag, { markUsed: false });
     });
     server.add(
-      "slider_set_thumb_value",
+      "corex:slider:set-thumb-value",
       (payload) => {
         if (!idMatches(el.id, readPayloadId(payload))) return;
         zag.api.setThumbValue(readIndex(payload), readThumbValue(payload));
         queueFormBubblingInputForPhoenix(el, () => zag, { markUsed: false });
       }
     );
-    server.add("slider_increment", (payload) => {
+    server.add("corex:slider:increment", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.increment(readIndex(payload));
       queueFormBubblingInputForPhoenix(el, () => zag, { markUsed: false });
     });
-    server.add("slider_decrement", (payload) => {
+    server.add("corex:slider:decrement", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.decrement(readIndex(payload));
       queueFormBubblingInputForPhoenix(el, () => zag, { markUsed: false });
     });
-    server.add("slider_value", (payload) => {
+    server.add("corex:slider:value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitValue(parseRespondTo(payload));
     });
@@ -1425,7 +1517,7 @@ var SliderHook = createZagLiveHook({
   },
   update(hook, zag) {
     const el = hook.el;
-    const valuePatch = readUpdatedServerNumberList(el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, SLIDER_BINDINGS, hook.beforeAttrs);
     if (getBoolean(el, "fieldUsed")) {
       hook.fieldTouched = true;
     }

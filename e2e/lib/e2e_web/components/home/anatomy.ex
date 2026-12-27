@@ -178,7 +178,7 @@ defmodule E2eWeb.Home.Anatomy do
       <div class="relative flex min-h-0 flex-col p-space-lg">
         <.tabs
           id={"#{@id}-code-tabs"}
-          class="tabs w-full max-w-none [&>[data-scope=tabs][data-part=root]>[data-scope=tabs][data-part=list]]:place-self-end"
+          class="tabs w-full max-w-none [&>[data-tabs-root]>[data-tabs-list]]:place-self-end"
           value={hd(@code_tabs).value}
         >
           <:trigger :for={tab <- @code_tabs} value={tab.value} class="ui-size-sm">
@@ -262,7 +262,7 @@ defmodule E2eWeb.Home.Anatomy do
 
   defp items_heex do
     ~S"""
-    <.accordion class="accordion" value="lorem" items={@items}>
+    <.accordion id="accordion-1" class="accordion" value="lorem" items={@items}>
       <:indicator>
         <.heroicon name="hero-chevron-right" />
       </:indicator>
@@ -290,7 +290,7 @@ defmodule E2eWeb.Home.Anatomy do
 
   defp manual_slots_heex do
     ~S"""
-    <.accordion class="accordion" value="lorem">
+    <.accordion id="accordion-2" class="accordion" value="lorem">
       <:trigger value="lorem">
         <.heroicon name="hero-chat-bubble-left-right" /> Lorem ipsum dolor sit amet
       </:trigger>
@@ -316,7 +316,7 @@ defmodule E2eWeb.Home.Anatomy do
 
   defp custom_slots_heex do
     ~S"""
-    <.accordion class="accordion" value="server" items={@items}>
+    <.accordion id="accordion-3" class="accordion" value="server" items={@items}>
       <:trigger :let={item}>
         <span class="inline-flex -space-x-2">
           <img

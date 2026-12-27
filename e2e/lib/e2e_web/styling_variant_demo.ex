@@ -32,8 +32,7 @@ defmodule E2eWeb.StylingVariantDemo do
     <div class="typo text-ink-muted flex flex-col gap-space-xs max-w-none">
       <p>
         Variant modifiers control {@host} surface treatment. Default is subtle; add
-        <code class="text-sm">ui-solid</code>
-        for a filled surface.
+        <code class="text-sm">ui-solid</code> for a filled surface.
       </p>
     </div>
     """

@@ -12,7 +12,7 @@ defmodule E2eWeb.AccordionEventsLiveTest do
         "value" => ["duis"]
       })
 
-    assert html =~ ~S(data-part="row")
+    assert html =~ ~S(data-data-table-row)
   end
 
   test "accordion_client_changed inserts a client log row", %{conn: conn} do
@@ -24,6 +24,6 @@ defmodule E2eWeb.AccordionEventsLiveTest do
         "value" => ["duis"]
       })
 
-    assert html =~ ~S(data-part="row")
+    assert html =~ ~S(data-data-table-row)
   end
 end

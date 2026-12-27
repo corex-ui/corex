@@ -1,7 +1,7 @@
-import { connect, machine, type Props, type Api } from "@zag-js/timer";
-import type { ItemProps, ActionTriggerProps, Time } from "@zag-js/timer";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf } from "../lib/core";
+import { connect, machine, type Api, anatomy, type Props } from "@zag-js/timer";
+import type { ItemProps, ActionTriggerProps, Time } from "@zag-js/timer";
+import { Component, type SchemaOf, withSpecIds } from "../lib/core";
 import { getStringList } from "../lib/util";
 
 export function collapseStartIndex(vals: number[]): number {
@@ -51,9 +51,7 @@ function applyTimerItemVisibility(root: HTMLElement, api: Api): void {
       }
     }
 
-    const itemEl = root.querySelector<HTMLElement>(
-      `[data-scope="timer"][data-part="item"][data-type="${type}"]`
-    );
+    const itemEl = root.querySelector<HTMLElement>(`[data-timer-item][data-type="${type}"]`);
     if (itemEl) {
       if (hidden[i]) {
         itemEl.setAttribute("hidden", "");
@@ -80,9 +78,11 @@ function applyTimerItemVisibility(root: HTMLElement, api: Api): void {
 
 type Schema = SchemaOf<typeof machine>;
 
+const parts = anatomy.build();
+
 export class Timer extends Component<Props, Api, Schema> {
   initMachine(props: Props): VanillaMachine<Schema> {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("timer", props));
   }
 
   initApi(): Api {
@@ -90,23 +90,18 @@ export class Timer extends Component<Props, Api, Schema> {
   }
 
   render(): void {
-    const rootEl =
-      this.el.querySelector<HTMLElement>('[data-scope="timer"][data-part="root"]') ?? this.el;
+    const rootEl = this.queryPart(parts.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
 
-    const areaEl = this.el.querySelector<HTMLElement>('[data-scope="timer"][data-part="area"]');
+    const areaEl = this.queryPart(parts.area);
     if (areaEl) this.spreadProps(areaEl, this.api.getAreaProps());
 
-    const controlEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="timer"][data-part="control"]'
-    );
+    const controlEl = this.queryPart(parts.control);
     if (controlEl) this.spreadProps(controlEl, this.api.getControlProps());
 
     const timeParts = ["days", "hours", "minutes", "seconds"] as const;
     timeParts.forEach((type) => {
-      const itemEl = this.el.querySelector<HTMLElement>(
-        `[data-scope="timer"][data-part="item"][data-type="${type}"]`
-      );
+      const itemEl = this.el.querySelector<HTMLElement>(`[data-timer-item][data-type="${type}"]`);
       if (itemEl) {
         this.spreadProps(itemEl, this.api.getItemProps({ type } as ItemProps));
         if (type === "days") {
@@ -119,23 +114,21 @@ export class Timer extends Component<Props, Api, Schema> {
         }
       }
       const labelEl = this.el.querySelector<HTMLElement>(
-        `[data-scope="timer"][data-part="item-label"][data-type="${type}"]`
+        `[data-timer-item-label][data-type="${type}"]`
       );
       if (labelEl) {
         this.spreadProps(labelEl, this.api.getItemLabelProps({ type } as ItemProps));
       }
     });
 
-    this.el
-      .querySelectorAll<HTMLElement>('[data-scope="timer"][data-part="separator"]')
-      .forEach((separatorEl) => {
-        this.spreadProps(separatorEl, this.api.getSeparatorProps());
-      });
+    this.el.querySelectorAll<HTMLElement>("[data-timer-separator]").forEach((separatorEl) => {
+      this.spreadProps(separatorEl, this.api.getSeparatorProps());
+    });
 
     const actions = ["start", "pause", "resume", "reset"] as const;
     actions.forEach((action) => {
       const triggerEl = this.el.querySelector<HTMLElement>(
-        `[data-scope="timer"][data-part="action-trigger"][data-action="${action}"]`
+        `[data-timer-action-trigger][data-action="${action}"]`
       );
       if (triggerEl)
         this.spreadProps(

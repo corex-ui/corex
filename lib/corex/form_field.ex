@@ -75,6 +75,7 @@ defmodule Corex.FormField do
       |> assign(field: nil)
       |> assign(:form_field, true)
       |> assign(:field_used, field_used?(field))
+      |> assign(:controlled, true)
       |> assign_ids(field)
       |> assign_errors(field)
 
@@ -160,97 +161,5 @@ defmodule Corex.FormField do
         (Ecto changesets with to_form/1 provide stable ids automatically).
         """
     end
-  end
-
-  @doc """
-  Assigns a stable optional `:id` for hook hosts.
-
-  Derivation order:
-
-  1. Explicit `:id` when present and non-empty
-  2. Prefixed `:name` when present (e.g. `"accordion-country"`)
-  3. Prefixed random id for static usage
-
-  Emits a `Logger.warning` in non-prod when the random fallback is used with
-  server-driven updates (`controlled` or a server `on_*` handler), because a
-  regenerated id remounts the LiveView hook on the next patch.
-  """
-  @spec assign_stable_id(map(), String.t()) :: map()
-  def assign_stable_id(assigns, prefix) when is_binary(prefix) do
-    case Map.get(assigns, :id) do
-      id when is_binary(id) and id != "" ->
-        assigns
-
-      _ ->
-        case derive_stable_id(assigns, prefix) do
-          {:ok, id} ->
-            assign(assigns, :id, id)
-
-          :random ->
-            maybe_warn_unstable_id(assigns, prefix)
-            assign(assigns, :id, "#{prefix}-#{System.unique_integer([:positive])}")
-        end
-    end
-  end
-
-  defp derive_stable_id(assigns, prefix) do
-    case Map.get(assigns, :name) do
-      name when is_binary(name) and name != "" ->
-        {:ok, "#{prefix}-#{sanitize_id_fragment(name)}"}
-
-      _ ->
-        :random
-    end
-  end
-
-  defp sanitize_id_fragment(value) when is_binary(value) do
-    value
-    |> String.replace(~r/[^A-Za-z0-9_-]+/, "-")
-    |> String.trim("-")
-    |> case do
-      "" -> "name"
-      fragment -> fragment
-    end
-  end
-
-  defp maybe_warn_unstable_id(assigns, prefix) do
-    if server_driven_updates?(assigns) and not production_env?() do
-      require Logger
-
-      Logger.warning("""
-      Corex.#{prefix_to_component(prefix)} generated a random id (#{prefix}-…). \
-      Pass a stable :id when using controlled={true} or server on_* handlers so \
-      LiveView patches do not remount the hook.
-      """)
-    end
-
-    :ok
-  end
-
-  defp production_env? do
-    case Code.ensure_loaded(Mix) do
-      {:module, Mix} -> Mix.env() == :prod
-      _ -> true
-    end
-  end
-
-  defp server_driven_updates?(assigns) do
-    Map.get(assigns, :controlled) in [true, :all] or
-      Enum.any?(assigns, fn
-        {key, value} when is_atom(key) ->
-          key_str = Atom.to_string(key)
-
-          String.starts_with?(key_str, "on_") and not String.ends_with?(key_str, "_client") and
-            is_binary(value) and value != ""
-
-        _ ->
-          false
-      end)
-  end
-
-  defp prefix_to_component(prefix) do
-    prefix
-    |> String.split("-")
-    |> Enum.map_join(".", &String.capitalize/1)
   end
 end

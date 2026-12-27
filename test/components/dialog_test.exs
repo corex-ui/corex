@@ -3,15 +3,14 @@ defmodule Corex.DialogTest do
 
   alias Corex.Animation.Scale
   alias Corex.Dialog
-  alias Corex.Dialog.Anatomy.{CloseTrigger, Props}
   alias Corex.Dialog.Connect
   alias Corex.Dialog.Translation, as: DialogTranslation
 
   describe "dialog/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_dialog/1, [])
-      assert html =~ ~r/data-scope="dialog"/
-      assert html =~ ~r/data-part="content"/
+      assert html =~ ~r/data-dialog-/
+      assert html =~ ~r/data-dialog-content/
       assert html =~ ~r/Open/
       assert html =~ ~r/Dialog content/
       assert html =~ ~r/data-animation="js"/
@@ -21,7 +20,7 @@ defmodule Corex.DialogTest do
     test "merges content slot class onto content part" do
       html = render_component(&CorexTest.ComponentHelpers.render_dialog_content_class/1, [])
 
-      assert html =~ ~r/data-part="content"[^>]*class="p-0!"|class="p-0!"[^>]*data-part="content"/
+      assert html =~ ~r/data-dialog-content[^>]*class="p-0!"|class="p-0!"[^>]*data-dialog-content/
     end
   end
 
@@ -49,12 +48,12 @@ defmodule Corex.DialogTest do
     test "returns trigger attributes when closed" do
       assigns = %{id: "test-dialog", dir: "ltr", open: false}
       result = Connect.trigger(assigns)
-      assert result["id"] == "dialog:test-dialog:trigger"
-      assert result["data-scope"] == "dialog"
-      assert result["data-part"] == "trigger"
+      assert result["id"] == "test-dialog:trigger"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-dialog-trigger"] != nil
       assert result["aria-expanded"] == "false"
       assert result["data-state"] == "closed"
-      assert result["aria-controls"] == "dialog:test-dialog:content"
+      assert result["aria-controls"] == "test-dialog:content"
       assert result["aria-haspopup"] == "dialog"
     end
 
@@ -70,8 +69,8 @@ defmodule Corex.DialogTest do
     test "returns backdrop attributes when open (instant)" do
       assigns = %{id: "test-dialog", dir: "ltr", open: true}
       result = Connect.backdrop(assigns, "instant")
-      assert result["id"] == "dialog:test-dialog:backdrop"
-      assert result["data-part"] == "backdrop"
+      assert result["id"] == "test-dialog:backdrop"
+      assert result["data-dialog-backdrop"] != nil
       refute Map.has_key?(result, "hidden")
     end
 
@@ -108,8 +107,8 @@ defmodule Corex.DialogTest do
     test "returns positioner attributes when closed" do
       assigns = %{id: "test-dialog", dir: "ltr", open: false}
       result = Connect.positioner(assigns)
-      assert result["id"] == "dialog:test-dialog:positioner"
-      assert result["data-part"] == "positioner"
+      assert result["id"] == "test-dialog:positioner"
+      assert result["data-dialog-positioner"] != nil
       assert result["data-state"] == "closed"
       refute Map.has_key?(result, "style")
       refute Map.has_key?(result, "hidden")
@@ -128,7 +127,7 @@ defmodule Corex.DialogTest do
     test "returns content attributes when open (instant)" do
       assigns = %{id: "test-dialog", dir: "ltr", open: true, role: "dialog"}
       result = Connect.content(assigns, "instant")
-      assert result["id"] == "dialog:test-dialog:content"
+      assert result["id"] == "test-dialog:content"
       assert result["role"] == "dialog"
       assert result["data-state"] == "open"
       refute Map.has_key?(result, "hidden")
@@ -162,8 +161,8 @@ defmodule Corex.DialogTest do
       }
 
       result = Connect.content(assigns, "instant")
-      assert result["aria-labelledby"] == "dialog:test-dialog:title"
-      assert result["aria-describedby"] == "dialog:test-dialog:description"
+      assert result["aria-labelledby"] == "test-dialog:title"
+      assert result["aria-describedby"] == "test-dialog:description"
       refute Map.has_key?(result, "aria-label")
     end
 
@@ -207,7 +206,7 @@ defmodule Corex.DialogTest do
       anim = %Scale{duration: 0.5, scale_start: 0.9, scale_end: 1.0}
 
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "d1",
           animation: "js",
           animation_options: anim
@@ -221,7 +220,7 @@ defmodule Corex.DialogTest do
 
     test "does not merge animation_options when animation is not js" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "d2",
           animation: "custom",
           animation_options: %Scale{duration: 0.9, scale_start: 0.5, scale_end: 1.0}
@@ -233,7 +232,7 @@ defmodule Corex.DialogTest do
 
     test "embeds default dialog accessible name for client-side Zag props" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "d3",
           animation: "instant",
           label: DialogTranslation.resolve(nil).label
@@ -244,7 +243,7 @@ defmodule Corex.DialogTest do
 
     test "honours label in props when set" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "d4",
           animation: "instant",
           label: "Custom"
@@ -255,16 +254,16 @@ defmodule Corex.DialogTest do
 
     test "emits role and initial_focus data attributes" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "d5",
           role: "alertdialog",
           initial_focus: "cancel-btn",
-          final_focus: "dialog:d5:trigger"
+          final_focus: "d5:trigger"
         })
 
       assert m["data-role"] == "alertdialog"
       assert m["data-initial-focus"] == "cancel-btn"
-      assert m["data-final-focus"] == "dialog:d5:trigger"
+      assert m["data-final-focus"] == "d5:trigger"
     end
   end
 
@@ -272,8 +271,8 @@ defmodule Corex.DialogTest do
     test "returns title attributes" do
       assigns = %{id: "test-dialog", dir: "ltr"}
       result = Connect.title(assigns)
-      assert result["id"] == "dialog:test-dialog:title"
-      assert result["data-part"] == "title"
+      assert result["id"] == "test-dialog:title"
+      assert result["data-dialog-title"] != nil
     end
   end
 
@@ -281,17 +280,17 @@ defmodule Corex.DialogTest do
     test "returns description attributes" do
       assigns = %{id: "test-dialog", dir: "ltr"}
       result = Connect.description(assigns)
-      assert result["id"] == "dialog:test-dialog:description"
-      assert result["data-part"] == "description"
+      assert result["id"] == "test-dialog:description"
+      assert result["data-dialog-description"] != nil
     end
   end
 
   describe "Connect.close_trigger/1" do
     test "returns close trigger attributes" do
-      assigns = %CloseTrigger{id: "test-dialog", dir: "ltr", open: false, aria_label: "Close"}
+      assigns = %{id: "test-dialog", dir: "ltr", open: false, aria_label: "Close"}
       result = Connect.close_trigger(assigns)
-      assert result["id"] == "dialog:test-dialog:close-trigger"
-      assert result["data-part"] == "close-trigger"
+      assert result["id"] == "test-dialog:close-trigger"
+      assert result["data-dialog-close-trigger"] != nil
       assert result["aria-label"] == "Close"
     end
   end
@@ -304,9 +303,9 @@ defmodule Corex.DialogTest do
       assert html =~ ~r/Body/
     end
 
-    test "renders with controlled and title/description slots" do
+    test "renders with and title/description slots" do
       html = render_component(&CorexTest.ComponentHelpers.render_dialog_controlled/1, [])
-      assert html =~ ~r/data-scope="dialog"/
+      assert html =~ ~r/data-dialog-/
       assert html =~ ~r/Title/
       assert html =~ ~r/Description/
       assert html =~ ~r/Content/

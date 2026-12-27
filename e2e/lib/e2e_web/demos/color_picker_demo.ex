@@ -369,75 +369,6 @@ defmodule E2eWeb.Demos.ColorPickerDemo do
     """
   end
 
-  def form_changeset_heex do
-    ~S"""
-    <.form
-      for={@form}
-      action={~p"/color-picker/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.color_picker
-        name={@form[:color].name}
-        value={@form[:color].value || "#3b82f6"}
-        class="color-picker">
-        <:label>Color</:label>
-      </.color_picker>
-      <.color_form_errors form={@form} />
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  def form_changeset_elixir do
-    ~S"""
-    def color_picker_form_page(conn, _params) do
-      form =
-        %MyApp.Form.ColorPickerForm{}
-        |> MyApp.Form.ColorPickerForm.changeset(%{})
-        |> Phoenix.Component.to_form(as: :color_picker_changeset, id: "color-picker-changeset-form")
-
-      validate_form =
-        %MyApp.Form.ColorPickerForm{}
-        |> MyApp.Form.ColorPickerForm.changeset_validate(%{})
-        |> Phoenix.Component.to_form(
-          as: :color_picker_validate,
-          id: "color-picker-validate-form"
-        )
-
-      render(conn, :color_picker_form_page, form: form, validate_form: validate_form)
-    end
-
-    def color_picker_form_create(conn, %{"color_picker_changeset" => params}) do
-      case MyApp.Form.ColorPickerForm.changeset(%MyApp.Form.ColorPickerForm{}, params) do
-        %Ecto.Changeset{valid?: true} = changeset ->
-          data = Ecto.Changeset.apply_changes(changeset)
-          conn
-          |> put_flash(:info, "Saved: color=#{data.color}")
-          |> redirect(to: ~p"/settings")
-
-        changeset ->
-          changeset = Map.put(changeset, :action, :insert)
-
-          form =
-            Phoenix.Component.to_form(changeset, as: :color_picker_changeset, id: "color-picker-changeset-form")
-
-          validate_form =
-            %MyApp.Form.ColorPickerForm{}
-            |> MyApp.Form.ColorPickerForm.changeset_validate(%{})
-            |> Phoenix.Component.to_form(
-              as: :color_picker_validate,
-              id: "color-picker-validate-form"
-            )
-
-          render(conn, :color_picker_form_page, form: form, validate_form: validate_form)
-      end
-    end
-    """
-  end
-
   def form_validate_heex do
     ~S"""
     <.form
@@ -537,55 +468,6 @@ defmodule E2eWeb.Demos.ColorPickerDemo do
 
   def form_native_elixir, do: form_doc_controller_native_elixir()
 
-  def form_doc_live_changeset_heex do
-    ~S"""
-    <.form
-      for={@form}
-     
-      phx-change="validate_basic"
-      phx-submit="save_basic"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.color_picker
-        name={@form[:color].name}
-        value={@color}
-        on_value_change="color_changed_basic"
-        class="color-picker">
-        <:label>Color</:label>
-      </.color_picker>
-      <.color_form_errors form={@form} />
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  def form_doc_live_changeset_elixir do
-    ~S"""
-    def handle_event("save_basic", %{"color_picker_basic" => params}, socket) do
-      case MyApp.Form.ColorPickerForm.changeset(%MyApp.Form.ColorPickerForm{}, params) do
-        %Ecto.Changeset{valid?: true} = changeset ->
-          _data = Ecto.Changeset.apply_changes(changeset)
-          new_form = Phoenix.Component.to_form(MyApp.Form.ColorPickerForm.changeset(%MyApp.Form.ColorPickerForm{}, params),
-            as: :color_picker_basic,
-            id: "color-picker-basic-form"
-          )
-
-          {:noreply, assign(socket, :basic_form, new_form)}
-
-        changeset ->
-          {:noreply,
-           assign(
-             socket,
-             :basic_form,
-             Phoenix.Component.to_form(changeset, action: :insert, as: :color_picker_basic, id: "color-picker-basic-form")
-           )}
-      end
-    end
-    """
-  end
-
   def form_doc_live_validate_heex do
     ~S"""
     <.form
@@ -610,40 +492,6 @@ defmodule E2eWeb.Demos.ColorPickerDemo do
     """
   end
 
-  def form_doc_live_validate_elixir do
-    ~S"""
-    def handle_event("save_validate", %{"color_picker_validate" => params}, socket) do
-      case MyApp.Form.ColorPickerForm.changeset_validate(%MyApp.Form.ColorPickerForm{}, params) do
-        %Ecto.Changeset{valid?: true} = changeset ->
-          new_form =
-            Phoenix.Component.to_form(
-              MyApp.Form.ColorPickerForm.changeset_validate(%MyApp.Form.ColorPickerForm{}, params),
-              as: :color_picker_validate,
-              id: "color-picker-validate-form-live"
-            )
-
-          {:noreply, assign(socket, :validate_form, new_form)}
-
-        changeset ->
-          {:noreply,
-           assign(
-             socket,
-             :validate_form,
-             Phoenix.Component.to_form(changeset,
-               action: :insert,
-               as: :color_picker_validate,
-               id: "color-picker-validate-form-live"
-             )
-           )}
-      end
-    end
-    """
-  end
-
-  def form_code do
-    form_native_heex()
-  end
-
   attr(:form, :any, required: true)
 
   def color_form_errors(assigns) do
@@ -656,39 +504,6 @@ defmodule E2eWeb.Demos.ColorPickerDemo do
     >
       <p :for={{msg, _} <- @form[:color].errors} class="ui-error">{msg}</p>
     </div>
-    """
-  end
-
-  attr(:form, :any, required: true)
-
-  def form_preview_controller_changeset(assigns) do
-    ~H"""
-    <.form
-      for={@form}
-      action={~p"/color-picker/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.color_picker
-        field={@form[:color]}
-        id="color-picker-changeset"
-        class="color-picker"
-        presets={["#ff0000", "#00ff00", "#0000ff"]}
-      >
-        <:label>Color</:label>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.color_picker>
-      <.action
-        type="submit"
-        id="color-picker-changeset-submit"
-        class="button ui-accent"
-      >
-        Submit
-      </.action>
-    </.form>
     """
   end
 
@@ -752,41 +567,6 @@ defmodule E2eWeb.Demos.ColorPickerDemo do
         Submit
       </.action>
     </form>
-    """
-  end
-
-  attr(:form, :any, required: true)
-  attr(:color, :string, required: true)
-
-  def form_preview_live_basic(assigns) do
-    ~H"""
-    <.form
-      for={@form}
-      phx-change="validate_basic"
-      phx-submit="save_basic"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.color_picker
-        field={@form[:color]}
-        id="color-picker-live-basic"
-        on_value_change="color_changed_basic"
-        class="color-picker"
-        presets={["#ff0000", "#00ff00", "#0000ff"]}
-      >
-        <:label>Color</:label>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.color_picker>
-      <.action
-        type="submit"
-        id="color-picker-basic-form-live-submit"
-        class="button ui-accent"
-      >
-        Submit
-      </.action>
-    </.form>
     """
   end
 
@@ -882,8 +662,6 @@ defmodule E2eWeb.Demos.ColorPickerDemo do
     </.form>
     """
   end
-
-  def form_preview_live_ecto(assigns), do: form_preview_live_validate(assigns)
 
   def form_doc_live_phoenix_elixir do
     ~S"""

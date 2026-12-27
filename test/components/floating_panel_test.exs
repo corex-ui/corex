@@ -8,10 +8,10 @@ defmodule Corex.FloatingPanelTest do
   describe "floating_panel/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_floating_panel/1, [])
-      assert html =~ ~r/data-scope="floating-panel"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-floating-panel-/
+      assert html =~ ~r/data-floating-panel-root/
       assert html =~ "Title"
-      assert html =~ ~S(data-part="stage-trigger")
+      assert html =~ ~S(data-floating-panel-stage-trigger)
     end
 
     test "omits stage trigger buttons when stage slots are absent" do
@@ -22,7 +22,7 @@ defmodule Corex.FloatingPanelTest do
         )
 
       assert html =~ "No stages"
-      refute html =~ ~S(data-part="stage-trigger")
+      refute html =~ ~S(data-floating-panel-stage-trigger)
     end
 
     test "renders with all attributes and custom translation" do
@@ -174,9 +174,9 @@ defmodule Corex.FloatingPanelTest do
     test "returns root attributes" do
       assigns = %{id: "test-panel", dir: "ltr"}
       result = Connect.root(assigns)
-      assert result["id"] == "floating-panel:test-panel"
-      assert result["data-scope"] == "floating-panel"
-      assert result["data-part"] == "root"
+      assert result["id"] == "test-panel:root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-floating-panel-root"] != nil
     end
   end
 
@@ -184,7 +184,7 @@ defmodule Corex.FloatingPanelTest do
     test "returns trigger attributes closed for SSR" do
       assigns = %{id: "test-panel", dir: "ltr", orientation: "vertical"}
       result = Connect.trigger(assigns)
-      assert result["id"] == "floating-panel:test-panel:trigger"
+      assert result["id"] == "test-panel:trigger"
       assert result["data-state"] == "closed"
     end
   end
@@ -192,7 +192,7 @@ defmodule Corex.FloatingPanelTest do
   describe "Connect.props/1" do
     test "includes client event attribute names when set" do
       result =
-        Connect.props(%Corex.FloatingPanel.Anatomy.Props{
+        Connect.props(%{
           id: "panel-events",
           on_position_change_client: "pos_client",
           on_size_change_client: "size_client",

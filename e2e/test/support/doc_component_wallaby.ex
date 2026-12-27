@@ -110,31 +110,19 @@ defmodule E2eWeb.DocComponentWallaby do
 
   defp assert_anatomy_interaction(session, component, scope, _hook, root_id) do
     session = assert_scope_present(session, component, scope, root_id)
+    base = page_scope_selector(component, root_id, scope)
 
     cond do
-      click_if_present(
-        session,
-        page_scope_selector(component, root_id, scope) <> " [data-part=\"trigger\"]"
-      ) ->
+      click_if_present(session, trigger_selector(base, scope)) ->
         wait_open_state(session, component, scope, root_id)
 
-      click_if_present(
-        session,
-        page_scope_selector(component, root_id, scope) <> " [data-part=\"item\"]"
-      ) ->
+      click_if_present(session, "#{base} [data-#{scope}-item]") ->
         assert_has(
           session,
-          css(
-            page_scope_selector(component, root_id, scope) <>
-              " [data-scope=\"#{scope}\"][data-part=\"item\"]",
-            visible: :any
-          )
+          css("#{base} [data-#{scope}-item]", visible: :any)
         )
 
-      click_if_present(
-        session,
-        page_scope_selector(component, root_id, scope) <> " [data-part=\"root\"]"
-      ) ->
+      click_if_present(session, "#{base} [data-#{scope}-root]") ->
         assert_scope_present(session, component, scope, root_id)
 
       true ->
@@ -155,9 +143,16 @@ defmodule E2eWeb.DocComponentWallaby do
 
     clicked? =
       host_sel &&
-        Enum.any?(~W(trigger root item), fn part ->
-          click_if_present(session, host_sel <> " [data-part=\"#{part}\"]")
-        end)
+        Enum.any?(
+          [
+            trigger_selector(host_sel, scope),
+            "#{host_sel} [data-#{scope}-root]",
+            "#{host_sel} [data-#{scope}-item]"
+          ],
+          fn selector ->
+            click_if_present(session, selector)
+          end
+        )
 
     if clicked?, do: wait_for_log_row(session, root_id), else: session
   end
@@ -166,13 +161,13 @@ defmodule E2eWeb.DocComponentWallaby do
     session = assert_scope_present(session, component, scope, root_id)
     host_sel = first_hook_host_selector(component, root_id, scope, hook)
 
-    if host_sel && click_if_present(session, host_sel <> " [data-part=\"item\"]") do
+    if host_sel && click_if_present(session, host_sel <> " [data-#{scope}-item]") do
       assert_has(
         session,
-        css(host_sel <> " [data-part=\"item\"]", visible: :any)
+        css(host_sel <> " [data-#{scope}-item]", visible: :any)
       )
     else
-      if host_sel && click_if_present(session, host_sel <> " [data-part=\"root\"]") do
+      if host_sel && click_if_present(session, host_sel <> " [data-#{scope}-root]") do
         assert_scope_present(session, component, scope, root_id)
       else
         session
@@ -196,7 +191,7 @@ defmodule E2eWeb.DocComponentWallaby do
     assert_has(
       session,
       css(
-        page_scope_selector(component, root_id, scope) <> " [data-scope=\"#{scope}\"]",
+        page_scope_selector(component, root_id, scope) <> " [data-#{scope}-root]",
         minimum: 1,
         visible: :any
       )
@@ -209,7 +204,7 @@ defmodule E2eWeb.DocComponentWallaby do
     base = page_scope_selector(component, root_id, scope)
 
     open_sel =
-      ~s|#{base} [data-scope="#{scope}"][data-state="open"], #{base} [data-scope="#{scope}"][data-part="content"]|
+      ~s|#{base} [data-#{scope}-root][data-state="open"], #{base} [data-#{scope}-content], #{base} [data-state="open"]|
 
     assert_has(session, css(open_sel, visible: :any))
     session
@@ -218,7 +213,7 @@ defmodule E2eWeb.DocComponentWallaby do
   defp wait_for_log_row(session, root_id) do
     assert_has(
       session,
-      css("##{root_id} tr[data-part='row'], ##{root_id} [data-part='row']", visible: :any)
+      css("##{root_id} tr[data-data-table-row], ##{root_id} [data-data-table-row]", visible: :any)
     )
 
     session
@@ -228,12 +223,16 @@ defmodule E2eWeb.DocComponentWallaby do
 
   defp page_scope_selector(_component, root_id, _scope), do: "##{root_id}"
 
-  defp first_hook_host_selector(:toast, _root_id, scope, hook) do
-    "#layout-toast [phx-hook=\"#{hook}\"][data-scope=\"#{scope}\"]"
+  defp first_hook_host_selector(:toast, _root_id, _scope, hook) do
+    "#layout-toast [phx-hook=\"#{hook}\"]"
   end
 
-  defp first_hook_host_selector(_component, root_id, scope, hook) do
-    "##{root_id} [phx-hook=\"#{hook}\"][data-scope=\"#{scope}\"]"
+  defp first_hook_host_selector(_component, root_id, _scope, hook) do
+    "##{root_id} [phx-hook=\"#{hook}\"]"
+  end
+
+  defp trigger_selector(base, scope) do
+    "#{base} [data-#{scope}-trigger], #{base} [data-#{scope}-item-trigger]"
   end
 
   defp click_if_present(session, selector) do

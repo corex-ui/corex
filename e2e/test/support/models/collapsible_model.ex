@@ -76,9 +76,7 @@ defmodule E2eWeb.CollapsibleModel do
 
     session
     |> scroll_host_into_view(host_dom_id)
-    |> click(
-      css(~s|##{host_dom_id} [data-scope="collapsible"][data-part="trigger"]|, visible: :any)
-    )
+    |> click(css(~s|##{host_dom_id} [data-collapsible-trigger]|, visible: :any))
 
     session
   end
@@ -87,7 +85,7 @@ defmodule E2eWeb.CollapsibleModel do
     el =
       find(
         session,
-        css(~s|##{host_dom_id} [data-scope="collapsible"][data-part="trigger"]|, visible: :any)
+        css(~s|##{host_dom_id} [data-collapsible-trigger]|, visible: :any)
       )
 
     Wallaby.Element.attr(el, "data-state")
@@ -98,7 +96,7 @@ defmodule E2eWeb.CollapsibleModel do
     wait_for_has(
       session,
       css(
-        ~s|##{host_dom_id} [data-scope="collapsible"][data-part="trigger"][data-state="#{state}"]|,
+        ~s|##{host_dom_id} [data-collapsible-trigger][data-state="#{state}"]|,
         visible: :any
       ),
       opts
@@ -142,10 +140,10 @@ defmodule E2eWeb.CollapsibleModel do
   end
 
   def collapsible_events_server_log_has_row?(session) do
-    has?(session, css("#collapsible-events-log-server tr[data-part='row']"))
+    has?(session, css("#collapsible-events-log-server tr[data-data-table-row]"))
   end
 
   def collapsible_events_client_log_has_row?(session) do
-    has?(session, css("#collapsible-events-log-client tr[data-part='row']"))
+    has?(session, css("#collapsible-events-log-client tr[data-data-table-row]"))
   end
 end

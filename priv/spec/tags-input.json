@@ -1,0 +1,282 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "tags-input",
+  "package": "@zag-js/tags-input",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-empty": "props",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-tags-input-root": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:root"
+    },
+    "label": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "data-tags-input-label": "props",
+        "dir": "structure",
+        "for": "structure"
+      },
+      "id": "{{id}}:label"
+    },
+    "control": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-tags-input-control": "props",
+        "dir": "structure",
+        "tabindex": "state"
+      },
+      "id": "{{id}}:control"
+    },
+    "input": {
+      "attrs": {
+        "aria-invalid": "state",
+        "autocapitalize": "structure",
+        "autocomplete": "structure",
+        "autocorrect": "structure",
+        "data-empty": "props",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-tags-input-input": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "enterkeyhint": "structure",
+        "id": "structure",
+        "value": "structure"
+      },
+      "id": "{{id}}:input"
+    },
+    "clearTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-readonly": "state",
+        "data-tags-input-clear-trigger": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "hidden": "state",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:clear-trigger"
+    },
+    "item": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-tags-input-item": "props",
+        "data-value": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:item:{{index}}"
+    },
+    "itemPreview": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-tags-input-item-preview": "props",
+        "data-value": "props",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure"
+      },
+      "id": "{{id}}:tag:{{value}}:{{index}}"
+    },
+    "itemInput": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-tags-input-item-input": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "tabindex": "state",
+        "value": "structure"
+      },
+      "id": "{{id}}:tag:{{value}}:{{index}}-input"
+    },
+    "itemText": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-tags-input-item-text": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:item-text:{{index}}"
+    },
+    "itemRemoveTrigger": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-tags-input-item-remove-trigger": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "tabindex": "state",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:item-remove-trigger:{{index}}"
+    },
+    "hiddenInput": {
+      "attrs": {
+        "data-tags-input-hidden-input": "props",
+        "disabled": "structure",
+        "form": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "name": "structure",
+        "readonly": "structure",
+        "required": "structure",
+        "type": "structure",
+        "value": "structure"
+      },
+      "paint": {
+        "type": "text"
+      },
+      "id": "{{id}}:hidden-input"
+    }
+  },
+  "props": {
+    "addOnPaste": {
+      "attr": "addOnPaste",
+      "kind": "boolean",
+      "assign": "add_on_paste",
+      "default": false
+    },
+    "allowDuplicates": {
+      "attr": "allowDuplicates",
+      "kind": "boolean",
+      "assign": "allow_duplicates",
+      "default": false
+    },
+    "allowOverflow": {
+      "attr": "allowOverflow",
+      "kind": "boolean",
+      "assign": "allow_overflow",
+      "default": false
+    },
+    "autoFocus": {
+      "attr": "autoFocus",
+      "kind": "boolean",
+      "assign": "auto_focus",
+      "default": false
+    },
+    "blurBehavior": {
+      "attr": "blurBehavior",
+      "kind": "string",
+      "assign": "blur_behavior"
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "editable": {
+      "attr": "editable",
+      "kind": "boolean",
+      "assign": "editable",
+      "default": false
+    },
+    "form": {
+      "attr": "form",
+      "kind": "string",
+      "assign": "form"
+    },
+    "inputValue": {
+      "attr": "inputValue",
+      "kind": "string",
+      "assign": "input_value",
+      "defaultAttr": "defaultInputValue",
+      "control": true
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "max": {
+      "attr": "max",
+      "kind": "number",
+      "assign": "max",
+      "default": 100
+    },
+    "maxLength": {
+      "attr": "maxLength",
+      "kind": "number",
+      "assign": "max_length",
+      "default": 0
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "placeholder": {
+      "attr": "placeholder",
+      "kind": "string",
+      "assign": "placeholder"
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "required": {
+      "attr": "required",
+      "kind": "boolean",
+      "assign": "required",
+      "default": false
+    },
+    "value": {
+      "attr": "value",
+      "kind": "stringList",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true,
+      "default": []
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "clear_value": {
+      "api": "clearValue",
+      "payload": []
+    },
+    "add_value": {
+      "api": "addValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "remove_value": {
+      "api": "removeValue",
+      "payload": [
+        "value"
+      ]
+    }
+  }
+}

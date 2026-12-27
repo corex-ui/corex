@@ -7,10 +7,6 @@ defmodule Corex.FileUpload do
 
   ## Anatomy
 
-  <!-- tabs-open -->
-
-  ### Minimal
-
   ```heex
   <.file_upload name="document" class="file-upload">
     <:close>
@@ -19,175 +15,17 @@ defmodule Corex.FileUpload do
   </.file_upload>
   ```
 
-  ### With label
-
-  ```heex
-  <.file_upload name="document" class="file-upload">
-    <:label>Files</:label>
-    <:close>
-      <.heroicon name="hero-x-mark" />
-    </:close>
-  </.file_upload>
-  ```
-
-  ### Custom slots
-
-  ```heex
-  <.file_upload name="document" class="file-upload">
-    <:dropzone>
-      <span>Custom dropzone</span>
-    </:dropzone>
-    <:open>
-      <span>Custom trigger</span>
-    </:open>
-    <:close>
-      <.heroicon name="hero-x-mark" />
-    </:close>
-  </.file_upload>
-  ```
-
-  ### Multipart form (controller)
-
-  ```heex
-  <.form for={@form} action={~p"/file-upload/form"} method="post" multipart>
-    <input type="hidden" name="file_upload_changeset[_sent]" value="1" />
-    <.file_upload field={@form[:attachment]} class="file-upload">
-      <:label>Attachment</:label>
-      <:close>
-        <.heroicon name="hero-x-mark" />
-      </:close>
-      <:error :let={msg}>
-        <.heroicon name="hero-exclamation-circle" class="icon" />
-        {msg}
-      </:error>
-    </.file_upload>
-    <.action type="submit" class="button ui-accent w-full">Submit</.action>
-  </.form>
-  ```
-
-  <!-- tabs-close -->
-
-  Use `multipart` on the parent form so `%Plug.Upload{}` is available on the server for classic uploads. Optional hidden `_sent` supports `used_input?` when validating empty submits.
-
-  ## API
-
-  Requires a stable `id` on `<.file_upload>`.
-
-  | Function | Action | Returns |
-  | -------- | ------ | ------- |
-  | [`clear_files/1`](#clear_files/1) | Clear accepted files (client) | `%Phoenix.LiveView.JS{}` |
-  | [`clear_files/2`](#clear_files/2) | Clear accepted files (server) | `socket` |
-  | [`clear_rejected_files/1`](#clear_rejected_files/1) | Clear rejected list (client) | `%Phoenix.LiveView.JS{}` |
-  | [`clear_rejected_files/2`](#clear_rejected_files/2) | Clear rejected list (server) | `socket` |
-  | [`open_file_picker/1`](#open_file_picker/1) | Open native picker (client) | `%Phoenix.LiveView.JS{}` |
-  | [`open_file_picker/2`](#open_file_picker/2) | Open native picker (server) | `socket` |
-
-  ## Events
-
-  Pick an event name and pass it to `on_*` on `<.file_upload>`. Rejected files are not listed in the DOM; use `on_file_reject` to react to validation failures.
-
-  ### Server events
-
-  | Event | When | Payload |
-  | ----- | ---- | ------- |
-  | `on_file_change="files_changed"` | Accepted file list changes | `%{"id" => id, ...}` |
-  | `on_file_accept="file_accepted"` | File passes validation | `%{"id" => id, ...}` |
-  | `on_file_reject="file_rejected"` | File fails validation | `%{"id" => id, ...}` |
-
-  ### Client events
-
-  | Event | When | `event.detail` |
-  | ----- | ---- | -------------- |
-  | `on_file_change_client="files-changed"` | Accepted list changes | `id`, file metadata |
-  | `on_file_accept_client="file-accepted"` | File accepted | `id`, file metadata |
-  | `on_file_reject_client="file-rejected"` | File rejected | `id`, reason |
-
-  ## Form
-
-  See **Multipart form** under Anatomy. Use `field={f[:attachment]}` inside `<.form multipart>`.
-
-  For cross-cutting invalid styling and error presentation, see the [Forms](forms.html) guide.
-
-  ## Style
-
-  Target parts with `data-scope` and `data-part`, or use Corex Design: import tokens and `file-upload.css`, then set `class="file-upload"` on `<.file_upload>`.
-
-  ```css
-  [data-scope="file-upload"][data-part="root"] {}
-  [data-scope="file-upload"][data-part="trigger"] {}
-  [data-scope="file-upload"][data-part="dropzone"] {}
-  [data-scope="file-upload"][data-part="item-delete-trigger"] {}
-  ```
-
-  ```css
-  @import "../corex/corex.css";
-  ```
-
-  Stack modifiers on the host (`class` on `<.file_upload>`). Combine axes, for example `file-upload ui-accent ui-size-lg` or `file-upload ui-info ui-solid`.
-
-  Axes: **Semantic** (`ui-accent`, `ui-brand`, `ui-alert`, `ui-info`, `ui-success`), **Variant** (`ui-solid`), **Size** (`ui-size-sm` … `ui-size-xl`), **Radius** (`ui-rounded-*`). See the [modifier guide](modifiers.html).
-
-  Semantic modifiers set palette variables on the trigger and dropzone chrome. Variant modifiers control trigger surface treatment. Default is subtle; add `file-upload ui-solid` for a filled trigger.
-
-  <!-- tabs-open -->
-
-  ### Semantic
-
-  Palette variables for trigger and dropzone ink and fill. Does not change surface treatment by itself.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Default | `file-upload` |
-  | Accent | `file-upload ui-accent` |
-  | Brand | `file-upload ui-brand` |
-  | Alert | `file-upload ui-alert` |
-  | Info | `file-upload ui-info` |
-  | Success | `file-upload ui-success` |
-
-  ### Variant
-
-  Visual treatment of the open/trigger control. Combine with a semantic modifier for palette-driven ink and fill.
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | Subtle (default) | `file-upload` or `file-upload ui-accent` |
-  | Solid | `file-upload ui-accent ui-solid` |
-
-  ### Size
-
-  | Modifier | Classes |
-  | -------- | ------- |
-  | SM | `file-upload ui-size-sm` |
-  | MD | `file-upload ui-size-md` |
-  | LG | `file-upload ui-size-lg` |
-  | XL | `file-upload ui-size-xl` |
-
-  <!-- tabs-close -->
-
+  Events, forms, API, and styling live in the [file_upload guide](components/file_upload.html).
   '''
-
   @doc type: :component
   use Phoenix.Component
   use Corex.Component, :form
 
   import Corex.Api.Doc
 
-  alias Corex.FileUpload.Anatomy.{
-    Dropzone,
-    HiddenInput,
-    InputSentinel,
-    ItemGroup,
-    Label,
-    Props,
-    Root,
-    Trigger
-  }
-
   alias Corex.FileUpload.Connect
   alias Corex.FileUpload.Translation
-  alias Corex.Selectors
-  alias Phoenix.LiveView
-  alias Phoenix.LiveView.JS
+  alias Corex.Spec.Commands
 
   form_control_attrs(
     except: [:controlled],
@@ -344,7 +182,7 @@ defmodule Corex.FileUpload do
       phx-hook="FileUpload"
       {Corex.Hook.loading()}
       {@rest}
-      {Connect.props(%Props{
+      {Connect.props(%{
         id: @id,
         form_field: @form_field,
         field_used: @field_used,
@@ -378,37 +216,26 @@ defmodule Corex.FileUpload do
       >
         {render_slot(@close)}
       </template>
-      <div {Connect.mounted_root(%Root{id: @id, dir: @dir, read_only: @read_only})}>
-        <label :if={@label != []} {Connect.mounted_label(%Label{id: @id, dir: @dir})}>
+      <div {Connect.root(%{id: @id, dir: @dir, read_only: @read_only})}>
+        <label :if={@label != []} {Connect.label(%{id: @id, dir: @dir})}>
           {render_slot(@label)}
         </label>
-        <div data-scope="file-upload" data-part="region">
+        <div data-file-upload-region>
           <input
             :if={@name}
-            phx-mounted={
-              Connect.ignore_input_sentinel(%InputSentinel{id: @id, name: @sentinel_name, form: @form})
-            }
-            {Connect.input_sentinel(%InputSentinel{id: @id, name: @sentinel_name, form: @form})}
+            {Connect.input_sentinel(%{id: @id, name: @sentinel_name, form: @form})}
           />
           <input
-            phx-mounted={
-              Connect.ignore_hidden_input(%HiddenInput{
-                id: @id,
-                disabled: @disabled,
-                name: @name,
-                form: @form
-              })
-            }
-            {Connect.hidden_input(%HiddenInput{id: @id, disabled: @disabled, name: @name, form: @form})}
+            {Connect.hidden_input(%{id: @id, disabled: @disabled, name: @name, form: @form})}
           />
-          <div {Connect.mounted_dropzone(%Dropzone{id: @id})}>
+          <div {Connect.dropzone(%{id: @id})}>
             <%= if @dropzone != [] do %>
               {render_slot(@dropzone)}
             <% else %>
               <span>{@translation.dropzone}</span>
             <% end %>
           </div>
-          <button {Connect.mounted_trigger(%Trigger{id: @id, dir: @dir})}>
+          <button {Connect.trigger(%{id: @id, dir: @dir})}>
             <%= if @open != [] do %>
               {render_slot(@open)}
             <% else %>
@@ -418,15 +245,7 @@ defmodule Corex.FileUpload do
         </div>
         <ul
           phx-update="ignore"
-          phx-mounted={
-            Connect.ignore_item_group(%ItemGroup{
-              id: @id,
-              type: "accepted",
-              dir: @dir,
-              disabled: @disabled
-            })
-          }
-          {Connect.item_group(%ItemGroup{id: @id, type: "accepted", dir: @dir, disabled: @disabled})}
+          {Connect.item_group(%{id: @id, type: "accepted", dir: @dir, disabled: @disabled})}
         >
         </ul>
       </div>
@@ -435,117 +254,55 @@ defmodule Corex.FileUpload do
     """
   end
 
-  api_doc(~S"""
-  Drop every accepted file entry from `phx-click`. Dispatches `corex:file-upload:clear-files`.
-
-  ```heex
-  <.action phx-click={Corex.FileUpload.clear_files("my-fu")}>Clear accepted</.action>
-  <.file_upload id="my-fu" class="file-upload" accept="image/*">
-    <:close><.heroicon name="hero-x-mark" /></:close>
-  </.file_upload>
-  ```
-
-  ```javascript
-  document.getElementById("my-fu")?.dispatchEvent(new CustomEvent("corex:file-upload:clear-files", { bubbles: false }));
-  ```
-  """)
+  api_doc(
+    "Drop every accepted file entry from `phx-click`. Dispatches `corex:file-upload:clear-files`."
+  )
 
   @spec clear_files(String.t()) :: Phoenix.LiveView.JS.t()
   @spec clear_files(Phoenix.LiveView.Socket.t(), String.t()) :: Phoenix.LiveView.Socket.t()
   def clear_files(file_upload_id) when is_binary(file_upload_id) do
-    JS.dispatch("corex:file-upload:clear-files",
-      to: Selectors.css_id(file_upload_id),
-      bubbles: false
-    )
+    Commands.dispatch(file_upload_id, "file-upload", :clear_files, %{})
   end
 
-  api_doc(~S"""
-  Clear accepted files from `handle_event` (`file_upload_clear_files`).
-
-  ```elixir
-  def handle_event("clear_files", _, socket) do
-    {:noreply, Corex.FileUpload.clear_files(socket, "my-fu")}
-  end
-  ```
-  """)
+  api_doc("Clear accepted files from `handle_event` (`file_upload_clear_files`).")
 
   def clear_files(socket, file_upload_id)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(file_upload_id) do
-    LiveView.push_event(socket, "file_upload_clear_files", %{"id" => file_upload_id})
+    Commands.push(socket, "file-upload", :clear_files, %{"id" => file_upload_id})
   end
 
-  api_doc(~S"""
-  Remove rejected entries from `phx-click`. Dispatches `corex:file-upload:clear-rejected`.
-
-  ```heex
-  <.action phx-click={Corex.FileUpload.clear_rejected_files("my-fu")}>Clear rejected</.action>
-  <.file_upload id="my-fu" class="file-upload">
-    <:close><.heroicon name="hero-x-mark" /></:close>
-  </.file_upload>
-  ```
-  """)
+  api_doc(
+    "Remove rejected entries from `phx-click`. Dispatches `corex:file-upload:clear-rejected`."
+  )
 
   @spec clear_rejected_files(String.t()) :: Phoenix.LiveView.JS.t()
   @spec clear_rejected_files(Phoenix.LiveView.Socket.t(), String.t()) ::
           Phoenix.LiveView.Socket.t()
   def clear_rejected_files(file_upload_id) when is_binary(file_upload_id) do
-    JS.dispatch("corex:file-upload:clear-rejected",
-      to: Selectors.css_id(file_upload_id),
-      bubbles: false
-    )
+    Commands.dispatch(file_upload_id, "file-upload", :clear_rejected, %{})
   end
 
-  api_doc(~S"""
-  Clear rejected files from `handle_event` (`file_upload_clear_rejected`).
-
-  ```elixir
-  def handle_event("clear_rejected", _, socket) do
-    {:noreply, Corex.FileUpload.clear_rejected_files(socket, "my-fu")}
-  end
-  ```
-  """)
+  api_doc("Clear rejected files from `handle_event` (`file_upload_clear_rejected`).")
 
   def clear_rejected_files(socket, file_upload_id)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(file_upload_id) do
-    LiveView.push_event(socket, "file_upload_clear_rejected", %{"id" => file_upload_id})
+    Commands.push(socket, "file-upload", :clear_rejected, %{"id" => file_upload_id})
   end
 
-  api_doc(~S"""
-  Open the OS file picker from `phx-click`. Dispatches `corex:file-upload:open`.
-
-  ```heex
-  <.action phx-click={Corex.FileUpload.open_file_picker("my-fu")}>Browse</.action>
-  <.file_upload id="my-fu" class="file-upload">
-    <:close><.heroicon name="hero-x-mark" /></:close>
-  </.file_upload>
-  ```
-  """)
+  api_doc("Open the OS file picker from `phx-click`. Dispatches `corex:file-upload:open`.")
 
   @spec open_file_picker(String.t()) :: Phoenix.LiveView.JS.t()
   @spec open_file_picker(Phoenix.LiveView.Socket.t(), String.t()) :: Phoenix.LiveView.Socket.t()
   def open_file_picker(file_upload_id) when is_binary(file_upload_id) do
-    JS.dispatch("corex:file-upload:open", to: Selectors.css_id(file_upload_id), bubbles: false)
+    Commands.dispatch(file_upload_id, "file-upload", :open, %{})
   end
 
-  api_doc(~S"""
-  Open the OS file picker from `handle_event` (`file_upload_open`).
-
-  ```elixir
-  def handle_event("browse", _, socket) do
-    {:noreply, Corex.FileUpload.open_file_picker(socket, "my-fu")}
-  end
-  ```
-  """)
+  api_doc("Open the OS file picker from `handle_event` (`file_upload_open`).")
 
   def open_file_picker(socket, file_upload_id)
       when is_struct(socket, Phoenix.LiveView.Socket) and is_binary(file_upload_id) do
-    LiveView.push_event(socket, "file_upload_open", %{"id" => file_upload_id})
+    Commands.push(socket, "file-upload", :open, %{"id" => file_upload_id})
   end
 
-  # Gate the empty-file sentinel until the field is used so sibling validates
-  # do not mark avatar used. Submit-intent JS still names it on save.
-  defp file_upload_sentinel_name(%{field_used: used} = assigns) when used not in [nil, false],
-    do: assigns.name
-
-  defp file_upload_sentinel_name(_assigns), do: nil
+  defp file_upload_sentinel_name(assigns), do: assigns.name
 end

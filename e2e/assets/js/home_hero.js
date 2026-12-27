@@ -17,8 +17,8 @@ function formatTime() {
 function eventsTbody() {
   const root = document.getElementById("hero-events-table")
   if (!root) return null
-  if (root.getAttribute("data-part") === "tbody") return root
-  return root.querySelector('[data-part="tbody"]')
+  if (root.hasAttribute("data-data-table-tbody")) return root
+  return root.querySelector("[data-data-table-tbody]")
 }
 
 function dispatchAccordionValue(accordionEl, value) {
@@ -116,27 +116,24 @@ const HomeHero = {
     const tbody = eventsTbody()
     if (!tbody) return
 
-    const emptyRow = tbody.querySelector('[data-part="empty-row"]')
+    const emptyRow = tbody.querySelector("[data-data-table-empty-row]")
     if (emptyRow) emptyRow.remove()
 
     const row = document.createElement("tr")
-    row.setAttribute("data-scope", "data-table")
-    row.setAttribute("data-part", "row")
+    row.setAttribute("data-data-table-row", "")
 
     const timeCell = document.createElement("td")
-    timeCell.setAttribute("data-scope", "data-table")
-    timeCell.setAttribute("data-part", "cell")
+    timeCell.setAttribute("data-data-table-cell", "")
     timeCell.textContent = time
 
     const openCell = document.createElement("td")
-    openCell.setAttribute("data-scope", "data-table")
-    openCell.setAttribute("data-part", "grow-cell")
+    openCell.setAttribute("data-data-table-grow-cell", "")
     openCell.textContent = open
 
     row.append(timeCell, openCell)
     tbody.insertBefore(row, tbody.firstChild)
 
-    const rows = tbody.querySelectorAll('[data-part="row"]')
+    const rows = tbody.querySelectorAll('[data-data-table-row]')
     for (let i = rows.length - 1; i >= MAX_EVENT_ROWS; i--) {
       rows[i].remove()
     }

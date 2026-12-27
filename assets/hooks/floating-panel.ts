@@ -10,7 +10,9 @@ import type {
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
 import { readPositioningOptions } from "../lib/positioning";
 import { idMatches, notifyChange, readPayloadId } from "../lib/respond-to";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { zagHook } from "../lib/zag-hook";
+import { specBind } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 
 type FloatingPanelHookState = {
   floatingPanel?: FloatingPanel;
@@ -135,8 +137,10 @@ export function buildAnchorProps(el: HTMLElement) {
   return { defaultPosition, getAnchorPosition } as const;
 }
 
-const FloatingPanelHook = createZagLiveHook<FloatingPanelHookState, FloatingPanel>({
+const FloatingPanelHook = zagHook<FloatingPanelHookState, FloatingPanel>({
   key: "floatingPanel",
+  scope: "floating-panel",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -146,6 +150,7 @@ const FloatingPanelHook = createZagLiveHook<FloatingPanelHookState, FloatingPane
     const anchorProps = buildAnchorProps(el);
     const zag = new FloatingPanel(el, {
       id: el.id,
+      ...specBind("floating-panel", el, SPEC_BINDINGS["floating-panel"]),
       defaultOpen: false,
       draggable: getBoolean(el, "draggable") !== false,
       resizable: getBoolean(el, "resizable") !== false,
@@ -211,7 +216,7 @@ const FloatingPanelHook = createZagLiveHook<FloatingPanelHookState, FloatingPane
       zag.api.setOpen(open);
     });
 
-    server.add("floating_panel_set_open", (payload: unknown) => {
+    server.add("corex:floating-panel:set-open", (payload: unknown) => {
       if (!payload || typeof payload !== "object") return;
       const o = payload as { open?: boolean };
       if (!idMatches(el.id, readPayloadId(payload))) return;
@@ -226,6 +231,7 @@ const FloatingPanelHook = createZagLiveHook<FloatingPanelHookState, FloatingPane
     const anchorProps = buildAnchorProps(el);
     zag.updateProps({
       id: el.id,
+      ...specBind("floating-panel", el, SPEC_BINDINGS["floating-panel"]),
       disabled: getBoolean(el, "disabled"),
       dir: getDir(el),
       getAnchorPosition: anchorProps.getAnchorPosition,

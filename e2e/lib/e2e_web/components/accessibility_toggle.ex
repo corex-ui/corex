@@ -24,7 +24,7 @@ defmodule E2eWeb.AccessibilityToggle do
       modal
       prevent_scroll
       animation="instant"
-      final_focus={"dialog:#{accessibility_dialog_id()}:trigger"}
+      final_focus={"#{accessibility_dialog_id()}:trigger"}
     >
       <:trigger class={@trigger_class} aria_label={~t"Accessibility"}>
         <.accessibility_icon />

@@ -143,18 +143,18 @@ defmodule E2eWeb.AccordionApiLive do
     {:noreply, Corex.Accordion.item_state(socket, @id_item_server, "donec", disabled: true)}
   end
 
-  def handle_event("accordion_value_response", %{"id" => id, "value" => value}, socket)
+  def handle_event("corex:accordion:value-response", %{"id" => id, "value" => value}, socket)
       when id in [@id_val_client, @id_val_js, @id_val_server] do
     {:noreply, toast_accordion_value(socket, id, value)}
   end
 
-  def handle_event("accordion_focused_response", %{"id" => id, "value" => value}, socket)
+  def handle_event("corex:accordion:focused-response", %{"id" => id, "value" => value}, socket)
       when id in [@id_foc_client, @id_foc_js, @id_foc_server] do
     {:noreply, toast_accordion_focused(socket, id, value)}
   end
 
   def handle_event(
-        "accordion_item_state_response",
+        "corex:accordion:item-state-response",
         %{"id" => id, "value" => v, "state" => state},
         socket
       )
@@ -170,7 +170,7 @@ defmodule E2eWeb.AccordionApiLive do
   defp toast_accordion_value(socket, id, value) do
     desc = "#{id}\n#{inspect(value)}"
 
-    Corex.Toast.create(socket, "layout-toast", "accordion_value_response", desc, :info,
+    Corex.Toast.create(socket, "layout-toast", "corex:accordion:value-response", desc, :info,
       duration: 5000
     )
   end
@@ -181,7 +181,7 @@ defmodule E2eWeb.AccordionApiLive do
     Corex.Toast.create(
       socket,
       "layout-toast",
-      "accordion_focused_response",
+      "corex:accordion:focused-response",
       desc,
       :info,
       duration: 5000
@@ -194,7 +194,7 @@ defmodule E2eWeb.AccordionApiLive do
     Corex.Toast.create(
       socket,
       "layout-toast",
-      "accordion_item_state_response",
+      "corex:accordion:item-state-response",
       desc,
       :info,
       duration: 5000

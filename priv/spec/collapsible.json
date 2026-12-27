@@ -1,0 +1,108 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "collapsible",
+  "package": "@zag-js/collapsible",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-collapsible-root": "props",
+        "data-disabled": "state",
+        "data-state": "state",
+        "dir": "structure"
+      },
+      "id": "{{id}}:root"
+    },
+    "trigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-expanded": "state",
+        "data-collapsible-trigger": "props",
+        "data-disabled": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "aria-expanded": "false",
+        "type": "button"
+      },
+      "id": "{{id}}:trigger"
+    },
+    "content": {
+      "attrs": {
+        "data-collapsible": "props",
+        "data-collapsible-content": "props",
+        "data-disabled": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "style": "state"
+      },
+      "id": "{{id}}:content"
+    },
+    "indicator": {
+      "attrs": {
+        "data-collapsible-indicator": "props",
+        "data-disabled": "state",
+        "data-state": "state",
+        "dir": "structure"
+      },
+      "id": "{{id}}:indicator"
+    }
+  },
+  "props": {
+    "collapsedHeight": {
+      "attr": "collapsedHeight",
+      "kind": "string",
+      "assign": "collapsed_height"
+    },
+    "collapsedWidth": {
+      "attr": "collapsedWidth",
+      "kind": "string",
+      "assign": "collapsed_width"
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "hiddenUntilFound": {
+      "attr": "hiddenUntilFound",
+      "kind": "boolean",
+      "assign": "hidden_until_found",
+      "default": false
+    },
+    "open": {
+      "attr": "open",
+      "kind": "boolean",
+      "assign": "open",
+      "defaultAttr": "defaultOpen",
+      "control": true,
+      "default": false
+    }
+  },
+  "commands": {
+    "set_open": {
+      "api": "setOpen",
+      "payload": [
+        "open"
+      ]
+    },
+    "open": {
+      "query": [
+        "open",
+        "disabled"
+      ]
+    }
+  }
+}

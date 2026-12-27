@@ -1,8 +1,10 @@
 import { Carousel } from "../components/carousel";
 import type { Props, PageChangeDetails } from "@zag-js/carousel";
-import { getString, getBoolean, getNumber, getDir, canPushEvent } from "../lib/util";
+import { getString, getBoolean, getNumber, canPushEvent } from "../lib/util";
 import { idMatches, notifyChange, readPayloadId } from "../lib/respond-to";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { zagHook } from "../lib/zag-hook";
+import { specBind } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 
 type CarouselHookState = {
   carousel?: Carousel;
@@ -30,8 +32,10 @@ export function readInstant(detail: unknown): boolean {
   return false;
 }
 
-const CarouselHook = createZagLiveHook<CarouselHookState, Carousel>({
+const CarouselHook = zagHook<CarouselHookState, Carousel>({
   key: "carousel",
+  scope: "carousel",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -42,21 +46,17 @@ const CarouselHook = createZagLiveHook<CarouselHookState, Carousel>({
     }
     const zag = new Carousel(el, {
       id: el.id,
-      slideCount,
-      defaultPage: readCorexPage(el, "defaultPage"),
-      dir: getDir(el),
-      orientation: getString<"horizontal" | "vertical">(el, "orientation"),
-      slidesPerPage: getNumber(el, "slidesPerPage"),
+      ...specBind("carousel", el, SPEC_BINDINGS["carousel"]),
+      count: slideCount,
+      ...(el.dataset.page !== undefined ? { page: readCorexPage(el, "page") } : {}),
+      ...(el.dataset.defaultPage !== undefined
+        ? { defaultPage: readCorexPage(el, "defaultPage") }
+        : {}),
       slidesPerMove:
         getString(el, "slidesPerMove") === "auto" ? "auto" : getNumber(el, "slidesPerMove"),
-      loop: getBoolean(el, "loop"),
-      autoplay: getBoolean(el, "autoplay") ? { delay: getNumber(el, "autoplayDelay") } : false,
-      allowMouseDrag: getBoolean(el, "allowMouseDrag"),
-      spacing: getString(el, "spacing"),
-      padding: getString(el, "padding"),
+      autoPlay: getBoolean(el, "autoplay") ? { delay: getNumber(el, "autoplayDelay") } : false,
+      itemSpacing: getString(el, "padding"),
       inViewThreshold: getNumber(el, "inViewThreshold"),
-      snapType: getString<"proximity" | "mandatory">(el, "snapType"),
-      autoSize: getBoolean(el, "autoSize"),
       onPageChange: (details: PageChangeDetails) => {
         notifyChange({
           el,
@@ -82,23 +82,23 @@ const CarouselHook = createZagLiveHook<CarouselHookState, Carousel>({
       zag.api.scrollNext(readInstant(event.detail));
     });
     dom.add<CustomEvent>("corex:carousel:scroll-prev", (event) => {
-      zag.api.scrollPrev(readInstant(event.detail));
+      zag.api.scrollPrevious(readInstant(event.detail));
     });
-    server.add("carousel_play", (payload: unknown) => {
+    server.add("corex:carousel:play", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.play();
     });
-    server.add("carousel_pause", (payload: unknown) => {
+    server.add("corex:carousel:pause", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.pause();
     });
-    server.add("carousel_scroll_next", (payload: unknown) => {
+    server.add("corex:carousel:scroll-next", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.scrollNext(readInstant(payload));
     });
-    server.add("carousel_scroll_prev", (payload: unknown) => {
+    server.add("corex:carousel:scroll-prev", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
-      zag.api.scrollPrev(readInstant(payload));
+      zag.api.scrollPrevious(readInstant(payload));
     });
 
     return zag;
@@ -109,24 +109,18 @@ const CarouselHook = createZagLiveHook<CarouselHookState, Carousel>({
     if (slideCount == null || slideCount < 1) return;
     zag.updateProps({
       id: hook.el.id,
-      slideCount,
-      dir: getDir(hook.el),
-      orientation: getString<"horizontal" | "vertical">(hook.el, "orientation"),
-      slidesPerPage: getNumber(hook.el, "slidesPerPage"),
+      ...specBind("carousel", hook.el, SPEC_BINDINGS["carousel"]),
+      count: slideCount,
+      ...(hook.el.dataset.page !== undefined ? { page: readCorexPage(hook.el, "page") } : {}),
       slidesPerMove:
         getString(hook.el, "slidesPerMove") === "auto"
           ? "auto"
           : getNumber(hook.el, "slidesPerMove"),
-      loop: getBoolean(hook.el, "loop"),
-      autoplay: getBoolean(hook.el, "autoplay")
+      autoPlay: getBoolean(hook.el, "autoplay")
         ? { delay: getNumber(hook.el, "autoplayDelay") }
         : false,
-      allowMouseDrag: getBoolean(hook.el, "allowMouseDrag"),
-      spacing: getString(hook.el, "spacing"),
-      padding: getString(hook.el, "padding"),
+      itemSpacing: getString(hook.el, "padding"),
       inViewThreshold: getNumber(hook.el, "inViewThreshold"),
-      snapType: getString<"proximity" | "mandatory">(hook.el, "snapType"),
-      autoSize: getBoolean(hook.el, "autoSize"),
     } as Partial<Props>);
   },
 });

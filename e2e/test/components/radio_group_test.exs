@@ -10,7 +10,7 @@ defmodule E2eWeb.RadioGroupTest do
   | api | clear_value (binding), focus (binding), set_value (server), binding mounts, client JS dispatch |
   | events | server log + client log grow, mention value |
   | playground | hook mounts |
-  | patterns | controlled selection |
+  | patterns | selection |
   """
 
   use ExUnit.Case, async: false
@@ -208,7 +208,7 @@ defmodule E2eWeb.RadioGroupTest do
       |> RadioGroup.wait_root_radio_group_ready("patterns-dynamic-2")
       |> assert_has(
         css(
-          ~S|#patterns-dynamic-2 [data-scope="radio-group"][data-part="item"][data-value="item-1"]|,
+          ~S|#patterns-dynamic-2 [data-radio-group-item][data-value="item-1"]|,
           count: 0,
           visible: :any
         )

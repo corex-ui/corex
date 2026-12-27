@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/corex-ui/corex/priv/spec.schema.json",
+  "title": "Corex component spec",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["scope", "package", "generated", "parts", "props", "commands"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "scope": { "type": "string", "minLength": 1 },
+    "package": { "type": "string", "minLength": 1 },
+    "generated": { "type": "boolean" },
+    "parts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["attrs", "id"],
+        "properties": {
+          "attrs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "enum": ["props", "state", "structure"]
+            }
+          },
+          "id": { "type": "string", "minLength": 1 },
+          "paint": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+          },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "props": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["attr", "kind", "assign"],
+        "properties": {
+          "attr": { "type": "string", "minLength": 1 },
+          "defaultAttr": { "type": "string", "minLength": 1 },
+          "kind": {
+            "type": "string",
+            "enum": ["string", "stringList", "number", "numberList", "boolean", "checked"]
+          },
+          "assign": { "type": "string", "minLength": 1 },
+          "control": { "type": "boolean" },
+          "default": {}
+        }
+      }
+    },
+    "commands": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "api": { "type": "string", "minLength": 1 },
+          "payload": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "query": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}

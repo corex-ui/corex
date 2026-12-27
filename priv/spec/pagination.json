@@ -1,0 +1,180 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "pagination",
+  "package": "@zag-js/pagination",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-pagination-root": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:root"
+    },
+    "item": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-index": "props",
+        "data-pagination-item": "props",
+        "dir": "structure",
+        "id": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:item:{{value}}"
+    },
+    "ellipsis": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-index": "props",
+        "data-pagination-ellipsis": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:ellipsis:{{index}}"
+    },
+    "firstTrigger": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-pagination-first-trigger": "props",
+        "dir": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:first-trigger"
+    },
+    "previousTrigger": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-pagination-previous-trigger": "props",
+        "dir": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:previous-trigger"
+    },
+    "nextTrigger": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-pagination-next-trigger": "props",
+        "dir": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:next-trigger"
+    },
+    "lastTrigger": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-pagination-last-trigger": "props",
+        "dir": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:last-trigger"
+    }
+  },
+  "props": {
+    "boundaryCount": {
+      "attr": "boundaryCount",
+      "kind": "number",
+      "assign": "boundary_count",
+      "default": 0
+    },
+    "count": {
+      "attr": "count",
+      "kind": "number",
+      "assign": "count",
+      "default": 0
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "page": {
+      "attr": "page",
+      "kind": "number",
+      "assign": "page",
+      "defaultAttr": "defaultPage",
+      "control": true,
+      "default": 1
+    },
+    "pageSize": {
+      "attr": "pageSize",
+      "kind": "number",
+      "assign": "page_size",
+      "defaultAttr": "defaultPageSize",
+      "control": true,
+      "default": 0
+    },
+    "siblingCount": {
+      "attr": "siblingCount",
+      "kind": "number",
+      "assign": "sibling_count",
+      "default": 0
+    },
+    "type": {
+      "attr": "type",
+      "kind": "string",
+      "assign": "type"
+    }
+  },
+  "commands": {
+    "set_page": {
+      "api": "setPage",
+      "payload": [
+        "page"
+      ]
+    },
+    "set_page_size": {
+      "api": "setPageSize",
+      "payload": [
+        "pageSize"
+      ]
+    },
+    "go_to_next_page": {
+      "api": "goToNextPage",
+      "payload": []
+    },
+    "go_to_prev_page": {
+      "api": "goToPreviousPage",
+      "payload": []
+    },
+    "go_to_first_page": {
+      "api": "goToFirstPage",
+      "payload": []
+    },
+    "go_to_last_page": {
+      "api": "goToLastPage",
+      "payload": []
+    }
+  }
+}

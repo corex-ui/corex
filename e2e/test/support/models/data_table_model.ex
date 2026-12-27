@@ -35,7 +35,7 @@ defmodule E2eWeb.DataTableModel do
   def assert_row_count(session, table_id, count) when is_integer(count) do
     assert_has(
       session,
-      css("##{table_id} [data-scope='data-table'][data-part='row']", count: count, visible: :any)
+      css("##{table_id} [data-data-table-row]", count: count, visible: :any)
     )
 
     session
@@ -58,7 +58,7 @@ defmodule E2eWeb.DataTableModel do
   def click_sort_header(session, name) do
     click(
       session,
-      css("#data-table-patterns-sort [data-part='sort-trigger'][phx-value-sort_by='#{name}']")
+      css("#data-table-patterns-sort [data-data-table-sort-trigger][phx-value-sort_by='#{name}']")
     )
   end
 
@@ -71,7 +71,7 @@ defmodule E2eWeb.DataTableModel do
     click(
       session,
       css(
-        "#data-table-patterns-select th[data-part='selection-header'] [data-scope='checkbox'][data-part='control']"
+        "#data-table-patterns-select th[data-data-table-selection-header] [data-checkbox-control]"
       )
     )
   end
@@ -96,7 +96,7 @@ defmodule E2eWeb.DataTableModel do
       if (!table) return JSON.stringify({ ok: false, error: "missing-table" });
 
       var backdrop = table.querySelector(
-        '[data-scope="dialog"][data-part="backdrop"][data-state="open"]'
+        '[data-dialog-backdrop][data-state="open"]'
       );
 
       function zIndex(el) {
@@ -112,8 +112,11 @@ defmodule E2eWeb.DataTableModel do
         while (hit) {
           if (hit === backdrop) return true;
 
-          var part = hit.getAttribute("data-part");
-          if (part === "backdrop" || part === "content" || part === "positioner") return true;
+          if (
+            hit.hasAttribute("data-dialog-backdrop") ||
+            hit.hasAttribute("data-dialog-content") ||
+            hit.hasAttribute("data-dialog-positioner")
+          ) return true;
 
           hit = hit.parentElement;
         }
@@ -140,16 +143,16 @@ defmodule E2eWeb.DataTableModel do
       }
 
       var openCell = table.querySelector(
-        '[data-scope="data-table"][data-part="action-cell"]:has([data-scope="dialog"][data-part="backdrop"][data-state="open"])'
+        '[data-data-table-action-cell]:has([data-dialog-backdrop][data-state="open"])'
       );
 
       var otherCell = table.querySelector(
-        '[data-scope="data-table"][data-part="action-cell"]:not(:has([data-scope="dialog"][data-part="backdrop"][data-state="open"]))'
+        '[data-data-table-action-cell]:not(:has([data-dialog-backdrop][data-state="open"]))'
       );
 
-      var thead = table.querySelector('[data-scope="data-table"][data-part="thead"]');
+      var thead = table.querySelector('[data-data-table-thead]');
       var actionHeader = table.querySelector(
-        '[data-scope="data-table"][data-part="thead"] th[data-part="action-header"]'
+        '[data-data-table-thead] th[data-data-table-action-header]'
       );
 
       var headerTargets = [thead, actionHeader].filter(Boolean);

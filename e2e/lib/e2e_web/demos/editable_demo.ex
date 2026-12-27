@@ -6,10 +6,6 @@ defmodule E2eWeb.Demos.EditableDemo do
   def minimal_code do
     ~S"""
     <.editable value="Click to edit" class="editable">
-      <:label>Name</:label>
-      <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-      <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-      <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
     </.editable>
     """
   end
@@ -22,10 +18,6 @@ defmodule E2eWeb.Demos.EditableDemo do
       value="My custom value"
       placeholder="Enter value"
     >
-      <:label>Name</:label>
-      <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-      <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-      <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
     </.editable>
     """
   end
@@ -36,10 +28,6 @@ defmodule E2eWeb.Demos.EditableDemo do
       class="editable"
       value="Click the pencil to edit"
     >
-      <:label>Name</:label>
-      <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-      <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-      <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
     </.editable>
     """
   end
@@ -51,10 +39,6 @@ defmodule E2eWeb.Demos.EditableDemo do
       class="editable"
       value="Click the pencil to edit"
     >
-      <:label>Name</:label>
-      <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-      <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-      <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
     </.editable>
     """
   end
@@ -67,10 +51,6 @@ defmodule E2eWeb.Demos.EditableDemo do
       activation_mode="dblclick"
       select_on_focus
     >
-      <:label>Name</:label>
-      <:edit_trigger><span class="sr-only">Edit</span></:edit_trigger>
-      <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-      <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
     </.editable>
     """
   end
@@ -84,20 +64,12 @@ defmodule E2eWeb.Demos.EditableDemo do
       activation_mode="dblclick"
       select_on_focus
     >
-      <:label>Name</:label>
-      <:edit_trigger><span class="sr-only">Edit</span></:edit_trigger>
-      <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-      <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
     </.editable>
     """
   end
 
   defp styling_slots_code do
     """
-      <:label>Label</:label>
-      <:edit_trigger><.heroicon name="hero-pencil-square" /></:edit_trigger>
-      <:submit_trigger><.heroicon name="hero-check" /></:submit_trigger>
-      <:cancel_trigger><.heroicon name="hero-x-mark" /></:cancel_trigger>
     """
   end
 
@@ -116,10 +88,6 @@ defmodule E2eWeb.Demos.EditableDemo do
 
     ~H"""
     <.editable id="editable-style-canonical" class="editable w-3xs" value="Subtle (default)">
-      <:label>Label</:label>
-      <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-      <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-      <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
     </.editable>
     """
   end
@@ -154,41 +122,16 @@ defmodule E2eWeb.Demos.EditableDemo do
 
     ~H"""
     <div class="flex flex-wrap gap-space-xl items-start">
-      <.editable id="editable-style-color-default" class="editable w-3xs" value="Default">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
-      </.editable>
+      <.editable id="editable-style-color-default" class="editable w-3xs" value="Default"></.editable>
       <.editable id="editable-style-color-accent" class="editable w-3xs ui-accent" value="Accent">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.editable id="editable-style-color-brand" class="editable w-3xs ui-brand" value="Brand">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.editable id="editable-style-color-alert" class="editable w-3xs ui-alert" value="Alert">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.editable id="editable-style-color-info" class="editable w-3xs ui-info" value="Info">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.editable id="editable-style-color-success" class="editable w-3xs ui-success" value="Success">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
     </div>
     """
@@ -216,30 +159,18 @@ defmodule E2eWeb.Demos.EditableDemo do
     ~H"""
     <div class="flex flex-wrap gap-space-xl items-start">
       <.editable id="editable-style-variant-subtle" class="editable w-3xs" value="Subtle (default)">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.editable
         id="editable-style-variant-solid"
         class="editable w-3xs ui-solid"
         value="Solid"
       >
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.editable
         id="editable-style-variant-ghost"
         class="editable w-3xs ui-ghost"
         value="Ghost"
       >
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
     </div>
     """
@@ -286,10 +217,6 @@ defmodule E2eWeb.Demos.EditableDemo do
             }
             value={semantic.label}
           >
-            <:label>Label</:label>
-            <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-            <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-            <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
           </.editable>
         </div>
       </div>
@@ -321,30 +248,10 @@ defmodule E2eWeb.Demos.EditableDemo do
 
     ~H"""
     <div class="flex flex-col gap-space-lg items-start">
-      <.editable id="editable-style-sm" class="editable w-3xs ui-size-sm" value="SM">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
-      </.editable>
-      <.editable id="editable-style-md" class="editable w-3xs ui-size-md" value="MD">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
-      </.editable>
-      <.editable id="editable-style-lg" class="editable w-3xs ui-size-lg" value="LG">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
-      </.editable>
-      <.editable id="editable-style-xl" class="editable w-3xs ui-size-xl" value="XL">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
-      </.editable>
+      <.editable id="editable-style-sm" class="editable w-3xs ui-size-sm" value="SM"></.editable>
+      <.editable id="editable-style-md" class="editable w-3xs ui-size-md" value="MD"></.editable>
+      <.editable id="editable-style-lg" class="editable w-3xs ui-size-lg" value="LG"></.editable>
+      <.editable id="editable-style-xl" class="editable w-3xs ui-size-xl" value="XL"></.editable>
     </div>
     """
   end
@@ -380,40 +287,16 @@ defmodule E2eWeb.Demos.EditableDemo do
     ~H"""
     <div class="flex flex-col gap-space-lg items-start">
       <.editable id="editable-style-radius-none" class="editable w-3xs ui-rounded-none" value="None">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.editable id="editable-style-radius-sm" class="editable w-3xs ui-rounded-sm" value="SM">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.editable id="editable-style-radius-md" class="editable w-3xs ui-rounded-md" value="MD">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.editable id="editable-style-radius-lg" class="editable w-3xs ui-rounded-lg" value="LG">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.editable id="editable-style-radius-xl" class="editable w-3xs ui-rounded-xl" value="XL">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.editable id="editable-style-radius-full" class="editable w-3xs ui-rounded-full" value="Full">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
     </div>
     """
@@ -447,10 +330,6 @@ defmodule E2eWeb.Demos.EditableDemo do
           class={DemoScales.join_modifiers("editable", variant.modifier)}
           value={variant.label}
         >
-          <:label>Label</:label>
-          <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-          <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-          <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
         </.editable>
       </div>
     </div>
@@ -465,10 +344,6 @@ defmodule E2eWeb.Demos.EditableDemo do
       <.action phx-click={Corex.Editable.set_value("editable-api-cb", "Donec")} class="button ui-size-sm">Donec</.action>
     </div>
     <.editable class="editable" value="Start">
-      <:label>Label</:label>
-      <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-      <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-      <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
     </.editable>
     """
   end
@@ -498,12 +373,7 @@ defmodule E2eWeb.Demos.EditableDemo do
           Donec
         </.action>
       </div>
-      <.editable id="editable-api-cb" class="editable" value="Start">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
-      </.editable>
+      <.editable id="editable-api-cb" class="editable" value="Start"></.editable>
     </div>
     """
   end
@@ -531,10 +401,6 @@ defmodule E2eWeb.Demos.EditableDemo do
       </.action>
     </div>
     <.editable class="editable" value="Start">
-      <:label>Label</:label>
-      <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-      <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-      <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
     </.editable>
     """
   end
@@ -600,12 +466,7 @@ defmodule E2eWeb.Demos.EditableDemo do
           Donec
         </.action>
       </div>
-      <.editable id="editable-api-cjs" class="editable" value="Start">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
-      </.editable>
+      <.editable id="editable-api-cjs" class="editable" value="Start"></.editable>
     </div>
     """
   end
@@ -618,10 +479,6 @@ defmodule E2eWeb.Demos.EditableDemo do
       <.action phx-click="editable_api_donec" class="button ui-size-sm">Donec</.action>
     </div>
     <.editable class="editable" value="Start">
-      <:label>Label</:label>
-      <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-      <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-      <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
     </.editable>
     """
   end
@@ -652,12 +509,7 @@ defmodule E2eWeb.Demos.EditableDemo do
         <.action phx-click="editable_api_duis" class="button ui-size-sm">Duis</.action>
         <.action phx-click="editable_api_donec" class="button ui-size-sm">Donec</.action>
       </div>
-      <.editable id="editable-api-srv" class="editable" value="Start">
-        <:label>Label</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
-      </.editable>
+      <.editable id="editable-api-srv" class="editable" value="Start"></.editable>
     </div>
     """
   end
@@ -701,10 +553,6 @@ defmodule E2eWeb.Demos.EditableDemo do
       class="flex flex-col gap-space-lg w-full max-w-xl"
     >
       <.editable field={@form[:text]} placeholder="Enter text" activation_mode="dblclick" select_on_focus class="editable">
-        <:label>Text</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
         <:error :let={msg}>
           <.heroicon name="hero-exclamation-circle" class="icon" />
           {msg}
@@ -745,14 +593,10 @@ defmodule E2eWeb.Demos.EditableDemo do
       class="flex flex-col gap-space-lg w-full max-w-xl"
     >
       <.editable field={@form[:text]} placeholder="Enter text" activation_mode="dblclick" select_on_focus class="editable">
-        <:label>Text</:label>
         <:error :let={msg}>
           <.heroicon name="hero-exclamation-circle" class="icon" />
           {msg}
         </:error>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.action type="submit" class="button ui-accent">Submit</.action>
     </.form>
@@ -797,10 +641,6 @@ defmodule E2eWeb.Demos.EditableDemo do
     >
       <input type="hidden" name="_csrf_token" value={Plug.CSRFProtection.get_csrf_token()} />
       <.editable name="editable[text]" value="" placeholder="Enter text" activation_mode="dblclick" select_on_focus class="editable">
-        <:label>Text</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.action type="submit" class="button ui-accent">Submit</.action>
     </form>
@@ -825,10 +665,6 @@ defmodule E2eWeb.Demos.EditableDemo do
       class="flex flex-col gap-space-lg w-full max-w-xl"
     >
       <.editable field={@form[:text]} placeholder="Enter text" activation_mode="dblclick" select_on_focus class="editable">
-        <:label>Text</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
         <:error :let={msg}>
           <.heroicon name="hero-exclamation-circle" class="icon" />
           {msg}
@@ -845,14 +681,10 @@ defmodule E2eWeb.Demos.EditableDemo do
       class="flex flex-col gap-space-lg w-full max-w-xl"
     >
       <.editable field={@form[:text]} on_value_change="value_changed" placeholder="Enter text" activation_mode="dblclick" select_on_focus class="editable">
-        <:label>Text</:label>
         <:error :let={msg}>
           <.heroicon name="hero-exclamation-circle" class="icon" />
           {msg}
         </:error>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.action type="submit" class="button ui-accent">Submit</.action>
     </.form>
@@ -878,10 +710,6 @@ defmodule E2eWeb.Demos.EditableDemo do
         class="editable"
         id="editable-form-phoenix-text"
       >
-        <:label>Text</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.action type="submit" id="editable-form-phoenix-submit" class="button ui-accent">
         Submit
@@ -909,14 +737,10 @@ defmodule E2eWeb.Demos.EditableDemo do
         class="editable"
         id="editable-form-ecto-text"
       >
-        <:label>Text</:label>
         <:error :let={msg}>
           <.heroicon name="hero-exclamation-circle" class="icon" />
           {msg}
         </:error>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.action type="submit" id="editable-form-ecto-submit" class="button ui-accent">
         Submit
@@ -945,10 +769,6 @@ defmodule E2eWeb.Demos.EditableDemo do
         class="editable"
         id="editable-form-native-text"
       >
-        <:label>Text</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.action type="submit" id="editable-form-native-submit" class="button ui-accent">
         Submit
@@ -970,10 +790,6 @@ defmodule E2eWeb.Demos.EditableDemo do
         class="editable"
         id="editable-live-form-phoenix-text"
       >
-        <:label>Text</:label>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.action type="submit" id="editable-live-form-phoenix-submit" class="button ui-accent">
         Submit
@@ -1001,14 +817,10 @@ defmodule E2eWeb.Demos.EditableDemo do
         class="editable"
         id="editable-live-form-ecto-text"
       >
-        <:label>Text</:label>
         <:error :let={msg}>
           <.heroicon name="hero-exclamation-circle" class="icon" />
           {msg}
         </:error>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
       </.editable>
       <.action type="submit" id="editable-live-form-ecto-submit" class="button ui-accent">
         Submit
@@ -1021,39 +833,6 @@ defmodule E2eWeb.Demos.EditableDemo do
   def form_phoenix_elixir, do: form_doc_controller_phoenix_elixir()
   def form_ecto_heex, do: form_doc_controller_ecto_heex()
   def form_ecto_elixir, do: form_doc_controller_ecto_elixir()
-
-  def form_doc_live_changeset_heex do
-    ~S"""
-    <.form
-      for={@form}
-     
-      phx-change="validate"
-      phx-submit="save"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.editable
-        field={@form[:text]}
-        on_value_change="value_changed"
-        placeholder="Enter text"
-        activation_mode="dblclick"
-        select_on_focus
-        class="editable"
-      >
-        <:label>Text</:label>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
-      </.editable>
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
 
   def form_doc_live_phoenix_elixir do
     ~S"""
@@ -1174,38 +953,6 @@ defmodule E2eWeb.Demos.EditableDemo do
     """
   end
 
-  def form_preview_live_changeset(assigns) do
-    ~H"""
-    <.form
-      for={@form}
-      phx-change="validate"
-      phx-submit="save"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.editable
-        field={@form[:text]}
-        on_value_change="value_changed"
-        placeholder="Enter text"
-        activation_mode="dblclick"
-        select_on_focus
-        class="editable"
-      >
-        <:label>Text</:label>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-        <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-        <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-        <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
-      </.editable>
-      <.action type="submit" id="editable-form-live-submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
   def events_server_heex do
     ~S"""
     <.editable
@@ -1213,10 +960,6 @@ defmodule E2eWeb.Demos.EditableDemo do
       value="Edit me"
       on_value_change="editable_changed"
     >
-      <:label>Label</:label>
-      <:edit_trigger><.heroicon name="hero-pencil-square" /></:edit_trigger>
-      <:submit_trigger><.heroicon name="hero-check" /></:submit_trigger>
-      <:cancel_trigger><.heroicon name="hero-x-mark" /></:cancel_trigger>
     </.editable>
     """
   end
@@ -1235,10 +978,6 @@ defmodule E2eWeb.Demos.EditableDemo do
       value="Edit me"
       on_value_change_client="editable-changed"
     >
-      <:label>Label</:label>
-      <:edit_trigger><.heroicon name="hero-pencil-square" /></:edit_trigger>
-      <:submit_trigger><.heroicon name="hero-check" /></:submit_trigger>
-      <:cancel_trigger><.heroicon name="hero-x-mark" /></:cancel_trigger>
     </.editable>
     """
   end
@@ -1258,6 +997,4 @@ defmodule E2eWeb.Demos.EditableDemo do
     );
     """
   end
-
-  def form_code, do: form_native_heex()
 end

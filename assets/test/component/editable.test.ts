@@ -5,24 +5,23 @@ import { editableTree } from "../helpers/component-smoke";
 describe("Editable", () => {
   it("render includes preview and input parts", () => {
     const el = editableTree();
-    const c = new Editable(el, { id: el.id, defaultValue: "Edit me" });
+    const c = new Editable(el, { id: el.id, getValueText: () => "Edit me" });
     c.render();
-    expect(el.querySelector('[data-part="preview"]')).toBeTruthy();
-    expect(el.querySelector('[data-part="input"]')).toBeTruthy();
+    expect(el.querySelector("[data-editable-preview]")).toBeTruthy();
+    expect(el.querySelector("[data-editable-input]")).toBeTruthy();
     c.destroy();
   });
 
-  it("syncs form-value hidden input from api value", () => {
+  it("syncs the named Zag input from the committed value", () => {
     const el = editableTree();
-    const hidden = document.createElement("input");
-    hidden.type = "hidden";
-    hidden.id = `${el.id}-value`;
-    hidden.setAttribute("data-part", "form-value");
-    hidden.setAttribute("data-scope", "editable");
-    el.appendChild(hidden);
-    const c = new Editable(el, { id: el.id, defaultValue: "Saved" });
+    const placeholder = el.querySelector("[data-editable-input]");
+    const input = document.createElement("input");
+    input.setAttribute("data-editable-input", el.id);
+    input.hidden = true;
+    placeholder?.replaceWith(input);
+    const c = new Editable(el, { id: el.id, getValueText: () => "Saved" });
     c.init();
-    expect(hidden.value).toBe("Saved");
+    expect(input.value).toBe("Saved");
     c.destroy();
   });
 });

@@ -1,4 +1,5 @@
 import {
+  anatomy,
   applyItems,
   buildCollection,
   collection,
@@ -10,32 +11,38 @@ import {
   redirectCollectionItem,
   refreshItemsIfChanged,
   zagListCollectionConfig
-} from "./chunks/chunk-CDLVLVGW.mjs";
-import "./chunks/chunk-R3ADGBXU.mjs";
-import "./chunks/chunk-5CUB6Y47.mjs";
-import "./chunks/chunk-CPYFNSV2.mjs";
+} from "./chunks/chunk-GK7YGSJZ.mjs";
+import "./chunks/chunk-Y6C3YNLM.mjs";
+import "./chunks/chunk-ORB3TABY.mjs";
+import "./chunks/chunk-4YBCP5B3.mjs";
+import "./chunks/chunk-WE5UQLGX.mjs";
+import "./chunks/chunk-YDKKHXY5.mjs";
+import "./chunks/chunk-PQ7TNQFE.mjs";
+import "./chunks/chunk-CP6JUCUQ.mjs";
+import "./chunks/chunk-Q3U7LV3R.mjs";
+import "./chunks/chunk-WHJHXKLB.mjs";
 import {
-  readStringListControlledZagProps,
-  readStringListControlledZagUpdate
-} from "./chunks/chunk-I5HWU3ET.mjs";
-import {
+  Component,
+  SPEC_BINDINGS,
+  VanillaMachine,
+  bindProps,
+  canPushEvent,
   createValueEmitter,
+  getBoolean,
+  getDir,
+  getString,
   idMatches,
   notifyChange,
   parseRespondTo,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
-import {
-  Component,
-  VanillaMachine,
-  canPushEvent,
-  createZagLiveHook,
-  getBoolean,
-  getDir,
-  getString
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+  readPayloadId,
+  readUpdatedProps,
+  requireBindings,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
 // components/listbox.ts
+var parts = anatomy.build();
 var Listbox = class extends Component {
   _options = [];
   hasGroups = false;
@@ -56,7 +63,7 @@ var Listbox = class extends Component {
   initMachine(props) {
     const getCollection = this.getCollection.bind(this);
     return new VanillaMachine(machine, {
-      ...props,
+      ...withSpecIds("listbox", props),
       get collection() {
         return getCollection();
       }
@@ -66,60 +73,59 @@ var Listbox = class extends Component {
     return this.zagConnect(connect);
   }
   applyItemProps() {
-    const contentEl = this.el.querySelector(
-      '[data-scope="listbox"][data-part="content"]'
-    );
+    const contentEl = this.queryPart(parts.content);
     if (!contentEl) return;
-    const isOwnedByContent = (el) => el.closest('[data-scope="listbox"][data-part="content"]') === contentEl;
-    contentEl.querySelectorAll('[data-scope="listbox"][data-part="item-group"]').forEach((groupEl) => {
+    const isOwnedByContent = (el) => el.closest("[data-listbox-content]") === contentEl;
+    contentEl.querySelectorAll("[data-listbox-item-group]").forEach((groupEl) => {
       if (!isOwnedByContent(groupEl)) return;
       const groupId = groupEl.dataset.id ?? "";
       this.spreadProps(groupEl, this.api.getItemGroupProps({ id: groupId }));
-      const labelEl = groupEl.querySelector(
-        '[data-scope="listbox"][data-part="item-group-label"]'
-      );
+      const labelEl = this.queryPart(parts.itemGroupLabel, { root: groupEl });
       if (labelEl) {
         this.spreadProps(labelEl, this.api.getItemGroupLabelProps({ htmlFor: groupId }));
       }
     });
-    contentEl.querySelectorAll('[data-scope="listbox"][data-part="item"]').forEach((itemEl) => {
+    contentEl.querySelectorAll("[data-listbox-item]").forEach((itemEl) => {
       if (!isOwnedByContent(itemEl)) return;
       const value = itemEl.dataset.value ?? "";
       const item = this.options.find((i) => String(itemValue(i)) === String(value));
       if (!item) return;
       this.spreadProps(itemEl, this.api.getItemProps({ item }));
-      const textEl = itemEl.querySelector(
-        '[data-scope="listbox"][data-part="item-text"]'
-      );
+      const textEl = this.queryPart(parts.itemText, { root: itemEl });
       if (textEl) {
         this.spreadProps(textEl, this.api.getItemTextProps({ item }));
       }
-      const indicatorEl = itemEl.querySelector(
-        '[data-scope="listbox"][data-part="item-indicator"]'
-      );
+      const indicatorEl = this.queryPart(parts.itemIndicator, { root: itemEl });
       if (indicatorEl) {
         this.spreadProps(indicatorEl, this.api.getItemIndicatorProps({ item }));
       }
     });
   }
   render() {
-    const rootEl = this.el.querySelector('[data-scope="listbox"][data-part="root"]') ?? this.el;
+    const rootEl = this.queryPart(parts.root) ?? this.el;
     this.spreadProps(rootEl, this.api.getRootProps());
-    const labelEl = this.el.querySelector('[data-scope="listbox"][data-part="label"]');
+    const labelEl = this.queryPart(parts.label);
     if (labelEl) this.spreadProps(labelEl, this.api.getLabelProps());
-    const inputEl = this.el.querySelector('[data-scope="listbox"][data-part="input"]');
+    const hiddenInputs = this.el.querySelectorAll("[data-listbox-hidden-input]");
+    const values = this.api.value ?? [];
+    hiddenInputs.forEach((input, index) => {
+      const next = values[index] ?? "";
+      if (input.value !== next) input.value = next;
+    });
+    const inputEl = this.queryPart(parts.input);
     if (inputEl) this.spreadProps(inputEl, this.api.getInputProps());
-    const contentEl = this.el.querySelector(
-      '[data-scope="listbox"][data-part="content"]'
-    );
+    const contentEl = this.queryPart(parts.content);
     if (contentEl) {
       this.spreadProps(contentEl, this.api.getContentProps());
+      const listEl = this.queryPart(parts.list, { root: contentEl });
+      if (listEl) this.spreadProps(listEl, this.api.getListProps());
       this.applyItemProps();
     }
   }
 };
 
 // hooks/listbox.ts
+var BINDINGS = requireBindings(SPEC_BINDINGS["listbox"], "listbox");
 function listboxZagPropsBase(el, liveSocket, pushEvent) {
   const redirectOn = getBoolean(el, "redirect");
   return {
@@ -151,9 +157,10 @@ function listboxZagPropsBase(el, liveSocket, pushEvent) {
     }
   };
 }
-var ListboxHook = createZagLiveHook({
+var ListboxHook = zagHook({
   key: "listbox",
-  controlledKeys: ["value"],
+  scope: "listbox",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const { items: allItems, hasGroups } = initCollectionItems(el, hook);
@@ -162,15 +169,15 @@ var ListboxHook = createZagLiveHook({
     const zag = new Listbox(el, {
       ...listboxZagPropsBase(el, hook.liveSocket, pushEvent),
       collection: buildCollection(allItems, hasGroups),
-      ...readStringListControlledZagProps(el, "value", "defaultValue")
+      ...bindProps(el, BINDINGS)
     });
     applyItems(zag, allItems, hasGroups);
     const emitValue = createValueEmitter(
       { el, pushEvent, canPushServer: canPush },
       {
         getValue: () => zag.api.value,
-        serverEventName: "listbox_value_response",
-        domEventName: "listbox-value"
+        serverEventName: "corex:listbox:value-response",
+        domEventName: "corex:listbox:value"
       }
     );
     dom.add("corex:listbox:set-value", (event) => {
@@ -179,11 +186,11 @@ var ListboxHook = createZagLiveHook({
     dom.add("corex:listbox:value", (event) => {
       emitValue(parseRespondTo(event.detail));
     });
-    server.add("listbox_set_value", (payload) => {
+    server.add("corex:listbox:set-value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.setValue(payload.value);
     });
-    server.add("listbox_value", (payload) => {
+    server.add("corex:listbox:value", (payload) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitValue(parseRespondTo(payload));
     });
@@ -195,7 +202,7 @@ var ListboxHook = createZagLiveHook({
       {
         ...listboxZagPropsBase(hook.el, hook.liveSocket, hook.pushEvent.bind(hook)),
         collection: zag.getCollection(),
-        ...readStringListControlledZagUpdate(hook.el, "value", "defaultValue", hook.beforeAttrs)
+        ...readUpdatedProps(hook.el, BINDINGS, hook.beforeAttrs)
       },
       { force: itemsChanged }
     );

@@ -58,16 +58,6 @@ defmodule E2eWeb.Demos.AvatarDemo do
     """
   end
 
-  def anatomy_fallback_code do
-    ~S"""
-    <.avatar src="" class="avatar">
-      <:fallback>
-        <span class="font-semibold">AB</span>
-      </:fallback>
-    </.avatar>
-    """
-  end
-
   def anatomy_fallback_example(assigns) do
     _ = assigns
 
@@ -76,24 +66,6 @@ defmodule E2eWeb.Demos.AvatarDemo do
       <:fallback>
         <span class="font-semibold">AB</span>
       </:fallback>
-    </.avatar>
-    """
-  end
-
-  def anatomy_value_code do
-    ~S"""
-    <.avatar src="https://corex-ui.com/images/avatar.png" alt="" class="avatar">
-      <:value :let={src}>
-        {if src, do: "IMG", else: " - "}
-      </:value>
-    </.avatar>
-    """
-  end
-
-  def anatomy_pending_code do
-    ~S"""
-    <.avatar pending class="avatar">
-      <:loading><span class="text-sm">Loading</span></:loading>
     </.avatar>
     """
   end

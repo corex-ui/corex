@@ -1,0 +1,137 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "tabs",
+  "package": "@zag-js/tabs",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-activation-direction": "props",
+        "data-orientation": "props",
+        "data-tabs-root": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:root"
+    },
+    "list": {
+      "attrs": {
+        "aria-orientation": "structure",
+        "data-activation-direction": "props",
+        "data-orientation": "props",
+        "data-tabs-list": "props",
+        "dir": "structure",
+        "role": "structure"
+      },
+      "paint": {
+        "aria-orientation": "horizontal",
+        "role": "tablist"
+      },
+      "id": "{{id}}:list"
+    },
+    "trigger": {
+      "attrs": {
+        "aria-selected": "state",
+        "data-activation-direction": "props",
+        "data-orientation": "props",
+        "data-tabs-trigger": "props",
+        "data-value": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "tabindex": "state",
+        "type": "structure"
+      },
+      "paint": {
+        "aria-selected": "false",
+        "role": "tab",
+        "type": "button"
+      },
+      "id": "{{id}}:trigger:{{value}}"
+    },
+    "content": {
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-activation-direction": "props",
+        "data-orientation": "props",
+        "data-tabs-content": "props",
+        "data-value": "props",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "tabpanel"
+      },
+      "id": "{{id}}:content:{{value}}"
+    },
+    "indicator": {
+      "attrs": {
+        "data-activation-direction": "props",
+        "data-orientation": "props",
+        "data-tabs-indicator": "props",
+        "dir": "structure",
+        "hidden": "state",
+        "style": "state"
+      },
+      "id": "{{id}}:indicator"
+    }
+  },
+  "props": {
+    "activationMode": {
+      "attr": "activationMode",
+      "kind": "string",
+      "assign": "activation_mode"
+    },
+    "deselectable": {
+      "attr": "deselectable",
+      "kind": "boolean",
+      "assign": "deselectable",
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "loopFocus": {
+      "attr": "loopFocus",
+      "kind": "boolean",
+      "assign": "loopFocus",
+      "default": false
+    },
+    "orientation": {
+      "attr": "orientation",
+      "kind": "string",
+      "assign": "orientation"
+    },
+    "previewOnHover": {
+      "attr": "previewOnHover",
+      "kind": "boolean",
+      "assign": "preview_on_hover",
+      "default": false
+    },
+    "value": {
+      "attr": "value",
+      "kind": "string",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true
+    },
+    "virtualFocus": {
+      "attr": "virtualFocus",
+      "kind": "boolean",
+      "assign": "virtual_focus",
+      "default": false
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    }
+  }
+}

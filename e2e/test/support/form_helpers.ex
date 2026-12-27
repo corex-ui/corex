@@ -50,7 +50,7 @@ defmodule E2eWeb.FormHelpers do
     assert_has(
       session,
       css(
-        ~s|##{form_id} [data-scope="#{data_scope}"][data-part="error"]|,
+        ~s|##{form_id} [data-#{data_scope}-error]|,
         text: error_text,
         minimum: 1
       )

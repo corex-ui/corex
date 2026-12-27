@@ -3,7 +3,6 @@ defmodule Corex.AngleSliderTest do
   import Phoenix.Component
 
   alias Corex.AngleSlider
-  alias Corex.AngleSlider.Anatomy.Props
   alias Corex.AngleSlider.Connect
 
   describe "angle_slider/1" do
@@ -15,25 +14,25 @@ defmodule Corex.AngleSliderTest do
           name: "angle"
         )
 
-      assert html =~ ~r/data-scope="angle-slider"/
-      assert html =~ ~r/data-part="root"/
-      assert html =~ ~r/data-part="control"/
-      assert html =~ ~r/data-part="thumb"/
+      assert html =~ ~r/data-angle-slider-/
+      assert html =~ ~r/data-angle-slider-root/
+      assert html =~ ~r/data-angle-slider-control/
+      assert html =~ ~r/data-angle-slider-thumb/
       assert html =~ ~S(role="slider")
       assert html =~ ~S(aria-valuemin="0")
       assert html =~ ~S(aria-valuemax="360")
       assert html =~ ~S(aria-valuenow="0")
-      assert html =~ ~r/data-part="hidden-input"/
-      assert html =~ ~r/data-part="value-text"/
+      assert html =~ ~r/data-angle-slider-hidden-input/
+      assert html =~ ~r/data-angle-slider-value-text/
     end
   end
 
   describe "angle_slider_skeleton/1" do
     test "renders static parts" do
       html = render_component(&AngleSlider.angle_slider_skeleton/1, [])
-      assert html =~ ~r/data-scope="angle-slider"/
-      assert html =~ ~r/data-part="root"/
-      assert html =~ ~r/data-part="marker-group"/
+      assert html =~ ~r/data-angle-slider-/
+      assert html =~ ~r/data-angle-slider-root/
+      assert html =~ ~r/data-angle-slider-marker-group/
       assert html =~ ~r/data-loading/
     end
   end
@@ -110,8 +109,8 @@ defmodule Corex.AngleSliderTest do
       assert html =~ "data-disabled"
       assert html =~ "data-invalid"
       assert html =~ "data-step=\"15\""
-      assert html =~ "data-part=\"marker-group\""
-      assert html =~ "data-part=\"marker\""
+      assert html =~ "data-angle-slider-marker-group"
+      assert html =~ "data-angle-slider-marker"
     end
   end
 
@@ -127,9 +126,9 @@ defmodule Corex.AngleSliderTest do
       }
 
       result = Connect.root(assigns)
-      assert result["id"] == "angle-slider:test-slider"
-      assert result["data-scope"] == "angle-slider"
-      assert result["data-part"] == "root"
+      assert result["id"] == "test-slider:root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-angle-slider-root"] != nil
     end
 
     test "computes root with custom value" do
@@ -158,16 +157,16 @@ defmodule Corex.AngleSliderTest do
       }
 
       result = Connect.label(assigns)
-      assert result["id"] == "angle-slider:test-slider:label"
-      assert result["data-part"] == "label"
-      assert result["for"] == "angle-slider:test-slider:input"
+      assert result["id"] == "test-slider:label"
+      assert result["data-angle-slider-label"] != nil
+      assert result["for"] == "test-slider:input"
     end
   end
 
   describe "Connect.props/1" do
     test "maps flags and step to default value dataset" do
       m =
-        Connect.props(%Props{
+        Connect.props(%{
           id: "s",
           step: 15,
           disabled: true,
@@ -181,8 +180,8 @@ defmodule Corex.AngleSliderTest do
       assert m["data-disabled"] == ""
       assert m["data-readonly"] == ""
       assert m["data-invalid"] == ""
-      assert m["data-default-value"] == "30"
-      assert m["data-value"] == nil
+      assert m["data-value"] == "30"
+      assert m["data-default-value"] == nil
       assert m["data-on-value-change"] == "a"
       assert m["data-orientation"] == "horizontal"
     end
@@ -200,12 +199,12 @@ defmodule Corex.AngleSliderTest do
       }
 
       c = Connect.control(base)
-      assert c["data-part"] == "control"
-      assert c["id"] == "angle-slider:x:control"
+      assert c["data-angle-slider-control"] != nil
+      assert c["id"] == "x:control"
 
       t = Connect.thumb(Map.merge(base, %{value: 45}))
-      assert t["data-part"] == "thumb"
-      assert t["id"] == "angle-slider:x:thumb"
+      assert t["data-angle-slider-thumb"] != nil
+      assert t["id"] == "x:thumb"
       assert t["role"] == "slider"
       assert t["aria-valuemin"] == "0"
       assert t["aria-valuemax"] == "360"
@@ -229,25 +228,25 @@ defmodule Corex.AngleSliderTest do
       assert m["type"] == "hidden"
       assert m["name"] == "angle"
       assert m["value"] == "45"
-      assert m["id"] == "angle-slider:x:input"
+      assert m["id"] == "x:input"
     end
   end
 
   describe "Connect.value_text/1 and Connect.marker_group/1" do
     test "returns value_text and marker_group" do
       vt = Connect.value_text(%{id: "x", dir: "ltr", value: 0, orientation: "horizontal"})
-      assert vt["data-part"] == "value-text"
+      assert vt["data-angle-slider-value-text"] != nil
 
       mg = Connect.marker_group(%{id: "x", dir: "ltr", orientation: "horizontal"})
-      assert mg["data-part"] == "marker-group"
-      assert mg["id"] == "angle-slider:x:marker-group"
+      assert mg["data-angle-slider-marker-group"] != nil
+      assert mg["id"] == "x:marker-group"
     end
   end
 
   describe "Connect.value/1 and Connect.text/1" do
     test "returns value and text parts" do
-      assert Connect.value(%{})["data-part"] == "value"
-      assert Connect.text(%{})["data-part"] == "text"
+      assert Connect.value(%{})["data-angle-slider-value"] != nil
+      assert Connect.text(%{})["data-angle-slider-text"] != nil
     end
   end
 

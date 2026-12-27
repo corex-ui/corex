@@ -8,18 +8,17 @@ defmodule E2eWeb.TooltipMarkupTest do
       conn = get(conn, ~p"/tooltip/anatomy")
       html = html_response(conn, 200)
 
-      assert html =~ ~r/data-scope="tooltip"/
-      assert html =~ ~r/data-part="trigger"/
-      assert html =~ ~r/data-part="positioner"/
-      assert html =~ ~r/data-part="content"/
+      assert html =~ ~r/data-tooltip-trigger/
+      assert html =~ ~r/data-tooltip-positioner/
+      assert html =~ ~r/data-tooltip-content/
     end
 
     test "renders arrow parts when show_arrow", %{conn: conn} do
       conn = get(conn, ~p"/tooltip/anatomy")
       html = html_response(conn, 200)
 
-      assert html =~ ~r/data-part="arrow"/
-      assert html =~ ~r/data-part="arrow-tip"/
+      assert html =~ ~r/data-tooltip-arrow/
+      assert html =~ ~r/data-tooltip-arrow-tip/
     end
   end
 
@@ -27,10 +26,9 @@ defmodule E2eWeb.TooltipMarkupTest do
     test "renders tooltip data attributes", %{conn: conn} do
       {_view, html} = live_ok!(conn, ~p"/tooltip/events")
 
-      assert html =~ ~r/data-scope="tooltip"/
-      assert html =~ ~r/data-part="trigger"/
-      assert html =~ ~r/data-part="positioner"/
-      assert html =~ ~r/data-part="content"/
+      assert html =~ ~r/data-tooltip-trigger/
+      assert html =~ ~r/data-tooltip-positioner/
+      assert html =~ ~r/data-tooltip-content/
     end
 
     test "patterns page wires on_trigger_value_change for multi-trigger LiveView", %{conn: conn} do
@@ -48,7 +46,7 @@ defmodule E2eWeb.TooltipMarkupTest do
       assert html =~ ~S(data-on-trigger-value-change="tooltip_pattern_link_multi_value")
       assert html =~ ~S(id="tooltip:tooltip-pattern-profile-link-multi-tool:trigger:1")
       assert html =~ "tooltip-pattern-menu-item"
-      assert html =~ ~S(id="menu:tooltip-pattern-menu")
+      assert html =~ ~S(id="tooltip-pattern-menu")
       assert html =~ ~S(id="tooltip-pattern-menu-support")
       assert html =~ ~S(id="tooltip:tooltip-pattern-menu-support:trigger")
 
@@ -59,8 +57,8 @@ defmodule E2eWeb.TooltipMarkupTest do
     test "renders arrow parts when show_arrow", %{conn: conn} do
       {_view, html} = live_ok!(conn, ~p"/tooltip/events")
 
-      assert html =~ ~r/data-part="arrow"/
-      assert html =~ ~r/data-part="arrow-tip"/
+      assert html =~ ~r/data-tooltip-arrow/
+      assert html =~ ~r/data-tooltip-arrow-tip/
     end
   end
 end

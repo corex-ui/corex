@@ -1,0 +1,176 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "radio-group",
+  "package": "@zag-js/radio-group",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-labelledby": "structure",
+        "aria-orientation": "structure",
+        "aria-readonly": "state",
+        "aria-required": "state",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-orientation": "props",
+        "data-radio-group-root": "props",
+        "data-required": "state",
+        "dir": "structure",
+        "role": "structure"
+      },
+      "paint": {
+        "aria-orientation": "vertical",
+        "role": "radiogroup"
+      },
+      "id": "{{id}}:root"
+    },
+    "label": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-orientation": "props",
+        "data-radio-group-label": "props",
+        "data-required": "state",
+        "dir": "structure",
+        "id": "structure"
+      },
+      "id": "{{id}}:label"
+    },
+    "item": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-orientation": "props",
+        "data-radio-group-item": "props",
+        "data-readonly": "state",
+        "data-state": "state",
+        "data-value": "props",
+        "dir": "structure",
+        "for": "structure",
+        "id": "structure"
+      },
+      "id": "{{id}}:radio:{{value}}"
+    },
+    "itemText": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-orientation": "props",
+        "data-radio-group-item-text": "props",
+        "data-readonly": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "id": "structure"
+      },
+      "id": "{{id}}:radio-label:{{value}}"
+    },
+    "itemControl": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-orientation": "props",
+        "data-radio-group-item-control": "props",
+        "data-readonly": "state",
+        "data-state": "state",
+        "dir": "structure"
+      },
+      "id": "{{id}}:item-control:{{value}}"
+    },
+    "hiddenInput": {
+      "attrs": {
+        "aria-invalid": "state",
+        "aria-labelledby": "structure",
+        "checked": "structure",
+        "data-radio-group-hidden-input": "props",
+        "disabled": "structure",
+        "form": "structure",
+        "id": "structure",
+        "name": "structure",
+        "required": "structure",
+        "style": "state",
+        "type": "structure",
+        "value": "structure"
+      },
+      "paint": {
+        "type": "radio"
+      },
+      "id": "{{id}}:radio-input:{{value}}"
+    }
+  },
+  "props": {
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "form": {
+      "attr": "form",
+      "kind": "string",
+      "assign": "form"
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "orientation": {
+      "attr": "orientation",
+      "kind": "string",
+      "assign": "orientation"
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "required": {
+      "attr": "required",
+      "kind": "boolean",
+      "assign": "required",
+      "default": false
+    },
+    "value": {
+      "attr": "value",
+      "kind": "string",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "clear_value": {
+      "api": "clearValue",
+      "payload": []
+    },
+    "focus": {
+      "api": "focus",
+      "payload": []
+    },
+    "value": {
+      "query": [
+        "value"
+      ]
+    }
+  }
+}

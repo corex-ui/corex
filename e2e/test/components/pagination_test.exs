@@ -6,9 +6,9 @@ defmodule E2eWeb.PaginationTest do
   test "anatomy page includes pagination", %{conn: conn} do
     conn = get(conn, ~p"/pagination/anatomy")
     html = html_response(conn, 200)
-    assert html =~ ~S(data-scope="pagination")
-    assert html =~ ~S(data-part="prev-trigger")
-    assert html =~ ~S(data-part="next-trigger")
+    assert html =~ "data-pagination-root"
+    assert html =~ "data-pagination-previous-trigger"
+    assert html =~ "data-pagination-next-trigger"
   end
 
   test "events live logs page change", %{conn: conn} do
@@ -25,7 +25,7 @@ defmodule E2eWeb.PaginationTest do
     assert html =~ "2"
   end
 
-  test "patterns live controlled page", %{conn: conn} do
+  test "patterns live page", %{conn: conn} do
     {view, _html} = live_ok!(conn, ~p"/pagination/patterns", on_error: :warn)
 
     html =

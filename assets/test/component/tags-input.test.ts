@@ -8,13 +8,13 @@ import {
 
 describe("buildZagTagsInputTranslations", () => {
   it("interpolates tag in delete label", () => {
-    const t = buildZagTagsInputTranslations({ deleteTagTriggerLabel: "Remove %{tag}" });
-    expect(t.deleteTagTriggerLabel?.("work")).toBe("Remove work");
+    const t = buildZagTagsInputTranslations({ removeTagTriggerLabel: "Remove %{tag}" });
+    expect(t.removeTagTriggerLabel?.("work")).toBe("Remove work");
   });
 
   it("uses default templates when omitted", () => {
     const t = buildZagTagsInputTranslations({});
-    expect(t.deleteTagTriggerLabel?.("x")).toContain("x");
+    expect(t.removeTagTriggerLabel?.("x")).toContain("x");
     expect(t.tagEdited?.("x")).toContain("x");
   });
 });
@@ -22,16 +22,16 @@ describe("buildZagTagsInputTranslations", () => {
 describe("resolveZagTagsInputTranslations", () => {
   it("parses dataset translation JSON", () => {
     const el = document.createElement("div");
-    el.dataset.translation = JSON.stringify({ deleteTagTriggerLabel: "Drop %{tag}" });
+    el.dataset.translation = JSON.stringify({ removeTagTriggerLabel: "Drop %{tag}" });
     const { translations } = resolveZagTagsInputTranslations(el);
-    expect(translations.deleteTagTriggerLabel?.("a")).toBe("Drop a");
+    expect(translations.removeTagTriggerLabel?.("a")).toBe("Drop a");
   });
 
   it("falls back on invalid JSON", () => {
     const el = document.createElement("div");
     el.dataset.translation = "{";
     const { translations } = resolveZagTagsInputTranslations(el);
-    expect(translations.deleteTagTriggerLabel?.("t")).toContain("t");
+    expect(translations.removeTagTriggerLabel?.("t")).toContain("t");
   });
 
   it("uses defaults when dataset missing", () => {

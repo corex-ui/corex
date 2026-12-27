@@ -3,7 +3,7 @@ import type { CallbackRef } from "phoenix_live_view/assets/js/types/view_hook";
 import * as hookModule from "../../hooks/accordion";
 import { Accordion as AccordionHook, readAccordionLayoutProps } from "../../hooks/accordion";
 import type { Accordion as AccordionComponent } from "../../components/accordion";
-import { parseDatasetValueList } from "../../lib/read-props";
+import { parseDatasetValueList } from "../../lib/prop-bindings";
 import { el } from "../helpers/dom";
 import { hasKey } from "../helpers/matrix";
 import { expectHookModule } from "../helpers/expect-hook";
@@ -15,18 +15,6 @@ import {
   mockHookContext,
 } from "../helpers/mock-hook";
 
-const { runHeightOpenTransitionMock } = vi.hoisted(() => ({
-  runHeightOpenTransitionMock: vi.fn(),
-}));
-
-vi.mock("../../lib/animation", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("../../lib/animation")>();
-  return {
-    ...actual,
-    runHeightOpenTransition: runHeightOpenTransitionMock,
-  };
-});
-
 function twoItemRoot(id: string) {
   const root = scopeTree("accordion", [
     {
@@ -34,7 +22,7 @@ function twoItemRoot(id: string) {
       children: [
         {
           part: "item",
-          attrs: { "data-value": "lorem", id: `accordion:${id}:item:lorem` },
+          attrs: { "data-value": "lorem", id: `${id}:item:lorem` },
           children: [
             { part: "item-trigger" },
             { part: "item-indicator" },
@@ -43,7 +31,7 @@ function twoItemRoot(id: string) {
         },
         {
           part: "item",
-          attrs: { "data-value": "duis", id: `accordion:${id}:item:duis` },
+          attrs: { "data-value": "duis", id: `${id}:item:duis` },
           children: [
             { part: "item-trigger" },
             { part: "item-indicator" },
@@ -120,7 +108,7 @@ describe("Accordion hook item disabled morph", () => {
         children: [
           {
             part: "item",
-            attrs: { "data-value": "lorem", id: "accordion:acc-disable:item:lorem" },
+            attrs: { "data-value": "lorem", id: "acc-disable:item:lorem" },
             children: [
               { part: "item-trigger" },
               { part: "item-indicator" },
@@ -147,12 +135,8 @@ describe("Accordion hook item disabled morph", () => {
 
     callHookMounted(AccordionHook, hook);
 
-    const item = root.querySelector<HTMLElement>(
-      '[data-scope="accordion"][data-part="item"][data-value="lorem"]'
-    )!;
-    const trigger = item.querySelector<HTMLElement>(
-      '[data-scope="accordion"][data-part="item-trigger"]'
-    )!;
+    const item = root.querySelector<HTMLElement>('[data-accordion-item][data-value="lorem"]')!;
+    const trigger = item.querySelector<HTMLElement>("[data-accordion-item-trigger]")!;
     expect(trigger.hasAttribute("disabled")).toBe(false);
 
     item.setAttribute("data-disabled", "");
@@ -171,78 +155,23 @@ describe("Accordion hook item disabled morph", () => {
   });
 });
 
-describe("Accordion hook controlled height prev", () => {
+describe("Accordion hook controlled value patch", () => {
   afterEach(() => {
     document.body.innerHTML = "";
-    runHeightOpenTransitionMock.mockClear();
   });
 
-  it("updated height transition uses beforeAttrs value, not a stale lastValue", () => {
+  it("updated value patch replaces lastValue", () => {
     const root = twoItemRoot("acc-ctrl");
-    root.dataset.controlled = "";
     root.dataset.animation = "js";
     root.dataset.value = JSON.stringify(["lorem"]);
     const hook = mountAccordion(root);
 
     hook.lastValue = ["wrong-stale"];
-    runHeightOpenTransitionMock.mockClear();
-
     hook.beforeAttrs = { value: JSON.stringify(["lorem"]) };
     root.dataset.value = JSON.stringify(["duis"]);
     callHookLifecycle(AccordionHook, hook, "updated");
 
-    expect(runHeightOpenTransitionMock).toHaveBeenCalledWith(
-      expect.objectContaining({
-        prevOpen: ["lorem"],
-        nextOpen: ["duis"],
-      })
-    );
     expect(hook.lastValue).toEqual(["duis"]);
-
-    callHookDestroyed(AccordionHook, hook);
-  });
-});
-
-describe("Accordion hook uncontrolled JS height", () => {
-  afterEach(() => {
-    document.body.innerHTML = "";
-    runHeightOpenTransitionMock.mockClear();
-  });
-
-  it("onValueChange runs height transition from previousValue to next", async () => {
-    const root = twoItemRoot("acc-unctrl-js");
-    root.dataset.animation = "js";
-    root.dataset.collapsible = "true";
-    root.dataset.defaultValue = JSON.stringify(["lorem"]);
-    const hook = mountAccordion(root);
-    runHeightOpenTransitionMock.mockClear();
-
-    hook.accordion!.api.setValue(["duis"]);
-    await Promise.resolve();
-
-    expect(runHeightOpenTransitionMock).toHaveBeenCalledWith(
-      expect.objectContaining({
-        prevOpen: ["lorem"],
-        nextOpen: ["duis"],
-      })
-    );
-    expect(hook.lastValue).toEqual(["duis"]);
-
-    callHookDestroyed(AccordionHook, hook);
-  });
-
-  it("controlled hosts skip client-side height transition onValueChange", async () => {
-    const root = twoItemRoot("acc-ctrl-skip");
-    root.dataset.animation = "js";
-    root.dataset.controlled = "";
-    root.dataset.value = JSON.stringify(["lorem"]);
-    const hook = mountAccordion(root);
-    runHeightOpenTransitionMock.mockClear();
-
-    hook.accordion!.api.setValue(["duis"]);
-    await Promise.resolve();
-
-    expect(runHeightOpenTransitionMock).not.toHaveBeenCalled();
 
     callHookDestroyed(AccordionHook, hook);
   });
@@ -338,7 +267,7 @@ describe("Accordion set-value APIs", () => {
     const hook = mountAccordion(root);
     const spy = vi.spyOn(hook.accordion!.api, "setValue");
     const handler = hook.handleEvent.mock.calls.find(
-      ([event]) => event === "accordion_set_value"
+      ([event]) => event === "corex:accordion:set-value"
     )?.[1];
     expect(handler).toBeDefined();
 
@@ -363,21 +292,28 @@ describe("Accordion value / focused / item-state emit", () => {
     const root = twoItemRoot("acc-value");
     root.dataset.defaultValue = JSON.stringify(["lorem"]);
     const hook = mountAccordion(root, { connected: true });
-    const handler = hook.handleEvent.mock.calls.find(([event]) => event === "accordion_value")?.[1];
+    const handler = hook.handleEvent.mock.calls.find(
+      ([event]) => event === "corex:accordion:value"
+    )?.[1];
     expect(handler).toBeDefined();
 
     handler!({ id: "other" });
-    expect(hook.pushEvent).not.toHaveBeenCalledWith("accordion_value_response", expect.anything());
+    expect(hook.pushEvent).not.toHaveBeenCalledWith(
+      "corex:accordion:value-response",
+      expect.anything()
+    );
 
     handler!({ id: "acc-value" });
-    expect(hook.pushEvent).toHaveBeenCalledWith("accordion_value_response", {
+    expect(hook.pushEvent).toHaveBeenCalledWith("corex:accordion:value-response", {
       id: "acc-value",
       value: ["lorem"],
     });
 
     const seen: unknown[] = [];
-    root.addEventListener("accordion-value", ((e: CustomEvent) => {
-      seen.push(e.detail);
+    root.addEventListener("corex:accordion:value", ((e: CustomEvent) => {
+      if (e.detail && typeof e.detail === "object" && "value" in e.detail) {
+        seen.push(e.detail);
+      }
     }) as EventListener);
 
     root.dispatchEvent(
@@ -396,12 +332,12 @@ describe("Accordion value / focused / item-state emit", () => {
     const root = twoItemRoot("acc-focused");
     const hook = mountAccordion(root, { connected: true });
     const handler = hook.handleEvent.mock.calls.find(
-      ([event]) => event === "accordion_focused"
+      ([event]) => event === "corex:accordion:focused"
     )?.[1];
     expect(handler).toBeDefined();
 
     handler!({ id: "acc-focused" });
-    expect(hook.pushEvent).toHaveBeenCalledWith("accordion_focused_response", {
+    expect(hook.pushEvent).toHaveBeenCalledWith("corex:accordion:focused-response", {
       id: "acc-focused",
       value: hook.accordion!.api.focusedValue ?? null,
     });
@@ -414,13 +350,13 @@ describe("Accordion value / focused / item-state emit", () => {
     root.dataset.defaultValue = JSON.stringify(["lorem"]);
     const hook = mountAccordion(root, { connected: true });
     const handler = hook.handleEvent.mock.calls.find(
-      ([event]) => event === "accordion_item_state"
+      ([event]) => event === "corex:accordion:item-state"
     )?.[1];
     expect(handler).toBeDefined();
 
     handler!({ id: "acc-item-state", value: "lorem", disabled: false });
     expect(hook.pushEvent).toHaveBeenCalledWith(
-      "accordion_item_state_response",
+      "corex:accordion:item-state-response",
       expect.objectContaining({
         id: "acc-item-state",
         value: "lorem",
@@ -432,8 +368,10 @@ describe("Accordion value / focused / item-state emit", () => {
     );
 
     const seen: unknown[] = [];
-    root.addEventListener("accordion-item-state", ((e: CustomEvent) => {
-      seen.push(e.detail);
+    root.addEventListener("corex:accordion:item-state", ((e: CustomEvent) => {
+      if (e.detail && typeof e.detail === "object" && "state" in e.detail) {
+        seen.push(e.detail);
+      }
     }) as EventListener);
 
     root.dispatchEvent(
@@ -466,7 +404,7 @@ describe("Accordion onFocusChange notify", () => {
     const hook = mountAccordion(root, { connected: true });
 
     const trigger = root.querySelector<HTMLElement>(
-      '[data-part="item"][data-value="duis"] [data-part="item-trigger"]'
+      '[data-accordion-item][data-value="duis"] [data-accordion-item-trigger]'
     )!;
     trigger.focus();
     trigger.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));

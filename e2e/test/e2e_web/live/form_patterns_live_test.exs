@@ -122,12 +122,12 @@ defmodule E2eWeb.FormPatternsLiveTest do
     |> form("#form-patterns-invalid-on-error")
     |> render_submit(%{"patterns_invalid" => @valid_params})
 
-    assert_push_event(view, "toast_create", %{
-      description:
+    assert_push_event(view, "corex:toast:create", %{
+      "description" =>
         "name=Ada country=fra currency=eur tags=[\"alpha\"] birth_date=1990-01-15 level=3 terms=true notifications=true role=editor pin=*** accent_color=#3b82f6 heading_angle=90.0 title=Lead avatar=avatar.png password=***",
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 end

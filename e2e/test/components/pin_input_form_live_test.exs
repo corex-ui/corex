@@ -8,7 +8,7 @@ defmodule E2eWeb.PinInputFormLiveTest do
     html =
       view
       |> form("#pin-input-live-form-ecto")
-      |> render_change(%{"pin_ecto" => %{"pin" => ["9", "9", "9", "9"]}})
+      |> render_change(%{"pin_ecto" => %{"pin" => "9999"}})
 
     assert html =~ "9999"
   end
@@ -40,14 +40,14 @@ defmodule E2eWeb.PinInputFormLiveTest do
 
     view
     |> form("#pin-input-live-form-ecto")
-    |> render_submit(%{"pin_ecto" => %{"pin" => ["4", "2", "4", "2"]}})
+    |> render_submit(%{"pin_ecto" => %{"pin" => "4242"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: pin=[\"4\", \"2\", \"4\", \"2\"]",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: pin=\"4242\"",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 end

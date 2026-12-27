@@ -127,7 +127,7 @@ defmodule E2eWeb.HomePageTest do
     assert html =~ "Built for the Elixir ecosystem"
     refute html =~ "By the numbers"
     refute html =~ "bag of CSS classes"
-    assert html =~ "phx-hook=\"Marquee\"" or html =~ "data-scope=\"marquee\""
+    assert html =~ "phx-hook=\"Marquee\"" or html =~ "data-marquee-root"
     refute html =~ "grayscale"
   end
 
@@ -202,8 +202,8 @@ defmodule E2eWeb.HomePageTest do
     assert html =~ ~S(data-value="a11y")
     assert html =~ ~S(data-value="lang")
     assert html =~ "for=\"home-installer-name-input\""
-    assert html =~ "data-scope=\"code\""
-    assert html =~ "data-part=\"content\""
+    assert html =~ "data-code-root"
+    assert html =~ "data-code-content"
     assert html =~ "hero-question-mark-circle"
     assert html =~ "ui-width-full"
     assert html =~ "w-fit"

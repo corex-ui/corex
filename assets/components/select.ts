@@ -1,9 +1,9 @@
-import { connect, machine, collection, type Props, type Api } from "@zag-js/select";
+import { connect, machine, collection, type Props, type Api, anatomy } from "@zag-js/select";
 import type { ListCollection } from "@zag-js/collection";
 import { VanillaMachine } from "@zag-js/vanilla";
-import { Component, type SchemaOf } from "../lib/core";
+import { Component, corexPart, withSpecIds, type SchemaOf } from "../lib/core";
 import { itemValue, zagListCollectionConfig } from "../lib/list-collection";
-import { getBoolean, getString, partPropsMethod, syncInputFormAssociation } from "../lib/util";
+import { getString, syncInputFormAssociation } from "../lib/util";
 
 type Item = {
   value?: string;
@@ -13,6 +13,8 @@ type Item = {
 };
 
 type Schema = SchemaOf<typeof machine>;
+
+const parts = anatomy.build();
 
 export class Select extends Component<Props, Api, Schema> {
   private _options: Item[] = [];
@@ -47,7 +49,7 @@ export class Select extends Component<Props, Api, Schema> {
     const getCollection = this.getCollection.bind(this);
 
     return new VanillaMachine(machine, {
-      ...props,
+      ...withSpecIds("select", props),
       get collection() {
         return getCollection();
       },
@@ -58,130 +60,83 @@ export class Select extends Component<Props, Api, Schema> {
   }
 
   applyItemProps(): void {
-    const contentEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="select"][data-part="content"]'
-    );
+    const contentEl = this.queryPart(parts.content);
     if (!contentEl) return;
 
-    const isOwnedByContent = (el: Element) =>
-      el.closest('[data-scope="select"][data-part="content"]') === contentEl;
+    const isOwnedByContent = (el: Element) => el.closest("[data-select-content]") === contentEl;
 
-    contentEl
-      .querySelectorAll<HTMLElement>('[data-scope="select"][data-part="item-group"]')
-      .forEach((groupEl) => {
-        if (!isOwnedByContent(groupEl)) return;
-        const groupId = groupEl.dataset.id ?? "";
-        this.spreadProps(groupEl, this.api.getItemGroupProps({ id: groupId }));
-        const labelEl = groupEl.querySelector<HTMLElement>(
-          '[data-scope="select"][data-part="item-group-label"]'
-        );
-        if (labelEl) {
-          this.spreadProps(labelEl, this.api.getItemGroupLabelProps({ htmlFor: groupId }));
-        }
-      });
+    contentEl.querySelectorAll<HTMLElement>("[data-select-item-group]").forEach((groupEl) => {
+      if (!isOwnedByContent(groupEl)) return;
+      const groupId = groupEl.dataset.id ?? "";
+      this.spreadProps(groupEl, this.api.getItemGroupProps({ id: groupId }));
+      const labelEl = this.queryPart(parts.itemGroupLabel, { root: groupEl });
+      if (labelEl) {
+        this.spreadProps(labelEl, this.api.getItemGroupLabelProps({ htmlFor: groupId }));
+      }
+    });
 
-    contentEl
-      .querySelectorAll<HTMLElement>('[data-scope="select"][data-part="item"]')
-      .forEach((itemEl) => {
-        if (!isOwnedByContent(itemEl)) return;
-        const value = itemEl.dataset.value ?? "";
-        if (!value) return;
+    contentEl.querySelectorAll<HTMLElement>("[data-select-item]").forEach((itemEl) => {
+      if (!isOwnedByContent(itemEl)) return;
+      const value = itemEl.dataset.value ?? "";
+      if (!value) return;
 
-        const item = this.options.find((i) => String(itemValue(i)) === String(value));
-        if (!item) return;
+      const item = this.options.find((i) => String(itemValue(i)) === String(value));
+      if (!item) return;
 
-        this.spreadProps(itemEl, this.api.getItemProps({ item }));
+      this.spreadProps(itemEl, this.api.getItemProps({ item }));
 
-        const textEl = itemEl.querySelector<HTMLElement>(
-          '[data-scope="select"][data-part="item-text"]'
-        );
-        if (textEl) {
-          this.spreadProps(textEl, this.api.getItemTextProps({ item }));
-        }
+      const textEl = this.queryPart(parts.itemText, { root: itemEl });
+      if (textEl) {
+        this.spreadProps(textEl, this.api.getItemTextProps({ item }));
+      }
 
-        const indicatorEl = itemEl.querySelector<HTMLElement>(
-          '[data-scope="select"][data-part="item-indicator"]'
-        );
-        if (indicatorEl) {
-          this.spreadProps(indicatorEl, this.api.getItemIndicatorProps({ item }));
-        }
-      });
+      const indicatorEl = this.queryPart(parts.itemIndicator, { root: itemEl });
+      if (indicatorEl) {
+        this.spreadProps(indicatorEl, this.api.getItemIndicatorProps({ item }));
+      }
+    });
   }
 
   render(): void {
-    const root =
-      this.el.querySelector<HTMLElement>('[data-scope="select"][data-part="root"]') ?? this.el;
+    const root = this.queryPart(parts.root) ?? this.el;
 
     this.spreadProps(root, this.api.getRootProps());
 
-    const valueInput = this.el.querySelector<HTMLInputElement>(
-      '[data-scope="select"][data-part="value-input"]'
-    );
-    const formArrayName = getString(this.el, "hiddenSelectName");
-
-    if (valueInput) {
-      syncInputFormAssociation(valueInput, this.el);
-
-      if (valueInput.name && !formArrayName && !getBoolean(this.el, "controlled")) {
-        const valueStr = this.api.value?.length ? this.api.value.map(String).join(",") : "";
-        valueInput.value = valueStr;
-      }
-    }
-
-    const hiddenSelect = this.el.querySelector<HTMLSelectElement>(
-      '[data-scope="select"][data-part="hidden-select"]'
-    );
+    const hiddenSelect = this.queryPart<HTMLSelectElement>(corexPart("select", "hidden-select"));
     if (hiddenSelect) {
       this.spreadProps(hiddenSelect, this.api.getHiddenSelectProps());
+      const submitName = getString(this.el, "hiddenSelectName") ?? getString(this.el, "name");
+      if (submitName) hiddenSelect.name = submitName;
+      hiddenSelect.disabled = false;
 
-      if (formArrayName) {
-        hiddenSelect.name = formArrayName;
-        hiddenSelect.disabled = false;
-
-        const valueSet = new Set((this.api.value ?? []).map(String));
-
-        Array.from(hiddenSelect.options).forEach((option) => {
-          if (option.value === "") {
-            option.selected = false;
-            return;
-          }
-
-          option.selected = valueSet.has(option.value);
-        });
-
-        if (valueInput) valueInput.removeAttribute("name");
-      } else if (valueInput?.name) {
-        hiddenSelect.disabled = true;
-        hiddenSelect.removeAttribute("name");
-      } else if (hiddenSelect.name) {
-        const valueSet = new Set((this.api.value ?? []).map(String));
-
-        Array.from(hiddenSelect.options).forEach((option) => {
-          if (option.value === "") {
-            option.selected = false;
-            return;
-          }
-
-          option.selected = valueSet.has(option.value);
-        });
-      } else {
-        hiddenSelect.disabled = true;
-        hiddenSelect.removeAttribute("name");
-      }
+      const valueSet = new Set((this.api.value ?? []).map(String));
+      Array.from(hiddenSelect.options).forEach((option) => {
+        if (option.value === "") {
+          option.selected = false;
+          return;
+        }
+        option.selected = valueSet.has(option.value);
+      });
 
       syncInputFormAssociation(hiddenSelect, this.el);
     }
 
-    ["label", "control", "trigger", "indicator", "clear-trigger", "positioner"].forEach((part) => {
-      const el = this.el.querySelector<HTMLElement>(`[data-scope="select"][data-part="${part}"]`);
-      if (!el) return;
-
-      // @ts-expect-error zag dynamic api
-      this.spreadProps(el, this.api[partPropsMethod(part)]());
-    });
+    const staticParts = [
+      [parts.label, () => this.api.getLabelProps()],
+      [parts.control, () => this.api.getControlProps()],
+      [parts.trigger, () => this.api.getTriggerProps()],
+      [parts.indicator, () => this.api.getIndicatorProps()],
+      [parts.clearTrigger, () => this.api.getClearTriggerProps()],
+      [parts.positioner, () => this.api.getPositionerProps()],
+      [parts.list, () => this.api.getListProps()],
+    ] as const;
+    for (const [part, props] of staticParts) {
+      const el = this.queryPart(part);
+      if (el) this.spreadProps(el, props());
+    }
 
     const valueText = this.el.querySelector<HTMLElement>(
-      '[data-scope="select"][data-part="trigger"] [data-scope="select"][data-part="item-text"]'
+      "[data-select-trigger] [data-select-item-text]"
     );
     if (valueText && this.el.dataset.updateTrigger !== "false") {
       this.refreshPlaceholder();
@@ -197,9 +152,7 @@ export class Select extends Component<Props, Api, Schema> {
       }
     }
 
-    const contentEl = this.el.querySelector<HTMLElement>(
-      '[data-scope="select"][data-part="content"]'
-    );
+    const contentEl = this.queryPart(parts.content);
     if (contentEl) {
       this.spreadProps(contentEl, this.api.getContentProps());
       this.applyItemProps();

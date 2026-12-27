@@ -5,9 +5,11 @@ import {
   uniquePaginationTranslations,
 } from "../components/pagination";
 import type { PageChangeDetails, PageSizeChangeDetails, Props } from "@zag-js/pagination";
-import { getString, getBoolean, getNumber, getDir, canPushEvent } from "../lib/util";
+import { getString, getNumber, canPushEvent } from "../lib/util";
 import { idMatches, notifyChange, readPayloadId } from "../lib/respond-to";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { zagHook } from "../lib/zag-hook";
+import { specBind } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 
 type PaginationHookState = {
   pagination?: Pagination;
@@ -37,10 +39,8 @@ function paginationPropsBase(
 
   return {
     id: el.id,
+    ...specBind("pagination", el, SPEC_BINDINGS["pagination"]),
     count,
-    siblingCount: getNumber(el, "siblingCount"),
-    boundaryCount: getNumber(el, "boundaryCount"),
-    dir: getDir(el),
     type: triggerType,
     translations: uniquePaginationTranslations(el, parsePaginationTranslations(el)),
     getPageUrl: buildGetPageUrl(el),
@@ -72,20 +72,7 @@ function buildPaginationProps(
   pushEvent: (event: string, payload: unknown) => void,
   canPush: () => boolean
 ): Props {
-  const controlled = getBoolean(el, "controlled");
-  const controlledPageSize = getBoolean(el, "controlledPageSize");
-
-  return {
-    ...paginationPropsBase(el, pushEvent, canPush),
-    ...(controlled
-      ? { page: getNumber(el, "page") }
-      : { defaultPage: getNumber(el, "defaultPage") ?? getNumber(el, "page") }),
-    ...(controlledPageSize
-      ? { pageSize: getNumber(el, "pageSize") }
-      : {
-          defaultPageSize: getNumber(el, "defaultPageSize") ?? getNumber(el, "pageSize"),
-        }),
-  } as Props;
+  return paginationPropsBase(el, pushEvent, canPush) as Props;
 }
 
 function buildPaginationPropsForUpdate(
@@ -93,21 +80,16 @@ function buildPaginationPropsForUpdate(
   pushEvent: (event: string, payload: unknown) => void,
   canPush: () => boolean
 ): Partial<Props> {
-  const controlled = getBoolean(el, "controlled");
-  const controlledPageSize = getBoolean(el, "controlledPageSize");
   const base = paginationPropsBase(el, pushEvent, canPush) as Partial<Props>;
   delete base.onPageChange;
   delete base.onPageSizeChange;
-
-  return {
-    ...base,
-    ...(controlled ? { page: getNumber(el, "page") } : {}),
-    ...(controlledPageSize ? { pageSize: getNumber(el, "pageSize") } : {}),
-  };
+  return base;
 }
 
-const PaginationHook = createZagLiveHook<PaginationHookState, Pagination>({
+const PaginationHook = zagHook<PaginationHookState, Pagination>({
   key: "pagination",
+  scope: "pagination",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -130,7 +112,7 @@ const PaginationHook = createZagLiveHook<PaginationHookState, Pagination>({
     });
 
     dom.add("corex:pagination:go-to-prev-page", () => {
-      pagination.api.goToPrevPage();
+      pagination.api.goToPreviousPage();
     });
 
     dom.add("corex:pagination:go-to-first-page", () => {
@@ -141,34 +123,34 @@ const PaginationHook = createZagLiveHook<PaginationHookState, Pagination>({
       pagination.api.goToLastPage();
     });
 
-    server.add("pagination_set_page", (payload: unknown) => {
+    server.add("corex:pagination:set-page", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       const page = readPayloadPage(payload);
       if (page != null) pagination.api.setPage(page);
     });
 
-    server.add("pagination_set_page_size", (payload: unknown) => {
+    server.add("corex:pagination:set-page-size", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       const pageSize = readPayloadPageSize(payload);
       if (pageSize != null) pagination.api.setPageSize(pageSize);
     });
 
-    server.add("pagination_go_to_next_page", (payload: unknown) => {
+    server.add("corex:pagination:go-to-next-page", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       pagination.api.goToNextPage();
     });
 
-    server.add("pagination_go_to_prev_page", (payload: unknown) => {
+    server.add("corex:pagination:go-to-prev-page", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
-      pagination.api.goToPrevPage();
+      pagination.api.goToPreviousPage();
     });
 
-    server.add("pagination_go_to_first_page", (payload: unknown) => {
+    server.add("corex:pagination:go-to-first-page", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       pagination.api.goToFirstPage();
     });
 
-    server.add("pagination_go_to_last_page", (payload: unknown) => {
+    server.add("corex:pagination:go-to-last-page", (payload: unknown) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       pagination.api.goToLastPage();
     });

@@ -6,21 +6,21 @@
  max-width: var(--container-md);
  }
 
- .radio-group [data-scope="radio-group"][data-part="error"].absolute {
+ .radio-group [data-radio-group-error].absolute {
  padding-block: 0;
  display: block;
  }
 
- .radio-group[data-loading] [data-scope="radio-group"][data-part="root"] {
+ .radio-group[data-loading] [data-radio-group-root] {
  @apply ui-loading;
  }
 
- .radio-group [data-scope="radio-group"][data-part="root"] {
+ .radio-group [data-radio-group-root] {
  gap: var(--spacing-space);
  position: relative;
  }
 
- [data-scope="radio-group"][data-part="item"] {
+ [data-radio-group-item] {
  display: flex;
  align-items: center;
  position: relative;
@@ -29,17 +29,17 @@
  cursor: pointer;
  }
 
- [data-scope="radio-group"][data-part="item-text"] {
+ [data-radio-group-item-text] {
  flex: 1 1 auto;
  min-width: 0;
  text-align: start;
  }
 
- [data-scope="radio-group"][data-part="item"][data-disabled] {
+ [data-radio-group-item][data-disabled] {
  cursor: not-allowed;
  }
 
- [data-scope="radio-group"][data-part="item-control"] {
+ [data-radio-group-item-control] {
  aspect-ratio: 1 / 1;
  padding: 0;
  justify-content: center;
@@ -74,49 +74,49 @@
  }
  }
 
- .radio-group [data-scope="radio-group"][data-part="root"][data-readonly] {
+ .radio-group [data-radio-group-root][data-readonly] {
  @apply ui-readonly;
  padding-inline-end: var(--spacing-space);
  }
 
- .radio-group [data-scope="radio-group"][data-part="item-control"][data-state="unchecked"] {
+ .radio-group [data-radio-group-item-control][data-state="unchecked"] {
  background-color: var(--color-ui);
  color: var(--ctl-ink-text, var(--color-ink));
  border-color: var(--color-border);
  }
 
- .radio-group [data-scope="radio-group"][data-part="item-control"][data-state="unchecked"]:hover {
+ .radio-group [data-radio-group-item-control][data-state="unchecked"]:hover {
  background-color: var(--color-ui-hover);
  }
 
- .radio-group [data-scope="radio-group"][data-part="item-control"][data-state="unchecked"]:active {
+ .radio-group [data-radio-group-item-control][data-state="unchecked"]:active {
  background-color: var(--color-ui-active);
  }
 
- .radio-group [data-scope="radio-group"][data-part="item-control"][data-state="checked"] {
+ .radio-group [data-radio-group-item-control][data-state="checked"] {
  background-color: var(--ctl-fill, var(--color-ink));
  color: var(--ctl-fill-ink, var(--color-root));
  border-color: transparent;
  }
 
- .radio-group [data-scope="radio-group"][data-part="item-control"][data-state="checked"]:hover {
+ .radio-group [data-radio-group-item-control][data-state="checked"]:hover {
  background-color: var(--ctl-fill-hover, color-mix(in oklab, var(--color-ink) 88%, black));
  }
 
- .radio-group [data-scope="radio-group"][data-part="item-control"][data-state="checked"]:active {
+ .radio-group [data-radio-group-item-control][data-state="checked"]:active {
  background-color: var(--ctl-fill-active, color-mix(in oklab, var(--color-ink) 76%, black));
  }
 
- .radio-group [data-scope="radio-group"][data-part="item-control"][data-state="checked"]:focus-visible {
+ .radio-group [data-radio-group-item-control][data-state="checked"]:focus-visible {
  box-shadow: inset 0 0 0 2px var(--ctl-fill-ink, var(--color-root));
  outline: none;
  }
 
- [data-scope="radio-group"][data-part="item-control"] .data-checked {
+ [data-radio-group-item-control] .data-checked {
  display: none !important;
  }
 
- [data-scope="radio-group"][data-part="item-control"][data-state="checked"]
+ [data-radio-group-item-control][data-state="checked"]
  .data-checked {
  display: block !important;
  @apply ui-icon;

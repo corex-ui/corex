@@ -1727,7 +1727,7 @@ defmodule E2eWeb.PageController do
 
   def pin_input_form_page(conn, _params) do
     phoenix_form =
-      Phoenix.Component.to_form(%{"pin" => []}, as: :pin_phoenix, id: "pin-input-form-phoenix")
+      Phoenix.Component.to_form(%{"pin" => ""}, as: :pin_phoenix, id: "pin-input-form-phoenix")
 
     ecto_form =
       %E2e.Form.PinInputForm{}
@@ -1741,7 +1741,7 @@ defmodule E2eWeb.PageController do
 
   def pin_input_form_submit(conn, %{"pin_phoenix" => %{"pin" => pin}}) do
     conn
-    |> put_flash(:info, "Submitted: pin=#{inspect(List.wrap(pin))}")
+    |> put_flash(:info, "Submitted: pin=#{inspect(pin)}")
     |> redirect(to: ~p"/pin-input/form#pin-input-form-phoenix")
   end
 
@@ -1763,7 +1763,7 @@ defmodule E2eWeb.PageController do
         Phoenix.Component.to_form(changeset, as: :pin_ecto, id: "pin-input-form-ecto")
 
       phoenix_form =
-        Phoenix.Component.to_form(%{"pin" => []},
+        Phoenix.Component.to_form(%{"pin" => ""},
           as: :pin_phoenix,
           id: "pin-input-form-phoenix"
         )
@@ -1775,7 +1775,7 @@ defmodule E2eWeb.PageController do
   end
 
   def pin_input_form_submit(conn, %{"pin_input" => pin_params}) do
-    pin = Map.get(pin_params, "pin", []) |> List.wrap()
+    pin = Map.get(pin_params, "pin", "")
 
     conn
     |> put_flash(:info, "Submitted: pin=#{inspect(pin)}")
@@ -1784,7 +1784,7 @@ defmodule E2eWeb.PageController do
 
   def pin_input_form_submit(conn, _params) do
     conn
-    |> put_flash(:info, "Submitted: pin=#{inspect([])}")
+    |> put_flash(:info, "Submitted: pin=#{inspect("")}")
     |> redirect(to: ~p"/pin-input/form#pin-input-form-native")
   end
 

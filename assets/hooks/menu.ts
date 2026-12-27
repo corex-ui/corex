@@ -1,11 +1,13 @@
 import { Menu } from "../components/menu";
 import type { SelectionDetails, OpenChangeDetails, Props } from "@zag-js/menu";
 
-import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
+import { getString, getBoolean, canPushEvent } from "../lib/util";
 import { notifyChange, readPayloadId } from "../lib/respond-to";
 import { redirectCollectionItem } from "../lib/collection-hook";
 import { readPositioningOptions } from "../lib/positioning";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { zagHook } from "../lib/zag-hook";
+import { specBind } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 
 type MenuHookState = {
   menu?: Menu;
@@ -30,18 +32,17 @@ function wireSubmenuTriggersDeep(menu: Menu): void {
   }
 }
 
-function syncMenuPropsFromDom(menu: Menu): void {
-  const hookEl = menu.el;
-  menu.updateProps({
-    id: hookEl.id.replace(/^menu:/, ""),
-    closeOnSelect: getBoolean(hookEl, "closeOnSelect"),
-    loopFocus: getBoolean(hookEl, "loopFocus"),
-    typeahead: getBoolean(hookEl, "typeahead"),
-    composite: getBoolean(hookEl, "composite"),
-    defaultHighlightedValue: getString(hookEl, "defaultHighlightedValue"),
-    dir: getDir(hookEl),
+function menuLayoutProps(hookEl: HTMLElement) {
+  return {
+    id: hookEl.id,
+    ...specBind("menu", hookEl, SPEC_BINDINGS["menu"]),
+    popupType: "menu" as const,
     positioning: readPositioningOptions(hookEl),
-  } as Props);
+  };
+}
+
+function syncMenuPropsFromDom(menu: Menu): void {
+  menu.updateProps(menuLayoutProps(menu.el) as Props);
   for (const child of menu.children) {
     syncMenuPropsFromDom(child);
   }
@@ -67,8 +68,10 @@ export function menuSetOpenMatches(elId: string, payload: unknown): boolean {
   return elId === targetId || elId === `menu:${targetId}`;
 }
 
-const MenuHook = createZagLiveHook<MenuHookState, Menu>({
+const MenuHook = zagHook<MenuHookState, Menu>({
   key: "menu",
+  scope: "menu",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
 
@@ -98,14 +101,7 @@ const MenuHook = createZagLiveHook<MenuHookState, Menu>({
     };
 
     const menu = new Menu(el, {
-      id: el.id.replace(/^menu:/, ""),
-      closeOnSelect: getBoolean(el, "closeOnSelect"),
-      loopFocus: getBoolean(el, "loopFocus"),
-      typeahead: getBoolean(el, "typeahead"),
-      composite: getBoolean(el, "composite"),
-      defaultHighlightedValue: getString(el, "defaultHighlightedValue"),
-      dir: getDir(el),
-      positioning: readPositioningOptions(el),
+      ...menuLayoutProps(el),
       onSelect: buildOnSelect(),
       onOpenChange: (details: OpenChangeDetails) => {
         notifyChange({
@@ -123,7 +119,7 @@ const MenuHook = createZagLiveHook<MenuHookState, Menu>({
     });
 
     const nestedMenuElements = el.querySelectorAll<HTMLElement>(
-      '[data-scope="menu"][data-nested="menu"]'
+      '[phx-hook="Menu"][data-nested="menu"]'
     );
 
     const menuByHookId = new Map<string, Menu>();
@@ -134,13 +130,7 @@ const MenuHook = createZagLiveHook<MenuHookState, Menu>({
       if (!hookId) return;
 
       const nestedMenu = new Menu(nestedEl, {
-        id: hookId.replace(/^menu:/, ""),
-        dir: getDir(nestedEl),
-        closeOnSelect: getBoolean(nestedEl, "closeOnSelect"),
-        loopFocus: getBoolean(nestedEl, "loopFocus"),
-        typeahead: getBoolean(nestedEl, "typeahead"),
-        composite: getBoolean(nestedEl, "composite"),
-        positioning: readPositioningOptions(nestedEl),
+        ...menuLayoutProps(nestedEl),
         onSelect: buildOnSelect(),
       });
 
@@ -176,17 +166,9 @@ const MenuHook = createZagLiveHook<MenuHookState, Menu>({
       if (menu.api.open !== open) menu.api.setOpen(open);
     });
 
-    server.add("menu_set_open", (payload: { open: boolean }) => {
+    server.add("corex:menu:set-open", (payload: { open: boolean }) => {
       if (!menuSetOpenMatches(el.id, payload)) return;
       menu.api.setOpen(payload.open);
-    });
-
-    server.add("menu_open", (payload: unknown) => {
-      if (!menuSetOpenMatches(el.id, payload)) return;
-      hook.pushEvent("menu_open_response", {
-        id: readPayloadId(payload),
-        open: menu.api.open,
-      });
     });
 
     return menu;

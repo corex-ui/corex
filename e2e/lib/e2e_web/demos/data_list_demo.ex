@@ -163,62 +163,6 @@ defmodule E2eWeb.Demos.DataListDemo do
     """
   end
 
-  def styling_variant_code do
-    ~S"""
-    <.data_list class="data-list" items={styling_items()} />
-    <.data_list class="data-list ui-solid" items={styling_items()} />
-
-    """
-  end
-
-  def styling_variant_example(assigns) do
-    _ = assigns
-
-    ~H"""
-    <div class="flex flex-col gap-space-lg w-full max-w-md">
-      <.data_list id="data-list-style-variant-subtle" class="data-list" items={styling_items()} />
-      <.data_list
-        id="data-list-style-variant-solid"
-        class="data-list ui-solid"
-        items={styling_items()}
-      />
-    </div>
-    """
-  end
-
-  def styling_variant_matrix_code do
-    for semantic <- DemoScales.styling_semantic_axis_steps("data-list"),
-        variant <- DemoScales.styling_variant_axis_steps("data-list") do
-      class = DemoScales.join_matrix_modifiers("data-list", semantic.modifier, variant.modifier)
-
-      """
-      <.data_list class="#{class}" items={styling_items()} />
-      """
-    end
-    |> DemoScales.join_code()
-  end
-
-  def styling_variant_matrix_example(assigns) do
-    assigns =
-      assigns
-      |> assign(:matrix_semantics, DemoScales.styling_semantic_axis_steps("data-list"))
-      |> assign(:matrix_variants, DemoScales.styling_variant_axis_steps("data-list"))
-
-    ~H"""
-    <div class="w-full overflow-x-auto scrollbar scrollbar--sm">
-      <div class="grid grid-cols-4 gap-space items-start min-w-max">
-        <div :for={semantic <- @matrix_semantics} class="contents">
-          <.data_list
-            :for={variant <- @matrix_variants}
-            class={DemoScales.join_matrix_modifiers("data-list", semantic.modifier, variant.modifier)}
-            items={styling_items()}
-          />
-        </div>
-      </div>
-    </div>
-    """
-  end
-
   def styling_size_code do
     ~S"""
     <.data_list

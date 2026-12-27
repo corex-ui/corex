@@ -1,28 +1,6 @@
 defmodule E2eWeb.Demos.ToastDemo do
   use E2eWeb, :html
 
-  def layout_flash_code do
-    ~S"""
-    <.toast_group id="layout-toast" flash={@flash} class="toast">
-      <:loading>
-        <.heroicon name="hero-arrow-path" />
-      </:loading>
-    </.toast_group>
-    """
-  end
-
-  def flash_defaults_code do
-    ~S"""
-    <.toast_group
-      id="layout-toast"
-      class="toast"
-      flash={@flash}
-      flash_info={%{title: "Success", type: :success, duration: 5000}}
-      flash_error={%{title: "Error", type: :error, duration: :infinity}}
-    />
-    """
-  end
-
   def api_client_binding_code do
     ~S"""
     <div class="flex flex-wrap items-center gap-space">
@@ -710,7 +688,8 @@ defmodule E2eWeb.Demos.ToastDemo do
          action: %{
            label: "Same page",
            class: "button ui-accent ui-size-sm",
-           js: JS.patch(~p"/toast/anatomy")
+           to: ~p"/toast/anatomy",
+           mode: :patch
          }
        )}
     end
@@ -744,7 +723,7 @@ defmodule E2eWeb.Demos.ToastDemo do
          action: %{
            label: "Dismiss",
            class: "button ui-accent ui-size-sm",
-           js: Corex.Toast.dismiss("layout-toast", "toast-anatomy-dismiss")
+           dismiss: true
          }
        )}
     end
@@ -785,7 +764,8 @@ defmodule E2eWeb.Demos.ToastDemo do
          action: %{
            label: label,
            class: "button ui-accent ui-size-sm",
-           js: JS.patch(~p"/toast/anatomy")
+           to: ~p"/toast/anatomy",
+           mode: :patch
          }
        )}
     end

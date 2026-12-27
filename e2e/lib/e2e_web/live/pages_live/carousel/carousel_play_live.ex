@@ -227,9 +227,9 @@ defmodule E2eWeb.CarouselPlayLive do
             padding={if(@padding_px, do: "#{@padding_px}px", else: nil)}
             class="carousel w-full"
           >
-            <:prev_trigger>
+            <:previous_trigger>
               <.heroicon name={if(@vertical?, do: "hero-arrow-up", else: "hero-arrow-left")} />
-            </:prev_trigger>
+            </:previous_trigger>
             <:next_trigger>
               <.heroicon name={if(@vertical?, do: "hero-arrow-down", else: "hero-arrow-right")} />
             </:next_trigger>

@@ -10,21 +10,21 @@ defmodule Corex.FileUploadTest do
   describe "file_upload/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_file_upload_minimal/1, [])
-      assert html =~ ~r/data-scope="file-upload"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-file-upload-/
+      assert html =~ ~r/data-file-upload-root/
     end
 
     test "renders with label slot" do
       html = render_component(&CorexTest.ComponentHelpers.render_file_upload_full/1, [])
-      assert html =~ ~r/data-scope="file-upload"/
+      assert html =~ ~r/data-file-upload-/
       assert html =~ "Attachment"
     end
 
     test "renders with field" do
       html = render_component(&CorexTest.ComponentHelpers.render_file_upload_with_field/1, [])
-      assert html =~ ~r/data-scope="file-upload"/
+      assert html =~ ~r/data-file-upload-/
       assert html =~ ~r/name="user\[avatar\]"/
-      assert html =~ ~r/data-part="hidden-input-sentinel"/
+      assert html =~ ~r/data-file-upload-hidden-input-sentinel/
     end
 
     test "renders :close slot as item-delete template" do
@@ -55,8 +55,8 @@ defmodule Corex.FileUploadTest do
         )
 
       assert html =~ "is required"
-      assert html =~ ~S(data-part="dropzone")
-      assert html =~ ~S(data-part="trigger")
+      assert html =~ ~S(data-file-upload-dropzone)
+      assert html =~ ~S(data-file-upload-trigger)
     end
 
     test "renders custom dropzone and open slots" do
@@ -122,9 +122,9 @@ defmodule Corex.FileUploadTest do
     test "returns root attributes" do
       assigns = %{id: "test-up", dir: "ltr"}
       result = Connect.root(assigns)
-      assert result["id"] == "file:test-up"
-      assert result["data-scope"] == "file-upload"
-      assert result["data-part"] == "root"
+      assert result["id"] == "test-up:root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-file-upload-root"] != nil
     end
   end
 
@@ -132,7 +132,7 @@ defmodule Corex.FileUploadTest do
     test "returns hidden file input attributes" do
       assigns = %{id: "test-up", disabled: false, name: "user[avatar]", form: "f1"}
       result = Connect.hidden_input(assigns)
-      assert result["id"] == "file:test-up:input"
+      assert result["id"] == "test-up:input"
       assert result["type"] == "file"
       assert result["tabindex"] == -1
       assert result["aria-hidden"] == true
@@ -148,7 +148,7 @@ defmodule Corex.FileUploadTest do
       result = Connect.item_group(assigns)
       assert result["data-file-type"] == "accepted"
       assert result["data-type"] == "accepted"
-      assert result["data-part"] == "item-group"
+      assert result["data-file-upload-item-group"] != nil
       assert result["dir"] == "ltr"
       refute Map.has_key?(result, "data-disabled")
     end
@@ -165,8 +165,8 @@ defmodule Corex.FileUploadTest do
       assigns = %{id: "test-up", name: "user[avatar]", form: "f1"}
       result = Connect.input_sentinel(assigns)
       assert result["type"] == "hidden"
-      assert result["id"] == "file:test-up:sentinel"
-      assert result["data-part"] == "hidden-input-sentinel"
+      assert result["id"] == "test-up:sentinel"
+      assert result["data-file-upload-hidden-input-sentinel"] != nil
       assert result["name"] == "user[avatar]"
       assert result["form"] == "f1"
     end

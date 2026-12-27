@@ -16,9 +16,9 @@ describe("createHookHandleEventRegistry", () => {
 
     const registry = createHookHandleEventRegistry(hook);
     const fn = vi.fn();
-    registry.add("carousel_play", fn);
+    registry.add("corex:carousel:play", fn);
 
-    expect(hook.handleEvent).toHaveBeenCalledWith("carousel_play", fn);
+    expect(hook.handleEvent).toHaveBeenCalledWith("corex:carousel:play", fn);
     registry.teardown();
     expect(hook.removeHandleEvent).toHaveBeenCalledTimes(refs.length);
   });

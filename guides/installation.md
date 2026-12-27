@@ -13,11 +13,12 @@
 - **Truly unstyled.** Bring your own CSS or opt into Corex Design tokens, themes and modes.
 - **Accessible by default.** Keyboard, focus and ARIA wired in by Zag.js state machines.
 
-With `{:corex, "~> 0.2.0"}`, patch releases stay backward compatible within 0.2.x. See [Updating Corex](update.html).
+With `{:corex, "~> 0.3.0"}`, patch releases stay backward compatible within 0.2.x. See [Updating Corex](update.html).
 
 ## Requirements
 
 - **Elixir** `~> 1.17`
+- **Phoenix LiveView** `~> 1.2`
 
 ## Packages
 

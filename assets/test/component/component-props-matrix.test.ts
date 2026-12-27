@@ -12,7 +12,6 @@ import {
 import { collapseStartIndex, computeItemHidden } from "../../components/timer";
 import { actionClassTokens } from "../../components/toast";
 import { zagFileId, fileKeyFor } from "../../components/file-upload";
-import { tabsDomIds } from "../../components/tabs";
 import { dialogInitialAriaLabel } from "../../components/dialog";
 import { uniquePaginationTranslations, buildGetPageUrl } from "../../components/pagination";
 import { el } from "../helpers/dom";
@@ -28,15 +27,17 @@ describe("date-picker translations matrix", () => {
 });
 
 describe("tags-input translations matrix", () => {
-  it.each([[{ deleteTagTriggerLabel: "Remove %{tag}" }], [{}]] as const)("buildZag %#", (map) => {
+  it.each([[{ removeTagTriggerLabel: "Remove %{tag}" }], [{}]] as const)("buildZag %#", (map) => {
     const t = buildZagTagsInputTranslations(map);
-    expect(t.deleteTagTriggerLabel?.("x")).toContain("x");
+    expect(t.removeTagTriggerLabel?.("x")).toContain("x");
   });
 
   it("resolve from dataset", () => {
     const node = document.createElement("div");
-    node.dataset.translation = JSON.stringify({ deleteTagTriggerLabel: "Del %{tag}" });
-    expect(resolveZagTagsInputTranslations(node).translations.deleteTagTriggerLabel?.("a")).toBe(
+    node.dataset.translation = JSON.stringify({
+      removeTagTriggerLabel: "Del %{tag}",
+    });
+    expect(resolveZagTagsInputTranslations(node).translations.removeTagTriggerLabel?.("a")).toBe(
       "Del a"
     );
   });
@@ -89,17 +90,9 @@ describe("file-upload keys matrix", () => {
   });
 });
 
-describe("tabsDomIds matrix", () => {
-  it.each(["a", "profile", "settings-panel"] as const)("prefix %s", (id) => {
-    const ids = tabsDomIds(id);
-    expect(ids.root).toContain(id);
-    expect(ids.trigger("home")).toContain("home");
-  });
-});
-
 describe("dialog aria matrix", () => {
   it.each([
-    ['<h2 data-scope="dialog" data-part="title">T</h2>', undefined],
+    ["<h2 data-dialog-title>T</h2>", undefined],
     ["", "Fallback"],
     ["", undefined],
   ] as const)("%#", (html, defaultLabel) => {

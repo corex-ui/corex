@@ -43,7 +43,7 @@ defmodule E2eWeb.AdminLive.Show do
             modal
             close_on_interact_outside={false}
             initial_focus={"admin-delete-#{@admin.id}-cancel"}
-            final_focus={"dialog:admin-delete-#{@admin.id}:trigger"}
+            final_focus={"admin-delete-#{@admin.id}:trigger"}
           >
             <:trigger
               class="button ui-alert ui-trigger--square"

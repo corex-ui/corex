@@ -26,7 +26,7 @@ Replace `my_app` with your OTP app name.
 ### 1. Dependency
 
 ```elixir
-{:corex, "~> 0.2.0"}
+{:corex, "~> 0.3.0"}
 ```
 
 ### 2. Esbuild ESM splitting
@@ -96,7 +96,7 @@ mix compile && mix assets.build
 
 ## Design assets
 
-Add `{:corex_design, "~> 0.2", runtime: false}`, configure `config :corex_design`, add `/assets/corex/` to `.gitignore`, then:
+Add `{:corex_design, "~> 0.3", runtime: false}`, configure `config :corex_design`, add `/assets/corex/` to `.gitignore`, then:
 
 ```sh
 mix corex.design.build
@@ -120,7 +120,7 @@ When using mode/theme/lang pickers, include `toggle` and `select` in `components
 ## MCP (dev only)
 
 ```elixir
-{:corex_mcp, "~> 0.2", only: [:dev, :test]}
+{:corex_mcp, "~> 0.3", only: [:dev, :test]}
 ```
 
 ```elixir

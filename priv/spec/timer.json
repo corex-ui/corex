@@ -1,0 +1,133 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "timer",
+  "package": "@zag-js/timer",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-timer-root": "props"
+      },
+      "id": "{{id}}:root"
+    },
+    "area": {
+      "attrs": {
+        "aria-atomic": "state",
+        "aria-label": "structure",
+        "data-timer-area": "props",
+        "id": "structure",
+        "role": "structure"
+      },
+      "paint": {
+        "role": "timer"
+      },
+      "id": "{{id}}:area"
+    },
+    "control": {
+      "attrs": {
+        "data-timer-control": "props"
+      },
+      "id": "{{id}}:control"
+    },
+    "item": {
+      "attrs": {
+        "data-timer-item": "props",
+        "data-type": "props",
+        "style": "state"
+      },
+      "id": "{{id}}:item:{{type}}"
+    },
+    "itemValue": {
+      "attrs": {
+        "data-timer-item-value": "props",
+        "data-type": "props"
+      },
+      "id": "{{id}}:item-value:{{type}}"
+    },
+    "itemLabel": {
+      "attrs": {
+        "data-timer-item-label": "props",
+        "data-type": "props"
+      },
+      "id": "{{id}}:item-label:{{type}}"
+    },
+    "actionTrigger": {
+      "attrs": {
+        "data-timer-action-trigger": "props",
+        "hidden": "state",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:action-trigger"
+    },
+    "separator": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-timer-separator": "props"
+      },
+      "id": "{{id}}:separator"
+    }
+  },
+  "props": {
+    "autoStart": {
+      "attr": "autoStart",
+      "kind": "boolean",
+      "assign": "auto_start",
+      "default": false
+    },
+    "countdown": {
+      "attr": "countdown",
+      "kind": "boolean",
+      "assign": "countdown",
+      "default": false
+    },
+    "interval": {
+      "attr": "interval",
+      "kind": "number",
+      "assign": "interval",
+      "default": 0
+    },
+    "startMs": {
+      "attr": "startMs",
+      "kind": "number",
+      "assign": "start_ms",
+      "default": 0
+    },
+    "targetMs": {
+      "attr": "targetMs",
+      "kind": "number",
+      "assign": "target_ms",
+      "default": 0
+    }
+  },
+  "commands": {
+    "start": {
+      "api": "start",
+      "payload": []
+    },
+    "pause": {
+      "api": "pause",
+      "payload": []
+    },
+    "resume": {
+      "api": "resume",
+      "payload": []
+    },
+    "reset": {
+      "api": "reset",
+      "payload": []
+    },
+    "restart": {
+      "api": "restart",
+      "payload": []
+    },
+    "state": {
+      "query": [
+        "time",
+        "running"
+      ]
+    }
+  }
+}

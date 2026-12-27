@@ -7,17 +7,17 @@
  max-width: var(--container-3xs);
  }
 
- .editable[data-loading] [data-scope="editable"][data-part="root"] {
+ .editable[data-loading] [data-editable-root] {
  @apply ui-loading;
  }
 
- .editable [data-scope="editable"][data-part="root"] {
+ .editable [data-editable-root] {
  width: 100%;
  min-width: 0;
  position: relative;
  }
 
- .editable [data-scope="editable"][data-part="control"] {
+ .editable [data-editable-control] {
  display: flex;
  flex-direction: row;
  gap: var(--spacing-space);
@@ -30,13 +30,13 @@
  overflow: hidden;
  }
 
- .editable[data-readonly] [data-scope="editable"][data-part="control"],
- .editable [data-scope="editable"][data-part="control"][data-readonly] {
+ .editable[data-readonly] [data-editable-control],
+ .editable [data-editable-control][data-readonly] {
  @apply ui-readonly;
  padding-inline-end: var(--spacing-space);
  }
 
- .editable [data-scope="editable"][data-part="area"] {
+ .editable [data-editable-area] {
  display: flex;
  flex: 1 1 0%;
  min-width: 0;
@@ -54,18 +54,18 @@
  position: relative;
  }
 
- .editable [data-scope="editable"][data-part="area"][data-readonly],
- .editable [data-scope="editable"][data-part="input"][data-readonly] {
+ .editable [data-editable-area][data-readonly],
+ .editable [data-editable-input][data-readonly] {
  padding-inline-end: var(--spacing-space);
  }
 
- .editable [data-scope="editable"][data-part="area"]:focus,
- .editable [data-scope="editable"][data-part="area"]:focus-within {
+ .editable [data-editable-area]:focus,
+ .editable [data-editable-area]:focus-within {
  outline: none;
  box-shadow: none;
  }
 
- .editable [data-scope="editable"][data-part="input"] {
+ .editable [data-editable-input] {
  flex: 1 1 0%;
  min-width: 0;
  width: 100%;
@@ -78,7 +78,7 @@
  white-space: nowrap;
  }
 
- .editable [data-scope="editable"][data-part="preview"] {
+ .editable [data-editable-preview] {
  flex: 1 1 0%;
  min-width: 0;
  width: 100%;
@@ -89,14 +89,14 @@
  white-space: nowrap;
  }
 
- .editable[data-invalid] [data-scope="editable"][data-part="control"],
- .editable[data-invalid] [data-scope="editable"][data-part="area"],
- .editable[data-invalid] [data-scope="editable"][data-part="preview"],
- .editable [data-scope="editable"][data-part="input"][data-invalid] {
+ .editable[data-invalid] [data-editable-control],
+ .editable[data-invalid] [data-editable-area],
+ .editable[data-invalid] [data-editable-preview],
+ .editable [data-editable-input][data-invalid] {
  box-shadow: inset 0 0 0 var(--ring-width) var(--color-alert);
  }
 
- .editable [data-part="triggers"] {
+ .editable [data-editable-triggers] {
  display: inline-flex;
  align-items: center;
  justify-content: center;
@@ -108,7 +108,7 @@
  gap: var(--spacing-space-sm);
  }
 
- .editable [data-scope="editable"][data-part="edit-trigger"] {
+ .editable [data-editable-edit-trigger] {
  aspect-ratio: 1 / 1;
  padding: 0;
  justify-content: center;
@@ -123,7 +123,7 @@
  min-height: calc(var(--ctl-size, var(--spacing-size)) * 0.6);
  max-height: calc(var(--ctl-size, var(--spacing-size)) * 0.6);
  }
- .editable [data-scope="editable"][data-part="cancel-trigger"] {
+ .editable [data-editable-cancel-trigger] {
  aspect-ratio: 1 / 1;
  padding: 0;
  justify-content: center;
@@ -138,7 +138,7 @@
  min-height: calc(var(--ctl-size, var(--spacing-size)) * 0.6);
  max-height: calc(var(--ctl-size, var(--spacing-size)) * 0.6);
  }
- .editable [data-scope="editable"][data-part="submit-trigger"] {
+ .editable [data-editable-submit-trigger] {
  aspect-ratio: 1 / 1;
  padding: 0;
  justify-content: center;
@@ -154,7 +154,7 @@
  max-height: calc(var(--ctl-size, var(--spacing-size)) * 0.6);
  }
 
- .editable [data-scope="editable"][data-part="cancel-trigger"] {
+ .editable [data-editable-cancel-trigger] {
  /* Semantic always alert; soft (default) chrome only — ignore host variant. */
  --ctl-fill: var(--color-alert);
  --ctl-fill-hover: var(--color-alert-hover);
@@ -171,7 +171,7 @@
  color: var(--ctl-ink);
  }
 
- .editable [data-scope="editable"][data-part="submit-trigger"] {
+ .editable [data-editable-submit-trigger] {
  /* Semantic always success; soft (default) chrome only — ignore host variant. */
  --ctl-fill: var(--color-success);
  --ctl-fill-hover: var(--color-success-hover);

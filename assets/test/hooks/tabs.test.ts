@@ -18,7 +18,10 @@ describe("tabsValueChangePayload", () => {
   it("maps tab value", () => {
     const el = document.createElement("div");
     el.id = "tabs";
-    expect(tabsValueChangePayload(el, { value: "home" })).toEqual({ id: "tabs", value: "home" });
+    expect(tabsValueChangePayload(el, { value: "home", activationDirection: "right" })).toEqual({
+      id: "tabs",
+      value: "home",
+    });
   });
 
   it("maps missing value to null", () => {

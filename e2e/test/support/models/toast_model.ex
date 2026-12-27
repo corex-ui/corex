@@ -17,7 +17,7 @@ defmodule E2eWeb.ToastModel do
         """
         var host = document.getElementById('layout-toast');
         if (!host) return 0;
-        return host.querySelectorAll('[data-scope="toast"]').length;
+        return host.querySelectorAll('[data-toast-root]').length;
         """,
         [],
         fn value -> Process.put(key, value) end
@@ -32,7 +32,7 @@ defmodule E2eWeb.ToastModel do
   def assert_toast_visible(session) do
     wait_for_has(
       session,
-      css(~S|#layout-toast [data-scope="toast"]|, minimum: 1, visible: :any),
+      css(~S|#layout-toast [data-toast-root]|, minimum: 1, visible: :any),
       timeout: 8_000
     )
   end
@@ -63,7 +63,7 @@ defmodule E2eWeb.ToastModel do
         session,
         """
         var group = document.querySelector(
-          '#layout-toast [data-scope="toast"][data-part="group"]'
+          '#layout-toast [data-toast-group]'
         );
         if (!group) return false;
         group.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
@@ -81,7 +81,7 @@ defmodule E2eWeb.ToastModel do
     wait_for_has(
       session,
       css(
-        ~S|#layout-toast [data-scope="toast"][data-part="root"][data-state="open"] [data-part="close-trigger"]|,
+        ~S|#layout-toast [data-toast-root][data-state="open"] [data-toast-close-trigger]|,
         minimum: 1,
         visible: :any
       ),
@@ -95,9 +95,9 @@ defmodule E2eWeb.ToastModel do
         var host = document.getElementById('layout-toast');
         if (!host) return false;
         var root = host.querySelector(
-          '[data-scope="toast"][data-part="root"][data-state="open"]'
+          '[data-toast-root][data-state="open"]'
         );
-        var btn = root && root.querySelector('[data-part="close-trigger"]');
+        var btn = root && root.querySelector('[data-toast-close-trigger]');
         if (!btn) return false;
         btn.click();
         return true;
@@ -116,7 +116,7 @@ defmodule E2eWeb.ToastModel do
         """
         var host = document.getElementById('layout-toast');
         if (!host) return 0;
-        return host.querySelectorAll('[data-scope="toast"][data-part="root"]').length;
+        return host.querySelectorAll('[data-toast-root]').length;
         """,
         [],
         fn value -> Process.put(key, value) end
@@ -155,7 +155,7 @@ defmodule E2eWeb.ToastModel do
   def has_close_trigger?(session) do
     has?(
       session,
-      css(~S|#layout-toast [data-scope="toast"] [data-part="close-trigger"]|, visible: :any)
+      css(~S|#layout-toast [data-toast-root] [data-toast-close-trigger]|, visible: :any)
     )
   end
 

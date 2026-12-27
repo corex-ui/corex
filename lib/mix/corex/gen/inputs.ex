@@ -136,9 +136,9 @@ defmodule Mix.Corex.Gen.Inputs do
       <:trigger>
         <.heroicon name="hero-calendar" class="icon" />
       </:trigger>
-      <:prev_trigger>
+      <:previous_trigger>
         <.heroicon name="hero-chevron-left" class="icon" />
-      </:prev_trigger>
+      </:previous_trigger>
       <:next_trigger>
         <.heroicon name="hero-chevron-right" class="icon" />
       </:next_trigger>
@@ -157,7 +157,6 @@ defmodule Mix.Corex.Gen.Inputs do
     <.select
       field={#{field_prefix}[#{inspect(key)}]}
       class="select"
-      controlled
       multiple
       deselectable
       close_on_select={false}
@@ -181,7 +180,6 @@ defmodule Mix.Corex.Gen.Inputs do
     <.select
       field={#{field_prefix}[#{inspect(key)}]}
       class="select"
-      controlled
       items={
         Enum.map(Ecto.Enum.values(#{inspect(schema.module)}, #{inspect(key)}), fn v ->
           %{value: v, label: Phoenix.Naming.humanize(to_string(v))}

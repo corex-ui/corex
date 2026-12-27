@@ -1,147 +1,111 @@
 defmodule Corex.Checkbox.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
+
+  use Corex.Spec.Ignore,
+    scope: "checkbox",
+    parts: [
+      :root,
+      :hidden_input,
+      :control,
+      :label,
+      :indicator,
+      indeterminate:
+        {"{{id}}:indeterminate",
+         [
+           "hidden",
+           "data-state",
+           "dir",
+           "id",
+           "data-active",
+           "data-focus",
+           "data-focus-visible",
+           "data-hover",
+           "data-disabled",
+           "data-readonly",
+           "data-invalid",
+           "data-required"
+         ]}
+    ]
 
   import Corex.Checkable.Helpers, only: [visual_state: 1]
 
-  alias Corex.Selectors
-
-  alias Corex.Checkbox.Anatomy.{
-    Control,
-    HiddenInput,
-    Indeterminate,
-    Indicator,
-    Label,
-    Props,
-    Root
-  }
+  alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.Checkable.Connect, as: CheckableConnect
+  alias Corex.Checkbox.Props
 
-  alias Phoenix.LiveView.JS
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+  def props(assigns) when is_map(assigns), do: CheckableConnect.props(assigns, "checkbox")
 
-  @spec props(Props.t()) :: map()
-  def props(%Props{} = assigns), do: CheckableConnect.props(assigns, "checkbox")
-
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
-    state = visual_state(assigns.checked)
+    state = visual_state(Map.get(assigns, :checked))
     orientation = Map.get(assigns, :orientation, "horizontal")
 
-    %{
-      "data-scope" => "checkbox",
-      "data-part" => "root",
+    Connect.part("checkbox", :root, assigns, %{
       "data-orientation" => orientation,
-      "id" => "checkbox:#{assigns.id}",
-      "htmlFor" => "checkbox:#{assigns.id}:input",
-      "for" => "checkbox:#{assigns.id}:input",
+      "htmlFor" => Spec.id("checkbox", :hidden_input, assigns),
+      "for" => Spec.id("checkbox", :hidden_input, assigns),
       "data-state" => state,
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
-    }
-    |> put_dir_attr(assigns.dir)
+    })
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("checkbox:#{assigns.id}")
-    )
-  end
-
-  @spec hidden_input(HiddenInput.t()) :: map()
+  @spec hidden_input(map()) :: map()
   def hidden_input(assigns) do
     CheckableConnect.hidden_input(assigns, "checkbox", input_value: "true")
   end
 
-  def ignore_hidden_input(assigns) do
-    JS.ignore_attributes(HiddenInput.ignored_attrs(),
-      to: Selectors.css_id("checkbox:#{assigns.id}:input")
-    )
-  end
-
-  @spec control(Control.t()) :: map()
+  @spec control(map()) :: map()
   def control(assigns) do
-    state = visual_state(assigns.checked)
+    state = visual_state(Map.get(assigns, :checked))
     orientation = Map.get(assigns, :orientation, "horizontal")
 
-    %{
-      "data-scope" => "checkbox",
-      "data-part" => "control",
+    Connect.part("checkbox", :control, assigns, %{
       "data-orientation" => orientation,
       "aria-hidden" => "true",
-      "id" => "checkbox:#{assigns.id}:control",
       "data-state" => state
-    }
-    |> put_dir_attr(assigns.dir)
+    })
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  def ignore_control(assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("checkbox:#{assigns.id}:control")
-    )
-  end
-
-  @spec label(Label.t()) :: map()
+  @spec label(map()) :: map()
   def label(assigns) do
-    state = visual_state(assigns.checked)
+    state = visual_state(Map.get(assigns, :checked))
     orientation = Map.get(assigns, :orientation, "horizontal")
 
-    %{
-      "data-scope" => "checkbox",
-      "data-part" => "label",
+    Connect.part("checkbox", :label, assigns, %{
       "data-orientation" => orientation,
-      "id" => "checkbox:#{assigns.id}:label",
       "data-state" => state
-    }
-    |> put_dir_attr(assigns.dir)
+    })
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("checkbox:#{assigns.id}:label")
-    )
-  end
-
-  @spec indicator(Indicator.t()) :: map()
+  @spec indicator(map()) :: map()
   def indicator(assigns) do
-    state = visual_state(assigns.checked)
+    state = visual_state(Map.get(assigns, :checked))
     orientation = Map.get(assigns, :orientation, "horizontal")
 
-    %{
-      "data-scope" => "checkbox",
-      "data-part" => "indicator",
+    Connect.part("checkbox", :indicator, assigns, %{
       "data-orientation" => orientation,
-      "id" => "checkbox:#{assigns.id}:indicator",
       "data-state" => state
-    }
-    |> put_dir_attr(assigns.dir)
+    })
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 
-  def ignore_indicator(assigns) do
-    JS.ignore_attributes(Indicator.ignored_attrs(),
-      to: Selectors.css_id("checkbox:#{assigns.id}:indicator")
-    )
-  end
-
-  @spec indeterminate(Indeterminate.t()) :: map()
+  @spec indeterminate(map()) :: map()
   def indeterminate(assigns) do
-    state = visual_state(assigns.checked)
+    state = visual_state(Map.get(assigns, :checked))
     orientation = Map.get(assigns, :orientation, "horizontal")
 
-    %{
-      "data-scope" => "checkbox",
-      "data-part" => "indeterminate",
+    Connect.part("checkbox", :indeterminate, assigns, %{
       "data-orientation" => orientation,
-      "id" => "checkbox:#{assigns.id}:indeterminate",
       "data-state" => state
-    }
-    |> put_dir_attr(assigns.dir)
-  end
-
-  def ignore_indeterminate(assigns) do
-    JS.ignore_attributes(Indeterminate.ignored_attrs(),
-      to: Selectors.css_id("checkbox:#{assigns.id}:indeterminate")
-    )
+    })
+    |> put_dir_attr(Map.get(assigns, :dir))
   end
 end

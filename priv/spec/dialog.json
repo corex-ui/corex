@@ -1,0 +1,142 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "dialog",
+  "package": "@zag-js/dialog",
+  "generated": true,
+  "parts": {
+    "trigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-expanded": "state",
+        "aria-haspopup": "structure",
+        "data-dialog-trigger": "props",
+        "data-state": "state",
+        "data-value": "props",
+        "dir": "structure",
+        "id": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "aria-expanded": "false",
+        "aria-haspopup": "dialog",
+        "type": "button"
+      },
+      "id": "{{id}}:trigger"
+    },
+    "backdrop": {
+      "attrs": {
+        "data-dialog-backdrop": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state",
+        "style": "state"
+      },
+      "id": "{{id}}:backdrop"
+    },
+    "positioner": {
+      "attrs": {
+        "data-dialog-positioner": "props",
+        "dir": "structure",
+        "style": "state"
+      },
+      "id": "{{id}}:positioner"
+    },
+    "content": {
+      "attrs": {
+        "aria-describedby": "structure",
+        "aria-label": "structure",
+        "aria-labelledby": "structure",
+        "aria-modal": "state",
+        "data-dialog-content": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "dialog"
+      },
+      "id": "{{id}}:content"
+    },
+    "title": {
+      "attrs": {
+        "data-dialog-title": "props",
+        "dir": "structure",
+        "id": "structure"
+      },
+      "id": "{{id}}:title"
+    },
+    "description": {
+      "attrs": {
+        "data-dialog-description": "props",
+        "dir": "structure",
+        "id": "structure"
+      },
+      "id": "{{id}}:description"
+    },
+    "closeTrigger": {
+      "attrs": {
+        "data-dialog-close-trigger": "props",
+        "dir": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:close-trigger"
+    }
+  },
+  "props": {
+    "aria-label": {
+      "attr": "aria-label",
+      "kind": "string",
+      "assign": "aria_label"
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "modal": {
+      "attr": "modal",
+      "kind": "string",
+      "assign": "modal"
+    },
+    "open": {
+      "attr": "open",
+      "kind": "boolean",
+      "assign": "open",
+      "defaultAttr": "defaultOpen",
+      "control": true,
+      "default": false
+    },
+    "parentId": {
+      "attr": "parentId",
+      "kind": "string",
+      "assign": "parent_id"
+    },
+    "role": {
+      "attr": "role",
+      "kind": "string",
+      "assign": "role"
+    },
+    "triggerValue": {
+      "attr": "triggerValue",
+      "kind": "string",
+      "assign": "trigger_value",
+      "defaultAttr": "defaultTriggerValue",
+      "control": true
+    }
+  },
+  "commands": {
+    "set_open": {
+      "api": "setOpen",
+      "payload": [
+        "open"
+      ]
+    }
+  }
+}

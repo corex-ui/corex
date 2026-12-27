@@ -11,7 +11,7 @@ defmodule Corex.MCP.ComponentDocs do
         case moduledoc_markdown(doc_blob, format, mod) do
           {:ok, docs} ->
             spec
-            |> Map.put(:docs, docs)
+            |> Map.put(:docs, append_component_guide(docs, spec))
             |> Map.put(:docs_note, nil)
             |> Map.put(:source_path, source_path)
             |> Map.put(:source_line, line)
@@ -72,6 +72,31 @@ defmodule Corex.MCP.ComponentDocs do
   end
 
   defp relative_source_path(_), do: nil
+
+  defp append_component_guide(docs, spec) do
+    id = spec[:id] || spec["id"]
+
+    case component_guide(id) do
+      {:ok, guide} -> docs <> "\n\n" <> guide
+      :error -> docs
+    end
+  end
+
+  defp component_guide(nil), do: :error
+
+  defp component_guide(id) do
+    slug = id |> to_string() |> String.replace("-", "_")
+    root = Path.expand(MCP.root())
+
+    candidates = [
+      Path.join([root, "guides", "components", "#{slug}.md"]),
+      Path.expand(Path.join(["..", "guides", "components", "#{slug}.md"]), root)
+    ]
+
+    Enum.find_value(candidates, :error, fn path ->
+      if File.regular?(path), do: {:ok, File.read!(path)}, else: nil
+    end)
+  end
 
   defp moduledoc_markdown(%{"en" => content}, "text/markdown", mod)
        when is_binary(content) do

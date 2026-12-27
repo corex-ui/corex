@@ -190,7 +190,7 @@ defmodule Corex.New.PatchesTest do
         Patches.patch_mix_exs(File.cwd!(), [])
         body = File.read!("mix.exs")
         assert body =~ "{:corex,"
-        assert body =~ ~r/\{:corex_mcp,\s*"~> 0.2",\s*only:\s*\[:dev,\s*:test\]\}/
+        assert body =~ ~r/\{:corex_mcp,\s*"~> 0.3",\s*only:\s*\[:dev,\s*:test\]\}/
 
         Patches.patch_mix_exs(File.cwd!(), [])
         body2 = File.read!("mix.exs")
@@ -206,6 +206,20 @@ defmodule Corex.New.PatchesTest do
         body = File.read!("mix.exs")
         assert body =~ "{:corex,"
         refute body =~ "{:corex_mcp,"
+      end)
+    end
+
+    test "raises phoenix_live_view to ~> 1.2" do
+      in_tmp(:patch_mix_exs_live_view, fn ->
+        File.write!("mix.exs", @stock_mix_exs)
+        Patches.patch_mix_exs(File.cwd!(), usage_rules: false)
+        body = File.read!("mix.exs")
+        assert body =~ ~s({:phoenix_live_view, "~> 1.2"})
+        refute body =~ ~s({:phoenix_live_view, "~> 1.1.0"})
+
+        Patches.patch_mix_exs(File.cwd!(), usage_rules: false)
+        body2 = File.read!("mix.exs")
+        assert length(String.split(body2, "{:phoenix_live_view,")) == 2
       end)
     end
 
@@ -408,7 +422,7 @@ defmodule Corex.New.PatchesTest do
 
         Patches.patch_mix_exs(File.cwd!(), design: true)
         body = File.read!("mix.exs")
-        assert body =~ ~r/\{:corex_design,\s*"~> 0.2",\s*runtime:\s*false\}/
+        assert body =~ ~r/\{:corex_design,\s*"~> 0.3",\s*runtime:\s*false\}/
         refute body =~ ~r/\{:corex_design,[^}]*only:\s*:dev\}/
 
         assert body =~
@@ -429,7 +443,7 @@ defmodule Corex.New.PatchesTest do
 
         Patches.patch_mix_exs(File.cwd!(), design: true, a11y: true)
         body = File.read!("mix.exs")
-        assert body =~ ~r/\{:corex_design,\s*"~> 0.2",\s*runtime:\s*false\}/
+        assert body =~ ~r/\{:corex_design,\s*"~> 0.3",\s*runtime:\s*false\}/
         refute body =~ ~r/\{:corex_design,[^}]*only:\s*:dev\}/
       end)
     end

@@ -2,7 +2,6 @@ defmodule Corex.PaginationTest do
   use CorexTest.ComponentCase, async: true
 
   alias Corex.Pagination
-  alias Corex.Pagination.Anatomy.{NextTrigger, PrevTrigger, SsrPageItem}
   alias Corex.Pagination.Connect
 
   describe "pagination/1" do
@@ -13,13 +12,13 @@ defmodule Corex.PaginationTest do
           page_size: 10
         )
 
-      assert html =~ ~r/data-scope="pagination"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-pagination-/
+      assert html =~ ~r/data-pagination-root/
       assert html =~ ~r/phx-hook="Pagination"/
-      assert html =~ ~r/data-part="item"/
+      assert html =~ ~r/data-pagination-item/
       assert html =~ ~r/data-pagination-part="page"/
-      assert html =~ "pagination:pagination-test:item:1"
-      assert html =~ "pagination:pagination-test:item:5"
+      assert html =~ "pagination-test:item:1"
+      assert html =~ "pagination-test:item:5"
     end
 
     test "marks current page on the server" do
@@ -30,7 +29,7 @@ defmodule Corex.PaginationTest do
           page: 3
         )
 
-      assert html =~ ~r/data-part="item"[^>]*data-selected/
+      assert html =~ ~r/data-pagination-item[^>]*data-selected/
       assert html =~ ~r/aria-current="page"/
     end
 
@@ -38,7 +37,7 @@ defmodule Corex.PaginationTest do
       html =
         render_component(&CorexTest.ComponentHelpers.render_pagination/1, count: 5, page_size: 10)
 
-      refute html =~ ~r/data-scope="pagination"/
+      refute html =~ ~r/data-pagination-/
     end
 
     test "link mode with patch redirect emits phx-link on navigable anchors" do
@@ -50,16 +49,16 @@ defmodule Corex.PaginationTest do
 
       assert html =~ ~S(data-phx-link="patch")
       assert html =~ ~S(data-phx-link-state="push")
-      assert html =~ ~S(data-part="prev-trigger")
-      assert html =~ ~S(data-part="next-trigger")
-      assert html =~ ~S(data-part="item")
+      assert html =~ ~S(data-pagination-previous-trigger)
+      assert html =~ ~S(data-pagination-next-trigger)
+      assert html =~ ~S(data-pagination-item)
     end
   end
 
   describe "Connect link redirect attrs" do
     test "prev_trigger with patch redirect" do
       attrs =
-        Connect.prev_trigger(%PrevTrigger{
+        Connect.previous_trigger(%{
           id: "p1",
           dir: "ltr",
           disabled: false,
@@ -73,9 +72,9 @@ defmodule Corex.PaginationTest do
       assert attrs["data-phx-link-state"] == "push"
     end
 
-    test "prev_trigger disabled link omits aria-label" do
+    test "prev_trigger disabled link keeps aria-label" do
       attrs =
-        Connect.prev_trigger(%PrevTrigger{
+        Connect.previous_trigger(%{
           id: "p1",
           dir: "ltr",
           disabled: true,
@@ -85,13 +84,13 @@ defmodule Corex.PaginationTest do
           tag: "link"
         })
 
-      refute Map.has_key?(attrs, "aria-label")
+      assert attrs["aria-label"] == "Previous"
       assert attrs["data-disabled"] == ""
     end
 
-    test "next_trigger disabled link omits aria-label" do
+    test "next_trigger disabled link keeps aria-label" do
       attrs =
-        Connect.next_trigger(%NextTrigger{
+        Connect.next_trigger(%{
           id: "p1",
           dir: "ltr",
           disabled: true,
@@ -101,13 +100,13 @@ defmodule Corex.PaginationTest do
           tag: "link"
         })
 
-      refute Map.has_key?(attrs, "aria-label")
+      assert attrs["aria-label"] == "Next"
       assert attrs["data-disabled"] == ""
     end
 
     test "root aria-label is unique per id" do
       attrs =
-        Connect.root(%Corex.Pagination.Anatomy.Root{
+        Connect.root(%{
           id: "results",
           dir: "ltr",
           aria_label: "Pagination"
@@ -118,7 +117,7 @@ defmodule Corex.PaginationTest do
 
     test "next_trigger with navigate redirect" do
       attrs =
-        Connect.next_trigger(%NextTrigger{
+        Connect.next_trigger(%{
           id: "p1",
           dir: "ltr",
           disabled: false,
@@ -134,7 +133,7 @@ defmodule Corex.PaginationTest do
 
     test "ssr_page_item with href redirect has no phx-link" do
       attrs =
-        Connect.ssr_page_item(%SsrPageItem{
+        Connect.ssr_page_item(%{
           id: "p1",
           dir: "ltr",
           page: 2,
@@ -153,57 +152,49 @@ defmodule Corex.PaginationTest do
   describe "Connect.props/1" do
     test "controlled page uses data-page not data-default-page" do
       props =
-        Connect.props(%Corex.Pagination.Anatomy.Props{
+        Connect.props(%{
           id: "p1",
           count: 100,
           page: 2,
           page_size: 10,
-          controlled: true,
           controlled_page_size: false,
           type: "button"
         })
 
       assert props["data-page"] == "2"
       assert props["data-default-page"] == nil
-      assert props["data-controlled"] == ""
     end
 
     test "uncontrolled page uses data-default-page" do
       props =
-        Connect.props(%Corex.Pagination.Anatomy.Props{
+        Connect.props(%{
           id: "p1",
           count: 100,
-          page: 2,
-          page_size: 10,
-          controlled: false,
-          controlled_page_size: false,
           type: "button"
         })
 
       assert props["data-page"] == nil
-      assert props["data-default-page"] == "2"
+      assert props["data-default-page"] == "1"
     end
 
     test "controlled page size uses data-page-size" do
       props =
-        Connect.props(%Corex.Pagination.Anatomy.Props{
+        Connect.props(%{
           id: "p1",
           count: 100,
           page: 1,
           page_size: 25,
-          controlled: false,
           controlled_page_size: true,
           type: "button"
         })
 
       assert props["data-page-size"] == "25"
       assert props["data-default-page-size"] == nil
-      assert props["data-controlled-page-size"] == ""
     end
 
     test "omits data-to for disallowed base URL" do
       props =
-        Connect.props(%Corex.Pagination.Anatomy.Props{
+        Connect.props(%{
           id: "p1",
           count: 100,
           type: "link",
@@ -215,7 +206,7 @@ defmodule Corex.PaginationTest do
 
     test "includes data-to for allowed base URL" do
       props =
-        Connect.props(%Corex.Pagination.Anatomy.Props{
+        Connect.props(%{
           id: "p1",
           count: 100,
           type: "link",
@@ -249,7 +240,7 @@ defmodule Corex.PaginationTest do
           page: 25
         )
 
-      assert html =~ ~S(data-part="ellipsis")
+      assert html =~ ~S(data-pagination-ellipsis)
       assert html =~ ~S(<a )
       assert html =~ ~S(data-pagination-part="page")
     end
@@ -261,7 +252,7 @@ defmodule Corex.PaginationTest do
           page_size: 10
         )
 
-      refute html =~ ~S(data-scope="pagination")
+      refute html =~ ~S(data-pagination-)
     end
   end
 

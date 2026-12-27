@@ -410,50 +410,6 @@ defmodule E2eWeb.Demos.ComboboxDemo do
     """
   end
 
-  def form_code do
-    ~S"""
-    <.form
-      for={@form}
-      action={~p"/combobox/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.combobox
-        field={@form[:country]}
-        class="combobox"
-        translation={%Corex.Combobox.Translation{placeholder: "Select a country", empty: "No results"}}
-        items={Corex.List.new([
-          %{label: "France", value: "fra"},
-          %{label: "Belgium", value: "bel"},
-          %{label: "Germany", value: "deu"},
-          %{label: "Netherlands", value: "nld"},
-          %{label: "Switzerland", value: "che"},
-          %{label: "Austria", value: "aut"}
-        ])}
-      >
-        <:label>Country</:label>
-        <:empty>No results</:empty>
-        <:trigger>
-          <.heroicon name="hero-chevron-down" />
-        </:trigger>
-        <:clear_trigger>
-          <.heroicon name="hero-backspace" />
-        </:clear_trigger>
-        <:item_indicator>
-          <.heroicon name="hero-check" />
-        </:item_indicator>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.combobox>
-      <.action type="submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
   def api_set_value_client_binding_code do
     ~S"""
     <.action phx-click={Corex.Combobox.set_value("combobox-api-sv-client", ["bel"])}>Belgium</.action>
@@ -750,51 +706,6 @@ defmodule E2eWeb.Demos.ComboboxDemo do
     """
   end
 
-  def form_doc_controller_changeset_heex do
-    ~S"""
-    <.form
-      for={@form}
-      action={~p"/combobox/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.combobox field={@form[:country]} class="combobox" translation={%Corex.Combobox.Translation{placeholder: "Country", empty: "No results"}} items={Corex.List.new([
-        %{label: "France", value: "fra"},
-        %{label: "Belgium", value: "bel"},
-        %{label: "Germany", value: "deu"},
-        %{label: "Netherlands", value: "nld"},
-        %{label: "Switzerland", value: "che"},
-        %{label: "Austria", value: "aut"}
-      ])}>
-        <:label>Country</:label>
-        <:empty>No results</:empty>
-        <:trigger><.heroicon name="hero-chevron-down" /></:trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.combobox>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </.form>
-    """
-  end
-
-  def form_doc_controller_changeset_elixir do
-    ~S"""
-    def combobox_form_page(conn, _params) do
-      changeset = MyApp.Forms.Travel.changeset(%MyApp.Forms.Travel{}, %{})
-
-      form =
-        Phoenix.Component.to_form(changeset,
-          as: :combobox_changeset,
-          id: "combobox-changeset-form"
-        )
-
-      render(conn, :combobox_form_page, form: form)
-    end
-    """
-  end
-
   def form_doc_controller_validate_heex do
     ~S"""
     <.form
@@ -877,54 +788,6 @@ defmodule E2eWeb.Demos.ComboboxDemo do
 
   def form_native_elixir, do: form_doc_controller_native_elixir()
 
-  def form_doc_live_changeset_heex do
-    ~S"""
-    <.form
-      for={@form}
-     
-      phx-change="validate"
-      phx-submit="save"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.combobox
-        field={@form[:country]}
-        class="combobox"
-        translation={%Corex.Combobox.Translation{placeholder: "Country", empty: "No results"}}
-        items={Corex.List.new([
-          %{label: "France", value: "fra"},
-          %{label: "Belgium", value: "bel"},
-          %{label: "Germany", value: "deu"},
-          %{label: "Netherlands", value: "nld"},
-          %{label: "Switzerland", value: "che"},
-          %{label: "Austria", value: "aut"}
-        ])}
-      >
-        <:label>Country</:label>
-        <:empty>No results</:empty>
-        <:trigger><.heroicon name="hero-chevron-down" /></:trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.combobox>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </.form>
-    """
-  end
-
-  def form_doc_live_changeset_elixir do
-    ~S"""
-    def handle_event("validate", %{"combobox" => params}, socket) do
-      changeset =
-        %MyApp.Forms.Travel{}
-        |> MyApp.Forms.Travel.changeset(params)
-        |> Map.put(:action, :validate)
-
-      {:noreply, assign(socket, :form, Phoenix.Component.to_form(changeset, action: :validate, as: :combobox)))}
-    end
-    """
-  end
-
   def form_doc_live_validate_heex do
     ~S"""
     <.form
@@ -962,88 +825,6 @@ defmodule E2eWeb.Demos.ComboboxDemo do
     """
   end
 
-  def form_doc_live_validate_elixir do
-    ~S"""
-    def handle_event("validate_strict", %{"combobox_strict" => params}, socket) do
-      changeset =
-        %MyApp.Forms.Travel{}
-        |> MyApp.Forms.Travel.changeset_validate(params)
-        |> Map.put(:action, :validate)
-
-      {:noreply,
-       assign(
-         socket,
-         :strict_form,
-         Phoenix.Component.to_form(changeset, action: :validate, as: :combobox_strict)
-       )}
-    end
-    """
-  end
-
-  attr(:form, :any, required: true)
-
-  def form_preview_controller_changeset(assigns) do
-    ~H"""
-    <.form
-      :let={f}
-      for={@form}
-      action={~p"/combobox/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.combobox
-        field={f[:country]}
-        class="combobox"
-        translation={%Corex.Combobox.Translation{placeholder: "Country", empty: "No results"}}
-        items={Corex.List.new(items_minimal())}
-      >
-        <:label>Country</:label>
-        <:empty>No results</:empty>
-        <:trigger><.heroicon name="hero-chevron-down" class="icon" /></:trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.combobox>
-      <.action type="submit" id="combobox-form-submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
-  attr(:validate_form, :any, required: true)
-
-  def form_preview_controller_validate(assigns) do
-    ~H"""
-    <.form
-      :let={f}
-      for={@validate_form}
-      action={~p"/combobox/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.combobox
-        field={f[:country]}
-        class="combobox"
-        translation={%Corex.Combobox.Translation{placeholder: "Country", empty: "No results"}}
-        items={Corex.List.new(items_minimal())}
-      >
-        <:label>Country</:label>
-        <:empty>No results</:empty>
-        <:trigger><.heroicon name="hero-chevron-down" class="icon" /></:trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.combobox>
-      <.action type="submit" id="combobox-validate-submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
-    """
-  end
-
   def form_preview_controller_native(assigns) do
     _ = assigns
 
@@ -1067,36 +848,6 @@ defmodule E2eWeb.Demos.ComboboxDemo do
       </.combobox>
       <.action type="submit" class="button ui-accent">Submit</.action>
     </form>
-    """
-  end
-
-  def form_preview_live_changeset(assigns) do
-    ~H"""
-    <.form
-      for={@form}
-      phx-change="validate"
-      phx-submit="save"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.combobox
-        field={@form[:country]}
-        id="country-combobox"
-        class="combobox"
-        translation={%Corex.Combobox.Translation{placeholder: "Country", empty: "No results"}}
-        items={Corex.List.new(items_minimal())}
-      >
-        <:label>Country</:label>
-        <:empty>No results</:empty>
-        <:trigger><.heroicon name="hero-chevron-down" class="icon" /></:trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.combobox>
-      <.action type="submit" id="combobox-form-live-submit" class="button ui-accent">
-        Submit
-      </.action>
-    </.form>
     """
   end
 

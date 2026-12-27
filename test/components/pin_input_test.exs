@@ -8,8 +8,8 @@ defmodule Corex.PinInputTest do
   describe "pin_input/1" do
     test "renders" do
       html = render_component(&PinInput.pin_input/1, id: "pin-basic", name: "pin", count: 4)
-      assert html =~ ~r/data-scope="pin-input"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-pin-input-/
+      assert html =~ ~r/data-pin-input-root/
     end
 
     test "renders full options" do
@@ -48,9 +48,9 @@ defmodule Corex.PinInputTest do
     test "returns root attributes" do
       assigns = %{id: "test-pin", dir: "ltr"}
       result = Connect.root(assigns)
-      assert result["id"] == "pin-input:test-pin"
-      assert result["data-scope"] == "pin-input"
-      assert result["data-part"] == "root"
+      assert result["id"] == "test-pin:root"
+      assert Enum.any?(Map.keys(result), &String.starts_with?(&1, "data-"))
+      assert result["data-pin-input-root"] != nil
     end
   end
 
@@ -58,7 +58,7 @@ defmodule Corex.PinInputTest do
     test "returns label attributes" do
       assigns = %{id: "test-pin", dir: "ltr"}
       result = Connect.label(assigns)
-      assert result["id"] == "pin-input:test-pin:label"
+      assert result["id"] == "test-pin:label"
     end
   end
 
@@ -90,8 +90,8 @@ defmodule Corex.PinInputTest do
         })
 
       assert result["data-controlled"] == nil
-      assert result["data-default-value"] == ~S(["1","2","",""])
-      assert result["data-value"] == nil
+      assert result["data-value"] == ~S(["1","2","",""])
+      assert result["data-default-value"] == nil
       assert result["data-orientation"] == "vertical"
       assert result["data-dir"] == "rtl"
       assert result["data-on-value-change"] == "vc"
@@ -99,7 +99,7 @@ defmodule Corex.PinInputTest do
       assert result["data-on-value-complete-client"] == "done-client"
     end
 
-    test "form_field uses data-default-value" do
+    test "form_field uses data-value because field implies controlled" do
       result =
         Connect.props(%{
           id: "pin",
@@ -126,10 +126,9 @@ defmodule Corex.PinInputTest do
           on_value_complete_client: nil
         })
 
-      assert result["data-controlled"] == nil
       assert result["data-form-field"] == "true"
-      assert result["data-default-value"] == ~S(["1","","",""])
-      assert result["data-value"] == nil
+      assert result["data-value"] == ~S(["1","","",""])
+      assert result["data-default-value"] == nil
     end
 
     test "renders on_value_complete_client on host" do
@@ -157,7 +156,7 @@ defmodule Corex.PinInputTest do
       base = %{id: "pin", dir: "ltr", orientation: "horizontal"}
 
       control = Connect.control(base)
-      assert control["data-part"] == "control"
+      assert control["data-pin-input-control"] != nil
 
       hidden =
         Connect.hidden_input(Map.merge(base, %{name: "otp", value: "12"}))
@@ -226,10 +225,11 @@ defmodule Corex.PinInputTest do
         )
 
       assert html =~ "Code"
-      assert html =~ ~S(data-scope="pin-input")
-      assert html =~ ~r/data-default-value=/
+      assert html =~ ~S(data-pin-input-)
       refute html =~ ~r/data-controlled/
-      refute html =~ ~S(data-value=")
+      assert html =~ ~S(data-value=")
+      assert html =~ ~r/name="user\[code\]"/
+      assert html =~ ~r/data-pin-input-hidden-input/
     end
 
     test "renders error part when field has visible errors" do
@@ -258,7 +258,7 @@ defmodule Corex.PinInputTest do
         )
 
       assert html =~ ~r/\bdata-invalid=""/
-      assert html =~ ~S(data-part="error")
+      assert html =~ ~S(data-pin-input-error)
       assert html =~ "blank"
     end
   end

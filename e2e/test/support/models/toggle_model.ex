@@ -125,7 +125,7 @@ defmodule E2eWeb.ToggleModel do
     click(
       session,
       css(
-        ~s|section##{section_dom_id} [data-scope="toggle"][data-part="root"]|,
+        ~s|section##{section_dom_id} [data-toggle-root]|,
         visible: :any
       )
     )
@@ -144,12 +144,12 @@ defmodule E2eWeb.ToggleModel do
       find(
         session,
         css(
-          ~s|section##{section_dom_id} [data-scope="toggle"][data-part="root"]|,
+          ~s|section##{section_dom_id} [data-toggle-root]|,
           visible: :any
         )
       )
 
-    Wallaby.Element.attr(el, "data-state")
+    toggle_pressed_state(el)
   end
 
   def toggle_root_data_state_by_host_id(session, host_dom_id) when is_binary(host_dom_id) do
@@ -160,10 +160,14 @@ defmodule E2eWeb.ToggleModel do
     el =
       find(
         session,
-        css(~s|##{host_dom_id} [data-scope="toggle"][data-part="root"]|, visible: :any)
+        css(~s|##{host_dom_id} [data-toggle-root]|, visible: :any)
       )
 
-    Wallaby.Element.attr(el, "data-state")
+    toggle_pressed_state(el)
+  end
+
+  defp toggle_pressed_state(el) do
+    if Wallaby.Element.attr(el, "data-pressed") != nil, do: "on", else: "off"
   end
 
   def click_playground_disabled_switch(session) do
@@ -179,17 +183,17 @@ defmodule E2eWeb.ToggleModel do
 
     click(
       session,
-      css("#disabled [data-scope='switch'][data-part='control']", visible: :any)
+      css("#disabled [data-switch-control]", visible: :any)
     )
 
     session
   end
 
   def toggle_events_server_log_has_row?(session) do
-    has?(session, css("#toggle-events-log-server tr[data-part='row']"))
+    has?(session, css("#toggle-events-log-server tr[data-data-table-row]"))
   end
 
   def toggle_events_client_log_has_row?(session) do
-    has?(session, css("#toggle-events-log-client tr[data-part='row']"))
+    has?(session, css("#toggle-events-log-client tr[data-data-table-row]"))
   end
 end

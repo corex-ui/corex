@@ -211,12 +211,11 @@ defmodule E2eWeb.PaginationPlayLive do
               sibling_count={@sibling_count}
               boundary_count={@boundary_count}
               dir={@controls.dir}
-              controlled={:all}
               type={:link}
               to={~p"/pagination/playground"}
               redirect={:patch}
             >
-              <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+              <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
               <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
               <:ellipsis><.heroicon name="hero-ellipsis-horizontal" /></:ellipsis>
             </.pagination>

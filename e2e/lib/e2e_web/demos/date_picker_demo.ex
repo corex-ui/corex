@@ -10,9 +10,9 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       <:trigger>
         <.heroicon name="hero-calendar" />
       </:trigger>
-             <:prev_trigger>
+             <:previous_trigger>
             <.heroicon name="hero-chevron-left" class="icon" />
-          </:prev_trigger>
+          </:previous_trigger>
           <:next_trigger>
             <.heroicon name="hero-chevron-right" class="icon" />
           </:next_trigger>
@@ -35,7 +35,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Select a date</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -51,7 +51,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Range</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -74,7 +74,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Range</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -91,7 +91,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Multiple</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -115,28 +115,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Multiple</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
-      <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
-    </.date_picker>
-    """
-  end
-
-  def api_set_value_client_binding_code do
-    ~S"""
-    <.action phx-click={Corex.DatePicker.set_value("date-picker-api-sv-client", "2024-01-15")} class="button ui-size-sm">
-      Set to 2024-01-15
-    </.action>
-    <.action phx-click={Corex.DatePicker.set_value("date-picker-api-sv-client", "2024-12-25")} class="button ui-size-sm">
-      Set to 2024-12-25
-    </.action>
-
-    <.date_picker
-      translation={%Corex.DatePicker.Translation{open_calendar: "Select date", close_calendar: "Select date", input: "Select date"}}
-      class="date-picker"
-    >
-      <:label>Select a date</:label>
-      <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -172,47 +151,9 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Select a date</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
-    """
-  end
-
-  def api_set_value_client_js_heex do
-    ~S"""
-    <.action
-      phx-click={JS.dispatch("corex:date-picker:set-value",
-        to: "#date-picker-api-sv-js",
-        detail: %{value: "2024-01-15"},
-        bubbles: false
-      )}
-      class="button ui-size-sm"
-    >
-      Set to 2024-01-15
-    </.action>
-    """
-  end
-
-  def api_set_value_client_js_js do
-    ~S"""
-    const el = document.getElementById("date-picker-api-sv-js");
-    if (!el) return;
-    el.dispatchEvent(
-      new CustomEvent("corex:date-picker:set-value", { bubbles: false, detail: { value: "2024-12-25" } })
-    );
-    """
-  end
-
-  def api_set_value_client_js_ts do
-    ~S"""
-    const el = document.getElementById("date-picker-api-sv-js");
-    if (!el) return;
-    el.dispatchEvent(
-      new CustomEvent<{ value: string }>("corex:date-picker:set-value", {
-        bubbles: false,
-        detail: { value: "2024-12-25" }
-      })
-    );
     """
   end
 
@@ -257,32 +198,9 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Select a date</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
-    """
-  end
-
-  def api_set_value_server_heex do
-    ~S"""
-    <.action phx-click="date_picker_api_set_value" phx-value-date="2024-01-15" class="button ui-size-sm">
-      Set to 2024-01-15
-    </.action>
-
-    <.date_picker translation={%Corex.DatePicker.Translation{open_calendar: "Select date", close_calendar: "Select date", input: "Select date"}} class="date-picker">
-      <:label>Select a date</:label>
-      <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
-      <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
-    </.date_picker>
-    """
-  end
-
-  def api_set_value_server_elixir do
-    ~S"""
-    def handle_event("date_picker_api_set_value", %{"date" => value}, socket) do
-      {:noreply, Corex.DatePicker.set_value(socket, "date-picker-api-sv-server", value)}
-    end
     """
   end
 
@@ -317,7 +235,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Select a date</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -332,7 +250,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Select a date</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -354,7 +272,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Select a date</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -376,7 +294,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Select a date</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -409,7 +327,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>Select a date</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -430,52 +348,6 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     el?.addEventListener("date-picker-open-changed", (event: Event) => {
       console.log((event as CustomEvent<{ id: string; open: boolean }>).detail);
     });
-    """
-  end
-
-  def form_ecto do
-    ~S"""
-    defmodule MyApp.Form.DatePickerForm do
-      use Ecto.Schema
-      import Ecto.Changeset
-
-      embedded_schema do
-        field :date, :date
-        field :dates, {:array, :date}
-        field :date_range, {:array, :date}
-      end
-
-      def changeset(form, attrs \\ %{}) do
-        form
-        |> cast(normalize_range_attrs(attrs), [:date, :dates, :date_range])
-      end
-
-      def changeset_validate(form, attrs \\ %{}) do
-        form
-        |> cast(attrs, [:date])
-        |> validate_required([:date], message: "can't be blank")
-      end
-
-      def changeset_validate_dates(form, attrs \\ %{}) do
-        form
-        |> cast(attrs, [:dates])
-        |> validate_required([:dates], message: "can't be blank")
-        |> validate_length(:dates, min: 1, message: "can't be blank")
-      end
-
-      def changeset_validate_range(form, attrs \\ %{}) do
-        form
-        |> cast(normalize_range_attrs(attrs), [:date_range])
-        |> validate_required([:date_range], message: "can't be blank")
-        |> validate_length(:date_range, min: 2, max: 2, message: "must be a start and end date")
-      end
-
-      defp normalize_range_attrs(%{"date_range" => range} = attrs) when is_binary(range) do
-        %{attrs | "date_range" => String.split(range, ",", trim: true)}
-      end
-
-      defp normalize_range_attrs(attrs), do: attrs
-    end
     """
   end
 
@@ -510,7 +382,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     >
       <:label>{@label}</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       <:error :let={msg}>
         <.heroicon name="hero-exclamation-circle" class="icon" />
@@ -518,20 +390,6 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       </:error>
     </.date_picker>
     """
-  end
-
-  def date_form_value(nil, _mode), do: nil
-  def date_form_value(%Date{} = date, _mode), do: Date.to_iso8601(date)
-  def date_form_value(value, _mode) when is_binary(value), do: value
-
-  def date_form_value(values, _mode) when is_list(values) do
-    values
-    |> Enum.map(&date_form_value(&1, "single"))
-    |> Enum.reject(&is_nil/1)
-    |> case do
-      [] -> nil
-      list -> Enum.join(list, ",")
-    end
   end
 
   defp form_date_picker_translation("multiple") do
@@ -558,990 +416,6 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       close_calendar: "Select date",
       input: "Select date"
     }
-  end
-
-  def form_doc_controller_changeset_heex do
-    ~S"""
-    <.form
-      for={@form}
-      action={~p"/date-picker/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.date_picker
-        field={@form[:date]}
-        translation={%Corex.DatePicker.Translation{open_calendar: "Select date", close_calendar: "Select date", input: "Select date"}}
-        class="date-picker"
-      >
-        <:label>Date</:label>
-        <:trigger>
-          <.heroicon name="hero-calendar" class="icon" />
-        </:trigger>
-        <:prev_trigger>
-          <.heroicon name="hero-chevron-left" class="icon" />
-        </:prev_trigger>
-        <:next_trigger>
-          <.heroicon name="hero-chevron-right" class="icon" />
-        </:next_trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.date_picker>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </.form>
-    """
-  end
-
-  def form_doc_controller_phoenix_heex do
-    ~S"""
-    <.form
-      for={@form}
-      action={~p"/date-picker/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.date_picker
-        field={@form[:date]}
-        translation={%Corex.DatePicker.Translation{open_calendar: "Select date", close_calendar: "Select date", input: "Select date"}}
-        class="date-picker"
-      >
-        <:label>Date</:label>
-        <:trigger>
-          <.heroicon name="hero-calendar" class="icon" />
-        </:trigger>
-        <:prev_trigger>
-          <.heroicon name="hero-chevron-left" class="icon" />
-        </:prev_trigger>
-        <:next_trigger>
-          <.heroicon name="hero-chevron-right" class="icon" />
-        </:next_trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.date_picker>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </.form>
-    """
-  end
-
-  def form_doc_controller_phoenix_elixir do
-    ~S"""
-    def date_picker_form_page(conn, _params) do
-      phoenix_form =
-        Phoenix.Component.to_form(%{"date" => ""}, as: :date_picker_phoenix, id: "date-picker-form-phoenix")
-
-      render(conn, :date_picker_form_page, phoenix_form: phoenix_form)
-    end
-
-    def date_picker_form_submit(conn, params) do
-      if is_map(params["date_picker_phoenix"]) do
-        date = params["date_picker_phoenix"]["date"] || ""
-
-        conn
-        |> put_flash(:info, "Submitted: date=#{date}")
-        |> redirect(to: ~p"/date-picker/form#date-picker-form-phoenix")
-      end
-    end
-    """
-  end
-
-  def form_doc_controller_phoenix_multiple_heex do
-    ~S"""
-    <.form for={@form} action={~p"/date-picker/form"} method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.date_picker
-        field={@form[:dates]}
-        selection_mode="multiple"
-        max_selected_dates={3}
-        translation={%Corex.DatePicker.Translation{open_calendar: "Select dates", close_calendar: "Select dates", input: "Dates"}}
-        class="date-picker"
-      >
-        <:label>Dates</:label>
-        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
-        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.date_picker>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </.form>
-    """
-  end
-
-  def form_doc_controller_phoenix_multiple_elixir do
-    ~S"""
-    def date_picker_form_page(conn, _params) do
-      phoenix_multiple_form =
-        Phoenix.Component.to_form(%{"dates" => []},
-          as: :date_picker_phoenix_multiple,
-          id: "date-picker-form-phoenix-multiple"
-        )
-
-      render(conn, :date_picker_form_page, phoenix_multiple_form: phoenix_multiple_form)
-    end
-
-    def date_picker_form_submit(conn, %{"date_picker_phoenix_multiple" => %{"dates" => dates}}) do
-      conn
-      |> put_flash(:info, "Submitted: dates=#{Corex.DatePicker.format_value("multiple", dates)}")
-      |> redirect(to: ~p"/date-picker/form#date-picker-form-phoenix-multiple")
-    end
-    """
-  end
-
-  def form_doc_controller_phoenix_range_heex do
-    ~S"""
-    <.form for={@form} action={~p"/date-picker/form"} method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.date_picker
-        field={@form[:date_range]}
-        selection_mode="range"
-        translation={%Corex.DatePicker.Translation{open_calendar: "Select date range", close_calendar: "Select date range", input: "Date range", range_start: "From", range_end: "To"}}
-        class="date-picker"
-      >
-        <:label>Date range</:label>
-        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
-        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.date_picker>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </.form>
-    """
-  end
-
-  def form_doc_controller_phoenix_range_elixir do
-    ~S"""
-    def date_picker_form_page(conn, _params) do
-      phoenix_range_form =
-        Phoenix.Component.to_form(%{"date_range" => []},
-          as: :date_picker_phoenix_range,
-          id: "date-picker-form-phoenix-range"
-        )
-
-      render(conn, :date_picker_form_page, phoenix_range_form: phoenix_range_form)
-    end
-
-    def date_picker_form_submit(conn, %{"date_picker_phoenix_range" => params}) do
-      date_range = Corex.DatePicker.format_value("range", Map.get(params, "date_range", []))
-
-      conn
-      |> put_flash(:info, "Submitted: date_range=#{date_range}")
-      |> redirect(to: ~p"/date-picker/form#date-picker-form-phoenix-range")
-    end
-    """
-  end
-
-  def form_doc_controller_changeset_elixir do
-    ~S"""
-    def date_picker_form_page(conn, _params) do
-      form =
-        %MyApp.Form.DatePickerForm{}
-        |> MyApp.Form.DatePickerForm.changeset(%{})
-        |> Phoenix.Component.to_form(as: :date_picker_changeset, id: "date-picker-changeset-form")
-
-      render(conn, :date_picker_form_page, form: form)
-    end
-    """
-  end
-
-  def form_doc_controller_validate_heex do
-    ~S"""
-    <.form
-      for={@form}
-      action={~p"/date-picker/form"}
-      method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.date_picker
-        field={@form[:date]}
-        translation={%Corex.DatePicker.Translation{open_calendar: "Select date", close_calendar: "Select date", input: "Select date"}}
-        class="date-picker"
-      >
-        <:label>Date (required)</:label>
-        <:trigger>
-          <.heroicon name="hero-calendar" class="icon" />
-        </:trigger>
-        <:prev_trigger>
-          <.heroicon name="hero-chevron-left" class="icon" />
-        </:prev_trigger>
-        <:next_trigger>
-          <.heroicon name="hero-chevron-right" class="icon" />
-        </:next_trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.date_picker>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </.form>
-    """
-  end
-
-  def form_doc_controller_validate_elixir do
-    ~S"""
-    def date_picker_form_page(conn, _params) do
-      form =
-        %MyApp.Form.DatePickerForm{}
-        |> MyApp.Form.DatePickerForm.changeset_validate(%{})
-        |> Phoenix.Component.to_form(as: :date_picker_validate, id: "date-picker-validate-form")
-
-      render(conn, :date_picker_form_page, form: form)
-    end
-
-    def date_picker_form_submit(conn, params) do
-      if is_map(params["date_picker_validate"]) do
-        case MyApp.Form.DatePickerForm.changeset_validate(%MyApp.Form.DatePickerForm{}, params["date_picker_validate"]) do
-          %Ecto.Changeset{valid?: true} = changeset ->
-            data = Ecto.Changeset.apply_changes(changeset)
-
-            conn
-            |> put_flash(:info, "Submitted: date=#{Corex.DatePicker.format_value("single", data.date)}")
-            |> redirect(to: ~p"/date-picker/form#date-picker-validate-form")
-
-          changeset ->
-            changeset = Map.put(changeset, :action, :insert)
-            form = Phoenix.Component.to_form(changeset, as: :date_picker_validate, id: "date-picker-validate-form")
-            render(conn, :date_picker_form_page, form: form)
-        end
-      end
-    end
-    """
-  end
-
-  def form_doc_controller_ecto_multiple_heex do
-    form_doc_controller_phoenix_multiple_heex()
-  end
-
-  def form_doc_controller_ecto_multiple_elixir do
-    ~S"""
-    def date_picker_form_page(conn, _params) do
-      ecto_multiple_form =
-        %MyApp.Form.DatePickerForm{}
-        |> MyApp.Form.DatePickerForm.changeset_validate_dates(%{})
-        |> Phoenix.Component.to_form(as: :date_picker_ecto_multiple, id: "date-picker-form-ecto-multiple")
-
-      render(conn, :date_picker_form_page, ecto_multiple_form: ecto_multiple_form)
-    end
-
-    def date_picker_form_submit(conn, %{"date_picker_ecto_multiple" => params}) do
-      params = Corex.DatePicker.cast_params("multiple", params)
-
-      case MyApp.Form.DatePickerForm.changeset_validate_dates(%MyApp.Form.DatePickerForm{}, params) do
-        %Ecto.Changeset{valid?: true} = changeset ->
-          data = Ecto.Changeset.apply_changes(changeset)
-
-          conn
-          |> put_flash(:info, "Submitted: dates=#{Corex.DatePicker.format_value("multiple", data.dates)}")
-          |> redirect(to: ~p"/date-picker/form#date-picker-form-ecto-multiple")
-
-        changeset ->
-          changeset = Map.put(changeset, :action, :insert)
-
-          form =
-            Phoenix.Component.to_form(changeset,
-              as: :date_picker_ecto_multiple,
-              id: "date-picker-form-ecto-multiple"
-            )
-
-          render(conn, :date_picker_form_page, ecto_multiple_form: form)
-      end
-    end
-    """
-  end
-
-  def form_doc_controller_ecto_range_heex do
-    form_doc_controller_phoenix_range_heex()
-  end
-
-  def form_doc_controller_ecto_range_elixir do
-    ~S"""
-    def date_picker_form_page(conn, _params) do
-      ecto_range_form =
-        %MyApp.Form.DatePickerForm{}
-        |> MyApp.Form.DatePickerForm.changeset_validate_range(%{})
-        |> Phoenix.Component.to_form(as: :date_picker_ecto_range, id: "date-picker-form-ecto-range")
-
-      render(conn, :date_picker_form_page, ecto_range_form: ecto_range_form)
-    end
-
-    def date_picker_form_submit(conn, %{"date_picker_ecto_range" => params}) do
-      params = Corex.DatePicker.cast_params("range", params)
-
-      case MyApp.Form.DatePickerForm.changeset_validate_range(%MyApp.Form.DatePickerForm{}, params) do
-        %Ecto.Changeset{valid?: true} = changeset ->
-          data = Ecto.Changeset.apply_changes(changeset)
-
-          conn
-          |> put_flash(:info, "Submitted: date_range=#{Corex.DatePicker.format_value("range", data.date_range)}")
-          |> redirect(to: ~p"/date-picker/form#date-picker-form-ecto-range")
-
-        changeset ->
-          changeset = Map.put(changeset, :action, :insert)
-
-          form =
-            Phoenix.Component.to_form(changeset,
-              as: :date_picker_ecto_range,
-              id: "date-picker-form-ecto-range"
-            )
-
-          render(conn, :date_picker_form_page, ecto_range_form: form)
-      end
-    end
-    """
-  end
-
-  def form_doc_native_heex do
-    ~S"""
-    <form action={~p"/date-picker/form"} method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <input type="hidden" name="_csrf_token" value={Plug.CSRFProtection.get_csrf_token()} />
-      <.date_picker
-        name="date_picker_form[date]"
-        translation={%Corex.DatePicker.Translation{open_calendar: "Select date", close_calendar: "Select date", input: "Select date"}}
-        class="date-picker"
-      >
-        <:label>Date</:label>
-        <:trigger>
-          <.heroicon name="hero-calendar" class="icon" />
-        </:trigger>
-        <:prev_trigger>
-          <.heroicon name="hero-chevron-left" class="icon" />
-        </:prev_trigger>
-        <:next_trigger>
-          <.heroicon name="hero-chevron-right" class="icon" />
-        </:next_trigger>
-      </.date_picker>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </form>
-    """
-  end
-
-  def form_doc_controller_native_elixir do
-    ~S"""
-    def date_picker_form_submit(conn, %{"date_picker_form" => %{"date" => date}}) do
-      conn
-      |> put_flash(:info, "Submitted: date=#{date}")
-      |> redirect(to: ~p"/date-picker/form#date-picker-form-native")
-    end
-    """
-  end
-
-  def form_native_elixir, do: form_doc_controller_native_elixir()
-
-  def form_doc_native_multiple_heex do
-    ~S"""
-    <form action={~p"/date-picker/form"} method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <input type="hidden" name="_csrf_token" value={Plug.CSRFProtection.get_csrf_token()} />
-      <.date_picker
-        name="date_picker_form_multiple[dates]"
-        selection_mode="multiple"
-        max_selected_dates={3}
-        translation={%Corex.DatePicker.Translation{open_calendar: "Select dates", close_calendar: "Select dates", input: "Dates"}}
-        class="date-picker"
-      >
-        <:label>Dates</:label>
-        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
-        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
-      </.date_picker>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </form>
-    """
-  end
-
-  def form_doc_native_multiple_elixir do
-    ~S"""
-    def date_picker_form_submit(conn, %{"date_picker_form_multiple" => %{"dates" => dates}}) do
-      dates = List.wrap(dates) |> Enum.join(", ")
-
-      conn
-      |> put_flash(:info, "Submitted: dates=#{dates}")
-      |> redirect(to: ~p"/date-picker/form#date-picker-form-native-multiple")
-    end
-    """
-  end
-
-  def form_doc_native_range_heex do
-    ~S"""
-    <form action={~p"/date-picker/form"} method="post"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <input type="hidden" name="_csrf_token" value={Plug.CSRFProtection.get_csrf_token()} />
-      <.date_picker
-        name="date_picker_form_range[date_range]"
-        selection_mode="range"
-        translation={%Corex.DatePicker.Translation{open_calendar: "Select date range", close_calendar: "Select date range", input: "Date range", range_start: "From", range_end: "To"}}
-        class="date-picker"
-      >
-        <:label>Date range</:label>
-        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
-        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
-      </.date_picker>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </form>
-    """
-  end
-
-  def form_doc_native_range_elixir do
-    ~S"""
-    def date_picker_form_submit(conn, %{"date_picker_form_range" => params}) do
-      date_range = Corex.DatePicker.format_value("range", Map.get(params, "date_range", []))
-
-      conn
-      |> put_flash(:info, "Submitted: date_range=#{date_range}")
-      |> redirect(to: ~p"/date-picker/form#date-picker-form-native-range")
-    end
-    """
-  end
-
-  def form_doc_live_changeset_heex do
-    ~S"""
-    <.form
-      for={@form}
-     
-      phx-change="validate_basic"
-      phx-submit="save_basic"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.date_picker
-        field={@form[:date]}
-        value={@date_display}
-        on_value_change="date_changed_basic"
-        translation={%Corex.DatePicker.Translation{open_calendar: "Select date", close_calendar: "Select date", input: "Select date"}}
-        class="date-picker"
-      >
-        <:label>Date</:label>
-        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
-        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.date_picker>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </.form>
-    """
-  end
-
-  def form_doc_live_phoenix_heex do
-    ~S"""
-    <.form for={@form} phx-submit="save_phoenix"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.date_picker
-        field={@form[:date]}
-        translation={%Corex.DatePicker.Translation{open_calendar: "Select date", close_calendar: "Select date", input: "Select date"}}
-        class="date-picker"
-      >
-        <:label>Date</:label>
-        <:trigger>
-          <.heroicon name="hero-calendar" class="icon" />
-        </:trigger>
-        <:prev_trigger>
-          <.heroicon name="hero-chevron-left" class="icon" />
-        </:prev_trigger>
-        <:next_trigger>
-          <.heroicon name="hero-chevron-right" class="icon" />
-        </:next_trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.date_picker>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </.form>
-    """
-  end
-
-  def form_doc_live_phoenix_elixir do
-    ~S"""
-    defmodule MyAppWeb.DatePickerFormLive do
-      use MyAppWeb, :live_view
-
-      def mount(_params, _session, socket) do
-        phoenix_form =
-          Phoenix.Component.to_form(%{"date" => ""}, as: :date_picker_phoenix, id: "date-picker-live-form-phoenix")
-
-        {:ok, assign(socket, :phoenix_form, phoenix_form)}
-      end
-
-      def handle_event("save_phoenix", %{"date_picker_phoenix" => params}, socket) do
-        date = params["date"] || ""
-
-        {:noreply,
-         assign(
-           socket,
-           :phoenix_form,
-           Phoenix.Component.to_form(%{"date" => date}, as: :date_picker_phoenix, id: "date-picker-live-form-phoenix")
-         )}
-      end
-    end
-    """
-  end
-
-  def form_doc_live_changeset_elixir do
-    ~S"""
-    defmodule MyAppWeb.DatePickerFormLive do
-      use MyAppWeb, :live_view
-
-      def mount(_params, _session, socket) do
-        basic_form =
-          %MyApp.Form.DatePickerForm{}
-          |> MyApp.Form.DatePickerForm.changeset(%{})
-          |> Phoenix.Component.to_form(as: :date_picker_basic, id: "date-picker-basic-form")
-
-        {:ok, assign(socket, :basic_form, basic_form)}
-      end
-
-      def handle_event("validate_basic", %{"date_picker_basic" => params}, socket) do
-        changeset =
-          %MyApp.Form.DatePickerForm{}
-          |> MyApp.Form.DatePickerForm.changeset(params)
-          |> Map.put(:action, :validate)
-
-        {:noreply,
-         assign(
-           socket,
-           :basic_form,
-           Phoenix.Component.to_form(changeset,
-             action: :validate,
-             as: :date_picker_basic,
-             id: "date-picker-basic-form"
-           )
-         )}
-      end
-
-      def handle_event("date_changed_basic", %{"value" => value}, socket) do
-        params = %{"date" => value}
-
-        changeset =
-          %MyApp.Form.DatePickerForm{}
-          |> MyApp.Form.DatePickerForm.changeset(params)
-          |> Map.put(:action, :validate)
-
-        {:noreply,
-         assign(
-           socket,
-           :basic_form,
-           Phoenix.Component.to_form(changeset,
-             action: :validate,
-             as: :date_picker_basic,
-             id: "date-picker-basic-form"
-           )
-         )}
-      end
-
-      def handle_event("save_basic", %{"date_picker_basic" => params}, socket) do
-        case MyApp.Form.DatePickerForm.changeset(%MyApp.Form.DatePickerForm{}, params) do
-          %Ecto.Changeset{valid?: true} = changeset ->
-            _data = Ecto.Changeset.apply_changes(changeset)
-
-            {:noreply,
-             assign(
-               socket,
-               :basic_form,
-               Phoenix.Component.to_form(
-                 MyApp.Form.DatePickerForm.changeset(%MyApp.Form.DatePickerForm{}, params),
-                 as: :date_picker_basic,
-                 id: "date-picker-basic-form"
-               )
-             )}
-
-          changeset ->
-            {:noreply,
-             assign(
-               socket,
-               :basic_form,
-               Phoenix.Component.to_form(changeset,
-                 action: :insert,
-                 as: :date_picker_basic,
-                 id: "date-picker-basic-form"
-               )
-             )}
-        end
-      end
-    end
-    """
-  end
-
-  def form_doc_live_validate_heex do
-    ~S"""
-    <.form
-      for={@form}
-     
-      phx-change="validate_validate"
-      phx-submit="save_validate"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.date_picker
-        field={@form[:date]}
-        value={@date_display}
-        translation={%Corex.DatePicker.Translation{open_calendar: "Select date", close_calendar: "Select date", input: "Select date"}}
-        class="date-picker"
-      >
-        <:label>Date (required)</:label>
-        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
-        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.date_picker>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </.form>
-    """
-  end
-
-  def form_doc_live_ecto_elixir do
-    ~S"""
-    defmodule MyAppWeb.DatePickerFormLive do
-      use MyAppWeb, :live_view
-
-      def mount(_params, _session, socket) do
-        validate_form =
-          %MyApp.Form.DatePickerForm{}
-          |> MyApp.Form.DatePickerForm.changeset_validate(%{})
-          |> Phoenix.Component.to_form(as: :date_picker_validate, id: "date-picker-validate-form-live")
-
-        {:ok, assign(socket, :validate_form, validate_form)}
-      end
-
-      def handle_event("validate_validate", %{"date_picker_validate" => params}, socket) do
-        changeset =
-          %MyApp.Form.DatePickerForm{}
-          |> MyApp.Form.DatePickerForm.changeset_validate(params)
-          |> Map.put(:action, :validate)
-
-        {:noreply,
-         assign(
-           socket,
-           :validate_form,
-           Phoenix.Component.to_form(changeset,
-             action: :validate,
-             as: :date_picker_validate,
-             id: "date-picker-validate-form-live"
-           )
-         )}
-      end
-
-      def handle_event("save_validate", %{"date_picker_validate" => params}, socket) do
-        case MyApp.Form.DatePickerForm.changeset_validate(%MyApp.Form.DatePickerForm{}, params) do
-          %Ecto.Changeset{valid?: true} = changeset ->
-            _data = Ecto.Changeset.apply_changes(changeset)
-
-            {:noreply,
-             assign(
-               socket,
-               :validate_form,
-               Phoenix.Component.to_form(
-                 MyApp.Form.DatePickerForm.changeset_validate(%MyApp.Form.DatePickerForm{}, params),
-                 as: :date_picker_validate,
-                 id: "date-picker-validate-form-live"
-               )
-             )}
-
-          changeset ->
-            {:noreply,
-             assign(
-               socket,
-               :validate_form,
-               Phoenix.Component.to_form(changeset,
-                 action: :insert,
-                 as: :date_picker_validate,
-                 id: "date-picker-validate-form-live"
-               )
-             )}
-        end
-      end
-    end
-    """
-  end
-
-  def form_doc_live_phoenix_multiple_heex do
-    ~S"""
-    <.form for={@form} phx-submit="save_phoenix_multiple"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.date_picker
-        field={@form[:dates]}
-        selection_mode="multiple"
-        max_selected_dates={3}
-        translation={%Corex.DatePicker.Translation{open_calendar: "Select dates", close_calendar: "Select dates", input: "Dates"}}
-        class="date-picker"
-      >
-        <:label>Dates</:label>
-        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
-        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
-      </.date_picker>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </.form>
-    """
-  end
-
-  def form_doc_live_phoenix_multiple_elixir do
-    ~S"""
-    defmodule MyAppWeb.DatePickerFormLive do
-      use MyAppWeb, :live_view
-
-      def mount(_params, _session, socket) do
-        phoenix_multiple_form =
-          Phoenix.Component.to_form(%{"dates" => []},
-            as: :date_picker_phoenix_multiple,
-            id: "date-picker-live-form-phoenix-multiple"
-          )
-
-        {:ok, assign(socket, :phoenix_multiple_form, phoenix_multiple_form)}
-      end
-
-      def handle_event("save_phoenix_multiple", %{"date_picker_phoenix_multiple" => params}, socket) do
-        dates = Map.get(params, "dates", [])
-
-        {:noreply,
-         assign(
-           socket,
-           :phoenix_multiple_form,
-           Phoenix.Component.to_form(%{"dates" => List.wrap(dates)},
-             as: :date_picker_phoenix_multiple,
-             id: "date-picker-live-form-phoenix-multiple"
-           )
-         )}
-      end
-    end
-    """
-  end
-
-  def form_doc_live_phoenix_range_heex do
-    ~S"""
-    <.form for={@form} phx-submit="save_phoenix_range"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.date_picker
-        field={@form[:date_range]}
-        selection_mode="range"
-        translation={%Corex.DatePicker.Translation{open_calendar: "Select date range", close_calendar: "Select date range", input: "Date range", range_start: "From", range_end: "To"}}
-        class="date-picker"
-      >
-        <:label>Date range</:label>
-        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
-        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
-      </.date_picker>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </.form>
-    """
-  end
-
-  def form_doc_live_phoenix_range_elixir do
-    ~S"""
-    defmodule MyAppWeb.DatePickerFormLive do
-      use MyAppWeb, :live_view
-
-      def mount(_params, _session, socket) do
-        phoenix_range_form =
-          Phoenix.Component.to_form(%{"date_range" => []},
-            as: :date_picker_phoenix_range,
-            id: "date-picker-live-form-phoenix-range"
-          )
-
-        {:ok, assign(socket, :phoenix_range_form, phoenix_range_form)}
-      end
-
-      def handle_event("save_phoenix_range", %{"date_picker_phoenix_range" => params}, socket) do
-        date_range = List.wrap(Map.get(params, "date_range", []))
-
-        {:noreply,
-         assign(
-           socket,
-           :phoenix_range_form,
-           Phoenix.Component.to_form(%{"date_range" => date_range},
-             as: :date_picker_phoenix_range,
-             id: "date-picker-live-form-phoenix-range"
-           )
-         )}
-      end
-    end
-    """
-  end
-
-  def form_doc_live_ecto_multiple_heex do
-    ~S"""
-    <.form for={@form} phx-change="validate_dates" phx-submit="save_dates"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.date_picker
-        field={@form[:dates]}
-        selection_mode="multiple"
-        max_selected_dates={3}
-        value={@date_display}
-        translation={%Corex.DatePicker.Translation{open_calendar: "Select dates", close_calendar: "Select dates", input: "Dates"}}
-        class="date-picker"
-      >
-        <:label>Dates (required)</:label>
-        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
-        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.date_picker>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </.form>
-    """
-  end
-
-  def form_doc_live_ecto_multiple_elixir do
-    ~S"""
-    defmodule MyAppWeb.DatePickerFormLive do
-      use MyAppWeb, :live_view
-
-      def mount(_params, _session, socket) do
-        validate_dates_form =
-          %MyApp.Form.DatePickerForm{}
-          |> MyApp.Form.DatePickerForm.changeset_validate_dates(%{})
-          |> Phoenix.Component.to_form(as: :date_picker_validate_dates, id: "date-picker-validate-dates-form-live")
-
-        {:ok, assign(socket, :validate_dates_form, validate_dates_form)}
-      end
-
-      def handle_event("validate_dates", %{"date_picker_validate_dates" => params}, socket) do
-        changeset =
-          %MyApp.Form.DatePickerForm{}
-          |> MyApp.Form.DatePickerForm.changeset_validate_dates(params)
-          |> Map.put(:action, :validate)
-
-        {:noreply, assign(socket, :validate_dates_form, Phoenix.Component.to_form(changeset, action: :validate, as: :date_picker_validate_dates, id: "date-picker-validate-dates-form-live"))}
-      end
-
-      def handle_event("save_dates", %{"date_picker_validate_dates" => params}, socket) do
-        case MyApp.Form.DatePickerForm.changeset_validate_dates(%MyApp.Form.DatePickerForm{}, params) do
-          %Ecto.Changeset{valid?: true} = changeset ->
-            {:noreply,
-             assign(
-               socket,
-               :validate_dates_form,
-               Phoenix.Component.to_form(
-                 MyApp.Form.DatePickerForm.changeset_validate_dates(%MyApp.Form.DatePickerForm{}, params),
-                 as: :date_picker_validate_dates,
-                 id: "date-picker-validate-dates-form-live"
-               )
-             )}
-
-          changeset ->
-            {:noreply,
-             assign(
-               socket,
-               :validate_dates_form,
-               Phoenix.Component.to_form(changeset,
-                 action: :insert,
-                 as: :date_picker_validate_dates,
-                 id: "date-picker-validate-dates-form-live"
-               )
-             )}
-        end
-      end
-    end
-    """
-  end
-
-  def form_doc_live_ecto_range_heex do
-    ~S"""
-    <.form for={@form} phx-change="validate_range" phx-submit="save_range"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.date_picker
-        field={@form[:date_range]}
-        selection_mode="range"
-        value={@date_display}
-        translation={%Corex.DatePicker.Translation{open_calendar: "Select date range", close_calendar: "Select date range", input: "Date range", range_start: "From", range_end: "To"}}
-        class="date-picker"
-      >
-        <:label>Date range (required)</:label>
-        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
-        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.date_picker>
-      <.action type="submit" class="button ui-accent">Submit</.action>
-    </.form>
-    """
-  end
-
-  def form_doc_live_ecto_range_elixir do
-    ~S"""
-    defmodule MyAppWeb.DatePickerFormLive do
-      use MyAppWeb, :live_view
-
-      def mount(_params, _session, socket) do
-        validate_range_form =
-          %MyApp.Form.DatePickerForm{}
-          |> MyApp.Form.DatePickerForm.changeset_validate_range(%{})
-          |> Phoenix.Component.to_form(as: :date_picker_validate_range, id: "date-picker-validate-range-form-live")
-
-        {:ok, assign(socket, :validate_range_form, validate_range_form)}
-      end
-
-      def handle_event("validate_range", %{"date_picker_validate_range" => params}, socket) do
-        changeset =
-          %MyApp.Form.DatePickerForm{}
-          |> MyApp.Form.DatePickerForm.changeset_validate_range(params)
-          |> Map.put(:action, :validate)
-
-        {:noreply, assign(socket, :validate_range_form, Phoenix.Component.to_form(changeset, action: :validate, as: :date_picker_validate_range, id: "date-picker-validate-range-form-live"))}
-      end
-
-      def handle_event("save_range", %{"date_picker_validate_range" => params}, socket) do
-        case MyApp.Form.DatePickerForm.changeset_validate_range(%MyApp.Form.DatePickerForm{}, params) do
-          %Ecto.Changeset{valid?: true} = changeset ->
-            {:noreply,
-             assign(
-               socket,
-               :validate_range_form,
-               Phoenix.Component.to_form(
-                 MyApp.Form.DatePickerForm.changeset_validate_range(%MyApp.Form.DatePickerForm{}, params),
-                 as: :date_picker_validate_range,
-                 id: "date-picker-validate-range-form-live"
-               )
-             )}
-
-          changeset ->
-            {:noreply,
-             assign(
-               socket,
-               :validate_range_form,
-               Phoenix.Component.to_form(changeset,
-                 action: :insert,
-                 as: :date_picker_validate_range,
-                 id: "date-picker-validate-range-form-live"
-               )
-             )}
-        end
-      end
-    end
-    """
-  end
-
-  def form_code do
-    form_doc_controller_changeset_heex()
   end
 
   defp form_field_key("multiple"), do: :dates
@@ -1596,15 +470,6 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       <.action type="submit" id={@submit_id} class="button ui-accent">Submit</.action>
     </.form>
     """
-  end
-
-  def form_preview_controller_changeset(assigns) do
-    assigns
-    |> Map.put(:selection_mode, "single")
-    |> Map.put(:form_id, "date-picker-changeset-form")
-    |> Map.put(:submit_id, "date-picker-changeset-form-submit")
-    |> Map.put(:picker_id, "date-picker-form-changeset-input")
-    |> form_preview_phoenix_form()
   end
 
   def form_preview_controller_validate(assigns) do
@@ -1805,51 +670,6 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     |> form_preview_live_form()
   end
 
-  def form_doc_live_ecto_invalid_heex do
-    ~S"""
-    <.form for={@validate_invalid_form} id="date-picker-validate-form-live-invalid" phx-change="validate_invalid" phx-submit="save_invalid"
-      class="flex flex-col gap-space-lg w-full max-w-xl"
-    >
-      <.date_picker
-        id="date-picker-validate-live-invalid"
-        field={@validate_invalid_form[:date]}
-        selection_mode="single"
-        value={@validate_invalid_date_value}
-        invalid={Corex.FormField.invalid?(@validate_invalid_form[:date])}
-        class="date-picker"
-      >
-        <:label>Date *</:label>
-        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
-        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
-        <:error :let={msg}>
-          <.heroicon name="hero-exclamation-circle" class="icon" />
-          {msg}
-        </:error>
-      </.date_picker>
-      <.action type="submit" id="date-picker-validate-form-live-invalid-submit" class="button ui-accent">Submit</.action>
-    </.form>
-    """
-  end
-
-  def form_doc_live_ecto_invalid_elixir do
-    ~S"""
-    defmodule MyAppWeb.DatePickerFormLive do
-      use MyAppWeb, :live_view
-
-      def handle_event("validate_invalid", params, socket) do
-        nested = Map.get(params, "date_picker_validate_invalid", %{})
-        validate_ecto_invalid(socket, nested)
-      end
-
-      def handle_event("save_invalid", params, socket) do
-        nested = Map.get(params, "date_picker_validate_invalid", %{})
-        save_ecto_invalid(socket, nested)
-      end
-    end
-    """
-  end
-
   def form_preview_live_ecto_multiple(assigns) do
     assigns
     |> Map.put(:selection_mode, "multiple")
@@ -1879,12 +699,6 @@ defmodule E2eWeb.Demos.DatePickerDemo do
   def form_preview_controller_ecto(assigns), do: form_preview_controller_validate(assigns)
   def form_preview_live_ecto(assigns), do: form_preview_live_validate(assigns)
 
-  def form_phoenix_heex, do: form_doc_controller_phoenix_heex()
-  def form_phoenix_elixir, do: form_doc_controller_phoenix_elixir()
-  def form_ecto_heex, do: form_doc_controller_validate_heex()
-  def form_ecto_elixir, do: form_doc_controller_validate_elixir()
-  def form_doc_live_ecto_heex, do: form_doc_live_validate_heex()
-
   defp styling_translation do
     %Corex.DatePicker.Translation{
       open_calendar: "Select date",
@@ -1898,7 +712,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     <.date_picker class="date-picker" value="2024-06-15">
       <:label>Subtle (default)</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     """
@@ -1909,7 +723,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     <.date_picker id="date-picker-style-canonical" class="date-picker" value="2024-06-15">
       <:label>Subtle (default)</:label>
       <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
     </.date_picker>
     """
@@ -1920,37 +734,37 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     <.date_picker class="date-picker" value="2024-06-15">
       <:label>Default</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-accent" value="2024-06-15">
       <:label>Accent</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-brand" value="2024-06-15">
       <:label>Brand</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-alert" value="2024-06-15">
       <:label>Alert</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-info" value="2024-06-15">
       <:label>Info</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-success" value="2024-06-15">
       <:label>Success</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     """
@@ -1970,7 +784,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Default</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -1982,7 +796,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Accent</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -1994,7 +808,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Brand</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2006,7 +820,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Alert</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2018,7 +832,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Info</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2030,7 +844,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Success</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
     </div>
@@ -2042,19 +856,19 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     <.date_picker class="date-picker" value="2024-06-15">
       <:label>Subtle (default)</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-solid" value="2024-06-15">
       <:label>Solid</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-ghost" value="2024-06-15">
       <:label>Ghost</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
 
@@ -2067,7 +881,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       <.date_picker id="date-picker-style-variant-subtle" class="date-picker" value="2024-06-15">
         <:label>Subtle (default)</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2077,7 +891,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Solid</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2087,7 +901,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Ghost</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
     </div>
@@ -2102,7 +916,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       ~s(<.date_picker class="#{class}" value="2024-06-15">
         <:label>#{semantic.label}</:label>
         <:trigger><.heroicon name="hero-calendar" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
       </.date_picker>)
     end
@@ -2129,7 +943,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
           >
             <:label>{semantic.label}</:label>
             <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-            <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+            <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
             <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
           </.date_picker>
         </div>
@@ -2143,25 +957,25 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     <.date_picker class="date-picker ui-size-sm" value="2024-06-15">
       <:label>SM</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-size-md" value="2024-06-15">
       <:label>MD</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-size-lg" value="2024-06-15">
       <:label>LG</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-size-xl" value="2024-06-15">
       <:label>XL</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     """
@@ -2181,7 +995,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>SM</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2193,7 +1007,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>MD</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2205,7 +1019,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>LG</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2217,7 +1031,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>XL</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
     </div>
@@ -2229,37 +1043,37 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     <.date_picker class="date-picker ui-rounded-none" value="2024-06-15">
       <:label>None</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-rounded-sm" value="2024-06-15">
       <:label>SM</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-rounded-md" value="2024-06-15">
       <:label>MD</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-rounded-lg" value="2024-06-15">
       <:label>LG</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-rounded-xl" value="2024-06-15">
       <:label>XL</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     <.date_picker class="date-picker ui-rounded-full" value="2024-06-15">
       <:label>Full</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     </.date_picker>
     """
@@ -2279,7 +1093,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>None</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2291,7 +1105,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>SM</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2303,7 +1117,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>MD</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2315,7 +1129,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>LG</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2327,7 +1141,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>XL</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
       <.date_picker
@@ -2339,7 +1153,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
       >
         <:label>Full</:label>
         <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-        <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
       </.date_picker>
     </div>
@@ -2350,7 +1164,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
     """
       <:label>#{DemoScales.block_demo_label()}</:label>
       <:trigger><.heroicon name="hero-calendar" /></:trigger>
-      <:prev_trigger><.heroicon name="hero-chevron-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-chevron-right" /></:next_trigger>
     """
   end
@@ -2403,7 +1217,7 @@ defmodule E2eWeb.Demos.DatePickerDemo do
         >
           <:label>{DemoScales.block_demo_label()}</:label>
           <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-          <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+          <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
           <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
         </.date_picker>
       </div>
@@ -2427,11 +1241,1001 @@ defmodule E2eWeb.Demos.DatePickerDemo do
         >
           <:label>{DemoScales.block_demo_label()}</:label>
           <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-          <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+          <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
           <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
         </.date_picker>
       </div>
     </div>
+    """
+  end
+
+  def form_doc_live_ecto_elixir do
+    ~S"""
+    defmodule MyAppWeb.DatePickerFormLive do
+      use MyAppWeb, :live_view
+
+      def mount(_params, _session, socket) do
+        validate_form =
+          %MyApp.Form.DatePickerForm{}
+          |> MyApp.Form.DatePickerForm.changeset_validate(%{})
+          |> Phoenix.Component.to_form(as: :date_picker_validate, id: "date-picker-validate-form-live")
+
+        {:ok, assign(socket, :validate_form, validate_form)}
+      end
+
+      def handle_event("validate_validate", %{"date_picker_validate" => params}, socket) do
+        changeset =
+          %MyApp.Form.DatePickerForm{}
+          |> MyApp.Form.DatePickerForm.changeset_validate(params)
+          |> Map.put(:action, :validate)
+
+        {:noreply,
+         assign(
+           socket,
+           :validate_form,
+           Phoenix.Component.to_form(changeset,
+             action: :validate,
+             as: :date_picker_validate,
+             id: "date-picker-validate-form-live"
+           )
+         )}
+      end
+
+      def handle_event("save_validate", %{"date_picker_validate" => params}, socket) do
+        case MyApp.Form.DatePickerForm.changeset_validate(%MyApp.Form.DatePickerForm{}, params) do
+          %Ecto.Changeset{valid?: true} = changeset ->
+            _data = Ecto.Changeset.apply_changes(changeset)
+
+            {:noreply,
+             assign(
+               socket,
+               :validate_form,
+               Phoenix.Component.to_form(
+                 MyApp.Form.DatePickerForm.changeset_validate(%MyApp.Form.DatePickerForm{}, params),
+                 as: :date_picker_validate,
+                 id: "date-picker-validate-form-live"
+               )
+             )}
+
+          changeset ->
+            {:noreply,
+             assign(
+               socket,
+               :validate_form,
+               Phoenix.Component.to_form(changeset,
+                 action: :insert,
+                 as: :date_picker_validate,
+                 id: "date-picker-validate-form-live"
+               )
+             )}
+        end
+      end
+    end
+    """
+  end
+
+  def form_doc_live_ecto_invalid_elixir do
+    ~S"""
+    defmodule MyAppWeb.DatePickerFormLive do
+      use MyAppWeb, :live_view
+
+      def handle_event("validate_invalid", params, socket) do
+        nested = Map.get(params, "date_picker_validate_invalid", %{})
+        validate_ecto_invalid(socket, nested)
+      end
+
+      def handle_event("save_invalid", params, socket) do
+        nested = Map.get(params, "date_picker_validate_invalid", %{})
+        save_ecto_invalid(socket, nested)
+      end
+    end
+    """
+  end
+
+  def form_doc_live_ecto_invalid_heex do
+    ~S"""
+    <.form for={@validate_invalid_form} id="date-picker-validate-form-live-invalid" phx-change="validate_invalid" phx-submit="save_invalid"
+      class="flex flex-col gap-space-lg w-full max-w-xl"
+    >
+      <.date_picker
+        id="date-picker-validate-live-invalid"
+        field={@validate_invalid_form[:date]}
+        selection_mode="single"
+        value={@validate_invalid_date_value}
+        invalid={Corex.FormField.invalid?(@validate_invalid_form[:date])}
+        class="date-picker"
+      >
+        <:label>Date *</:label>
+        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
+        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
+        <:error :let={msg}>
+          <.heroicon name="hero-exclamation-circle" class="icon" />
+          {msg}
+        </:error>
+      </.date_picker>
+      <.action type="submit" id="date-picker-validate-form-live-invalid-submit" class="button ui-accent">Submit</.action>
+    </.form>
+    """
+  end
+
+  def form_doc_live_ecto_multiple_elixir do
+    ~S"""
+    defmodule MyAppWeb.DatePickerFormLive do
+      use MyAppWeb, :live_view
+
+      def mount(_params, _session, socket) do
+        validate_dates_form =
+          %MyApp.Form.DatePickerForm{}
+          |> MyApp.Form.DatePickerForm.changeset_validate_dates(%{})
+          |> Phoenix.Component.to_form(as: :date_picker_validate_dates, id: "date-picker-validate-dates-form-live")
+
+        {:ok, assign(socket, :validate_dates_form, validate_dates_form)}
+      end
+
+      def handle_event("validate_dates", %{"date_picker_validate_dates" => params}, socket) do
+        changeset =
+          %MyApp.Form.DatePickerForm{}
+          |> MyApp.Form.DatePickerForm.changeset_validate_dates(params)
+          |> Map.put(:action, :validate)
+
+        {:noreply, assign(socket, :validate_dates_form, Phoenix.Component.to_form(changeset, action: :validate, as: :date_picker_validate_dates, id: "date-picker-validate-dates-form-live"))}
+      end
+
+      def handle_event("save_dates", %{"date_picker_validate_dates" => params}, socket) do
+        case MyApp.Form.DatePickerForm.changeset_validate_dates(%MyApp.Form.DatePickerForm{}, params) do
+          %Ecto.Changeset{valid?: true} = changeset ->
+            {:noreply,
+             assign(
+               socket,
+               :validate_dates_form,
+               Phoenix.Component.to_form(
+                 MyApp.Form.DatePickerForm.changeset_validate_dates(%MyApp.Form.DatePickerForm{}, params),
+                 as: :date_picker_validate_dates,
+                 id: "date-picker-validate-dates-form-live"
+               )
+             )}
+
+          changeset ->
+            {:noreply,
+             assign(
+               socket,
+               :validate_dates_form,
+               Phoenix.Component.to_form(changeset,
+                 action: :insert,
+                 as: :date_picker_validate_dates,
+                 id: "date-picker-validate-dates-form-live"
+               )
+             )}
+        end
+      end
+    end
+    """
+  end
+
+  def form_doc_live_ecto_multiple_heex do
+    ~S"""
+    <.form for={@form} phx-change="validate_dates" phx-submit="save_dates"
+      class="flex flex-col gap-space-lg w-full max-w-xl"
+    >
+      <.date_picker
+        field={@form[:dates]}
+        selection_mode="multiple"
+        max_selected_dates={3}
+        value={@date_display}
+        translation={%Corex.DatePicker.Translation{open_calendar: "Select dates", close_calendar: "Select dates", input: "Dates"}}
+        class="date-picker"
+      >
+        <:label>Dates (required)</:label>
+        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
+        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
+        <:error :let={msg}>
+          <.heroicon name="hero-exclamation-circle" class="icon" />
+          {msg}
+        </:error>
+      </.date_picker>
+      <.action type="submit" class="button ui-accent">Submit</.action>
+    </.form>
+    """
+  end
+
+  def form_doc_live_ecto_range_elixir do
+    ~S"""
+    defmodule MyAppWeb.DatePickerFormLive do
+      use MyAppWeb, :live_view
+
+      def mount(_params, _session, socket) do
+        validate_range_form =
+          %MyApp.Form.DatePickerForm{}
+          |> MyApp.Form.DatePickerForm.changeset_validate_range(%{})
+          |> Phoenix.Component.to_form(as: :date_picker_validate_range, id: "date-picker-validate-range-form-live")
+
+        {:ok, assign(socket, :validate_range_form, validate_range_form)}
+      end
+
+      def handle_event("validate_range", %{"date_picker_validate_range" => params}, socket) do
+        changeset =
+          %MyApp.Form.DatePickerForm{}
+          |> MyApp.Form.DatePickerForm.changeset_validate_range(params)
+          |> Map.put(:action, :validate)
+
+        {:noreply, assign(socket, :validate_range_form, Phoenix.Component.to_form(changeset, action: :validate, as: :date_picker_validate_range, id: "date-picker-validate-range-form-live"))}
+      end
+
+      def handle_event("save_range", %{"date_picker_validate_range" => params}, socket) do
+        case MyApp.Form.DatePickerForm.changeset_validate_range(%MyApp.Form.DatePickerForm{}, params) do
+          %Ecto.Changeset{valid?: true} = changeset ->
+            {:noreply,
+             assign(
+               socket,
+               :validate_range_form,
+               Phoenix.Component.to_form(
+                 MyApp.Form.DatePickerForm.changeset_validate_range(%MyApp.Form.DatePickerForm{}, params),
+                 as: :date_picker_validate_range,
+                 id: "date-picker-validate-range-form-live"
+               )
+             )}
+
+          changeset ->
+            {:noreply,
+             assign(
+               socket,
+               :validate_range_form,
+               Phoenix.Component.to_form(changeset,
+                 action: :insert,
+                 as: :date_picker_validate_range,
+                 id: "date-picker-validate-range-form-live"
+               )
+             )}
+        end
+      end
+    end
+    """
+  end
+
+  def form_doc_live_ecto_range_heex do
+    ~S"""
+    <.form for={@form} phx-change="validate_range" phx-submit="save_range"
+      class="flex flex-col gap-space-lg w-full max-w-xl"
+    >
+      <.date_picker
+        field={@form[:date_range]}
+        selection_mode="range"
+        value={@date_display}
+        translation={%Corex.DatePicker.Translation{open_calendar: "Select date range", close_calendar: "Select date range", input: "Date range", range_start: "From", range_end: "To"}}
+        class="date-picker"
+      >
+        <:label>Date range (required)</:label>
+        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
+        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
+        <:error :let={msg}>
+          <.heroicon name="hero-exclamation-circle" class="icon" />
+          {msg}
+        </:error>
+      </.date_picker>
+      <.action type="submit" class="button ui-accent">Submit</.action>
+    </.form>
+    """
+  end
+
+  def form_doc_live_phoenix_elixir do
+    ~S"""
+    defmodule MyAppWeb.DatePickerFormLive do
+      use MyAppWeb, :live_view
+
+      def mount(_params, _session, socket) do
+        phoenix_form =
+          Phoenix.Component.to_form(%{"date" => ""}, as: :date_picker_phoenix, id: "date-picker-live-form-phoenix")
+
+        {:ok, assign(socket, :phoenix_form, phoenix_form)}
+      end
+
+      def handle_event("save_phoenix", %{"date_picker_phoenix" => params}, socket) do
+        date = params["date"] || ""
+
+        {:noreply,
+         assign(
+           socket,
+           :phoenix_form,
+           Phoenix.Component.to_form(%{"date" => date}, as: :date_picker_phoenix, id: "date-picker-live-form-phoenix")
+         )}
+      end
+    end
+    """
+  end
+
+  def form_doc_live_phoenix_heex do
+    ~S"""
+    <.form for={@form} phx-submit="save_phoenix"
+      class="flex flex-col gap-space-lg w-full max-w-xl"
+    >
+      <.date_picker
+        field={@form[:date]}
+        translation={%Corex.DatePicker.Translation{open_calendar: "Select date", close_calendar: "Select date", input: "Select date"}}
+        class="date-picker"
+      >
+        <:label>Date</:label>
+        <:trigger>
+          <.heroicon name="hero-calendar" class="icon" />
+        </:trigger>
+        <:previous_trigger>
+          <.heroicon name="hero-chevron-left" class="icon" />
+        </:previous_trigger>
+        <:next_trigger>
+          <.heroicon name="hero-chevron-right" class="icon" />
+        </:next_trigger>
+        <:error :let={msg}>
+          <.heroicon name="hero-exclamation-circle" class="icon" />
+          {msg}
+        </:error>
+      </.date_picker>
+      <.action type="submit" class="button ui-accent">Submit</.action>
+    </.form>
+    """
+  end
+
+  def form_doc_live_phoenix_multiple_elixir do
+    ~S"""
+    defmodule MyAppWeb.DatePickerFormLive do
+      use MyAppWeb, :live_view
+
+      def mount(_params, _session, socket) do
+        phoenix_multiple_form =
+          Phoenix.Component.to_form(%{"dates" => []},
+            as: :date_picker_phoenix_multiple,
+            id: "date-picker-live-form-phoenix-multiple"
+          )
+
+        {:ok, assign(socket, :phoenix_multiple_form, phoenix_multiple_form)}
+      end
+
+      def handle_event("save_phoenix_multiple", %{"date_picker_phoenix_multiple" => params}, socket) do
+        dates = Map.get(params, "dates", [])
+
+        {:noreply,
+         assign(
+           socket,
+           :phoenix_multiple_form,
+           Phoenix.Component.to_form(%{"dates" => List.wrap(dates)},
+             as: :date_picker_phoenix_multiple,
+             id: "date-picker-live-form-phoenix-multiple"
+           )
+         )}
+      end
+    end
+    """
+  end
+
+  def form_doc_live_phoenix_multiple_heex do
+    ~S"""
+    <.form for={@form} phx-submit="save_phoenix_multiple"
+      class="flex flex-col gap-space-lg w-full max-w-xl"
+    >
+      <.date_picker
+        field={@form[:dates]}
+        selection_mode="multiple"
+        max_selected_dates={3}
+        translation={%Corex.DatePicker.Translation{open_calendar: "Select dates", close_calendar: "Select dates", input: "Dates"}}
+        class="date-picker"
+      >
+        <:label>Dates</:label>
+        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
+        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
+      </.date_picker>
+      <.action type="submit" class="button ui-accent">Submit</.action>
+    </.form>
+    """
+  end
+
+  def form_doc_live_phoenix_range_elixir do
+    ~S"""
+    defmodule MyAppWeb.DatePickerFormLive do
+      use MyAppWeb, :live_view
+
+      def mount(_params, _session, socket) do
+        phoenix_range_form =
+          Phoenix.Component.to_form(%{"date_range" => []},
+            as: :date_picker_phoenix_range,
+            id: "date-picker-live-form-phoenix-range"
+          )
+
+        {:ok, assign(socket, :phoenix_range_form, phoenix_range_form)}
+      end
+
+      def handle_event("save_phoenix_range", %{"date_picker_phoenix_range" => params}, socket) do
+        date_range = List.wrap(Map.get(params, "date_range", []))
+
+        {:noreply,
+         assign(
+           socket,
+           :phoenix_range_form,
+           Phoenix.Component.to_form(%{"date_range" => date_range},
+             as: :date_picker_phoenix_range,
+             id: "date-picker-live-form-phoenix-range"
+           )
+         )}
+      end
+    end
+    """
+  end
+
+  def form_doc_live_phoenix_range_heex do
+    ~S"""
+    <.form for={@form} phx-submit="save_phoenix_range"
+      class="flex flex-col gap-space-lg w-full max-w-xl"
+    >
+      <.date_picker
+        field={@form[:date_range]}
+        selection_mode="range"
+        translation={%Corex.DatePicker.Translation{open_calendar: "Select date range", close_calendar: "Select date range", input: "Date range", range_start: "From", range_end: "To"}}
+        class="date-picker"
+      >
+        <:label>Date range</:label>
+        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
+        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
+      </.date_picker>
+      <.action type="submit" class="button ui-accent">Submit</.action>
+    </.form>
+    """
+  end
+
+  def form_doc_live_validate_heex do
+    ~S"""
+    <.form
+      for={@form}
+     
+      phx-change="validate_validate"
+      phx-submit="save_validate"
+      class="flex flex-col gap-space-lg w-full max-w-xl"
+    >
+      <.date_picker
+        field={@form[:date]}
+        value={@date_display}
+        translation={%Corex.DatePicker.Translation{open_calendar: "Select date", close_calendar: "Select date", input: "Select date"}}
+        class="date-picker"
+      >
+        <:label>Date (required)</:label>
+        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
+        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
+        <:error :let={msg}>
+          <.heroicon name="hero-exclamation-circle" class="icon" />
+          {msg}
+        </:error>
+      </.date_picker>
+      <.action type="submit" class="button ui-accent">Submit</.action>
+    </.form>
+    """
+  end
+
+  def form_ecto do
+    ~S"""
+    defmodule MyApp.Form.DatePickerForm do
+      use Ecto.Schema
+      import Ecto.Changeset
+
+      embedded_schema do
+        field :date, :date
+        field :dates, {:array, :date}
+        field :date_range, {:array, :date}
+      end
+
+      def changeset(form, attrs \\ %{}) do
+        form
+        |> cast(normalize_range_attrs(attrs), [:date, :dates, :date_range])
+      end
+
+      def changeset_validate(form, attrs \\ %{}) do
+        form
+        |> cast(attrs, [:date])
+        |> validate_required([:date], message: "can't be blank")
+      end
+
+      def changeset_validate_dates(form, attrs \\ %{}) do
+        form
+        |> cast(attrs, [:dates])
+        |> validate_required([:dates], message: "can't be blank")
+        |> validate_length(:dates, min: 1, message: "can't be blank")
+      end
+
+      def changeset_validate_range(form, attrs \\ %{}) do
+        form
+        |> cast(normalize_range_attrs(attrs), [:date_range])
+        |> validate_required([:date_range], message: "can't be blank")
+        |> validate_length(:date_range, min: 2, max: 2, message: "must be a start and end date")
+      end
+
+      defp normalize_range_attrs(%{"date_range" => range} = attrs) when is_binary(range) do
+        %{attrs | "date_range" => String.split(range, ",", trim: true)}
+      end
+
+      defp normalize_range_attrs(attrs), do: attrs
+    end
+    """
+  end
+
+  def api_set_value_client_binding_code do
+    ~S"""
+    <.action phx-click={Corex.DatePicker.set_value("date-picker-api-sv-client", "2024-01-15")} class="button ui-size-sm">
+      Set to 2024-01-15
+    </.action>
+    <.action phx-click={Corex.DatePicker.set_value("date-picker-api-sv-client", "2024-12-25")} class="button ui-size-sm">
+      Set to 2024-12-25
+    </.action>
+
+    <.date_picker
+      translation={%Corex.DatePicker.Translation{open_calendar: "Select date", close_calendar: "Select date", input: "Select date"}}
+      class="date-picker"
+    >
+      <:label>Select a date</:label>
+      <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
+      <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
+    </.date_picker>
+    """
+  end
+
+  def api_set_value_client_js_heex do
+    ~S"""
+    <.action
+      phx-click={JS.dispatch("corex:date-picker:set-value",
+        to: "#date-picker-api-sv-js",
+        detail: %{value: "2024-01-15"},
+        bubbles: false
+      )}
+      class="button ui-size-sm"
+    >
+      Set to 2024-01-15
+    </.action>
+    """
+  end
+
+  def api_set_value_client_js_js do
+    ~S"""
+    const el = document.getElementById("date-picker-api-sv-js");
+    if (!el) return;
+    el.dispatchEvent(
+      new CustomEvent("corex:date-picker:set-value", { bubbles: false, detail: { value: "2024-12-25" } })
+    );
+    """
+  end
+
+  def api_set_value_client_js_ts do
+    ~S"""
+    const el = document.getElementById("date-picker-api-sv-js");
+    if (!el) return;
+    el.dispatchEvent(
+      new CustomEvent<{ value: string }>("corex:date-picker:set-value", {
+        bubbles: false,
+        detail: { value: "2024-12-25" }
+      })
+    );
+    """
+  end
+
+  def api_set_value_server_elixir do
+    ~S"""
+    def handle_event("date_picker_api_set_value", %{"date" => value}, socket) do
+      {:noreply, Corex.DatePicker.set_value(socket, "date-picker-api-sv-server", value)}
+    end
+    """
+  end
+
+  def api_set_value_server_heex do
+    ~S"""
+    <.action phx-click="date_picker_api_set_value" phx-value-date="2024-01-15" class="button ui-size-sm">
+      Set to 2024-01-15
+    </.action>
+
+    <.date_picker translation={%Corex.DatePicker.Translation{open_calendar: "Select date", close_calendar: "Select date", input: "Select date"}} class="date-picker">
+      <:label>Select a date</:label>
+      <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
+      <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
+      <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
+    </.date_picker>
+    """
+  end
+
+  def form_doc_controller_ecto_multiple_elixir do
+    ~S"""
+    def date_picker_form_page(conn, _params) do
+      ecto_multiple_form =
+        %MyApp.Form.DatePickerForm{}
+        |> MyApp.Form.DatePickerForm.changeset_validate_dates(%{})
+        |> Phoenix.Component.to_form(as: :date_picker_ecto_multiple, id: "date-picker-form-ecto-multiple")
+
+      render(conn, :date_picker_form_page, ecto_multiple_form: ecto_multiple_form)
+    end
+
+    def date_picker_form_submit(conn, %{"date_picker_ecto_multiple" => params}) do
+      params = Corex.DatePicker.cast_params("multiple", params)
+
+      case MyApp.Form.DatePickerForm.changeset_validate_dates(%MyApp.Form.DatePickerForm{}, params) do
+        %Ecto.Changeset{valid?: true} = changeset ->
+          data = Ecto.Changeset.apply_changes(changeset)
+
+          conn
+          |> put_flash(:info, "Submitted: dates=#{Corex.DatePicker.format_value("multiple", data.dates)}")
+          |> redirect(to: ~p"/date-picker/form#date-picker-form-ecto-multiple")
+
+        changeset ->
+          changeset = Map.put(changeset, :action, :insert)
+
+          form =
+            Phoenix.Component.to_form(changeset,
+              as: :date_picker_ecto_multiple,
+              id: "date-picker-form-ecto-multiple"
+            )
+
+          render(conn, :date_picker_form_page, ecto_multiple_form: form)
+      end
+    end
+    """
+  end
+
+  def form_doc_controller_ecto_multiple_heex do
+    form_doc_controller_phoenix_multiple_heex()
+  end
+
+  def form_doc_controller_ecto_range_elixir do
+    ~S"""
+    def date_picker_form_page(conn, _params) do
+      ecto_range_form =
+        %MyApp.Form.DatePickerForm{}
+        |> MyApp.Form.DatePickerForm.changeset_validate_range(%{})
+        |> Phoenix.Component.to_form(as: :date_picker_ecto_range, id: "date-picker-form-ecto-range")
+
+      render(conn, :date_picker_form_page, ecto_range_form: ecto_range_form)
+    end
+
+    def date_picker_form_submit(conn, %{"date_picker_ecto_range" => params}) do
+      params = Corex.DatePicker.cast_params("range", params)
+
+      case MyApp.Form.DatePickerForm.changeset_validate_range(%MyApp.Form.DatePickerForm{}, params) do
+        %Ecto.Changeset{valid?: true} = changeset ->
+          data = Ecto.Changeset.apply_changes(changeset)
+
+          conn
+          |> put_flash(:info, "Submitted: date_range=#{Corex.DatePicker.format_value("range", data.date_range)}")
+          |> redirect(to: ~p"/date-picker/form#date-picker-form-ecto-range")
+
+        changeset ->
+          changeset = Map.put(changeset, :action, :insert)
+
+          form =
+            Phoenix.Component.to_form(changeset,
+              as: :date_picker_ecto_range,
+              id: "date-picker-form-ecto-range"
+            )
+
+          render(conn, :date_picker_form_page, ecto_range_form: form)
+      end
+    end
+    """
+  end
+
+  def form_doc_controller_ecto_range_heex do
+    form_doc_controller_phoenix_range_heex()
+  end
+
+  def form_doc_controller_native_elixir do
+    ~S"""
+    def date_picker_form_submit(conn, %{"date_picker_form" => %{"date" => date}}) do
+      conn
+      |> put_flash(:info, "Submitted: date=#{date}")
+      |> redirect(to: ~p"/date-picker/form#date-picker-form-native")
+    end
+    """
+  end
+
+  def form_doc_controller_phoenix_elixir do
+    ~S"""
+    def date_picker_form_page(conn, _params) do
+      phoenix_form =
+        Phoenix.Component.to_form(%{"date" => ""}, as: :date_picker_phoenix, id: "date-picker-form-phoenix")
+
+      render(conn, :date_picker_form_page, phoenix_form: phoenix_form)
+    end
+
+    def date_picker_form_submit(conn, params) do
+      if is_map(params["date_picker_phoenix"]) do
+        date = params["date_picker_phoenix"]["date"] || ""
+
+        conn
+        |> put_flash(:info, "Submitted: date=#{date}")
+        |> redirect(to: ~p"/date-picker/form#date-picker-form-phoenix")
+      end
+    end
+    """
+  end
+
+  def form_doc_controller_phoenix_heex do
+    ~S"""
+    <.form
+      for={@form}
+      action={~p"/date-picker/form"}
+      method="post"
+      class="flex flex-col gap-space-lg w-full max-w-xl"
+    >
+      <.date_picker
+        field={@form[:date]}
+        translation={%Corex.DatePicker.Translation{open_calendar: "Select date", close_calendar: "Select date", input: "Select date"}}
+        class="date-picker"
+      >
+        <:label>Date</:label>
+        <:trigger>
+          <.heroicon name="hero-calendar" class="icon" />
+        </:trigger>
+        <:previous_trigger>
+          <.heroicon name="hero-chevron-left" class="icon" />
+        </:previous_trigger>
+        <:next_trigger>
+          <.heroicon name="hero-chevron-right" class="icon" />
+        </:next_trigger>
+        <:error :let={msg}>
+          <.heroicon name="hero-exclamation-circle" class="icon" />
+          {msg}
+        </:error>
+      </.date_picker>
+      <.action type="submit" class="button ui-accent">Submit</.action>
+    </.form>
+    """
+  end
+
+  def form_doc_controller_phoenix_multiple_elixir do
+    ~S"""
+    def date_picker_form_page(conn, _params) do
+      phoenix_multiple_form =
+        Phoenix.Component.to_form(%{"dates" => []},
+          as: :date_picker_phoenix_multiple,
+          id: "date-picker-form-phoenix-multiple"
+        )
+
+      render(conn, :date_picker_form_page, phoenix_multiple_form: phoenix_multiple_form)
+    end
+
+    def date_picker_form_submit(conn, %{"date_picker_phoenix_multiple" => %{"dates" => dates}}) do
+      conn
+      |> put_flash(:info, "Submitted: dates=#{Corex.DatePicker.format_value("multiple", dates)}")
+      |> redirect(to: ~p"/date-picker/form#date-picker-form-phoenix-multiple")
+    end
+    """
+  end
+
+  def form_doc_controller_phoenix_multiple_heex do
+    ~S"""
+    <.form for={@form} action={~p"/date-picker/form"} method="post"
+      class="flex flex-col gap-space-lg w-full max-w-xl"
+    >
+      <.date_picker
+        field={@form[:dates]}
+        selection_mode="multiple"
+        max_selected_dates={3}
+        translation={%Corex.DatePicker.Translation{open_calendar: "Select dates", close_calendar: "Select dates", input: "Dates"}}
+        class="date-picker"
+      >
+        <:label>Dates</:label>
+        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
+        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
+        <:error :let={msg}>
+          <.heroicon name="hero-exclamation-circle" class="icon" />
+          {msg}
+        </:error>
+      </.date_picker>
+      <.action type="submit" class="button ui-accent">Submit</.action>
+    </.form>
+    """
+  end
+
+  def form_doc_controller_phoenix_range_elixir do
+    ~S"""
+    def date_picker_form_page(conn, _params) do
+      phoenix_range_form =
+        Phoenix.Component.to_form(%{"date_range" => []},
+          as: :date_picker_phoenix_range,
+          id: "date-picker-form-phoenix-range"
+        )
+
+      render(conn, :date_picker_form_page, phoenix_range_form: phoenix_range_form)
+    end
+
+    def date_picker_form_submit(conn, %{"date_picker_phoenix_range" => params}) do
+      date_range = Corex.DatePicker.format_value("range", Map.get(params, "date_range", []))
+
+      conn
+      |> put_flash(:info, "Submitted: date_range=#{date_range}")
+      |> redirect(to: ~p"/date-picker/form#date-picker-form-phoenix-range")
+    end
+    """
+  end
+
+  def form_doc_controller_phoenix_range_heex do
+    ~S"""
+    <.form for={@form} action={~p"/date-picker/form"} method="post"
+      class="flex flex-col gap-space-lg w-full max-w-xl"
+    >
+      <.date_picker
+        field={@form[:date_range]}
+        selection_mode="range"
+        translation={%Corex.DatePicker.Translation{open_calendar: "Select date range", close_calendar: "Select date range", input: "Date range", range_start: "From", range_end: "To"}}
+        class="date-picker"
+      >
+        <:label>Date range</:label>
+        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
+        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
+        <:error :let={msg}>
+          <.heroicon name="hero-exclamation-circle" class="icon" />
+          {msg}
+        </:error>
+      </.date_picker>
+      <.action type="submit" class="button ui-accent">Submit</.action>
+    </.form>
+    """
+  end
+
+  def form_doc_controller_validate_elixir do
+    ~S"""
+    def date_picker_form_page(conn, _params) do
+      form =
+        %MyApp.Form.DatePickerForm{}
+        |> MyApp.Form.DatePickerForm.changeset_validate(%{})
+        |> Phoenix.Component.to_form(as: :date_picker_validate, id: "date-picker-validate-form")
+
+      render(conn, :date_picker_form_page, form: form)
+    end
+
+    def date_picker_form_submit(conn, params) do
+      if is_map(params["date_picker_validate"]) do
+        case MyApp.Form.DatePickerForm.changeset_validate(%MyApp.Form.DatePickerForm{}, params["date_picker_validate"]) do
+          %Ecto.Changeset{valid?: true} = changeset ->
+            data = Ecto.Changeset.apply_changes(changeset)
+
+            conn
+            |> put_flash(:info, "Submitted: date=#{Corex.DatePicker.format_value("single", data.date)}")
+            |> redirect(to: ~p"/date-picker/form#date-picker-validate-form")
+
+          changeset ->
+            changeset = Map.put(changeset, :action, :insert)
+            form = Phoenix.Component.to_form(changeset, as: :date_picker_validate, id: "date-picker-validate-form")
+            render(conn, :date_picker_form_page, form: form)
+        end
+      end
+    end
+    """
+  end
+
+  def form_doc_controller_validate_heex do
+    ~S"""
+    <.form
+      for={@form}
+      action={~p"/date-picker/form"}
+      method="post"
+      class="flex flex-col gap-space-lg w-full max-w-xl"
+    >
+      <.date_picker
+        field={@form[:date]}
+        translation={%Corex.DatePicker.Translation{open_calendar: "Select date", close_calendar: "Select date", input: "Select date"}}
+        class="date-picker"
+      >
+        <:label>Date (required)</:label>
+        <:trigger>
+          <.heroicon name="hero-calendar" class="icon" />
+        </:trigger>
+        <:previous_trigger>
+          <.heroicon name="hero-chevron-left" class="icon" />
+        </:previous_trigger>
+        <:next_trigger>
+          <.heroicon name="hero-chevron-right" class="icon" />
+        </:next_trigger>
+        <:error :let={msg}>
+          <.heroicon name="hero-exclamation-circle" class="icon" />
+          {msg}
+        </:error>
+      </.date_picker>
+      <.action type="submit" class="button ui-accent">Submit</.action>
+    </.form>
+    """
+  end
+
+  def form_doc_native_heex do
+    ~S"""
+    <form action={~p"/date-picker/form"} method="post"
+      class="flex flex-col gap-space-lg w-full max-w-xl"
+    >
+      <input type="hidden" name="_csrf_token" value={Plug.CSRFProtection.get_csrf_token()} />
+      <.date_picker
+        name="date_picker_form[date]"
+        translation={%Corex.DatePicker.Translation{open_calendar: "Select date", close_calendar: "Select date", input: "Select date"}}
+        class="date-picker"
+      >
+        <:label>Date</:label>
+        <:trigger>
+          <.heroicon name="hero-calendar" class="icon" />
+        </:trigger>
+        <:previous_trigger>
+          <.heroicon name="hero-chevron-left" class="icon" />
+        </:previous_trigger>
+        <:next_trigger>
+          <.heroicon name="hero-chevron-right" class="icon" />
+        </:next_trigger>
+      </.date_picker>
+      <.action type="submit" class="button ui-accent">Submit</.action>
+    </form>
+    """
+  end
+
+  def form_doc_native_multiple_elixir do
+    ~S"""
+    def date_picker_form_submit(conn, %{"date_picker_form_multiple" => %{"dates" => dates}}) do
+      dates = List.wrap(dates) |> Enum.join(", ")
+
+      conn
+      |> put_flash(:info, "Submitted: dates=#{dates}")
+      |> redirect(to: ~p"/date-picker/form#date-picker-form-native-multiple")
+    end
+    """
+  end
+
+  def form_doc_native_multiple_heex do
+    ~S"""
+    <form action={~p"/date-picker/form"} method="post"
+      class="flex flex-col gap-space-lg w-full max-w-xl"
+    >
+      <input type="hidden" name="_csrf_token" value={Plug.CSRFProtection.get_csrf_token()} />
+      <.date_picker
+        name="date_picker_form_multiple[dates]"
+        selection_mode="multiple"
+        max_selected_dates={3}
+        translation={%Corex.DatePicker.Translation{open_calendar: "Select dates", close_calendar: "Select dates", input: "Dates"}}
+        class="date-picker"
+      >
+        <:label>Dates</:label>
+        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
+        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
+      </.date_picker>
+      <.action type="submit" class="button ui-accent">Submit</.action>
+    </form>
+    """
+  end
+
+  def form_doc_native_range_elixir do
+    ~S"""
+    def date_picker_form_submit(conn, %{"date_picker_form_range" => params}) do
+      date_range = Corex.DatePicker.format_value("range", Map.get(params, "date_range", []))
+
+      conn
+      |> put_flash(:info, "Submitted: date_range=#{date_range}")
+      |> redirect(to: ~p"/date-picker/form#date-picker-form-native-range")
+    end
+    """
+  end
+
+  def form_doc_native_range_heex do
+    ~S"""
+    <form action={~p"/date-picker/form"} method="post"
+      class="flex flex-col gap-space-lg w-full max-w-xl"
+    >
+      <input type="hidden" name="_csrf_token" value={Plug.CSRFProtection.get_csrf_token()} />
+      <.date_picker
+        name="date_picker_form_range[date_range]"
+        selection_mode="range"
+        translation={%Corex.DatePicker.Translation{open_calendar: "Select date range", close_calendar: "Select date range", input: "Date range", range_start: "From", range_end: "To"}}
+        class="date-picker"
+      >
+        <:label>Date range</:label>
+        <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
+        <:previous_trigger><.heroicon name="hero-chevron-left" class="icon" /></:previous_trigger>
+        <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
+      </.date_picker>
+      <.action type="submit" class="button ui-accent">Submit</.action>
+    </form>
     """
   end
 end

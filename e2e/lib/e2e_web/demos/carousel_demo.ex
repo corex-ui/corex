@@ -11,7 +11,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
   @posts_list_attr DocExamples.code_carousel_posts()
 
   @styling_carousel_triggers """
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
   """
 
@@ -41,140 +41,6 @@ defmodule E2eWeb.Demos.CarouselDemo do
         description: "Congue molestie ipsum gravida a. Sed ac eros luctus."
       }
     ]
-  end
-
-  def api_controls_client_binding_code do
-    """
-    <.action phx-click={Corex.Carousel.play("api-carousel-play-client")}>Play</.action>
-    <.action phx-click={Corex.Carousel.pause("api-carousel-play-client")}>Pause</.action>
-    <.action phx-click={Corex.Carousel.scroll_next("api-carousel-play-client")}>Next</.action>
-    <.action phx-click={Corex.Carousel.scroll_prev("api-carousel-play-client")}>Prev</.action>
-    <.action phx-click={Corex.Carousel.scroll_next("api-carousel-play-client", true)}>Next (instant)</.action>
-    <.action phx-click={Corex.Carousel.scroll_prev("api-carousel-play-client", true)}>Prev (instant)</.action>
-    <.carousel
-      id="api-carousel-play-client"
-      #{@gallery_items_attr}
-      autoplay
-      loop
-      class="carousel"
-    >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
-      <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
-    </.carousel>
-    """
-  end
-
-  def api_controls_client_js_heex do
-    """
-    <.action
-      phx-click={
-        Phoenix.LiveView.JS.dispatch("corex:carousel:play",
-          to: "#api-carousel-play-client-js",
-          detail: %{},
-          bubbles: false
-        )
-      }
-    >
-      Play
-    </.action>
-    <.action
-      phx-click={
-        Phoenix.LiveView.JS.dispatch("corex:carousel:pause",
-          to: "#api-carousel-play-client-js",
-          detail: %{},
-          bubbles: false
-        )
-      }
-    >
-      Pause
-    </.action>
-    <.action
-      phx-click={
-        Phoenix.LiveView.JS.dispatch("corex:carousel:scroll-next",
-          to: "#api-carousel-play-client-js",
-          detail: %{},
-          bubbles: false
-        )
-      }
-    >
-      Next
-    </.action>
-    <.action
-      phx-click={
-        Phoenix.LiveView.JS.dispatch("corex:carousel:scroll-prev",
-          to: "#api-carousel-play-client-js",
-          detail: %{},
-          bubbles: false
-        )
-      }
-    >
-      Prev
-    </.action>
-    <.action
-      phx-click={
-        Phoenix.LiveView.JS.dispatch("corex:carousel:scroll-next",
-          to: "#api-carousel-play-client-js",
-          detail: %{instant: true},
-          bubbles: false
-        )
-      }
-    >
-      Next (instant)
-    </.action>
-    <.action
-      phx-click={
-        Phoenix.LiveView.JS.dispatch("corex:carousel:scroll-prev",
-          to: "#api-carousel-play-client-js",
-          detail: %{instant: true},
-          bubbles: false
-        )
-      }
-    >
-      Prev (instant)
-    </.action>
-    <.carousel
-      id="api-carousel-play-client-js"
-      #{@gallery_items_attr}
-      autoplay
-      loop
-      class="carousel"
-    >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
-      <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
-    </.carousel>
-    """
-  end
-
-  def api_controls_client_js_js do
-    ~S"""
-    const el = document.getElementById("api-carousel-play-client-js")
-    el?.dispatchEvent(new CustomEvent("corex:carousel:play", { bubbles: false, detail: {} }))
-    el?.dispatchEvent(new CustomEvent("corex:carousel:pause", { bubbles: false, detail: {} }))
-    el?.dispatchEvent(new CustomEvent("corex:carousel:scroll-next", { bubbles: false, detail: {} }))
-    el?.dispatchEvent(new CustomEvent("corex:carousel:scroll-prev", { bubbles: false, detail: {} }))
-    el?.dispatchEvent(
-      new CustomEvent("corex:carousel:scroll-next", { bubbles: false, detail: { instant: true } })
-    )
-    el?.dispatchEvent(
-      new CustomEvent("corex:carousel:scroll-prev", { bubbles: false, detail: { instant: true } })
-    )
-    """
-  end
-
-  def api_controls_client_js_ts do
-    ~S"""
-    const el: HTMLElement | null = document.getElementById("api-carousel-play-client-js")
-    el?.dispatchEvent(new CustomEvent("corex:carousel:play", { bubbles: false, detail: {} }))
-    el?.dispatchEvent(new CustomEvent("corex:carousel:pause", { bubbles: false, detail: {} }))
-    el?.dispatchEvent(new CustomEvent("corex:carousel:scroll-next", { bubbles: false, detail: {} }))
-    el?.dispatchEvent(new CustomEvent("corex:carousel:scroll-prev", { bubbles: false, detail: {} }))
-    el?.dispatchEvent(
-      new CustomEvent("corex:carousel:scroll-next", { bubbles: false, detail: { instant: true } })
-    )
-    el?.dispatchEvent(
-      new CustomEvent("corex:carousel:scroll-prev", { bubbles: false, detail: { instant: true } })
-    )
-    """
   end
 
   def api_controls_client_js_example(assigns) do
@@ -260,62 +126,9 @@ defmodule E2eWeb.Demos.CarouselDemo do
       loop
       class="carousel"
     >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
-    """
-  end
-
-  def api_controls_server_heex do
-    """
-    <.action phx-click="api_carousel_server_play" class="button ui-size-sm">Play</.action>
-    <.action phx-click="api_carousel_server_pause" class="button ui-size-sm">Pause</.action>
-    <.action phx-click="api_carousel_server_scroll_next" class="button ui-size-sm">Next</.action>
-    <.action phx-click="api_carousel_server_scroll_prev" class="button ui-size-sm">Prev</.action>
-    <.action phx-click="api_carousel_server_scroll_next_instant" class="button ui-size-sm">
-      Next (instant)
-    </.action>
-    <.action phx-click="api_carousel_server_scroll_prev_instant" class="button ui-size-sm">
-      Prev (instant)
-    </.action>
-    <.carousel
-      id="api-carousel-play-server"
-      #{@gallery_items_attr}
-      autoplay
-      loop
-      class="carousel"
-    >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
-      <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
-    </.carousel>
-    """
-  end
-
-  def api_controls_server_elixir do
-    ~S"""
-    def handle_event("api_carousel_server_play", _params, socket) do
-      {:noreply, Corex.Carousel.play(socket, "api-carousel-play-server")}
-    end
-
-    def handle_event("api_carousel_server_pause", _params, socket) do
-      {:noreply, Corex.Carousel.pause(socket, "api-carousel-play-server")}
-    end
-
-    def handle_event("api_carousel_server_scroll_next", _params, socket) do
-      {:noreply, Corex.Carousel.scroll_next(socket, "api-carousel-play-server")}
-    end
-
-    def handle_event("api_carousel_server_scroll_prev", _params, socket) do
-      {:noreply, Corex.Carousel.scroll_prev(socket, "api-carousel-play-server")}
-    end
-
-    def handle_event("api_carousel_server_scroll_next_instant", _params, socket) do
-      {:noreply, Corex.Carousel.scroll_next(socket, "api-carousel-play-server", true)}
-    end
-
-    def handle_event("api_carousel_server_scroll_prev_instant", _params, socket) do
-      {:noreply, Corex.Carousel.scroll_prev(socket, "api-carousel-play-server", true)}
-    end
     """
   end
 
@@ -340,7 +153,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
       loop
       class="carousel"
     >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -375,7 +188,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
     ~H"""
     <div class="flex flex-wrap gap-space-lg items-end justify-center">
       <.carousel id="carousel-style-default" items={gallery_images()} class="carousel w-full max-w-xs">
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -383,7 +196,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-accent w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -391,7 +204,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-brand w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -399,7 +212,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-alert w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -407,7 +220,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-info w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -415,7 +228,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-success w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
     </div>
@@ -443,7 +256,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -451,7 +264,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-solid w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
     </div>
@@ -487,7 +300,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
             items={gallery_images()}
             class={DemoScales.join_matrix_modifiers("carousel", semantic.modifier, variant.modifier) <> " w-full max-w-xs"}
           >
-            <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+            <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
             <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
           </.carousel>
         </div>
@@ -523,7 +336,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-size-sm w-full max-w-3xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -531,7 +344,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-size-md w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -539,7 +352,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-size-lg w-full max-w-md"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -547,7 +360,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-size-xl w-full max-w-lg"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
     </div>
@@ -590,7 +403,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -598,7 +411,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-rounded-none w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -606,7 +419,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-rounded-sm w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -614,7 +427,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-rounded-md w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -622,7 +435,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-rounded-lg w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -630,7 +443,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-rounded-xl w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
       <.carousel
@@ -638,7 +451,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
         items={gallery_images()}
         class="carousel ui-rounded-full w-full max-w-xs"
       >
-        <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+        <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
         <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
       </.carousel>
     </div>
@@ -672,7 +485,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
           items={gallery_images()}
           class={DemoScales.join_modifiers("carousel", variant.modifier)}
         >
-          <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+          <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
           <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
         </.carousel>
       </div>
@@ -687,7 +500,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
       class="carousel"
       on_page_change="carousel_page_changed"
     >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -710,7 +523,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
       class="carousel"
       on_page_change_client="carousel-page-changed"
     >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -741,144 +554,10 @@ defmodule E2eWeb.Demos.CarouselDemo do
     """
   end
 
-  def basic_code do
-    """
-    <.carousel
-      #{@gallery_items_attr}
-      class="carousel"
-    >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
-      <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
-    </.carousel>
-    """
-  end
-
-  def basic_example(assigns) do
-    ~H"""
-    <.carousel
-      id="carousel-basic"
-      items={gallery_images()}
-      class="carousel"
-    >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
-      <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
-    </.carousel>
-    """
-  end
-
-  def loop_code do
-    """
-    <.carousel
-      #{@gallery_items_attr}
-      loop
-      class="carousel"
-    >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
-      <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
-    </.carousel>
-    """
-  end
-
-  def loop_example(assigns) do
-    ~H"""
-    <.carousel
-      id="carousel-loop"
-      items={gallery_images()}
-      loop
-      class="carousel"
-    >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
-      <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
-    </.carousel>
-    """
-  end
-
-  def vertical_code do
-    """
-    <.carousel
-      #{@gallery_items_attr}
-      orientation="vertical"
-      class="carousel"
-    >
-      <:prev_trigger><.heroicon name="hero-arrow-up" /></:prev_trigger>
-      <:next_trigger><.heroicon name="hero-arrow-down" /></:next_trigger>
-    </.carousel>
-    """
-  end
-
-  def vertical_example(assigns) do
-    ~H"""
-    <.carousel
-      id="carousel-vertical"
-      items={gallery_images()}
-      orientation="vertical"
-      class="carousel"
-    >
-      <:prev_trigger><.heroicon name="hero-arrow-up" /></:prev_trigger>
-      <:next_trigger><.heroicon name="hero-arrow-down" /></:next_trigger>
-    </.carousel>
-    """
-  end
-
-  def anatomy_images_code do
-    ~S"""
-    <.carousel
-      items={[
-        Corex.Image.new("/images/beach.jpg", alt: "Beach"),
-        Corex.Image.new("/images/fall.jpg", alt: "Fall"),
-        Corex.Image.new("/images/sand.jpg", alt: "Sand"),
-        Corex.Image.new("/images/star.jpg", alt: "Star"),
-        Corex.Image.new("/images/winter.jpg", alt: "Winter")
-      ]}
-      class="carousel"
-    >
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
-      <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
-    </.carousel>
-    """
-  end
-
-  def anatomy_custom_content_code do
-    ~S"""
-    <.carousel items={@posts} class="carousel">
-      <:item :let={post}>
-        <article>
-          <h3>{post.title}</h3>
-          <p>{post.description}</p>
-          <.navigate to="#" class="link">Read more</.navigate>
-        </article>
-      </:item>
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
-      <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
-    </.carousel>
-    """
-  end
-
-  def anatomy_compound_code do
-    ~S"""
-    <.carousel compound :let={ctx} item_count={2} class="carousel">
-      <.carousel_root ctx={ctx}>
-        <.carousel_item_group ctx={ctx}>
-          <.carousel_item ctx={ctx} index={0}>First slide</.carousel_item>
-          <.carousel_item ctx={ctx} index={1}>Second slide</.carousel_item>
-        </.carousel_item_group>
-        <.carousel_control ctx={ctx}>
-          <.carousel_prev_trigger ctx={ctx}><.heroicon name="hero-arrow-left" /></.carousel_prev_trigger>
-          <.carousel_indicator_group ctx={ctx}>
-            <.carousel_indicator ctx={ctx} index={0} />
-            <.carousel_indicator ctx={ctx} index={1} />
-          </.carousel_indicator_group>
-          <.carousel_next_trigger ctx={ctx}><.heroicon name="hero-arrow-right" /></.carousel_next_trigger>
-        </.carousel_control>
-      </.carousel_root>
-    </.carousel>
-    """
-  end
-
   def images_code do
     """
     <.carousel #{@gallery_items_attr} class="carousel">
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -889,7 +568,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
 
     ~H"""
     <.carousel id="carousel-images" items={gallery_images()} class="carousel">
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -905,7 +584,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
           <.navigate to="#" class="link">Read more</.navigate>
         </article>
       </:item>
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -923,7 +602,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
           <.navigate to="#" class="link">Read more</.navigate>
         </article>
       </:item>
-      <:prev_trigger><.heroicon name="hero-arrow-left" /></:prev_trigger>
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
       <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
@@ -933,7 +612,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
     """
     <.carousel compound :let={ctx} item_count={3} class="carousel">
       <.carousel_root ctx={ctx}>
-        <.carousel_item_group ctx={ctx}>
+        <.carousel_viewport ctx={ctx}>
           <%= for {post, index} <- Enum.with_index(#{@posts_list_attr}) do %>
             <.carousel_item ctx={ctx} index={index}>
               <article>
@@ -943,9 +622,9 @@ defmodule E2eWeb.Demos.CarouselDemo do
               </article>
             </.carousel_item>
           <% end %>
-        </.carousel_item_group>
+        </.carousel_viewport>
         <.carousel_control ctx={ctx}>
-          <.carousel_prev_trigger ctx={ctx}><.heroicon name="hero-arrow-left" /></.carousel_prev_trigger>
+          <.carousel_previous_trigger ctx={ctx}><.heroicon name="hero-arrow-left" /></.carousel_previous_trigger>
           <.carousel_indicator_group ctx={ctx}>
             <%= for index <- 0..2 do %>
               <.carousel_indicator ctx={ctx} index={index} />
@@ -964,7 +643,7 @@ defmodule E2eWeb.Demos.CarouselDemo do
     ~H"""
     <.carousel :let={ctx} id="carousel-compound" compound item_count={3} class="carousel">
       <.carousel_root ctx={ctx}>
-        <.carousel_item_group ctx={ctx}>
+        <.carousel_viewport ctx={ctx}>
           <%= for {post, index} <- Enum.with_index(@posts) do %>
             <.carousel_item ctx={ctx} index={index}>
               <article class="flex flex-col gap-space-sm p-space-lg">
@@ -974,11 +653,11 @@ defmodule E2eWeb.Demos.CarouselDemo do
               </article>
             </.carousel_item>
           <% end %>
-        </.carousel_item_group>
+        </.carousel_viewport>
         <.carousel_control ctx={ctx}>
-          <.carousel_prev_trigger ctx={ctx}>
+          <.carousel_previous_trigger ctx={ctx}>
             <.heroicon name="hero-arrow-left" />
-          </.carousel_prev_trigger>
+          </.carousel_previous_trigger>
           <.carousel_indicator_group ctx={ctx}>
             <%= for index <- 0..(length(@posts) - 1) do %>
               <.carousel_indicator ctx={ctx} index={index} />
@@ -989,6 +668,193 @@ defmodule E2eWeb.Demos.CarouselDemo do
           </.carousel_next_trigger>
         </.carousel_control>
       </.carousel_root>
+    </.carousel>
+    """
+  end
+
+  def api_controls_client_binding_code do
+    """
+    <.action phx-click={Corex.Carousel.play("api-carousel-play-client")}>Play</.action>
+    <.action phx-click={Corex.Carousel.pause("api-carousel-play-client")}>Pause</.action>
+    <.action phx-click={Corex.Carousel.scroll_next("api-carousel-play-client")}>Next</.action>
+    <.action phx-click={Corex.Carousel.scroll_prev("api-carousel-play-client")}>Prev</.action>
+    <.action phx-click={Corex.Carousel.scroll_next("api-carousel-play-client", true)}>Next (instant)</.action>
+    <.action phx-click={Corex.Carousel.scroll_prev("api-carousel-play-client", true)}>Prev (instant)</.action>
+    <.carousel
+      id="api-carousel-play-client"
+      #{@gallery_items_attr}
+      autoplay
+      loop
+      class="carousel"
+    >
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
+      <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
+    </.carousel>
+    """
+  end
+
+  def api_controls_client_js_heex do
+    """
+    <.action
+      phx-click={
+        Phoenix.LiveView.JS.dispatch("corex:carousel:play",
+          to: "#api-carousel-play-client-js",
+          detail: %{},
+          bubbles: false
+        )
+      }
+    >
+      Play
+    </.action>
+    <.action
+      phx-click={
+        Phoenix.LiveView.JS.dispatch("corex:carousel:pause",
+          to: "#api-carousel-play-client-js",
+          detail: %{},
+          bubbles: false
+        )
+      }
+    >
+      Pause
+    </.action>
+    <.action
+      phx-click={
+        Phoenix.LiveView.JS.dispatch("corex:carousel:scroll-next",
+          to: "#api-carousel-play-client-js",
+          detail: %{},
+          bubbles: false
+        )
+      }
+    >
+      Next
+    </.action>
+    <.action
+      phx-click={
+        Phoenix.LiveView.JS.dispatch("corex:carousel:scroll-prev",
+          to: "#api-carousel-play-client-js",
+          detail: %{},
+          bubbles: false
+        )
+      }
+    >
+      Prev
+    </.action>
+    <.action
+      phx-click={
+        Phoenix.LiveView.JS.dispatch("corex:carousel:scroll-next",
+          to: "#api-carousel-play-client-js",
+          detail: %{instant: true},
+          bubbles: false
+        )
+      }
+    >
+      Next (instant)
+    </.action>
+    <.action
+      phx-click={
+        Phoenix.LiveView.JS.dispatch("corex:carousel:scroll-prev",
+          to: "#api-carousel-play-client-js",
+          detail: %{instant: true},
+          bubbles: false
+        )
+      }
+    >
+      Prev (instant)
+    </.action>
+    <.carousel
+      id="api-carousel-play-client-js"
+      #{@gallery_items_attr}
+      autoplay
+      loop
+      class="carousel"
+    >
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
+      <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
+    </.carousel>
+    """
+  end
+
+  def api_controls_client_js_js do
+    ~S"""
+    const el = document.getElementById("api-carousel-play-client-js")
+    el?.dispatchEvent(new CustomEvent("corex:carousel:play", { bubbles: false, detail: {} }))
+    el?.dispatchEvent(new CustomEvent("corex:carousel:pause", { bubbles: false, detail: {} }))
+    el?.dispatchEvent(new CustomEvent("corex:carousel:scroll-next", { bubbles: false, detail: {} }))
+    el?.dispatchEvent(new CustomEvent("corex:carousel:scroll-prev", { bubbles: false, detail: {} }))
+    el?.dispatchEvent(
+      new CustomEvent("corex:carousel:scroll-next", { bubbles: false, detail: { instant: true } })
+    )
+    el?.dispatchEvent(
+      new CustomEvent("corex:carousel:scroll-prev", { bubbles: false, detail: { instant: true } })
+    )
+    """
+  end
+
+  def api_controls_client_js_ts do
+    ~S"""
+    const el: HTMLElement | null = document.getElementById("api-carousel-play-client-js")
+    el?.dispatchEvent(new CustomEvent("corex:carousel:play", { bubbles: false, detail: {} }))
+    el?.dispatchEvent(new CustomEvent("corex:carousel:pause", { bubbles: false, detail: {} }))
+    el?.dispatchEvent(new CustomEvent("corex:carousel:scroll-next", { bubbles: false, detail: {} }))
+    el?.dispatchEvent(new CustomEvent("corex:carousel:scroll-prev", { bubbles: false, detail: {} }))
+    el?.dispatchEvent(
+      new CustomEvent("corex:carousel:scroll-next", { bubbles: false, detail: { instant: true } })
+    )
+    el?.dispatchEvent(
+      new CustomEvent("corex:carousel:scroll-prev", { bubbles: false, detail: { instant: true } })
+    )
+    """
+  end
+
+  def api_controls_server_elixir do
+    ~S"""
+    def handle_event("api_carousel_server_play", _params, socket) do
+      {:noreply, Corex.Carousel.play(socket, "api-carousel-play-server")}
+    end
+
+    def handle_event("api_carousel_server_pause", _params, socket) do
+      {:noreply, Corex.Carousel.pause(socket, "api-carousel-play-server")}
+    end
+
+    def handle_event("api_carousel_server_scroll_next", _params, socket) do
+      {:noreply, Corex.Carousel.scroll_next(socket, "api-carousel-play-server")}
+    end
+
+    def handle_event("api_carousel_server_scroll_prev", _params, socket) do
+      {:noreply, Corex.Carousel.scroll_prev(socket, "api-carousel-play-server")}
+    end
+
+    def handle_event("api_carousel_server_scroll_next_instant", _params, socket) do
+      {:noreply, Corex.Carousel.scroll_next(socket, "api-carousel-play-server", true)}
+    end
+
+    def handle_event("api_carousel_server_scroll_prev_instant", _params, socket) do
+      {:noreply, Corex.Carousel.scroll_prev(socket, "api-carousel-play-server", true)}
+    end
+    """
+  end
+
+  def api_controls_server_heex do
+    """
+    <.action phx-click="api_carousel_server_play" class="button ui-size-sm">Play</.action>
+    <.action phx-click="api_carousel_server_pause" class="button ui-size-sm">Pause</.action>
+    <.action phx-click="api_carousel_server_scroll_next" class="button ui-size-sm">Next</.action>
+    <.action phx-click="api_carousel_server_scroll_prev" class="button ui-size-sm">Prev</.action>
+    <.action phx-click="api_carousel_server_scroll_next_instant" class="button ui-size-sm">
+      Next (instant)
+    </.action>
+    <.action phx-click="api_carousel_server_scroll_prev_instant" class="button ui-size-sm">
+      Prev (instant)
+    </.action>
+    <.carousel
+      id="api-carousel-play-server"
+      #{@gallery_items_attr}
+      autoplay
+      loop
+      class="carousel"
+    >
+      <:previous_trigger><.heroicon name="hero-arrow-left" /></:previous_trigger>
+      <:next_trigger><.heroicon name="hero-arrow-right" /></:next_trigger>
     </.carousel>
     """
   end

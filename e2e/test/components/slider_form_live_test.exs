@@ -29,12 +29,12 @@ defmodule E2eWeb.SliderFormLiveTest do
     |> form("#slider-live-form-phoenix")
     |> render_submit(%{"slider_phoenix" => %{"volume" => "12.5"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: volume=12.5",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: volume=12.5",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
@@ -45,12 +45,12 @@ defmodule E2eWeb.SliderFormLiveTest do
     |> form("#slider-live-form-phoenix-range")
     |> render_submit(%{"slider_phoenix_range" => %{"volume" => ["20", "80"]}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: volume=[\"20\", \"80\"]",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: volume=[\"20\", \"80\"]",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
@@ -105,12 +105,12 @@ defmodule E2eWeb.SliderFormLiveTest do
     |> form("#slider-validate-form-live")
     |> render_submit(%{"slider_validate" => %{"volume" => "95"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: volume=95.0",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: volume=95.0",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
@@ -121,12 +121,12 @@ defmodule E2eWeb.SliderFormLiveTest do
     |> form("#slider-validate-range-form-live")
     |> render_submit(%{"slider_validate_range" => %{"volume" => ["20", "95"]}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: volume=[20.0, 95.0]",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: volume=[20.0, 95.0]",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 

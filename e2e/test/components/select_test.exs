@@ -10,7 +10,7 @@ defmodule E2eWeb.SelectTest do
   | api | set_value x3 (binding, JS, server), assert hidden input |
   | events | server log + client log grow, mention value |
   | playground | hook mounts |
-  | patterns | controlled selection |
+  | patterns | selection |
   """
 
   use ExUnit.Case, async: false
@@ -141,7 +141,7 @@ defmodule E2eWeb.SelectTest do
   end
 
   describe "patterns" do
-    feature "controlled  -  France updates controlled value", %{session: session} do
+    feature "controlled  -  France updates value", %{session: session} do
       session =
         session
         |> ComponentBehaviorSpec.visit_ready(Select, :select, :patterns)
@@ -176,7 +176,7 @@ defmodule E2eWeb.SelectTest do
       |> Select.wait_root_select_ready("patterns-dynamic")
       |> assert_has(
         css(
-          ~S|#patterns-dynamic [data-scope="select"][data-part="item"][data-value="item-1"]|,
+          ~S|#patterns-dynamic [data-select-item][data-value="item-1"]|,
           count: 0,
           visible: :any
         )
@@ -228,7 +228,7 @@ defmodule E2eWeb.SelectTest do
       Select.wait_for_has(
         session,
         css(
-          ~s|section##{section} [data-scope="select"][data-part="content"][data-state="open"]|,
+          ~s|section##{section} [data-select-content][data-state="open"]|,
           visible: :any
         ),
         timeout: 5_000
@@ -271,7 +271,7 @@ defmodule E2eWeb.SelectTest do
       Select.wait_for_has(
         session,
         css(
-          ~s|section##{section} [data-scope="select"][data-part="content"][data-state="open"]|,
+          ~s|section##{section} [data-select-content][data-state="open"]|,
           visible: :any
         ),
         timeout: 5_000
@@ -318,7 +318,7 @@ defmodule E2eWeb.SelectTest do
       Select.wait_for_has(
         session,
         css(
-          ~s|section##{section} [data-scope="select"][data-part="content"][data-state="open"]|,
+          ~s|section##{section} [data-select-content][data-state="open"]|,
           visible: :any
         ),
         timeout: 5_000

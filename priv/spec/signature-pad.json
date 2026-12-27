@@ -1,0 +1,152 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "signature-pad",
+  "package": "@zag-js/signature-pad",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-signature-pad-root": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:root"
+    },
+    "control": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-invalid": "state",
+        "aria-label": "structure",
+        "aria-roledescription": "state",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-signature-pad-control": "props",
+        "dir": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "application"
+      },
+      "id": "{{id}}:control"
+    },
+    "segment": {
+      "attrs": {
+        "data-signature-pad-segment": "props",
+        "style": "state"
+      },
+      "id": "{{id}}:segment"
+    },
+    "segmentPath": {
+      "attrs": {
+        "data-signature-pad-segment-path": "props"
+      },
+      "id": "{{id}}:segment-path"
+    },
+    "guide": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-signature-pad-guide": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:guide"
+    },
+    "clearTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-readonly": "state",
+        "data-signature-pad-clear-trigger": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "hidden": "state",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:clear-trigger"
+    },
+    "label": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-required": "state",
+        "data-signature-pad-label": "props",
+        "dir": "structure",
+        "for": "structure"
+      },
+      "id": "{{id}}:label"
+    },
+    "hiddenInput": {
+      "attrs": {
+        "data-signature-pad-hidden-input": "props",
+        "disabled": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "name": "structure",
+        "readonly": "structure",
+        "required": "structure",
+        "type": "structure",
+        "value": "structure"
+      },
+      "paint": {
+        "type": "text"
+      },
+      "id": "{{id}}:input"
+    }
+  },
+  "props": {
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "paths": {
+      "attr": "paths",
+      "kind": "stringList",
+      "assign": "paths",
+      "defaultAttr": "defaultPaths",
+      "control": true,
+      "default": []
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "required": {
+      "attr": "required",
+      "kind": "boolean",
+      "assign": "required",
+      "default": false
+    }
+  },
+  "commands": {
+    "clear": {
+      "api": "clear",
+      "payload": []
+    }
+  }
+}

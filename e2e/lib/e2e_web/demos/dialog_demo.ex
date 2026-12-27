@@ -5,7 +5,7 @@ defmodule E2eWeb.Demos.DialogDemo do
 
   def minimal_code do
     ~S"""
-    <.dialog class="dialog">
+    <.dialog id="dialog-1" class="dialog">
       <:trigger>Open</:trigger>
       <:content>
         <p>Minimal content.</p>
@@ -35,7 +35,7 @@ defmodule E2eWeb.Demos.DialogDemo do
 
   def with_title_description_code do
     ~S"""
-    <.dialog class="dialog">
+    <.dialog id="dialog-2" class="dialog">
       <:trigger>Open Dialog</:trigger>
       <:title>Dialog Title</:title>
       <:description>
@@ -361,7 +361,7 @@ defmodule E2eWeb.Demos.DialogDemo do
 
   def events_server_heex do
     ~S"""
-    <.dialog class="dialog" on_open_change="dialog_open_changed">
+    <.dialog id="dialog-3" class="dialog" on_open_change="dialog_open_changed">
       <:trigger>Open</:trigger>
       <:title>Lorem ipsum dolor sit amet</:title>
       <:description>Consectetur adipiscing elit. Sed sodales ullamcorper tristique.</:description>
@@ -418,7 +418,7 @@ defmodule E2eWeb.Demos.DialogDemo do
 
   def animation_instant_heex do
     ~S"""
-    <.dialog
+    <.dialog id="dialog-4"
       class="dialog"
       modal
       animation="instant"
@@ -438,7 +438,7 @@ defmodule E2eWeb.Demos.DialogDemo do
 
   def animation_custom_heex do
     ~S"""
-    <.dialog
+    <.dialog id="dialog-5"
       class="dialog"
       animation="custom"
       on_open_change_client="my-dialog-open-changed"
@@ -458,42 +458,42 @@ defmodule E2eWeb.Demos.DialogDemo do
 
   def styling_color_code do
     """
-    <.dialog class="dialog" modal>
+    <.dialog id="dialog-6" class="dialog" modal>
       <:trigger>Open default</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
       <:content><p>#{style_dialog_body()}</p></:content>
       <:close_trigger><.heroicon name="hero-x-mark" class="icon" /></:close_trigger>
     </.dialog>
-    <.dialog class="dialog ui-accent" modal>
+    <.dialog id="dialog-7" class="dialog ui-accent" modal>
       <:trigger>Open accent</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
       <:content><p>#{style_dialog_body()}</p></:content>
       <:close_trigger><.heroicon name="hero-x-mark" class="icon" /></:close_trigger>
     </.dialog>
-    <.dialog class="dialog ui-brand" modal>
+    <.dialog id="dialog-8" class="dialog ui-brand" modal>
       <:trigger>Open brand</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
       <:content><p>#{style_dialog_body()}</p></:content>
       <:close_trigger><.heroicon name="hero-x-mark" class="icon" /></:close_trigger>
     </.dialog>
-    <.dialog class="dialog ui-alert" modal>
+    <.dialog id="dialog-9" class="dialog ui-alert" modal>
       <:trigger>Open alert</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
       <:content><p>#{style_dialog_body()}</p></:content>
       <:close_trigger><.heroicon name="hero-x-mark" class="icon" /></:close_trigger>
     </.dialog>
-    <.dialog class="dialog ui-info" modal>
+    <.dialog id="dialog-10" class="dialog ui-info" modal>
       <:trigger>Open info</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
       <:content><p>#{style_dialog_body()}</p></:content>
       <:close_trigger><.heroicon name="hero-x-mark" class="icon" /></:close_trigger>
     </.dialog>
-    <.dialog class="dialog ui-success" modal>
+    <.dialog id="dialog-11" class="dialog ui-success" modal>
       <:trigger>Open success</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
@@ -505,7 +505,7 @@ defmodule E2eWeb.Demos.DialogDemo do
 
   def styling_canonical_code do
     """
-    <.dialog class="dialog" modal>
+    <.dialog id="dialog-12" class="dialog" modal>
       <:trigger>Preview</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
@@ -594,21 +594,21 @@ defmodule E2eWeb.Demos.DialogDemo do
 
   def styling_variant_code do
     """
-    <.dialog class="dialog" modal>
+    <.dialog id="dialog-13" class="dialog" modal>
       <:trigger>Subtle (default)</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
       <:content><p>#{style_dialog_body()}</p></:content>
       <:close_trigger><.heroicon name="hero-x-mark" class="icon" /></:close_trigger>
     </.dialog>
-    <.dialog class="dialog ui-solid" modal>
+    <.dialog id="dialog-14" class="dialog ui-solid" modal>
       <:trigger>Solid</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
       <:content><p>#{style_dialog_body()}</p></:content>
       <:close_trigger><.heroicon name="hero-x-mark" class="icon" /></:close_trigger>
     </.dialog>
-    <.dialog class="dialog ui-ghost" modal>
+    <.dialog id="dialog-15" class="dialog ui-ghost" modal>
       <:trigger>Ghost</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
@@ -661,7 +661,7 @@ defmodule E2eWeb.Demos.DialogDemo do
       class = DemoScales.join_matrix_modifiers("dialog", semantic.modifier, variant.modifier)
 
       """
-      <.dialog class="#{class}" modal>
+      <.dialog id="dialog-16" class="#{class}" modal>
         <:trigger>#{semantic.label}</:trigger>
         <:title>#{style_dialog_title()}</:title>
         <:description>#{style_dialog_description()}</:description>
@@ -685,6 +685,7 @@ defmodule E2eWeb.Demos.DialogDemo do
         <div :for={semantic <- @matrix_semantics} class="contents">
           <.dialog
             :for={variant <- @matrix_variants}
+            id="dialog-17"
             class={DemoScales.join_matrix_modifiers("dialog", semantic.modifier, variant.modifier)}
             modal
           >
@@ -704,28 +705,28 @@ defmodule E2eWeb.Demos.DialogDemo do
 
   def styling_size_code do
     """
-    <.dialog class="dialog ui-size-sm" modal>
+    <.dialog id="dialog-18" class="dialog ui-size-sm" modal>
       <:trigger>Open (sm)</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
       <:content><p>#{style_dialog_body()}</p></:content>
       <:close_trigger><.heroicon name="hero-x-mark" class="icon" /></:close_trigger>
     </.dialog>
-    <.dialog class="dialog ui-size-md" modal>
+    <.dialog id="dialog-19" class="dialog ui-size-md" modal>
       <:trigger>Open (md)</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
       <:content><p>#{style_dialog_body()}</p></:content>
       <:close_trigger><.heroicon name="hero-x-mark" class="icon" /></:close_trigger>
     </.dialog>
-    <.dialog class="dialog ui-size-lg" modal>
+    <.dialog id="dialog-20" class="dialog ui-size-lg" modal>
       <:trigger>Open (lg)</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
       <:content><p>#{style_dialog_body()}</p></:content>
       <:close_trigger><.heroicon name="hero-x-mark" class="icon" /></:close_trigger>
     </.dialog>
-    <.dialog class="dialog ui-size-xl" modal>
+    <.dialog id="dialog-21" class="dialog ui-size-xl" modal>
       <:trigger>Open (xl)</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
@@ -780,42 +781,42 @@ defmodule E2eWeb.Demos.DialogDemo do
 
   def styling_radius_code do
     """
-    <.dialog class="dialog ui-rounded-none" modal>
+    <.dialog id="dialog-22" class="dialog ui-rounded-none" modal>
       <:trigger>Open (rounded-none)</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
       <:content><p>#{style_dialog_body()}</p></:content>
       <:close_trigger><.heroicon name="hero-x-mark" class="icon" /></:close_trigger>
     </.dialog>
-    <.dialog class="dialog ui-rounded-sm" modal>
+    <.dialog id="dialog-23" class="dialog ui-rounded-sm" modal>
       <:trigger>Open (rounded-sm)</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
       <:content><p>#{style_dialog_body()}</p></:content>
       <:close_trigger><.heroicon name="hero-x-mark" class="icon" /></:close_trigger>
     </.dialog>
-    <.dialog class="dialog ui-rounded-md" modal>
+    <.dialog id="dialog-24" class="dialog ui-rounded-md" modal>
       <:trigger>Open (rounded-md)</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
       <:content><p>#{style_dialog_body()}</p></:content>
       <:close_trigger><.heroicon name="hero-x-mark" class="icon" /></:close_trigger>
     </.dialog>
-    <.dialog class="dialog ui-rounded-lg" modal>
+    <.dialog id="dialog-25" class="dialog ui-rounded-lg" modal>
       <:trigger>Open (rounded-lg)</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
       <:content><p>#{style_dialog_body()}</p></:content>
       <:close_trigger><.heroicon name="hero-x-mark" class="icon" /></:close_trigger>
     </.dialog>
-    <.dialog class="dialog ui-rounded-xl" modal>
+    <.dialog id="dialog-26" class="dialog ui-rounded-xl" modal>
       <:trigger>Open (rounded-xl)</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
       <:content><p>#{style_dialog_body()}</p></:content>
       <:close_trigger><.heroicon name="hero-x-mark" class="icon" /></:close_trigger>
     </.dialog>
-    <.dialog class="dialog ui-rounded-full" modal>
+    <.dialog id="dialog-27" class="dialog ui-rounded-full" modal>
       <:trigger>Open (rounded-full)</:trigger>
       <:title>#{style_dialog_title()}</:title>
       <:description>#{style_dialog_description()}</:description>
@@ -888,7 +889,7 @@ defmodule E2eWeb.Demos.DialogDemo do
 
   def styling_sidebar_code do
     """
-    <.dialog class="dialog dialog--side" modal>
+    <.dialog id="dialog-28" class="dialog dialog--side" modal>
       <:trigger>Open</:trigger>
       <:title>#{style_dialog_sidebar_title()}</:title>
       <:description>#{style_dialog_sidebar_description()}</:description>
@@ -922,7 +923,7 @@ defmodule E2eWeb.Demos.DialogDemo do
       class = DemoScales.join_modifiers("dialog", modifier)
 
       """
-      <.dialog class="#{class}" modal>
+      <.dialog id="dialog-29" class="#{class}" modal>
         <:trigger>Open</:trigger>
         <:title>#{style_dialog_title()}</:title>
         <:description>#{style_dialog_description()}</:description>
@@ -961,60 +962,10 @@ defmodule E2eWeb.Demos.DialogDemo do
 
   def animation_custom_js do
     ~S"""
-    import { animate } from "motion"
-    import {
-      findDialogBackdrop,
-      findDialogContent,
-      animateScaleOpen,
-      animateScaleClose,
-    } from "corex"
-
-    const reducedMotion = () =>
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-
     document.addEventListener("my-dialog-open-changed", (e) => {
-      const { id, open } = e.detail
-      const root = document.getElementById(id)
+      const root = document.getElementById(e.detail.id)
       if (!root) return
-      const backdrop = findDialogBackdrop(root)
-      const content = findDialogContent(root)
-      if (open) {
-        if (backdrop)
-          animateScaleOpen(backdrop, { animator: animate, duration: 0.5, easing: "ease-out" })
-        if (content) {
-          animateScaleOpen(content, {
-            animator: animate,
-            duration: 0.7,
-            easing: [0.16, 1, 0.3, 1],
-            scaleStart: 0.7,
-            scaleEnd: 1,
-          })
-          if (!reducedMotion())
-            animate(
-              content,
-              { y: [60, 0], filter: ["blur(12px)", "blur(0px)"] },
-              { duration: 0.7, easing: [0.16, 1, 0.3, 1] },
-            )
-        }
-      } else {
-        if (backdrop)
-          animateScaleClose(backdrop, { animator: animate, duration: 0.4, easing: "ease-in" })
-        if (content) {
-          animateScaleClose(content, {
-            animator: animate,
-            duration: 0.35,
-            easing: "ease-in",
-            scaleStart: 0.8,
-            scaleEnd: 1,
-          })
-          if (!reducedMotion())
-            animate(
-              content,
-              { y: [0, 40], filter: ["blur(0px)", "blur(12px)"] },
-              { duration: 0.35, easing: "ease-in" },
-            )
-        }
-      }
+      // animation="custom" leaves enter/exit to CSS via data-state.
     })
     """
   end
@@ -1024,7 +975,6 @@ defmodule E2eWeb.Demos.DialogDemo do
     <.dialog
       id="patterns-dialog-controlled"
       class="dialog"
-      controlled
       open={@open}
       on_open_change="patterns_dialog_open_changed"
     >
@@ -1057,7 +1007,6 @@ defmodule E2eWeb.Demos.DialogDemo do
         <.dialog
           id="patterns-dialog-controlled"
           class="dialog"
-          controlled
           open={@open}
           on_open_change="patterns_dialog_open_changed"
         >
@@ -1084,7 +1033,7 @@ defmodule E2eWeb.Demos.DialogDemo do
       modal
       close_on_interact_outside={false}
       initial_focus="patterns-dialog-alert-cancel"
-      final_focus="dialog:patterns-dialog-alert:trigger"
+      final_focus="patterns-dialog-alert:trigger"
     >
       <:trigger>Delete item</:trigger>
       <:title>Delete this item?</:title>
@@ -1112,7 +1061,7 @@ defmodule E2eWeb.Demos.DialogDemo do
       modal
       close_on_interact_outside={false}
       initial_focus="patterns-dialog-alert-cancel"
-      final_focus="dialog:patterns-dialog-alert:trigger"
+      final_focus="patterns-dialog-alert:trigger"
     >
       <:trigger>Delete item</:trigger>
       <:title>Delete this item?</:title>

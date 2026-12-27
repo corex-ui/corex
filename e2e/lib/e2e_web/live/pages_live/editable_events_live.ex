@@ -76,10 +76,6 @@ defmodule E2eWeb.EditableEventsLive do
                 value="Edit me"
                 on_value_change="editable_changed"
               >
-                <:label>Label</:label>
-                <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-                <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-                <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
               </.editable>
 
               <.data_table
@@ -115,10 +111,6 @@ defmodule E2eWeb.EditableEventsLive do
                 value="Edit me"
                 on_value_change_client="editable-changed"
               >
-                <:label>Label</:label>
-                <:edit_trigger><.heroicon name="hero-pencil-square" class="icon" /></:edit_trigger>
-                <:submit_trigger><.heroicon name="hero-check" class="icon" /></:submit_trigger>
-                <:cancel_trigger><.heroicon name="hero-x-mark" class="icon" /></:cancel_trigger>
               </.editable>
 
               <div

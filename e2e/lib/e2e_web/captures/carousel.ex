@@ -18,7 +18,7 @@ defmodule CorexWeb.Carousel do
               id: "carousel-basic",
               class: "carousel",
               items: @items,
-              prev_trigger: [%{inner_block: ~S(<.heroicon name="hero-arrow-left" />)}],
+              previous_trigger: [%{inner_block: ~S(<.heroicon name="hero-arrow-left" />)}],
               next_trigger: [%{inner_block: ~S(<.heroicon name="hero-arrow-right" />)}]
             },
             loop: %{
@@ -26,7 +26,7 @@ defmodule CorexWeb.Carousel do
               class: "carousel",
               items: @items,
               loop: true,
-              prev_trigger: [%{inner_block: ~S(<.heroicon name="hero-arrow-left" />)}],
+              previous_trigger: [%{inner_block: ~S(<.heroicon name="hero-arrow-left" />)}],
               next_trigger: [%{inner_block: ~S(<.heroicon name="hero-arrow-right" />)}]
             },
             vertical: %{
@@ -34,7 +34,7 @@ defmodule CorexWeb.Carousel do
               class: "carousel",
               items: @items,
               orientation: "vertical",
-              prev_trigger: [%{inner_block: ~S(<.heroicon name="hero-arrow-up" />)}],
+              previous_trigger: [%{inner_block: ~S(<.heroicon name="hero-arrow-up" />)}],
               next_trigger: [%{inner_block: ~S(<.heroicon name="hero-arrow-down" />)}]
             },
             slides_per_page: %{
@@ -42,7 +42,7 @@ defmodule CorexWeb.Carousel do
               class: "carousel",
               items: @items,
               slides_per_page: 2,
-              prev_trigger: [%{inner_block: ~S(<.heroicon name="hero-arrow-left" />)}],
+              previous_trigger: [%{inner_block: ~S(<.heroicon name="hero-arrow-left" />)}],
               next_trigger: [%{inner_block: ~S(<.heroicon name="hero-arrow-right" />)}]
             },
             auto_play: %{
@@ -50,7 +50,7 @@ defmodule CorexWeb.Carousel do
               class: "carousel",
               items: @items,
               autoplay: true,
-              prev_trigger: [%{inner_block: ~S(<.heroicon name="hero-arrow-left" />)}],
+              previous_trigger: [%{inner_block: ~S(<.heroicon name="hero-arrow-left" />)}],
               next_trigger: [%{inner_block: ~S(<.heroicon name="hero-arrow-right" />)}]
             }
           ]

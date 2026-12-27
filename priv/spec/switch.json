@@ -1,0 +1,153 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "switch",
+  "package": "@zag-js/switch",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "data-state": "state",
+        "data-switch-root": "props",
+        "dir": "structure",
+        "for": "structure"
+      },
+      "id": "{{id}}:root"
+    },
+    "label": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "data-state": "state",
+        "data-switch-label": "props",
+        "dir": "structure",
+        "id": "structure"
+      },
+      "id": "{{id}}:label"
+    },
+    "control": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "data-state": "state",
+        "data-switch-control": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:control"
+    },
+    "thumb": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "data-state": "state",
+        "data-switch-thumb": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:thumb"
+    },
+    "hiddenInput": {
+      "attrs": {
+        "aria-invalid": "state",
+        "aria-labelledby": "structure",
+        "checked": "structure",
+        "data-switch-hidden-input": "props",
+        "disabled": "structure",
+        "form": "structure",
+        "id": "structure",
+        "name": "structure",
+        "required": "structure",
+        "role": "structure",
+        "style": "state",
+        "type": "structure",
+        "value": "structure"
+      },
+      "paint": {
+        "role": "switch",
+        "type": "checkbox"
+      },
+      "id": "{{id}}:input"
+    }
+  },
+  "props": {
+    "checked": {
+      "attr": "checked",
+      "kind": "checked",
+      "assign": "checked",
+      "defaultAttr": "defaultChecked",
+      "control": true,
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "form": {
+      "attr": "form",
+      "kind": "string",
+      "assign": "form"
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "label": {
+      "attr": "label",
+      "kind": "string",
+      "assign": "label"
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "required": {
+      "attr": "required",
+      "kind": "boolean",
+      "assign": "required",
+      "default": false
+    },
+    "value": {
+      "attr": "value",
+      "kind": "string",
+      "assign": "value"
+    }
+  },
+  "commands": {
+    "set_checked": {
+      "api": "setChecked",
+      "payload": [
+        "checked"
+      ]
+    },
+    "toggle_checked": {
+      "api": "toggleChecked",
+      "payload": []
+    }
+  }
+}

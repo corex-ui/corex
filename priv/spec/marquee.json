@@ -1,0 +1,139 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "marquee",
+  "package": "@zag-js/marquee",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "aria-label": "structure",
+        "aria-live": "state",
+        "aria-roledescription": "state",
+        "data-marquee-root": "props",
+        "data-orientation": "props",
+        "data-playing": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "role": "structure",
+        "style": "state"
+      },
+      "paint": {
+        "role": "region"
+      },
+      "id": "{{id}}:root"
+    },
+    "viewport": {
+      "attrs": {
+        "data-marquee-viewport": "props",
+        "data-orientation": "props",
+        "data-side": "props",
+        "style": "state"
+      },
+      "id": "{{id}}:viewport"
+    },
+    "content": {
+      "attrs": {
+        "data-index": "props",
+        "data-marquee-content": "props",
+        "data-orientation": "props",
+        "data-side": "props",
+        "dir": "structure",
+        "id": "structure",
+        "style": "state"
+      },
+      "id": "{{id}}:content:{{index}}"
+    },
+    "edge": {
+      "attrs": {
+        "data-marquee-edge": "props",
+        "data-orientation": "props",
+        "dir": "structure",
+        "style": "state"
+      },
+      "id": "{{id}}:edge"
+    },
+    "item": {
+      "attrs": {
+        "data-marquee-item": "props",
+        "dir": "structure",
+        "style": "state"
+      },
+      "id": "{{id}}:item"
+    }
+  },
+  "props": {
+    "autoFill": {
+      "attr": "autoFill",
+      "kind": "boolean",
+      "assign": "auto_fill",
+      "default": false
+    },
+    "delay": {
+      "attr": "delay",
+      "kind": "number",
+      "assign": "delay",
+      "default": 0
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "loopCount": {
+      "attr": "loopCount",
+      "kind": "number",
+      "assign": "loop_count",
+      "default": 0
+    },
+    "pauseOnInteraction": {
+      "attr": "pauseOnInteraction",
+      "kind": "boolean",
+      "assign": "pause_on_interaction",
+      "default": false
+    },
+    "playing": {
+      "attr": "playing",
+      "kind": "boolean",
+      "assign": "playing",
+      "defaultAttr": "defaultPlaying",
+      "control": true,
+      "default": false
+    },
+    "reverse": {
+      "attr": "reverse",
+      "kind": "boolean",
+      "assign": "reverse",
+      "default": false
+    },
+    "side": {
+      "attr": "side",
+      "kind": "string",
+      "assign": "side"
+    },
+    "spacing": {
+      "attr": "spacing",
+      "kind": "string",
+      "assign": "spacing"
+    },
+    "speed": {
+      "attr": "speed",
+      "kind": "number",
+      "assign": "speed",
+      "default": 0
+    }
+  },
+  "commands": {
+    "pause": {
+      "api": "pause",
+      "payload": []
+    },
+    "resume": {
+      "api": "resume",
+      "payload": []
+    },
+    "toggle_pause": {
+      "api": "togglePause",
+      "payload": []
+    }
+  }
+}

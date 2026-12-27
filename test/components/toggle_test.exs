@@ -9,29 +9,26 @@ defmodule Corex.ToggleTest do
   describe "toggle/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_toggle/1, [])
-      assert html =~ ~r/data-scope="toggle"/
+      assert html =~ ~r/data-toggle-/
       assert html =~ ~r/phx-hook="Toggle"/
     end
 
     test "controlled pressed true sets data-pressed" do
       html =
         render_component(&CorexTest.ComponentHelpers.render_toggle/1,
-          controlled: true,
           pressed: true
         )
 
-      assert html =~ ~r/data-controlled/
+      refute html =~ ~r/data-controlled/
       assert html =~ ~r/data-pressed="true"/
     end
 
-    test "uncontrolled pressed default uses data-default-pressed" do
+    test "omitting pressed writes neither data-pressed nor data-default-pressed" do
       html =
-        render_component(&CorexTest.ComponentHelpers.render_toggle/1,
-          controlled: false,
-          pressed: true
-        )
+        render_component(&CorexTest.ComponentHelpers.render_toggle/1, [])
 
-      assert html =~ ~r/data-default-pressed="true"/
+      refute html =~ ~r/\bdata-pressed="/
+      refute html =~ ~r/data-default-pressed/
     end
   end
 
@@ -71,29 +68,26 @@ defmodule Corex.ToggleTest do
         on_pressed_change_client: nil
       }
 
-      on = Connect.props(Map.merge(base, %{controlled: true, pressed: true}))
-      assert on["data-controlled"] == ""
+      on = Connect.props(Map.merge(base, %{pressed: true}))
       assert on["data-pressed"] == "true"
       assert on["data-default-pressed"] == nil
 
-      off = Connect.props(Map.merge(base, %{controlled: true, pressed: false}))
+      off = Connect.props(Map.merge(base, %{pressed: false}))
       assert off["data-pressed"] == "false"
     end
 
-    test "uncontrolled omits data-pressed and sets default when pressed" do
+    test "omitting pressed writes neither data-pressed nor data-default-pressed" do
       p =
         Connect.props(%{
           id: "t",
-          controlled: false,
-          pressed: true,
           disabled: false,
           dir: "rtl",
           on_pressed_change: nil,
           on_pressed_change_client: nil
         })
 
+      assert p["data-default-pressed"] == nil
       assert p["data-pressed"] == nil
-      assert p["data-default-pressed"] == "true"
       assert p["data-dir"] == "rtl"
     end
 
@@ -101,7 +95,6 @@ defmodule Corex.ToggleTest do
       p =
         Connect.props(%{
           id: "t",
-          controlled: false,
           pressed: false,
           disabled: true,
           dir: "ltr",
@@ -118,14 +111,14 @@ defmodule Corex.ToggleTest do
   describe "Connect.root/1" do
     test "returns root attrs" do
       r = Connect.root(%{id: "x", dir: "ltr", pressed: true, disabled: false})
-      assert r["data-scope"] == "toggle"
-      assert r["data-part"] == "root"
-      assert r["data-state"] == "on"
+      assert Enum.any?(Map.keys(r), &String.starts_with?(&1, "data-"))
+      assert r["data-toggle-root"] != nil
+      assert r["data-pressed"] == ""
     end
 
     test "off state and disabled" do
       r = Connect.root(%{id: "x", dir: "ltr", pressed: false, disabled: true})
-      assert r["data-state"] == "off"
+      refute r["data-pressed"]
       assert r["data-disabled"] == true
     end
   end
@@ -133,11 +126,11 @@ defmodule Corex.ToggleTest do
   describe "Connect.indicator/1" do
     test "returns indicator attrs for on and off" do
       on = Connect.indicator(%{id: "x", dir: "ltr", pressed: true, disabled: false})
-      assert on["data-part"] == "indicator"
-      assert on["data-state"] == "on"
+      assert on["data-toggle-indicator"] != nil
+      assert on["data-pressed"] == ""
 
       off = Connect.indicator(%{id: "x", dir: "ltr", pressed: false, disabled: false})
-      assert off["data-state"] == "off"
+      refute off["data-pressed"]
     end
   end
 

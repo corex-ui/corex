@@ -1,9 +1,11 @@
+import { corexPart, partSelector } from "../lib/core";
 import { Slider } from "../components/slider";
 import type { Props, ValueChangeDetails } from "@zag-js/slider";
 import { getString, getBoolean, getDir, getNumber, canPushEvent } from "../lib/util";
-import { mountNumberListBinding, readUpdatedServerNumberList } from "../lib/read-props";
-import { createZagLiveHook } from "../lib/zag-live-hook";
-import { notifyPhoenixFormChange } from "../lib/phoenix-form-bridge";
+import { bindProps, readUpdatedProps, requireBindings } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
+import { zagHook } from "../lib/zag-hook";
+import { notifyPhoenixFormChange } from "../lib/form/scalar";
 import {
   parseRespondTo,
   emitResponse,
@@ -17,6 +19,8 @@ type SliderHookState = {
   slider?: Slider;
   fieldTouched?: boolean;
 };
+
+const SLIDER_BINDINGS = requireBindings(SPEC_BINDINGS.slider, "slider");
 
 export function valueChangePayload(
   el: HTMLElement,
@@ -34,7 +38,7 @@ function formSubmitName(el: HTMLElement): string | undefined {
 
 function hiddenInputs(el: HTMLElement): HTMLInputElement[] {
   return Array.from(
-    el.querySelectorAll<HTMLElement>('[data-scope="slider"][data-part="hidden-input"]')
+    el.querySelectorAll<HTMLElement>(partSelector(corexPart("slider", "hidden-input")))
   ).filter((node): node is HTMLInputElement => node instanceof HTMLInputElement);
 }
 
@@ -147,9 +151,10 @@ function sliderStaticProps(el: HTMLElement): Partial<Props> {
   };
 }
 
-const SliderHook = createZagLiveHook<SliderHookState, Slider>({
+const SliderHook = zagHook<SliderHookState, Slider>({
   key: "slider",
-  controlledKeys: ["value", "defaultValue"],
+  scope: "slider",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -158,7 +163,7 @@ const SliderHook = createZagLiveHook<SliderHookState, Slider>({
 
     const zag = new Slider(el, {
       id: el.id,
-      ...mountNumberListBinding(el),
+      ...bindProps(el, SLIDER_BINDINGS),
       ...sliderStaticProps(el),
       onValueChange: (details: ValueChangeDetails) => {
         hook.fieldTouched = true;
@@ -190,14 +195,14 @@ const SliderHook = createZagLiveHook<SliderHookState, Slider>({
         respondTo,
         canPushServer: canPush(),
         pushEvent,
-        serverEventName: "slider_value_response",
+        serverEventName: "corex:slider:value-response",
         serverPayload: {
           id: el.id,
           value: zag.api.value,
           dragging: zag.api.dragging,
         } as Record<string, unknown>,
         el,
-        domEventName: "slider-value",
+        domEventName: "corex:slider:value",
         domDetail: {
           id: el.id,
           value: zag.api.value,
@@ -241,14 +246,14 @@ const SliderHook = createZagLiveHook<SliderHookState, Slider>({
       emitValue(parseRespondTo(event.detail));
     });
 
-    server.add("slider_set_value", (payload: { id?: string; value?: unknown }) => {
+    server.add("corex:slider:set-value", (payload: { id?: string; value?: unknown }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.setValue(coerceSliderValues(payload.value));
       queueFormBubblingInputForPhoenix(el, () => zag, { markUsed: false });
     });
 
     server.add(
-      "slider_set_thumb_value",
+      "corex:slider:set-thumb-value",
       (payload: { id?: string; index?: unknown; value?: unknown }) => {
         if (!idMatches(el.id, readPayloadId(payload))) return;
         zag.api.setThumbValue(readIndex(payload), readThumbValue(payload));
@@ -256,19 +261,19 @@ const SliderHook = createZagLiveHook<SliderHookState, Slider>({
       }
     );
 
-    server.add("slider_increment", (payload: { id?: string; index?: unknown }) => {
+    server.add("corex:slider:increment", (payload: { id?: string; index?: unknown }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.increment(readIndex(payload));
       queueFormBubblingInputForPhoenix(el, () => zag, { markUsed: false });
     });
 
-    server.add("slider_decrement", (payload: { id?: string; index?: unknown }) => {
+    server.add("corex:slider:decrement", (payload: { id?: string; index?: unknown }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       zag.api.decrement(readIndex(payload));
       queueFormBubblingInputForPhoenix(el, () => zag, { markUsed: false });
     });
 
-    server.add("slider_value", (payload: { id?: string; respond_to?: string }) => {
+    server.add("corex:slider:value", (payload: { id?: string; respond_to?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitValue(parseRespondTo(payload));
     });
@@ -285,7 +290,7 @@ const SliderHook = createZagLiveHook<SliderHookState, Slider>({
 
   update(hook, zag) {
     const el = hook.el;
-    const valuePatch = readUpdatedServerNumberList(el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, SLIDER_BINDINGS, hook.beforeAttrs);
     if (getBoolean(el, "fieldUsed")) {
       hook.fieldTouched = true;
     }

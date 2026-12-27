@@ -27,7 +27,7 @@ defmodule E2eWeb.CheckboxTest do
           sess
           |> Checkbox.click_control_in_section(section_id)
           |> Checkbox.wait_for_has(
-            css("##{section_id} [data-part='control'][data-state='checked']", visible: :any),
+            css("##{section_id} [data-checkbox-control][data-state='checked']", visible: :any),
             timeout: 8_000
           )
 
@@ -114,7 +114,7 @@ defmodule E2eWeb.CheckboxTest do
       session
       |> Checkbox.click_control_in_section("checkbox-events-server")
       |> Checkbox.wait_for_has(
-        css("#checkbox-events-log-server tr[data-part='row']", count: 1),
+        css("#checkbox-events-log-server tr[data-data-table-row]", count: 1),
         timeout: 10_000
       )
 
@@ -132,7 +132,7 @@ defmodule E2eWeb.CheckboxTest do
       session
       |> Checkbox.click_events_client_checkbox()
       |> Checkbox.wait_for_has(
-        css("#checkbox-events-log-client tr[data-part='row']", count: 1),
+        css("#checkbox-events-log-client tr[data-data-table-row]", count: 1),
         timeout: 10_000
       )
 

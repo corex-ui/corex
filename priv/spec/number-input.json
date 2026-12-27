@@ -1,0 +1,337 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "number-input",
+  "package": "@zag-js/number-input",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-number-input-root": "props",
+        "data-readonly": "state",
+        "dir": "structure"
+      },
+      "id": "{{id}}:root"
+    },
+    "label": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-number-input-label": "props",
+        "data-readonly": "state",
+        "data-required": "state",
+        "dir": "structure",
+        "for": "structure",
+        "id": "structure"
+      },
+      "id": "{{id}}:label"
+    },
+    "input": {
+      "attrs": {
+        "aria-invalid": "state",
+        "aria-roledescription": "state",
+        "autocomplete": "structure",
+        "autocorrect": "structure",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-number-input-input": "props",
+        "data-readonly": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "inputmode": "structure",
+        "pattern": "structure",
+        "readonly": "structure",
+        "required": "structure",
+        "spellcheck": "structure",
+        "type": "structure",
+        "value": "structure"
+      },
+      "paint": {
+        "type": "text"
+      },
+      "id": "{{id}}:input"
+    },
+    "control": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-invalid": "state",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-number-input-control": "props",
+        "data-readonly": "state",
+        "dir": "structure",
+        "role": "structure"
+      },
+      "paint": {
+        "role": "group"
+      },
+      "id": "{{id}}:control"
+    },
+    "valueText": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-number-input-value-text": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:value-text"
+    },
+    "incrementTrigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-number-input-increment-trigger": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "style": "state",
+        "tabindex": "state",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:increment-trigger"
+    },
+    "decrementTrigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-number-input-decrement-trigger": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "style": "state",
+        "tabindex": "state",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:decrement-trigger"
+    },
+    "scrubber": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-number-input-scrubber": "props",
+        "dir": "structure",
+        "role": "structure",
+        "style": "state"
+      },
+      "paint": {
+        "role": "presentation"
+      },
+      "id": "{{id}}:scrubber"
+    },
+    "scrubberCursor": {
+      "attrs": {
+        "data-number-input-scrubber-cursor": "props",
+        "hidden": "state",
+        "style": "state"
+      },
+      "id": "{{id}}:scrubber-cursor"
+    },
+    "hiddenInput": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-number-input-hidden-input": "props",
+        "disabled": "structure",
+        "form": "structure",
+        "id": "structure",
+        "name": "structure",
+        "readonly": "structure",
+        "required": "structure",
+        "step": "structure",
+        "style": "state",
+        "tabindex": "state",
+        "type": "structure",
+        "value": "structure"
+      },
+      "paint": {
+        "type": "number"
+      },
+      "id": "{{id}}:hidden-input"
+    }
+  },
+  "props": {
+    "allowMouseWheel": {
+      "attr": "allowMouseWheel",
+      "kind": "boolean",
+      "assign": "allow_mouse_wheel",
+      "default": false
+    },
+    "allowOutOfRange": {
+      "attr": "allowOutOfRange",
+      "kind": "boolean",
+      "assign": "allow_out_of_range",
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "focusInputOnChange": {
+      "attr": "focusInputOnChange",
+      "kind": "boolean",
+      "assign": "focus_input_on_change",
+      "default": false
+    },
+    "form": {
+      "attr": "form",
+      "kind": "string",
+      "assign": "form"
+    },
+    "inputMode": {
+      "attr": "inputMode",
+      "kind": "string",
+      "assign": "input_mode"
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "largeStep": {
+      "attr": "largeStep",
+      "kind": "number",
+      "assign": "large_step",
+      "default": 0
+    },
+    "locale": {
+      "attr": "locale",
+      "kind": "string",
+      "assign": "locale"
+    },
+    "max": {
+      "attr": "max",
+      "kind": "number",
+      "assign": "max",
+      "default": 100
+    },
+    "min": {
+      "attr": "min",
+      "kind": "number",
+      "assign": "min",
+      "default": 0
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "pattern": {
+      "attr": "pattern",
+      "kind": "string",
+      "assign": "pattern"
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "required": {
+      "attr": "required",
+      "kind": "boolean",
+      "assign": "required",
+      "default": false
+    },
+    "scrubberDirection": {
+      "attr": "scrubberDirection",
+      "kind": "string",
+      "assign": "scrubber_direction"
+    },
+    "scrubberPixelSensitivity": {
+      "attr": "scrubberPixelSensitivity",
+      "kind": "number",
+      "assign": "scrubber_pixel_sensitivity",
+      "default": 0
+    },
+    "scrubberTeleportDistance": {
+      "attr": "scrubberTeleportDistance",
+      "kind": "number",
+      "assign": "scrubber_teleport_distance",
+      "default": 0
+    },
+    "smallStep": {
+      "attr": "smallStep",
+      "kind": "number",
+      "assign": "small_step",
+      "default": 0
+    },
+    "snapOnStep": {
+      "attr": "snapOnStep",
+      "kind": "boolean",
+      "assign": "snap_on_step",
+      "default": false
+    },
+    "spinOnPress": {
+      "attr": "spinOnPress",
+      "kind": "boolean",
+      "assign": "spin_on_press",
+      "default": false
+    },
+    "step": {
+      "attr": "step",
+      "kind": "number",
+      "assign": "step",
+      "default": 1
+    },
+    "value": {
+      "attr": "value",
+      "kind": "number",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true,
+      "default": 0
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "clear_value": {
+      "api": "clearValue",
+      "payload": []
+    },
+    "increment": {
+      "api": "increment",
+      "payload": []
+    },
+    "decrement": {
+      "api": "decrement",
+      "payload": []
+    },
+    "set_to_min": {
+      "api": "setToMin",
+      "payload": []
+    },
+    "set_to_max": {
+      "api": "setToMax",
+      "payload": []
+    },
+    "focus": {
+      "api": "focus",
+      "payload": []
+    },
+    "state": {
+      "query": [
+        "value",
+        "focused"
+      ]
+    }
+  }
+}

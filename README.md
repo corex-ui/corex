@@ -13,7 +13,7 @@
 - **Truly unstyled.** Bring your own CSS or opt into Corex Design tokens, themes and modes.
 - **Accessible by default.** Keyboard, focus and ARIA wired in by Zag.js state machines.
 
-With `{:corex, "~> 0.2.0"}`, patch releases stay backward compatible within 0.2.x. See [Updating Corex](https://hexdocs.pm/corex/update.html).
+With `{:corex, "~> 0.3.0"}`, patch releases stay backward compatible within 0.3.x. See [Updating Corex](https://hexdocs.pm/corex/update.html).
 
 ## Requirements
 

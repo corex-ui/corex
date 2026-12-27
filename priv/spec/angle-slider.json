@@ -1,0 +1,180 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "angle-slider",
+  "package": "@zag-js/angle-slider",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-angle-slider-root": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "dir": "structure",
+        "style": "state"
+      },
+      "id": "{{id}}:root"
+    },
+    "label": {
+      "attrs": {
+        "data-angle-slider-label": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "dir": "structure",
+        "for": "structure",
+        "id": "structure"
+      },
+      "id": "{{id}}:label"
+    },
+    "thumb": {
+      "attrs": {
+        "aria-label": "structure",
+        "aria-labelledby": "structure",
+        "aria-valuemax": "state",
+        "aria-valuemin": "state",
+        "aria-valuenow": "state",
+        "data-angle-slider-thumb": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "slider"
+      },
+      "id": "{{id}}:thumb"
+    },
+    "valueText": {
+      "attrs": {
+        "data-angle-slider-value-text": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:value-text"
+    },
+    "control": {
+      "attrs": {
+        "data-angle-slider-control": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "dir": "structure",
+        "role": "structure",
+        "style": "state"
+      },
+      "paint": {
+        "role": "presentation"
+      },
+      "id": "{{id}}:control"
+    },
+    "track": {
+      "attrs": {},
+      "note": "no getTrackProps",
+      "id": "{{id}}:track"
+    },
+    "markerGroup": {
+      "attrs": {
+        "data-angle-slider-marker-group": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:marker-group"
+    },
+    "marker": {
+      "attrs": {
+        "data-angle-slider-marker": "props",
+        "data-disabled": "state",
+        "data-state": "state",
+        "data-value": "props",
+        "dir": "structure",
+        "style": "state"
+      },
+      "id": "{{id}}:marker:{{value}}"
+    },
+    "hiddenInput": {
+      "attrs": {
+        "data-angle-slider-hidden-input": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "name": "structure",
+        "type": "structure",
+        "value": "structure"
+      },
+      "paint": {
+        "type": "hidden"
+      },
+      "id": "{{id}}:input"
+    }
+  },
+  "props": {
+    "aria-label": {
+      "attr": "aria-label",
+      "kind": "string",
+      "assign": "aria_label"
+    },
+    "aria-labelledby": {
+      "attr": "aria-labelledby",
+      "kind": "string",
+      "assign": "aria_labelledby"
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "step": {
+      "attr": "step",
+      "kind": "number",
+      "assign": "step",
+      "default": 1
+    },
+    "value": {
+      "attr": "value",
+      "kind": "number",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true,
+      "default": 0
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "value": {
+      "query": [
+        "value"
+      ]
+    }
+  }
+}

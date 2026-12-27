@@ -1,0 +1,83 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "clipboard",
+  "package": "@zag-js/clipboard",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-clipboard-root": "props"
+      },
+      "id": "{{id}}:root"
+    },
+    "control": {
+      "attrs": {
+        "data-clipboard-control": "props"
+      },
+      "id": "{{id}}:control"
+    },
+    "trigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-clipboard-trigger": "props",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:trigger"
+    },
+    "indicator": {
+      "attrs": {
+        "data-clipboard-indicator": "props",
+        "hidden": "state"
+      },
+      "id": "{{id}}:indicator"
+    },
+    "input": {
+      "attrs": {
+        "data-clipboard-input": "props",
+        "data-readonly": "state",
+        "id": "structure",
+        "readonly": "structure",
+        "value": "structure"
+      },
+      "id": "{{id}}:input"
+    },
+    "label": {
+      "attrs": {
+        "data-clipboard-label": "props",
+        "for": "structure",
+        "id": "structure"
+      },
+      "id": "{{id}}:label"
+    }
+  },
+  "props": {
+    "timeout": {
+      "attr": "timeout",
+      "kind": "number",
+      "assign": "timeout",
+      "default": 0
+    },
+    "value": {
+      "attr": "value",
+      "kind": "string",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true
+    }
+  },
+  "commands": {
+    "copy": {
+      "api": "copy",
+      "payload": []
+    },
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    }
+  }
+}

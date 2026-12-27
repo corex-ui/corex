@@ -7,7 +7,7 @@ describe("PinInput", () => {
     const el = pinInputTree(4);
     const c = new PinInput(el, { id: el.id, count: 4 });
     c.render();
-    expect(el.querySelectorAll('[data-part="input"]').length).toBe(4);
+    expect(el.querySelectorAll("[data-pin-input-input]").length).toBe(4);
     c.destroy();
   });
 });

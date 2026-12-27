@@ -11,7 +11,7 @@ defmodule Corex.DataListTest do
           empty: [%{inner_block: fn _, _ -> "No entries" end}]
         })
 
-      assert html =~ ~S(data-part="empty")
+      assert html =~ ~S(data-data-list-empty)
       assert html =~ "No entries"
     end
 
@@ -24,9 +24,9 @@ defmodule Corex.DataListTest do
 
       doc = parse_html_fragment(html)
 
-      assert [_] = Floki.find(doc, "[data-part=\"empty\"]")
+      assert [_] = Floki.find(doc, "[data-data-list-empty]")
       assert Floki.find(doc, "dl") == []
-      assert Floki.find(doc, "dl [data-part=\"empty\"]") == []
+      assert Floki.find(doc, "dl [data-data-list-empty]") == []
     end
 
     test "items render in dl without empty as a direct dl child" do
@@ -39,10 +39,10 @@ defmodule Corex.DataListTest do
 
       doc = parse_html_fragment(html)
 
-      assert [_] = Floki.find(doc, "dl[data-part=\"root\"]")
-      assert Floki.find(doc, "dl [data-part=\"empty\"]") == []
+      assert [_] = Floki.find(doc, "dl[data-data-list-root]")
+      assert Floki.find(doc, "dl [data-data-list-empty]") == []
 
-      for item <- Floki.find(doc, "dl [data-part=\"item\"]") do
+      for item <- Floki.find(doc, "dl [data-data-list-item]") do
         child_tags =
           item
           |> Floki.children()
@@ -66,9 +66,9 @@ defmodule Corex.DataListTest do
 
       doc = parse_html_fragment(html)
 
-      assert [_] = Floki.find(doc, "[data-part=\"empty\"]")
-      assert [_] = Floki.find(doc, "dl [data-part=\"item\"]")
-      assert Floki.find(doc, "dl [data-part=\"empty\"]") == []
+      assert [_] = Floki.find(doc, "[data-data-list-empty]")
+      assert [_] = Floki.find(doc, "dl [data-data-list-item]")
+      assert Floki.find(doc, "dl [data-data-list-empty]") == []
     end
 
     test "renders items from Corex.Content" do
@@ -80,8 +80,8 @@ defmodule Corex.DataListTest do
 
       html = render_component(&DataList.data_list/1, %{items: items})
 
-      assert html =~ ~S(data-part="label")
-      assert html =~ ~S(data-part="content")
+      assert html =~ ~S(data-data-list-label)
+      assert html =~ ~S(data-data-list-content)
       assert html =~ "Name"
       assert html =~ "Alice"
       assert html =~ "Age"

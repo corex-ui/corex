@@ -7,7 +7,7 @@ describe("ToggleGroup", () => {
     const el = toggleGroupTree();
     const c = new ToggleGroup(el, { id: el.id });
     c.render();
-    expect(el.querySelector('[data-part="item"]')).toBeTruthy();
+    expect(el.querySelector("[data-toggle-group-item]")).toBeTruthy();
     c.destroy();
   });
 });

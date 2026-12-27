@@ -1,36 +1,29 @@
 defmodule Corex.ColorPicker.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
+
+  use Corex.Spec.Ignore,
+    scope: "color-picker",
+    parts: [
+      :root,
+      :label,
+      :hidden_input,
+      :control,
+      :trigger,
+      :transparency_grid,
+      :swatch_trigger,
+      :positioner,
+      :content
+    ]
+
+  alias Corex.Spec.Connect
 
   alias Corex.Selectors
 
   alias Corex.FormField
 
-  alias Corex.ColorPicker.Anatomy.{
-    Area,
-    AreaBackground,
-    AreaThumb,
-    ChannelInput,
-    ChannelSlider,
-    ChannelSliderThumb,
-    ChannelSliderTrack,
-    Content,
-    Control,
-    HiddenInput,
-    Label,
-    Positioner,
-    PresetSwatch,
-    Props,
-    Root,
-    Swatch,
-    SwatchGroup,
-    SwatchTrigger,
-    TransparencyGrid,
-    Trigger
-  }
-
+  alias Corex.ColorPicker.Props
+  alias Corex.Spec
   alias Phoenix.LiveView.JS
 
   defp get_event(assigns, key) do
@@ -41,137 +34,90 @@ defmodule Corex.ColorPicker.Connect do
 
   @channel_input_style "appearance:none;-webkit-appearance:none;-moz-appearance:textfield;"
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
-    %{
-      "data-scope" => "color-picker",
-      "data-part" => "root",
-      "id" => "color-picker:#{assigns.id}",
-      "dir" => assigns.dir,
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-readonly" => presence_attr(assigns.read_only),
-      "data-invalid" => presence_attr(assigns.invalid)
-    }
-    |> maybe_put("style", value_style(assigns.value_style))
+    Connect.part("color-picker", :root, assigns, %{
+      "dir" => Map.get(assigns, :dir),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-readonly" => presence_attr(Map.get(assigns, :read_only)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid))
+    })
+    |> maybe_put("style", value_style(Map.get(assigns, :value_style)))
   end
 
   defp value_style(nil), do: nil
   defp value_style(value), do: "--value:#{value};"
 
-  def ignore_root(%Root{} = assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("color-picker:#{assigns.id}")
-    )
-  end
+  @spec label(map()) :: map()
 
-  @spec label(Label.t()) :: map()
   def label(assigns) do
-    %{
-      "data-scope" => "color-picker",
-      "data-part" => "label",
-      "id" => "color-picker:#{assigns.id}:label",
-      "for" => "color-picker:#{assigns.id}:hidden-input",
-      "dir" => assigns.dir,
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-readonly" => presence_attr(assigns.read_only),
-      "data-invalid" => presence_attr(assigns.invalid),
-      "data-required" => presence_attr(assigns.required)
-    }
+    Connect.part("color-picker", :label, assigns, %{
+      "for" => "color-picker:#{Map.get(assigns, :id)}:hidden-input",
+      "dir" => Map.get(assigns, :dir),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-readonly" => presence_attr(Map.get(assigns, :read_only)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "data-required" => presence_attr(Map.get(assigns, :required))
+    })
   end
 
-  def ignore_label(%Label{} = assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("color-picker:#{assigns.id}:label")
-    )
-  end
-
-  @spec hidden_input(HiddenInput.t()) :: map()
+  @spec hidden_input(map()) :: map()
   def hidden_input(assigns) do
-    base = %{
-      "data-scope" => "color-picker",
-      "data-part" => "hidden-input",
-      "id" => "color-picker:#{assigns.id}:hidden-input",
-      "type" => "text",
-      "tabindex" => -1,
-      "style" => visually_hidden_style()
-    }
+    base =
+      Connect.part("color-picker", :hidden_input, assigns, %{
+        "type" => "text",
+        "tabindex" => -1,
+        "style" => visually_hidden_style()
+      })
 
-    if assigns.name do
-      Map.put(base, "name", assigns.name)
+    if Map.get(assigns, :name) do
+      Map.put(base, "name", Map.get(assigns, :name))
     else
       base
     end
   end
 
-  def ignore_hidden_input(%HiddenInput{} = assigns) do
-    JS.ignore_attributes(HiddenInput.ignored_attrs(),
-      to: Selectors.css_id("color-picker:#{assigns.id}:hidden-input")
-    )
-  end
-
-  @spec control(Control.t()) :: map()
+  @spec control(map()) :: map()
   def control(assigns) do
-    %{
-      "data-scope" => "color-picker",
-      "data-part" => "control",
-      "id" => "color-picker:#{assigns.id}:control",
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-readonly" => presence_attr(assigns.read_only),
-      "data-invalid" => presence_attr(assigns.invalid),
-      "data-state" => if(assigns.open, do: "open", else: "closed")
-    }
+    Connect.part("color-picker", :control, assigns, %{
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-readonly" => presence_attr(Map.get(assigns, :read_only)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "data-state" => if(Map.get(assigns, :open), do: "open", else: "closed")
+    })
   end
 
-  def ignore_control(%Control{} = assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("color-picker:#{assigns.id}:control")
-    )
-  end
-
-  @spec trigger(Trigger.t()) :: map()
+  @spec trigger(map()) :: map()
   def trigger(assigns) do
-    %{
-      "data-scope" => "color-picker",
-      "data-part" => "trigger",
-      "id" => "color-picker:#{assigns.id}:trigger",
+    Connect.part("color-picker", :trigger, assigns, %{
       "type" => "button",
-      "dir" => assigns.dir,
+      "dir" => Map.get(assigns, :dir),
       "style" => "position:relative",
-      "aria-label" => "select color. current color is #{assigns.value_str}",
-      "aria-controls" => assigns.content_id,
-      "aria-labelledby" => assigns.label_id,
+      "aria-label" => "select color. current color is #{Map.get(assigns, :value_str)}",
+      "aria-controls" => Map.get(assigns, :content_id),
+      "aria-labelledby" => Map.get(assigns, :label_id),
       "aria-haspopup" => "dialog",
-      "aria-expanded" => to_string(assigns.open),
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-readonly" => presence_attr(assigns.read_only),
-      "data-invalid" => presence_attr(assigns.invalid),
-      "data-state" => if(assigns.open, do: "open", else: "closed")
-    }
+      "aria-expanded" => to_string(Map.get(assigns, :open)),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-readonly" => presence_attr(Map.get(assigns, :read_only)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "data-state" => if(Map.get(assigns, :open), do: "open", else: "closed")
+    })
   end
 
-  def ignore_trigger(%Trigger{} = assigns) do
-    JS.ignore_attributes(Trigger.ignored_attrs(),
-      to: Selectors.css_id("color-picker:#{assigns.id}:trigger")
-    )
-  end
-
-  @spec transparency_grid(TransparencyGrid.t()) :: map()
+  @spec transparency_grid(map()) :: map()
   def transparency_grid(assigns) do
-    size = assigns.size
+    size = Map.get(assigns, :size)
 
-    %{
-      "data-scope" => "color-picker",
-      "data-part" => "transparency-grid",
-      "data-size" => size,
-      "id" => "color-picker:#{assigns.id}:transparency:#{assigns.variant}",
-      "style" =>
-        "--size:#{size};width:100%;height:100%;position:absolute;background-color:#fff;background-image:#{@transparency_grid_bg};background-size:var(--size) var(--size);inset:0px;z-index:auto;pointer-events:none;"
-    }
-  end
-
-  def ignore_transparency_grid(%TransparencyGrid{} = assigns) do
-    JS.ignore_attributes(TransparencyGrid.ignored_attrs(),
-      to: Selectors.css_id("color-picker:#{assigns.id}:transparency:#{assigns.variant}")
+    Connect.part(
+      "color-picker",
+      :transparency_grid,
+      Map.put_new(assigns, :variant, Map.get(assigns, :value) || "main"),
+      %{
+        "data-size" => size,
+        "style" =>
+          "--size:#{size};width:100%;height:100%;position:absolute;background-color:#fff;background-image:#{@transparency_grid_bg};background-size:var(--size) var(--size);inset:0px;z-index:auto;pointer-events:none;"
+      }
     )
   end
 
@@ -180,18 +126,22 @@ defmodule Corex.ColorPicker.Connect do
     "color-picker:#{picker_id}:swatch:#{v}"
   end
 
-  @spec swatch(Swatch.t()) :: map()
+  @spec swatch(map()) :: map()
   def swatch(assigns) do
-    variant = Map.get(assigns, :variant) || "main"
+    assigns =
+      assigns
+      |> Map.put_new(:variant, "main")
+      |> Map.put_new(:value, "")
+      |> then(fn a -> if is_nil(a.value), do: Map.put(a, :value, ""), else: a end)
 
-    %{
-      "data-scope" => "color-picker",
-      "data-part" => "swatch",
-      "id" => swatch_dom_id(assigns.id, variant),
-      "style" => swatch_style(assigns.color)
-    }
-    |> maybe_put("data-value", assigns.value)
-    |> maybe_put("data-state", swatch_state(assigns.checked))
+    Connect.part("color-picker", :swatch, assigns, %{
+      "style" => swatch_style(Map.get(assigns, :color))
+    })
+    |> maybe_put("data-value", Map.get(assigns, :value))
+    |> maybe_put("data-state", swatch_state(Map.get(assigns, :checked)))
+    |> then(fn attrs ->
+      if Map.get(assigns, :value) == "", do: Map.delete(attrs, "data-value"), else: attrs
+    end)
   end
 
   defp swatch_style(nil), do: "position:relative"
@@ -201,11 +151,11 @@ defmodule Corex.ColorPicker.Connect do
   defp swatch_state(false), do: "unchecked"
   defp swatch_state(_checked), do: "checked"
 
-  def ignore_swatch(%Swatch{} = assigns) do
+  def ignore_swatch(assigns) do
     variant = Map.get(assigns, :variant) || "main"
 
-    JS.ignore_attributes(Swatch.ignored_attrs(),
-      to: Selectors.css_id(swatch_dom_id(assigns.id, variant))
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "swatch"),
+      to: Selectors.css_id(swatch_dom_id(Map.get(assigns, :id), variant))
     )
   end
 
@@ -213,44 +163,34 @@ defmodule Corex.ColorPicker.Connect do
 
   def swatch_trigger_aria_label(value), do: "select #{value} as the color"
 
-  @spec swatch_trigger(SwatchTrigger.t()) :: map()
+  @spec swatch_trigger(map()) :: map()
   def swatch_trigger(assigns) do
-    base = %{
-      "data-scope" => "color-picker",
-      "data-part" => "swatch-trigger",
-      "type" => "button",
-      "id" => "color-picker:#{assigns.id}:swatch-trigger:#{assigns.index}",
-      "data-value" => assigns.value,
-      "aria-label" => swatch_trigger_aria_label(assigns.value),
-      "style" => "--color:#{assigns.value};position:relative"
-    }
+    base =
+      Connect.part("color-picker", :swatch_trigger, assigns, %{
+        "type" => "button",
+        "data-value" => Map.get(assigns, :value),
+        "aria-label" => swatch_trigger_aria_label(Map.get(assigns, :value)),
+        "style" => "--color:#{Map.get(assigns, :value)};position:relative"
+      })
 
-    if assigns.checked do
+    if Map.get(assigns, :checked) do
       Map.put(base, "data-state", "checked")
     else
       Map.put(base, "data-state", "unchecked")
     end
   end
 
-  def ignore_swatch_trigger(%SwatchTrigger{} = assigns) do
-    JS.ignore_attributes(SwatchTrigger.ignored_attrs(),
-      to: Selectors.css_id("color-picker:#{assigns.id}:swatch-trigger:#{assigns.index}")
-    )
-  end
-
-  @spec preset_swatch(PresetSwatch.t()) :: map()
+  @spec preset_swatch(map()) :: map()
   def preset_swatch(assigns) do
-    base = %{
-      "data-scope" => "color-picker",
-      "data-part" => "swatch",
-      "id" => "color-picker:#{assigns.id}:preset-swatch:#{assigns.index}",
-      "data-value" => assigns.value,
-      "data-state" => if(assigns.checked, do: "checked", else: "unchecked")
-    }
+    base =
+      Connect.part("color-picker", :swatch, Map.put(assigns, :variant, "preset"), %{
+        "data-value" => Map.get(assigns, :value),
+        "data-state" => if(Map.get(assigns, :checked), do: "checked", else: "unchecked")
+      })
 
     style =
-      if assigns.color do
-        "--color:#{assigns.color};position:relative;background:#{assigns.color};"
+      if Map.get(assigns, :color) do
+        "--color:#{Map.get(assigns, :color)};position:relative;background:#{Map.get(assigns, :color)};"
       else
         "position:relative"
       end
@@ -258,199 +198,177 @@ defmodule Corex.ColorPicker.Connect do
     Map.put(base, "style", style)
   end
 
-  def ignore_preset_swatch(%PresetSwatch{} = assigns) do
-    JS.ignore_attributes(PresetSwatch.ignored_attrs(),
-      to: Selectors.css_id("color-picker:#{assigns.id}:preset-swatch:#{assigns.index}")
+  def ignore_preset_swatch(assigns) do
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "swatch"),
+      to:
+        Selectors.css_id(
+          "color-picker:#{Map.get(assigns, :id)}:preset-swatch:#{Map.get(assigns, :index)}"
+        )
     )
   end
 
   @positioner_style "position:fixed;isolation:isolate;min-width:max-content;pointer-events:none;top:0px;left:0px;transform:translate3d(0, -100vh, 0);z-index:var(--z-index);"
 
-  @spec positioner(Positioner.t()) :: map()
+  @spec positioner(map()) :: map()
   def positioner(assigns) do
-    %{
-      "data-scope" => "color-picker",
-      "data-part" => "positioner",
-      "id" => "color-picker:#{assigns.id}:positioner",
-      "dir" => assigns.dir,
+    Connect.part("color-picker", :positioner, assigns, %{
+      "dir" => Map.get(assigns, :dir),
       "style" => @positioner_style
-    }
+    })
   end
 
-  def ignore_positioner(%Positioner{} = assigns) do
-    JS.ignore_attributes(Positioner.ignored_attrs(),
-      to: Selectors.css_id("color-picker:#{assigns.id}:positioner")
-    )
-  end
-
-  @spec content(Content.t()) :: map()
+  @spec content(map()) :: map()
   def content(assigns) do
-    base = %{
-      "data-scope" => "color-picker",
-      "data-part" => "content",
-      "id" => "color-picker:#{assigns.id}:content",
-      "role" => "dialog",
-      "tabindex" => -1,
-      "dir" => assigns.dir,
-      "data-state" => if(assigns.open, do: "open", else: "closed")
-    }
+    base =
+      Connect.part("color-picker", :content, assigns, %{
+        "role" => "dialog",
+        "tabindex" => -1,
+        "dir" => Map.get(assigns, :dir),
+        "data-state" => if(Map.get(assigns, :open), do: "open", else: "closed")
+      })
 
-    if assigns.open do
+    if Map.get(assigns, :open) do
       base
     else
       Map.put(base, "hidden", "")
     end
   end
 
-  def ignore_content(%Content{} = assigns) do
-    JS.ignore_attributes(Content.ignored_attrs(),
-      to: Selectors.css_id("color-picker:#{assigns.id}:content")
-    )
-  end
-
   defp picker(pid), do: "color-picker:#{pid}"
 
-  @spec area(Area.t()) :: map()
+  @spec area(map()) :: map()
   def area(assigns) do
-    %{
-      "data-scope" => "color-picker",
-      "data-part" => "area",
-      "id" => "#{picker(assigns.picker_id)}:area",
-      "dir" => assigns.dir
-    }
+    Connect.part("color-picker", :area, picker_assigns(assigns), %{
+      "dir" => Map.get(assigns, :dir)
+    })
   end
 
-  def ignore_area(%Area{} = assigns) do
-    JS.ignore_attributes(Area.ignored_attrs(),
-      to: Selectors.css_id("#{picker(assigns.picker_id)}:area")
+  def ignore_area(assigns) do
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "area"),
+      to: Selectors.css_id("#{picker(Map.get(assigns, :picker_id))}:area")
     )
   end
 
-  @spec area_background(AreaBackground.t()) :: map()
+  @spec area_background(map()) :: map()
   def area_background(assigns) do
-    %{
-      "data-scope" => "color-picker",
-      "data-part" => "area-background",
-      "id" => "#{picker(assigns.picker_id)}:area-background"
-    }
+    Connect.part("color-picker", :area_background, picker_assigns(assigns))
   end
 
-  def ignore_area_background(%AreaBackground{} = assigns) do
-    JS.ignore_attributes(AreaBackground.ignored_attrs(),
-      to: Selectors.css_id("#{picker(assigns.picker_id)}:area-background")
+  def ignore_area_background(assigns) do
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "areaBackground"),
+      to: Selectors.css_id("#{picker(Map.get(assigns, :picker_id))}:area-background")
     )
   end
 
-  @spec area_thumb(AreaThumb.t()) :: map()
+  @spec area_thumb(map()) :: map()
   def area_thumb(assigns) do
-    %{
-      "data-scope" => "color-picker",
-      "data-part" => "area-thumb",
-      "id" => "#{picker(assigns.picker_id)}:area-thumb"
-    }
+    Connect.part("color-picker", :area_thumb, picker_assigns(assigns))
   end
 
-  def ignore_area_thumb(%AreaThumb{} = assigns) do
-    JS.ignore_attributes(AreaThumb.ignored_attrs(),
-      to: Selectors.css_id("#{picker(assigns.picker_id)}:area-thumb")
+  def ignore_area_thumb(assigns) do
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "areaThumb"),
+      to: Selectors.css_id("#{picker(Map.get(assigns, :picker_id))}:area-thumb")
     )
   end
 
-  @spec swatch_group(SwatchGroup.t()) :: map()
+  @spec swatch_group(map()) :: map()
   def swatch_group(assigns) do
-    %{
-      "data-scope" => "color-picker",
-      "data-part" => "swatch-group",
-      "id" => "#{picker(assigns.picker_id)}:swatch-group"
-    }
+    Connect.part("color-picker", :swatch_group, picker_assigns(assigns))
   end
 
-  def ignore_swatch_group(%SwatchGroup{} = assigns) do
-    JS.ignore_attributes(SwatchGroup.ignored_attrs(),
-      to: Selectors.css_id("#{picker(assigns.picker_id)}:swatch-group")
+  def ignore_swatch_group(assigns) do
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "swatchGroup"),
+      to: Selectors.css_id("#{picker(Map.get(assigns, :picker_id))}:swatch-group")
     )
   end
 
   defp channel_input_dom_id(pid, qualifier), do: "#{picker(pid)}:channel-input:#{qualifier}"
 
-  @spec channel_input(ChannelInput.t()) :: map()
-  @spec channel_input(ChannelInput.t(), map()) :: map()
+  @spec channel_input(map()) :: map()
+  @spec channel_input(map(), map()) :: map()
   def channel_input(assigns), do: channel_input(assigns, %{})
 
   def channel_input(assigns, extra) do
-    base = %{
-      "data-scope" => "color-picker",
-      "data-part" => "channel-input",
-      "data-channel" => assigns.channel,
-      "id" => channel_input_dom_id(assigns.picker_id, assigns.qualifier),
-      "style" => @channel_input_style
-    }
+    base =
+      Connect.part("color-picker", :channel_input, picker_assigns(assigns), %{
+        "data-channel" => Map.get(assigns, :channel),
+        "style" => @channel_input_style
+      })
 
     Map.merge(base, extra)
   end
 
-  def ignore_channel_input(%ChannelInput{} = assigns) do
-    JS.ignore_attributes(ChannelInput.ignored_attrs(),
-      to: Selectors.css_id(channel_input_dom_id(assigns.picker_id, assigns.qualifier))
+  def ignore_channel_input(assigns) do
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "channelInput"),
+      to:
+        Selectors.css_id(
+          channel_input_dom_id(Map.get(assigns, :picker_id), Map.get(assigns, :qualifier))
+        )
     )
   end
 
   defp channel_slider_dom_id(pid, ch), do: "#{picker(pid)}:channel-slider:#{ch}"
 
-  @spec channel_slider(ChannelSlider.t()) :: map()
+  @spec channel_slider(map()) :: map()
   def channel_slider(assigns) do
-    %{
-      "data-scope" => "color-picker",
-      "data-part" => "channel-slider",
-      "data-channel" => assigns.channel,
-      "id" => channel_slider_dom_id(assigns.picker_id, assigns.channel)
-    }
+    Connect.part("color-picker", :channel_slider, picker_assigns(assigns), %{
+      "data-channel" => Map.get(assigns, :channel)
+    })
   end
 
-  def ignore_channel_slider(%ChannelSlider{} = assigns) do
-    JS.ignore_attributes(ChannelSlider.ignored_attrs(),
-      to: Selectors.css_id(channel_slider_dom_id(assigns.picker_id, assigns.channel))
+  def ignore_channel_slider(assigns) do
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "channelSlider"),
+      to:
+        Selectors.css_id(
+          channel_slider_dom_id(Map.get(assigns, :picker_id), Map.get(assigns, :channel))
+        )
     )
   end
 
   defp channel_slider_track_dom_id(pid, ch), do: "#{picker(pid)}:channel-slider-track:#{ch}"
 
-  @spec channel_slider_track(ChannelSliderTrack.t()) :: map()
+  @spec channel_slider_track(map()) :: map()
   def channel_slider_track(assigns) do
-    %{
-      "data-scope" => "color-picker",
-      "data-part" => "channel-slider-track",
-      "data-channel" => assigns.channel,
-      "id" => channel_slider_track_dom_id(assigns.picker_id, assigns.channel)
-    }
+    Connect.part("color-picker", :channel_slider_track, picker_assigns(assigns), %{
+      "data-channel" => Map.get(assigns, :channel)
+    })
   end
 
-  def ignore_channel_slider_track(%ChannelSliderTrack{} = assigns) do
-    JS.ignore_attributes(ChannelSliderTrack.ignored_attrs(),
-      to: Selectors.css_id(channel_slider_track_dom_id(assigns.picker_id, assigns.channel))
+  def ignore_channel_slider_track(assigns) do
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "channelSliderTrack"),
+      to:
+        Selectors.css_id(
+          channel_slider_track_dom_id(Map.get(assigns, :picker_id), Map.get(assigns, :channel))
+        )
     )
   end
 
   defp channel_slider_thumb_dom_id(pid, ch), do: "#{picker(pid)}:channel-slider-thumb:#{ch}"
 
-  @spec channel_slider_thumb(ChannelSliderThumb.t()) :: map()
+  @spec channel_slider_thumb(map()) :: map()
   def channel_slider_thumb(assigns) do
-    %{
-      "data-scope" => "color-picker",
-      "data-part" => "channel-slider-thumb",
-      "data-channel" => assigns.channel,
-      "id" => channel_slider_thumb_dom_id(assigns.picker_id, assigns.channel)
-    }
+    Connect.part("color-picker", :channel_slider_thumb, picker_assigns(assigns), %{
+      "data-channel" => Map.get(assigns, :channel)
+    })
   end
 
-  def ignore_channel_slider_thumb(%ChannelSliderThumb{} = assigns) do
-    JS.ignore_attributes(ChannelSliderThumb.ignored_attrs(),
-      to: Selectors.css_id(channel_slider_thumb_dom_id(assigns.picker_id, assigns.channel))
+  def ignore_channel_slider_thumb(assigns) do
+    JS.ignore_attributes(Spec.ignored_attrs("color-picker", "channelSliderThumb"),
+      to:
+        Selectors.css_id(
+          channel_slider_thumb_dom_id(Map.get(assigns, :picker_id), Map.get(assigns, :channel))
+        )
     )
   end
 
-  @spec props(Props.t()) :: map()
-  def props(assigns) do
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("color-picker", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     event_attrs =
       %{}
       |> maybe_put("data-on-value-change", get_event(assigns, :on_value_change))
@@ -477,25 +395,28 @@ defmodule Corex.ColorPicker.Connect do
         get_event(assigns, :on_interact_outside_client)
       )
 
-    value_dataset = FormField.default_value_dataset(assigns, assigns.value)
+    value_dataset = FormField.default_value_dataset(assigns, Map.get(assigns, :value))
 
     base =
       %{
-        "id" => assigns.id,
         "data-value" => nil,
         "data-default-value" => value_dataset,
-        "data-name" => Map.get(assigns, :name) || assigns.id,
-        "data-close-on-select" => presence_attr(assigns.close_on_select),
-        "data-open-auto-focus" => presence_attr(assigns.open_auto_focus),
-        "data-disabled" => presence_attr(assigns.disabled),
-        "data-invalid" => presence_attr(assigns.invalid),
-        "data-readonly" => presence_attr(assigns.read_only),
-        "data-required" => presence_attr(assigns.required),
-        "data-dir" => assigns.dir
+        "data-name" => Map.get(assigns, :name) || Map.get(assigns, :id),
+        "data-close-on-select" => presence_attr(Map.get(assigns, :close_on_select)),
+        "data-open-auto-focus" => presence_attr(Map.get(assigns, :open_auto_focus)),
+        "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+        "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+        "data-readonly" => presence_attr(Map.get(assigns, :read_only)),
+        "data-required" => presence_attr(Map.get(assigns, :required)),
+        "data-dir" => Map.get(assigns, :dir)
       }
-      |> Map.merge(Corex.Positioning.to_dataset(assigns.positioning))
+      |> Map.merge(Corex.Positioning.to_dataset(Map.get(assigns, :positioning)))
 
     Map.merge(base, event_attrs)
     |> FormField.put_form_field_attrs(assigns)
+  end
+
+  defp picker_assigns(assigns) do
+    Map.put_new(assigns, :id, Map.get(assigns, :picker_id) || Map.get(assigns, :id))
   end
 end

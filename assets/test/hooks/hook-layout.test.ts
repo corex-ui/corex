@@ -9,7 +9,7 @@ import { readPlaceholderFromMainInput } from "../../hooks/tags-input";
 import { buildCollection as buildListboxCollection } from "../../hooks/listbox";
 import { buildCollection as buildSelectCollection } from "../../hooks/select";
 import { readValueProps } from "../../hooks/color-picker";
-import { parseSingleExecJsEffect } from "../../hooks/toast";
+import { parseServerActionSpec } from "../../hooks/toast";
 
 describe("readAccordionLayoutProps", () => {
   it.each([
@@ -70,7 +70,7 @@ describe("readTreeViewInteractionProps", () => {
 describe("readPlaceholderFromMainInput", () => {
   it("reads placeholder attribute", () => {
     const root = document.createElement("div");
-    root.innerHTML = `<input data-scope="tags-input" data-part="input" placeholder="Add tag" />`;
+    root.innerHTML = `<input data-tags-input-input placeholder="Add tag" />`;
     expect(readPlaceholderFromMainInput(root)).toBe("Add tag");
   });
 });
@@ -95,12 +95,14 @@ describe("readValueProps", () => {
   });
 });
 
-describe("parseSingleExecJsEffect", () => {
+describe("parseServerActionSpec", () => {
   it.each([
-    [{ kind: "exec_js", encoded: "abc" }, "abc"],
-    [{ kind: "other" }, null],
+    [{ label: "Undo", event: "undo" }, "Undo"],
+    [{ label: "X" }, null],
     [null, null],
   ] as const)("payload %#", (raw, expected) => {
-    expect(parseSingleExecJsEffect(raw)).toBe(expected);
+    const spec = parseServerActionSpec(raw);
+    if (expected == null) expect(spec).toBeNull();
+    else expect(spec?.label).toBe(expected);
   });
 });

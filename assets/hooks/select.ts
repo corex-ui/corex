@@ -1,13 +1,16 @@
+import { corexPart, partSelector } from "../lib/core";
 import type { HookInterface } from "phoenix_live_view/assets/js/types/view_hook";
-import { collection } from "@zag-js/select";
+import { collection, anatomy } from "@zag-js/select";
 import { Select } from "../components/select";
 import type { Props, ValueChangeDetails } from "@zag-js/select";
 
 import { getString, getBoolean, canPushEvent, getDir } from "../lib/util";
-import { readStringListControlledZagProps, readUpdatedServerStringList } from "../lib/read-props";
+import { bindProps, readUpdatedProps, requireBindings } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
+
+const BINDINGS = requireBindings(SPEC_BINDINGS["select"], "select");
 import { readPositioningOptions } from "../lib/positioning";
 import { idMatches, readPayloadId, notifyChange } from "../lib/respond-to";
-import { notifyPhoenixFormChange } from "../lib/phoenix-form-bridge";
 import {
   type ValueLabelItem,
   applyItems,
@@ -18,19 +21,21 @@ import {
   refreshItemsIfChanged,
   zagListCollectionConfig,
 } from "../lib/collection-hook";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { zagHook } from "../lib/zag-hook";
+
+const parts = anatomy.build();
 
 type SelectItem = ValueLabelItem;
 
 function selectHiddenSelectForForm(el: HTMLElement): HTMLSelectElement | null {
   const hiddenSelect = el.querySelector<HTMLSelectElement>(
-    '[data-scope="select"][data-part="hidden-select"]'
+    partSelector(corexPart("select", "hidden-select"))
   );
   if (!hiddenSelect) return null;
 
-  const formArrayName = getString(el, "hiddenSelectName");
-  if (formArrayName) {
-    hiddenSelect.name = formArrayName;
+  const submitName = getString(el, "hiddenSelectName") ?? getString(el, "name");
+  if (submitName) {
+    hiddenSelect.name = submitName;
     hiddenSelect.disabled = false;
     return hiddenSelect;
   }
@@ -48,7 +53,8 @@ export function formatSelectHiddenValue(el: HTMLElement, values: ReadonlyArray<s
 
 export function syncSelectHiddenSelectForPhoenix(
   hiddenSelect: HTMLSelectElement,
-  values: ReadonlyArray<string>
+  values: ReadonlyArray<string>,
+  options: { dispatch?: boolean } = {}
 ): void {
   const valueSet = new Set(values.map(String));
 
@@ -61,6 +67,8 @@ export function syncSelectHiddenSelectForPhoenix(
     option.selected = valueSet.has(option.value);
   });
 
+  if (options.dispatch === false) return;
+
   hiddenSelect.dispatchEvent(new Event("input", { bubbles: true }));
   hiddenSelect.dispatchEvent(new Event("change", { bubbles: true }));
 }
@@ -70,34 +78,19 @@ export function syncSelectHiddenInputForPhoenix(
   values: ReadonlyArray<string>
 ): void {
   const hiddenSelect = selectHiddenSelectForForm(el);
-
-  if (hiddenSelect && getBoolean(el, "multiple")) {
-    syncSelectHiddenSelectForPhoenix(hiddenSelect, values);
-    return;
-  }
-
-  const valueInput = el.querySelector<HTMLInputElement>(
-    '[data-scope="select"][data-part="value-input"]'
-  );
-  if (!valueInput) return;
-  notifyPhoenixFormChange(valueInput, formatSelectHiddenValue(el, values));
+  if (!hiddenSelect) return;
+  syncSelectHiddenSelectForPhoenix(hiddenSelect, values);
 }
 
 export function syncControlledValueInputFromServer(
   el: HTMLElement,
   values: ReadonlyArray<string>
 ): void {
-  if (!getBoolean(el, "controlled")) return;
+  if (el.dataset.value === undefined) return;
 
-  const valueInput = el.querySelector<HTMLInputElement>(
-    '[data-scope="select"][data-part="value-input"]'
-  );
-  if (!valueInput?.name) return;
-
-  const next = formatSelectHiddenValue(el, values);
-  if (valueInput.value !== next) {
-    valueInput.value = next;
-  }
+  const hiddenSelect = selectHiddenSelectForForm(el);
+  if (!hiddenSelect) return;
+  syncSelectHiddenSelectForPhoenix(hiddenSelect, values, { dispatch: false });
 }
 
 export function buildCollection(items: SelectItem[], hasGroups: boolean) {
@@ -140,7 +133,7 @@ function createSelectOnValueChange(
   return (details: ValueChangeDetails) => {
     const el = getEl();
 
-    if (getBoolean(el, "controlled") && controlledValueMatchesServer(el, details.value)) {
+    if (el.dataset.value !== undefined && controlledValueMatchesServer(el, details.value)) {
       return;
     }
 
@@ -180,10 +173,10 @@ export function reapplySelectInteractiveState(el: HTMLElement): void {
 
   if (getBoolean(el, "disabled") || getBoolean(el, "readonly")) return;
 
-  const trigger = el.querySelector<HTMLButtonElement>('[data-scope="select"][data-part="trigger"]');
+  const trigger = el.querySelector<HTMLElement>(partSelector(parts.trigger));
   if (!trigger || getBoolean(trigger, "disabled")) return;
 
-  trigger.disabled = false;
+  if (trigger instanceof HTMLButtonElement) trigger.disabled = false;
   trigger.removeAttribute("disabled");
 }
 
@@ -193,9 +186,10 @@ type SelectHookState = {
   onValueChange?: (details: ValueChangeDetails) => void;
 };
 
-const SelectHook = createZagLiveHook<SelectHookState, Select>({
+const SelectHook = zagHook<SelectHookState, Select>({
   key: "select",
-  controlledKeys: ["value"],
+  scope: "select",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -213,7 +207,7 @@ const SelectHook = createZagLiveHook<SelectHookState, Select>({
     const selectComponent = new Select(el, {
       ...selectZagPropsBase(el, onValueChange),
       collection: buildCollection(allItems, hasGroups),
-      ...readStringListControlledZagProps(el, "value", "defaultValue"),
+      ...bindProps(el, BINDINGS),
     } as Props);
 
     applyItems(selectComponent, allItems, hasGroups);
@@ -226,12 +220,12 @@ const SelectHook = createZagLiveHook<SelectHookState, Select>({
       selectComponent.api.setOpen(event.detail.open);
     });
 
-    server.add("select_set_value", (payload: { id?: string; value: string[] }) => {
+    server.add("corex:select:set-value", (payload: { id?: string; value: string[] }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       selectComponent.api.setValue(payload.value);
     });
 
-    server.add("select_set_open", (payload: { id?: string; open?: boolean }) => {
+    server.add("corex:select:set-open", (payload: { id?: string; open?: boolean }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       if (typeof payload.open !== "boolean") return;
       selectComponent.api.setOpen(payload.open);
@@ -243,10 +237,10 @@ const SelectHook = createZagLiveHook<SelectHookState, Select>({
   update(hook, select) {
     const itemsChanged = refreshItemsIfChanged(hook.el, hook, select);
 
-    const valuePatch = readUpdatedServerStringList(hook.el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(hook.el, BINDINGS, hook.beforeAttrs);
 
     if (valuePatch.value !== undefined) {
-      syncControlledValueInputFromServer(hook.el, valuePatch.value);
+      syncControlledValueInputFromServer(hook.el, (valuePatch.value as string[]) ?? []);
     }
 
     // Drop selections whose items were removed from the collection (e.g. reset).

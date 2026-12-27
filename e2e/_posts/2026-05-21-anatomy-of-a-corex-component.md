@@ -88,10 +88,10 @@ When even that is too rigid, when the design needs you to wrap things, interleav
 <.accordion :let={ctx} compound id="faq">
   <.accordion_root ctx={ctx}>
     <.accordion_item value="shipping">
-      <.accordion_trigger>Shipping</.accordion_trigger>
-      <.accordion_content>
+      <.accordion_item_trigger>Shipping</.accordion_item_trigger>
+      <.accordion_item_content>
         <p>We ship within 3 business days.</p>
-      </.accordion_content>
+      </.accordion_item_content>
     </.accordion_item>
   </.accordion_root>
 </.accordion>

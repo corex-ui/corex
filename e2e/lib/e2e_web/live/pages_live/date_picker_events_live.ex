@@ -110,7 +110,9 @@ defmodule E2eWeb.DatePickerEventsLive do
               >
                 <:label>Select a date</:label>
                 <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-                <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+                <:previous_trigger>
+                  <.heroicon name="hero-chevron-left" class="icon" />
+                </:previous_trigger>
                 <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
               </.date_picker>
 
@@ -154,7 +156,9 @@ defmodule E2eWeb.DatePickerEventsLive do
               >
                 <:label>Select a date</:label>
                 <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-                <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+                <:previous_trigger>
+                  <.heroicon name="hero-chevron-left" class="icon" />
+                </:previous_trigger>
                 <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
               </.date_picker>
 
@@ -199,7 +203,9 @@ defmodule E2eWeb.DatePickerEventsLive do
               >
                 <:label>Select a date</:label>
                 <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-                <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+                <:previous_trigger>
+                  <.heroicon name="hero-chevron-left" class="icon" />
+                </:previous_trigger>
                 <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
               </.date_picker>
 
@@ -264,7 +270,9 @@ defmodule E2eWeb.DatePickerEventsLive do
               >
                 <:label>Select a date</:label>
                 <:trigger><.heroicon name="hero-calendar" class="icon" /></:trigger>
-                <:prev_trigger><.heroicon name="hero-chevron-left" class="icon" /></:prev_trigger>
+                <:previous_trigger>
+                  <.heroicon name="hero-chevron-left" class="icon" />
+                </:previous_trigger>
                 <:next_trigger><.heroicon name="hero-chevron-right" class="icon" /></:next_trigger>
               </.date_picker>
 

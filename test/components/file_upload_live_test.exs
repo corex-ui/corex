@@ -57,8 +57,8 @@ defmodule Corex.FileUploadLiveTest do
   describe "file_upload_live/1" do
     test "renders scope and live upload input hook" do
       html = render_component(&CorexTest.ComponentHelpers.render_file_upload_live_minimal/1, [])
-      assert html =~ ~S(data-scope="file-upload")
-      assert html =~ ~S(data-part="root")
+      assert html =~ ~S(data-file-upload-)
+      assert html =~ ~S(data-file-upload-root)
       assert html =~ ~S(data-phx-hook="Phoenix.LiveFileUpload")
       assert html =~ ~S(phx-drop-target="phx-test-ref")
       assert html =~ "phx-test-ref"
@@ -88,7 +88,7 @@ defmodule Corex.FileUploadLiveTest do
 
       assert html =~ "photo.png"
       assert html =~ "1.4 MB"
-      assert html =~ ~S(data-part="item-preview-image")
+      assert html =~ ~S(data-file-upload-item-preview-image)
       assert html =~ ~S(phx-value-ref="entry-ref-1")
     end
 
@@ -118,7 +118,7 @@ defmodule Corex.FileUploadLiveTest do
 
       assert html =~ "doc.pdf"
       assert html =~ "512 B"
-      refute html =~ ~S(data-part="item-preview-image")
+      refute html =~ ~S(data-file-upload-item-preview-image)
     end
 
     test "renders upload errors with custom error slot" do
@@ -173,7 +173,7 @@ defmodule Corex.FileUploadLiveTest do
         )
 
       assert html =~ "Drop here"
-      assert html =~ ~S(data-part="dropzone")
+      assert html =~ ~S(data-file-upload-dropzone)
     end
 
     test "renders custom dropzone and open slots" do

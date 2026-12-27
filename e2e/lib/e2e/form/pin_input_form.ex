@@ -3,7 +3,7 @@ defmodule E2e.Form.PinInputForm do
   import Ecto.Changeset
 
   embedded_schema do
-    field :pin, {:array, :string}
+    field :pin, :string
   end
 
   def changeset(form, attrs \\ %{}) do
@@ -20,34 +20,20 @@ defmodule E2e.Form.PinInputForm do
 
   defp validate_complete_pin(changeset) do
     case get_field(changeset, :pin) do
-      pin when is_list(pin) ->
-        filled = Enum.reject(pin, &(&1 in [nil, ""]))
+      pin when is_binary(pin) ->
+        trimmed = String.trim(pin)
 
         cond do
-          filled == [] ->
+          trimmed == "" ->
             changeset
 
-          length(filled) < 4 and changeset.action == :validate ->
+          String.length(trimmed) < 4 and changeset.action == :validate ->
             changeset
 
           true ->
             changeset
             |> validate_length(:pin, is: 4, message: "must be 4 digits")
-            |> validate_pin_digits()
-        end
-
-      _ ->
-        changeset
-    end
-  end
-
-  defp validate_pin_digits(changeset) do
-    case get_field(changeset, :pin) do
-      pin when is_list(pin) ->
-        if Enum.all?(pin, &(is_binary(&1) and String.length(&1) == 1)) do
-          changeset
-        else
-          add_error(changeset, :pin, "must be one character per digit")
+            |> validate_format(:pin, ~r/^\d+$/, message: "must be digits")
         end
 
       _ ->

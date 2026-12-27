@@ -8,9 +8,9 @@ defmodule Corex do
          accordion: 1,
          accordion_root: 1,
          accordion_item: 1,
-         accordion_trigger: 1,
-         accordion_indicator: 1,
-         accordion_content: 1,
+         accordion_item_trigger: 1,
+         accordion_item_indicator: 1,
+         accordion_item_content: 1,
          accordion_skeleton: 1
        ]},
     action: {Corex.Action, [action: 1]},
@@ -36,10 +36,10 @@ defmodule Corex do
        [
          carousel: 1,
          carousel_root: 1,
-         carousel_item_group: 1,
+         carousel_viewport: 1,
          carousel_item: 1,
          carousel_control: 1,
-         carousel_prev_trigger: 1,
+         carousel_previous_trigger: 1,
          carousel_next_trigger: 1,
          carousel_indicator_group: 1,
          carousel_indicator: 1
@@ -47,7 +47,15 @@ defmodule Corex do
     checkbox: {Corex.Checkbox, [checkbox: 1, checkbox_skeleton: 1]},
     clipboard: {Corex.Clipboard, [clipboard: 1]},
     code: {Corex.Code, [code: 1]},
-    collapsible: {Corex.Collapsible, [collapsible: 1, collapsible_skeleton: 1]},
+    collapsible:
+      {Corex.Collapsible,
+       [
+         collapsible: 1,
+         collapsible_root: 1,
+         collapsible_trigger: 1,
+         collapsible_content: 1,
+         collapsible_skeleton: 1
+       ]},
     combobox: {Corex.Combobox, [combobox: 1]},
     color_picker: {Corex.ColorPicker, [color_picker: 1]},
     data_table: {Corex.DataTable, [data_table: 1]},
@@ -122,14 +130,12 @@ defmodule Corex do
        [
          tree_view: 1,
          tree_view_root: 1,
-         tree_view_branch: 1,
-         tree_view_branch_trigger: 1,
-         tree_view_branch_indicator: 1,
-         tree_view_branch_content: 1,
-         tree_view_item: 1,
-         tree_view_item_indicator: 1,
-         tree_view_markup_item: 1,
-         tree_view_markup_branch: 1,
+         tree_view_node_group: 1,
+         tree_view_node: 1,
+         tree_view_node_indicator: 1,
+         tree_view_node_group_content: 1,
+         tree_view_markup_node: 1,
+         tree_view_markup_node_group: 1,
          tree_view_skeleton: 1
        ]}
   }

@@ -1,30 +1,25 @@
 defmodule Corex.TagsInput.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, [:connect, :api]
+
+  use Corex.Spec.Ignore,
+    scope: "tags-input",
+    parts: [
+      :root,
+      :label,
+      :control,
+      :input,
+      :hidden_input
+    ]
+
+  alias Corex.Spec
+  alias Corex.Spec.Connect
 
   alias Corex.Selectors
 
-  alias Corex.TagsInput.Translation, as: TagsInputTranslation
-
   alias Corex.FormField
 
-  alias Corex.TagsInput.Anatomy.{
-    Control,
-    HiddenInput,
-    Label,
-    MainInput,
-    Props,
-    Root,
-    SsrItem,
-    SsrItemDeleteTrigger,
-    SsrItemInput,
-    SsrItemPreview,
-    SsrItemText,
-    ValueInput
-  }
-
+  alias Corex.TagsInput.Props
   alias Phoenix.LiveView.JS
 
   @spec tag_item_dom_id(String.t(), String.t(), non_neg_integer()) :: String.t()
@@ -45,65 +40,72 @@ defmodule Corex.TagsInput.Connect do
   defp put_item_data_disabled(attrs, false), do: attrs
   defp put_item_data_disabled(attrs, true), do: Map.put(attrs, "data-disabled", "")
 
-  @spec ssr_item(SsrItem.t()) :: map()
-  def ssr_item(%SsrItem{} = a) do
+  @spec ssr_item(map()) :: map()
+  def ssr_item(a) do
     %{
-      "data-scope" => "tags-input",
-      "data-part" => "item",
+      "data-tags-input-item" => a.root_id,
       "data-value" => a.value,
-      "id" => ssr_item_row_id(a.root_id, a.index)
+      "id" => Spec.id("tags-input", :item, %{id: a.root_id, value: a.value, index: a.index})
     }
     |> put_dir_attr_from_assigns(a)
     |> put_item_data_disabled(a.disabled)
   end
 
-  def ignore_ssr_item(%SsrItem{} = a) do
-    JS.ignore_attributes(SsrItem.ignored_attrs(),
+  def ignore_ssr_item(a) do
+    JS.ignore_attributes(Spec.ignored_attrs("tags-input", "item"),
       to: Selectors.css_id(ssr_item_row_id(a.root_id, a.index))
     )
   end
 
-  @spec ssr_item_preview(SsrItemPreview.t()) :: map()
-  def ssr_item_preview(%SsrItemPreview{} = a) do
+  @spec ssr_item_preview(map()) :: map()
+  def ssr_item_preview(a) do
     %{
-      "data-scope" => "tags-input",
-      "data-part" => "item-preview",
-      "id" => tag_item_dom_id(a.root_id, a.value, a.index),
+      "data-tags-input-item-preview" => a.root_id,
+      "id" =>
+        Spec.id("tags-input", :item_preview, %{id: a.root_id, value: a.value, index: a.index}),
       "data-value" => a.value
     }
     |> put_dir_attr_from_assigns(a)
     |> put_item_data_disabled(a.disabled)
   end
 
-  def ignore_ssr_item_preview(%SsrItemPreview{} = a) do
-    JS.ignore_attributes(SsrItemPreview.ignored_attrs(),
+  def ignore_ssr_item_preview(a) do
+    JS.ignore_attributes(Spec.ignored_attrs("tags-input", "itemPreview"),
       to: Selectors.css_id(tag_item_dom_id(a.root_id, a.value, a.index))
     )
   end
 
-  @spec ssr_item_text(SsrItemText.t()) :: map()
-  def ssr_item_text(%SsrItemText{} = a) do
+  @spec ssr_item_text(map()) :: map()
+  def ssr_item_text(a) do
     %{
-      "data-scope" => "tags-input",
-      "data-part" => "item-text",
-      "id" => tag_text_dom_id(a.root_id, a.index)
+      "data-tags-input-item-text" => a.root_id,
+      "id" =>
+        Spec.id("tags-input", :item_text, %{
+          id: a.root_id,
+          value: Map.get(a, :value),
+          index: a.index
+        })
     }
   end
 
-  def ignore_ssr_item_text(%SsrItemText{} = a) do
-    JS.ignore_attributes(SsrItemText.ignored_attrs(),
+  def ignore_ssr_item_text(a) do
+    JS.ignore_attributes(Spec.ignored_attrs("tags-input", "itemText"),
       to: Selectors.css_id(tag_text_dom_id(a.root_id, a.index))
     )
   end
 
-  @spec ssr_item_delete_trigger(SsrItemDeleteTrigger.t()) :: map()
-  def ssr_item_delete_trigger(%SsrItemDeleteTrigger{} = a) do
+  @spec ssr_item_remove_trigger(map()) :: map()
+  def ssr_item_remove_trigger(a) do
     base =
       %{
-        "data-scope" => "tags-input",
-        "data-part" => "item-delete-trigger",
+        "data-tags-input-item-remove-trigger" => a.root_id,
         "type" => "button",
-        "id" => tag_delete_dom_id(a.root_id, a.value, a.index),
+        "id" =>
+          Spec.id("tags-input", :item_remove_trigger, %{
+            id: a.root_id,
+            value: a.value,
+            index: a.index
+          }),
         "tabindex" => "-1",
         "aria-disabled" => if(a.disabled, do: "true", else: "false"),
         "aria-label" => a.aria_label
@@ -114,20 +116,20 @@ defmodule Corex.TagsInput.Connect do
     if a.disabled, do: Map.put(base, "disabled", true), else: base
   end
 
-  def ignore_ssr_item_delete_trigger(%SsrItemDeleteTrigger{} = a) do
-    JS.ignore_attributes(SsrItemDeleteTrigger.ignored_attrs(),
+  def ignore_ssr_item_remove_trigger(a) do
+    JS.ignore_attributes(Spec.ignored_attrs("tags-input", "itemRemoveTrigger"),
       to: Selectors.css_id(tag_delete_dom_id(a.root_id, a.value, a.index))
     )
   end
 
-  @spec ssr_item_input(SsrItemInput.t()) :: map()
-  def ssr_item_input(%SsrItemInput{} = a) do
+  @spec ssr_item_input(map()) :: map()
+  def ssr_item_input(a) do
     base =
       %{
-        "data-scope" => "tags-input",
-        "data-part" => "item-input",
+        "data-tags-input-item-input" => a.root_id,
         "type" => "text",
-        "id" => tag_input_dom_id(a.root_id, a.value, a.index),
+        "id" =>
+          Spec.id("tags-input", :item_input, %{id: a.root_id, value: a.value, index: a.index}),
         "tabindex" => "-1",
         "hidden" => true
       }
@@ -142,25 +144,31 @@ defmodule Corex.TagsInput.Connect do
   defp maybe_put_aria_label(attrs, label) when is_binary(label),
     do: Map.put(attrs, "aria-label", label)
 
-  def ignore_ssr_item_input(%SsrItemInput{} = a) do
-    JS.ignore_attributes(SsrItemInput.ignored_attrs(),
+  def ignore_ssr_item_input(a) do
+    JS.ignore_attributes(Spec.ignored_attrs("tags-input", "itemInput"),
       to: Selectors.css_id(tag_input_dom_id(a.root_id, a.value, a.index))
     )
   end
 
   defp tags_json(tags) when is_list(tags), do: Corex.Dataset.encode_json(coerce_string_list(tags))
 
-  @spec props(Props.t()) :: map()
-  def props(assigns) do
-    value = coerce_string_list(assigns.value)
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
+
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("tags-input", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
+    value = coerce_string_list(Map.get(assigns, :value))
 
     assigns
     |> base_hook_props(value)
     |> maybe_put("data-submit-name", Map.get(assigns, :submit_name))
-    |> put_data_max(assigns.max)
-    |> put_data_delimiter(assigns.delimiter)
-    |> put_data_blur_behavior(assigns.blur_behavior)
-    |> put_data_editable(assigns.editable)
+    |> put_data_max(Map.get(assigns, :max))
+    |> put_data_delimiter(Map.get(assigns, :delimiter))
+    |> put_data_blur_behavior(Map.get(assigns, :blur_behavior))
+    |> put_data_editable(Map.get(assigns, :editable))
     |> put_data_dir_attr_from_assigns(assigns)
     |> Map.put("data-translation", translation_json(assigns))
     |> FormField.put_form_field_attrs(assigns)
@@ -172,24 +180,24 @@ defmodule Corex.TagsInput.Connect do
     %{
       "data-tags" => nil,
       "data-default-tags" => encoded,
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-readonly" => presence_attr(assigns.read_only),
-      "data-invalid" => presence_attr(assigns.invalid),
-      "data-required" => presence_attr(assigns.required),
-      "data-name" => assigns.name,
-      "data-form" => assigns.form,
-      "data-add-on-paste" => presence_attr(assigns.add_on_paste),
-      "data-allow-duplicates" => presence_attr(assigns.allow_duplicates),
-      "data-allow-overflow" => presence_attr(assigns.allow_overflow),
-      "data-auto-focus" => presence_attr(assigns.auto_focus),
-      "data-on-value-change" => assigns.on_value_change,
-      "data-on-value-change-client" => assigns.on_value_change_client,
-      "data-on-input-value-change" => assigns.on_input_value_change,
-      "data-on-input-value-change-client" => assigns.on_input_value_change_client,
-      "data-on-highlight-change" => assigns.on_highlight_change,
-      "data-on-highlight-change-client" => assigns.on_highlight_change_client,
-      "data-on-value-invalid" => assigns.on_value_invalid,
-      "data-on-value-invalid-client" => assigns.on_value_invalid_client
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-readonly" => presence_attr(Map.get(assigns, :read_only)),
+      "data-invalid" => presence_attr(Map.get(assigns, :invalid)),
+      "data-required" => presence_attr(Map.get(assigns, :required)),
+      "data-name" => Map.get(assigns, :name),
+      "data-form" => Map.get(assigns, :form),
+      "data-add-on-paste" => presence_attr(Map.get(assigns, :add_on_paste)),
+      "data-allow-duplicates" => presence_attr(Map.get(assigns, :allow_duplicates)),
+      "data-allow-overflow" => presence_attr(Map.get(assigns, :allow_overflow)),
+      "data-auto-focus" => presence_attr(Map.get(assigns, :auto_focus)),
+      "data-on-value-change" => Map.get(assigns, :on_value_change),
+      "data-on-value-change-client" => Map.get(assigns, :on_value_change_client),
+      "data-on-input-value-change" => Map.get(assigns, :on_input_value_change),
+      "data-on-input-value-change-client" => Map.get(assigns, :on_input_value_change_client),
+      "data-on-highlight-change" => Map.get(assigns, :on_highlight_change),
+      "data-on-highlight-change-client" => Map.get(assigns, :on_highlight_change_client),
+      "data-on-value-invalid" => Map.get(assigns, :on_value_invalid),
+      "data-on-value-invalid-client" => Map.get(assigns, :on_value_invalid_client)
     }
   end
 
@@ -212,80 +220,33 @@ defmodule Corex.TagsInput.Connect do
   defp put_data_editable(attrs, false), do: Map.put(attrs, "data-editable", "false")
   defp put_data_editable(attrs, _), do: attrs
 
-  defp translation_json(assigns) do
-    case Map.get(assigns, :translation) do
-      %TagsInputTranslation{} = t ->
-        t
-        |> TagsInputTranslation.to_camel_map()
-        |> Enum.reject(fn {_, v} -> v in [nil, ""] end)
-        |> Map.new()
-        |> then(fn
-          m when map_size(m) == 0 -> nil
-          m -> Corex.Dataset.encode_json(m)
-        end)
+  defp translation_json(assigns),
+    do: Corex.Translation.dataset_json(Map.get(assigns, :translation))
 
-      _ ->
-        nil
-    end
-  end
-
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
-    %{
-      "data-scope" => "tags-input",
-      "data-part" => "root",
-      "id" => "tags-input:#{assigns.id}",
+    Connect.part("tags-input", :root, assigns, %{
       "data-readonly" => presence_attr(Map.get(assigns, :read_only, false))
-    }
+    })
     |> put_dir_attr_from_assigns(assigns)
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("tags-input:#{assigns.id}")
-    )
-  end
-
-  @spec label(Label.t()) :: map()
+  @spec label(map()) :: map()
   def label(assigns) do
-    %{
-      "data-scope" => "tags-input",
-      "data-part" => "label",
-      "id" => "tags-input:#{assigns.id}:label"
-    }
+    Connect.part("tags-input", :label, assigns)
     |> put_dir_attr_from_assigns(assigns)
   end
 
-  def ignore_label(assigns) do
-    JS.ignore_attributes(Label.ignored_attrs(),
-      to: Selectors.css_id("tags-input:#{assigns.id}:label")
-    )
-  end
-
-  @spec control(Control.t()) :: map()
+  @spec control(map()) :: map()
   def control(assigns) do
-    %{
-      "data-scope" => "tags-input",
-      "data-part" => "control",
-      "id" => "tags-input:#{assigns.id}:control"
-    }
+    Connect.part("tags-input", :control, assigns)
     |> put_dir_attr_from_assigns(assigns)
   end
 
-  def ignore_control(assigns) do
-    JS.ignore_attributes(Control.ignored_attrs(),
-      to: Selectors.css_id("tags-input:#{assigns.id}:control")
-    )
-  end
-
-  @spec main_input(MainInput.t()) :: map()
-  def main_input(assigns) do
+  @spec input(map()) :: map()
+  def input(assigns) do
     base =
-      %{
-        "data-scope" => "tags-input",
-        "data-part" => "input",
-        "id" => "tags-input:#{assigns.id}:input"
-      }
+      Connect.part("tags-input", :input, assigns)
       |> put_dir_attr_from_assigns(assigns)
 
     case Map.get(assigns, :placeholder) do
@@ -296,47 +257,11 @@ defmodule Corex.TagsInput.Connect do
     end
   end
 
-  def ignore_main_input(assigns) do
-    JS.ignore_attributes(MainInput.ignored_attrs(),
-      to: Selectors.css_id("tags-input:#{assigns.id}:input")
-    )
-  end
-
-  @spec hidden_input(HiddenInput.t()) :: map()
+  @spec hidden_input(map()) :: map()
   def hidden_input(assigns) do
-    %{
-      "data-scope" => "tags-input",
-      "data-part" => "hidden-input",
+    Connect.part("tags-input", :hidden_input, assigns, %{
       "type" => "text",
-      "hidden" => true,
-      "id" => "tags-input:#{assigns.id}:hidden-input"
-    }
-  end
-
-  def ignore_hidden_input(assigns) do
-    JS.ignore_attributes(HiddenInput.ignored_attrs(),
-      to: Selectors.css_id("tags-input:#{assigns.id}:hidden-input")
-    )
-  end
-
-  @spec value_input(ValueInput.t()) :: map()
-  def value_input(assigns) do
-    %{
-      "data-scope" => "tags-input",
-      "data-part" => "value-input",
-      "type" => "text",
-      "hidden" => "true",
-      "aria-hidden" => "true",
-      "autocomplete" => "off",
-      "tabindex" => "-1",
-      "id" => "tags-input:#{assigns.id}:value-input"
-    }
-    |> put_dir_attr_from_assigns(assigns)
-  end
-
-  def ignore_value_input(assigns) do
-    JS.ignore_attributes(ValueInput.ignored_attrs(),
-      to: Selectors.css_id("tags-input:#{assigns.id}:value-input")
-    )
+      "hidden" => true
+    })
   end
 end

@@ -1,0 +1,478 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "combobox",
+  "package": "@zag-js/combobox",
+  "generated": true,
+  "parts": {
+    "empty": {
+      "attrs": {
+        "aria-atomic": "state",
+        "aria-live": "state",
+        "data-combobox-empty": "props",
+        "dir": "structure",
+        "role": "structure"
+      },
+      "paint": {
+        "role": "status"
+      },
+      "id": "{{id}}:empty"
+    },
+    "root": {
+      "attrs": {
+        "data-combobox-root": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-state": "state",
+        "dir": "structure"
+      },
+      "id": "{{id}}:root"
+    },
+    "clearTrigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-label": "structure",
+        "data-combobox-clear-trigger": "props",
+        "data-invalid": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "hidden": "state",
+        "tabindex": "state",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:clear-trigger"
+    },
+    "content": {
+      "attrs": {
+        "data-align": "props",
+        "data-combobox-content": "props",
+        "data-placement": "state",
+        "data-side": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state",
+        "id": "structure",
+        "role": "structure",
+        "style": "state",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "presentation"
+      },
+      "id": "{{id}}:content"
+    },
+    "control": {
+      "attrs": {
+        "data-combobox-control": "props",
+        "data-disabled": "state",
+        "data-focus": "state",
+        "data-invalid": "state",
+        "data-state": "state",
+        "dir": "structure"
+      },
+      "id": "{{id}}:control"
+    },
+    "input": {
+      "attrs": {
+        "aria-autocomplete": "state",
+        "aria-controls": "structure",
+        "aria-expanded": "state",
+        "aria-invalid": "state",
+        "aria-required": "state",
+        "autocapitalize": "structure",
+        "autocomplete": "structure",
+        "autocorrect": "structure",
+        "data-combobox-input": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "readonly": "structure",
+        "role": "structure",
+        "spellcheck": "structure",
+        "type": "structure",
+        "value": "structure"
+      },
+      "paint": {
+        "aria-expanded": "false",
+        "role": "combobox",
+        "type": "text"
+      },
+      "id": "{{id}}:input"
+    },
+    "item": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-selected": "state",
+        "data-combobox-item": "props",
+        "data-disabled": "state",
+        "data-state": "state",
+        "data-type": "props",
+        "data-value": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure",
+        "tabindex": "state"
+      },
+      "paint": {
+        "aria-selected": "false",
+        "role": "option"
+      },
+      "id": "{{id}}:option:{{value}}"
+    },
+    "itemGroup": {
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-combobox-item-group": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure"
+      },
+      "paint": {
+        "role": "group"
+      },
+      "id": "{{id}}:optgroup:{{group_id}}"
+    },
+    "itemGroupLabel": {
+      "attrs": {
+        "data-combobox-item-group-label": "props",
+        "dir": "structure",
+        "id": "structure",
+        "role": "structure"
+      },
+      "paint": {
+        "role": "presentation"
+      },
+      "id": "{{id}}:optgroup-label:{{group_id}}"
+    },
+    "itemIndicator": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-combobox-item-indicator": "props",
+        "data-state": "state",
+        "dir": "structure",
+        "hidden": "state"
+      },
+      "id": "{{id}}:item-indicator:{{value}}"
+    },
+    "itemText": {
+      "attrs": {
+        "data-combobox-item-text": "props",
+        "data-disabled": "state",
+        "data-state": "state",
+        "dir": "structure"
+      },
+      "id": "{{id}}:item-text:{{value}}"
+    },
+    "label": {
+      "attrs": {
+        "data-combobox-label": "props",
+        "data-disabled": "state",
+        "data-focus": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-required": "state",
+        "dir": "structure",
+        "for": "structure",
+        "id": "structure"
+      },
+      "id": "{{id}}:label"
+    },
+    "list": {
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-combobox-list": "props",
+        "id": "structure",
+        "role": "structure",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "listbox"
+      },
+      "id": "{{id}}:list"
+    },
+    "positioner": {
+      "attrs": {
+        "data-combobox-positioner": "props",
+        "dir": "structure",
+        "style": "state"
+      },
+      "id": "{{id}}:positioner"
+    },
+    "separator": {
+      "attrs": {
+        "aria-orientation": "structure",
+        "data-combobox-separator": "props",
+        "dir": "structure",
+        "role": "structure"
+      },
+      "paint": {
+        "aria-orientation": "horizontal",
+        "role": "separator"
+      },
+      "id": "{{id}}:separator"
+    },
+    "trigger": {
+      "attrs": {
+        "aria-controls": "structure",
+        "aria-expanded": "state",
+        "aria-haspopup": "structure",
+        "aria-label": "structure",
+        "data-combobox-trigger": "props",
+        "data-disabled": "state",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "data-state": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "id": "structure",
+        "tabindex": "state",
+        "type": "structure"
+      },
+      "paint": {
+        "aria-expanded": "false",
+        "aria-haspopup": "listbox",
+        "type": "button"
+      },
+      "id": "{{id}}:trigger"
+    },
+    "chipGroup": {
+      "attrs": {
+        "aria-labelledby": "structure",
+        "data-combobox-chip-group": "props",
+        "data-disabled": "state",
+        "dir": "structure",
+        "role": "structure"
+      },
+      "paint": {
+        "role": "toolbar"
+      },
+      "id": "{{id}}:chip-group"
+    },
+    "chip": {
+      "attrs": {
+        "aria-disabled": "state",
+        "data-combobox-chip": "props",
+        "data-disabled": "state",
+        "data-value": "props",
+        "dir": "structure",
+        "id": "structure",
+        "tabindex": "state"
+      },
+      "id": "{{id}}:chip:{{value}}"
+    },
+    "chipRemoveTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-combobox-chip-remove-trigger": "props",
+        "data-disabled": "state",
+        "data-value": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "tabindex": "state",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:chip-remove-trigger"
+    },
+    "hiddenInput": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-combobox-hidden-input": "props",
+        "disabled": "structure",
+        "form": "structure",
+        "id": "structure",
+        "name": "structure",
+        "required": "structure",
+        "style": "state",
+        "tabindex": "state",
+        "type": "structure",
+        "value": "structure"
+      },
+      "paint": {
+        "type": "text"
+      },
+      "id": "{{id}}:hidden-input"
+    }
+  },
+  "props": {
+    "allowCustomValue": {
+      "attr": "allowCustomValue",
+      "kind": "boolean",
+      "assign": "allow_custom_value",
+      "default": false
+    },
+    "autoFocus": {
+      "attr": "autoFocus",
+      "kind": "boolean",
+      "assign": "auto_focus",
+      "default": false
+    },
+    "autoHighlight": {
+      "attr": "autoHighlight",
+      "kind": "boolean",
+      "assign": "auto_highlight",
+      "default": false
+    },
+    "closeOnSelect": {
+      "attr": "closeOnSelect",
+      "kind": "boolean",
+      "assign": "close_on_select",
+      "default": false
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "form": {
+      "attr": "form",
+      "kind": "string",
+      "assign": "form"
+    },
+    "highlightedValue": {
+      "attr": "highlightedValue",
+      "kind": "string",
+      "assign": "highlighted_value",
+      "defaultAttr": "defaultHighlightedValue",
+      "control": true
+    },
+    "inline": {
+      "attr": "inline",
+      "kind": "boolean",
+      "assign": "inline",
+      "default": false
+    },
+    "inputValue": {
+      "attr": "inputValue",
+      "kind": "string",
+      "assign": "input_value",
+      "defaultAttr": "defaultInputValue",
+      "control": true
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "loading": {
+      "attr": "loading",
+      "kind": "boolean",
+      "assign": "loading",
+      "default": false
+    },
+    "loopFocus": {
+      "attr": "loopFocus",
+      "kind": "boolean",
+      "assign": "loopFocus",
+      "default": false
+    },
+    "maxSelected": {
+      "attr": "maxSelected",
+      "kind": "number",
+      "assign": "max_selected",
+      "default": 0
+    },
+    "multiple": {
+      "attr": "multiple",
+      "kind": "boolean",
+      "assign": "multiple",
+      "default": false
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "open": {
+      "attr": "open",
+      "kind": "boolean",
+      "assign": "open",
+      "defaultAttr": "defaultOpen",
+      "control": true,
+      "default": false
+    },
+    "openOnClick": {
+      "attr": "openOnClick",
+      "kind": "boolean",
+      "assign": "open_on_click",
+      "default": false
+    },
+    "openOnKeyPress": {
+      "attr": "openOnKeyPress",
+      "kind": "boolean",
+      "assign": "open_on_key_press",
+      "default": false
+    },
+    "pageSize": {
+      "attr": "pageSize",
+      "kind": "number",
+      "assign": "page_size",
+      "default": 0
+    },
+    "placeholder": {
+      "attr": "placeholder",
+      "kind": "string",
+      "assign": "placeholder"
+    },
+    "popupType": {
+      "attr": "popupType",
+      "kind": "string",
+      "assign": "popup_type"
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "required": {
+      "attr": "required",
+      "kind": "boolean",
+      "assign": "required",
+      "default": false
+    },
+    "selectionBehavior": {
+      "attr": "selectionBehavior",
+      "kind": "string",
+      "assign": "selection_behavior"
+    },
+    "value": {
+      "attr": "value",
+      "kind": "stringList",
+      "assign": "value",
+      "defaultAttr": "defaultValue",
+      "control": true,
+      "default": []
+    }
+  },
+  "commands": {
+    "set_value": {
+      "api": "setValue",
+      "payload": [
+        "value"
+      ]
+    },
+    "set_open": {
+      "api": "setOpen",
+      "payload": [
+        "open"
+      ]
+    }
+  }
+}

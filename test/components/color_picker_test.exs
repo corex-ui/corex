@@ -10,8 +10,8 @@ defmodule Corex.ColorPickerTest do
   describe "color_picker/1" do
     test "renders" do
       html = render_component(&CorexTest.ComponentHelpers.render_color_picker/1, [])
-      assert html =~ ~r/data-scope="color-picker"/
-      assert html =~ ~r/data-part="root"/
+      assert html =~ ~r/data-color-picker-/
+      assert html =~ ~r/data-color-picker-root/
       assert html =~ ~r//
       assert html =~ ~r/phx-mounted=/
     end
@@ -34,10 +34,10 @@ defmodule Corex.ColorPickerTest do
           %{form: form}
         )
 
-      assert html =~ ~S(data-scope="color-picker")
+      assert html =~ ~S(data-color-picker-)
     end
 
-    test "renders controlled value with errors" do
+    test "renders value with errors" do
       html =
         render_component(
           fn assigns ->
@@ -45,7 +45,6 @@ defmodule Corex.ColorPickerTest do
             <ColorPicker.color_picker
               id="cp-full"
               value="#ff0000"
-              controlled
               open
               invalid
               errors={["Invalid color"]}
@@ -59,7 +58,7 @@ defmodule Corex.ColorPickerTest do
 
       assert html =~ "Invalid color"
       assert html =~ "data-invalid"
-      assert html =~ ~S(data-part="positioner")
+      assert html =~ ~S(data-color-picker-positioner)
     end
 
     test "does not set invalid when only errors are present" do
@@ -96,8 +95,8 @@ defmodule Corex.ColorPickerTest do
           %{}
         )
 
-      assert html =~ ~S(data-part="swatch-trigger")
-      assert html =~ ~S(data-part="swatch-group")
+      assert html =~ ~S(data-color-picker-swatch-trigger)
+      assert html =~ ~S(data-color-picker-swatch-group)
       assert html =~ "Hex"
     end
 
@@ -114,7 +113,7 @@ defmodule Corex.ColorPickerTest do
           %{form: form}
         )
 
-      assert empty_html =~ ~S(data-scope="color-picker")
+      assert empty_html =~ ~S(data-color-picker-)
 
       form2 = Phoenix.Component.to_form(%{"color" => 16_777_215}, as: :user)
 
@@ -371,20 +370,20 @@ defmodule Corex.ColorPickerTest do
     test "returns base props" do
       assigns = base_assigns()
       result = Connect.props(assigns)
-      assert result["id"] == "test-color-picker"
+      refute Map.has_key?(result, "id")
       refute Map.has_key?(result, "data-default-format")
       refute Map.has_key?(result, "data-format")
       refute Map.has_key?(result, "data-open")
-      refute Map.has_key?(result, "data-default-open")
-      assert result["data-value"] == nil
+      refute Map.has_key?(result, "data-open")
+      assert result["data-default-value"] == nil
       assert result["data-controlled"] == nil
     end
 
-    test "returns props with value as data-default-value" do
+    test "returns props with value as data-value" do
       assigns = base_assigns(value: "rgb(25, 9, 192, 0.9)")
       result = Connect.props(assigns)
-      assert result["id"] == "test-color-picker"
-      assert result["data-default-value"] == "rgb(25, 9, 192, 0.9)"
+      refute Map.has_key?(result, "id")
+      assert result["data-value"] == "rgb(25, 9, 192, 0.9)"
     end
 
     test "includes event names when set" do
@@ -474,19 +473,8 @@ defmodule Corex.ColorPickerTest do
   end
 
   describe "Connect ignore helpers" do
-    alias Corex.ColorPicker.Anatomy.{
-      Area,
-      Content,
-      Control,
-      Label,
-      Positioner,
-      Root,
-      Swatch,
-      TransparencyGrid
-    }
-
     test "returns JS for ignore_* functions" do
-      root = %Root{
+      root = %{
         id: "cp",
         disabled: false,
         invalid: false,
@@ -498,7 +486,7 @@ defmodule Corex.ColorPickerTest do
       assert %Phoenix.LiveView.JS{} = Connect.ignore_root(root)
 
       assert %Phoenix.LiveView.JS{} =
-               Connect.ignore_label(%Label{
+               Connect.ignore_label(%{
                  id: "cp",
                  disabled: false,
                  invalid: false,
@@ -508,7 +496,7 @@ defmodule Corex.ColorPickerTest do
                })
 
       assert %Phoenix.LiveView.JS{} =
-               Connect.ignore_control(%Control{
+               Connect.ignore_control(%{
                  id: "cp",
                  disabled: false,
                  invalid: false,
@@ -516,18 +504,18 @@ defmodule Corex.ColorPickerTest do
                  open: false
                })
 
-      assert %Phoenix.LiveView.JS{} = Connect.ignore_positioner(%Positioner{id: "cp", dir: "ltr"})
+      assert %Phoenix.LiveView.JS{} = Connect.ignore_positioner(%{id: "cp", dir: "ltr"})
 
       assert %Phoenix.LiveView.JS{} =
-               Connect.ignore_content(%Content{id: "cp", open: false, dir: "ltr"})
+               Connect.ignore_content(%{id: "cp", open: false, dir: "ltr"})
 
-      assert %Phoenix.LiveView.JS{} = Connect.ignore_area(%Area{picker_id: "cp", dir: "ltr"})
-
-      assert %Phoenix.LiveView.JS{} =
-               Connect.ignore_transparency_grid(%TransparencyGrid{id: "cp", size: "12px"})
+      assert %Phoenix.LiveView.JS{} = Connect.ignore_area(%{picker_id: "cp", dir: "ltr"})
 
       assert %Phoenix.LiveView.JS{} =
-               Connect.ignore_swatch(%Swatch{
+               Connect.ignore_transparency_grid(%{id: "cp", size: "12px", variant: "main"})
+
+      assert %Phoenix.LiveView.JS{} =
+               Connect.ignore_swatch(%{
                  id: "cp",
                  color: "#fff",
                  value: "#fff",

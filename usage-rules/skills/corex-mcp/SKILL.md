@@ -10,7 +10,7 @@ description: >-
 
 # Corex MCP
 
-Dev/test only. Package: `{:corex_mcp, "~> 0.2", only: [:dev, :test]}`.
+Dev/test only. Package: `{:corex_mcp, "~> 0.3", only: [:dev, :test]}`.
 
 After `Plug.Static` in endpoint:
 

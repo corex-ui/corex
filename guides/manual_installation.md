@@ -14,7 +14,7 @@ If you are creating a new project instead, see the [Installation guide](installa
 ## Requirements
 
 - **Elixir** `~> 1.17`
-- **Phoenix** and **LiveView**
+- **Phoenix LiveView** `~> 1.2`
 - A standard **Esbuild** asset pipeline
 
 ## 1. Add the dependency
@@ -24,7 +24,7 @@ Add `corex` to your `mix.exs` deps:
 ```elixir
 def deps do
   [
-    {:corex, "~> 0.2.0"}
+    {:corex, "~> 0.3.0"}
   ]
 end
 ```
@@ -224,7 +224,7 @@ mix assets.build
 Add the `corex_design` dependency to `mix.exs`:
 
 ```elixir
-{:corex_design, "~> 0.2", runtime: false},
+{:corex_design, "~> 0.3", runtime: false},
 ```
 
 Keep `runtime: false` so the Mix task is available in every Mix env (including `MIX_ENV=prod mix assets.deploy`) without starting Design as an OTP app. That flag is not “rebuild CSS while serving traffic.” Do not use `only: :dev`.

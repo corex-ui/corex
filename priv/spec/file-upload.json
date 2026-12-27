@@ -1,0 +1,271 @@
+{
+  "$schema": "../spec.schema.json",
+  "scope": "file-upload",
+  "package": "@zag-js/file-upload",
+  "generated": true,
+  "parts": {
+    "root": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-file-upload-root": "props",
+        "data-readonly": "state",
+        "dir": "structure"
+      },
+      "id": "{{id}}:root"
+    },
+    "dropzone": {
+      "attrs": {
+        "aria-disabled": "state",
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-file-upload-dropzone": "props",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "dir": "structure",
+        "role": "structure",
+        "tabindex": "state"
+      },
+      "paint": {
+        "role": "button"
+      },
+      "id": "{{id}}:dropzone"
+    },
+    "item": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-file-upload-item": "props",
+        "data-type": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:item"
+    },
+    "itemRemoveTrigger": {
+      "attrs": {
+        "aria-label": "structure",
+        "data-disabled": "state",
+        "data-file-upload-item-remove-trigger": "props",
+        "data-readonly": "state",
+        "data-type": "props",
+        "dir": "structure",
+        "disabled": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:item-remove-trigger"
+    },
+    "itemGroup": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-file-upload-item-group": "props",
+        "data-type": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:item-group:{{group_id}}"
+    },
+    "itemName": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-file-upload-item-name": "props",
+        "data-type": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:item-name"
+    },
+    "itemPreview": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-file-upload-item-preview": "props",
+        "data-type": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:item-preview"
+    },
+    "itemPreviewImage": {
+      "attrs": {
+        "alt": "structure",
+        "data-disabled": "state",
+        "data-file-upload-item-preview-image": "props",
+        "data-type": "props"
+      },
+      "id": "{{id}}:item-preview-image"
+    },
+    "itemSizeText": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-file-upload-item-size-text": "props",
+        "data-type": "props",
+        "dir": "structure"
+      },
+      "id": "{{id}}:item-size-text"
+    },
+    "label": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-file-upload-label": "props",
+        "data-invalid": "state",
+        "data-required": "state",
+        "dir": "structure",
+        "for": "structure",
+        "id": "structure"
+      },
+      "id": "{{id}}:label"
+    },
+    "trigger": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-file-upload-trigger": "props",
+        "data-invalid": "state",
+        "data-readonly": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:trigger"
+    },
+    "clearTrigger": {
+      "attrs": {
+        "data-disabled": "state",
+        "data-file-upload-clear-trigger": "props",
+        "data-readonly": "state",
+        "dir": "structure",
+        "disabled": "structure",
+        "hidden": "state",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "button"
+      },
+      "id": "{{id}}:clear-trigger"
+    },
+    "hiddenInput": {
+      "attrs": {
+        "aria-hidden": "structure",
+        "data-file-upload-hidden-input": "props",
+        "disabled": "structure",
+        "form": "structure",
+        "id": "structure",
+        "multiple": "structure",
+        "name": "structure",
+        "required": "structure",
+        "style": "state",
+        "tabindex": "state",
+        "type": "structure"
+      },
+      "paint": {
+        "type": "file"
+      },
+      "id": "{{id}}:input"
+    }
+  },
+  "props": {
+    "allowDrop": {
+      "attr": "allowDrop",
+      "kind": "boolean",
+      "assign": "allow_drop",
+      "default": false
+    },
+    "capture": {
+      "attr": "capture",
+      "kind": "string",
+      "assign": "capture"
+    },
+    "dir": {
+      "attr": "dir",
+      "kind": "string",
+      "assign": "dir"
+    },
+    "directory": {
+      "attr": "directory",
+      "kind": "boolean",
+      "assign": "directory",
+      "default": false
+    },
+    "disabled": {
+      "attr": "disabled",
+      "kind": "boolean",
+      "assign": "disabled",
+      "default": false
+    },
+    "form": {
+      "attr": "form",
+      "kind": "string",
+      "assign": "form"
+    },
+    "invalid": {
+      "attr": "invalid",
+      "kind": "boolean",
+      "assign": "invalid",
+      "default": false
+    },
+    "locale": {
+      "attr": "locale",
+      "kind": "string",
+      "assign": "locale"
+    },
+    "maxFiles": {
+      "attr": "maxFiles",
+      "kind": "number",
+      "assign": "max_files",
+      "default": 0
+    },
+    "maxFileSize": {
+      "attr": "maxFileSize",
+      "kind": "number",
+      "assign": "max_file_size",
+      "default": 0
+    },
+    "minFileSize": {
+      "attr": "minFileSize",
+      "kind": "number",
+      "assign": "min_file_size",
+      "default": 0
+    },
+    "multiple": {
+      "attr": "multiple",
+      "kind": "boolean",
+      "assign": "multiple",
+      "default": false
+    },
+    "name": {
+      "attr": "name",
+      "kind": "string",
+      "assign": "name"
+    },
+    "pageDropBehavior": {
+      "attr": "pageDropBehavior",
+      "kind": "string",
+      "assign": "page_drop_behavior"
+    },
+    "readOnly": {
+      "attr": "readonly",
+      "kind": "boolean",
+      "assign": "read_only",
+      "default": false
+    },
+    "required": {
+      "attr": "required",
+      "kind": "boolean",
+      "assign": "required",
+      "default": false
+    }
+  },
+  "commands": {
+    "clear_files": {
+      "api": "clearFiles",
+      "payload": []
+    },
+    "clear_rejected": {
+      "api": "clearRejectedFiles",
+      "payload": []
+    },
+    "open": {
+      "api": "openFilePicker",
+      "payload": []
+    }
+  }
+}

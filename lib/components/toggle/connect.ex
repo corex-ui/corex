@@ -1,25 +1,34 @@
 defmodule Corex.Toggle.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
-  alias Corex.Selectors
+  use Corex.Spec.Ignore,
+    scope: "toggle",
+    parts: [
+      :root,
+      :indicator
+    ]
 
-  alias Corex.Toggle.Anatomy.{Indicator, Props, Root}
+  alias Corex.Spec
+  alias Corex.Spec.Connect
+  alias Corex.Toggle.Props
 
-  alias Phoenix.LiveView.JS
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
 
-  @spec props(Props.t()) :: map()
-  def props(assigns) do
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("toggle", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     %{
-      "id" => assigns.id,
-      "data-controlled" => presence_attr(assigns.controlled),
-      "data-pressed" => pressed_controlled_attr(assigns.controlled, assigns.pressed),
-      "data-default-pressed" => pressed_default_attr(assigns.controlled, assigns.pressed),
-      "data-disabled" => presence_attr(assigns.disabled),
-      "data-on-pressed-change" => assigns.on_pressed_change,
-      "data-on-pressed-change-client" => assigns.on_pressed_change_client
+      "data-pressed" =>
+        pressed_controlled_attr(Map.get(assigns, :controlled) == true, Map.get(assigns, :pressed)),
+      "data-default-pressed" =>
+        pressed_default_attr(Map.get(assigns, :controlled) == true, Map.get(assigns, :pressed)),
+      "data-disabled" => presence_attr(Map.get(assigns, :disabled)),
+      "data-on-pressed-change" => Map.get(assigns, :on_pressed_change),
+      "data-on-pressed-change-client" => Map.get(assigns, :on_pressed_change_client)
     }
     |> put_data_dir_attr_from_assigns(assigns)
   end
@@ -33,44 +42,23 @@ defmodule Corex.Toggle.Connect do
     if pressed, do: "true", else: nil
   end
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
-    state = if(assigns.pressed, do: "on", else: "off")
-
-    %{
-      "data-scope" => "toggle",
-      "data-part" => "root",
+    Connect.part("toggle", :root, assigns, %{
       "type" => "button",
-      "id" => "toggle:#{assigns.id}",
-      "data-state" => state,
-      "data-disabled" => assigns.disabled
-    }
+      "data-pressed" => presence_attr(Map.get(assigns, :pressed)),
+      "data-disabled" => Map.get(assigns, :disabled)
+    })
     |> put_dir_attr_from_assigns(assigns)
   end
 
-  def ignore_root(assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("toggle:#{assigns.id}")
-    )
-  end
+  @spec indicator(map()) :: map()
 
-  @spec indicator(Indicator.t()) :: map()
   def indicator(assigns) do
-    state = if(assigns.pressed, do: "on", else: "off")
-
-    %{
-      "data-scope" => "toggle",
-      "data-part" => "indicator",
-      "id" => "toggle:#{assigns.id}:indicator",
-      "data-state" => state,
-      "data-disabled" => assigns.disabled
-    }
+    Connect.part("toggle", :indicator, assigns, %{
+      "data-pressed" => presence_attr(Map.get(assigns, :pressed)),
+      "data-disabled" => Map.get(assigns, :disabled)
+    })
     |> put_dir_attr_from_assigns(assigns)
-  end
-
-  def ignore_indicator(assigns) do
-    JS.ignore_attributes(Indicator.ignored_attrs(),
-      to: Selectors.css_id("toggle:#{assigns.id}:indicator")
-    )
   end
 end

@@ -1,91 +1,65 @@
 defmodule Corex.Avatar.Connect do
   @moduledoc false
-  use Corex.Connect.Mounted
-
   use Corex.Component, :connect
 
-  alias Corex.Avatar.Anatomy.{Fallback, Image, Props, Root, Skeleton}
+  use Corex.Spec.Ignore,
+    scope: "avatar",
+    parts: [
+      :root,
+      :image,
+      :fallback,
+      skeleton: {"avatar:{{id}}:skeleton", ["id", "hidden", "data-state", "style"]}
+    ]
 
-  alias Corex.Selectors
+  alias Corex.Avatar.Props
+  alias Corex.Spec
+  alias Corex.Spec.Connect
 
-  alias Phoenix.LiveView.JS
+  @spec props(map() | Props.t()) :: map()
+  def props(%Props{} = props), do: props(Spec.Props.to_assigns(props))
 
-  @spec props(Props.t()) :: map()
-  def props(assigns) do
+  def props(assigns) when is_map(assigns) do
+    Spec.Dataset.write_merge("avatar", assigns, props_raw(assigns))
+  end
+
+  defp props_raw(assigns) do
     %{
-      "id" => assigns.id,
-      "data-on-status-change" => assigns.on_status_change,
-      "data-on-status-change-client" => assigns.on_status_change_client,
-      "data-dir" => assigns.dir
+      "data-on-status-change" => Map.get(assigns, :on_status_change),
+      "data-on-status-change-client" => Map.get(assigns, :on_status_change_client),
+      "data-dir" => Map.get(assigns, :dir)
     }
     |> drop_nil("data-dir")
   end
 
-  @spec root(Root.t()) :: map()
+  @spec root(map()) :: map()
   def root(assigns) do
-    %{
-      "data-scope" => "avatar",
-      "data-part" => "root",
-      "id" => "avatar:#{assigns.id}",
+    Connect.part("avatar", :root, assigns, %{
       "dir" => Map.get(assigns, :dir)
-    }
+    })
     |> drop_nil("dir")
   end
 
-  @spec image(Image.t()) :: map()
+  @spec image(map()) :: map()
   def image(assigns) do
-    %{
-      "data-scope" => "avatar",
-      "data-part" => "image",
-      "id" => "avatar:#{assigns.id}:image",
+    Connect.part("avatar", :image, assigns, %{
       "dir" => Map.get(assigns, :dir)
-    }
+    })
     |> drop_nil("dir")
-    |> maybe_put("src", assigns.src)
+    |> maybe_put("src", Map.get(assigns, :src))
   end
 
-  @spec fallback(Fallback.t()) :: map()
+  @spec fallback(map()) :: map()
   def fallback(assigns) do
-    %{
-      "data-scope" => "avatar",
-      "data-part" => "fallback",
-      "id" => "avatar:#{assigns.id}:fallback",
+    Connect.part("avatar", :fallback, assigns, %{
       "dir" => Map.get(assigns, :dir)
-    }
+    })
     |> drop_nil("dir")
   end
 
-  @spec skeleton(Skeleton.t()) :: map()
+  @spec skeleton(map()) :: map()
+
   def skeleton(assigns) do
-    %{
-      "data-scope" => "avatar",
-      "data-part" => "skeleton",
-      "id" => "avatar:#{assigns.id}:skeleton"
-    }
-  end
-
-  def ignore_root(%Root{} = assigns) do
-    JS.ignore_attributes(Root.ignored_attrs(),
-      to: Selectors.css_id("avatar:#{assigns.id}")
-    )
-  end
-
-  def ignore_image(%Image{} = assigns) do
-    JS.ignore_attributes(Image.ignored_attrs(),
-      to: Selectors.css_id("avatar:#{assigns.id}:image")
-    )
-  end
-
-  def ignore_fallback(%Fallback{} = assigns) do
-    JS.ignore_attributes(Fallback.ignored_attrs(),
-      to: Selectors.css_id("avatar:#{assigns.id}:fallback")
-    )
-  end
-
-  def ignore_skeleton(%Skeleton{} = assigns) do
-    JS.ignore_attributes(Skeleton.ignored_attrs(),
-      to: Selectors.css_id("avatar:#{assigns.id}:skeleton")
-    )
+    Connect.part("avatar", :skeleton, assigns)
   end
 
   defp drop_nil(map, key) do

@@ -10,7 +10,7 @@ defmodule CorexWeb.DatePicker do
               class: "date-picker",
               label: [%{inner_block: "Select a date"}],
               trigger: [%{inner_block: ~S(<.heroicon name="hero-calendar" />)}],
-              prev_trigger: [
+              previous_trigger: [
                 %{inner_block: ~S(<.heroicon name="hero-chevron-left" class="icon" />)}
               ],
               next_trigger: [

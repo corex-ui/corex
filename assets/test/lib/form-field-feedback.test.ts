@@ -18,8 +18,7 @@ describe("form-field-feedback", () => {
     const host = document.createElement("div");
     host.setAttribute("data-invalid", "");
     const error = document.createElement("div");
-    error.setAttribute("data-scope", "radio-group");
-    error.setAttribute("data-part", "error");
+    error.setAttribute("data-radio-group-error", "");
     error.textContent = "can't be blank";
     host.append(error);
 
@@ -40,8 +39,7 @@ describe("form-field-feedback", () => {
   it("setScopeErrorsVisible toggles error parts", () => {
     const host = document.createElement("div");
     const error = document.createElement("div");
-    error.setAttribute("data-scope", "radio-group");
-    error.setAttribute("data-part", "error");
+    error.setAttribute("data-radio-group-error", "");
     host.append(error);
 
     setScopeErrorsVisible(host, "radio-group", false);

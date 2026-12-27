@@ -23,12 +23,12 @@ defmodule E2eWeb.CheckboxFormLiveTest do
     |> form("#checkbox-live-form-phoenix")
     |> render_submit(%{"terms_phoenix" => %{"terms" => "false"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "terms=false",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "terms=false",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
@@ -39,12 +39,12 @@ defmodule E2eWeb.CheckboxFormLiveTest do
     |> form("#checkbox-live-form-phoenix")
     |> render_submit(%{"terms_phoenix" => %{"terms" => "true"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "terms=true",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "terms=true",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
@@ -66,12 +66,12 @@ defmodule E2eWeb.CheckboxFormLiveTest do
     |> form("#checkbox-live-form-ecto")
     |> render_submit(%{"terms_ecto" => %{"terms" => "true"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: terms=true",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: terms=true",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
@@ -86,7 +86,7 @@ defmodule E2eWeb.CheckboxFormLiveTest do
     assert html =~ "must be accepted"
   end
 
-  test "ecto controlled validate shows acceptance error when unchecked", %{conn: conn} do
+  test "ecto bound validate shows acceptance error when unchecked", %{conn: conn} do
     {view, _html} = live_ok!(conn, ~p"/checkbox/live-form")
 
     html =
@@ -97,7 +97,7 @@ defmodule E2eWeb.CheckboxFormLiveTest do
     assert html =~ "must be accepted"
   end
 
-  test "ecto controlled save when not accepted shows error markup", %{conn: conn} do
+  test "ecto bound save when not accepted shows error markup", %{conn: conn} do
     {view, _html} = live_ok!(conn, ~p"/checkbox/live-form")
 
     html =
@@ -108,7 +108,7 @@ defmodule E2eWeb.CheckboxFormLiveTest do
     assert html =~ "must be accepted"
   end
 
-  test "ecto controlled checking clears error and syncs checked state", %{conn: conn} do
+  test "ecto bound checking clears error and syncs checked state", %{conn: conn} do
     {view, _html} = live_ok!(conn, ~p"/checkbox/live-form")
 
     html =
@@ -130,19 +130,19 @@ defmodule E2eWeb.CheckboxFormLiveTest do
     assert controlled_html =~ ~S/data-state="checked"/
   end
 
-  test "ecto controlled save with accepted terms pushes toast_create", %{conn: conn} do
+  test "ecto bound save with accepted terms pushes toast_create", %{conn: conn} do
     {view, _html} = live_ok!(conn, ~p"/checkbox/live-form")
 
     view
     |> form("#checkbox-live-form-ecto-controlled")
     |> render_submit(%{"terms_ecto_controlled" => %{"terms" => "true"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: terms=true",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: terms=true",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 
@@ -188,12 +188,12 @@ defmodule E2eWeb.CheckboxFormLiveTest do
     |> form("#checkbox-live-form-ecto-invalid")
     |> render_submit(%{"terms_ecto_invalid" => %{"terms" => "true"}})
 
-    assert_push_event(view, "toast_create", %{
-      description: "Submitted: terms=true",
-      duration: 5000,
-      group_id: "layout-toast",
-      title: "Submitted",
-      type: "info"
+    assert_push_event(view, "corex:toast:create", %{
+      "description" => "Submitted: terms=true",
+      "duration" => 5000,
+      "group_id" => "layout-toast",
+      "title" => "Submitted",
+      "type" => "info"
     })
   end
 end

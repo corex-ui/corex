@@ -118,9 +118,9 @@ defmodule Corex.Offset do
         <:trigger>
           <.heroicon name="hero-calendar" class="icon" />
         </:trigger>
-        <:prev_trigger>
+        <:previous_trigger>
           <.heroicon name="hero-chevron-left" class="icon" />
-        </:prev_trigger>
+        </:previous_trigger>
         <:next_trigger>
           <.heroicon name="hero-chevron-right" class="icon" />
         </:next_trigger>

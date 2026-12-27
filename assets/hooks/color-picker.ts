@@ -1,3 +1,4 @@
+import { corexPart, partSelector } from "../lib/core";
 import { ColorPicker, parse } from "../components/color-picker";
 import type {
   Props,
@@ -6,11 +7,14 @@ import type {
   FormatChangeDetails,
 } from "@zag-js/color-picker";
 import { getString, getBoolean, getDir, canPushEvent } from "../lib/util";
-import { mountStringBinding, readUpdatedServerString } from "../lib/read-props";
+import { bindProps, readUpdatedProps, requireBindings } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
+
+const BINDINGS = requireBindings(SPEC_BINDINGS["color-picker"], "color-picker");
 import { readPositioningOptions } from "../lib/positioning";
 import { idMatches, notifyChange, readPayloadId } from "../lib/respond-to";
-import { createZagLiveHook } from "../lib/zag-live-hook";
-import { notifyPhoenixFormChange } from "../lib/phoenix-form-bridge";
+import { zagHook } from "../lib/zag-hook";
+import { notifyPhoenixFormChange } from "../lib/form/scalar";
 
 type ParsedColor = ReturnType<typeof parse>;
 
@@ -24,12 +28,16 @@ function tryParseColor(raw: string, label = "color"): ParsedColor | undefined {
 }
 
 function readColorValueBinding(el: HTMLElement): Pick<Props, "value" | "defaultValue"> {
-  const binding = mountStringBinding(el, "value", "defaultValue");
-  if ("value" in binding && binding.value) {
+  const binding = bindProps(el, BINDINGS);
+  if ("value" in binding && typeof binding.value === "string" && binding.value) {
     const parsed = tryParseColor(binding.value, "value");
     if (parsed) return { value: parsed };
   }
-  if ("defaultValue" in binding && binding.defaultValue) {
+  if (
+    "defaultValue" in binding &&
+    typeof binding.defaultValue === "string" &&
+    binding.defaultValue
+  ) {
     const parsed = tryParseColor(binding.defaultValue, "defaultValue");
     if (parsed) return { defaultValue: parsed };
   }
@@ -45,7 +53,7 @@ function syncColorHiddenAndNotify(el: HTMLElement, valueAsString: string | undef
     return;
   }
   const hidden = el.querySelector<HTMLInputElement>(
-    '[data-scope="color-picker"][data-part="hidden-input"]'
+    partSelector(corexPart("color-picker", "hidden-input"))
   );
   if (hidden) {
     notifyPhoenixFormChange(hidden, valueAsString, { force: true });
@@ -57,9 +65,10 @@ export function readValueProps(el: HTMLElement): Pick<Props, "defaultValue"> {
   return { defaultValue: defaultVal ? tryParseColor(defaultVal, "defaultValue") : undefined };
 }
 
-const ColorPickerHook = createZagLiveHook<ColorPickerHookState, ColorPicker>({
+const ColorPickerHook = zagHook<ColorPickerHookState, ColorPicker>({
   key: "colorPicker",
-  controlledKeys: ["value"],
+  scope: "color-picker",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const pushEvent = hook.pushEvent.bind(hook);
@@ -167,7 +176,7 @@ const ColorPickerHook = createZagLiveHook<ColorPickerHookState, ColorPicker>({
       zag.api.setValue(value);
     });
 
-    server.add("color_picker_set_value", (payload: { value: string }) => {
+    server.add("corex:color-picker:set-value", (payload: { value: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       if (typeof payload.value !== "string") return;
       if (!tryParseColor(payload.value, "set_value")) return;
@@ -180,9 +189,9 @@ const ColorPickerHook = createZagLiveHook<ColorPickerHookState, ColorPicker>({
   update(hook, zag) {
     const el = hook.el;
 
-    const valuePatch = readUpdatedServerString(el, hook.beforeAttrs);
+    const valuePatch = readUpdatedProps(el, BINDINGS, hook.beforeAttrs);
     const parsedValue =
-      valuePatch.value !== undefined && valuePatch.value
+      typeof valuePatch.value === "string" && valuePatch.value
         ? tryParseColor(valuePatch.value, "value")
         : undefined;
 

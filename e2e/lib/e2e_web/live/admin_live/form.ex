@@ -35,7 +35,7 @@ defmodule E2eWeb.AdminLive.Form do
             modal
             close_on_interact_outside={false}
             initial_focus={"admin-delete-#{@admin.id}-cancel"}
-            final_focus={"dialog:admin-delete-#{@admin.id}:trigger"}
+            final_focus={"admin-delete-#{@admin.id}:trigger"}
           >
             <:trigger
               class="button ui-alert ui-trigger--square"
@@ -148,9 +148,9 @@ defmodule E2eWeb.AdminLive.Form do
           <:trigger>
             <.heroicon name="hero-calendar" class="icon" />
           </:trigger>
-          <:prev_trigger>
+          <:previous_trigger>
             <.heroicon name="hero-chevron-left" class="icon" />
-          </:prev_trigger>
+          </:previous_trigger>
           <:next_trigger>
             <.heroicon name="hero-chevron-right" class="icon" />
           </:next_trigger>
@@ -269,16 +269,6 @@ defmodule E2eWeb.AdminLive.Form do
           select_on_focus
           class="editable max-w-none"
         >
-          <:label>Title</:label>
-          <:edit_trigger>
-            <.heroicon name="hero-pencil-square" class="icon" />
-          </:edit_trigger>
-          <:submit_trigger>
-            <.heroicon name="hero-check" class="icon" />
-          </:submit_trigger>
-          <:cancel_trigger>
-            <.heroicon name="hero-x-mark" class="icon" />
-          </:cancel_trigger>
           <:error :let={msg}>
             <.heroicon name="hero-exclamation-circle" class="icon" />
             {msg}

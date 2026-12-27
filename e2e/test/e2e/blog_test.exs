@@ -34,7 +34,7 @@ defmodule E2e.BlogTest do
 
   test "post html includes highlighted code" do
     post = E2e.Blog.get_by_slug("anatomy-of-a-corex-component")
-    assert post.html =~ "accordion_trigger"
+    assert post.html =~ "accordion_item_trigger"
     assert post.html =~ "pre"
   end
 

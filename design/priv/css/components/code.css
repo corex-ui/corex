@@ -2,7 +2,7 @@
 
 @layer components {
  pre.code,
- pre.code[data-scope="code"][data-part="root"] {
+ pre.code[data-code-root] {
  @apply scrollbar scrollbar--sm;
  display: flex;
  flex-direction: column;
@@ -29,7 +29,7 @@
  background-attachment: local;
  background-position: 0 0;
 
- & code[data-part="content"] {
+ & code[data-code-content] {
  padding-inline-end: var(--spacing-space-xl);
  white-space: pre-wrap;
  }
@@ -52,7 +52,7 @@
  user-select: all;
  }
 
- code.code > span[data-part="content"] {
+ code.code > span[data-code-content] {
  white-space: pre-wrap;
  overflow-wrap: break-word;
  }

@@ -150,8 +150,7 @@ defmodule E2eWeb.DemoPage do
     <div :if={@axis == :variant} class={@class}>
       <p>
         Variant modifiers control {@host} surface treatment. Default is subtle (neutral fill and border; semantic roles tint text ink); add
-        <code class="text-sm">ui-solid</code>
-        for a filled surface.
+        <code class="text-sm">ui-solid</code> for a filled surface.
       </p>
     </div>
     <div :if={@axis != :variant} class={@class}>
@@ -390,8 +389,7 @@ defmodule E2eWeb.DemoPage do
   attr(:class, :string, default: "flex flex-col gap-space-lg items-start w-full")
 
   attr(:tabs_class, :string,
-    default:
-      "tabs w-full max-w-none [&>[data-scope=tabs][data-part=root]>[data-scope=tabs][data-part=list]]:place-self-end"
+    default: "tabs w-full max-w-none [&>[data-tabs-root]>[data-tabs-list]]:place-self-end"
   )
 
   attr(:tabs_shell_class, :string, default: "w-full")
@@ -455,6 +453,7 @@ defmodule E2eWeb.DemoPage do
           </:content>
           <:content :for={tab <- @code_tabs} value={tab.value} class={@code_panel_class}>
             <.clipboard
+              id={"#{@id}-#{tab.value}-clipboard"}
               class={@clipboard_class}
               value={tab.code}
               input={false}

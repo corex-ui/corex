@@ -9,13 +9,8 @@ import {
   canPushEvent,
   safeParseJson,
 } from "../lib/util";
-import {
-  contentDatasetValue,
-  prepareJsHeightInitialState,
-  runHeightOpenTransition,
-} from "../lib/animation";
 import { performRedirect, readDomItemRedirect } from "../lib/redirect";
-import { createZagLiveHook } from "../lib/zag-live-hook";
+import { zagHook } from "../lib/zag-hook";
 import {
   parseRespondTo,
   createValueEmitter,
@@ -28,6 +23,8 @@ import {
   type TreeViewSelectionChangedDetail,
   diffStringValues,
 } from "../lib/event-details";
+import { specBind } from "../lib/prop-bindings";
+import { SPEC_BINDINGS } from "../lib/spec-bindings.generated";
 
 type TreeViewHookState = {
   treeView?: TreeView;
@@ -39,11 +36,15 @@ type TreeViewHookState = {
 };
 
 export function readExpandedAttr(el: HTMLElement): string {
-  return el.getAttribute("data-default-expanded-value") ?? "";
+  return (
+    el.getAttribute("data-expanded-value") ?? el.getAttribute("data-default-expanded-value") ?? ""
+  );
 }
 
 export function readSelectedAttr(el: HTMLElement): string {
-  return el.getAttribute("data-default-selected-value") ?? "";
+  return (
+    el.getAttribute("data-selected-value") ?? el.getAttribute("data-default-selected-value") ?? ""
+  );
 }
 
 export function parseRootNode(el: HTMLElement): TreeNode {
@@ -56,8 +57,6 @@ export function parseRootNode(el: HTMLElement): TreeNode {
   return safeParseJson<TreeNode>(raw, empty);
 }
 
-const BRANCH_CONTENT_SELECTOR = '[data-scope="tree-view"][data-part="branch-content"]';
-
 export function readTreeViewInteractionProps(el: HTMLElement) {
   return {
     selectionMode: getString<"single" | "multiple">(el, "selectionMode") ?? "single",
@@ -66,8 +65,10 @@ export function readTreeViewInteractionProps(el: HTMLElement) {
   };
 }
 
-const TreeViewHook = createZagLiveHook<TreeViewHookState, TreeView>({
+const TreeViewHook = zagHook<TreeViewHookState, TreeView>({
   key: "treeView",
+  scope: "tree-view",
+  commands: false,
   mount(hook, { dom, server }) {
     const el = hook.el;
     const self = hook as object & HookInterface<HTMLElement> & TreeViewHookState;
@@ -76,28 +77,28 @@ const TreeViewHook = createZagLiveHook<TreeViewHookState, TreeView>({
     const rootNode = parseRootNode(el);
     hook.lastDataTree = el.dataset.tree;
 
-    self.lastExpanded = getStringList(el, "defaultExpandedValue") ?? [];
-    self.lastSelected = getStringList(el, "defaultSelectedValue") ?? [];
+    self.lastExpanded =
+      getStringList(el, "expandedValue") ?? getStringList(el, "defaultExpandedValue") ?? [];
+    self.lastSelected =
+      getStringList(el, "selectedValue") ?? getStringList(el, "defaultSelectedValue") ?? [];
     self.lastExpandedAttr = readExpandedAttr(el);
     self.lastSelectedAttr = readSelectedAttr(el);
 
     const treeView = new TreeView(el, {
       id: el.id,
+      ...specBind("tree-view", el, SPEC_BINDINGS["tree-view"]),
       rootNode,
-      defaultExpandedValue: getStringList(el, "defaultExpandedValue") ?? [],
-      defaultSelectedValue: getStringList(el, "defaultSelectedValue") ?? [],
-      selectionMode: getString<"single" | "multiple">(el, "selectionMode") ?? "single",
       typeahead: el.dataset.typeahead !== "false",
-      dir: getDir(el),
       onSelectionChange: (details: SelectionChangeDetails) => {
         const redirectOn = getBoolean(el, "redirect");
         const value = details.selectedValue?.length ? details.selectedValue[0] : undefined;
         const itemEl = value
           ? el.querySelector<HTMLElement>(
-              `[data-scope="tree-view"][data-part="item"][data-value="${CSS.escape(value)}"]`
+              `[data-tree-view-node][data-value="${CSS.escape(value)}"]`
             )
           : null;
-        const isItem = !!itemEl;
+        // Branch triggers share data-tree-view-node with leaves. Only leaves navigate.
+        const isItem = !!itemEl && !itemEl.parentElement?.matches("[data-tree-view-node-group]");
 
         if (redirectOn && isItem) {
           performRedirect(readDomItemRedirect(itemEl, value), { liveSocket: hook.liveSocket });
@@ -150,31 +151,21 @@ const TreeViewHook = createZagLiveHook<TreeViewHookState, TreeView>({
           serverEventName: getString(el, "onExpandedChange"),
           clientEventName: getString(el, "onExpandedChangeClient"),
         });
-
-        runHeightOpenTransition({
-          el,
-          selector: BRANCH_CONTENT_SELECTOR,
-          prevOpen: previousExpandedValue,
-          nextOpen: next,
-          resolveValue: contentDatasetValue,
-        });
       },
     });
-
-    prepareJsHeightInitialState(el, BRANCH_CONTENT_SELECTOR);
 
     const hookApi = { el, pushEvent, canPushServer: canPush };
 
     const emitSelectedValue = createValueEmitter(hookApi, {
       getValue: () => treeView.api.selectedValue,
-      serverEventName: "tree_view_value_response",
-      domEventName: "tree-view-value",
+      serverEventName: "corex:tree-view:value-response",
+      domEventName: "corex:tree-view:value",
     });
 
     const emitExpandedValue = createValueEmitter(hookApi, {
       getValue: () => treeView.api.expandedValue,
-      serverEventName: "tree_view_expanded_value_response",
-      domEventName: "tree-view-expanded-value",
+      serverEventName: "corex:tree-view:expanded-value-response",
+      domEventName: "corex:tree-view:expanded-value",
     });
 
     dom.add<CustomEvent<{ value: string[] }>>("corex:tree-view:set-expanded-value", (event) => {
@@ -194,7 +185,7 @@ const TreeViewHook = createZagLiveHook<TreeViewHookState, TreeView>({
     });
 
     server.add(
-      "tree_view_set_expanded_value",
+      "corex:tree-view:set-expanded-value",
       (payload: { tree_view_id?: string; value: string[] }) => {
         if (!idMatches(el.id, readPayloadId(payload))) return;
         treeView.api.setExpandedValue(payload.value);
@@ -202,22 +193,25 @@ const TreeViewHook = createZagLiveHook<TreeViewHookState, TreeView>({
     );
 
     server.add(
-      "tree_view_set_selected_value",
+      "corex:tree-view:set-selected-value",
       (payload: { tree_view_id?: string; value: string[] }) => {
         if (!idMatches(el.id, readPayloadId(payload))) return;
         treeView.api.setSelectedValue(payload.value);
       }
     );
 
-    server.add("tree_view_value", (payload: { id?: string; respond_to?: string }) => {
+    server.add("corex:tree-view:value", (payload: { id?: string; respond_to?: string }) => {
       if (!idMatches(el.id, readPayloadId(payload))) return;
       emitSelectedValue(parseRespondTo(payload));
     });
 
-    server.add("tree_view_expanded_value", (payload: { id?: string; respond_to?: string }) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      emitExpandedValue(parseRespondTo(payload));
-    });
+    server.add(
+      "corex:tree-view:expanded-value",
+      (payload: { id?: string; respond_to?: string }) => {
+        if (!idMatches(el.id, readPayloadId(payload))) return;
+        emitExpandedValue(parseRespondTo(payload));
+      }
+    );
 
     return treeView;
   },
@@ -234,8 +228,10 @@ const TreeViewHook = createZagLiveHook<TreeViewHookState, TreeView>({
     }
 
     const interaction = readTreeViewInteractionProps(el);
-    const selected = getStringList(el, "defaultSelectedValue") ?? [];
-    const expanded = getStringList(el, "defaultExpandedValue") ?? [];
+    const selected =
+      getStringList(el, "selectedValue") ?? getStringList(el, "defaultSelectedValue") ?? [];
+    const expanded =
+      getStringList(el, "expandedValue") ?? getStringList(el, "defaultExpandedValue") ?? [];
 
     const expandedAttr = readExpandedAttr(el);
     const selectedAttr = readSelectedAttr(el);

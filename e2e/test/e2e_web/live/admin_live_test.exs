@@ -310,7 +310,7 @@ defmodule E2eWeb.AdminLiveTest do
 
       html = render_change(form_live, "validate", %{"admin" => attrs})
 
-      assert html =~ ~r/<input\b[^>]*\bvalue="42"[^>]*\bdata-part="input"/
+      assert html =~ ~r/<input\b[^>]*\bvalue="42"[^>]*\bdata-number-input-input/
     end
   end
 
@@ -379,15 +379,15 @@ defmodule E2eWeb.AdminLiveTest do
         })
 
       file_upload_open =
-        case Regex.run(~r/<div[^>]*data-scope="file-upload"[^>]*>/, html) do
+        case Regex.run(~r/<div[^>]*data-file-upload-root[^>]*>/, html) do
           [tag] -> tag
           _ -> flunk("expected file-upload root in html")
         end
 
       refute file_upload_open =~ ~r/\bdata-invalid(?:="[^"]*")?(?=[\s>])/
       refute file_upload_open =~ ~S|data-field-used="true"|
-      refute html =~ ~r/data-scope="file-upload"[^>]*data-part="error"/
-      refute html =~ ~r/id="file:admin_avatar"[\s\S]{0,4000}?can&#39;t be blank/
+      refute html =~ "data-file-upload-error"
+      refute html =~ ~r/id="admin_avatar"[\s\S]{0,4000}?can&#39;t be blank/
     end
 
     test "stale avatar_label does not clear used empty avatar error", %{conn: conn} do
@@ -403,8 +403,8 @@ defmodule E2eWeb.AdminLiveTest do
         })
 
       assert html =~ "can&#39;t be blank"
-      assert html =~ ~r/data-scope="file-upload"/
-      assert html =~ ~r/data-part="error"/
+      assert html =~ "data-file-upload-root"
+      assert html =~ "data-file-upload-error"
     end
 
     test "used empty avatar error survives sibling name validation after submit", %{conn: conn} do
@@ -444,7 +444,7 @@ defmodule E2eWeb.AdminLiveTest do
         })
 
       assert html =~ "can&#39;t be blank"
-      assert html =~ ~r/data-scope="file-upload"|data-part="error"/
+      assert html =~ ~r/data-file-upload-root|data-file-upload-error/
     end
 
     test "select and combobox values survive sibling field validation", %{conn: conn} do
@@ -470,10 +470,10 @@ defmodule E2eWeb.AdminLiveTest do
       html = render_change(form_live, "validate", %{"admin" => attrs})
 
       assert html =~
-               ~r/<input\b(?=[^>]*\bname="admin\[country\]")(?=[^>]*\bvalue="fra")[^>]*\bdata-part="value-input"/
+               ~r/<select\b(?=[^>]*\bname="admin\[country\]")[^>]*\bdata-select-hidden-select/
 
       assert html =~
-               ~r/<input\b(?=[^>]*\bname="admin\[currency\]")(?=[^>]*\bvalue="eur")[^>]*\bdata-part="hidden-input"/
+               ~r/<input\b(?=[^>]*\bname="admin\[currency\]")(?=[^>]*\bvalue="eur")[^>]*\bdata-combobox-hidden-input/
 
       refute html =~ "can&#39;t be blank"
     end
@@ -483,41 +483,39 @@ defmodule E2eWeb.AdminLiveTest do
       html = render(form_live)
 
       assert html =~
-               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="admin\[country\]")[^>]*\bdata-part="value-input"/
+               ~r/<select\b(?=[^>]*\bname="admin\[country\]")[^>]*\bdata-select-hidden-select/
 
       assert html =~
-               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="admin\[currency\]")[^>]*\bdata-part="hidden-input"/
+               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="admin\[currency\]")[^>]*\bdata-combobox-hidden-input/
 
       assert html =~ ~S|data-submit-name="admin[tags][]"|
       assert html =~ ~S|data-submit-name="admin[signature][]"|
       refute html =~ ~S|name="admin[_unused_tags]"|
       refute html =~ ~S|name="admin[_unused_signature]"|
 
-      refute html =~
+      assert html =~
                ~r/<input\b(?=[^>]*\bdata-empty)(?=[^>]*\bname="admin\[tags\]\[\]")/
 
-      refute html =~
+      assert html =~
                ~r/<input\b(?=[^>]*\bdata-empty)(?=[^>]*\bname="admin\[signature\]\[\]")/
 
       refute html =~
                ~r/<input\b(?=[^>]*\btype="hidden")(?=[^>]*\bname="admin\[(country|currency)\]")/
 
       assert html =~
-               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="admin\[level\]")[^>]*\bdata-part="value-input"/
+               ~r/<input\b(?=[^>]*\btype="number")(?=[^>]*\bname="admin\[level\]")[^>]*\bdata-number-input-hidden-input/
 
       refute html =~
                ~r/<input\b(?=[^>]*\btype="hidden")(?=[^>]*\bname="admin\[level\]")/
 
       assert html =~
-               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="admin\[title\]")[^>]*\bdata-part="form-value"/
+               ~r/<input\b(?=[^>]*\btype="text")(?=[^>]*\bname="admin\[title\]")[^>]*\bdata-editable-input/
 
       refute html =~
                ~r/<input\b(?=[^>]*\btype="hidden")(?=[^>]*\bname="admin\[title\]")/
 
-      assert html =~ ~S|data-submit-name="admin[pin][]"|
-
-      refute html =~
-               ~r/<input\b(?=[^>]*\bdata-part="array-input")(?=[^>]*\bname="admin\[pin\]\[\]")/
+      assert html =~
+               ~r/<input\b(?=[^>]*\bname="admin\[pin\]")[^>]*\bdata-pin-input-hidden-input/
 
       refute html =~ "Heading angle"
       refute html =~ ~S|data-submit-name="admin[heading_angle]"|
@@ -557,7 +555,7 @@ defmodule E2eWeb.AdminLiveTest do
         })
 
       refute html =~ "can&#39;t be blank"
-      refute html =~ ~S|data-part="error"|
+      refute html =~ ~r/\sdata-(?!flash)[a-z0-9-]+-error(?:\s|>|=)/
     end
 
     test "radio level stays unused when only name is validated", %{conn: conn} do
@@ -636,7 +634,7 @@ defmodule E2eWeb.AdminLiveTest do
             "password" => "",
             "notifications" => "false",
             "role" => "",
-            "pin" => [""],
+            "pin" => "",
             "title" => "",
             "accent_color" => "",
             "heading_angle" => "",
@@ -658,8 +656,8 @@ defmodule E2eWeb.AdminLiveTest do
         })
 
       assert html =~ "can&#39;t be blank"
-      assert html =~ ~r/<div[^>]*data-scope="pin-input"[^>]*data-part="error"/
-      assert html =~ ~S|data-submit-name="admin[pin][]"|
+      assert html =~ "data-pin-input-error"
+      assert html =~ ~r/name="admin\[pin\]"/
     end
 
     test "invalid save re-renders with validate action and errors for used fields", %{conn: conn} do
@@ -721,7 +719,7 @@ defmodule E2eWeb.AdminLiveTest do
         })
 
       refute html =~ "Admin created successfully"
-      assert html =~ ~r/data-scope="file-upload"[^>]*data-part="error"|data-part="error"/
+      assert html =~ "data-file-upload-error"
       assert html =~ "can&#39;t be blank"
       assert html =~ ~S|data-field-used="true"|
     end

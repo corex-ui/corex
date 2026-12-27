@@ -1,246 +1,505 @@
 import {
   createStore
-} from "./chunks/chunk-QSONVEW6.mjs";
+} from "./chunks/chunk-BFSVUAUG.mjs";
 import {
   getPlacement,
-  getPlacementSide,
+  getPlacementDetails,
   getPlacementStyles
-} from "./chunks/chunk-YKCP6S4O.mjs";
+} from "./chunks/chunk-PL3R4V7E.mjs";
 import {
   readPositioningOptions
-} from "./chunks/chunk-4JF6I36R.mjs";
+} from "./chunks/chunk-6XBXV72O.mjs";
+import "./chunks/chunk-YDKKHXY5.mjs";
+import "./chunks/chunk-PQ7TNQFE.mjs";
 import {
+  getOverflowAncestors
+} from "./chunks/chunk-CP6JUCUQ.mjs";
+import {
+  isFocusRestoredByWindow,
   isFocusVisible,
   trackFocusVisible
-} from "./chunks/chunk-CPYFNSV2.mjs";
+} from "./chunks/chunk-Q3U7LV3R.mjs";
 import {
-  idMatches,
-  readPayloadId
-} from "./chunks/chunk-EAQ6WQNO.mjs";
+  resizeObserverBorderBox
+} from "./chunks/chunk-WHJHXKLB.mjs";
 import {
+  AnimationFrame,
   Component,
+  Timeout,
   VanillaMachine,
   addDomEvent,
+  addGlobalEvent,
   canPushEvent,
+  containsPoint,
   createAnatomy,
   createGuards,
   createMachine,
-  createZagLiveHook,
   dataAttr,
   ensureProps,
+  escapeSelectorValue,
   getBoolean,
-  getByOwnerId,
-  getDir,
+  getConvexHull,
+  getDocument,
+  getEventTarget,
   getNumber,
-  getOverflowAncestors,
+  getPopupActivationDirection,
+  getRectPolygon,
   getString,
+  getWindow,
   isComposingEvent,
   isFunction,
   isLeftClick,
-  queryAll
-} from "./chunks/chunk-JPQZXVRQ.mjs";
+  isPointInPolygon,
+  partSelector,
+  raf,
+  waitForAnimationEnd,
+  withSpecIds,
+  zagHook
+} from "./chunks/chunk-RBNUBLEI.mjs";
 
-// ../node_modules/.pnpm/@zag-js+tooltip@1.43.3/node_modules/@zag-js/tooltip/dist/tooltip.anatomy.mjs
-var anatomy = createAnatomy("tooltip").parts("trigger", "arrow", "arrowTip", "positioner", "content");
+// ../node_modules/.pnpm/@zag-js+tooltip@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tooltip/dist/tooltip.anatomy.mjs
+var anatomy = createAnatomy("tooltip").parts("trigger", "arrow", "arrowTip", "positioner", "viewport", "content");
 var parts = anatomy.build();
 
-// ../node_modules/.pnpm/@zag-js+tooltip@1.43.3/node_modules/@zag-js/tooltip/dist/tooltip.dom.mjs
+// ../node_modules/.pnpm/@zag-js+tooltip@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tooltip/dist/tooltip.dom.mjs
 var getTriggerId = (scope, value) => {
   const customId = scope.ids?.trigger;
   if (customId != null) return isFunction(customId) ? customId(value) : customId;
-  return value ? `tooltip:${scope.id}:trigger:${value}` : `tooltip:${scope.id}:trigger`;
+  return value ? `${scope.id}:trigger:${value}` : `${scope.id}:trigger`;
 };
-var getContentId = (scope) => scope.ids?.content ?? `tooltip:${scope.id}:content`;
-var getArrowId = (scope) => scope.ids?.arrow ?? `tooltip:${scope.id}:arrow`;
-var getPositionerId = (scope) => scope.ids?.positioner ?? `tooltip:${scope.id}:popper`;
-var getTriggerEl = (scope) => scope.getById(getTriggerId(scope));
-var getPositionerEl = (scope) => scope.getById(getPositionerId(scope));
-var getTriggerEls = (scope) => queryAll(scope.getRootNode(), `[data-scope="tooltip"][data-part="trigger"]${getByOwnerId(scope.id)}`);
-var getActiveTriggerEl = (scope, value) => {
-  if (value == null) {
-    return getTriggerEl(scope) ?? getTriggerEls(scope)[0];
-  }
-  return scope.getById(getTriggerId(scope, value));
+var getContentId = (scope, value) => {
+  const id = scope.ids?.content ?? `${scope.id}:content`;
+  return value != null ? `${id}:${value}` : id;
+};
+var getContentEl = (scope, value) => {
+  const selector = scope.selector(parts.content);
+  if (value == null) return scope.query(selector);
+  return scope.query(`${selector}[data-value="${escapeSelectorValue(value)}"]`) ?? scope.query(`${selector}:not([data-value])`);
+};
+var getViewportEl = (scope) => scope.query(scope.selector(parts.viewport));
+var getPopupEl = (scope, value) => getViewportEl(scope) ?? getContentEl(scope, value);
+var getPositionerEl = (scope) => scope.query(scope.selector(parts.positioner));
+var getArrowEl = (scope) => scope.query(scope.selector(parts.arrow));
+var getTriggerEls = (scope) => scope.queryAll(scope.selector(parts.trigger));
+var getTriggerEl = (scope, value) => {
+  if (value == null) return getTriggerEls(scope)[0] ?? null;
+  return scope.query(`${scope.selector(parts.trigger)}[data-value="${escapeSelectorValue(value)}"]`);
 };
 
-// ../node_modules/.pnpm/@zag-js+tooltip@1.43.3/node_modules/@zag-js/tooltip/dist/tooltip.store.mjs
+// ../node_modules/.pnpm/@zag-js+tooltip@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tooltip/dist/tooltip.store.mjs
+var SKIP_DELAY_WINDOW = 400;
 var store = createStore({
   id: null,
   prevId: null,
-  instant: false
+  instant: false,
+  closedAt: 0
 });
+var isWarm = () => store.get("id") !== null || Date.now() - store.get("closedAt") < SKIP_DELAY_WINDOW;
 
-// ../node_modules/.pnpm/@zag-js+tooltip@1.43.3/node_modules/@zag-js/tooltip/dist/tooltip.connect.mjs
+// ../node_modules/.pnpm/@zag-js+tooltip@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tooltip/dist/tooltip.style.mjs
+function getViewportSizeStyle(size) {
+  if (!size) return {};
+  return {
+    "--viewport-width": `${size.width}px`,
+    "--viewport-height": `${size.height}px`,
+    width: "var(--viewport-width)",
+    height: "var(--viewport-height)"
+  };
+}
+function getViewportStyle(side) {
+  return {
+    position: "absolute",
+    width: "var(--viewport-width)",
+    height: "var(--viewport-height)",
+    top: side === "top" ? void 0 : "0px",
+    bottom: side === "top" ? "0px" : void 0,
+    left: side === "left" ? void 0 : "0px",
+    right: side === "left" ? "0px" : void 0
+  };
+}
+
+// ../node_modules/.pnpm/@zag-js+tooltip@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tooltip/dist/tooltip.connect.mjs
 function connect(service, normalize) {
   const { state, context, send, scope, prop, event: _event } = service;
   const id = prop("id");
-  const hasAriaLabel = !!prop("aria-label");
   const open = state.matches("open", "closing");
   const triggerValue = context.get("triggerValue");
   const currentPlacement = context.get("currentPlacement");
-  const currentPlacementSide = currentPlacement ? getPlacementSide(currentPlacement) : void 0;
-  const contentId = getContentId(scope);
+  const { side: currentPlacementSide, align: currentPlacementAlign } = getPlacementDetails(currentPlacement);
+  const activationDirection = context.get("activationDirection");
+  const transitioning = context.get("transitioning");
+  const viewportRendered = context.get("viewportRendered");
   const disabled = prop("disabled");
   const popperStyles = getPlacementStyles({
     ...prop("positioning"),
     placement: currentPlacement
   });
+  function getTriggerState(props = {}) {
+    const { value } = props;
+    const current = value == null ? false : triggerValue === value;
+    return {
+      value,
+      current,
+      open: value == null ? open : open && current
+    };
+  }
+  const isCurrentTooltip = store.get("id") === id;
+  const isPrevTooltip = store.get("prevId") === id;
+  const instant = !!store.get("instant") && (open && isCurrentTooltip || isPrevTooltip);
+  function getContentState(props = {}) {
+    const { value } = props;
+    return {
+      open: value == null ? open : triggerValue === value,
+      instant,
+      placement: currentPlacement,
+      side: currentPlacementSide,
+      align: currentPlacementAlign,
+      activationDirection
+    };
+  }
+  function getViewportState() {
+    return {
+      open,
+      instant,
+      side: currentPlacementSide,
+      align: currentPlacementAlign,
+      activationDirection,
+      transitioning
+    };
+  }
+  const popupPointerProps = {
+    onPointerEnter() {
+      send({ type: "CONTENT_POINTER_MOVE" });
+    },
+    style: { pointerEvents: prop("interactive") ? "auto" : "none" }
+  };
   return {
     open,
-    setOpen(nextOpen) {
-      const open2 = state.matches("open", "closing");
-      if (open2 === nextOpen) return;
-      send({ type: nextOpen ? "open" : "close" });
+    setOpen(nextOpen, reason = "script") {
+      send({
+        type: nextOpen ? "OPEN" : "CLOSE",
+        src: reason,
+        replaces: "open"
+      });
     },
     triggerValue,
+    activationDirection,
+    getContentValues() {
+      const previousValue = context.get("previousTriggerValue");
+      const values = [];
+      if (previousValue != null && previousValue !== triggerValue) values.push(previousValue);
+      if (triggerValue != null) values.push(triggerValue);
+      return values;
+    },
     setTriggerValue(value) {
-      send({ type: "triggerValue.set", value: value ?? void 0 });
+      send({
+        type: "TRIGGER_VALUE.SET",
+        value: value ?? void 0
+      });
     },
     reposition(options = {}) {
-      send({ type: "positioning.set", options });
+      send({
+        type: "POSITIONING.SET",
+        options
+      });
     },
+    getTriggerState,
     getTriggerProps(props = {}) {
       const { value } = props;
-      const current = value == null ? false : triggerValue === value;
+      const { current } = getTriggerState(props);
       const triggerId = getTriggerId(scope, value);
       return normalize.button({
-        ...parts.trigger.attrs,
+        ...parts.trigger.attrs(scope.id),
         id: triggerId,
-        "data-ownedby": scope.id,
         "data-value": value,
         "data-current": dataAttr(current),
         dir: prop("dir"),
         "data-expanded": dataAttr(open),
         "data-state": open ? "open" : "closed",
-        "aria-describedby": open ? contentId : void 0,
+        "aria-describedby": open ? getContentId(scope, viewportRendered ? value : null) : void 0,
         onClick(event) {
           if (event.defaultPrevented) return;
           if (disabled) return;
           if (!prop("closeOnClick")) return;
-          const shouldSwitch = open && value != null && !current;
-          send({ type: shouldSwitch ? "triggerValue.set" : "close", src: "trigger.click", value, triggerId });
+          send({
+            type: open && value != null && !current ? "TRIGGER_VALUE.SET" : "CLOSE",
+            src: "trigger-click",
+            value,
+            triggerId
+          });
         },
         onFocus(event) {
           if (event.defaultPrevented) return;
           if (disabled) return;
-          if (!isFocusVisible()) return;
-          const shouldSwitch = open && value != null && !current;
-          send({ type: shouldSwitch ? "triggerValue.set" : "open", src: "trigger.focus", value, triggerId });
+          if (!isFocusVisible() || isFocusRestoredByWindow()) return;
+          send({
+            type: open && value != null && !current ? "TRIGGER_VALUE.SET" : "OPEN",
+            src: "trigger-focus",
+            value,
+            triggerId
+          });
         },
         onBlur(event) {
           if (event.defaultPrevented) return;
           if (disabled) return;
           if (id !== store.get("id")) return;
-          const activeEl = event.relatedTarget ?? scope.getDoc().activeElement;
-          const focusedAnotherTrigger = activeEl?.closest(getByOwnerId(scope.id)) != null;
-          if (!focusedAnotherTrigger) {
-            send({ type: "close", src: "trigger.blur", value, triggerId });
-          }
+          if (!((event.relatedTarget ?? scope.getDoc().activeElement)?.closest(`[${parts.trigger.attr}="${escapeSelectorValue(scope.id)}"]`) != null)) send({
+            type: "CLOSE",
+            src: "trigger-blur",
+            value,
+            triggerId
+          });
         },
         onPointerDown(event) {
           if (event.defaultPrevented) return;
           if (disabled) return;
           if (!isLeftClick(event)) return;
-          if (!prop("closeOnPointerDown")) return;
-          if (id === store.get("id")) {
-            send({ type: "close", src: "trigger.pointerdown", value, triggerId });
-          }
+          if (!prop("closeOnClick")) return;
+          send({
+            type: "CLOSE",
+            src: "trigger-click",
+            value,
+            triggerId
+          });
         },
         onPointerMove(event) {
           if (event.defaultPrevented) return;
           if (disabled) return;
           if (event.pointerType === "touch") return;
-          const shouldSwitch = open && value != null && !current;
-          send({ type: shouldSwitch ? "triggerValue.set" : "pointer.move", value, triggerId });
+          send({
+            type: open && value != null && !current ? "TRIGGER_VALUE.SET" : "POINTER_MOVE",
+            value,
+            triggerId,
+            src: "trigger-hover"
+          });
         },
         onPointerOver(event) {
           if (event.defaultPrevented) return;
           if (disabled) return;
           if (event.pointerType === "touch") return;
-          send({ type: "pointer.move", value, triggerId });
+          send({
+            type: "POINTER_MOVE",
+            value,
+            triggerId,
+            src: "trigger-hover"
+          });
         },
         onPointerLeave() {
-          if (disabled) return;
-          send({ type: "pointer.leave" });
+          send({
+            type: "POINTER_LEAVE",
+            src: "trigger-hover"
+          });
         },
         onPointerCancel() {
-          if (disabled) return;
-          send({ type: "pointer.leave" });
+          send({
+            type: "POINTER_LEAVE",
+            src: "trigger-hover"
+          });
         }
       });
     },
     getArrowProps() {
       return normalize.element({
-        id: getArrowId(scope),
-        ...parts.arrow.attrs,
+        ...parts.arrow.attrs(scope.id),
         dir: prop("dir"),
+        hidden: viewportRendered ? !open : void 0,
+        "data-state": open ? "open" : "closed",
         style: popperStyles.arrow
       });
     },
     getArrowTipProps() {
       return normalize.element({
-        ...parts.arrowTip.attrs,
+        ...parts.arrowTip.attrs(scope.id),
         dir: prop("dir"),
         style: popperStyles.arrowTip
       });
     },
     getPositionerProps() {
       return normalize.element({
-        id: getPositionerId(scope),
-        ...parts.positioner.attrs,
+        ...parts.positioner.attrs(scope.id),
         dir: prop("dir"),
-        style: popperStyles.floating
+        "data-transitioning": dataAttr(transitioning),
+        style: {
+          ...popperStyles.floating,
+          ...getViewportSizeStyle(viewportRendered ? context.get("viewportSize") : null)
+        }
       });
     },
-    getContentProps() {
-      const isCurrentTooltip = store.get("id") === id;
-      const isPrevTooltip = store.get("prevId") === id;
-      const instant = store.get("instant") && (open && isCurrentTooltip || isPrevTooltip);
+    getViewportState,
+    getViewportProps() {
+      const viewportState = getViewportState();
       return normalize.element({
-        ...parts.content.attrs,
+        ...parts.viewport.attrs(scope.id),
         dir: prop("dir"),
-        hidden: !open,
-        "data-state": open ? "open" : "closed",
-        "data-instant": dataAttr(instant),
-        role: hasAriaLabel ? void 0 : "tooltip",
-        id: hasAriaLabel ? void 0 : contentId,
-        "data-placement": currentPlacement,
-        "data-side": currentPlacementSide,
-        onPointerEnter() {
-          send({ type: "content.pointer.move" });
-        },
-        onPointerLeave() {
-          send({ type: "content.pointer.leave" });
-        },
+        hidden: !viewportState.open,
+        "data-state": viewportState.open ? "open" : "closed",
+        "data-instant": dataAttr(viewportState.instant),
+        "data-side": viewportState.side,
+        "data-align": viewportState.align,
+        "data-activation-direction": viewportState.activationDirection ?? void 0,
+        "data-transitioning": dataAttr(viewportState.transitioning),
+        onPointerEnter: popupPointerProps.onPointerEnter,
         style: {
-          pointerEvents: prop("interactive") ? "auto" : "none"
+          ...popupPointerProps.style,
+          ...getViewportStyle(viewportState.side)
         }
+      });
+    },
+    getContentState,
+    getContentProps(props = {}) {
+      const { value } = props;
+      const contentState = getContentState(props);
+      return normalize.element({
+        ...parts.content.attrs(scope.id),
+        dir: prop("dir"),
+        hidden: !contentState.open,
+        "data-value": value,
+        "data-state": contentState.open ? "open" : "closed",
+        "data-instant": dataAttr(contentState.instant),
+        role: "tooltip",
+        id: getContentId(scope, value),
+        "data-placement": contentState.placement,
+        "data-side": contentState.side,
+        "data-align": contentState.align,
+        "data-activation-direction": contentState.activationDirection ?? void 0,
+        ...viewportRendered ? { style: popupPointerProps.style } : popupPointerProps
       });
     }
   };
 }
 
-// ../node_modules/.pnpm/@zag-js+tooltip@1.43.3/node_modules/@zag-js/tooltip/dist/tooltip.machine.mjs
+// ../node_modules/.pnpm/@zag-js+dom-query@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/dom-query/dist/safe-area/safe-area.mjs
+function trackSafeArea(options) {
+  const { getTriggerEl: getTriggerEl2, getContentEl: getContentEl2, padding = 8, travelTimeout, openedByPointer, isTargetInside, onEnter, onLeave, defer } = options;
+  const cleanups = [];
+  const setup = () => {
+    const triggerEl = getTriggerEl2();
+    if (!triggerEl) return;
+    const win = getWindow(triggerEl);
+    const doc = getDocument(triggerEl);
+    const frame = AnimationFrame.create();
+    const timer = Timeout.create();
+    const state = {
+      phase: openedByPointer?.() ? "inside" : "unengaged",
+      exitPoint: null
+    };
+    function send(input) {
+      switch (input.type) {
+        case "MOVE": {
+          const region = getRegion(input.point, input.target);
+          if (region === "inside") {
+            state.exitPoint = input.point;
+            return setPhase("inside");
+          }
+          if (state.phase === "unengaged") return;
+          if (region === "corridor") {
+            if (state.phase !== "traversing") setPhase("traversing");
+            return;
+          }
+          return setPhase("departed");
+        }
+        case "LEAVE":
+          if (state.phase === "unengaged") return;
+          return setPhase("departed");
+        case "TIMEOUT":
+          if (state.phase !== "traversing") return;
+          return setPhase("departed");
+      }
+    }
+    function setPhase(next) {
+      const prev = state.phase;
+      if (next === prev) return;
+      state.phase = next;
+      if (prev === "traversing") timer.cancel();
+      if (next === "traversing" && travelTimeout != null) timer.start(travelTimeout, () => send({ type: "TIMEOUT" }));
+      if (next === "departed") onLeave?.();
+      else if (prev === "departed") onEnter?.();
+    }
+    function getRect(el) {
+      if (!el?.isConnected) return null;
+      const { x, y, width, height } = el.getBoundingClientRect();
+      const rect = {
+        x,
+        y,
+        width,
+        height
+      };
+      return isMeasuredRect(rect) ? rect : null;
+    }
+    function getRegion(point, target) {
+      const triggerRect = getRect(getTriggerEl2());
+      const contentRect = getRect(getContentEl2());
+      if (!triggerRect || !contentRect) return "outside";
+      if (containsPoint(triggerRect, point, padding)) return "inside";
+      if (containsPoint(contentRect, point, padding) || isTargetInside?.(target)) return "inside";
+      if (!state.exitPoint) return "outside";
+      const corridor = getSafeAreaPolygon({
+        exitPoint: state.exitPoint,
+        contentRect,
+        padding
+      });
+      return isPointInPolygon(corridor, point) ? "corridor" : "outside";
+    }
+    let pending = null;
+    cleanups.push(addGlobalEvent(win, "pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+      pending = {
+        point: {
+          x: event.clientX,
+          y: event.clientY
+        },
+        target: getEventTarget(event)
+      };
+      frame.request(() => {
+        if (pending) send({
+          type: "MOVE",
+          ...pending
+        });
+      });
+    }, { passive: true }), addGlobalEvent(doc.documentElement, "pointerleave", () => send({ type: "LEAVE" })), frame.cleanup, timer.cancel);
+  };
+  cleanups.push(defer ? raf(setup) : (setup(), void 0));
+  return () => {
+    cleanups.forEach((fn) => fn?.());
+  };
+}
+function isMeasuredRect(rect) {
+  if (!rect) return false;
+  const { x, y, width, height } = rect;
+  if (![
+    x,
+    y,
+    width,
+    height
+  ].every(Number.isFinite)) return false;
+  return width > 0 && height > 0;
+}
+function getSafeAreaPolygon(options) {
+  const { exitPoint, contentRect, padding = 8 } = options;
+  if (!isMeasuredRect(contentRect)) return [];
+  const base = getRectPolygon({
+    ...exitPoint,
+    width: 0,
+    height: 0
+  }, padding);
+  return getConvexHull(base.concat(getRectPolygon(contentRect, padding)));
+}
+
+// ../node_modules/.pnpm/@zag-js+tooltip@2.0.0-next.7_@internationalized+date@3.12.1/node_modules/@zag-js/tooltip/dist/tooltip.machine.mjs
 var { and, not } = createGuards();
 var machine = createMachine({
   initialState: ({ prop }) => {
-    const open = prop("open") || prop("defaultOpen");
-    return open ? "open" : "closed";
+    return prop("open") || prop("defaultOpen") ? "open" : "closed";
   },
   props({ props }) {
     ensureProps(props, ["id"]);
-    const closeOnClick = props.closeOnClick ?? true;
-    const closeOnPointerDown = props.closeOnPointerDown ?? closeOnClick;
     return {
       openDelay: 400,
       closeDelay: 150,
-      closeOnEscape: true,
-      interactive: false,
-      closeOnScroll: true,
+      closeOnClick: true,
+      interactive: true,
       disabled: false,
       ...props,
-      closeOnPointerDown,
-      closeOnClick,
       positioning: {
         placement: "bottom",
         ...props.positioning
@@ -248,19 +507,32 @@ var machine = createMachine({
     };
   },
   effects: ["trackFocusVisible", "trackStore"],
+  exit: ["clearGlobalId", "endTriggerSwitch"],
   context: ({ bindable, prop, scope }) => ({
     currentPlacement: bindable(() => ({ defaultValue: void 0 })),
     hasPointerMoveOpened: bindable(() => ({ defaultValue: null })),
+    isPointer: bindable(() => ({ defaultValue: false })),
     triggerValue: bindable(() => ({
       defaultValue: prop("defaultTriggerValue") ?? null,
       value: prop("triggerValue"),
       onChange(value) {
         const onTriggerValueChange = prop("onTriggerValueChange");
         if (!onTriggerValueChange) return;
-        const triggerElement = getActiveTriggerEl(scope, value);
-        onTriggerValueChange({ value, triggerElement });
+        onTriggerValueChange({
+          value,
+          triggerElement: getTriggerEl(scope, value)
+        });
       }
-    }))
+    })),
+    activationDirection: bindable(() => ({ defaultValue: null })),
+    previousTriggerValue: bindable(() => ({ defaultValue: null })),
+    transitioning: bindable(() => ({ defaultValue: false })),
+    viewportRendered: bindable(() => ({ defaultValue: false })),
+    viewportSize: bindable(() => ({ defaultValue: null }))
+  }),
+  refs: () => ({
+    cancelTriggerSwitch: null,
+    awaitingViewportSize: false
   }),
   watch({ track, action, prop }) {
     track([() => prop("disabled")], () => {
@@ -274,236 +546,305 @@ var machine = createMachine({
     });
   },
   on: {
-    "triggerValue.set": {
-      actions: ["setTriggerValue", "repositionImmediate"]
-    }
+    "TRIGGER_VALUE.SET": { actions: ["setTriggerValue", "repositionImmediate"] },
+    "TRIGGER_SWITCH.END": { actions: ["endTriggerSwitch"] }
   },
   states: {
     closed: {
-      entry: ["clearGlobalId"],
+      entry: [
+        "clearGlobalId",
+        "clearIsPointer",
+        "endTriggerSwitch",
+        "clearActivationDirection"
+      ],
       on: {
-        "controlled.open": {
-          target: "open"
-        },
-        open: [
-          {
-            guard: "isOpenControlled",
-            actions: ["setTriggerValue", "invokeOnOpen"]
-          },
-          {
-            target: "open",
-            actions: ["setTriggerValue", "invokeOnOpen"]
-          }
-        ],
-        "pointer.leave": {
-          actions: ["clearPointerMoveOpened"]
-        },
-        "pointer.move": [
-          {
-            guard: and("noVisibleTooltip", not("hasPointerMoveOpened")),
-            target: "opening",
-            actions: ["setTriggerValue"]
-          },
-          {
-            guard: not("hasPointerMoveOpened"),
-            target: "open",
-            actions: ["setPointerMoveOpened", "invokeOnOpen", "setTriggerValue"]
-          }
-        ]
+        "CONTROLLED.OPEN": { target: "open" },
+        OPEN: [{
+          guard: "isOpenControlled",
+          actions: ["setTriggerValue", "invokeOnOpen"]
+        }, {
+          target: "open",
+          actions: ["setTriggerValue", "invokeOnOpen"]
+        }],
+        POINTER_LEAVE: { actions: ["clearPointerMoveOpened"] },
+        POINTER_MOVE: [{
+          guard: and(not("isWarm"), not("hasPointerMoveOpened")),
+          target: "opening",
+          actions: [
+            "setTriggerValue",
+            "setPointerMoveOpened",
+            "setIsPointer"
+          ]
+        }, {
+          guard: not("hasPointerMoveOpened"),
+          target: "open",
+          actions: [
+            "setPointerMoveOpened",
+            "setIsPointer",
+            "invokeOnOpen",
+            "setTriggerValue"
+          ]
+        }]
       }
     },
     opening: {
-      effects: ["trackScroll", "trackPointerlockChange", "waitForOpenDelay"],
+      effects: [
+        "trackScroll",
+        "trackPointerlockChange",
+        "waitForOpenDelay"
+      ],
       on: {
-        "after.openDelay": [
+        OPEN_DELAY: [{
+          guard: "isOpenControlled",
+          actions: [
+            "setPointerMoveOpened",
+            "setIsPointer",
+            "invokeOnOpen"
+          ]
+        }, {
+          target: "open",
+          actions: [
+            "setPointerMoveOpened",
+            "setIsPointer",
+            "invokeOnOpen"
+          ]
+        }],
+        "CONTROLLED.OPEN": { target: "open" },
+        "CONTROLLED.CLOSE": { target: "closed" },
+        OPEN: [{
+          guard: "isOpenControlled",
+          actions: ["setTriggerValue", "invokeOnOpen"]
+        }, {
+          target: "open",
+          actions: ["setTriggerValue", "invokeOnOpen"]
+        }],
+        POINTER_LEAVE: [
           {
-            guard: "isOpenControlled",
-            actions: ["setPointerMoveOpened", "invokeOnOpen"]
+            guard: "isDisabled",
+            actions: ["clearPointerMoveOpened"]
           },
           {
-            target: "open",
-            actions: ["setPointerMoveOpened", "invokeOnOpen"]
-          }
-        ],
-        "controlled.open": {
-          target: "open"
-        },
-        "controlled.close": {
-          target: "closed"
-        },
-        open: [
-          {
             guard: "isOpenControlled",
-            actions: ["setTriggerValue", "invokeOnOpen"]
-          },
-          {
-            target: "open",
-            actions: ["setTriggerValue", "invokeOnOpen"]
-          }
-        ],
-        "pointer.leave": [
-          {
-            guard: "isOpenControlled",
-            // We trigger toggleVisibility manually since the `ctx.open` has not changed yet (at this point)
-            actions: ["clearPointerMoveOpened", "invokeOnClose", "toggleVisibility"]
+            actions: [
+              "clearPointerMoveOpened",
+              "invokeOnClose",
+              "toggleVisibility"
+            ]
           },
           {
             target: "closed",
             actions: ["clearPointerMoveOpened", "invokeOnClose"]
           }
         ],
-        close: [
-          {
-            guard: "isOpenControlled",
-            // We trigger toggleVisibility manually since the `ctx.open` has not changed yet (at this point)
-            actions: ["invokeOnClose", "toggleVisibility"]
-          },
-          {
-            target: "closed",
-            actions: ["invokeOnClose"]
-          }
-        ]
+        CLOSE: [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnClose", "toggleVisibility"]
+        }, {
+          target: "closed",
+          actions: ["invokeOnClose"]
+        }]
       }
     },
     open: {
-      effects: ["trackEscapeKey", "trackScroll", "trackPointerlockChange", "trackPositioning"],
+      effects: [
+        "trackEscapeKey",
+        "trackScroll",
+        "trackPointerlockChange",
+        "trackPositioning",
+        "trackViewportSize",
+        "trackSafeArea"
+      ],
       entry: ["setGlobalId"],
       on: {
-        "controlled.close": {
-          target: "closed"
-        },
-        close: [
+        "CONTROLLED.CLOSE": { target: "closed" },
+        CLOSE: [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnClose"]
+        }, {
+          target: "closed",
+          actions: ["invokeOnClose"]
+        }],
+        POINTER_LEAVE: [
           {
-            guard: "isOpenControlled",
-            actions: ["invokeOnClose"]
+            guard: "isDisabled",
+            actions: ["clearPointerMoveOpened"]
           },
           {
-            target: "closed",
-            actions: ["invokeOnClose"]
-          }
-        ],
-        "pointer.leave": [
-          {
-            guard: "isVisible",
+            guard: and(not("isInteractive"), "isVisible"),
             target: "closing",
             actions: ["clearPointerMoveOpened"]
           },
-          // == group ==
           {
-            guard: "isOpenControlled",
+            guard: and(not("isInteractive"), "isOpenControlled"),
             actions: ["clearPointerMoveOpened", "invokeOnClose"]
           },
           {
+            guard: not("isInteractive"),
             target: "closed",
             actions: ["clearPointerMoveOpened", "invokeOnClose"]
           }
         ],
-        "content.pointer.leave": {
-          guard: "isInteractive",
-          target: "closing"
-        },
-        "positioning.set": {
-          actions: ["reposition"]
-        },
-        "triggerValue.set": {
-          // Transition to closing (which cleans up trackPositioning) then immediately back to open
-          // This re-creates the positioning effect with the new trigger
+        "SAFE_AREA.EXIT": {
           target: "closing",
-          actions: ["setTriggerValue", "immediateReopen"]
+          actions: ["clearPointerMoveOpened"]
+        },
+        "POSITIONING.SET": { actions: ["reposition"] },
+        "TRIGGER_VALUE.SET": {
+          target: "closing",
+          actions: [
+            "setActivationDirection",
+            "setPreviousTriggerValue",
+            "setTriggerValue",
+            "startTriggerSwitch",
+            "immediateReopen"
+          ]
         }
       }
     },
     closing: {
-      effects: ["trackPositioning", "waitForCloseDelay"],
+      effects: [
+        "trackPositioning",
+        "trackViewportSize",
+        "waitForCloseDelay"
+      ],
       on: {
-        "after.closeDelay": [
+        CLOSE_DELAY: [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnClose"]
+        }, {
+          target: "closed",
+          actions: ["invokeOnClose"]
+        }],
+        "CONTROLLED.CLOSE": { target: "closed" },
+        "CONTROLLED.OPEN": { target: "open" },
+        CLOSE: [{
+          guard: "isOpenControlled",
+          actions: ["invokeOnClose"]
+        }, {
+          target: "closed",
+          actions: ["invokeOnClose"]
+        }],
+        POINTER_MOVE: [
           {
-            guard: "isOpenControlled",
-            actions: ["invokeOnClose"]
+            guard: and("isOpenControlled", "isNewTriggerValue"),
+            actions: [
+              "setPointerMoveOpened",
+              "setIsPointer",
+              "setActivationDirection",
+              "setPreviousTriggerValue",
+              "setTriggerValue",
+              "startTriggerSwitch",
+              "invokeOnOpen",
+              "toggleVisibility"
+            ]
           },
           {
-            target: "closed",
-            actions: ["invokeOnClose"]
-          }
-        ],
-        "controlled.close": {
-          target: "closed"
-        },
-        "controlled.open": {
-          target: "open"
-        },
-        close: [
-          {
             guard: "isOpenControlled",
-            actions: ["invokeOnClose"]
+            actions: [
+              "setPointerMoveOpened",
+              "setIsPointer",
+              "setTriggerValue",
+              "invokeOnOpen",
+              "toggleVisibility"
+            ]
           },
           {
-            target: "closed",
-            actions: ["invokeOnClose"]
-          }
-        ],
-        "pointer.move": [
-          {
-            guard: "isOpenControlled",
-            // We trigger toggleVisibility manually since the `ctx.open` has not changed yet (at this point)
-            actions: ["setPointerMoveOpened", "setTriggerValue", "invokeOnOpen", "toggleVisibility"]
+            guard: "isNewTriggerValue",
+            target: "open",
+            actions: [
+              "setPointerMoveOpened",
+              "setIsPointer",
+              "setActivationDirection",
+              "setPreviousTriggerValue",
+              "setTriggerValue",
+              "startTriggerSwitch",
+              "invokeOnOpen"
+            ]
           },
           {
             target: "open",
-            actions: ["setPointerMoveOpened", "setTriggerValue", "invokeOnOpen"]
+            actions: [
+              "setPointerMoveOpened",
+              "setIsPointer",
+              "setTriggerValue",
+              "invokeOnOpen"
+            ]
           }
         ],
-        "triggerValue.set": {
+        "TRIGGER_VALUE.SET": {
           target: "open",
-          actions: ["setTriggerValue", "repositionImmediate"]
+          actions: [
+            "setActivationDirection",
+            "setPreviousTriggerValue",
+            "setTriggerValue",
+            "startTriggerSwitch",
+            "repositionImmediate"
+          ]
         },
-        reopen: {
-          target: "open"
-        },
-        "content.pointer.move": {
+        REOPEN: { target: "open" },
+        CONTENT_POINTER_MOVE: {
           guard: "isInteractive",
           target: "open"
         },
-        "positioning.set": {
-          actions: ["reposition"]
-        }
+        "POSITIONING.SET": { actions: ["reposition"] }
       }
     }
   },
   implementations: {
     guards: {
-      noVisibleTooltip: () => store.get("id") === null,
+      isWarm: () => isWarm(),
       isVisible: ({ prop }) => prop("id") === store.get("id"),
       isInteractive: ({ prop }) => !!prop("interactive"),
       hasPointerMoveOpened: ({ context }) => !!context.get("hasPointerMoveOpened"),
-      isOpenControlled: ({ prop }) => prop("open") !== void 0
+      isOpenControlled: ({ prop }) => prop("open") !== void 0,
+      isDisabled: ({ prop }) => !!prop("disabled"),
+      isNewTriggerValue: ({ context, event }) => event.value != null && event.value !== context.get("triggerValue")
     },
     actions: {
-      setGlobalId: ({ prop }) => {
+      setGlobalId: ({ prop, event }) => {
         const prevId = store.get("id");
-        const isInstant = prevId !== null && prevId !== prop("id");
-        store.update({ id: prop("id"), prevId: isInstant ? prevId : null, instant: isInstant });
+        const switching = prevId !== null && prevId !== prop("id");
+        const isInstant = event.src === "trigger-focus" || switching || isWarm();
+        store.update({
+          id: prop("id"),
+          prevId: switching ? prevId : null,
+          instant: isInstant
+        });
       },
       clearGlobalId: ({ prop }) => {
-        if (prop("id") === store.get("id")) {
-          store.update({ id: null, prevId: null, instant: false });
-        }
+        if (prop("id") === store.get("id")) store.update({
+          id: null,
+          prevId: null,
+          instant: false,
+          closedAt: Date.now()
+        });
       },
-      invokeOnOpen: ({ prop }) => {
-        prop("onOpenChange")?.({ open: true });
+      invokeOnOpen: ({ prop, event }) => {
+        prop("onOpenChange")?.({
+          open: true,
+          reason: getOpenChangeReason(event)
+        });
       },
-      invokeOnClose: ({ prop }) => {
-        prop("onOpenChange")?.({ open: false });
+      invokeOnClose: ({ prop, event }) => {
+        prop("onOpenChange")?.({
+          open: false,
+          reason: getOpenChangeReason(event)
+        });
       },
       closeIfDisabled: ({ prop, send }) => {
         if (!prop("disabled")) return;
-        send({ type: "close", src: "disabled.change" });
+        send({
+          type: "CLOSE",
+          src: "disabled"
+        });
       },
-      reposition: ({ context, event, prop, scope }) => {
-        if (event.type !== "positioning.set") return;
-        const getPositionerEl2 = () => getPositionerEl(scope);
-        const getTriggerEl2 = () => getActiveTriggerEl(scope, context.get("triggerValue"));
-        getPlacement(getTriggerEl2, getPositionerEl2, {
+      reposition: ({ context, event, prop, scope, refs }) => {
+        if (event.type !== "POSITIONING.SET") return;
+        if (refs.get("awaitingViewportSize")) return;
+        const getPositionerEl$3 = () => getPositionerEl(scope);
+        const getTriggerEl$1 = () => getTriggerEl(scope, context.get("triggerValue"));
+        getPlacement(getTriggerEl$1, getPositionerEl$3, {
+          getArrowElement: () => getArrowEl(scope),
           ...prop("positioning"),
           ...event.options,
           listeners: false,
@@ -512,11 +853,13 @@ var machine = createMachine({
           }
         });
       },
-      repositionImmediate: ({ context, event, prop, scope }) => {
+      repositionImmediate: ({ context, event, prop, scope, refs }) => {
+        if (refs.get("awaitingViewportSize")) return;
         const triggerValue = event.value ?? context.get("triggerValue");
-        const getPositionerEl2 = () => getPositionerEl(scope);
-        const getTriggerEl2 = () => getActiveTriggerEl(scope, triggerValue);
-        return getPlacement(getTriggerEl2, getPositionerEl2, {
+        const getPositionerEl$1 = () => getPositionerEl(scope);
+        const getTriggerEl$2 = () => getTriggerEl(scope, triggerValue);
+        return getPlacement(getTriggerEl$2, getPositionerEl$1, {
+          getArrowElement: () => getArrowEl(scope),
           ...prop("positioning"),
           onComplete(data) {
             context.set("currentPlacement", data.placement);
@@ -526,7 +869,7 @@ var machine = createMachine({
       toggleVisibility: ({ prop, event, send }) => {
         queueMicrotask(() => {
           send({
-            type: prop("open") ? "controlled.open" : "controlled.close",
+            type: prop("open") ? "CONTROLLED.OPEN" : "CONTROLLED.CLOSE",
             previousEvent: event
           });
         });
@@ -538,13 +881,47 @@ var machine = createMachine({
       clearPointerMoveOpened: ({ context }) => {
         context.set("hasPointerMoveOpened", null);
       },
+      setIsPointer: ({ context }) => {
+        context.set("isPointer", true);
+      },
+      clearIsPointer: ({ context }) => {
+        context.set("isPointer", false);
+      },
       setTriggerValue: ({ context, event }) => {
         if (event.value === void 0) return;
         context.set("triggerValue", event.value);
       },
+      setActivationDirection: ({ context, event, scope }) => {
+        const fromEl = getTriggerEl(scope, context.get("triggerValue"));
+        const toEl = getTriggerEl(scope, event.value);
+        context.set("activationDirection", getPopupActivationDirection(fromEl, toEl));
+      },
+      clearActivationDirection: ({ context }) => {
+        context.set("activationDirection", null);
+      },
+      setPreviousTriggerValue: ({ context }) => {
+        context.set("previousTriggerValue", context.get("triggerValue"));
+      },
+      startTriggerSwitch: ({ context, refs, scope, send }) => {
+        refs.get("cancelTriggerSwitch")?.();
+        context.set("transitioning", true);
+        const positionerEl = getPositionerEl(scope);
+        if (!positionerEl) return;
+        positionerEl.setAttribute("data-transitioning", "");
+        refs.set("awaitingViewportSize", !!getViewportEl(scope));
+        const cancel = waitForAnimationEnd(positionerEl, () => send({ type: "TRIGGER_SWITCH.END" }));
+        refs.set("cancelTriggerSwitch", cancel);
+      },
+      endTriggerSwitch: ({ context, refs }) => {
+        context.set("previousTriggerValue", null);
+        refs.get("cancelTriggerSwitch")?.();
+        refs.set("cancelTriggerSwitch", null);
+        refs.set("awaitingViewportSize", false);
+        context.set("transitioning", false);
+      },
       immediateReopen: ({ send }) => {
         queueMicrotask(() => {
-          send({ type: "reopen" });
+          send({ type: "REOPEN" });
         });
       }
     },
@@ -552,39 +929,83 @@ var machine = createMachine({
       trackFocusVisible: ({ scope }) => {
         return trackFocusVisible({ root: scope.getRootNode?.() });
       },
-      trackPositioning: ({ context, prop, scope }) => {
-        if (!context.get("currentPlacement")) {
-          context.set("currentPlacement", prop("positioning").placement);
-        }
-        const getPositionerEl2 = () => getPositionerEl(scope);
-        const getTriggerEl2 = () => getActiveTriggerEl(scope, context.get("triggerValue"));
-        return getPlacement(getTriggerEl2, getPositionerEl2, {
-          ...prop("positioning"),
+      trackSafeArea: ({ send, prop, scope, context }) => {
+        if (!prop("interactive")) return;
+        return trackSafeArea({
+          getTriggerEl: () => getTriggerEl(scope, context.get("triggerValue")),
+          getContentEl: () => getPopupEl(scope, context.get("triggerValue")),
+          openedByPointer: () => context.get("isPointer"),
+          defer: true,
+          onLeave() {
+            send({
+              type: "SAFE_AREA.EXIT",
+              src: "trigger-hover"
+            });
+          }
+        });
+      },
+      trackPositioning: ({ context, prop, scope, refs }) => {
+        if (!context.get("currentPlacement")) context.set("currentPlacement", prop("positioning").placement);
+        const getPositionerEl$2 = () => getPositionerEl(scope);
+        const getTriggerEl$3 = () => getTriggerEl(scope, context.get("triggerValue"));
+        const positioning = prop("positioning");
+        return getPlacement(getTriggerEl$3, getPositionerEl$2, {
+          getArrowElement: () => getArrowEl(scope),
+          ...positioning,
+          updatePosition(data) {
+            if (refs.get("awaitingViewportSize")) return;
+            return positioning.updatePosition ? positioning.updatePosition(data) : data.updatePosition();
+          },
           defer: true,
           onComplete(data) {
             context.set("currentPlacement", data.placement);
           }
         });
       },
+      trackViewportSize: (params) => {
+        const { context, scope, watchEffect } = params;
+        return watchEffect([() => context.get("triggerValue")], () => {
+          const frame = AnimationFrame.create();
+          const stopObserving = raf(() => {
+            const contentEl = getContentEl(scope, context.get("triggerValue"));
+            const viewportRendered = !!getViewportEl(scope);
+            context.set("viewportRendered", viewportRendered);
+            if (!viewportRendered || !contentEl) return;
+            return resizeObserverBorderBox.observe(contentEl, (entry) => {
+              const [{ inlineSize, blockSize }] = entry.borderBoxSize;
+              frame.request(() => setViewportSize(params, {
+                width: inlineSize,
+                height: blockSize
+              }));
+            });
+          });
+          return () => {
+            stopObserving();
+            frame.cancel();
+          };
+        });
+      },
       trackPointerlockChange: ({ send, scope }) => {
         const doc = scope.getDoc();
-        const onChange = () => send({ type: "close", src: "pointerlock:change" });
+        const onChange = () => send({
+          type: "CLOSE",
+          src: "interact-outside"
+        });
         return addDomEvent(doc, "pointerlockchange", onChange, false);
       },
-      trackScroll: ({ send, prop, scope, context }) => {
-        if (!prop("closeOnScroll")) return;
+      trackScroll: ({ send, scope, context }) => {
+        if (!context.get("isPointer")) return;
         const triggerValue = context.get("triggerValue");
-        const triggerEl = getActiveTriggerEl(scope, triggerValue);
+        const triggerEl = getTriggerEl(scope, triggerValue);
         if (!triggerEl) return;
-        const overflowParents = getOverflowAncestors(triggerEl);
-        const cleanups = overflowParents.map((overflowParent) => {
+        const cleanups = getOverflowAncestors(triggerEl).map((overflowParent) => {
           const onScroll = () => {
-            send({ type: "close", src: "scroll" });
+            send({
+              type: "CLOSE",
+              src: "scroll"
+            });
           };
-          return addDomEvent(overflowParent, "scroll", onScroll, {
-            passive: true,
-            capture: true
-          });
+          return addDomEvent(overflowParent, "scroll", onScroll, { passive: true });
         });
         return () => {
           cleanups.forEach((fn) => fn?.());
@@ -592,45 +1013,73 @@ var machine = createMachine({
       },
       trackStore: ({ prop, send }) => {
         let cleanup;
+        let cancelled = false;
         queueMicrotask(() => {
+          if (cancelled) return;
           cleanup = store.subscribe(() => {
-            if (store.get("id") !== prop("id")) {
-              send({ type: "close", src: "id.change" });
-            }
+            const id = store.get("id");
+            if (id !== null && id !== prop("id")) send({
+              type: "CLOSE",
+              src: "sibling-open"
+            });
           });
         });
-        return () => cleanup?.();
+        return () => {
+          cancelled = true;
+          cleanup?.();
+        };
       },
-      trackEscapeKey: ({ send, prop }) => {
-        if (!prop("closeOnEscape")) return;
+      trackEscapeKey: ({ send, scope }) => {
         const onKeyDown = (event) => {
           if (isComposingEvent(event)) return;
           if (event.key !== "Escape") return;
           event.stopPropagation();
-          send({ type: "close", src: "keydown.escape" });
+          send({
+            type: "CLOSE",
+            src: "escape-key"
+          });
         };
-        return addDomEvent(document, "keydown", onKeyDown, true);
+        return addDomEvent(scope.getDoc(), "keydown", onKeyDown, true);
       },
       waitForOpenDelay: ({ send, prop, event }) => {
         const id = setTimeout(() => {
-          send({ type: "after.openDelay", previousEvent: event });
+          send({
+            type: "OPEN_DELAY",
+            previousEvent: event
+          });
         }, prop("openDelay"));
         return () => clearTimeout(id);
       },
       waitForCloseDelay: ({ send, prop, event }) => {
         const id = setTimeout(() => {
-          send({ type: "after.closeDelay", previousEvent: event });
+          send({
+            type: "CLOSE_DELAY",
+            previousEvent: event
+          });
         }, prop("closeDelay"));
         return () => clearTimeout(id);
       }
     }
   }
 });
+function setViewportSize(params, size) {
+  const { context, scope, refs, send } = params;
+  context.set("viewportSize", size);
+  const positionerEl = getPositionerEl(scope);
+  for (const [key, value] of Object.entries(getViewportSizeStyle(size))) positionerEl?.style.setProperty(key, value);
+  if (!refs.get("awaitingViewportSize")) return;
+  refs.set("awaitingViewportSize", false);
+  send({ type: "POSITIONING.SET" });
+}
+function getOpenChangeReason(event) {
+  return (event.previousEvent ?? event).src;
+}
 
 // components/tooltip.ts
+var parts2 = anatomy.build();
 var Tooltip = class extends Component {
   initMachine(props) {
-    return new VanillaMachine(machine, props);
+    return new VanillaMachine(machine, withSpecIds("tooltip", props));
   }
   initApi() {
     return this.zagConnect(connect);
@@ -641,9 +1090,7 @@ var Tooltip = class extends Component {
   }
   render() {
     const rootEl = this.el;
-    const triggerEls = rootEl.querySelectorAll(
-      '[data-scope="tooltip"][data-part="trigger"]'
-    );
+    const triggerEls = rootEl.querySelectorAll(partSelector(parts2.trigger));
     triggerEls.forEach((triggerEl) => {
       const raw = triggerEl.dataset.value;
       const valueProps = raw != null && raw !== "" ? { value: raw } : {};
@@ -654,19 +1101,13 @@ var Tooltip = class extends Component {
       }
       this.spreadProps(triggerEl, triggerProps);
     });
-    const positionerEl = rootEl.querySelector(
-      '[data-scope="tooltip"][data-part="positioner"]'
-    );
+    const positionerEl = this.queryPart(parts2.positioner, { root: rootEl });
     if (positionerEl) this.spreadProps(positionerEl, this.api.getPositionerProps());
-    const contentEl = rootEl.querySelector(
-      '[data-scope="tooltip"][data-part="content"]'
-    );
+    const contentEl = this.queryPart(parts2.content, { root: rootEl });
     if (contentEl) this.spreadProps(contentEl, this.api.getContentProps());
-    const arrowEl = rootEl.querySelector('[data-scope="tooltip"][data-part="arrow"]');
+    const arrowEl = this.queryPart(parts2.arrow, { root: rootEl });
     if (arrowEl) this.spreadProps(arrowEl, this.api.getArrowProps());
-    const arrowTipEl = rootEl.querySelector(
-      '[data-scope="tooltip"][data-part="arrow-tip"]'
-    );
+    const arrowTipEl = this.queryPart(parts2.arrowTip, { root: rootEl });
     if (arrowTipEl) this.spreadProps(arrowTipEl, this.api.getArrowTipProps());
   }
 };
@@ -711,39 +1152,16 @@ function getCloseDelay(el) {
   if (interactive && (raw === void 0 || raw === 0)) return 400;
   return raw;
 }
-function tooltipProps(el, hook) {
-  return {
-    id: el.id,
-    defaultOpen: getBoolean(el, "defaultOpen"),
-    disabled: getBoolean(el, "disabled"),
-    dir: getDir(el),
-    openDelay: getNumber(el, "openDelay"),
-    closeDelay: getCloseDelay(el),
-    positioning: readPositioningOptions(el),
-    closeOnEscape: getBoolean(el, "closeOnEscape"),
-    closeOnClick: getBoolean(el, "closeOnClick"),
-    closeOnPointerDown: getBoolean(el, "closeOnPointerDown"),
-    closeOnScroll: getBoolean(el, "closeOnScroll"),
-    interactive: getBoolean(el, "interactive"),
-    ...createTooltipCallbacks(el, hook.pushEvent.bind(hook), hook.liveSocket)
-  };
-}
-var TooltipHook = createZagLiveHook({
+var TooltipHook = zagHook({
+  scope: "tooltip",
   key: "tooltip",
-  mount(hook, { dom, server }) {
-    const el = hook.el;
-    const tooltip = new Tooltip(el, tooltipProps(el, hook));
-    dom.add("corex:tooltip:set-open", (event) => {
-      tooltip.api.setOpen(event.detail.open);
-    });
-    server.add("tooltip_set_open", (payload) => {
-      if (!idMatches(el.id, readPayloadId(payload))) return;
-      tooltip.api.setOpen(payload.open);
-    });
-    return tooltip;
-  },
-  update(hook, tooltip) {
-    tooltip.updateProps(tooltipProps(hook.el, hook));
+  component: Tooltip,
+  props(el, hook) {
+    return {
+      closeDelay: getCloseDelay(el),
+      positioning: readPositioningOptions(el),
+      ...createTooltipCallbacks(el, hook.pushEvent.bind(hook), hook.liveSocket)
+    };
   }
 });
 export {

@@ -4,7 +4,7 @@ import { dialogInitialAriaLabel } from "../../components/dialog";
 describe("dialogInitialAriaLabel", () => {
   it("returns undefined when title has text", () => {
     const root = document.createElement("div");
-    root.innerHTML = `<h2 data-scope="dialog" data-part="title">Settings</h2>`;
+    root.innerHTML = `<h2 data-dialog-title>Settings</h2>`;
     expect(dialogInitialAriaLabel(root)).toBeUndefined();
   });
 
